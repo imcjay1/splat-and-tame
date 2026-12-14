@@ -36,6 +36,8 @@ export type Hooks = {
 	layout: any?,
 	-- a refusal (no slot, not enough coins or XP) said in the panel (Panels.notice); nil = said on the card / toast
 	notice: ((text: string) -> ())?,
+	-- called with the card's face once it is built (the compact phone card draws the fuse ladder strip into it)
+	extra: ((face: GuiObject) -> ())?,
 }
 
 -- UI pass 7 detail card (Paintbox). It never scrolls: PetsModel.detailLayout places everything for the card's size.
@@ -74,12 +76,18 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 	local levelLabel = Kit.fit(face, "", Kit.type("bodyL"), P.inkSoft, if L.tall then Enum.TextXAlignment.Right else Enum.TextXAlignment.Left, levelSize, levelPos)
 	levelLabel.ZIndex = 6
 	-- XP: a pink striped bar with the numbers on it
-	local xpBar = Ui.progress(face, { height = L.xp.h, variant = "pink", ratio = card.xpRatio, stripes = true })
-	xpBar.frame.Position = UDim2.fromOffset(L.xp.x, L.xp.y)
-	xpBar.frame.Size = UDim2.fromOffset(L.xp.w, L.xp.h)
-	xpBar.frame.ZIndex = 6
-	local xpLabel = Kit.fit(xpBar.frame, "", Kit.type("label"), P.ink, Enum.TextXAlignment.Center, UDim2.fromScale(1, 1), UDim2.new())
-	xpLabel.ZIndex = 9
+	-- (the compact phone card has no XP bar: Level up says what is missing when pressed)
+	local xpBar: any = nil
+	local xpLabel: TextLabel? = nil
+	if L.xp then
+		xpBar = Ui.progress(face, { height = L.xp.h, variant = "pink", ratio = card.xpRatio, stripes = true })
+		xpBar.frame.Position = UDim2.fromOffset(L.xp.x, L.xp.y)
+		xpBar.frame.Size = UDim2.fromOffset(L.xp.w, L.xp.h)
+		xpBar.frame.ZIndex = 6
+		local xl = Kit.fit(xpBar.frame, "", Kit.type("label"), P.ink, Enum.TextXAlignment.Center, UDim2.fromScale(1, 1), UDim2.new())
+		xl.ZIndex = 9
+		xpLabel = xl
+	end
 
 	-- three facts: power, the pet's own boost, its trait share. With a `power` rect (the one-page panel) power sits
 	-- beside the render as the big number, and the rows hold the other two.
@@ -141,9 +149,11 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 	local upBtn: any
 	local function paint()
 		levelLabel.Text = PetsCopy.render(PetsCopy.ui7.level, { n = live.level })
-		xpLabel.Text = if live.atCap then PetsCopy.ui7.xpMax else PetsCopy.render(PetsCopy.ui7.xp, { have = PetsModel.short(live.xpInto), need = PetsModel.short(live.xpNeed) })
-		xpBar.setVariant(if live.atCap then "gold" elseif live.xpReady then "green" else "pink")
-		xpBar.set(if live.atCap then 1 else live.xpRatio, true)
+		if xpLabel and xpBar then
+			xpLabel.Text = if live.atCap then PetsCopy.ui7.xpMax else PetsCopy.render(PetsCopy.ui7.xp, { have = PetsModel.short(live.xpInto), need = PetsModel.short(live.xpNeed) })
+			xpBar.setVariant(if live.atCap then "gold" elseif live.xpReady then "green" else "pink")
+			xpBar.set(if live.atCap then 1 else live.xpRatio, true)
+		end
 		if upBtn then
 			local can = not live.atCap and live.xpReady and api.coins() >= live.upgradeCost
 			Ui.setButtonText(upBtn, if live.atCap then PetsCopy.detail.maxLevel else PetsCopy.ui7.levelUp .. "  " .. PetsModel.short(live.upgradeCost))
@@ -356,7 +366,20 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		if confirm then
 			return
 		end
-		local CL = PetsModel.releaseConfirm(L, touch, edge)
+		local CL: any
+		if L.confirm then
+			-- the compact card: the confirm covers its first screen (the render, the actions and the ladder strip)
+			local box = L.confirm
+			local bh = math.max(math.min(touch, 56), 40)
+			local by = box.h - 8 - edge - bh
+			local releaseW = math.floor(math.clamp((box.w - 16) * 0.38, math.max(touch, 64), 160))
+			CL = {
+				box = box, text = { x = 8, y = 8, w = box.w - 16, h = math.max(16, by - 16) },
+				keep = { x = 8, y = by, w = box.w - 16 - releaseW - 8, h = bh }, release = { x = box.w - 8 - releaseW, y = by, w = releaseW, h = bh },
+			}
+		else
+			CL = PetsModel.releaseConfirm(L, touch, edge)
+		end
 		local cHolder, cFace = Ui.surface({
 			Name = "ReleaseConfirm", Position = UDim2.fromOffset(CL.box.x, CL.box.y), Size = UDim2.fromOffset(CL.box.w, CL.box.h),
 			fill = "paper", radius = T7.component.card.radius, elevation = 1, edge = 0, stroke = T7.outline.normal, gloss = false, ZIndex = 20,
@@ -381,6 +404,9 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 	end
 	Kit.action(face, api, PetsCopy.ui7.release, not card.equipped, openConfirm, { variant = "red", width = L.release.w, height = L.release.h, size = Kit.type("label"),
 		Position = UDim2.fromOffset(L.release.x, L.release.y), ZIndex = 8 })
+	if hooks.extra then
+		hooks.extra(face)
+	end
 	return holder
 end
 

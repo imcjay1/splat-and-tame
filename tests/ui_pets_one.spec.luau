@@ -19,10 +19,11 @@ local DEVICES = {
 }
 local INSET = { top = 58, left = 0, bottom = 0, right = 0 }
 
--- the body the shell gives a panel with no tabs and no side column, and the device's form and touch size
+-- the body the LARGE shell (Pets has module.large) gives a panel with no tabs and no side column, and the device's
+-- form and touch size
 local function bodyFor(v: any): (number, number, any)
 	local info = L.compute(v.w, v.h, v.touch, INSET)
-	local s = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+	local s = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, nil, false, nil, true)
 	local b = K.bands(s, false, false, 0)
 	return b.contentW, b.contentH, info
 end
@@ -44,59 +45,71 @@ t.test("no two sibling cards, buttons, chips or text blocks closer than 8 pt, at
 	end
 end)
 
-t.test("cards are 12 pt apart: grid tiles, the two detail cards, the page's columns; the ladder's steps are joined", function()
+t.test("cards are 12 pt apart: grid tiles and the page's columns; the ladder's steps are in order", function()
 	for _, v in DEVICES do
 		local p, w, h = pageFor(v, 11, 4)
 		local g = p.grid
 		t.eq(g.gap, PL.CARD_GAP, v.name)
 		t.eq(PL.gapBetween(PL.cell(g, 1), PL.cell(g, 2)), 12, v.name .. ": tiles side by side")
-		if g.cols < 12 then
-			t.eq(PL.gapBetween(PL.cell(g, 1), PL.cell(g, g.cols + 1)), 12, v.name .. ": tiles row to row")
+		t.eq(PL.gapBetween(PL.cell(g, 1), PL.cell(g, g.cols + 1)), 12, v.name .. ": tiles row to row")
+		local steps = if p.upgrade then p.upgrade.steps else (p.detail.ladder :: any).steps
+		t.eq(#steps, 3, v.name .. ": three steps")
+		t.ok(steps[1].x < steps[2].x and steps[2].x < steps[3].x, v.name .. ": a ladder, left to right")
+		if p.upgrade then
+			t.ok(p.upgrade.links[1].w > 0 and p.upgrade.links[2].w > 0, v.name .. ": the steps are joined")
+			t.eq(p.upgrade.stepSize, 56, v.name .. ": 56 px step tiles")
+			t.ok(p.upgrade.button.w <= 320, v.name .. ": the progress button is never a runaway bar")
 		end
-		local u = p.upgrade
-		t.eq(#u.steps, 3, v.name .. ": three steps")
-		t.ok(u.steps[1].x < u.steps[2].x and u.steps[2].x < u.steps[3].x, v.name .. ": a ladder, left to right")
-		t.ok(u.links[1].w > 0 and u.links[2].w > 0, v.name .. ": the steps are joined")
-		t.eq(u.stepSize, 56, v.name .. ": 56 px step tiles")
-		t.ok(u.button.w <= 320, v.name .. ": the progress button is never a runaway bar")
 		t.ok(PL.gapBetween(p.gridCol, p.detailCol) >= 12, v.name .. ": grid and detail columns")
+		if p.upgradeCol then
+			t.ok(PL.gapBetween(p.detailCol, p.upgradeCol) >= 12, v.name .. ": detail and upgrade columns")
+		end
 		t.ok(PL.gapBetween(p.strip.rect, p.gridCol) >= 12 and PL.gapBetween(p.strip.rect, p.detailCol) >= 12, v.name .. ": strip apart")
-		-- everything inside the body
-		t.ok(p.detailCol.x + p.detailCol.w <= w and p.detailCol.y + p.detailCol.h <= h and p.gridCol.y + p.gridCol.h <= h, v.name .. ": inside")
+		local right = if p.upgradeCol then p.upgradeCol.x + p.upgradeCol.w else p.detailCol.x + p.detailCol.w
+		t.ok(right <= w and p.detailCol.y + p.detailCol.h <= h and p.gridCol.y + p.gridCol.h <= h, v.name .. ": inside")
 	end
 end)
 
-t.test("landscape: grid left about 60 percent, detail right about 40; portrait phones stack", function()
+t.test("everything at once: PC and tablet get three columns that never scroll; phones see Equip, Level up and the ladder", function()
 	for _, v in DEVICES do
-		local p, w, _h, info = pageFor(v, 11, 4)
-		if v.w > v.h then
-			t.ok(not p.stacked, v.name)
-			local share = p.gridCol.w / (p.gridCol.w + p.detailCol.w)
-			t.ok(share > 0.55 and share < 0.65, v.name .. " grid share " .. share)
-			t.ok(p.detailCol.x > p.gridCol.x, v.name .. ": detail on the right")
-		else
-			t.ok(p.stacked, v.name)
-		end
-		t.ok(p.grid.cellW * info.scale >= 48, v.name .. ": a tile is a touch target")
-		t.ok(p.grid.well.h >= p.grid.cellH, v.name .. ": a full row of tiles shows (" .. p.grid.well.h .. " for " .. p.grid.cellH .. ")")
-		-- the detail column scrolls; its Equip button is in its first screen on landscape phones and bigger
-		if v.w > v.h then
-			t.ok(p.detail.equip.y < p.detailCol.h + 200, v.name)
-		end
+		local p, _w, _h, info = pageFor(v, 11, 4)
 		local d = p.detail
+		if v.w <= v.h then
+			t.eq(p.mode, "stacked", v.name)
+		elseif info.form == "phone" then
+			t.eq(p.mode, "phone", v.name)
+			t.ok(d.compact and d.ladder ~= nil, v.name .. ": the compact card with the ladder strip")
+			t.eq(d.art.w, 64, v.name .. ": a 64 pt render")
+			t.ok(d.name.y < d.art.y + d.art.h and d.rarity.y < d.art.y + d.art.h and d.power.y == d.rarity.y, v.name .. ": name, rarity and power beside the render")
+			local ladderBottom = (d.ladder :: any).button.y + (d.ladder :: any).button.h + 6
+			t.ok(ladderBottom <= p.detailCol.h and d.first <= p.detailCol.h,
+				string.format("%s: Equip, Level up and the ladder strip on the first screen (%d of %d)", v.name, ladderBottom, p.detailCol.h))
+			t.ok(d.equip.y == d.levelUp.y and d.levelUp.y == d.release.y, v.name .. ": the three actions in one row")
+			-- the strip heads the grid column only, so the detail column has the full height
+			t.ok(p.strip.rect.w <= p.gridCol.w and p.detailCol.y == 0, v.name)
+			t.eq(#p.strip.chips, 2, v.name .. ": Sort and Show in the strip")
+		else
+			t.eq(p.mode, "three", v.name)
+			local total = p.gridCol.w + p.detailCol.w + (p.upgradeCol :: any).w
+			t.ok(math.abs(p.gridCol.w / total - 0.44) < 0.02 and math.abs(p.detailCol.w / total - 0.28) < 0.02, v.name .. ": 44 / 28 / 28")
+			t.ok(d.h + T.edge.card <= p.detailCol.h, string.format("%s: the detail card fits its column (%d of %d)", v.name, d.h + T.edge.card, p.detailCol.h))
+			t.ok((p.upgrade :: any).h + T.edge.card <= (p.upgradeCol :: any).h,
+				string.format("%s: the ladder card fits its column (%d of %d)", v.name, (p.upgrade :: any).h + T.edge.card, (p.upgradeCol :: any).h))
+			t.ok(d.equip.h + T.edge.button >= PL.buttonH("large", info.form), v.name .. ": Equip is a large button (A4)")
+			t.ok(d.release.w < d.levelUp.w and d.levelUp.w < d.equip.w, v.name .. ": Equip largest, Release smallest")
+			t.eq(#p.chips, 2, v.name .. ": Sort and Show above the grid")
+			t.ok(p.grid.well.h >= p.grid.cellH, v.name .. ": a full row of tiles")
+		end
 		t.ok(d.equip.h >= info.minTouch and d.levelUp.h >= info.minTouch and d.release.h >= info.minTouch, v.name .. ": touch sizes")
-		t.ok(d.release.w < d.levelUp.w and d.levelUp.w < d.equip.w, v.name .. ": Equip largest, Release smallest")
-		t.ok(p.upgrade.button.h >= PL.buttonH("medium", info.form), v.name .. ": the fuse button is a medium button")
-		t.ok(d.equip.h + 6 >= PL.buttonH("large", info.form), v.name .. ": Equip is a large button (A4)")
-		local _ = w
+		t.ok(p.grid.cellW * info.scale >= 48, v.name .. ": a tile is a touch target")
 	end
-	-- phones carry Sort and Show in the strip (landscape); tablets and PCs above the grid
-	local phone = pageFor(DEVICES[1], 11, 4)
-	t.eq(#phone.strip.chips, 2)
-	t.eq(#phone.chips, 0)
-	local pc = pageFor(DEVICES[5], 11, 4)
-	t.eq(#pc.strip.chips, 0)
-	t.eq(#pc.chips, 2)
+	-- the large window: about 80 x 80 percent on PC, the normal one 70 x 72
+	local info = L.compute(1280, 720, false, INSET)
+	local big = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, nil, false, nil, true)
+	local normal = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+	t.ok(big.w / info.viewW >= 0.78 and big.h / info.viewH >= 0.78, "PC large window about 80 x 80 percent")
+	t.ok(normal.w < big.w and normal.h < big.h)
+	t.ok(string.find(fs.readFile("src/Client/UI/Panels/Pets.luau"), "large = true", 1, true) ~= nil, "Pets asks for the large window")
 end)
 
 t.test("pet tiles: every badge inside the tile; the action badge picks the most valuable action", function()

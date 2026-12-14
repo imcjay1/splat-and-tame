@@ -533,6 +533,7 @@ end
 local topClear: (() -> number?)? = nil -- set by Panels.setTopClear (UI.client: the coin plate's bottom edge, screen px)
 -- Size and place the window for the open module: a full panel, or a compact card for a module with popup = true.
 local shellPopup = false
+local shellLarge = false -- module.large = true: the larger window (Theme7.largeCoverage)
 local function sizeWindow()
 	local info = layoutInfo
 	if not info then
@@ -540,6 +541,7 @@ local function sizeWindow()
 	end
 	local mod = if openName then modules[openName] else nil
 	shellPopup = mod ~= nil and mod.popup == true
+	shellLarge = mod ~= nil and mod.large == true
 	-- the coin plate stays on screen while a panel is open: the shell's top clears it (screen px -> design px)
 	local clearPx = topClear and topClear() or nil
 	-- a popup module may say how much body its rows need (module.popupBody(form)); the card is then that tall
@@ -548,7 +550,7 @@ local function sizeWindow()
 		local ok, v = pcall(mod.popupBody, info.form)
 		wantBody = if ok and type(v) == "number" then v else nil
 	end
-	shell = Kit7.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, if clearPx then clearPx / info.scale else nil, shellPopup, wantBody)
+	shell = Kit7.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, if clearPx then clearPx / info.scale else nil, shellPopup, wantBody, shellLarge)
 	winW, winH = shell.w, shell.h
 	window.Size = UDim2.fromOffset(winW + 2 * PAD, winH + 2 * PAD)
 	window.Position = UDim2.fromOffset(shell.x + winW / 2, shell.y + winH / 2)
@@ -579,8 +581,8 @@ function Panels.open(name: string, args: any?)
 	end
 	openName = name
 	openArgs = args
-	if (mod.popup == true) ~= shellPopup then
-		sizeWindow() -- a compact card and a full panel are different windows
+	if (mod.popup == true) ~= shellPopup or (mod.large == true) ~= shellLarge then
+		sizeWindow() -- a compact card, a full panel and a large panel are different windows
 	end
 	ProximityPromptService.Enabled = PanelClose.promptsEnabled(true)
 	closeToken += 1

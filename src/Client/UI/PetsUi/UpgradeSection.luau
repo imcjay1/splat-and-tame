@@ -93,7 +93,7 @@ local function stepTile(face: Instance, api: any, step: FuseModel.Step, chosen: 
 			st.Color = Ui.rgb(T.accent.blue.base)
 		end
 	end
-	local ic = Blocks7.icon(ICON[step.action] or "star", 40, tile)
+	local ic = Blocks7.icon(ICON[step.action] or "star", math.floor(rr.w * 0.72), tile)
 	ic.AnchorPoint = Vector2.new(0.5, 0.5)
 	ic.Position = UDim2.fromScale(0.5, 0.5)
 	ic.ZIndex = 7
@@ -103,7 +103,7 @@ local function stepTile(face: Instance, api: any, step: FuseModel.Step, chosen: 
 	-- the corner mark: a tick when done, a padlock when locked (inside the tile, A10)
 	local mark = if step.state == "done" then "check" elseif locked then "lock" else nil
 	if mark then
-		local m = Blocks7.icon(mark, 20, tile)
+		local m = Blocks7.icon(mark, math.floor(rr.w * 0.36), tile)
 		m.AnchorPoint = Vector2.new(1, 0)
 		m.Position = UDim2.new(1, -2, 0, 2)
 		m.ZIndex = 8
@@ -139,7 +139,7 @@ local function progressButton(face: Instance, api: any, a: FuseModel.Action, rr:
 		end
 		return
 	end
-	Ui.stateButton(face, {
+	local sb = Ui.stateButton(face, {
 		state = "progress", ramp = "pink", size = "medium", width = rr.w, height = rr.h, Name = "Fuse",
 		ratio = math.clamp(a.have / math.max(1, a.need), 0, 1), text = PetsCopy.render(PetsCopy.fuse.needCopies, { have = a.have, need = a.need }),
 		Position = UDim2.fromOffset(rr.x, rr.y), ZIndex = 6,
@@ -148,24 +148,31 @@ local function progressButton(face: Instance, api: any, a: FuseModel.Action, rr:
 			notice(PetsCopy.codes.NotEnoughCopies)
 		end,
 	})
+	-- A3: the count is plain ink on the light grey and pink faces, never outlined
+	local label = sb.face:FindFirstChild("Label")
+	if label and label:IsA("TextLabel") then
+		label.TextColor3 = Ui.rgb(INK)
+		local st = label:FindFirstChildOfClass("UIStroke")
+		if st then
+			st.Enabled = false
+		end
+	end
 end
 
--- Renders the card into `parent` at (x, y), width w (U = PageLayout.upgrade for w). session: PetsDeps.session
--- (substitute and the picked step persist). Returns the card's holder.
-function UpgradeSection.render(parent: Instance, api: any, state: any, deps: any, card: PetsModel.Card, session: any, x: number, y: number, w: number,
-	U: PageLayout.Upgrade, notice: (string) -> ()): GuiObject
-	local holder, face = Blocks7.block(parent, {
-		ramp = "paper", top = T.colours.card, bottom = T.colours.card, radius = T.radius.card, outline = T.outline.normal, edge = T.edge.card, bevel = false,
-		Size = UDim2.fromOffset(w, U.h + T.edge.card), Position = UDim2.fromOffset(x, y), ZIndex = 3, Name = "Upgrade",
-	})
-	Blocks7.text(face, { text = PetsCopy.detail.upgrade, token = "heading", form = api.form, colour = INK, align = Enum.TextXAlignment.Left,
-		Size = UDim2.fromOffset(U.title.w, U.title.h), Position = UDim2.fromOffset(U.title.x, U.title.y), ZIndex = 5, fit = true })
+-- Where the ladder's parts go (in `face`'s coordinates): the three steps, optionally the joins and the step labels,
+-- then the chosen step's name and line, its fuse button (whole footprint) and the Substitutes switch and line.
+export type LadderRects = {
+	steps: { PageLayout.Rect }, links: { PageLayout.Rect }?, stepLabels: { PageLayout.Rect }?, stepTitle: PageLayout.Rect,
+	result: PageLayout.Rect, button: PageLayout.Rect, switch: PageLayout.Rect, switchLabel: PageLayout.Rect,
+}
+
+local function drawLadder(face: Instance, api: any, state: any, deps: any, card: PetsModel.Card, session: any, R: LadderRects, notice: (string) -> ())
 	local coins = api.coins()
 	local actions = FuseModel.actions(card, state, deps, session.substitute == true, coins)
 	local steps = FuseModel.ladder(actions, PetsDeps.locked)
 	local pick = FuseModel.pickStep(steps, actions, session.fuseStep)
-	-- the ladder: the joins first (behind), then the three steps and their labels
-	for i, l in U.links do
+	-- the joins first (behind), then the three steps and their labels
+	for i, l in R.links or {} do
 		local done = steps[i].state == "done"
 		local link = Ui.make("Frame", { Name = "Link" .. i, BorderSizePixel = 0, BackgroundColor3 = Ui.rgb(if done then T.accent.green.base else T.colours.paperEdge), ZIndex = 4 }, face)
 		place(link, l)
@@ -176,14 +183,16 @@ function UpgradeSection.render(parent: Instance, api: any, state: any, deps: any
 		byAction[a.action] = a
 	end
 	for i, st in steps do
-		stepTile(face, api, st, st.action == pick, U.steps[i], function()
+		stepTile(face, api, st, st.action == pick, R.steps[i], function()
 			session.fuseStep = st.action
 			api.refresh()
 		end)
-		local lr = U.stepLabels[i]
-		Blocks7.text(face, { text = stepLabel(st.action, card, deps), token = "label", form = api.form,
-			colour = if st.state == "done" then T.accent.green.onLight elseif st.action == pick then T.accent.blue.onLight else INK_SOFT,
-			Size = UDim2.fromOffset(lr.w, lr.h), Position = UDim2.fromOffset(lr.x, lr.y), ZIndex = 5, fit = true })
+		local lr = if R.stepLabels then R.stepLabels[i] else nil
+		if lr then
+			Blocks7.text(face, { text = stepLabel(st.action, card, deps), token = "label", form = api.form,
+				colour = if st.state == "done" then T.accent.green.onLight elseif st.action == pick then T.accent.blue.onLight else INK_SOFT,
+				Size = UDim2.fromOffset(lr.w, lr.h), Position = UDim2.fromOffset(lr.x, lr.y), ZIndex = 5, fit = true })
+		end
 	end
 	-- the chosen step: its name, one line, and its progress button (only an open step has a button)
 	local a = if pick then byAction[pick] else nil
@@ -193,18 +202,20 @@ function UpgradeSection.render(parent: Instance, api: any, state: any, deps: any
 			stepState = st.state
 		end
 	end
-	local titleText = if a then (PetsCopy.fuse :: any)[a.action] else PetsCopy.fuse.allDone
+	-- the compact strip has no labels under its steps, so its title carries the star count
+	local starNote = if a and a.action == "Star" and R.stepLabels == nil then "  " .. stepLabel("Star", card, deps) else ""
+	local titleText = if a then (PetsCopy.fuse :: any)[a.action] .. starNote else PetsCopy.fuse.allDone
 	local line = if not a then PetsCopy.fuse.allDoneLine
 		elseif stepState == "locked" then Locks.text(a.featureId)
 		elseif stepState == "open" then resultText(a, card, deps)
 		else reasonText(a, deps)
 	Blocks7.text(face, { text = titleText, token = "heading", form = api.form, colour = INK, align = Enum.TextXAlignment.Left,
-		Size = UDim2.fromOffset(U.stepTitle.w, U.stepTitle.h), Position = UDim2.fromOffset(U.stepTitle.x, U.stepTitle.y), ZIndex = 5, fit = true })
+		Size = UDim2.fromOffset(R.stepTitle.w, R.stepTitle.h), Position = UDim2.fromOffset(R.stepTitle.x, R.stepTitle.y), ZIndex = 5, fit = true })
 	Blocks7.text(face, { text = line, token = "label", form = api.form, colour = if stepState == "open" then T.accent.green.onLight else INK_SOFT,
-		align = Enum.TextXAlignment.Left, Size = UDim2.fromOffset(U.result.w, U.result.h), Position = UDim2.fromOffset(U.result.x, U.result.y), ZIndex = 5, fit = true })
+		align = Enum.TextXAlignment.Left, Size = UDim2.fromOffset(R.result.w, R.result.h), Position = UDim2.fromOffset(R.result.x, R.result.y), ZIndex = 5, fit = true })
 	if a and stepState == "open" then
 		local act = a
-		progressButton(face, api, act, U.button, notice, function()
+		progressButton(face, api, act, R.button, notice, function()
 			if PetsDeps.locked(act.featureId) then
 				return
 			end
@@ -219,13 +230,44 @@ function UpgradeSection.render(parent: Instance, api: any, state: any, deps: any
 		api.audio.play("uiClick", 0.4)
 		task.delay(0.15, api.refresh)
 	end })
-	place(tog.frame, U.switch)
+	place(tog.frame, R.switch)
 	tog.frame.ZIndex = 6
 	local rarity = api.config.RarityById[card.rarity]
 	Blocks7.text(face, { text = PetsCopy.render(PetsCopy.fuse.substitute, { rarity = if rarity then rarity.displayName or card.rarity else card.rarity }),
 		token = "label", form = api.form, colour = INK_SOFT, align = Enum.TextXAlignment.Left,
-		Size = UDim2.fromOffset(U.switchLabel.w, U.switchLabel.h), Position = UDim2.fromOffset(U.switchLabel.x, U.switchLabel.y), ZIndex = 5, fit = true })
+		Size = UDim2.fromOffset(R.switchLabel.w, R.switchLabel.h), Position = UDim2.fromOffset(R.switchLabel.x, R.switchLabel.y), ZIndex = 5, fit = true })
+end
+
+-- The Upgrade card (modes "three", "two", "stacked") into `parent` at (x, y), width w (U = PageLayout.upgrade for w).
+-- session: PetsDeps.session (substitute and the picked step persist). Returns the card's holder.
+function UpgradeSection.render(parent: Instance, api: any, state: any, deps: any, card: PetsModel.Card, session: any, x: number, y: number, w: number,
+	U: PageLayout.Upgrade, notice: (string) -> ()): GuiObject
+	local holder, face = Blocks7.block(parent, {
+		ramp = "paper", top = T.colours.card, bottom = T.colours.card, radius = T.radius.card, outline = T.outline.normal, edge = T.edge.card, bevel = false,
+		Size = UDim2.fromOffset(w, U.h + T.edge.card), Position = UDim2.fromOffset(x, y), ZIndex = 3, Name = "Upgrade",
+	})
+	Blocks7.text(face, { text = PetsCopy.detail.upgrade, token = "heading", form = api.form, colour = INK, align = Enum.TextXAlignment.Left,
+		Size = UDim2.fromOffset(U.title.w, U.title.h), Position = UDim2.fromOffset(U.title.x, U.title.y), ZIndex = 5, fit = true })
+	drawLadder(face, api, state, deps, card, session, {
+		steps = U.steps, links = U.links, stepLabels = U.stepLabels, stepTitle = U.stepTitle, result = U.result,
+		button = U.button, switch = U.switch, switchLabel = U.switchLabel,
+	}, notice)
 	return holder
+end
+
+-- The ladder strip inside the compact phone detail card (PageLayout.compact: L.ladder and L.extra), drawn into the
+-- card's face.
+function UpgradeSection.renderCompact(face: Instance, api: any, state: any, deps: any, card: PetsModel.Card, session: any, L: any, notice: (string) -> ())
+	local lad, e = L.ladder, L.extra
+	if not lad or not e then
+		return
+	end
+	local edge = T.component.button.edge
+	local b = lad.button
+	drawLadder(face, api, state, deps, card, session, {
+		steps = lad.steps, stepTitle = e.stepTitle, result = e.result, button = { x = b.x, y = b.y, w = b.w, h = b.h + edge },
+		switch = e.switch, switchLabel = e.switchLabel,
+	}, notice)
 end
 
 return UpgradeSection

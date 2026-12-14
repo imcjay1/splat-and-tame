@@ -1,14 +1,14 @@
 --!strict
--- Pets panel: ONE page, no tabs (owner request, 14 Dec 2026: "integrated all into one single page that allows
--- players to interact and achieve the same thing"). Layout is PetsUi/PageLayout (pure, Lune-tested on an 8 pt grid):
---   TOP    the team strip: "Team" and the count, the slots (equipped pets, an empty dashed slot, the next locked
---          one), the team's biggest boost; landscape phones also carry the Sort and Show chips here
---   LEFT   Sort and Show (tablet and PC), then the one grid well: each pet a rarity tile with level, stars, its
---          Shiny/Gold mark and a badge when it can level, star or fuse now; the last tile is "Get more pets", which
---          opens Shop > Eggs (one pod shelf in the game, with its restock time, rather than a second copy here)
---   RIGHT  the selected pet in a scrolling column: DetailCard (render, name, level, rarity, power, XP, then Equip,
---          Level up and Release in one block, then its boosts) and UpgradeSection (Add star, Make Shiny, Make Gold
---          with the Substitutes switch)
+-- Pets panel: ONE page, no tabs, in the large window (owner request, 14 and 15 Dec 2026: "integrated all into one
+-- single page", "UI should take up more of the screen"). Layout is PetsUi/PageLayout (pure, Lune-tested: nothing
+-- closer than 8 pt):
+--   PC and tablet: the team strip across the top, then three columns that never scroll: the grid (Sort and Show
+--          above it; tiles with level, stars, the Shiny/Gold mark and an action badge; the last tile is "Get more
+--          pets", which opens Shop > Eggs), the selected pet's DetailCard (render, name, level, rarity, power, XP,
+--          Equip, Level up, Release) and the Upgrade card (UpgradeSection: Fuse as a three-step ladder with its
+--          progress button and the Substitutes switch).
+--   phones: the strip heads the grid column; the detail column is a compact card with the render, Equip / Level up /
+--          Release in one row and the ladder strip all on its first screen.
 -- Rules and prices come from Shared/Logic/Design4 through PetsModel and FuseModel; the server (EquipPet, UpgradePet,
 -- FusePet, ReleaseCreature) decides. Refusals are said in the panel (Panels.notice). Roblox runtime.
 
@@ -152,9 +152,10 @@ local function slotCell(parent: Instance, api: any, slot: PetView.Slot, r: PageL
 	return holder
 end
 
-local function sortChip(parent: Instance, api: any, r: PageLayout.Rect, isSort: boolean): GuiObject
-	local text = if isSort then PetsCopy.render(PetsCopy.sort.label, { mode = (PetsCopy.sort :: any)[session.sort] or session.sort })
-		else PetsCopy.render(PetsCopy.filter.label, { mode = (PetsCopy.filter :: any)[session.filter] or session.filter })
+-- compact: the phone strip's chips say the mode alone ("Power", "All")
+local function sortChip(parent: Instance, api: any, r: PageLayout.Rect, isSort: boolean, compact: boolean?): GuiObject
+	local mode = if isSort then (PetsCopy.sort :: any)[session.sort] or session.sort else (PetsCopy.filter :: any)[session.filter] or session.filter
+	local text = if compact then mode elseif isSort then PetsCopy.render(PetsCopy.sort.label, { mode = mode }) else PetsCopy.render(PetsCopy.filter.label, { mode = mode })
 	local holder = Blocks7.button(parent, {
 		variant = "quiet", text = text, token = "label", form = api.form, Name = if isSort then "Sort" else "Show",
 		Size = UDim2.fromOffset(r.w, r.h), Position = UDim2.fromOffset(r.x, r.y), ZIndex = 6, audio = api.audio,
@@ -222,7 +223,7 @@ local function teamStrip(parent: Instance, api: any, P: PageLayout.Page, shown: 
 		v.Position = UDim2.new(1, 0, 0.72, 0)
 	end
 	for i, r in S.chips do
-		sortChip(face, api, r, i == 1)
+		sortChip(face, api, r, i == 1, true)
 	end
 	return holder
 end
@@ -334,12 +335,15 @@ end
 local function renderDetail(parent: Instance, api: any, P: PageLayout.Page, state: any, depsNow: PetsModel.Deps, selected: PetsModel.Card?): GuiObject
 	local col = P.detailCol
 	local cp, cs = at(col)
+	-- three columns: everything fits, so no scroll bar at all; otherwise the column scrolls (phones: below the
+	-- first screen only)
+	local scrolls = P.detailContentH > col.h
 	local scroll = Ui.make("ScrollingFrame", {
-		Name = "DetailColumn", BackgroundTransparency = 1, BorderSizePixel = 0, Position = cp, Size = cs, CanvasSize = UDim2.fromOffset(0, P.detailContentH),
-		AutomaticCanvasSize = Enum.AutomaticSize.None, ScrollBarThickness = 6, ScrollBarImageColor3 = Ui.rgb(T7.colours.inkFaint),
-		ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = 3,
+		Name = "DetailColumn", BackgroundTransparency = 1, BorderSizePixel = 0, Position = cp, Size = cs, CanvasSize = UDim2.fromOffset(0, math.max(P.detailContentH, col.h)),
+		AutomaticCanvasSize = Enum.AutomaticSize.None, ScrollBarThickness = if scrolls then 6 else 0, ScrollBarImageColor3 = Ui.rgb(T7.colours.inkFaint),
+		ScrollingDirection = Enum.ScrollingDirection.Y, ScrollingEnabled = scrolls, ZIndex = 3,
 	}, parent)
-	local w = col.w - 8
+	local w = if P.mode == "three" then col.w else col.w - 8
 	if not selected then
 		local _, face = Blocks7.block(scroll, { ramp = "paper", radius = T7.radius.card, outline = T7.outline.thick, edge = T7.edge.card, bevel = false,
 			Size = UDim2.fromOffset(w, 120), ZIndex = 3, Name = "NoPet" })
@@ -360,15 +364,26 @@ local function renderDetail(parent: Instance, api: any, P: PageLayout.Page, stat
 		end,
 		layout = P.detail,
 		notice = say,
+		-- the compact phone card carries the fuse ladder strip itself
+		extra = if P.detail.compact then function(face: GuiObject)
+			UpgradeSection.renderCompact(face, api, state, depsNow, card, session, P.detail, say)
+		end else nil,
 	})
-	local upY = PageLayout.upgradeY(P, T7.edge.card)
-	UpgradeSection.render(scroll, api, state, depsNow, card, session, 0, upY, w, P.upgrade, say)
-	if focusUpgrade then
-		focusUpgrade = false
-		task.defer(function()
-			scroll.CanvasPosition = Vector2.new(0, upY)
-		end)
+	local upgrade = P.upgrade
+	if upgrade and P.upgradeCol then
+		-- three columns: the Upgrade card has its own column, always in view
+		local uc = P.upgradeCol
+		UpgradeSection.render(parent, api, state, depsNow, card, session, uc.x, uc.y, uc.w, upgrade, say)
+	elseif upgrade then
+		local upY = PageLayout.upgradeY(P, T7.edge.card)
+		UpgradeSection.render(scroll, api, state, depsNow, card, session, 0, upY, w, upgrade, say)
+		if focusUpgrade then
+			task.defer(function()
+				scroll.CanvasPosition = Vector2.new(0, upY)
+			end)
+		end
 	end
+	focusUpgrade = false
 	return scroll
 end
 
@@ -400,8 +415,10 @@ return {
 	icon = "pets",
 	icon7 = "pets",
 	watch = { "pets", "pen", "passes", "petBuffs", "copies", "tree" },
-	-- one fixed page: the grid well and the detail column are the only things that scroll
+	-- one fixed page: the grid well (and, below their first screen, the phone's detail column) are all that scroll
 	fixed = true,
+	-- the large window (Theme7.largeCoverage, about 80 x 80 percent on PC): owner, "UI should take up more of the screen"
+	large = true,
 	render = function(body: Instance, api: any, args: any)
 		if api.firstRender and type(args) == "table" then
 			if type(args.uid) == "string" then

@@ -245,9 +245,10 @@ Kit7.PHONE_LIFT = 4
 
 -- `popupBody`: a popup card that knows how tall its rows are asks for exactly that much body (polish pass 8: the
 -- welcome-back card was a fixed share of the screen, which dropped its art on PC and left paper under its button).
-function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, margins: { top: number, bottom: number }?, clearTop: number?, popup: boolean?, popupBody: number?): Shell
+-- `large`: the module asked for the large window (Theme7.largeCoverage); a popup ignores it.
+function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, margins: { top: number, bottom: number }?, clearTop: number?, popup: boolean?, popupBody: number?, large: boolean?): Shell
 	local p = T.component.panel
-	local w, h = T.panelSize(form, viewW, viewH)
+	local w, h = T.panelSize(form, viewW, viewH, large == true and not popup)
 	local m = margins or { top = 0, bottom = 0 }
 	local under = Kit7.shellUnder(form)
 	-- the edge and shadow are decoration, so they may sit in the bottom margin, but never off the screen
