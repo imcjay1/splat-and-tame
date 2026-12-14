@@ -23,7 +23,7 @@ import struct
 
 import numpy as np
 
-MESH_TRI_CAP = 20000
+MESH_TRI_CAP = 22000  # Roblox accepted 20,702 (FarLod_Storm, 14 Dec)
 
 
 # ---- GLB read / write ------------------------------------------------------------------------------------------------
