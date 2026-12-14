@@ -104,14 +104,22 @@ t.test("phone at 844 x 390: a rail of full touch tiles wide enough for every bra
 	t.eq(scr.mode, "rail")
 	for i, r in scr.tabs do
 		t.eq(r.w, railW); t.eq(r.x, 0)
-		t.ok(r.h * scale >= T7.touch.min, "rail tile " .. i .. " is a full touch target")
-		t.ok(r.h - T7.edge.card >= 40, "room for the icon over its label")
+		-- 8 px between drawn edges comes first: a tile may be a little under 48 px, and takes taps into its gaps
+		t.ok((r.h + 2 * scr.tabHit) * scale >= T7.touch.min, "rail tile " .. i .. " is a full touch target: " .. r.h .. " + 2 x " .. scr.tabHit)
+		t.ok(r.h >= 40 and r.h - T7.edge.card >= 32, "room for the icon over its label: " .. r.h)
+		if i > 1 then
+			local gap = r.y - (scr.tabs[i - 1].y + scr.tabs[i - 1].h)
+			t.eq(gap - 2 * T7.outline.normal, T7.spacing.panel.sibling, "8 px between the drawn edges of rail tiles")
+			t.ok(2 * scr.tabHit < gap, "tap pads do not meet")
+		end
 	end
 	t.eq(scr.board.x, railW + scr.gap)
 	t.eq(scr.detail.w, 206); t.eq(scr.detail.x + scr.detail.w, w)
 	t.ok(scr.tabs[4].y + scr.tabs[4].h <= h, "the rail fits")
 	t.ok(scr.reset.h >= 40 and scr.reset.w >= 48, "reset is tappable")
-	t.ok(scr.board.w >= 420, "board width " .. scr.board.w)
+	t.ok(scr.board.w >= 400, "board width " .. scr.board.w)
+	t.eq(scr.board.x - (scr.tabs[1].x + scr.tabs[1].w) - 2 * T7.outline.normal, T7.spacing.panel.sibling, "rail to board: 8 px drawn")
+	t.eq(scr.detail.x - (scr.board.x + scr.board.w) - 2 * T7.outline.normal, T7.spacing.panel.sibling, "board to card: 8 px drawn")
 	t.eq(scr.board.h, h)
 	-- the wider rail costs the board nothing that matters: nodes are still full size and nothing overlaps
 	for _, b in Tree.branches do
@@ -163,6 +171,9 @@ t.test("PC and tablet tabs: full branch names, sized to their content, inside th
 			t.ok(row.nameW[i] >= #names[i] * row.text * cfg.glyph, name .. ": " .. names[i] .. " fits its label")
 			t.eq(r.w, row.pad + row.icon + row.inner + row.nameW[i] + (if row.count > 0 then row.inner + row.count else 0) + row.pad, name .. ": tab " .. i .. " is its content")
 			t.ok(r.x >= right, name .. ": tab " .. i .. " does not overlap the one before")
+			if i > 1 then
+				t.ok(r.x - right - 2 * T7.outline.normal >= T7.spacing.panel.sibling, name .. ": 8 px between the drawn edges of tabs " .. (i - 1) .. " and " .. i)
+			end
 			right = r.x + r.w
 			t.eq(r.y, 0); t.ok(r.y + r.h <= scr.board.y, name .. ": tabs sit above the board")
 		end

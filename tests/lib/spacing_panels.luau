@@ -179,13 +179,20 @@ function Panels.shop(size: any, P: Params)
 	return { items = items, cards = {}, frame = c.frame }
 end
 
--- Skills on tablet and PC: the board against the detail card (the phone rail and the tab row are the Skills
--- owner's: see the note in ui_spacing8.spec)
+-- Skills on every form: the branch tabs (a rail on phones, a row on tablet and PC) as one group, the board, the
+-- detail card and Reset. Every block there draws a 3 px outline outside its rect (TreeDraw.block; Reset's is 2).
+-- On the phone rail Reset sits inside the board's corner, so it is not a sibling there.
 function Panels.skills(size: any, _P: Params)
 	local c = ctx(size, false, _P)
-	local scr = TreeModel.screen7(T, c.bands.contentW, c.bands.contentH, c.form, 4, { "Blaster", "Taming", "Companion", "Fortune" })
-	local o = K.bleedOf(3, 0)
-	local items = { { name = "board", rect = scr.board, bleed = o }, { name = "detail card", rect = scr.detail, bleed = o } }
+	local scr = TreeModel.screen7(T, c.bands.contentW - 8, math.max(200, c.bands.contentH - 14), c.form, 4, { "Blaster", "Taming", "Fortune", "Companion" }, { 3, 0, 1, 0 })
+	local o = K.bleedOf(T.outline.normal, 0)
+	local items: { any } = { { name = "board", rect = scr.board, bleed = o }, { name = "detail card", rect = scr.detail, bleed = o } }
+	for i, r in scr.tabs do
+		table.insert(items, { name = "branch tab " .. i, rect = r, bleed = o, group = "tabs" })
+	end
+	if scr.mode ~= "rail" then
+		table.insert(items, { name = "reset", rect = scr.reset, bleed = K.bleedOf(T.outline.thin, 0) })
+	end
 	return { items = items, cards = {}, frame = c.frame, mode = scr.mode }
 end
 

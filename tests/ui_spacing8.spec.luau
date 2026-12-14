@@ -45,10 +45,8 @@ for _, name in Panels.ALL do
 		for _, size in Spacing.SIZES do
 			local where = name .. " @ " .. size.name
 			local m = (Panels :: any)[name](size, Panels.NOW)
-			if name == "skills" and m.mode ~= "row" then
-				continue -- the phone rail and the stacked form are the Skills owner's (no slack at 844 x 390)
-			end
-			local min = if name == "map" then S.header elseif name == "skills" or name == "shop" then S.card else S.sibling
+			-- Skills: 12 between its blocks on tablet and PC; on the phone rail there is room for 8 (ui8/skills-gap)
+			local min = if name == "map" then S.header elseif name == "skills" then (if m.mode == "row" then S.card else S.sibling) elseif name == "shop" then S.card else S.sibling
 			Spacing.check(t, where, m.items, min, { cards = S.card, tiles = S.sibling, tabs = S.sibling })
 			if #m.cards > 0 then
 				Spacing.inside(t, where, m.cards, m.frame, S.edge, { "left", "right" })
