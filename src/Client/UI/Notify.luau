@@ -123,17 +123,23 @@ local function closeCard(instant: boolean?)
 	end
 end
 
+-- Pass 7 (QA ui7 M5): every generic card is a Paintbox popup: a paper body with the ink outline, a header slab in the
+-- card's colour carrying its 3D icon and title, ink text on paper, the amount in hero gold, buttons sized to fit.
+local ACCENT7: { [string]: string } = { good = "green", info = "blue", warn = "orange", bad = "red" }
 local function buildCard(spec: PopupSpec)
 	local accent = (ToastQueue.TONES :: any)[spec.accent or "info"] or ToastQueue.TONES.info
-	local w = math.min(360, viewW - 32)
+	local ramp = ACCENT7[spec.accent or "info"] or (if Theme7.accent[spec.accent or ""] then spec.accent :: string else "blue")
+	local cov = Theme7.popupCoverage[Ui.form()] or Theme7.popupCoverage.phone
+	local w = math.floor(math.clamp(viewW * cov.w, 300, 460))
 	local pad = 18
-	local y = pad
 	local holder, face = Ui.surface({
 		Name = "Popup", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(w, 100),
-		radius = Theme.radius.large, elevation = 3, fill = "surface", canvas = true, ZIndex = 5,
+		radius = Theme7.radius.panel, elevation = 3, fill = "paper", stroke = Theme7.outline.panel, canvas = true, ZIndex = 5,
 	}, rootFrame)
-	local function line(text: string, token: string, colour: number, h: number): TextLabel
-		local l = Ui.text({ text = text, type = token, colour = colour, wrapped = true, scaled = true, Size = UDim2.new(1, -pad * 2, 0, h), Position = UDim2.fromOffset(pad, y), ZIndex = 5 }, face)
+	local hdr = Ui.header(face, "unlock", spec.title or "", spec.icon, { variant = ramp, closeSpace = 0 })
+	local y = hdr.frame.Size.Y.Offset + 12
+	local function line(text: string, token: string, _colour: number, h: number): TextLabel
+		local l = Ui.text({ text = text, type = token, ink = true, wrapped = true, scaled = true, Size = UDim2.new(1, -pad * 2, 0, h), Position = UDim2.fromOffset(pad, y), ZIndex = 5 }, face)
 		y += h + 8
 		return l
 	end
@@ -142,17 +148,7 @@ local function buildCard(spec: PopupSpec)
 	local surface = Theme.grad.surface
 	local titleColour = TierStyle.readableOn(accent[1], { surface.top, surface.bottom }, NotifyStack.TITLE_CONTRAST)
 	local staged: { GuiObject } = {}
-	if spec.icon then
-		local ic = Ui.icon(spec.icon, 56, nil, face)
-		ic.AnchorPoint = Vector2.new(0.5, 0)
-		ic.Position = UDim2.new(0.5, 0, 0, y)
-		ic.ZIndex = 5
-		y += 56 + 8
-		table.insert(staged, ic)
-	end
-	if spec.title then
-		table.insert(staged, line(spec.title, "heading", titleColour, 34))
-	end
+	local _ = titleColour -- the title lives in the header slab now
 	local amountLabel: TextLabel? = nil
 	local am = spec.amount
 	if am then
@@ -161,7 +157,7 @@ local function buildCard(spec: PopupSpec)
 		local ic = Ui.icon(am.icon or "coin", 44, nil, row)
 		ic.LayoutOrder = 1
 		local fmt: (number) -> string = am.format or (Format.coins :: any)
-		local l = Ui.text({ text = fmt(am.from or 0), type = "display", colour = Theme.colours.coin, Size = UDim2.fromOffset(0, 52), ZIndex = 5 }, row)
+		local l = Ui.text({ text = fmt(am.from or 0), type = "hero", font = "hero", colour = Theme7.accent.gold.base, Size = UDim2.fromOffset(0, 52), ZIndex = 5 }, row)
 		l.AutomaticSize = Enum.AutomaticSize.X
 		l.LayoutOrder = 2
 		amountLabel = l
@@ -170,7 +166,7 @@ local function buildCard(spec: PopupSpec)
 	if spec.body then
 		local bodySize = Theme.type("body", Ui.form(), Ui.scale())
 		local bodyH = NotifyStack.textHeight(#spec.body, w - pad * 2, bodySize)
-		table.insert(staged, line(spec.body, "body", Theme.colours.text, bodyH))
+		table.insert(staged, line(spec.body, "body", Theme7.colours.ink, bodyH))
 	end
 	for _, r in spec.rows or {} do
 		local row = Ui.make("Frame", { Name = "Row", BackgroundTransparency = 1, Size = UDim2.new(1, -pad * 2, 0, 30), Position = UDim2.fromOffset(pad, y), ZIndex = 5 }, face)
@@ -181,7 +177,7 @@ local function buildCard(spec: PopupSpec)
 			ic.ZIndex = 5
 			x = 34
 		end
-		Ui.text({ text = r.text, type = "body", colour = Theme.colours.text, align = Enum.TextXAlignment.Left, scaled = true, Size = UDim2.new(1, -x, 1, 0), Position = UDim2.fromOffset(x, 0), ZIndex = 5 }, row)
+		Ui.text({ text = r.text, type = "body", ink = true, align = Enum.TextXAlignment.Left, scaled = true, Size = UDim2.new(1, -x, 1, 0), Position = UDim2.fromOffset(x, 0), ZIndex = 5 }, row)
 		y += 34
 		table.insert(staged, row)
 	end
@@ -192,13 +188,14 @@ local function buildCard(spec: PopupSpec)
 		table.insert(buttons, { def = spec.secondary, primary = false })
 	end
 	table.insert(buttons, { def = spec.button or {}, primary = true })
-	local bw = (w - pad * 2 - (#buttons - 1) * 10) / #buttons
+	-- buttons always fit inside the card (QA ui7 M5: the OK button ran off the right edge)
+	local bw = math.floor((w - pad * 2 - (#buttons - 1) * 10) / #buttons)
 	local primaryFace: GuiObject? = nil
 	for i, b in buttons do
 		local def = b.def
 		local btn = Ui.button({
-			label = def.text or Copy.notify.ok, variant = def.variant or (if b.primary then "good" else "button"),
-			width = bw, height = btnH, Position = UDim2.fromOffset(pad + (i - 1) * (bw + 10), y), ZIndex = 6,
+			label = def.text or Copy.notify.ok, variant = def.variant or (if b.primary then "green" else "paper"),
+			width = bw, height = btnH, minSize = math.min(48, bw), Position = UDim2.fromOffset(pad + (i - 1) * (bw + 10), y), ZIndex = 6,
 			onClick = function()
 				local c = card
 				if not c or c.closing then

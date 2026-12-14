@@ -279,28 +279,8 @@ local function bindFuseTab(content: Instance)
 	local tab2 = tabs and tabs:FindFirstChild("Tab2")
 	if tab2 and tab2:IsA("GuiObject") and tab2:GetAttribute("PetsLock") ~= true then
 		tab2:SetAttribute("PetsLock", true)
-		-- The compact padlock sits at the tab's right edge with a light scrim, so "Fuse" stays readable beside it
-		-- (QA pass 4, B10: centred, it covered the label). It is re-placed whenever Locks rebuilds the overlay.
-		local function place(overlay: Instance)
-			if overlay.Name ~= "LockOverlay" or not overlay:IsA("GuiObject") then
-				return
-			end
-			(overlay :: any).BackgroundTransparency = 0.7
-			local icon = overlay:FindFirstChild("Padlock")
-			if icon and icon:IsA("GuiObject") then
-				icon.AnchorPoint = Vector2.new(1, 0.5)
-				icon.Position = UDim2.new(1, -10, 0.5, 0)
-				icon:SetAttribute("RestPosition", icon.Position)
-			end
-		end
-		tab2.ChildAdded:Connect(function(child: Instance)
-			task.defer(place, child)
-		end)
+		-- Locks greys the tab and puts its small padlock on the corner, clear of the word "Fuse" (QA ui7 B4)
 		Locks.bind(tab2, "Fusion", { compact = true, name = PetsCopy.fuse.title })
-		local existing = tab2:FindFirstChild("LockOverlay")
-		if existing then
-			place(existing)
-		end
 	end
 end
 

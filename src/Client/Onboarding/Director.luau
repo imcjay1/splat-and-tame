@@ -28,6 +28,7 @@ local Notify = require(UI:WaitForChild("Notify"))
 local Theme = require(UI:WaitForChild("Theme"))
 
 local Coach = require(script.Parent.Coach)
+local Present = require(UI:WaitForChild("Present"))
 local Copy = require(script.Parent.OnboardingCopy)
 local GuidePath = require(script.Parent.GuidePath)
 local HudPointer = require(script.Parent.HudPointer)
@@ -557,7 +558,9 @@ function Director.start()
 		while true do
 			task.wait(0.2)
 			if released and not cur.done and cur.step > 0 then
-				local busy = cinematicPlaying()
+				-- QA ui7 M7: the tip and the edge arrow stayed up during the gate moment and cards. A centre moment is
+				-- anything the presentation queue is showing, not only a tame reveal.
+				local busy = cinematicPlaying() or Present.isBusy()
 				Coach.setHidden(busy or panelOpen())
 				GuidePath.setHidden(busy)
 				if hintNow and not busy and Model.shouldNudge(os.clock() - lastProgress, HINT_IDLE) then

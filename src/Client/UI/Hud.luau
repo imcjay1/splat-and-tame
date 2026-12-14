@@ -41,9 +41,20 @@ local Net = Deps.Net
 local Config = Deps.Config
 
 type Rect = Layout.Rect
-type Block = { group: any, inner: any, pad: number, base: UDim2, order: number }
+type Block = { group: any, inner: any, pad: number, base: UDim2, order: number, off: boolean? } -- off: retired, never shown
 
 local els: any = {}
+-- the coin plate while it rides in a phone panel header (Hud.setPlateSpot)
+local plateSpot: { x: number, y: number, scale: number }? = nil
+local plateHome: Instance? = nil
+local plateGui: ScreenGui? = nil
+local plateRoot: Frame? = nil
+local plateScale: UIScale? = nil
+
+local function plateTarget(spot: { x: number, y: number, scale: number }): UDim2
+	local inner = els.coinsBlock.inner.Position
+	return UDim2.fromOffset(spot.x - inner.X.Offset * spot.scale, spot.y - inner.Y.Offset * spot.scale)
+end
 local blocks: { Block } = {}
 local layoutInfo: Layout.Info
 local hudRects: Layout.Hud
@@ -112,10 +123,15 @@ local function newBlock(name: string, root: Instance, pad: number, order: number
 	return blk
 end
 
+-- The pad (room for punches and shadows inside the CanvasGroup) is clamped at each screen edge, so no block's bounds
+-- ever run past the screen (QA ui7 B5: the utility row and the stage strip measured 17 and 13 pt off screen).
+local viewW7, viewH7 = 1e9, 1e9
 local function setBlock(blk: Block, r: Rect)
-	blk.base = UDim2.fromOffset(r.x - blk.pad, r.y - blk.pad)
+	local b, pl, pt = Layout.blockBounds(r, blk.pad, viewW7, viewH7)
+	blk.base = UDim2.fromOffset(b.x, b.y)
 	blk.group.Position = blk.base
-	blk.group.Size = UDim2.fromOffset(r.w + blk.pad * 2, r.h + blk.pad * 2)
+	blk.group.Size = UDim2.fromOffset(b.w, b.h)
+	blk.inner.Position = UDim2.fromOffset(pl, pt)
 	blk.inner.Size = UDim2.fromOffset(r.w, r.h)
 end
 
@@ -378,10 +394,14 @@ end
 ------------------------------------------------------------------------ layout
 function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	layoutInfo, hudRects = info, rects
+	viewW7, viewH7 = info.viewW, info.viewH
 	local z = Layout.hudSizes(info)
 
 	-- coins: the pill at the block origin, the sub-pill hanging below it
 	setBlock(els.coinsBlock, rects.coins)
+	if plateSpot then
+		els.coinsBlock.group.Position = plateTarget(plateSpot) -- a resize while the plate sits in a panel header
+	end
 	centre(els.pill, 0, 0, rects.pill.w, rects.pill.h)
 	-- the coin overlaps the plate's left end, a little bigger than the plate is tall (mock ui7_mock_hud_*)
 	local coinSize = math.floor(rects.pill.h * 1.25)
@@ -391,8 +411,11 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 		els.coinGlow.Size = UDim2.fromOffset(coinSize * 1.7, coinSize * 1.7)
 	end
 	els.amount.Position = UDim2.new(0, math.floor(coinSize * 0.75), 0.5, 0)
-	els.amount.Size = UDim2.new(0, math.max(40, rects.income.x - rects.coins.x - math.floor(coinSize * 0.75) - 6), 1, -6)
-	setLabelCap(els.amount, Theme7.type("hero", info.form, info.scale))
+	els.amount.Size = UDim2.new(0, math.max(40, rects.income.x - rects.coins.x - math.floor(coinSize * 0.75) - 6), 1, 0)
+	-- QA ui7 B3: the hero face needs its full line height; cap the size to the plate and let fitLine shrink a long
+	-- count ("18.5K", "2.8B" from Format.coins) to the width, never truncate it
+	els.amount.TextTruncate = Enum.TextTruncate.None
+	setLabelCap(els.amount, math.min(Theme7.type("hero", info.form, info.scale), rects.pill.h - 6))
 	centre(els.incomeHolder, rects.income.x - rects.coins.x, rects.income.y - rects.coins.y, rects.income.w, rects.income.h)
 	setLabelCap(els.income, if info.form == "phone" then (if info.landscape then 14 else 15) else 16)
 
@@ -412,6 +435,9 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 
 	-- chips
 	setBlock(els.flockBlock, rects.flock)
+	-- pass 7: the flock and pen chips are retired (QA ui7 M2: a "Pen 2/18" fragment poked into the top bar)
+	els.flockBlock.off, els.penBlock.off = true, true
+	els.flockBlock.group.Visible, els.penBlock.group.Visible = false, false
 	centre(els.flockHolder, 0, 0, rects.flock.w, rects.flock.h)
 	setLabelCap(els.flockText, if info.form == "phone" then 15 else 16)
 	setBlock(els.penBlock, rects.pen)
@@ -443,6 +469,7 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 		setBlock(els.buffBlock, buffRect)
 	end
 	els.buffBlock.group.Visible = buffRect ~= nil
+	els.buffBlock.off = buffRect == nil
 	BuffChip.applyLayout(buffRect)
 
 	-- the stat tree's XP bar (StatTree/XpBar mounted into this block): clear of the thumbstick and the fire zone
@@ -647,21 +674,27 @@ local entrancePlayed = false
 ------------------------------------------------------------------------ hide and show
 -- Fades every HUD block out (cinematics) or back in staggered 40 ms: coins, goal, chips, side buttons. The paint
 -- meter simply stays hidden while the HUD is hidden. Side buttons also slide 24 px to the left.
--- Pass 7 (brand book 8): while a centre moment plays, only the coin plate stays (its coins may fly to it).
+-- Pass 7 (brand book 8 and 11): while a centre moment plays or a panel is open, only the coin plate stays. Reasons
+-- stack ("present", "panel"); the HUD comes back when none is left. Every block is put back at its base position:
+-- a slide or entrance cut short here used to leave the rail 20 px off the left edge (QA ui7 B5).
+local coinsOnly: { [string]: boolean } = {}
 local centreBusy = false
-function Hud.setCentreBusy(on: boolean)
+local function applyCoinsOnly()
+	local on = next(coinsOnly) ~= nil
 	if centreBusy == on or not els.coinsBlock then
 		centreBusy = on
 		return
 	end
 	centreBusy = on
 	if hudHidden then
-		return -- a cinematic or panel already has everything down; setHidden(false) restores what is allowed
+		return -- a cinematic already has everything down; setHidden(false) restores what is allowed
 	end
 	for _, blk in blocks do
-		if blk ~= els.meterBlock and blk ~= els.coinsBlock then
+		if blk ~= els.meterBlock and blk ~= els.coinsBlock and not blk.off then
 			local g = blk.group
 			Motion.cancelAll(g)
+			Motion.scaleOf(g).Scale = 1
+			g.Position = blk.base
 			if on then
 				Motion.tween(g, Motion.dur.fast, "exit", { GroupTransparency = 1 }):onDone(function()
 					if centreBusy then
@@ -676,6 +709,68 @@ function Hud.setCentreBusy(on: boolean)
 	end
 end
 
+-- Phones (coordinator, 14 Dec): while a panel is open the coin plate moves into the panel's header slab, left of the
+-- close button (Layout.plateInHeader gives the spot), so the panel keeps its full height. The plate's block is
+-- lifted into its own gui above the panels (DisplayOrder 21, same insets and scale as the HUD) for the trip and
+-- tweened there and back. nil sends it home.
+
+local function ensurePlateGui(): Frame
+	if not plateGui then
+		local g = Ui.make("ScreenGui", {
+			Name = "SplatCoinsTop", ResetOnSpawn = false, IgnoreGuiInset = false, ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets,
+			DisplayOrder = 21, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, -- above the panels (20), under the popups (22)
+		}, Players.LocalPlayer:WaitForChild("PlayerGui"))
+		plateGui = g
+		plateRoot = Ui.make("Frame", { Name = "Root", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Active = false }, g)
+		plateScale = Ui.make("UIScale", { Scale = 1 }, plateRoot)
+	end
+	local s = if layoutInfo then layoutInfo.scale else 1
+	;(plateScale :: UIScale).Scale = s
+	;(plateRoot :: Frame).Size = UDim2.fromScale(1 / s, 1 / s)
+	return plateRoot :: Frame
+end
+
+function Hud.setPlateSpot(spot: { x: number, y: number, scale: number }?)
+	local blk = els.coinsBlock
+	if not blk then
+		return
+	end
+	local g = blk.group
+	local sc = Motion.scaleOf(g)
+	if spot then
+		if not plateHome then
+			plateHome = g.Parent
+			g.Parent = ensurePlateGui()
+		end
+		plateSpot = spot
+		Motion.cancelAll(g)
+		Motion.cancelAll(sc)
+		Motion.tween(g, Motion.dur.base, "decel", { Position = plateTarget(spot) })
+		Motion.tween(sc, Motion.dur.base, "decel", { Scale = spot.scale })
+	elseif plateHome then
+		plateSpot = nil
+		local home = plateHome
+		Motion.cancelAll(g)
+		Motion.cancelAll(sc)
+		Motion.tween(sc, Motion.dur.base, "decel", { Scale = 1 })
+		Motion.tween(g, Motion.dur.base, "decel", { Position = blk.base }):onDone(function()
+			if plateSpot == nil and plateHome == home then
+				plateHome = nil
+				g.Parent = home
+			end
+		end)
+	end
+end
+
+function Hud.setCoinsOnly(reason: string, on: boolean)
+	coinsOnly[reason] = if on then true else nil
+	applyCoinsOnly()
+end
+
+function Hud.setCentreBusy(on: boolean)
+	Hud.setCoinsOnly("present", on)
+end
+
 function Hud.setHidden(hidden: boolean, instant: boolean?)
 	if not els.coinsBlock then
 		return
@@ -686,7 +781,7 @@ function Hud.setHidden(hidden: boolean, instant: boolean?)
 		return
 	end
 	for _, blk in blocks do
-		if blk ~= els.meterBlock then
+		if blk ~= els.meterBlock and not blk.off then
 			local g = blk.group
 			local isSide = blk == els.sideBlock
 			local away = UDim2.new(blk.base.X.Scale, blk.base.X.Offset - 24, blk.base.Y.Scale, blk.base.Y.Offset)
@@ -718,9 +813,9 @@ function Hud.setHidden(hidden: boolean, instant: boolean?)
 			else
 				g.Visible = true
 				local delay = (blk.order - 1) * 0.04
+				g.Position = blk.base -- whatever motion was cut short, start from the block's own place
 				if instant then
 					g.GroupTransparency = 0
-					g.Position = blk.base
 				else
 					if isSide then
 						g.Position = away
@@ -748,7 +843,7 @@ function Hud.playEntrance()
 	local E = Curves.hudEntrance
 	local reduced = Motion.isReduced()
 	for _, blk in blocks do
-		if blk ~= els.meterBlock and blk.group.Visible then
+		if blk ~= els.meterBlock and blk.group.Visible and not blk.off then
 			local g = blk.group
 			local delay = (blk.order - 1) * E.step
 			g.GroupTransparency = 1

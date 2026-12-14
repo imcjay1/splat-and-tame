@@ -11,7 +11,12 @@ local GateMoment = {}
 
 export type Unlock = { featureId: string, title: string, body: string?, iconKey: string?, accent: string?, button: string?, onShowMe: (() -> ())?, onClose: (() -> ())? }
 export type Beat = { kind: string, unlock: Unlock?, rest: { Unlock }? }
-export type Tile = { kind: string, unlock: Unlock?, more: number? }
+export type Tile = { kind: string, unlock: Unlock?, more: number?, text: string? }
+
+-- How long the gate card collects the unlocks its gate raised before it may leave the stage beat (QA ui7 B2: the
+-- server's FeatureUnlocked events land a few frames after StageUnlocked; some arrive just before it).
+GateMoment.COLLECT_BEFORE = 1.5 -- unlocks this many seconds before the gate opened still belong to it
+GateMoment.COLLECT_AFTER = 1.2 -- and this long after
 
 -- The beats for a gate that unlocked `unlocks` (in arrival order).
 function GateMoment.beats(cfg: any, unlocks: { Unlock }): { Beat }
@@ -57,10 +62,14 @@ end
 
 -- The stage beat's reward tiles: the coin tile first (when there is a reward), then one per unlock; at most
 -- `maxTiles`, the last turning into "+N more" when there are more.
-function GateMoment.tiles(coins: number?, unlocks: { Unlock }, maxTiles: number): { Tile }
+-- `lines` are the stage's other rewards as text (a pet slot, a pod): they fill the row when there are no coins, so
+-- the row is never empty (QA ui7 B2, gate 3).
+function GateMoment.tiles(coins: number?, unlocks: { Unlock }, maxTiles: number, lines: { string }?): { Tile }
 	local out: { Tile } = {}
 	if coins and coins > 0 then
 		table.insert(out, { kind = "coins" })
+	elseif lines and lines[1] then
+		table.insert(out, { kind = "line", text = lines[1] })
 	end
 	local room = maxTiles - #out
 	for i, u in unlocks do

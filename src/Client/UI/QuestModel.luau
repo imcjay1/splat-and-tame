@@ -24,8 +24,10 @@ export type View = {
 }
 
 -- Icon (Assets key) per quest kind; a few defs have their own.
+-- ui7 3D icon keys wherever the set has one that fits (QA ui7 M4). "flock" below is still the old flat bird: the
+-- ui7/icons2 branch is making the missing art, so nothing is substituted for it here.
 QuestModel.kindIcons = {
-	Tame = "paint", Chest = "chest_daily", EquipPet = "heart", EarnCoins = "coin_stack", VisitStage = "island", PetLevel = "star", Alpha = "star",
+	Tame = "stat_paint", Chest = "chest", EquipPet = "pets", EarnCoins = "coin", VisitStage = "island", PetLevel = "stat_petpower", Alpha = "star",
 } :: { [string]: string }
 QuestModel.defIcons = { NewSpecies = "index", JoinFlock = "flock", TameRare = "star", TameEpic = "star" } :: { [string]: string }
 
@@ -151,6 +153,8 @@ end
 -- All rects are design px inside the card face.
 export type Rect = { x: number, y: number, w: number, h: number }
 export type CardRects = { h: number, tile: Rect, title: Rect, bar: Rect, reward: Rect }
+QuestModel.REWARD_GAP = 20 -- clear space between the bar or Claim button and the reward chip
+
 function QuestModel.cardRects(contentW: number, form: string?, minTouch: number?): CardRects
 	local phone = form == nil or form == "phone"
 	local pad = if phone then 8 else 12
@@ -159,9 +163,11 @@ function QuestModel.cardRects(contentW: number, form: string?, minTouch: number?
 	local titleH = if phone then 22 else 26
 	local h = pad * 2 + titleH + 4 + actionH
 	local tile = h - pad * 2
-	local rewardW = math.clamp(math.floor(contentW * 0.22), 96, 170)
+	-- QA ui7 M3: the reward chip was too narrow for "216 coins + Luck" and the Claim button ran into it. The chip is
+	-- wider, and the title and action column stops a clear REWARD_GAP short of it.
+	local rewardW = math.clamp(math.floor(contentW * 0.28), 112, 220)
 	local x = pad + tile + pad
-	local midW = math.max(60, contentW - x - pad - rewardW - pad)
+	local midW = math.max(60, contentW - x - pad - rewardW - QuestModel.REWARD_GAP)
 	return {
 		h = h,
 		tile = { x = pad, y = pad, w = tile, h = tile },
