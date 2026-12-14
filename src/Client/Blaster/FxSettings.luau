@@ -18,8 +18,32 @@ function FxSettings.low(): boolean
 	return StateView.lowEffects()
 end
 
+-- UI's Motion (optional: the blaster runs without the UI folder in some test places). Motion.isReduced is the one
+-- switch the Settings toggle and the device flag both drive (ui9/devices); pass 9 asks every feel effect to follow it.
+local motion: any = nil
+local function uiReduced(): boolean
+	if motion == nil then
+		motion = false
+		local ui = script.Parent.Parent:FindFirstChild("UI")
+		local mod = ui and ui:FindFirstChild("Motion")
+		if mod and mod:IsA("ModuleScript") then
+			local ok, m = pcall(require, mod)
+			if ok and type(m) == "table" and type(m.isReduced) == "function" then
+				motion = m
+			end
+		end
+	end
+	if motion then
+		local ok, v = pcall(motion.isReduced)
+		return ok and v == true
+	end
+	return false
+end
+
+-- Reduced motion: the saved setting, UI Motion's switch or Roblox's own flag. Turns off the crit hit-stop, the FOV
+-- punch, the camera bounce (the shake), the hit wobble and flinch, the tame spin and the stamp slam.
 function FxSettings.reduced(): boolean
-	if StateView.reducedMotion() then
+	if StateView.reducedMotion() or uiReduced() then
 		return true
 	end
 	local ok, v = pcall(function()

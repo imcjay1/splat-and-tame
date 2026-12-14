@@ -590,6 +590,9 @@ function Schema.validateFeel9(combat: any, err: (string, ...any) -> ())
 	if not (num(cb.maxStep) and cb.maxStep >= 2 and cb.maxStep <= 10 and cb.maxStep == math.floor(cb.maxStep)) then
 		err("Combat.combo.maxStep: a whole number 2 to 10")
 	end
+	if cb.chainCap ~= nil and not (num(cb.chainCap) and cb.chainCap >= (cb.maxStep or 10)) then
+		err("Combat.combo.chainCap: at least maxStep")
+	end
 	if not (num(cb.bonusIncomeSecondsPerStep) and cb.bonusIncomeSecondsPerStep > 0) then
 		err("Combat.combo.bonusIncomeSecondsPerStep: > 0")
 	end

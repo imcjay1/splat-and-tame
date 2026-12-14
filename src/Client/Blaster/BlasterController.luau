@@ -785,15 +785,22 @@ local function onTameResult(result: any)
 		return
 	end
 	local cin = tryCinematics()
-	-- pass 9: the first tame of a species gets the NEW SPECIES stamp, after any reveal cinematic
-	if result.isNewToIndex == true then
+	-- pass 9: a team tame gets the TEAM TAME stamp and the first tame of a species the NEW SPECIES stamp, after any
+	-- reveal cinematic (they queue one behind the other)
+	local team = if type(result.teamUserIds) == "table" and #result.teamUserIds > 0 then result.teamUserIds else nil
+	if result.isNewToIndex == true or team then
 		task.spawn(function()
 			local waited = 0
 			task.wait(0.15)
 			while cin and type(cin.isPlaying) == "function" and cin.isPlaying() and waited < 15 do
 				waited += task.wait(0.25)
 			end
-			TameMoment.newSpecies()
+			if team then
+				TameMoment.teamTame(team)
+			end
+			if result.isNewToIndex == true then
+				TameMoment.newSpecies()
+			end
 		end)
 	end
 	if cin and type(cin.play) == "function" then
