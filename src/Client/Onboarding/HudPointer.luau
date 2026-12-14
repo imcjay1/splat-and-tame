@@ -5,14 +5,15 @@
 
 local UI = script.Parent.Parent:WaitForChild("UI")
 local Motion = require(UI:WaitForChild("Motion"))
-local Ui: any = require(UI:WaitForChild("UiKit"))
+local Theme7 = require(UI:WaitForChild("Theme7"))
 
 local Layers = require(script.Parent.Layers)
+local Paint = require(script.Parent.Paint)
 local Targets = require(script.Parent.Targets)
 
 local HudPointer = {}
 
-local GOLD = 0xFFC93C
+local T = Theme7
 local PAD = 6
 local ARROW = 46
 
@@ -22,19 +23,23 @@ local view: View? = nil
 local getRect: (() -> Targets.Rect?)? = nil
 local token = 0
 
+-- The brand pointer (ui7_mock_locked_*): a white ring with an ink outline round the button, a white ping that grows
+-- and fades, and a bouncing gold voxel arrow beside it pointing in.
 local function build(): View
 	local root = Layers.pointer()
-	local ring = Ui.make("Frame", { Name = "Ring", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Active = false, Visible = false }, root)
-	Ui.corner(ring, 18)
-	Ui.stroke(ring, 4, GOLD, 0)
-	local ping = Ui.make("Frame", { Name = "Ping", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), Active = false }, ring)
-	Ui.corner(ping, 20)
-	local pingStroke = Ui.stroke(ping, 3, 0xFFFFFF, 0.2)
-	local arrowHolder = Ui.make("Frame", { Name = "Pointer", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(ARROW, ARROW), Active = false, Visible = false }, root)
-	local bob = Ui.make("Frame", { Name = "Bob", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Active = false }, arrowHolder)
-	local icon = Ui.icon("arrowDown", ARROW, GOLD, bob)
-	icon.AnchorPoint = Vector2.new(0.5, 0.5)
-	icon.Position = UDim2.fromScale(0.5, 0.5)
+	local ring = Paint.make("Frame", { Name = "Ring", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Active = false, Visible = false }, root) :: Frame
+	Paint.corner(ring, T.radius.card + PAD)
+	-- ink outside, white inside: two strokes on two frames (one stroke per element)
+	Paint.stroke(ring, T.outline.thick + 4, T.colours.ink)
+	local inner = Paint.make("Frame", { Name = "White", BackgroundTransparency = 1, Size = UDim2.new(1, -4, 1, -4), Position = UDim2.fromOffset(2, 2), Active = false }, ring)
+	Paint.corner(inner, T.radius.card + PAD - 2)
+	Paint.stroke(inner, T.outline.thick, T.colours.white)
+	local ping = Paint.make("Frame", { Name = "Ping", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), Active = false }, ring) :: Frame
+	Paint.corner(ping, T.radius.card + PAD + 2)
+	local pingStroke = Paint.stroke(ping, T.outline.normal, T.colours.white, 0.2)
+	local arrowHolder = Paint.make("Frame", { Name = "Pointer", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(ARROW, ARROW), Active = false, Visible = false }, root) :: Frame
+	local bob = Paint.make("Frame", { Name = "Bob", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Active = false }, arrowHolder) :: Frame
+	Paint.arrow(bob, ARROW, 3)
 	return { ring = ring, ping = ping, pingStroke = pingStroke, arrowHolder = arrowHolder, bob = bob, side = nil, loops = {} }
 end
 
