@@ -502,4 +502,102 @@ t.test("the client modules name only things that exist: icons, copy keys, remote
 	t.ok(string.find(client, 'Panels.register%("achievements"') ~= nil and string.find(client, 'Panels.register%("profile"') ~= nil)
 	t.ok(string.find(client, "PromptUi.style") ~= nil, "the player card prompt uses the game's prompt style")
 end)
+------------------------------------------------------------------------ board faces (boards2)
+local FACES = { { 12, 9 }, { 11, 6.5 }, { 16, 9 }, { 10, 9 }, { 14, 10.5 } } -- studs wide, high
+
+local function inside(a: any, b: any, pad: number): boolean
+	return a.x >= b.x + pad and a.y >= b.y + pad and a.x + a.w <= b.x + b.w - pad and a.y + a.h <= b.y + b.h - pad
+end
+
+local function apart(a: any, b: any): boolean
+	return a.x + a.w <= b.x or b.x + b.w <= a.x or a.y + a.h <= b.y or b.y + b.h <= a.y
+end
+
+t.test("board faces: a fixed pixel canvas, big enough to read from 20 to 30 studs", function()
+	t.eq(A.boardRows, 10, "three podium rows and rows 4 to 10")
+	for _, face in FACES do
+		local pps = Board.pixelsPerStud(face[2])
+		local w, h = math.floor(face[1] * pps), math.floor(face[2] * pps)
+		local name = face[1] .. " x " .. face[2]
+		t.ok(h >= 800 and h <= 1000, name .. ": canvas " .. h .. " px high")
+		local L = Board.layout(w, h, A.boardRows)
+		local canvas = { x = 0, y = 0, w = w, h = h }
+		t.eq(#L.podium, 3); t.eq(#L.small, 7)
+		-- sizes in studs: the podium name is at least 0.55 studs of text on a 9 stud board, the value more
+		local big = L.podium[1]
+		t.ok(big.nameSize / h >= 0.06 and big.scoreSize / h >= 0.08, name .. ": podium text")
+		t.ok(L.small[1].textSize / h >= 0.04, name .. ": small rows " .. L.small[1].textSize)
+		t.ok(big.nameSize >= 1.4 * L.small[1].textSize, name .. ": the podium is clearly larger")
+		t.ok(L.titleSize / h >= 0.085 and L.emptyTitleSize / h >= 0.1, name .. ": header and empty headline")
+		for _, size in { L.titleSize, L.emptyTitleSize, big.scoreSize, big.nameSize } do
+			t.ok(size <= 100, name .. ": Roblox caps TextSize at 100")
+		end
+		-- the old board's podium text was about 4.4% of the height; this is about twice that with a value
+		-- at 8.6%, and three rows take 45% of the face
+		t.ok(inside(L.icon, L.header, 4) and inside(L.title, L.header, 4) and inside(L.note, L.header, 4), name .. ": header")
+		t.ok(apart(L.icon, L.title) and apart(L.title, L.note), name .. ": header parts apart")
+		local prev: any = L.header
+		for i, r in L.podium do
+			t.ok(inside(r.rect, canvas, L.border), name .. ": podium " .. i)
+			t.ok(r.rect.y >= prev.y + prev.h + 8, name .. ": podium " .. i .. " clear of the row above")
+			for key, part in { medal = r.medal, avatar = r.avatar, name = r.name, nameAlone = r.nameAlone, tag = r.tag, score = r.score } :: { [string]: any } do
+				t.ok(inside(part, r.rect, 4), name .. ": podium " .. key)
+			end
+			t.ok(apart(r.medal, r.avatar) and apart(r.avatar, r.name) and apart(r.name, r.score) and apart(r.tag, r.score) and apart(r.name, r.tag), name .. ": podium parts apart")
+			t.ok(r.avatar.x - (r.medal.x + r.medal.w) >= 8 and r.name.x - (r.avatar.x + r.avatar.w) >= 8 and r.score.x - (r.name.x + r.name.w) >= 8, name .. ": 8 px between podium parts")
+			t.ok(r.name.h >= r.nameSize and r.tag.h >= r.tagSize and r.score.h >= r.scoreSize, name .. ": text boxes fit their text")
+			t.ok(r.name.w >= 4 * r.nameSize, name .. ": room for a name")
+			prev = r.rect
+		end
+		for i, r in L.small do
+			t.ok(inside(r.rect, L.smallArea, 0) and inside(r.rect, canvas, L.border), name .. ": row " .. (i + 3))
+			t.ok(r.rect.y >= prev.y + prev.h + 6 or r.rect.x > L.small[1].rect.x, name .. ": rows clear the podium")
+			t.ok(apart(r.rank, r.name) and apart(r.name, r.score), name)
+			t.ok(r.rect.h >= r.textSize and r.name.w >= 4 * r.textSize, name .. ": small row fits its text")
+			for j = 1, i - 1 do
+				t.ok(apart(r.rect, L.small[j].rect), name .. ": rows " .. (i + 3) .. " and " .. (j + 3))
+			end
+		end
+		t.ok(L.small[5].rect.x > L.small[1].rect.x and L.small[5].rect.y == L.small[1].rect.y, name .. ": two columns")
+		t.ok(L.footer.y >= L.smallArea.y + L.smallArea.h + 8 and inside(L.footer, canvas, L.border), name .. ": footer")
+		t.ok(L.pill.h <= L.footer.h and L.pill.h >= L.pillSize, name .. ": pill")
+		-- the empty state fills the body
+		t.ok(inside(L.body, canvas, L.border) and L.body.y >= L.header.h + 8, name)
+		t.ok(inside(L.emptyIcon, L.body, 0) and inside(L.emptyTitle, L.body, 0) and inside(L.emptyLine, L.body, 0), name .. ": empty state inside")
+		t.ok(apart(L.emptyIcon, L.emptyTitle) and apart(L.emptyTitle, L.emptyLine), name)
+		t.ok(L.emptyIcon.h / h >= 0.25, name .. ": a big icon, not a grey line")
+		-- the page marks fit the footer
+		for active = 1, 3 do
+			local marks = Board.dots(3, active, L.footer.w, L.dot, L.dotGap, L.pill.w)
+			t.ok(marks[1].x >= 0 and marks[3].x + marks[3].w <= L.footer.w, name .. ": marks inside")
+			t.eq(marks[active].w, L.pill.w); t.eq(marks[active].on, true)
+			t.ok(marks[2].x - (marks[1].x + marks[1].w) >= 8, name .. ": marks apart")
+		end
+	end
+	t.eq(Board.pixelsPerStud(0), 150); t.eq(Board.pixelsPerStud(100), 30)
+end)
+
+t.test("board faces: words, colours and icons for every board, and Studio stays on This server", function()
+	for _, board in A.boards do
+		local look = Board.LOOK[board.id]
+		t.ok(look ~= nil and (Icons7 :: any).ids[look.icon] ~= nil, board.id .. " has a colour and an icon")
+		t.ok(#Board.TEXT.emptyLine[board.id] > 0 and #Board.TEXT.emptyLine[board.id] <= 40, board.id)
+		t.ok(#Board.TEXT.hint[board.id] > 0 and #Board.TEXT.hint[board.id] <= 40, board.id)
+		t.ok(not string.find(Board.TEXT.emptyLine[board.id] .. Board.TEXT.hint[board.id], "[\128-\255]"))
+		local shown = Board.pagesShown(board.pages, true)
+		t.eq(#shown, 1); t.eq(shown[1], "Server", "no DataStore: the live server page only")
+		t.eq(Board.pagesShown(board.pages, false), board.pages)
+	end
+	t.eq(Board.TEXT.emptyTitle, "Be the first!")
+	t.eq(Board.TEXT.emptyLine.TotalTames, "Tame creatures to claim the top spot")
+	t.eq(Board.TEXT.pages.Week, "Weekly")
+	t.eq(#Board.pagesShown({ "AllTime" }, true), 1, "a board with no server page keeps what it has")
+	for _, r in Rarities :: any do
+		t.ok(Board.ON_DARK[r.id] ~= nil, r.id .. " has an on-dark title colour")
+	end
+	local src = require("@lune/fs").readFile("src/Server/Social/HubBoards.luau")
+	t.ok(string.find(src, "SurfaceGuiSizingMode.PixelsPerStud", 1, true) ~= nil)
+	t.ok(string.find(src, "UITextSizeConstraint", 1, true) ~= nil, "text has a fixed size, it only shrinks to fit")
+end)
+
 return t.finish()
