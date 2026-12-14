@@ -5,7 +5,7 @@ local Combat = require("../src/Shared/Config/Combat")
 local Rarities = require("../src/Shared/Config/Rarities")
 local Islands = require("../src/Shared/Config/Islands")
 local Upgrades = require("../src/Shared/Config/Upgrades")
-local Sounds = require("../src/Client/UI/Sounds")
+local Sounds = require("./lib/sounds") -- pass 9: UI.Sounds is built from Config.Sounds
 local Remotes = require("../src/Shared/Contracts/Remotes")
 
 local TIER_FIELDS = { "alertSeconds", "strafeSpeedMul", "dodgeChance", "dodgeCooldown", "reaction", "dashSpeed", "dashSeconds",

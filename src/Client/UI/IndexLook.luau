@@ -101,18 +101,20 @@ function IndexLook.header(w: number, form: string?, hasGoal: boolean, pips: numb
 	local h, pad = pick(H.h, form), pick(H.pad, form)
 	local nameH, barH, chipH = pick(H.name, form), pick(H.bar, form), pick(H.chip, form)
 	local cap = math.floor(w * IndexLook.MAX_SHARE)
-	local gap = 12
+	-- 8 px between the drawn edges of the next chip (2 px outline) and the goal, which can be the gold Claim button
+	-- (3 px outline): the boxes sit 8 + 2 + 3 apart (owner's rule: nothing touches, no exclusions)
+	local gap = 13
 	-- the right cluster: next chip then goal, each a share of what is left after the left column's minimum
 	local nextW = math.min(math.floor(w * 0.22), 200)
 	local goalW = if hasGoal then math.min(math.floor(w * 0.24), 220) else 0
 	local rightW = nextW + (if hasGoal then gap + goalW else 0)
 	local leftW = math.min(cap, w - 2 * pad - rightW - 24)
-	local top = math.floor((h - (nameH + 6 + barH)) / 2)
+	local top = math.floor((h - (nameH + IndexLook.STAMP.rowGap + barH)) / 2)
 	local cy = math.floor((h - chipH) / 2)
 	local goalX = w - pad - goalW
 	local nextX = if hasGoal then goalX - gap - nextW else w - pad - nextW
 	local name = { x = pad, y = top, w = leftW, h = nameH }
-	local bar = { x = pad, y = top + nameH + 6, w = math.min(leftW, IndexLook.BAR_MAX), h = barH }
+	local bar = { x = pad, y = top + nameH + IndexLook.STAMP.rowGap, w = math.min(leftW, IndexLook.BAR_MAX), h = barH }
 	local stamp: StampRects? = nil
 	local n = if type(pips) == "number" then math.floor(pips) else 0
 	if n > 0 then
