@@ -32,6 +32,8 @@ PetsCopy.ui7 = {
 	eggsOpen = "Open pods",
 	-- the one-page panel (14 Dec 2026)
 	getMore = "Get more pets",
+	sortTitle = "Sort by",
+	showTitle = "Show",
 	slotHint = "Pick a pet, then tap Equip",
 	slotLocked = "Reach {stage} to open this slot",
 }
