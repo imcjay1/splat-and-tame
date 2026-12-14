@@ -414,6 +414,13 @@ function Panels.current(): string?
 	return openName
 end
 
+-- Whether the open panel wants the coin plate in its header on phones. A panel that seats its own plate there
+-- (Skills: skill points) says `coinPlate = false`, and the HUD takes the coin plate away while it is open.
+function Panels.wantsCoinPlate(): boolean
+	local mod = if openName then modules[openName] else nil
+	return mod == nil or mod.coinPlate ~= false
+end
+
 -- Bottom edge of the open window's header and tab bands in design px (toasts stay below it), or nil while closed.
 function Panels.bandsBottom(): number?
 	if openName == nil or layoutInfo == nil then

@@ -57,7 +57,9 @@ export type Screen7 = {
 	detail: Rect,
 }
 TreeModel.screen7Config = {
-	railW = 62, railGap = 4, railTile = 48, resetH = 40, -- brand book: a 62 px rail of 48 px or taller tiles
+	-- The brand book drew a 62 px rail, which cut "Companion" short (QA N10): the rail is as wide as the longest
+	-- branch name at the smallest readable text (TreeModel.railWidth), never under railW.
+	railW = 62, railGap = 4, railTile = 48, resetH = 40, railText = 12, railPad = 3,
 	detail = { phone = { 168, 206 }, wide = { 200, 256 } }, -- the card gives way before the board does
 	stackBelow = 520, -- narrower than this and the card cannot sit beside the board
 	stackTabs = 52, stackDetail = { 150, 190 },
@@ -112,6 +114,18 @@ function TreeModel.tabRow7(names: { string }, available: number, tabsH: number, 
 	return out
 end
 
+-- Width of the phone rail: room for the longest name on one line at railText px, with the same generous glyph
+-- width the tab row uses.
+function TreeModel.railWidth(names: { string }?): number
+	local cfg = TreeModel.screen7Config
+	local longest = 0
+	for _, name in names or {} do
+		longest = math.max(longest, #name)
+	end
+	local need = math.ceil(longest * cfg.railText * TreeModel.tabRow7Config.glyph) + 2 * cfg.railPad + 2
+	return math.max(cfg.railW, math.ceil(need / 2) * 2)
+end
+
 function TreeModel.screen7(T7: any, w: number, h: number, form: string, branchCount: number, tabNames: { string }?): Screen7
 	local cfg = TreeModel.screen7Config
 	local node: number = pick(T7.component.treeNode.size, form)
@@ -134,15 +148,16 @@ function TreeModel.screen7(T7: any, w: number, h: number, form: string, branchCo
 		}
 	elseif form == "phone" then
 		local gap = T7.space.s
+		local railW = TreeModel.railWidth(tabNames)
 		-- four full touch tiles fill the rail; Reset is a small button in the board's lower left corner, a cell no
 		-- branch uses (tier 1 holds one skill, in the middle lane)
 		local tileH = math.floor((h - (n - 1) * cfg.railGap) / n)
 		for i = 1, n do
-			tabs[i] = { x = 0, y = (i - 1) * (tileH + cfg.railGap), w = cfg.railW, h = tileH }
+			tabs[i] = { x = 0, y = (i - 1) * (tileH + cfg.railGap), w = railW, h = tileH }
 		end
 		local boardMin = TreeModel.TIERS * (node + 8) + 16
-		local detailW = math.clamp(w - cfg.railW - 2 * gap - boardMin, cfg.detail.phone[1], cfg.detail.phone[2])
-		local boardX, boardW = cfg.railW + gap, w - cfg.railW - 2 * gap - detailW
+		local detailW = math.clamp(w - railW - 2 * gap - boardMin, cfg.detail.phone[1], cfg.detail.phone[2])
+		local boardX, boardW = railW + gap, w - railW - 2 * gap - detailW
 		local resetW = math.floor(math.min(60, boardW / TreeModel.TIERS - 12))
 		return {
 			mode = "rail", gap = gap, tabs = tabs,
