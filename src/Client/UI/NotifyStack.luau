@@ -150,6 +150,32 @@ function NotifyStack.updateSide(s: State, now: number): { SideItem }
 	return gone
 end
 
+-- Where the side notices go, in design px: the right edge, about a third of the way down, and pushed below the
+-- stage strip, the toast column and anything else passed in `avoid` that it would overlap. Pass 7: side notices,
+-- top toasts and the HUD never share space.
+function NotifyStack.sideRect(viewW: number, viewH: number, marginRight: number, phone: boolean, avoid: { { x: number, y: number, w: number, h: number } }): { x: number, y: number, w: number, h: number }
+	local cfg = NotifyStack.config
+	local w = if phone then 190 else 230
+	local h = cfg.sideMax * (cfg.sideRowH + cfg.sideGap) - cfg.sideGap
+	local x = viewW - marginRight - w
+	local y = math.floor(viewH * 0.36)
+	for _ = 1, #avoid + 1 do
+		local moved = false
+		for _, r in avoid do
+			local overlapX = x < r.x + r.w and r.x < x + w
+			local overlapY = y < r.y + r.h + 8 and r.y < y + h
+			if overlapX and overlapY then
+				y = math.ceil(r.y + r.h + 8)
+				moved = true
+			end
+		end
+		if not moved then
+			break
+		end
+	end
+	return { x = x, y = y, w = w, h = h }
+end
+
 function NotifyStack.sideY(index: number): number
 	return (index - 1) * (NotifyStack.config.sideRowH + NotifyStack.config.sideGap)
 end

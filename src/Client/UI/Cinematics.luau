@@ -33,6 +33,7 @@ local FxScreen = require(script.Parent.FxScreen)
 local Hud = require(script.Parent.Hud)
 local HudFrame = require(script.Parent.HudFrame)
 local Layout = require(script.Parent.Layout)
+local Present = require(script.Parent.Present)
 local Motion = require(script.Parent.Motion)
 local Panels = require(script.Parent.Panels)
 local RevealPolicy = require(script.Parent.RevealPolicy)
@@ -1144,6 +1145,10 @@ local function runOne(item: CinematicQueue.Item)
 end
 
 local function loop()
+	-- Pass 7: a reveal owns the centre of the screen through the presentation queue. It waits for a card that is up
+	-- (the card keeps its read time; after PresentQueue.config.holdWait it steps aside) and nothing else starts
+	-- until the last queued reveal has played.
+	Present.hold("cinematic")
 	while true do
 		local item = CinematicQueue.pop(queue)
 		if not item then
@@ -1174,6 +1179,7 @@ local function loop()
 		task.wait(CinematicStyle.gap)
 	end
 	running = false
+	Present.release("cinematic")
 end
 
 ------------------------------------------------------------------------ public API

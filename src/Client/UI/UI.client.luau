@@ -17,6 +17,9 @@ local ClientState = require(UI.ClientState)
 local Cinematics = require(UI.Cinematics)
 local CollectRule = require(UI.CollectRule)
 local Notify = require(UI.Notify)
+local Present = require(UI.Present)
+local Leaderboard = require(UI.Leaderboard)
+local LeaderboardModel = require(UI.LeaderboardModel)
 local CollectHook = require(script.Parent.PetsUi.CollectHook)
 local Copy = require(UI.Copy)
 local Deps = require(UI.Deps)
@@ -110,6 +113,15 @@ Notify.init({
 	isBusy = Cinematics.isPlaying,
 	coinsTarget = Hud.coinsTarget,
 })
+-- Pass 7: one presentation queue owns the centre of the screen (stage cards, every Notify card, island ribbons, the
+-- rebirth stack and tame reveals). Nothing new starts while a panel is open, and while anything is in the centre the
+-- top toasts are held back, so a toast never sits on a card. They show, merged, when the centre is clear.
+Present.setBlockedProbe(Panels.isOpen)
+Present.onBusyChanged(function(busy: boolean)
+	Toasts.setPaused(busy, "present")
+end)
+-- Roblox's PlayerList covered the top-right HUD column; our compact list opens on Tab under the stage strip.
+Leaderboard.init(root)
 Stands.init()
 GateSigns.init()
 -- World owns the gate prompt; its UnlockStage replies come here for the toast, celebration and sign shake.
@@ -150,7 +162,10 @@ local function applyLayout()
 	Toasts.applyLayout(rects.toasts, rects.toastRows)
 	Banners.applyLayout(info)
 	Panels.applyLayout(info)
-	Notify.applyLayout(info)
+	Notify.applyLayout(info, rects)
+	Leaderboard.applyLayout(function(rowCount: number)
+		return LeaderboardModel.place(info.viewW, info.viewH, info.margin.right, info.margin.bottom, rects.strip, rowCount)
+	end, Notify.setSideClear)
 	Offers.applyLayout(info, rects.side)
 end
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(applyLayout)

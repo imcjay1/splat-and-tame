@@ -54,11 +54,15 @@ function Layout.minTouch(scale: number): number
 end
 
 -- Screen-px insets (notch, home bar) -> design-px margins, never below a small base so nothing hugs the edge.
+Layout.TOP_CLEAR = 14 -- design px between Roblox's top bar buttons and our first HUD row
+
 function Layout.margins(insets: Insets?, scale: number): Insets
 	local i = insets or { top = 0, left = 0, bottom = 0, right = 0 }
 	local base = 8
 	return {
-		top = math.max(base, math.ceil(i.top / scale) + 4),
+		-- The HUD ScreenGui already starts under Roblox's top bar (ScreenInsets = CoreUISafeInsets), but flush against
+		-- it: the goal card touched the menu and chat buttons (Cameron, 14 Dec). TOP_CLEAR keeps a visible gap.
+		top = math.max(Layout.TOP_CLEAR, math.ceil(i.top / scale) + 4),
 		left = math.max(base, math.ceil(i.left / scale) + 4),
 		bottom = math.max(base, math.ceil(i.bottom / scale) + 4),
 		right = math.max(base, math.ceil(i.right / scale) + 4),

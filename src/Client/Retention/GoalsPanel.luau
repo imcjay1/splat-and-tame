@@ -16,6 +16,7 @@ local Format = require(UI:WaitForChild("Format"))
 local Hud = require(UI:WaitForChild("Hud"))
 local Locks = require(UI:WaitForChild("Locks"))
 local Motion = require(UI:WaitForChild("Motion"))
+local Cursor = require(UI:WaitForChild("Cursor")) -- pass 7: the pointer is free and visible while this is open
 local Theme = require(UI:WaitForChild("Theme"))
 local Toasts = require(UI:WaitForChild("Toasts"))
 local Ui: any = require(UI:WaitForChild("UiKit"))
@@ -358,6 +359,7 @@ function GoalsPanel.open(tabIndex: number?)
 		return
 	end
 	isOpen = true
+	Cursor.hold("goals")
 	tab = tabIndex or tab
 	tabs.select(tab, false)
 	local sg = gui :: ScreenGui
@@ -383,6 +385,7 @@ function GoalsPanel.close()
 		return
 	end
 	isOpen = false
+	Cursor.release("goals")
 	for _, d in disconnects do
 		d()
 	end
