@@ -7,6 +7,7 @@ local Format = require(script.Parent.Parent.Format)
 local Blocks7 = require(script.Parent.Parent.Blocks7)
 local Theme7 = require(script.Parent.Parent.Theme7)
 local Kit = require(script.Parent.Kit)
+local ShopModel = require(script.Parent.Parent.ShopModel)
 
 local T = Theme7
 
@@ -29,7 +30,7 @@ return {
 		local form = api.form
 		local card = Kit.card(content, 136, nil, 1)
 		local tile = Blocks7.artTile(card, "pink", { Size = UDim2.fromOffset(110, 110), Position = UDim2.fromOffset(12, 12), ZIndex = 4 })
-		Blocks7.art(tile, "shop_egg", 100, { Position = UDim2.new(0.5, 0, 1, -2), ZIndex = 5 })
+		Blocks7.art(tile, ShopModel.eggArt(egg.id, Blocks7.Icons7), 100, { Position = UDim2.new(0.5, 0, 1, -2), ZIndex = 5 })
 		Blocks7.text(card, { text = egg.displayName, token = "heading", form = form, align = Enum.TextXAlignment.Left,
 			Size = UDim2.new(1, -150, 0, 30), Position = UDim2.fromOffset(136, 10), ZIndex = 5, fit = true })
 		Blocks7.text(card, { text = Copy.render(Copy.stage.eggBody, { egg = egg.displayName }), token = "body", form = form, colour = T.colours.inkSoft,

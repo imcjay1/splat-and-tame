@@ -397,18 +397,44 @@ local function renderPets(body: Instance, api: any, state: any, depsNow: PetsMod
 	return items
 end
 
--- The Eggs tab: pods are hatched in their own panel; this tab is the way there from Pets.
+-- The Eggs tab (QA ui7 N15): the pod shelf itself, filling the panel, the same cards as the pod shop and the shop's
+-- Eggs tab (ShopShelf): each pod on its island-coloured tile with its own art, its value line and a green coin
+-- button. The restock time sits at the free end of the tab row.
 local function renderEggs(content: Instance, api: any): { GuiObject }
-	local card = Kit.card(content, 150, "card", 1)
-	local ic = Ui.icon("egg", 64, nil, card)
-	ic.AnchorPoint = Vector2.new(0.5, 0)
-	ic.Position = UDim2.new(0.5, 0, 0, 8)
-	ic.ZIndex = 6
-	Kit.fit(card, PetsCopy.ui7.eggsBody, Kit.type("bodyL"), T7.colours.ink, Enum.TextXAlignment.Center, UDim2.new(1, -24, 0, 24), UDim2.fromOffset(12, 76)).ZIndex = 6
-	Kit.action(card, api, PetsCopy.ui7.eggsOpen, true, function()
-		api.open("eggs")
-	end, { variant = "pink", width = math.min(240, api.contentW - 24), height = math.max(api.minTouch, 40), size = Kit.type("button"), AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 104), ZIndex = 7 })
-	return { Kit.holder(card) }
+	local ShopModel = require(script.Parent.Parent.ShopModel) :: any
+	local ShopShelf = require(script.Parent.Parent.ShopShelf) :: any
+	local PodBuy = require(script.Parent.Parent.PodBuy) :: any
+	local podRows = PodBuy.rows(api)
+	local Blocks7 = require(script.Parent.Parent.Blocks7) :: any
+	local rows = ShopModel.capRibbons(ShopModel.eggs(podRows, Blocks7.Icons7))
+	local pods: { [number]: any } = {}
+	for i, p in podRows do
+		pods[i] = p
+	end
+	local shop = api.eggShop()
+	if api.tabsRight and shop.restockAt and shop.restockAt > 0 then
+		local Format = require(script.Parent.Parent.Format) :: any
+		local label = Ui.text({ text = "", type = "label", colour = T7.colours.inkSoft, align = Enum.TextXAlignment.Right, Size = UDim2.fromScale(1, 1), ZIndex = 6 }, api.tabsRight)
+		local function tick()
+			label.Text = Copy.render((Copy.ui7shop :: any).caption.Eggs, { time = Format.clock(math.max(0, shop.restockAt - os.time())) })
+		end
+		tick()
+		task.spawn(function()
+			while label.Parent do
+				task.wait(1)
+				if label.Parent then
+					tick()
+				end
+			end
+		end)
+	end
+	local wellH = math.max(220, (api.contentH or 300) - 16)
+	local well = ShopShelf.render(content, api, rows, { pods = pods, key = "petsEggs", wellH = wellH, order = 1 })
+	if #rows == 0 then
+		Ui.text({ text = (Copy.ui7shop :: any).eggsEmpty, type = "bodyL", colour = T7.colours.inkSoft, wrapped = true,
+			Size = UDim2.new(1, -32, 1, 0), Position = UDim2.fromOffset(16, 0), ZIndex = 3 }, well)
+	end
+	return { well }
 end
 
 -- The HUD badge starts with the UI (Panels/init requires this module at start). Panels is required lazily: it is

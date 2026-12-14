@@ -81,7 +81,7 @@ local function rowsFor(api: any, tab: string): ({ ShopModel.Row }, { [number]: a
 	local pods: { [number]: any } = {}
 	if tab == "Eggs" then
 		local podRows = PodBuy.rows(api)
-		local rows = ShopModel.eggs(podRows)
+		local rows = ShopModel.eggs(podRows, Blocks7.Icons7)
 		for i, p in podRows do
 			pods[i] = p
 		end

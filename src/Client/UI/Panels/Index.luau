@@ -15,6 +15,8 @@ local Ui: any = require(script.Parent.Parent.UiKit)
 local C = Theme.colours :: any
 local T7 = require(script.Parent.Parent.Theme7)
 local PetCard = require(script.Parent.Parent.PetsUi.PetCard)
+local Silhouette = require(script.Parent.Parent.Silhouette)
+local Icons7: any = (require(script.Parent.Parent.Blocks7) :: any).Icons7 -- QA ui7 m4: an icon per island tab
 local seen: { [string]: boolean } = {} -- ids the player has looked at this session
 local loadedAt = os.time() - 5
 
@@ -183,6 +185,17 @@ local function buildCell(grid: Instance, api: any, e: PanelModels.IndexEntry, i:
 	if e.found and rank >= 5 and api.firstRender then
 		Motion.shine(b.face, { once = true })
 	end
+	if not e.found then
+		-- the real creature as a dark silhouette on the grey lock tile, not a "?" (QA ui7 N23: locked is a promise)
+		local def = api.config.CreatureById[e.id]
+		local sil = Silhouette.draw(b.face, api.config.Icons, def, {
+			Size = UDim2.fromScale(0.82, 0.72), Position = UDim2.fromScale(0.5, 0.06), AnchorPoint = Vector2.new(0.5, 0), ZIndex = 5,
+		})
+		local q = b.face:FindFirstChild("Unknown")
+		if sil and q and q:IsA("GuiObject") then
+			q.Visible = false
+		end
+	end
 	return holder
 end
 
@@ -296,7 +309,7 @@ return {
 		local tabs = PanelModels.indexTabs(groupsFor(api), Copy.panels.indexTabRares)
 		local out: { any } = {}
 		for _, t in tabs do
-			table.insert(out, { label = t.label, icon = if t.id == "Special" then "star" else "island", accent = if T7.island[t.id] then "island:" .. t.id else "gold" })
+			table.insert(out, { label = t.label, icon = if t.id == "Special" then "star" else Icons7.key("island", t.id, "island"), accent = if T7.island[t.id] then "island:" .. t.id else "gold" })
 		end
 		return out
 	end,

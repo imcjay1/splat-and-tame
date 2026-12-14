@@ -90,15 +90,32 @@ function ShopModel.products(products: { any }, passes: { [string]: boolean }?, k
 	return out
 end
 
+-- The ui7 art key for a hub pod or stage egg (manifest "egg": a pod per hub pod, an egg per island and stage tier),
+-- else the generic shop egg. `icons` is Icons7 (passed in so this stays pure).
+function ShopModel.eggArt(eggId: string?, icons: any?): string
+	if icons and eggId then
+		return icons.key("egg", eggId, "shop_egg")
+	end
+	return "shop_egg"
+end
+
+-- The ui7 icon key for an island tab (manifest "island": one per island, Home and Hub share the hub), else "island".
+function ShopModel.islandIcon(islandId: string?, icons: any?): string
+	if icons and islandId then
+		return icons.key("island", islandId, "island")
+	end
+	return "island"
+end
+
 -- Eggs rows from PanelModels.podRows output (the pod shop's own maths: price, stock, lock and value).
-function ShopModel.eggs(pods: { any }): { Row }
+function ShopModel.eggs(pods: { any }, icons: any?): { Row }
 	local out: { Row } = {}
 	for _, p in pods do
 		local state = if p.locked then "locked" elseif p.soldOut then "soldOut" elseif not p.canAfford then "poor" else "buy"
 		table.insert(out, {
 			id = p.eggId or ("slot" .. tostring(p.slot)), kind = "Egg", name = p.name, blurb = p.valueText or p.islandName or "",
 			price = p.price, currency = "Coins", robloxId = 0, slot = p.slot, state = state,
-			ribbon = if p.best then "best" else nil, tile = ShopModel.EGG_TILE, art = "shop_egg", stock = p.stock, island = p.islandName,
+			ribbon = if p.best then "best" else nil, tile = ShopModel.EGG_TILE, art = ShopModel.eggArt(p.eggId, icons), stock = p.stock, island = p.islandName,
 			islandId = p.poolIsland,
 		})
 	end

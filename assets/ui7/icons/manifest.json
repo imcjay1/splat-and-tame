@@ -1,9 +1,9 @@
 {
- "note": "Our own generated art (Runway, 14 Dec 2026), 512 x 512 RGBA, palette-quantised. Asset ids are filled by the orchestrator after upload. Pass 2 (14 Dec 2026): 32 more icons from sheets G, H, I; same 512 px canvas, 6% padding, palette-quantised.",
+ "note": "Our own generated art (Runway, 14 Dec 2026), 512 x 512 RGBA, palette-quantised. Asset ids are filled by the orchestrator after upload. Pass 2 (14 Dec 2026): 32 more icons from sheets G, H, I; same 512 px canvas, 6% padding, palette-quantised. Pass 3 (14 Dec 2026): 26 more from sheets J, K (a distinct egg per island and stage tier, a pod per hub pod, an icon per island); same canvas and quantising.",
  "style": "chunky voxel-pixel 3D toy, soft bevels, matte clay plastic, top-left light, dark outline, three-quarter view; sheet A (HUD) is the style reference for every later sheet",
  "runway": {
   "model": "nano-banana-3",
-  "generations": 9,
+  "generations": 11,
   "sheets": {
    "A": "HUD and system, 4x4, 2K",
    "B": "stats and branches, 4x4, 2K",
@@ -13,7 +13,9 @@
    "F": "replacements (quick trigger, rapid fire) plus skill point and alert, 2x2, 1K",
    "G": "pass 2: quests, toasts and HUD (tame, flock, alpha, rare, pet_level, rush, weekly, leaderboard, pen_full, gate, upgrade, info, warning, level_up, medal, chest_open), 4x4, 2K, transparent, style reference = 16 pass-1 icons",
    "H": "pass 2: system (crown, fuse, unlock, streak, arrow_right, plus, lightning, music, skip, robux, heart, collect), 4x4, 2K, transparent",
-   "I": "pass 2 replacements: flock, shiny, golden, sparkle, sound (sheet H versions too pale or small at 48 px), 3x2, 2K, transparent"
+   "I": "pass 2 replacements: flock, shiny, golden, sparkle, sound (sheet H versions too pale or small at 48 px), 3x2, 2K, transparent",
+   "J": "pass 3: stage eggs, 4x4, 2K, transparent, rows = Meadow, Candy, Crystal, Storm; columns = tier 1 plain, 2 banded, 3 gem-studded, 4 crowned in a golden nest; style reference = 8 pass-1 icons",
+   "K": "pass 3: hub pods (meadow, candy, crystal, storm, prism, each on its own paint splat) and island icons (hub, meadow, candy, crystal, storm), 4x3, 2K, transparent"
   }
  },
  "icons": {
@@ -444,6 +446,110 @@
   "weekly": {
    "file": "weekly.png",
    "assetId": "rbxassetid://120769238750076"
+  },
+  "egg_candy_1": {
+   "file": "egg_candy_1.png",
+   "assetId": "rbxassetid://139974534162205"
+  },
+  "egg_candy_2": {
+   "file": "egg_candy_2.png",
+   "assetId": "rbxassetid://85866834905678"
+  },
+  "egg_candy_3": {
+   "file": "egg_candy_3.png",
+   "assetId": "rbxassetid://101274291429465"
+  },
+  "egg_candy_4": {
+   "file": "egg_candy_4.png",
+   "assetId": "rbxassetid://120813319070639"
+  },
+  "egg_crystal_1": {
+   "file": "egg_crystal_1.png",
+   "assetId": "rbxassetid://86160002077151"
+  },
+  "egg_crystal_2": {
+   "file": "egg_crystal_2.png",
+   "assetId": "rbxassetid://81664905208199"
+  },
+  "egg_crystal_3": {
+   "file": "egg_crystal_3.png",
+   "assetId": "rbxassetid://89527630227285"
+  },
+  "egg_crystal_4": {
+   "file": "egg_crystal_4.png",
+   "assetId": "rbxassetid://124269014717786"
+  },
+  "egg_meadow_1": {
+   "file": "egg_meadow_1.png",
+   "assetId": "rbxassetid://134988999047602"
+  },
+  "egg_meadow_2": {
+   "file": "egg_meadow_2.png",
+   "assetId": "rbxassetid://117761461970866"
+  },
+  "egg_meadow_3": {
+   "file": "egg_meadow_3.png",
+   "assetId": "rbxassetid://108464945332276"
+  },
+  "egg_meadow_4": {
+   "file": "egg_meadow_4.png",
+   "assetId": "rbxassetid://132300634287689"
+  },
+  "egg_storm_1": {
+   "file": "egg_storm_1.png",
+   "assetId": "rbxassetid://91874750703752"
+  },
+  "egg_storm_2": {
+   "file": "egg_storm_2.png",
+   "assetId": "rbxassetid://87894492766132"
+  },
+  "egg_storm_3": {
+   "file": "egg_storm_3.png",
+   "assetId": "rbxassetid://130362347276919"
+  },
+  "egg_storm_4": {
+   "file": "egg_storm_4.png",
+   "assetId": "rbxassetid://89772008099893"
+  },
+  "island_candy": {
+   "file": "island_candy.png",
+   "assetId": "rbxassetid://73490188401715"
+  },
+  "island_crystal": {
+   "file": "island_crystal.png",
+   "assetId": "rbxassetid://87706831297407"
+  },
+  "island_hub": {
+   "file": "island_hub.png",
+   "assetId": "rbxassetid://77442178865622"
+  },
+  "island_meadow": {
+   "file": "island_meadow.png",
+   "assetId": "rbxassetid://110824147924861"
+  },
+  "island_storm": {
+   "file": "island_storm.png",
+   "assetId": "rbxassetid://132356715763172"
+  },
+  "pod_candy": {
+   "file": "pod_candy.png",
+   "assetId": "rbxassetid://79931828132846"
+  },
+  "pod_crystal": {
+   "file": "pod_crystal.png",
+   "assetId": "rbxassetid://133374165190378"
+  },
+  "pod_meadow": {
+   "file": "pod_meadow.png",
+   "assetId": "rbxassetid://104328805044051"
+  },
+  "pod_prism": {
+   "file": "pod_prism.png",
+   "assetId": "rbxassetid://127974130985092"
+  },
+  "pod_storm": {
+   "file": "pod_storm.png",
+   "assetId": "rbxassetid://93463936824739"
   }
  },
  "hud": {
@@ -655,5 +761,36 @@
   "Star": "star",
   "Shiny": "shiny",
   "Gold": "golden"
+ },
+ "egg": {
+  "MeadowPod": "pod_meadow",
+  "CandyPod": "pod_candy",
+  "CrystalPod": "pod_crystal",
+  "StormPod": "pod_storm",
+  "PrismPod": "pod_prism",
+  "WindmillPod": "egg_meadow_1",
+  "OrchardPod": "egg_meadow_2",
+  "BluffPod": "egg_meadow_3",
+  "CrownPod": "egg_meadow_4",
+  "GumdropPod": "egg_candy_1",
+  "JellyPod": "egg_candy_2",
+  "FizzPod": "egg_candy_3",
+  "SugarloafPod": "egg_candy_4",
+  "FrostPod": "egg_crystal_1",
+  "GlassPod": "egg_crystal_2",
+  "QuarryPod": "egg_crystal_3",
+  "CrownShardPod": "egg_crystal_4",
+  "SquallPod": "egg_storm_1",
+  "AnvilPod": "egg_storm_2",
+  "NimbusPod": "egg_storm_3",
+  "ThunderPod": "egg_storm_4"
+ },
+ "island": {
+  "Home": "island_hub",
+  "Hub": "island_hub",
+  "Meadow": "island_meadow",
+  "Candy": "island_candy",
+  "Crystal": "island_crystal",
+  "Storm": "island_storm"
  }
 }
