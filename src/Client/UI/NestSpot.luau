@@ -43,15 +43,19 @@ local function partOf(inst: Instance): BasePart?
 	return nil
 end
 
--- The pedestal is ours when it sits in our plot (Plots.Plot<PlotIndex>), or in no plot at all.
+-- The pedestal is ours by its own PlotIndex, else when it sits in our plot (Plots.Plot<PlotIndex>), else (no plot at
+-- all) it is a shared one (NestModel.spotIsMine, Lune-tested).
 local function isMine(inst: Instance): boolean
+	local attr = Deps.World.PlayerAttributes.PlotIndex
+	local idx = Players.LocalPlayer:GetAttribute(attr)
 	local plots = Workspace:FindFirstChild(Deps.World.Folders.Plots)
-	if not plots or not inst:IsDescendantOf(plots) then
-		return true
+	local inPlots = plots ~= nil and inst:IsDescendantOf(plots)
+	local mine = if plots and type(idx) == "number" then plots:FindFirstChild("Plot" .. idx) else nil
+	local own = inst:GetAttribute(attr)
+	if own == nil and inst.Parent and inst.Parent:IsA("Model") then
+		own = inst.Parent:GetAttribute(attr)
 	end
-	local idx = Players.LocalPlayer:GetAttribute(Deps.World.PlayerAttributes.PlotIndex)
-	local mine = if type(idx) == "number" then plots:FindFirstChild("Plot" .. idx) else nil
-	return mine ~= nil and inst:IsDescendantOf(mine)
+	return NestModel.spotIsMine(own, inPlots, mine ~= nil and inst:IsDescendantOf(mine), idx)
 end
 
 local function cfg(): any

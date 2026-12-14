@@ -11,6 +11,8 @@ local Ui: any = require(UI:WaitForChild("UiKit"))
 
 local Paint = {}
 
+Paint.ARROW_ICON = "guide_arrow" -- the one arrow image (Icons7)
+
 local T = Theme7
 local C = T.colours
 
@@ -129,12 +131,28 @@ function Paint.chip(parent: Instance, text: string, rampKey: string, opts: { pos
 	return { holder = holder, face = face, ramp = T.accent[rampKey] or T.ramp("paper") }
 end
 
--- The voxel arrow (HUD pointer, world guide, edge arrow): a gold arrow with an ink outline sitting on its darker gold
--- edge, so it reads as a little toy block. Points down in its own frame; rotate the returned holder to aim it.
--- The 2D gold voxel arrow (HUD pointer, edge arrow), pointing down. Owner, 15 Dec: the old one read as "a square and a
--- rectangle" (a diamond under a bar). The head is now a true triangle: the lower half of a square turned 45 degrees,
--- cut by a CanvasGroup (which clips rotated content), with its ink line along the top edge, under the shaft.
+-- The guide arrow: ONE arrow language (owner, ui9/arrow2) for the world marker (UI/WorldArrow), the HUD pointer and
+-- the screen-edge arrow. It is the ui7 icon "guide_arrow" (assets/ui7/icons: glossy gold, wide triangle head, thick
+-- shaft, ink outline), pointing down in its own frame; rotate the returned holder to aim it. Until that image loads
+-- (no uploaded id) it falls back to drawnArrow below.
 function Paint.arrow(parent: Instance, size: number, zindex: number?): Frame
+	local z = zindex or 4
+	local holder = make("Frame", { Name = "Arrow", BackgroundTransparency = 1, Size = UDim2.fromOffset(size, size), Active = false, ZIndex = z }, parent) :: Frame
+	local ic = Ui.icon(Paint.ARROW_ICON, size, nil, holder)
+	if ic:IsA("ImageLabel") then
+		ic.Name = "Image"
+		ic.Size = UDim2.fromScale(1, 1)
+		ic.ZIndex = z
+		return holder
+	end
+	ic:Destroy()
+	holder:Destroy()
+	return Paint.drawnArrow(parent, size, z)
+end
+
+-- The fallback drawn arrow (pass 9): a true triangle head (the lower half of a square turned 45 degrees, cut by a
+-- CanvasGroup, which clips rotated content) with its ink line along the top edge, under the shaft.
+function Paint.drawnArrow(parent: Instance, size: number, zindex: number?): Frame
 	local z = zindex or 4
 	local gold = T.ramp("gold")
 	local holder = make("Frame", { Name = "Arrow", BackgroundTransparency = 1, Size = UDim2.fromOffset(size, size), Active = false, ZIndex = z }, parent) :: Frame

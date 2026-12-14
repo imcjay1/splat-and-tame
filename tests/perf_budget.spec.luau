@@ -144,7 +144,6 @@ local REGISTRY: { [string]: { n: number, why: string } } = {
 	["Pets/PetController.luau"] = { n = 1, why = "pet follow, render cap 12/20/32" },
 	["Audio/SoundService.luau"] = { n = 1, why = "music duck and sound loops (pass 9: moved from UI/Audio)" },
 	["UI/Banners.luau"] = { n = 1, why = "banner queue" },
-	["UI/ChestHint.luau"] = { n = 1, why = "chest arrow bob, checks at CHECK_EVERY" },
 	["UI/Cinematics.luau"] = { n = 3, why = "aim snapshot at 10 Hz; render binds are transient (a cinematic)" },
 	["UI/Cursor.luau"] = { n = 1, why = "transient: free cursor while a panel is open" },
 	["UI/FeedbackFx.luau"] = { n = 1, why = "bounce pad check at 10 Hz" },
@@ -158,7 +157,7 @@ local REGISTRY: { [string]: { n: number, why: string } } = {
 	["UI/PetsUi/DetailCard.luau"] = { n = 1, why = "transient: pet detail card spin" },
 	["UI/Stands.luau"] = { n = 2, why = "stand focus at 6.7 Hz, affordability at 4 Hz (writes only on change)" },
 	["UI/Toasts.luau"] = { n = 1, why = "toast queue" },
-	["UI/WorldArrow.luau"] = { n = 1, why = "every 3D guide arrow (bob, turn, distance size) in one loop; GuidePath, Guide and Stands no longer bob their own" },
+	["UI/WorldArrow.luau"] = { n = 1, why = "every guide arrow billboard (pixel bob each frame, distance size at 10 Hz) in one loop; GuidePath, Guide, Stands and ChestHint no longer bob their own" },
 	["World/BounceClient.luau"] = { n = 1, why = "transient: a bounce-pad launch" },
 	["World/GliderClient.luau"] = { n = 1, why = "transient: gliding" },
 }

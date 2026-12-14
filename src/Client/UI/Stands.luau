@@ -126,7 +126,7 @@ local function buildGui(anchor: Part, standHeight: number, upgradeId: string): (
 	end
 	cost.TextScaled = true
 	refs.coin, refs.cost, refs.costRow, refs.chip = coin, cost, costRow, chip
-	-- goal marker: the 3D gold arrow over the board (UI/WorldArrow, the same as every guide), only while the goal card
+	-- goal marker: the gold guide arrow over the board (UI/WorldArrow, the same as every guide), only while the goal card
 	-- points here
 	local arrow = WorldArrow.new("Stand")
 	arrow.setAt(anchor.Position + Vector3.new(0, StandBoard.centreOffset(standHeight, true) + StandBoard.FULL.h / 2 + 0.6, 0))

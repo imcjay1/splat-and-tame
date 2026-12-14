@@ -111,9 +111,9 @@ function Guide.set(key: string, target: Instance, colour: number, hideWithin: nu
 			Segments = 1, Transparency = NumberSequence.new(look.glow), Enabled = false,
 		}, host)
 	end
-	-- owner, 15 Dec: the 3D gold arrow pointing down at the target (UI/WorldArrow), the same as the onboarding guide's;
-	-- a dim guide is smaller and fainter. WorldArrow bobs, turns and sizes it.
-	local arrow = WorldArrow.new("Guide_" .. key)
+	-- the gold guide arrow pointing down at the target (UI/WorldArrow: a billboard over the world, the same arrow as
+	-- the onboarding guide's), with a soft ring on the ground under it; a dim guide is smaller and fainter
+	local arrow = WorldArrow.new("Guide_" .. key, { ring = true })
 	arrow.setLook(look.arrowScale, look.arrowAlpha)
 	entries[key] = {
 		target = target, anchor = anchor, host = host, atts = atts, beams = beams, glows = glows, arrow = arrow,

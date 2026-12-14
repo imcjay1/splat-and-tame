@@ -160,7 +160,7 @@ Assets.UI7_KEYS = {
 	"chest", "chest_open", "clock", "close", "coin", "collect", "crown", "daily", "egg", "egg_candy_1", "egg_candy_2",
 	"egg_candy_3", "egg_candy_4", "egg_crystal_1", "egg_crystal_2", "egg_crystal_3", "egg_crystal_4", "egg_meadow_1",
 	"egg_meadow_2", "egg_meadow_3", "egg_meadow_4", "egg_storm_1", "egg_storm_2", "egg_storm_3", "egg_storm_4",
-	"flock", "fuse", "gate", "goals", "golden", "heart", "index", "info", "island", "island_candy", "island_crystal",
+	"flock", "fuse", "gate", "goals", "golden", "guide_arrow", "heart", "index", "info", "island", "island_candy", "island_crystal",
 	"island_hub", "island_meadow", "island_storm", "leaderboard", "level_up", "lightning", "lock", "map", "medal",
 	"music", "node_alphahunter", "node_alphapack", "node_bigsplat", "node_coinsense", "node_deeppockets", "node_fetch",
 	"node_firmgrip", "node_forgemaster", "node_frenzy", "node_glint", "node_goldentouch", "node_heavypaint",

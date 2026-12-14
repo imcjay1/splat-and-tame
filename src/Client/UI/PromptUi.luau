@@ -15,6 +15,7 @@
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
 
 local Audio = require(script.Parent.Audio)
 local ClientEvents = require(script.Parent.ClientEvents)
@@ -737,12 +738,23 @@ local function choose()
 	if hrp and hrp:IsA("BasePart") and not Present.isBusy() and ProximityPromptService.Enabled then
 		local cands: { PromptModel.Candidate } = {}
 		local byId: { [string]: ProximityPrompt } = {}
+		local cam = Workspace.CurrentCamera
 		for p in shown do
 			local r = reg[p]
 			local at = worldPos(p)
-			if r and at and p.Enabled and p.Parent then
+			if r and at and p.Enabled and p.Parent and p:IsDescendantOf(Workspace) then
 				local kind = lookOf(p)
-				table.insert(cands, { id = r.id, dist = (at - hrp.Position).Magnitude, max = p.MaxActivationDistance + 2, kind = kind, ready = p:GetAttribute("PromptReady") == true })
+				local onScreen: boolean? = nil
+				if cam then
+					local v, inView = cam:WorldToViewportPoint(at)
+					onScreen = inView and v.Z > 0
+				end
+				-- each prompt's OWN reach (MaxActivationDistance), measured here from the character, not the engine's
+				-- shown list alone: PromptUi.style prompts are AlwaysShow, so that list is wider than what may show
+				table.insert(cands, {
+					id = r.id, dist = (at - hrp.Position).Magnitude, max = p.MaxActivationDistance + 2, kind = kind,
+					ready = p:GetAttribute("PromptReady") == true, onScreen = onScreen,
+				})
 				byId[r.id] = p
 			end
 		end
@@ -787,16 +799,25 @@ local function start()
 		while true do
 			task.wait(0.1)
 			tick += 1
-			choose()
+			-- one error must never stop the loop: a stopped loop leaves the last card up wherever the player walks
+			local ok, err = pcall(choose)
+			if not ok then
+				warn("PromptUi: " .. tostring(err))
+			end
 			if tick % 5 == 0 then
 				local v = view
-				if v and v.refresh then
-					v.refresh()
-				elseif v and v.kind == "Gate" then
-					local sid = v.prompt:GetAttribute("StageId")
-					if type(sid) == "string" then
-						syncGatePrompt(v.prompt, sid)
+				local okR, errR = pcall(function()
+					if v and v.refresh then
+						v.refresh()
+					elseif v and v.kind == "Gate" then
+						local sid = v.prompt:GetAttribute("StageId")
+						if type(sid) == "string" then
+							syncGatePrompt(v.prompt, sid)
+						end
 					end
+				end)
+				if not okR then
+					warn("PromptUi: " .. tostring(errR))
 				end
 			end
 		end
