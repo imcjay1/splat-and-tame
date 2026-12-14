@@ -9,6 +9,7 @@ local RunService = game:GetService("RunService")
 local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
 local Format = require(script.Parent.Format)
+local Cursor = require(script.Parent.Cursor)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
 local Theme7 = require(script.Parent.Theme7)
@@ -21,7 +22,9 @@ local Deps = require(script.Parent.Deps)
 
 local Toasts = {}
 
-local ICON_GLYPH: { [string]: string } = { good = "check", bad = "close", info = "info", warn = "warning" }
+-- ui7 3D icons where the set has one (QA ui7 M4): the tick, the cross, and the alert in place of the flat warning
+-- triangle. "info" keeps its old glyph until ui7/icons2 delivers one.
+local ICON_GLYPH: { [string]: string } = { good = "check", bad = "close", info = "info", warn = "alert" }
 
 local queue = ToastQueue.new(Theme7.flow.toastRows, Theme7.flow.toastSeconds)
 local gui: ScreenGui
@@ -263,7 +266,10 @@ end
 -- `style` (ToastQueue.Style): tint, compact, group. `count` > 1 shows the row already counted up ("x3").
 function Toasts.showText(key: string, text: string, tone: string, seconds: number?, creatureId: string?, style: ToastQueue.Style?, count: number?)
 	local n = math.max(1, count or 1)
-	if panelOpen and not NoticeThrottle.isCritical(tone) then
+	-- QA ui7 M7: toasts started while a panel was open. The flag from UI.client is polled (up to 0.25 s late) and
+	-- only knows Panels; Cursor knows every modal surface (panels, the Goals panel, cards, offers) the moment it
+	-- opens. Only an action the player just took and was refused (tone "bad") still shows at once.
+	if (panelOpen or Cursor.isFree()) and not NoticeThrottle.isCritical(tone) then
 		ToastQueue.hold(panelHeld, { key = key, text = text, tone = tone, seconds = seconds, creatureId = creatureId, count = n, style = style }, 6)
 		return
 	end
@@ -401,6 +407,33 @@ function Toasts.init(_root: Instance)
 		end
 		if #gone > 0 then
 			layoutRows()
+		end
+		-- Owner's Studio capture: "Pen full" sat under the open Index. It had started before the panel opened, so
+		-- the hold at show time never saw it. A toast that is up when something modal opens is taken down and held
+		-- with the rest; it shows again, in full, once the panel or card is gone.
+		local modal = panelOpen or Cursor.isFree()
+		if modal then
+			local pulled = false
+			for i = #queue.items, 1, -1 do
+				local it = queue.items[i]
+				if not NoticeThrottle.isCritical(it.tone) then
+					table.remove(queue.items, i)
+					table.insert(panelHeld, 1, { key = it.key, text = it.text, tone = it.tone, seconds = it.seconds, count = it.count, style = it.style })
+					remove(it)
+					pulled = true
+				end
+			end
+			if pulled then
+				layoutRows()
+			end
+		end
+		-- nothing modal is up any more: the toasts held for it show now, oldest first
+		if not modal and #panelHeld > 0 then
+			local list = panelHeld
+			panelHeld = {}
+			for _, h in list do
+				Toasts.showText(h.key, h.text, h.tone, h.seconds, h.creatureId, h.style, h.count)
+			end
 		end
 		-- the row is free: the next waiting toast takes it, after a short beat so the two do not blur together
 		if #queue.items == 0 and #waiting > 0 and #gone == 0 then

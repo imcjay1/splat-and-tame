@@ -110,34 +110,61 @@ export type Shell = {
 -- px); `topInset` is the engine's own inset above our gui in design px (0 when the gui already starts under it).
 -- Phones: 90 percent wide, 82 percent tall, starting right under the top bar row so the close button can never sit
 -- on Roblox's buttons. Tablet and PC: centred.
+--
+-- The block draws BELOW its face: the panel edge, the outline and the flat shadow (Kit7.shellUnder). The window
+-- height leaves room for them on screen (they may use the bottom margin), so the bottom of a panel is never cut off on a phone (QA ui7 M2).
+--
+-- `popup` (a module with popup = true, e.g. welcome back): a compact centred card at Theme7.popupCoverage rather
+-- than a full panel, never smaller than POPUP_MIN where the screen allows.
 -- clearTop (design px in the panel's own frame): the panel's top never rises above it. UI.client passes the coin
 -- plate's bottom edge, so the plate (the one HUD piece that stays while a panel is open) is never under the header
 -- (Cameron, 14 Dec: only "18" of the count showed under the Quests header). The shell stays centred when it already
 -- clears it; otherwise it starts there and gives back height before it would run off the bottom.
-function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, margins: { top: number, bottom: number }?, clearTop: number?): Shell
+-- A phone panel has no flat shadow (the shell hides it): every pixel of height there is worth more than a shadow.
+function Kit7.shellUnder(form: string?): number
+	local block = T.edge.panel + T.component.panel.outline
+	return if form == "phone" then block else block + T.shadow.offsetY
+end
+Kit7.POPUP_MIN = { w = 380, h = 300 }
+Kit7.PHONE_LIFT = 4
+
+function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, margins: { top: number, bottom: number }?, clearTop: number?, popup: boolean?): Shell
 	local p = T.component.panel
 	local w, h = T.panelSize(form, viewW, viewH)
 	local m = margins or { top = 0, bottom = 0 }
+	local under = Kit7.shellUnder(form)
+	-- the edge and shadow are decoration, so they may sit in the bottom margin, but never off the screen
+	-- A phone may lift the window by up to PHONE_LIFT px into the top margin's slack rather than lose a grid step
+	-- of body height: at 844 x 390 the skill tree's nodes are exactly a touch target tall, with nothing to spare.
+	local lift = if form == "phone" and not popup then Kit7.PHONE_LIFT else 0
+	local maxH = viewH - (m.top - lift) - math.max(m.bottom, under)
+	if popup then
+		local c = T.popupCoverage[form] or T.popupCoverage.phone
+		w = math.min(math.max(math.floor(viewW * c.w / T.grid) * T.grid, Kit7.POPUP_MIN.w), math.floor((viewW - 32) / T.grid) * T.grid)
+		h = math.max(math.floor(viewH * c.h / T.grid) * T.grid, Kit7.POPUP_MIN.h)
+	end
 	local x = math.floor((viewW - w) / 2)
 	local y: number
 	local anchor: string
-	if form == "phone" then
+	-- never off the bottom: give height back before overlapping the bottom margin
+	if h > maxH then
+		h = math.floor(maxH / T.grid) * T.grid
+	end
+	if popup then
+		anchor = "centre"
+		y = math.max(m.top, math.floor((viewH - h - under) / 2))
+	elseif form == "phone" then
 		anchor = "top"
-		y = m.top
-		-- never off the bottom: give height back before overlapping the bottom margin
-		local maxH = viewH - m.top - m.bottom
-		if h > maxH then
-			h = math.floor(maxH / T.grid) * T.grid
-		end
+		y = math.max(m.top - lift, math.min(m.top, viewH - under - h))
 	else
 		anchor = "centre"
 		y = math.max(m.top, math.floor((viewH - h) / 2))
 	end
 	if clearTop and y < clearTop then
 		y = math.ceil(clearTop)
-		local maxH = viewH - m.bottom - y
-		if h > maxH then
-			h = math.floor(maxH / T.grid) * T.grid
+		local roomH = viewH - math.max(m.bottom, under) - y -- the block's edge stays on screen here too
+		if h > roomH then
+			h = math.floor(roomH / T.grid) * T.grid
 		end
 	end
 	local s = math.max(scale or 1, 0.01)
