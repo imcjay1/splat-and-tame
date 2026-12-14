@@ -33,6 +33,8 @@ local Config = {
 	Rebalance = require(script.Rebalance),
 	-- 14 Dec movement: walk speed, sprint, auto-run (src/Server/World/WalkSpeed, src/Client/Movement)
 	Movement = require(script.Movement),
+	-- pass 9 performance budgets (docs/perf9.md): patch batching, creature update rate by distance
+	Perf = require(script.Perf),
 }
 
 -- Lookups by id (built once)
