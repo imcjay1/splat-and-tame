@@ -53,29 +53,37 @@ HERO_FOUNTAIN = True
 PLOT_CELLS = {1: (-96, -96, (0, -1)), 2: (0, -96, (0, -1)), 3: (96, -96, (0, -1)), 4: (96, 0, (-1, 0)),
               5: (96, 96, (0, -1)), 6: (0, 96, (0, -1)), 7: (-96, 96, (0, -1)), 8: (-96, 0, (1, 0))}
 PEN_KIT = "P_PenFence_Duo_A"
+# (hub9b) every plot stands on a low terrace (H_PlotTerrace, top 3 over the lawn: three 1-stud grass steps, mown
+# stripes, a stone kerb), level with the plaza's inner lawn ring, inside a ring of low clipped hedges with gaps at the
+# middle of each side and at the corners: a garden room
+PLOT_Y = 3
 PEN_RING = 28
-PEN_Z = -4           # pen centre, local: ring z -18 to +10, gates on both z sides
-SPAWN_Z = 22
-NEST_SPOT = (10, 22)        # R9 Paint Nest: the P_NestPedestal_A beside the pad (10 studs), marker tagged PaintNest
-SHOWCASE_SPOT = (-9, 14)    # R10 showcase plinth: beside the near pen gate (12.7 studs)
+# (hub9b, Studio v137 review) the pad moved 8 studs nearer the pen and the stands out of the first view: in Studio the
+# front pair (8 studs ahead of the pad, 24 to the side) filled about 40 percent of the spawn camera. Now one pair stands
+# level with the pad at the plot's sides (59 degrees off the camera's axis: outside a 16:9 view) and the other pair
+# behind the camera, along the back edge; the Index board and rebirth shrine stand between them
+PEN_Z = -8           # pen centre, local: ring z -22 to +6, gates on both z sides
+SPAWN_Z = 14
+NEST_SPOT = (10, 14)        # R9 Paint Nest: the P_NestPedestal_A beside the pad (10 studs), marker tagged PaintNest
+SHOWCASE_SPOT = (-10, 22)   # R10 showcase plinth: behind the gift chest (12.8 studs)
 # (kit, local x, local z, local yaw, role). Local -x is the player's left looking along the view. Stands: slot 1 left
 # front, 2 left back, 3 right front, 4 right back (validate_layout stand-order), boards facing the pad lane, and out of
 # the 90-degree view ahead of the pad (stand-view)
 PLOT_LOCAL = [("P_SpawnPad_A", 0, SPAWN_Z, 0, "spawn"),
-              ("O_UpgradeStand_1_Lite", -24, 6, 90, "stand1"), ("O_UpgradeStand_2_Lite", -24, 22, 90, "stand2"),
-              ("O_UpgradeStand_3_Lite", 24, 6, 270, "stand3"), ("O_UpgradeStand_4_Lite", 24, 22, 270, "stand4"),
+              ("O_UpgradeStand_1_Lite", -24, 13, 90, "stand1"), ("O_UpgradeStand_2_Lite", -24, 29, 180, "stand2"),
+              ("O_UpgradeStand_3_Lite", 24, 13, 270, "stand3"), ("O_UpgradeStand_4_Lite", 24, 29, 180, "stand4"),
               ("P_GiftChest_A", -10, SPAWN_Z, 90, "dailyGift"),
-              ("P_RebirthShrine_A", 12, 30, 0, "rebirth"), ("P_IndexBoard_A", -12, 30, 0, "index")]
+              ("P_RebirthShrine_A", 11, 28, 0, "rebirth"), ("P_IndexBoard_A", -11, 28, 0, "index")]
 # Decoration tiers (role decor<n>): src/Server/World/PlotDecor shows tier n and below for the plot's owner
 # (Config.PlotDecor: Pen Space level or rebirths). Walk-through dressing only (no collision slabs: a hidden piece must
 # not leave an invisible wall). Tier 0 is always there.
 PLOT_DECOR = [
-    (0, "H_FlowerBed_A", -21, -26, 0),
-    (1, "H_Lantern_A", -16, 13, 0), (1, "H_Lantern_A", 16, 13, 0),
-    (1, "N_Flower_Tulip_A", -21, -15, 0), (1, "N_Flower_Tulip_A", 21, -15, 90),
-    (2, "H_Banner_A", -7, -21, 0), (2, "H_Banner_B", 7, -21, 0),
-    (2, "N_Flower_Daisy_A", -29, -6, 0), (2, "N_Flower_Daisy_A", 29, -6, 90),
-    (3, "P_PlotTrophy_A", -12, -27, 0), (3, "H_FlowerBed_B", 21, -26, 90),
+    (0, "H_FlowerBed_A", -21, -26, 0), (0, "H_FlowerBed_B", 21, -26, 90),
+    (1, "H_Lantern_A", -16, 9, 0), (1, "H_Lantern_A", 16, 9, 0),
+    (1, "H_Verge_16_A", -16.5, -8, 90), (1, "H_Verge_16_A", 16.5, -8, 90),
+    (2, "H_Banner_A", -7, -25, 0), (2, "H_Banner_B", 7, -25, 0),
+    (2, "H_FlowerBed_B", -21, -14, 0), (2, "H_FlowerBed_A", 21, -14, 90),
+    (3, "P_PlotTrophy_A", -13, -28, 0), (3, "P_PlotTrophy_A", 13, -28, 0),
 ]
 SHOP_P = (-32, 26)
 BRIDGE_MOUTH_P = (48, -144)
@@ -185,15 +193,15 @@ class Hub:
             sx, sz = (3, 16) if dx else (16, 3)
             self.slab([dx * 137.5 if dx else c, 2.5, c if dx else dz * 137.5], [sx, 5, sz], "prop", "rim hedge")
 
-    def path(self, x, z, along_x, corner=None):
+    def path(self, x, z, along_x, corner=None, y=0.0):
         """One 16-stud path tile (T_Path_Straight_B, an 8-stud stone strip, 6 tris) or a corner (corner = the two world
         directions its arms open to). Paths sit on the lawn, top half a stud up."""
         if max(abs(x), abs(z)) < 72:
             return None     # (hub5b) on or against the lawn terrace: the terrace steps are the way up
         if corner:
             yaw = yaw_two((0, -1), (1, 0), corner[0], corner[1])
-            return self.add("T_Path_Corner_B", x, 0, z, yaw, cls="path", palette=PATH_PALETTE)
-        return self.add("T_Path_Straight_B", x, 0, z, 90 if along_x else 0, cls="path", palette=PATH_PALETTE)
+            return self.add("T_Path_Corner_B", x, y, z, yaw, cls="path", palette=PATH_PALETTE)
+        return self.add("T_Path_Straight_B", x, y, z, 90 if along_x else 0, cls="path", palette=PATH_PALETTE)
 
     def plot_path(self, pid, o, R, front, m=1):
         """Stone path from the spawn pad to the plaza. Middle plots: straight on, the last tile running 8 studs onto
@@ -294,8 +302,32 @@ class Hub:
             p = w(lx, lz)
             pal = "Meadow" if k.startswith("N_") else ("Meadow_A" if k.startswith("D_") else None)
             kw = {"palette": pal} if pal else {}
-            self.add(k, p[0], 0, p[2], (yaw + lyaw) % 360, cls="S", plot=P, role=f"decor{tier}" if tier else None,
+            self.add(k, p[0], PLOT_Y, p[2], (yaw + lyaw) % 360, cls="S", plot=P, role=f"decor{tier}" if tier else None,
                      **kw)
+
+    def plot_room(self, P, cx, cz, yaw, R, o):
+        """(hub9b) The plot's terrace and hedge ring. Middle plots (2, 4, 6, 8) touch the plaza's lawn terrace: their
+        H_PlotTerrace_B runs flush to it on the plaza side (top +3 to +3, no step); corner plots get steps all round
+        (A). Collision: one box per step level (the steps' tops at +1, +2, +3). Hedges: H_PlotHedge_24 either side of a
+        6-stud gap in the middle of the sides and the far side, H_PlotHedge_12 at the back corners (the Index board and
+        the rebirth shrine fill the back between them), corners open; one box each."""
+        mid = (cx == 0) != (cz == 0)
+        k = "H_PlotTerrace_B" if mid else "H_PlotTerrace_A"
+        tyaw = yaw_for((0, -1), (int(-np.sign(cx)), int(-np.sign(cz)))) if mid else 0
+        self.add(k, cx, -4, cz, tyaw, cls="ground", plot=P, note="plot terrace, top +3")
+        Rt = rot(tyaw)
+        for h, top in ((36, 1), (34, 2), (32, 3)):
+            z0 = -36 if mid else -h
+            c = Rt @ np.array([0, top / 2, (z0 + h) / 2]) + o
+            self.slab(c, np.abs(Rt) @ np.array([2 * h, top, h - z0]), "ground", f"{P} terrace step {top}")
+        Y = PLOT_Y
+        for kit, lx, lz, lyaw, ln in (("H_PlotHedge_24_A", -31, 15, 90, 24), ("H_PlotHedge_24_A", -31, -15, 90, 24),
+                                      ("H_PlotHedge_24_A", 31, 15, 90, 24), ("H_PlotHedge_24_A", 31, -15, 90, 24),
+                                      ("H_PlotHedge_24_A", -17, -31, 0, 24), ("H_PlotHedge_24_A", 17, -31, 0, 24)):
+            c = R @ np.array([lx, 0, lz], float) + o
+            self.add(kit, c[0], Y, c[2], (yaw + lyaw) % 360, cls="S", plot=P, note="plot hedge")
+            sz = np.abs(R @ rot(lyaw)) @ np.array([ln, 2.5, 1.5])
+            self.slab([c[0], Y + 1.25, c[2]], sz, "prop", f"{P} hedge")
 
     def waypost(self, x, z, upper, lower, dir_upper, same_way=False, y=0.0):
         """H_WayPost at (x, z): the upper board points along dir_upper (a world axis); the lower one the opposite way
@@ -341,9 +373,9 @@ class Hub:
             to_b = np.array(BRIDGE_MOUTH_P, float) - q[[0, 2]]
             if pid in (1, 2, 3):
                 # north plots: the promenade to the bridge one way, the plaza (back past the pad) the other
-                self.waypost(q[0], q[2], "Bridge", "Plaza", axis(to_b) if pid != 2 else (1, 0))
+                self.waypost(q[0], q[2], "Bridge", "Plaza", axis(to_b) if pid != 2 else (1, 0), y=PLOT_Y)
             else:
-                self.waypost(q[0], q[2], "Bridge", "Shop", tuple(view), same_way=True)
+                self.waypost(q[0], q[2], "Bridge", "Shop", tuple(view), same_way=True, y=PLOT_Y)
         self.waypost(57, -70, "Bridge", "Plaza", (0, -1))
         self.waypost(57, -128, "Bridge", "Plots", (0, -1), same_way=False)
         for sx in (-1, 1):
@@ -354,7 +386,9 @@ class Hub:
         there: markers tagged LeaderboardMount), Kaizen banners and lanterns on the terrace corners and along the
         bridge lane, flower beds round the plaza."""
         mounts = []
-        for n, (x, board) in enumerate(((-38, "TopIncome"), (-20, "TotalTames"), (22, "Rebirths"))):
+        # (hub9b) a tighter row (x -30 to 30, plus the group board at 30): seen from the fountain it spans 72 degrees, so
+        # the HUD rails at the screen edges no longer cover its ends
+        for n, (x, board) in enumerate(((-30, "TopIncome"), (-13, "TotalTames"), (13, "Rebirths"))):
             pc = self.add("H_BoardMount_A", x, TERRACE, 58, 0, cls="M", role="boardMount")
             self.slab([x, TERRACE + 0.5, 58], [16, 1, 3], "prop", "board mount plinth")
             for sx in (-7, 7):
@@ -366,18 +400,26 @@ class Hub:
                            "attributes": {"MountId": f"South{n + 1}", "FaceYaw": 0, "Board": board,
                                           "Note": "board faces -Z (north, the plaza); 12 x 10 studs"}})
         # Kaizen banners: the plaza's south corners and either side of the bridge lane's foot
-        for x, z, k in ((-54, 52, "H_Banner_A"), (54, 44, "H_Banner_B"), (-30, 58, "H_Banner_B"), (12, 58, "H_Banner_A"),
+        for x, z, k in ((-54, 52, "H_Banner_A"), (54, 44, "H_Banner_B"),
                         (40, -68, "H_Banner_A"), (56, -80, "H_Banner_B")):
             y = TERRACE if max(abs(x), abs(z)) < 64 else 0
             self.add(k, x, y, z, 0, cls="S", role="banner")
             self.slab([x, y + 7, z], [1.2, 14, 1.2], "prop", "banner pole")
-        # lanterns along the bridge lane and the north promenade
-        for x, z in ((41, -96), (55, -112), (41, -128), (24, -129), (-24, -129), (-72, -129), (72, -129)):
+        # lanterns along the bridge lane and the north promenade (hub9b: the promenade's on its rim side, clear of the
+        # plot terraces' steps)
+        for x, z in ((41, -96), (57, -100), (57, -124), (24, -141), (-24, -141), (-72, -141), (72, -141)):
             self.add("H_Lantern_A", x, 0, z, 0, cls="S", role="lantern")
             self.slab([x, 5, z], [1.2, 10, 1.2], "prop", "lantern post")
-        # flower beds on the terrace ring (top +3) between the paths
-        for x, z, v in ((-56, -24, "A"), (-56, 24, "B"), (56, -30, "B"), (56, 20, "A"), (-24, -56, "B"),
-                        (24, -56, "A"), (-8, 56, "A")):
+        # (hub9b) the plaza's edge: a ring of lanterns on the lawn terrace round the dais (clear of the portal passages,
+        # the plot entrances on the axes and the board row), planters framing the middle plots' entrances, two beds
+        ring = [(x, -52) for x in (-40, -30, 30, 40)] + [(x, 52) for x in (-44, 44)]
+        ring += [(sx * 52, z) for sx in (-1, 1) for z in (-40, -28, 20, 36)]
+        for x, z in ring:
+            self.add("H_Lantern_A", x, TERRACE, z, 0, cls="S", role="lantern", note="plaza lantern ring")
+            self.slab([x, TERRACE + 5, z], [1.2, 10, 1.2], "prop", "lantern post")
+        for x, z, yw in ((-56, 10, 90), (-56, -10, 90), (56, 10, 90), (56, -10, 90), (-10, -56, 0), (10, -56, 0)):
+            self.box_for(self.add("D_Planter_B", x, TERRACE, z, yw, cls="S", palette="Meadow_A"), 0.9, "plaza planter")
+        for x, z, v in ((-24, -56, "B"), (24, -56, "A")):
             self.add(f"H_FlowerBed_{v}", x, TERRACE, z, (x * 7 + z) % 4 * 90, cls="S", note="terrace flower bed")
         return mounts
 
@@ -386,13 +428,26 @@ class Hub:
         side gaps and behind the plots, a picnic corner by the west house."""
         self.add("H_Pond_A", 120, 0, 44, 0, cls="M", note="pond")
         self.slab([120, 0.5, 44], [11, 1, 11], "prop", "pond rim")
-        self.box_for(self.add("D_Bench_B", 108, 0, 56, 90, cls="S", palette="Meadow_A"), 0.8, "pond bench")
-        for k, x, z in (("N_Tree_Puff_M_A", -120, 40), ("N_Tree_Puff_M_B", 132, -40), ("N_Tree_Puff_S_A", -118, -42),
-                        ("N_Tree_Puff_S_C", 136, 24), ("N_Tree_Puff_M_A", -60, -120), ("N_Tree_Puff_S_A", 64, 136)):
+        self.box_for(self.add("D_Bench_B", 110, 0, 51, 0, cls="S", palette="Meadow_A"), 0.8, "pond bench")
+        # (hub9b) height landmarks: one big tree in the west gap (where a cottage stood) and a lookout tower by the
+        # Puff Bridge lane
+        self.add("N_Tree_Puff_L_A", -122, 0, 48, 0, cls="L", palette="Meadow", role="landmark", note="big tree")
+        self.slab([-122, 5, 48], [3, 10, 3], "prop", "big tree trunk")
+        self.add("H_Lookout_A", 40, 0, -112, 0, cls="L", role="landmark", note="lookout tower")
+        self.slab([40, 1.5, -112], [7, 3, 7], "prop", "lookout base")
+        for sx in (-1, 1):
+            for sz in (-1, 1):
+                self.slab([40 + sx * 2.5, 9, -112 + sz * 2.5], [1, 12, 1], "prop", "lookout leg")
+        # flower verges along both sides of the bridge lane
+        for z in (-72, -88, -104, -120):
+            for x in (42.75, 53.25):
+                self.add("H_Verge_16_A", x, 0, z, 90, cls="S", note="lane verge")
+        for k, x, z in (("N_Tree_Puff_M_B", 132, -40), ("N_Tree_Puff_S_A", -118, -42),
+                        ("N_Tree_Puff_S_C", 138, 24), ("N_Tree_Puff_S_A", 64, 138)):
             self.add(k, x, 0, z, (x + z) % 4 * 90, cls="L", palette="Meadow")
             self.slab([x, 4, z], [2, 8, 2], "prop", "tree trunk")
-        for k, x, z in (("N_Bush_M_A", -108, 58), ("N_Bush_M_B", 108, -58), ("N_Bush_S_A", 76, 40),
-                        ("N_Bush_S_B", -76, -58)):
+        for k, x, z in (("N_Bush_M_A", -104, 52), ("N_Bush_M_B", 108, -52), ("N_Bush_S_A", 76, 42),
+                        ("N_Bush_S_B", -76, -50)):
             self.add(k, x, 0, z, (x * 3 + z) % 4 * 90, cls="S", palette="Meadow")
         for x, z, v in ((-72, -46, "A"), (72, -44, "B"), (-112, -138, "A"), (112, -138, "B")):
             self.add(f"H_FlowerBed_{v}", x, 0, z, 0, cls="S", note="lawn flower bed")
@@ -408,7 +463,7 @@ class Hub:
                 ("H_FusionForge_A", "FusionForge", "fusionForge", 50, 54, 0, "FusionForge", [12, 8, 10]),
                 # (hub9) the Kaizen Games group board (R4 group perk) at the east end of the south terrace's board row,
                 # facing the plaza; src/Client/World/GroupBoard adds its ProximityPrompt (PromptKind "GroupBoard")
-                ("H_GroupBoard_A", "GroupBoard", "groupBoard", 37, 58, 0, "GroupBoard", [10, 8, 8])):
+                ("H_GroupBoard_A", "GroupBoard", "groupBoard", 30, 58, 0, "GroupBoard", [10, 8, 8])):
             y = PY if name == "SkillShrine" else TERRACE      # shrine on the plaza, forge on the lawn terrace by the pens
             pc = self.add(k, x, y, z, yaw, cls="L", role=role)
             self.box_for(pc, 0.85, name)
@@ -637,7 +692,7 @@ class Hub:
             for k, lx, lz, lyaw, role in PLOT_LOCAL:
                 p = w(lx, lz)
                 extra = {"palette": STAND_PALETTE} if role.startswith("stand") else {}
-                pc = self.add(k, p[0], 0, p[2], (lyaw + yaw) % 360, cls="M", plot=P, role=role, **extra)
+                pc = self.add(k, p[0], PLOT_Y, p[2], (lyaw + yaw) % 360, cls="M", plot=P, role=role, **extra)
                 if role != "spawn":
                     self.box_for(pc, 0.8, f"{P} {role}")
                 if role.startswith("stand"):
@@ -652,39 +707,41 @@ class Hub:
             info["spawn"]["yaw"] = spawn_yaw(info["spawn"]["p"], view, w(0, PEN_Z))
             # pen fence: the two-gate ring; the open gate toward the pad, the lintel gate (plot sign) along the view
             pen_c = w(0, PEN_Z)
-            self.add(PEN_KIT, pen_c[0], 0, pen_c[2], yaw, cls="M", plot=P, role="penFence")
+            self.add(PEN_KIT, pen_c[0], PLOT_Y, pen_c[2], yaw, cls="M", plot=P, role="penFence")
             h = PEN_RING / 2
             for sx, sz, sw, sd in ((-(h + 4) / 2, h - 0.5, h - 4, 1), ((h + 4) / 2, h - 0.5, h - 4, 1),
                                    (-(h + 4) / 2, -h + 0.5, h - 4, 1), ((h + 4) / 2, -h + 0.5, h - 4, 1),
                                    (-h + 0.5, 0, 1, PEN_RING), (h - 0.5, 0, 1, PEN_RING)):
-                c = R @ np.array([sx, 2.5, PEN_Z + sz]) + o
+                c = R @ np.array([sx, PLOT_Y + 2.5, PEN_Z + sz]) + o
                 self.slab(c, np.abs(R) @ np.array([sw, 5, sd]), "prop", f"{P} pen fence")
-            info["pen"] = {"p": [round(pen_c[0]), 0, round(pen_c[2])], "size": [22, 1, 22],
+            info["pen"] = {"p": [round(pen_c[0]), PLOT_Y, round(pen_c[2])], "size": [22, 1, 22],
                            "note": "Pen part: the fenced lawn (pen floor top at y 0); gates toward the pad and the far side"}
-            ss = w(10, 12)
-            info["startSpawnZone"] = {"p": [round(ss[0]), 3, round(ss[2])], "size": [12, 6, 6], "yaw": 0,
+            ss = w(17, 8)
+            info["startSpawnZone"] = {"p": [round(ss[0]), PLOT_Y + 3, round(ss[2])], "size": [12, 6, 6], "yaw": 0,
                                       "note": "beside the pen gate, 13 studs from the spawn pad, axis-aligned"}
             # the path out of the far gate to the plot edge (and on to the plaza or the north promenade)
             pp = w(0, -24)
-            self.path(pp[0], pp[2], along_x=abs(view[0]) > 0)
+            # (hub9b) H_PlotPath: the T_Path tiles' open ends showed as slits at the raised terrace's edge
+            self.add("H_PlotPath_A", pp[0], PLOT_Y, pp[2], yaw, cls="path", plot=P)
             self.plot_decor(P, w, yaw)
+            self.plot_room(P, cx, cz, yaw, R, o)
             # onboarding targets and the reserved spots (OnboardingTarget, GuideKey, PlotIndex; PlotNestSpot and
             # PlotShowcaseSpot for the R9 Paint Nest and R10 showcase builders: an invisible part on the ground)
             fr = next((st for st in stands if st.get("upgradeId") == "FireRate"), None)
             nest, show = w(*NEST_SPOT), w(*SHOWCASE_SPOT)
             # the Paint Nest pedestal (R9) beside the pad
-            self.box_for(self.add("P_NestPedestal_A", nest[0], 0, nest[2], yaw, cls="S", plot=P, role="nest"), 0.85,
+            self.box_for(self.add("P_NestPedestal_A", nest[0], PLOT_Y, nest[2], yaw, cls="S", plot=P, role="nest"), 0.85,
                          f"{P} nest pedestal")
             info["markers"] = [mk for mk in (
-                {"name": "Guide_StandFireRate", "p": [fr["p"][0], 3, fr["p"][2]], "size": [4, 6, 4],
+                {"name": "Guide_StandFireRate", "p": [fr["p"][0], PLOT_Y + 3, fr["p"][2]], "size": [4, 6, 4],
                  "tags": ["OnboardingTarget"], "attributes": {"GuideKey": "Stand:FireRate", "PlotIndex": pid}}
                 if fr else None,
-                {"name": "Guide_Pen", "p": [info["pen"]["p"][0], 3, info["pen"]["p"][2]], "size": [6, 6, 6],
+                {"name": "Guide_Pen", "p": [info["pen"]["p"][0], PLOT_Y + 3, info["pen"]["p"][2]], "size": [6, 6, 6],
                  "tags": ["OnboardingTarget"], "attributes": {"GuideKey": "Pen", "PlotIndex": pid}},
                 # the Paint Nest pedestal's top: tag PaintNest is what ui9/nest's NestSpot looks for in each plot
-                {"name": "NestSpot", "p": [nest[0], 3, nest[2]], "size": [3, 0.5, 3], "tags": ["PlotNestSpot", "PaintNest"],
+                {"name": "NestSpot", "p": [nest[0], PLOT_Y + 3, nest[2]], "size": [3, 0.5, 3], "tags": ["PlotNestSpot", "PaintNest"],
                  "attributes": {"PlotIndex": pid, "FaceYaw": (yaw + 180) % 360}},
-                {"name": "ShowcaseSpot", "p": [show[0], 0.5, show[2]], "size": [5, 1, 5], "tags": ["PlotShowcaseSpot"],
+                {"name": "ShowcaseSpot", "p": [show[0], PLOT_Y + 0.5, show[2]], "size": [5, 1, 5], "tags": ["PlotShowcaseSpot"],
                  "attributes": {"PlotIndex": pid, "FaceYaw": (yaw + 180) % 360}}) if mk]
             plots[P] = info
 
@@ -692,12 +749,11 @@ class Hub:
 
         # edge dressing: cottages at the outer corners (hub2: the sky pier went; it stood behind the fall barrier,
         # carried a Neon part and two meshes, and the parapet and islets now dress the south edge)
-        for k, x, z, yaw in (("H_House_A", -132, -56, 90), ("H_House_C", 132, -56, 270), ("H_House_C", -132, 52, 90)):
+        for k, x, z, yaw in (("H_House_A", -134, -48, 90), ("H_House_C", 134, -48, 270)):
             pc = self.add(k, x, 0, z, yaw, cls="L")
             self.box_for(pc, 0.8, "house")
 
         self.gardens()
-        self.rim()
         inter = self.interactables()
         self.paths9()
         self.signs9()
@@ -723,7 +779,7 @@ class Hub:
             "generator": "tools/voxel/compose/islands/hub.py",
             "notes": [
                 "Plaza: fountain (Golden Flock ring), four island portals (Meadow and Candy on the north side, Crystal west, Storm east), egg shop with four egg stands on the west, the Highest-stage leaderboard on the east.",
-                "Plots (hub9): spawn pad at the back, the two-gate P_PenFence_Duo_A pen ahead of it (walk through your creatures), four O_UpgradeStand_<n>_Lite pieces either side of the pad, gift chest and the reserved Paint Nest and showcase spots within 13 studs of the pad, rebirth shrine and Index board behind the pad, decoration tiers (role decor1..3, src/Server/World/PlotDecor). front = the view from the pad.",
+                "Plots (hub9): spawn pad at the back, the two-gate P_PenFence_Duo_A pen ahead of it (walk through your creatures), four O_UpgradeStand_<n>_Lite pieces (one pair level with the pad at the plot sides, one pair behind it), gift chest, Paint Nest pedestal and showcase spot within 13 studs of the pad, rebirth shrine and Index board behind the pad, decoration tiers (role decor1..3, src/Server/World/PlotDecor). front = the view from the pad.",
                 "Hub9: path network (bridge lane, north promenade behind plots 1 to 3, a spur out of every pen's far gate), H_WayPost signposts at the junctions (role waypost:<upper>:<lower>, words drawn by src/Client/World/HubSigns), three reserved leaderboard mounts on the south terrace (markers tagged LeaderboardMount), Kaizen banners, lanterns, flower beds, a pond.",
                 "The Puff Bridge (bridges4: two B_BridgeGrand_32 spans between B_BridgeGrand_End heads, 20 studs walkable, 16-stud gate mouths, one flat deck slab) leaves the north edge between Plot2 and Plot3 (x = +48) and lands on Meadow_01's south rim.",
                 "Dressing (hub2): stone paths from every spawn pad to the plaza (corner plots turn along the gap beside the side plot), hedges, planters and trees in the gaps between plots, a planter ring round the fountain, benches, island-colour banners at each portal, two lamps at the Puff Bridge lane, market stalls by the egg shop, H24 rim cliffs with a low parapet, and mini-islets and clouds beyond the south, east and west edges (shell).",

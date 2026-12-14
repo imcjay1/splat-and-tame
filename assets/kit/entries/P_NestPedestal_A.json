@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "over budget with the area atlas",
-  "sharedTris": 378,
+  "sharedTris": 208,
   "tags": [
     "plot",
     "nest"
@@ -43,15 +43,14 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 252,
-  "budget": 260,
+  "tris": 92,
+  "budget": 160,
   "overBudget": false,
-  "voxelCount": 196,
+  "voxelCount": 232,
   "roles": [
     "bark",
     "cloth2",
     "stone",
-    "trim",
     "wood"
   ],
   "atlas": {
@@ -64,7 +63,7 @@
       "name": "P_NestPedestal_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 252,
+      "tris": 92,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -84,83 +83,59 @@
     {
       "c": [
         0.0,
-        0.5,
+        1.5,
         0.0
       ],
       "s": [
         4.0,
-        1.0,
+        3.0,
         2.0
       ]
     },
     {
       "c": [
         0.0,
-        0.5,
+        1.5,
         -1.5
       ],
       "s": [
         2.0,
-        1.0,
+        3.0,
         1.0
       ]
     },
     {
       "c": [
         0.0,
-        0.5,
+        1.5,
         1.5
       ],
       "s": [
         2.0,
-        1.0,
+        3.0,
         1.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        2.0,
-        0.0
-      ],
-      "s": [
-        2.0,
-        2.0,
-        2.0
       ]
     },
     {
       "c": [
         -1.5,
         2.5,
-        0.0
-      ],
-      "s": [
-        1.0,
-        1.0,
-        2.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        2.5,
         -1.5
       ],
       "s": [
-        2.0,
+        1.0,
         1.0,
         1.0
       ]
     },
     {
       "c": [
-        0.0,
+        -1.5,
         2.5,
         1.5
       ],
       "s": [
-        2.0,
+        1.0,
         1.0,
         1.0
       ]
@@ -169,21 +144,33 @@
       "c": [
         1.5,
         2.5,
-        0.0
+        -1.5
       ],
       "s": [
         1.0,
         1.0,
-        2.0
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        2.5,
+        1.5
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
       ]
     }
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "c0af2f576bb95b53",
-  "glbHash": "0f404622e15da7aa",
+  "geometryHash": "1016850f71510e1f",
+  "glbHash": "85bbf5e666f760d5",
   "textureHash": {
-    "hub": "f9a4206c49ca1e92"
+    "hub": "9ee967f60979a526"
   },
   "spec": {},
   "sockets": {
@@ -202,9 +189,9 @@
     "preview:hub": "assets/kit/previews/P_NestPedestal_A__hub.png"
   },
   "timings": {
-    "build": 0.071,
-    "mesh": 0.005,
-    "bake": 0.031,
-    "render": 0.589
+    "build": 0.025,
+    "mesh": 0.002,
+    "bake": 0.007,
+    "render": 0.309
   }
 }

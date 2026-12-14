@@ -25,7 +25,7 @@ return {
 	groupBoardTitle = "Join Kaizen Games",
 	groupBoardBody = "+{luck}% luck for ever and a free Prism Pod",
 	groupBoardMember = "Thanks for joining! +{luck}% luck",
-	groupBoardSoon = "Group perks are coming soon",
+	groupBoardNeutral = "Kaizen Games", -- the board while the group perk is off (Config.Boosts.group.groupId 0): no perk text
 	groupBoardAction = "Join",
 	groupBoardObject = "Kaizen Games",
 }

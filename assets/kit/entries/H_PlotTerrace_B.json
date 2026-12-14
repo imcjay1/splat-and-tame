@@ -1,0 +1,120 @@
+{
+  "name": "H_PlotTerrace_B",
+  "kitId": "H_PlotTerrace_B",
+  "def": "tools/voxel/defs/hub/H_PlotTerrace.py",
+  "variant": "B",
+  "group": "hub",
+  "category": "terrain",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 846,
+  "tags": [
+    "hub",
+    "walkable",
+    "terrain"
+  ],
+  "solid": false,
+  "island": "hub",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    72,
+    7,
+    72
+  ],
+  "span": 72,
+  "footprintStuds": [
+    72.0,
+    7.0,
+    72.0
+  ],
+  "meshSizeStuds": [
+    72.0,
+    4.0,
+    72.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.0,
+    -0.0
+  ],
+  "groundY": 7.0,
+  "closedSides": [],
+  "tris": 84,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 19472,
+  "roles": [
+    "flower_a",
+    "flower_b",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "soil",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_PlotTerrace_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 84,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        72.0,
+        4.0,
+        72.0
+      ],
+      "centre": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        3.5,
+        0.0
+      ],
+      "s": [
+        72.0,
+        7.0,
+        72.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "8450c6584a03a73c",
+  "glbHash": "8bc9cd8656d65f16",
+  "textureHash": {
+    "hub": "9eecda9774ff988f"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/H_PlotTerrace_B.glb",
+    "texture:hub": "assets/kit/textures/H_PlotTerrace_B__hub.png",
+    "preview:hub": "assets/kit/previews/H_PlotTerrace_B__hub.png"
+  },
+  "timings": {
+    "build": 0.14,
+    "mesh": 0.538,
+    "bake": 0.146,
+    "render": 1.037
+  }
+}

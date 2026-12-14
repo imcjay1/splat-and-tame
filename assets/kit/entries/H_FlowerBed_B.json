@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "over budget with the area atlas",
-  "sharedTris": 388,
+  "sharedTris": 256,
   "tags": [
     "hub",
     "decor",
@@ -44,20 +44,19 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 292,
-  "budget": 360,
+  "tris": 140,
+  "budget": 160,
   "overBudget": false,
-  "voxelCount": 289,
+  "voxelCount": 736,
   "roles": [
     "accent2",
     "cloth2",
     "leaf",
-    "soil",
     "stone"
   ],
   "atlas": {
     "width": 256,
-    "height": 64,
+    "height": 128,
     "texelsPerVoxel": 4
   },
   "parts": [
@@ -65,7 +64,7 @@
       "name": "H_FlowerBed_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 292,
+      "tris": 140,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -91,64 +90,52 @@
       "s": [
         8.0,
         1.0,
-        2.0
+        6.0
       ]
     },
     {
       "c": [
         0.0,
-        0.5,
-        -2.0
-      ],
-      "s": [
-        6.0,
-        1.0,
-        2.0
-      ]
-    },
-    {
-      "c": [
-        0.0,
-        0.5,
-        2.0
-      ],
-      "s": [
-        6.0,
-        1.0,
-        2.0
-      ]
-    },
-    {
-      "c": [
-        -1.0,
-        0.5,
-        3.5
-      ],
-      "s": [
-        2.0,
-        1.0,
-        1.0
-      ]
-    },
-    {
-      "c": [
-        1.0,
         0.5,
         -3.5
       ],
       "s": [
-        2.0,
+        6.0,
         1.0,
         1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        3.5
+      ],
+      "s": [
+        6.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        6.0,
+        1.0,
+        6.0
       ]
     }
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "3c57079bda1ae7a0",
-  "glbHash": "f8d541e2e314efd8",
+  "geometryHash": "d9552f74cb0b9d31",
+  "glbHash": "61d548a932d75565",
   "textureHash": {
-    "hub": "aa7771084dd32f26"
+    "hub": "c6b7407dd62f8815"
   },
   "spec": {},
   "sockets": null,
@@ -158,9 +145,9 @@
     "preview:hub": "assets/kit/previews/H_FlowerBed_B__hub.png"
   },
   "timings": {
-    "build": 0.195,
-    "mesh": 0.034,
-    "bake": 0.078,
-    "render": 1.399
+    "build": 0.061,
+    "mesh": 0.008,
+    "bake": 0.008,
+    "render": 0.455
   }
 }

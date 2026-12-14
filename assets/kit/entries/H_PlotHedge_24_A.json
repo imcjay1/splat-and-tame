@@ -1,0 +1,129 @@
+{
+  "name": "H_PlotHedge_24_A",
+  "kitId": "H_PlotHedge_24_A",
+  "def": "tools/voxel/defs/hub/H_PlotHedge.py",
+  "variant": "A",
+  "group": "hub",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 92,
+  "tags": [
+    "hub",
+    "hedge",
+    "plot"
+  ],
+  "solid": false,
+  "island": "hub",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    5,
+    3
+  ],
+  "span": 48,
+  "footprintStuds": [
+    24.0,
+    2.5,
+    1.5
+  ],
+  "meshSizeStuds": [
+    24.0,
+    2.5,
+    1.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 12,
+  "budget": 120,
+  "overBudget": false,
+  "voxelCount": 720,
+  "roles": [
+    "flower_a",
+    "flower_b",
+    "leaf",
+    "leaf.light"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_PlotHedge_24_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 12,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        24.0,
+        2.5,
+        1.5
+      ],
+      "centre": [
+        0.0,
+        1.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "s": [
+        24.0,
+        2.0,
+        1.5
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        2.25,
+        -0.25
+      ],
+      "s": [
+        24.0,
+        0.5,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "81c614d13bd0910d",
+  "glbHash": "89e69f133da01e88",
+  "textureHash": {
+    "hub": "d327f42709677fbf"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/H_PlotHedge_24_A.glb",
+    "texture:hub": "assets/kit/textures/H_PlotHedge_24_A__hub.png",
+    "preview:hub": "assets/kit/previews/H_PlotHedge_24_A__hub.png"
+  },
+  "timings": {
+    "build": 0.034,
+    "mesh": 0.006,
+    "bake": 0.007,
+    "render": 0.171
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "name": "H_Verge_16_A",
+  "kitId": "H_Verge_16_A",
+  "def": "tools/voxel/defs/hub/H_Verge.py",
+  "variant": "A",
+  "group": "hub",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 96,
+  "tags": [
+    "hub",
+    "decor",
+    "flowers"
+  ],
+  "solid": false,
+  "island": "hub",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    3,
+    3
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    1.5,
+    1.5
+  ],
+  "meshSizeStuds": [
+    16.0,
+    1.0,
+    1.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 12,
+  "budget": 140,
+  "overBudget": false,
+  "voxelCount": 192,
+  "roles": [
+    "accent2",
+    "cloth2",
+    "flower_a",
+    "flower_b",
+    "grass",
+    "leaf"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_Verge_16_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 12,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        1.0,
+        1.5
+      ],
+      "centre": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "s": [
+        16.0,
+        1.0,
+        1.5
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "2652302197bae01f",
+  "glbHash": "6b69a698606d8367",
+  "textureHash": {
+    "hub": "5abacc44c6907a17"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/H_Verge_16_A.glb",
+    "texture:hub": "assets/kit/textures/H_Verge_16_A__hub.png",
+    "preview:hub": "assets/kit/previews/H_Verge_16_A__hub.png"
+  },
+  "timings": {
+    "build": 0.033,
+    "mesh": 0.006,
+    "bake": 0.002,
+    "render": 0.167
+  }
+}
