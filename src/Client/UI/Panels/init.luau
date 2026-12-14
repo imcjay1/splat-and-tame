@@ -190,6 +190,9 @@ local function render()
 	local fixed = mod.fixed == true or (type(mod.fixed) == "function" and mod.fixed(tabIndex) == true)
 	content.Visible = not fixed
 	body.Visible = fixed
+	-- noScroll: a compact card that budgets its rows to the body (welcome back) never shows a scroll bar
+	content.ScrollingEnabled = mod.noScroll ~= true
+	content.ScrollBarThickness = if mod.noScroll == true then 0 else 5
 	api.firstRender = first
 	api.tab = tabIndex
 	api.contentW = if fixed then bandsNow(tabsApi ~= nil).contentW else bandsNow(tabsApi ~= nil).contentW - 8
@@ -227,8 +230,10 @@ local function applyBands(hasTabs: boolean)
 	contentGroup.Size = UDim2.fromOffset(b.contentW, b.contentH)
 	fadeTop.Position = contentGroup.Position
 	fadeTop.Size = UDim2.fromOffset(b.contentW - 6, 16)
-	fadeBottom.Position = UDim2.fromOffset(b.contentX, b.contentY + b.contentH - 16)
-	fadeBottom.Size = UDim2.fromOffset(b.contentW - 6, 16)
+	-- owner's Studio capture: the last quest row was cut by the panel's bottom with nothing to say it scrolls. The
+	-- bottom fade is 40 px now (it was 16 and went unseen) and the list ends with 20 px of padding.
+	fadeBottom.Position = UDim2.fromOffset(b.contentX, b.contentY + b.contentH - 40)
+	fadeBottom.Size = UDim2.fromOffset(b.contentW - 6, 40)
 	api.minTouch = layoutInfo.minTouch
 	api.contentH = b.contentH
 	api.contentW = b.contentW - 8 -- the list's width: scroll area minus its right padding (the 5 px bar floats inside it)
@@ -430,6 +435,28 @@ local function openOrigin(name: string): Vector2?
 	return nil
 end
 
+-- Size and place the window for the open module: a full panel, or a compact card for a module with popup = true.
+local shellPopup = false
+local function sizeWindow()
+	local info = layoutInfo
+	if not info then
+		return
+	end
+	local mod = if openName then modules[openName] else nil
+	shellPopup = mod ~= nil and mod.popup == true
+	shell = Kit7.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, shellPopup)
+	winW, winH = shell.w, shell.h
+	window.Size = UDim2.fromOffset(winW + 2 * PAD, winH + 2 * PAD)
+	window.Position = UDim2.fromOffset(shell.x + winW / 2, shell.y + winH / 2)
+	local holder = face.Parent :: Frame
+	holder.Size = UDim2.fromOffset(winW, winH)
+	-- phones: no flat shadow under the panel, so the block's edge and outline end on screen (Kit7.shellUnder)
+	local flat = holder:FindFirstChild("FlatShadow")
+	if flat and flat:IsA("GuiObject") then
+		flat.Visible = info.form ~= "phone"
+	end
+end
+
 function Panels.open(name: string, args: any?)
 	local mod = modules[name]
 	if not mod then
@@ -448,6 +475,9 @@ function Panels.open(name: string, args: any?)
 	end
 	openName = name
 	openArgs = args
+	if (mod.popup == true) ~= shellPopup then
+		sizeWindow() -- a compact card and a full panel are different windows
+	end
 	ProximityPromptService.Enabled = PanelClose.promptsEnabled(true)
 	closeToken += 1
 	tabToken += 1
@@ -513,13 +543,8 @@ function Panels.applyLayout(_hudInfo: Layout.Info?)
 	layoutInfo = info
 	rootScale.Scale = info.scale
 	rootFrame.Size = UDim2.fromScale(1 / info.scale, 1 / info.scale)
-	shell = Kit7.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
-	winW, winH = shell.w, shell.h
+	sizeWindow()
 	local hasTabs = tabsApi ~= nil
-	window.Size = UDim2.fromOffset(winW + 2 * PAD, winH + 2 * PAD)
-	window.Position = UDim2.fromOffset(shell.x + winW / 2, shell.y + winH / 2)
-	local holder = face.Parent :: Frame
-	holder.Size = UDim2.fromOffset(winW, winH)
 	applyBands(hasTabs)
 	if openName then
 		local mod = modules[openName]
@@ -616,7 +641,7 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	Ui.make("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, content)
 	body = Ui.make("Frame", { Name = "Body", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false, ZIndex = 3 }, contentGroup)
 	sideFrame = Ui.make("Frame", { Name = "Side", BackgroundTransparency = 1, Visible = false, ZIndex = 3 }, face)
-	Ui.make("UIPadding", { PaddingBottom = UDim.new(0, 10), PaddingRight = UDim.new(0, 8), PaddingTop = UDim.new(0, 4) }, content)
+	Ui.make("UIPadding", { PaddingBottom = UDim.new(0, 20), PaddingRight = UDim.new(0, 8), PaddingTop = UDim.new(0, 4) }, content)
 
 	-- edge fades hint at more content above or below
 	local mid = Theme7.colours.paper

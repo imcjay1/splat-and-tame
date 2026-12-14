@@ -23,6 +23,7 @@ local Deps = require(script.Parent.Deps)
 local LockModel = require(script.Parent.LockModel)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
+local Theme7 = require(script.Parent.Theme7) :: any
 local Toasts = require(script.Parent.Toasts)
 local Ui: any = require(script.Parent.UiKit)
 
@@ -84,6 +85,20 @@ end
 
 local function removeOverlay(b: Bound, celebrate: boolean)
 	local overlay = b.overlay
+	-- the colour floods back: the face returns to the variant it had, and its art to full strength
+	if overlay and b.button.Parent then
+		local was = overlay:GetAttribute("WasVariant")
+		if type(was) == "string" and was ~= "" then
+			Ui.setVariant(b.button, was, if celebrate then 0.3 else nil)
+		end
+		for _, d in b.button:GetDescendants() do
+			local muted = if d:IsA("ImageLabel") then d:GetAttribute("LockMuted") else nil
+			if type(muted) == "number" then
+				(d :: ImageLabel).ImageTransparency = muted
+				d:SetAttribute("LockMuted", nil)
+			end
+		end
+	end
 	b.overlay, b.icon = nil, nil
 	if b.conn then
 		b.conn:Disconnect()
@@ -137,7 +152,6 @@ local function showBubble(featureId: string, b: Bound): boolean
 		bubble:Destroy()
 		bubble = nil
 	end
-	local Theme7 = require(script.Parent.Theme7) :: any
 	local scale = Ui.scale()
 	local w, h = math.floor(300 * scale), math.floor(92 * scale)
 	local pos, size = button.AbsolutePosition, button.AbsoluteSize
@@ -212,6 +226,12 @@ local function onLockedTap(featureId: string, b: Bound)
 	end
 end
 
+-- QA ui7 B4 and M1: the lock used to be a dark scrim with a large padlock in the middle, which covered the button's
+-- label ("Fu[lock]", "Le[lock]up") and left a locked HUD tile in a darkened feature colour. Brand book: a locked
+-- thing is GREY with its icon muted and a small padlock on the CORNER. So the overlay is now a clear tap-catcher;
+-- a UiKit face is switched to the grey variant (and back on unlock), its icons are muted, and the padlock sits on
+-- the top-right corner at 18 to 24 px, clear of any label. A big tile (not compact) also gets its requirement in
+-- a strip along the bottom.
 local function buildOverlay(featureId: string, b: Bound)
 	if b.overlay or not b.button.Parent then
 		return
@@ -219,31 +239,48 @@ local function buildOverlay(featureId: string, b: Bound)
 	local button = b.button
 	-- a face that lays out its children would lay out the overlay too: cover it from its holder instead
 	local host: Instance = if Ui.hasLayout(button) and button.Parent then button.Parent else button
+	local kitFace = button:GetAttribute("UiFace") == true and button:FindFirstChild("FaceGradient") ~= nil
 	local overlay = Ui.make("TextButton", {
 		Name = "LockOverlay", Text = "", AutoButtonColor = false, BorderSizePixel = 0, Active = true,
-		BackgroundColor3 = Ui.rgb(Theme.colours.scrim), BackgroundTransparency = 0.38,
+		BackgroundColor3 = Ui.rgb(Theme7.accent.grey.base), BackgroundTransparency = if kitFace then 1 else 0.35,
 		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), ZIndex = 60,
 	}, host)
 	local corner = button:FindFirstChildOfClass("UICorner")
 	if corner then
 		corner:Clone().Parent = overlay
 	end
+	if kitFace then
+		overlay:SetAttribute("WasVariant", button:GetAttribute("Variant") or "")
+		Ui.setVariant(button, "grey")
+	end
+	-- mute the button's own art while it is locked
+	for _, d in button:GetDescendants() do
+		if d:IsA("ImageLabel") and d.Name == "Icon" and d:GetAttribute("LockMuted") == nil then
+			d:SetAttribute("LockMuted", d.ImageTransparency)
+			d.ImageTransparency = math.max(d.ImageTransparency, 0.5)
+		end
+	end
 	local size = button.AbsoluteSize
 	local scale = math.max(Ui.scale(), 0.01)
 	local h = if size.Y > 0 then size.Y / scale else 56
 	local withLabel = b.opts.compact ~= true and h >= 76
-	local iconSize = math.clamp(math.floor(h * (if withLabel then 0.34 else 0.5)), 18, 44)
-	local icon = Ui.icon("lock", iconSize, Theme.colours.white, overlay)
+	local iconSize = math.clamp(math.floor(h * 0.34), 18, 24)
+	local icon = Ui.icon("lock", iconSize, Theme7.colours.white, overlay)
 	icon.Name = "Padlock"
-	icon.AnchorPoint = Vector2.new(0.5, 0.5)
-	icon.Position = UDim2.fromScale(0.5, if withLabel then 0.36 else 0.5)
+	icon.AnchorPoint = Vector2.new(1, 0)
+	icon.Position = UDim2.new(1, 4, 0, -4) -- on the corner, a little outside it
 	icon:SetAttribute("RestPosition", icon.Position)
 	icon.ZIndex = 61
 	if withLabel then
-		local label = Ui.text({
-			Name = "LockText", text = Locks.text(featureId), type = "micro", colour = Theme.colours.white, wrapped = true, scaled = true,
-			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.76), Size = UDim2.new(1, -10, 0.4, 0), ZIndex = 61,
+		local strip = Ui.make("Frame", {
+			Name = "LockStrip", BackgroundColor3 = Ui.rgb(Theme7.colours.plate), BackgroundTransparency = 0.15, BorderSizePixel = 0,
+			AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -4), Size = UDim2.new(1, -8, 0, math.max(20, math.floor(h * 0.26))), ZIndex = 61, Active = false,
 		}, overlay)
+		Ui.corner(strip, Theme7.radius.chip)
+		local label = Ui.text({
+			Name = "LockText", text = Locks.text(featureId), type = "micro", colour = Theme7.colours.white, scaled = true,
+			Size = UDim2.new(1, -8, 1, -2), Position = UDim2.fromOffset(4, 1), ZIndex = 62,
+		}, strip)
 		label.Active = false
 	end
 	b.overlay, b.icon = overlay, icon
@@ -256,7 +293,7 @@ end
 
 local function refreshLabel(featureId: string, b: Bound)
 	local overlay = b.overlay
-	local label = if overlay then overlay:FindFirstChild("LockText") else nil
+	local label = if overlay then overlay:FindFirstChild("LockText", true) else nil
 	if label and label:IsA("TextLabel") then
 		label.Text = Locks.text(featureId)
 	end

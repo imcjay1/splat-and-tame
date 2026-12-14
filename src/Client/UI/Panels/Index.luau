@@ -104,57 +104,71 @@ local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, o
 	return Kit.holder(card)
 end
 
--- Chests opened on this island (Progress.chestCounts through RewardAdapter) and what the next one pays, with a bar in
--- the island palette. Island tabs only.
-local function chestCard(content: Instance, api: any, g: PanelModels.IndexGroup, order: number): GuiObject?
-	local counts = RewardAdapter.chestCounts()[g.id]
-	if not counts then
-		return nil
-	end
-	local isl = island(api, g.id)
-	local p1, p2 = PanelModels.islandHeader(isl)
-	p1, p2 = p1 or Kit.grad("button").top, p2 or Kit.grad("button").bottom
-	local W = api.contentW
-	local card = Kit.card(content, 64, nil, order)
-	local done = counts.total > 0 and counts.opened >= counts.total
-	local _, nextCoins = RewardAdapter.nextChest(g.id)
-	local text = if done then Copy.panels.indexChestsAll
-		elseif nextCoins > 0 then Copy.render(Copy.panels.indexChestsNext, { opened = counts.opened, total = counts.total, coins = Format.coins(nextCoins) })
-		else Copy.render(Copy.panels.indexChests, { opened = counts.opened, total = counts.total })
-	local ic = Ui.icon("chest", 34, nil, card)
+-- The rewards card: one row of Paintbox reward chips (PanelModels.rewardChips). The island's chests come first,
+-- then the Index milestones (the last one reached and the next few). A milestone is granted automatically on the
+-- tame that reaches it, so its claim state is a green tick or a count toward it, never a button.
+type RewardChip = { icon: string, label: string, have: number, need: number, done: boolean }
+
+local function rewardChip(parent: Instance, api: any, r: { x: number, y: number, w: number, h: number }, c: RewardChip)
+	local _, face = Ui.surface({
+		Name = "RewardChip", Position = UDim2.fromOffset(r.x, r.y), Size = UDim2.fromOffset(r.w, r.h - T7.edge.chip),
+		fill = "well", radius = T7.radius.button, elevation = 1, edge = T7.edge.chip, stroke = T7.outline.thin, ZIndex = 5,
+	}, parent)
+	local iconSize = math.min(32, r.h - 20)
+	local ic = Ui.icon(c.icon, iconSize, nil, face)
 	ic.AnchorPoint = Vector2.new(0, 0.5)
-	ic.Position = UDim2.new(0, 14, 0.5, -6)
-	ic.ZIndex = 5
-	Kit.fit(card, text, Kit.type("body"), C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(W - 70, 22), UDim2.fromOffset(54, 8)).ZIndex = 5
-	paletteBar(card, if counts.total > 0 then counts.opened / counts.total else 0, g.id, UDim2.fromOffset(W - 70, 14), UDim2.fromOffset(54, 36))
-	return Kit.holder(card)
+	ic.Position = UDim2.new(0, 8, 0.5, 0)
+	ic.ZIndex = 6
+	local x = 8 + iconSize + 8
+	local tw = r.w - x - 8
+	Kit.fit(face, c.label, Kit.type("label"), T7.colours.ink, Enum.TextXAlignment.Left, UDim2.fromOffset(tw, 18), UDim2.fromOffset(x, 5)).ZIndex = 6
+	local stateW = if c.done then 20 else 44
+	local bar = Ui.progress(face, { ratio = if c.need > 0 then math.clamp(c.have / c.need, 0, 1) else 0, variant = if c.done then "green" else "gold", height = 10, stroke = 0 })
+	bar.frame.Position = UDim2.fromOffset(x, r.h - T7.edge.chip - 20)
+	bar.frame.Size = UDim2.fromOffset(math.max(20, tw - stateW - 6), 10)
+	bar.frame.ZIndex = 6
+	if c.done then
+		local tick = Ui.icon("check", 18, nil, face)
+		tick.Name = "Done"
+		tick.AnchorPoint = Vector2.new(1, 0.5)
+		tick.Position = UDim2.new(1, -8, 0, r.h - T7.edge.chip - 15)
+		tick.ZIndex = 7
+	else
+		Kit.fit(face, Copy.render(Copy.panels.indexChipCount, { have = math.min(c.have, c.need), need = c.need }), Kit.type("micro"), T7.colours.inkSoft,
+			Enum.TextXAlignment.Right, UDim2.fromOffset(stateW, 14), UDim2.fromOffset(r.w - 8 - stateW, r.h - T7.edge.chip - 22)).ZIndex = 6
+	end
 end
 
--- Index milestones (Progress.milestoneList through RewardAdapter): the last one reached and the next few, each with its
--- reward. A first catch of any species is paid on the tame; a milestone is granted automatically on the tame that
--- reaches it. Falls back to one quiet line only if the data cannot be read.
-local function milestoneCard(content: Instance, api: any, order: number): GuiObject
-	local list = RewardAdapter.milestoneWindow(4)
-	local status = RewardAdapter.indexStatus()
-	local rowH = 24
-	local n = if list then #list else 0
-	local card = Kit.card(content, 40 + math.max(n, 1) * rowH, nil, order)
+local function rewardsCard(content: Instance, api: any, g: PanelModels.IndexGroup, order: number): GuiObject
+	local chips: { RewardChip } = {}
+	local counts = RewardAdapter.chestCounts()[g.id]
+	if counts then
+		local _, nextCoins = RewardAdapter.nextChest(g.id)
+		local done = counts.total > 0 and counts.opened >= counts.total
+		table.insert(chips, {
+			icon = PanelModels.rewardIcon("Chest"), have = counts.opened, need = counts.total, done = done,
+			label = if done then Copy.panels.indexChestsAll elseif nextCoins > 0 then Copy.render(Copy.panels.indexChestChipNext, { coins = Format.coins(nextCoins) }) else Copy.panels.indexChestChip,
+		})
+	end
+	local list = RewardAdapter.milestoneWindow(if counts then 3 else 4)
+	for _, m in list or {} do
+		table.insert(chips, { icon = PanelModels.rewardIcon(m.kind), label = m.label or m.id, have = m.have, need = m.need, done = m.done })
+	end
 	local W = api.contentW
-	Kit.fit(card, Copy.panels.indexMilestonesTitle, Kit.type("body"), C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(W - 28, 22), UDim2.fromOffset(14, 8)).ZIndex = 5
-	if not list or n == 0 then
-		Kit.fit(card, Copy.panels.indexMilestonesSoon, Kit.type("micro"), C.faint, Enum.TextXAlignment.Left, UDim2.fromOffset(W - 28, rowH), UDim2.fromOffset(14, 34)).ZIndex = 5
+	local rects, rowsH = PanelModels.rewardChips(W - 28, #chips, api.form)
+	local card = Kit.card(content, 40 + math.max(rowsH, 24) + 12, nil, order)
+	Kit.fit(card, Copy.panels.indexRewardsTitle, Kit.type("body"), T7.colours.ink, Enum.TextXAlignment.Left, UDim2.fromOffset(W - 28, 22), UDim2.fromOffset(14, 8)).ZIndex = 5
+	if #chips == 0 then
+		Kit.fit(card, Copy.panels.indexMilestonesSoon, Kit.type("micro"), T7.colours.inkSoft, Enum.TextXAlignment.Left, UDim2.fromOffset(W - 28, 24), UDim2.fromOffset(14, 36)).ZIndex = 5
 		return Kit.holder(card)
 	end
-	for i = 1, n do
-		local m = list[i]
-		local label = m.label or m.id
-		local line = if m.done then Copy.render(Copy.panels.indexMilestoneDone, { need = m.need, label = label })
-			else Copy.render(Copy.panels.indexMilestone, { label = label, have = math.min(m.have, m.need), need = m.need })
-		local colour = if m.done then C.good else C.muted
-		Kit.fit(card, line, Kit.type("micro"), colour, Enum.TextXAlignment.Left, UDim2.fromOffset(W - 28, rowH), UDim2.fromOffset(14, 32 + (i - 1) * rowH)).ZIndex = 5
+	local row = Ui.make("Frame", { Name = "Chips", BackgroundTransparency = 1, Position = UDim2.fromOffset(14, 38), Size = UDim2.fromOffset(W - 28, rowsH), ZIndex = 5 }, card)
+	for i, c in chips do
+		rewardChip(row, api, rects[i], c)
 	end
+	local status = RewardAdapter.indexStatus()
 	if status and status.nextAt == nil then
-		Kit.fit(card, Copy.panels.indexMilestoneAll, Kit.type("micro"), C.good, Enum.TextXAlignment.Right, UDim2.fromOffset(W - 28, 22), UDim2.fromOffset(14, 8)).ZIndex = 5
+		Kit.fit(card, Copy.panels.indexMilestoneAll, Kit.type("micro"), T7.accent.green.onLight, Enum.TextXAlignment.Right, UDim2.fromOffset(W - 140, 22), UDim2.fromOffset(126, 8)).ZIndex = 5
 	end
 	return Kit.holder(card)
 end
@@ -293,14 +307,13 @@ return {
 		local groups = groupsFor(api)
 		local g = groups[math.clamp(api.tab or 1, 1, #groups)]
 		local items: { GuiObject } = {}
-		table.insert(items, setCard(content, api, g, 1))
-		local chests = chestCard(content, api, g, 2)
-		if chests then
-			table.insert(items, chests)
-		end
-		table.insert(items, milestoneCard(content, api, 3))
+		-- Owner's Studio capture: the creature grid, which is what the panel is for, sat below three cards with only
+		-- its top edge showing. The grid is first now (two full rows on a PC), then the island's progress card, then
+		-- the rewards row.
+		table.insert(items, setCard(content, api, g, 2))
+		table.insert(items, rewardsCard(content, api, g, 3))
 		local metrics = PanelModels.indexCell(api.form)
-		local grid = Ui.make("Frame", { Name = "Grid", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 4 }, content)
+		local grid = Ui.make("Frame", { Name = "Grid", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 1 }, content)
 		Ui.make("UIGridLayout", {
 			CellSize = UDim2.fromOffset(metrics.w, metrics.h), CellPadding = UDim2.fromOffset(metrics.pad, metrics.pad),
 			SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center,

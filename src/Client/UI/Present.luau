@@ -10,6 +10,7 @@
 -- Notify.popup goes through here already, so cards from Onboarding, UnlockCards and Retention need no change.
 
 local PresentQueue = require(script.Parent.PresentQueue)
+local Cursor = require(script.Parent.Cursor) -- a leaf (BlasterLink only), so Present stays cycle-free
 
 local Present = {}
 
@@ -33,6 +34,15 @@ local wasBusy = false
 local running = false
 
 local function notify()
+	-- QA ui7 B1: every centre card (gate moment, onboarding and unlock cards, level-up) left the pointer hidden and
+	-- the crosshair drawn over the card, because only some of them took a Cursor hold. The queue is the one place
+	-- that knows a centre item is up, so the hold lives here: pointer free and blaster off for as long as an item
+	-- shows. A reveal (a hold with its own timeline) has no buttons and keeps the mouse as it is.
+	if state.current ~= nil then
+		Cursor.hold("centre")
+	else
+		Cursor.release("centre")
+	end
 	local busy = PresentQueue.busy(state)
 	if busy == wasBusy then
 		return

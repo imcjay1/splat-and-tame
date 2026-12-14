@@ -1238,6 +1238,18 @@ function Ui.toggle(parent: Instance, props: { on: boolean, onChange: (boolean) -
 	return { frame = track, set = apply }
 end
 
+-- Width in design px of one line of `text` in the display face at `size`: measured with TextService, with a
+-- generous estimate when that is not available. Tabs are sized from this, so a label always fits its tab.
+local function textWidth(text: string, size: number): number
+	local ok, bounds = pcall(function()
+		return game:GetService("TextService"):GetTextSize(text, size, Enum.Font.FredokaOne, Vector2.new(4000, 200))
+	end)
+	if ok and bounds and bounds.X > 0 then
+		return math.ceil(bounds.X) + 4
+	end
+	return math.ceil(#text * size * 0.66) + 4
+end
+
 export type TabsApi = { frame: Frame, select: (i: number, animate: boolean?) -> (), right: Frame? }
 export type TabSpec = string | { label: string, icon: string?, accent: string? } -- accent: this tab's own colour when active
 
@@ -1264,7 +1276,7 @@ function Ui.tabs(parent: Instance, labels: { TabSpec }, onSelect: (number) -> ()
 	for i, l in labels do
 		local spec = if type(l) == "table" then l else { label = l :: string }
 		specs[i] = spec :: any
-		widths[i] = math.ceil(#specs[i].label * size * Theme.glyphWidth.bodyBold)
+		widths[i] = textWidth(specs[i].label, size) -- the real glyphs: an estimate cut "Blaster" to "Bla..." (QA ui7 B4)
 	end
 	local cells: { { x: number, w: number } }
 	if rail then
@@ -1286,9 +1298,11 @@ function Ui.tabs(parent: Instance, labels: { TabSpec }, onSelect: (number) -> ()
 		selected = math.clamp(i, 1, n)
 		for k, t in tabs do
 			local on = k == selected
-			Ui.setVariant(t.face, if on then ((specs[k] :: any).accent or accent) else "well")
+			-- brand book: a locked tab is grey, selected or not (spec.locked, or a Locks overlay bound to the tab)
+			local locked = (specs[k] :: any).locked == true or t.face:FindFirstChild("LockOverlay") ~= nil
+			Ui.setVariant(t.face, if locked then "grey" elseif on then ((specs[k] :: any).accent or accent) else "well")
 			local label = t.face:FindFirstChild("Label")
-			if label and label:IsA("TextLabel") and not on then
+			if label and label:IsA("TextLabel") and not on and not locked then
 				label.TextColor3 = Ui.rgb(P.inkSoft)
 			end
 			-- raised when active, flat and lower when idle: the block edge shows only under the active tab
@@ -1325,13 +1339,26 @@ function Ui.tabs(parent: Instance, labels: { TabSpec }, onSelect: (number) -> ()
 		end
 		local l = Ui.text({
 			Name = "Label", text = sp.label, font = "display", size = size, colour = P.inkSoft, align = Enum.TextXAlignment.Center,
-			Size = UDim2.new(1, -(x + padX - 4), 1, 0), Position = UDim2.fromOffset(x, 0), fit = true, ZIndex = 5,
+			Size = UDim2.new(1, -(x + padX - 4), 1, 0), Position = UDim2.fromOffset(x, 0), fit = true, minSize = 10, ZIndex = 5,
 		}, face)
+		l.TextTruncate = Enum.TextTruncate.None -- a narrowed tab shrinks its label (down to 10 px); it never shows dots
 		-- the label carries a stroke that setVariant switches on for a white label and off for an ink one
 		if not l:FindFirstChildOfClass("UIStroke") then
 			Ui.stroke(l, Theme7.strokeFor(size), P.ink).Enabled = false
 		end
 		l.Visible = not rail or sp.icon == nil
+		if (sp :: any).locked == true then
+			-- the small padlock on the top-right corner, clear of the label; the tab's own icon is muted
+			local lock = Ui.icon("lock", 18, P.white, face)
+			lock.Name = "Padlock"
+			lock.AnchorPoint = Vector2.new(1, 0)
+			lock.Position = UDim2.new(1, 4, 0, -4)
+			lock.ZIndex = 7
+			local own = face:FindFirstChild("Icon")
+			if own and own:IsA("ImageLabel") then
+				own.ImageTransparency = 0.5
+			end
+		end
 		Motion.press(face, { face = face, sound = "" })
 		face.Activated:Connect(function()
 			if selected ~= i then
@@ -1431,6 +1458,11 @@ end
 -- A locked tile: the feature's own icon, muted, with a padlock on the corner. `face` is the tile's face.
 -- Returns { icon, lock }.
 function Ui.lockTile(face: GuiObject, iconKey: string): { icon: GuiObject, lock: GuiObject }
+	-- brand book: a locked tile is GREY (never its feature colour, never darkened), with its icon muted and a small
+	-- padlock on the corner
+	if face:GetAttribute("UiFace") == true and face:FindFirstChild("FaceGradient") then
+		Ui.setVariant(face, "grey")
+	end
 	local side = math.max(24, math.min(face.Size.X.Offset, face.Size.Y.Offset))
 	if side <= 24 and face.Parent and face.Parent:IsA("GuiObject") then
 		local hs = (face.Parent :: GuiObject).Size
@@ -1445,7 +1477,7 @@ function Ui.lockTile(face: GuiObject, iconKey: string): { icon: GuiObject, lock:
 		icon.ImageTransparency = 0.45
 		icon.ImageColor3 = Ui.rgb(Theme7.accent.grey.top) -- full-colour art is washed towards grey
 	end
-	local lock = Ui.icon("lock", math.max(16, math.floor(side * 0.36)), P.white, face)
+	local lock = Ui.icon("lock", math.clamp(math.floor(side * 0.34), 18, 24), P.white, face)
 	lock.Name = "Padlock"
 	lock.AnchorPoint = Vector2.new(1, 1)
 	lock.Position = UDim2.new(1, -2, 1, -2)
@@ -1508,15 +1540,45 @@ function Ui.header(parent: Instance, featureId: string, title: string, iconKey: 
 		x = pad + iconSize + 8
 	end
 	local closeSpace = o.closeSpace or 0
+	-- The title takes all the room up to the close button (QA ui7 B4: it was given half the slab and showed
+	-- "Get stron..."), shrinks to fit down to 12 px, and is never cut with dots. When something is put in `right`
+	-- (a context plate), the title gives up exactly that much.
 	local label = Ui.text({
 		Name = "Title", text = title, type = pc.header.titleToken, colour = fill.label, align = Enum.TextXAlignment.Left,
-		Position = UDim2.fromOffset(x, 0), Size = UDim2.new(0.5, -x, 0, h), ZIndex = 4,
+		Position = UDim2.fromOffset(x, 0), Size = UDim2.new(1, -(x + closeSpace + 12), 0, h), ZIndex = 4,
 	}, frame)
-	Ui.fitLine(label, 14, Theme7.type(pc.header.titleToken, form, Ui.scale()), "display")
+	Ui.fitLine(label, 12, Theme7.type(pc.header.titleToken, form, Ui.scale()), "display")
+	label.TextTruncate = Enum.TextTruncate.None
 	local right = Ui.make("Frame", {
 		Name = "Right", BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -(closeSpace + 8), 0, 0),
 		Size = UDim2.new(0.5, -(closeSpace + 8), 0, h), ZIndex = 4,
 	}, frame)
+	-- the slot keeps its size (panels anchor a plate to its right end); the title stops 8 px short of whatever is
+	-- actually in it, measured on screen
+	local function fitTitle()
+		local scale = math.max(Ui.scale(), 0.01)
+		local limit = frame.AbsolutePosition.X + frame.AbsoluteSize.X - (closeSpace + 12) * scale
+		for _, child in right:GetChildren() do
+			if child:IsA("GuiObject") and child.Visible and child.AbsoluteSize.X > 1 then
+				limit = math.min(limit, child.AbsolutePosition.X - 8 * scale)
+			end
+		end
+		local w = (limit - label.AbsolutePosition.X) / scale
+		if w > 40 and frame.AbsoluteSize.X > 1 then
+			label.Size = UDim2.fromOffset(math.floor(w), h)
+		end
+	end
+	local function watch(child: Instance)
+		if child:IsA("GuiObject") then
+			child:GetPropertyChangedSignal("AbsolutePosition"):Connect(fitTitle)
+			child:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitTitle)
+		end
+		task.defer(fitTitle)
+	end
+	right.ChildAdded:Connect(watch)
+	right.ChildRemoved:Connect(function()
+		task.defer(fitTitle)
+	end)
 	Ui.make("UIListLayout", {
 		FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Right,
 		VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder,

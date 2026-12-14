@@ -169,14 +169,18 @@ function FuseTab.render(content: Instance, api: any, state: any, deps: any, card
 	end
 	local card = selected :: PetsModel.Card
 
-	table.insert(items, Kit.section(content, PetsCopy.fuse.pick, 1))
-	table.insert(items, picker(content, api, sorted, state, deps, card.uid, 2, function(uid: string)
+	-- QA ui7 M5: the Fuse button sat below the fold, under the picker row. The tab already opens on the pet with
+	-- something ready, so the order is now the chosen pet, its actions, then the picker to change pet. On a phone
+	-- (a body of about 180 px) the first action goes above the chosen-pet card, so its button is always in view.
+	local order = FuseModel.rowOrder(api.form)
+	table.insert(items, Kit.section(content, PetsCopy.fuse.pick, order.pickTitle))
+	table.insert(items, picker(content, api, sorted, state, deps, card.uid, order.picker, function(uid: string)
 		session.fuseUid = uid
 		refresh()
 	end))
 
 	-- the chosen pet + substitute toggle
-	local head = Kit.card(content, 84, nil, 3)
+	local head = Kit.card(content, 84, nil, order.head)
 	local rc = PetCard.rarityColour(card.rarity)
 	PetIcon.draw(head, api, card.creatureId, { Size = UDim2.fromOffset(64, 64), Position = UDim2.fromOffset(10, 10), ZIndex = 5 })
 	Kit.fit(head, card.name, Kit.type("heading"), C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(api.contentW - 180, 24), UDim2.fromOffset(84, 8)).ZIndex = 6
@@ -198,7 +202,7 @@ function FuseTab.render(content: Instance, api: any, state: any, deps: any, card
 	table.insert(items, Kit.holder(head))
 
 	for i, a in FuseModel.actions(card, state, deps, session.substitute == true, coins) do
-		table.insert(items, actionCard(content, api, card, a, deps, 3 + i, function(act: FuseModel.Action)
+		table.insert(items, actionCard(content, api, card, a, deps, if i == 1 then order.firstAction else order.restActions + i, function(act: FuseModel.Action)
 			if FuseCeremony.isRunning() or PetsDeps.locked(act.featureId) then
 				return
 			end

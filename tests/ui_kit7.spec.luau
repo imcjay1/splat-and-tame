@@ -457,4 +457,148 @@ t.test("no old dark fills are left in the fuse ceremony or the Index panel", fun
 	t.ok(string.find(ceremony, "0x%x%x%x%x%x%x") == nil, "no hex literal in the ceremony")
 end)
 
+------------------------------------------------------------------------ QA fix round (qa/ui7_report.md)
+local FuseModel = require("../src/Client/UI/PetsUi/FuseModel")
+local Icons7 = require("../src/Shared/Ui/Icons7")
+
+local FIX_SCREENS = { { 844, 390, true }, { 667, 375, true }, { 932, 430, true }, { 1024, 768, true }, { 1280, 720, false }, { 1920, 1080, false } }
+
+t.test("fix: the panel block never runs off the bottom (edge, outline and shadow are reserved)", function()
+	for _, s in FIX_SCREENS do
+		local info = L.compute(s[1], s[2], s[3], nil)
+		local shell = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+		t.ok(shell.y + shell.h + K.shellUnder(info.form) <= info.viewH + 0.01, s[1] .. "x" .. s[2] .. " bottom " .. (shell.y + shell.h + K.shellUnder(info.form)))
+		t.ok(shell.y >= info.margin.top - K.PHONE_LIFT - 0.01, "top inside the margin (a phone may lift 4 px)")
+	end
+end)
+
+t.test("fix: a popup shell is a compact centred card, smaller than the panel", function()
+	for _, s in FIX_SCREENS do
+		local info = L.compute(s[1], s[2], s[3], nil)
+		local full = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+		local pop = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, true)
+		t.ok(pop.w < full.w, s[1] .. " popup narrower: " .. pop.w .. " < " .. full.w)
+		t.ok(pop.h <= full.h, "popup no taller")
+		t.ok(pop.y + pop.h + K.shellUnder(info.form) <= info.viewH + 0.01, "popup on screen")
+		t.ok(math.abs((pop.x + pop.w / 2) - info.viewW / 2) <= 1, "popup centred")
+		-- welcome back fits its body with no scroll: what the budget uses is never more than the body
+		local body = K.bands(pop, false, false, 0).contentH
+		local btn = T.pick(T.component.button.height.large, info.form) + 4 + T.edge.button
+		local chip = T.pick(T.component.chip.height, info.form) + 4
+		local sceneH, _, used = PanelModels.offlineBudget(body, T.type("bodyL", info.form) + 8, T.type("hero", info.form) + 12, chip, btn)
+		t.ok(used <= body, s[1] .. "x" .. s[2] .. " welcome back fits: " .. used .. " <= " .. body)
+		t.ok(sceneH == 0 or sceneH >= 56, "the scene is whole or absent")
+	end
+end)
+
+t.test("fix: welcome back drops the scene first, then the line, and keeps the amount and Collect", function()
+	local scene, line, used = PanelModels.offlineBudget(400, 30, 60, 36, 70)
+	t.ok(scene >= 56 and line, "roomy: everything")
+	t.ok(used <= 400)
+	scene, line = PanelModels.offlineBudget(250, 30, 60, 36, 70)
+	t.eq(scene, 0, "tight: no scene")
+	t.eq(line, true, "tight: the line stays")
+	scene, line = PanelModels.offlineBudget(210, 30, 60, 36, 70)
+	t.eq(scene, 0)
+	t.eq(line, false, "very tight: the line goes too")
+end)
+
+t.test("fix: the Pets grid fills its well and PC 720p has the Team well", function()
+	for _, s in FIX_SCREENS do
+		local info = L.compute(s[1], s[2], s[3], nil)
+		local shell = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+		local sideW = PetsModel.sideWidth(shell.w - shell.padding * 2, info.form)
+		local b = K.bands(shell, true, false, sideW)
+		local lay = PetsModel.panelLayout(b.contentW, b.contentH, info.form, shell.gap, sideW > 0)
+		local usable = lay.grid.w - lay.wellPad * 2 - PetsModel.GRID_SCROLL_PAD
+		local row = lay.cols * lay.cellW + (lay.cols - 1) * lay.cellGap
+		t.ok(row <= usable, s[1] .. " the row fits, so no column wraps: " .. row .. " <= " .. usable)
+		t.ok(usable - row < lay.cols, "and it fills the well: " .. (usable - row) .. " px spare")
+		if info.form ~= "phone" and sideW > 0 then
+			t.ok(lay.team ~= nil, s[1] .. "x" .. s[2] .. " has the Team well (body " .. b.contentH .. ")")
+			t.ok(lay.grid.h >= lay.cellH, "and still at least one full row of pets")
+		end
+	end
+end)
+
+t.test("fix: quest Claim and bar stop clear of the reward chip, which is wide enough", function()
+	for _, s in FIX_SCREENS do
+		local info = L.compute(s[1], s[2], s[3], nil)
+		local shell = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+		local r = QuestModel.cardRects(K.bands(shell, true, false, 0).contentW - 8, info.form, info.minTouch)
+		t.ok(r.bar.x + r.bar.w + QuestModel.REWARD_GAP <= r.reward.x + 0.01, s[1] .. " gap before the chip")
+		t.ok(r.title.x + r.title.w <= r.reward.x, "title clear of the chip")
+		t.ok(r.reward.w >= 112, "chip width " .. r.reward.w)
+	end
+end)
+
+t.test("fix: quest kind icons and the warn toast are ui7 art", function()
+	local function isUi7(key: string): boolean
+		return (Assets.ui7 :: any)[key] ~= nil or (Icons7.ids :: any)[key] ~= nil
+	end
+	for kind, key in QuestModel.kindIcons do
+		t.ok(isUi7(key), "quest kind " .. kind .. " -> " .. key)
+	end
+	for _, kind in { "Coins", "LuckBoost", "PetXp", "Egg", "Chest", "Other" } do
+		t.ok(isUi7(PanelModels.rewardIcon(kind)), "reward icon for " .. kind)
+	end
+	local toasts = fs.readFile("src/Client/UI/Toasts.luau")
+	t.ok(string.find(toasts, 'warn = "alert"', 1, true) ~= nil and isUi7("alert"), "the warn toast uses the ui7 alert")
+end)
+
+t.test("fix: Index shows two full rows of creatures on a PC, and rewards are a row of chips", function()
+	for _, s in { { 1280, 720 }, { 1920, 1080 } } do
+		local info = L.compute(s[1], s[2], false, nil)
+		local shell = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+		local b = K.bands(shell, true, false, 0)
+		local cell = PanelModels.indexCell(info.form)
+		t.ok(4 + cell.h * 2 + cell.pad <= b.contentH, s[1] .. ": two rows (" .. (cell.h * 2 + cell.pad) .. ") in a body of " .. b.contentH)
+	end
+	local index = fs.readFile("src/Client/UI/Panels/Index.luau")
+	t.ok(string.find(index, "LayoutOrder = 1 }, content)", 1, true) ~= nil, "the grid is the first row")
+	for _, w in { 300, 480, 560, 900 } do
+		for n = 1, 4 do
+			local rects, h = PanelModels.rewardChips(w, n, "phone")
+			t.eq(#rects, n)
+			for i, r in rects do
+				t.ok(r.x >= 0 and r.x + r.w <= w and r.y + r.h <= h, "chip " .. i .. " inside at " .. w)
+				t.ok(r.w >= 120, "chip wide enough for a label and a bar: " .. r.w)
+				for j = i + 1, n do
+					local o = rects[j]
+					t.ok(r.x + r.w <= o.x or o.x + o.w <= r.x or r.y + r.h <= o.y or o.y + o.h <= r.y, "chips apart")
+				end
+			end
+		end
+	end
+end)
+
+t.test("fix: the Fuse tab puts an action above the picker; on phones above the pet card too", function()
+	local phone, pc = FuseModel.rowOrder("phone"), FuseModel.rowOrder("desktop")
+	t.ok(phone.firstAction < phone.head and phone.head < phone.picker)
+	t.ok(pc.head < pc.firstAction and pc.firstAction < pc.picker)
+	for _, o in { phone, pc } do
+		t.ok(o.restActions + 2 > o.firstAction and o.restActions + 2 > o.head and o.restActions + 9 < o.pickTitle, "other actions between")
+	end
+end)
+
+t.test("fix: source rules the QA round set", function()
+	local present = fs.readFile("src/Client/UI/Present.luau")
+	t.ok(string.find(present, 'Cursor.hold("centre")', 1, true) ~= nil and string.find(present, 'Cursor.release("centre")', 1, true) ~= nil, "Present frees the cursor for a centre item")
+	local locks = fs.readFile("src/Client/UI/Locks.luau")
+	t.ok(string.find(locks, 'Ui.setVariant(button, "grey")', 1, true) ~= nil, "a locked face goes grey")
+	t.ok(string.find(locks, "icon.AnchorPoint = Vector2.new(1, 0)", 1, true) ~= nil, "the padlock is on the corner")
+	t.ok(string.find(locks, "fromScale(0.5, if withLabel", 1, true) == nil, "and never centred over the label")
+	local toasts = fs.readFile("src/Client/UI/Toasts.luau")
+	t.ok(string.find(toasts, "(panelOpen or Cursor.isFree())", 1, true) ~= nil, "toasts hold while anything modal is up")
+	local director = fs.readFile("src/Client/Onboarding/Director.luau")
+	t.ok(string.find(director, "cinematicPlaying() or Present.isBusy()", 1, true) ~= nil, "the coach hides during centre moments")
+	local quests = fs.readFile("src/Client/UI/Panels/Quests.luau")
+	t.ok(string.find(quests, 'not api.tabsRight:FindFirstChild("Claimed")', 1, true) == nil, "the claimed chip is rebuilt each render")
+	t.ok(string.find(quests, "locked = tab.locked == true", 1, true) ~= nil, "locked quest tabs are marked locked (grey, corner padlock)")
+	local kit = fs.readFile("src/Client/UI/UiKit.luau")
+	t.ok(string.find(kit, 'Ui.setVariant(t.face, if locked then "grey"', 1, true) ~= nil, "a locked tab is grey")
+	local offline = fs.readFile("src/Client/UI/Panels/Offline.luau")
+	t.ok(string.find(offline, "popup = true", 1, true) ~= nil and string.find(offline, "noScroll = true", 1, true) ~= nil, "welcome back is a compact card with no scroll")
+end)
+
 return t.finish()
