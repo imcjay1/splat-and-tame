@@ -44,6 +44,7 @@ local StageActions = require(UI.StageActions)
 local StageBanner = require(UI.StageBanner)
 local Stands = require(UI.Stands)
 local Toasts = require(UI.Toasts)
+local ToastQueue = require(script.Parent.ToastQueue)
 local Theme = require(UI.Theme)
 local Ui = require(UI.UiKit)
 
@@ -444,7 +445,8 @@ local function seatToasts()
 		local r, rows = Layout.toastsOverPanel(info, rects, bottom)
 		Toasts.applyLayout(r, rows)
 	else
-		Toasts.applyLayout(rects.toasts, rects.toastRows)
+		-- polish 8 (Toasts 4): always 8 px under the coin plate, so a toast and the plate can never overlap
+		Toasts.applyLayout(ToastQueue.underPlate(rects.toasts, rects.coins, info.viewW, info.margin.left), rects.toastRows)
 	end
 end
 local platePanel: string? = nil

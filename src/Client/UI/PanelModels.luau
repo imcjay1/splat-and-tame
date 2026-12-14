@@ -277,6 +277,23 @@ function PanelModels.dailyStreak(streak: number, tiers: { any }): (any?, any?, n
 	return cur, nxt, ratio
 end
 
+-- Pips toward the next streak bonus (polish 8, Daily 4): one per day from the tier in force to the next one, at
+-- most 7 shown; `filled` of them are done. At the top tier there are no pips.
+function PanelModels.streakPips(streak: number, cur: any?, nxt: any?): (number, number)
+	if not nxt then
+		return 0, 0
+	end
+	local from = if cur then cur.days else 0
+	local total = math.max(1, nxt.days - from)
+	local filled = math.clamp(streak - from, 0, total)
+	if total > 7 then
+		-- a long stretch: scale to 7 pips, never showing a full row before the bonus is reached
+		filled = math.min(6, math.floor(filled * 7 / total))
+		total = 7
+	end
+	return total, filled
+end
+
 function PanelModels.dailyStreakCardH(bodyH: number, rowH: number, buttonH: number, gap: number): number
 	return math.floor(math.clamp(bodyH - rowH - buttonH - gap * 3 - 28, 64, 120))
 end

@@ -167,10 +167,17 @@ local function runCelebration(api: any, m: any, ref: TileRef, dots: { any }, day
 	end)
 	at("fly", function()
 		if day.kind == "Coins" or day.kind == "LuckBoost" then
+			-- the reward flies to the coin plate, which punches as it lands (A8); with no plate to aim at (a
+			-- cinematic hid the HUD) coins burst from the tile instead, so a claim always shows where it went
 			local target = api.coinsTarget()
 			if target then
 				Motion.flyTo(Kit.centre(ref.holder), target, if day.kind == "Coins" then "coin" else "stat_luck", 12, {})
-			elseif day.kind == "Coins" then
+				task.delay(0.9, function()
+					if target.Parent then
+						Motion.punch(target, 0.08)
+					end
+				end)
+			else
 				api.coinBurst(12)
 			end
 		else
@@ -276,13 +283,25 @@ return {
 			local line = if nxt then Copy.render(streakCopy.next, { days = nxt.days, coins = Format.percent(nxt.coins), hours = nxt.offlineCapHours })
 				elseif cur then Copy.render(streakCopy.top, { coins = Format.percent(cur.coins), hours = cur.offlineCapHours }) else ""
 			Kit.fit(card, line, Kit.type("label"), T7.accent.gold.onLight, Enum.TextXAlignment.Left, UDim2.fromOffset(tw, 18), UDim2.fromOffset(x, 30)).ZIndex = 6
-			if cardH >= 84 then
-				local barH = 14
-				local bar = Ui.progress(card, { ratio = ratio, variant = "gold", height = barH, stripes = ratio < 1 })
-				bar.frame.Position = UDim2.fromOffset(x, cardH - barH - 16)
-				bar.frame.Size = UDim2.fromOffset(tw, barH)
-				bar.frame.ZIndex = 6
+			-- pips toward the next bonus (polish 8, Daily 4): filled ones in gold, the rest empty wells. On a short
+			-- card they sit at the right of the title line instead of on a row of their own.
+			local total, filled = PanelModels.streakPips(streakN, cur, nxt)
+			if total > 0 then
+				local pip, pgap = 16, 6
+				local rowW = total * pip + (total - 1) * pgap
+				local own = cardH >= 84
+				local px = if own then x else api.contentW - 14 - rowW
+				local py = if own then cardH - pip - 14 else 10
+				for i = 1, total do
+					local dot = Ui.make("Frame", {
+						Name = "Pip" .. i, Size = UDim2.fromOffset(pip, pip), Position = UDim2.fromOffset(px + (i - 1) * (pip + pgap), py),
+						BackgroundColor3 = Ui.rgb(if i <= filled then T7.accent.gold.base else T7.colours.paperWell), BorderSizePixel = 0, ZIndex = 6,
+					}, card)
+					Ui.pill(dot)
+					Ui.stroke(dot, T7.outline.thin, T7.colours.ink)
+				end
 			end
+			local _ = ratio
 			local _ = streakText
 		end
 

@@ -873,4 +873,38 @@ t.test("qa4: the toast pill hugs its text and never clips; held toasts wait out 
 	t.ok(string.find(toasts, 'flock = "flock"', 1, true) ~= nil, "the flock toast has the flock icon")
 end)
 
+------------------------------------------------------------------------ polish 8 leftovers (ui8/kit2)
+t.test("kit2: toasts sit 8 px under the coin plate and never overlap it", function()
+	for _, c in { { 12, 12, 260, 60, 1280 }, { 8, 8, 220, 48, 844 }, { 300, 10, 340, 56, 700 } } do
+		local coins = { x = c[1], y = c[2], w = c[3], h = c[4] }
+		local r = ToastQueue.underPlate({ x = 400, y = 200, w = 420, h = 52 }, coins, c[5], 8)
+		t.eq(r.y, coins.y + coins.h + 8)
+		t.ok(r.x >= 8 and r.x + r.w <= c[5] - 8 + 0.5, "inside the view at " .. c[5])
+		t.ok(r.y >= coins.y + coins.h, "below the plate, so no overlap")
+	end
+	local narrow = ToastQueue.underPlate({ x = 0, y = 0, w = 500, h = 52 }, { x = 8, y = 8, w = 200, h = 48 }, 390, 8)
+	t.eq(narrow.w, 374, "never wider than the view")
+end)
+
+t.test("kit2: hover lightens 8 percent, streak pips, goal rewards without sentences", function()
+	local r, g, b = Curves.lighten(0.5, 0, 1, Curves.press.hoverLighten)
+	t.near(r, 0.54, 0.0001)
+	t.near(g, 0.08, 0.0001)
+	t.near(b, 1, 0.0001)
+	local total, filled = PanelModels.streakPips(1, nil, { days = 3 })
+	t.eq(total, 3)
+	t.eq(filled, 1)
+	total, filled = PanelModels.streakPips(5, { days = 3 }, { days = 7 })
+	t.eq(total, 4)
+	t.eq(filled, 2)
+	total, filled = PanelModels.streakPips(20, { days = 7 }, { days = 30 })
+	t.eq(total, 7, "a long stretch is scaled to 7 pips")
+	t.ok(filled >= 1 and filled <= 6, "and never looks finished early")
+	total = PanelModels.streakPips(40, { days = 30 }, nil)
+	t.eq(total, 0, "top tier: no pips")
+	local goals = fs.readFile("src/Client/Retention/GoalsPanel.luau")
+	t.ok(string.find(goals, "RC.panel.reward,", 1, true) == nil and string.find(goals, "RC.panel.chestBody", 1, true) == nil, "no reward sentence with 'and'")
+	t.ok(string.find(goals, 'icon = "stat_xp"', 1, true) ~= nil and (Icons7.ids :: any).stat_xp ~= nil)
+end)
+
 return t.finish()
