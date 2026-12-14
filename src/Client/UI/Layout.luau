@@ -508,7 +508,8 @@ function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean?, ut
 			local ug = tg
 			utilGapUsed = ug
 			local uw = math.max(0, utilN * util + (utilN - 1) * ug)
-			utility = { x = W - m.right - uw, y = gateChip.y + gateChip.h + gvg, w = uw, h = if utilN > 0 then util else 0 }
+			-- the phone fallback (8 pt) under the gate chip: the touch movement tiles need the room above the jump button
+			utility = { x = W - m.right - uw, y = gateChip.y + gateChip.h + Layout.groupVGap(info, true), w = uw, h = if utilN > 0 then util else 0 }
 			playersTile = { x = stage.x, y = stage.y, w = 0, h = 0 }
 			if players then
 				local pt = math.min(util, z.stageH)
