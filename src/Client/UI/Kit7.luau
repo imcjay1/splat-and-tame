@@ -78,6 +78,16 @@ function Kit7.flatFill(hex: number): Fill
 end
 
 -- Whether text of this colour takes the ink outline: ink and other dark text never, light text always.
+-- Luckiest Guy (the hero face) has lowercase glyphs that read as mixed case ("PeTS", "AWAY eARnings": QA ui7d), so
+-- hero text is always upper case. Numbers and symbols pass through; `keepCase` is for a unit like "15m" where the
+-- capital would change the meaning (minutes, not millions).
+function Kit7.heroCase(text: string, fontToken: string?, keepCase: boolean?): string
+	if fontToken == "hero" and not keepCase then
+		return string.upper(text)
+	end
+	return text
+end
+
 function Kit7.textStroked(colour: number): boolean
 	return T.luminance(colour) > 0.18
 end

@@ -31,6 +31,8 @@ local Config = {
 	Unlocks = require(script.Unlocks),
 	Onboarding = require(script.Onboarding),
 	Rebalance = require(script.Rebalance),
+	-- 14 Dec movement: walk speed, sprint, auto-run (src/Server/World/WalkSpeed, src/Client/Movement)
+	Movement = require(script.Movement),
 }
 
 -- Lookups by id (built once)

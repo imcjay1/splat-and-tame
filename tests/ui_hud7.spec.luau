@@ -4,6 +4,7 @@
 local t = require("./lib/t")
 local L = require("../src/Client/UI/Layout")
 local Theme7 = require("../src/Client/UI/Theme7")
+local MoveTiles = require("./lib/movetiles")
 
 local SIZES = {
 	{ "phone landscape 844x390", 844, 390, true },
@@ -59,7 +60,9 @@ for _, v in SIZES do
 			t.ok(ra.w > 0 and ra.h > 0, name .. ": " .. a .. " has a size")
 			t.ok(L.inside(ra, info.viewW, info.viewH, info.margin), name .. ": " .. a .. " off screen")
 			-- the XP bar may cross the centre box on a phone (the brief's phone rule, 14 Dec)
-			t.ok((a == "xp" and info.form == "phone") or not L.overlaps(ra, hud.centre), name .. ": " .. a .. " in the centre box")
+			-- the XP bar may cross the centre box on a phone (the brief's phone rule, 14 Dec) and in portrait (the game is
+			-- landscape-only: ScreenOrientation stays LandscapeSensor)
+			t.ok((a == "xp" and (info.form == "phone" or not info.landscape)) or not L.overlaps(ra, hud.centre), name .. ": " .. a .. " in the centre box")
 			for _, k in hud.keepOuts do
 				t.ok(not L.overlaps(ra, k), name .. ": " .. a .. " in a touch keep-out")
 			end
@@ -133,7 +136,7 @@ t.test("hud7: PC rail is 2 x 3 under the quest tracker; utility bottom-right; no
 	t.eq(hud.sideRows, 3)
 	t.ok(hud.rail.y >= hud.quest.y + hud.quest.h, "rail under the tracker")
 	t.eq(hud.players.w, 0)
-	t.ok(hud.utility.x + hud.utility.w >= info.viewW - info.margin.right - 1e-9, "utility right-aligned")
+	t.ok(hud.utility.x + hud.utility.w >= info.viewW - L.hudMargins(info).right - 1e-9, "utility right-aligned")
 	t.ok(hud.utility.y > info.viewH * 0.8, "utility at the bottom")
 end)
 
@@ -204,6 +207,32 @@ t.test("with a panel open, the coin plate never sits under the panel (Cameron, 1
 		t.ok(panel.y + panel.h <= h + 1e-6, name .. ": the panel runs off the bottom")
 		t.ok(shell.h > 0, name .. ": the panel kept a height")
 	end
+end)
+
+t.test("hud7: tablet movement tiles stack in the right-hand action column, above the jump keep-out and button, clear of the HUD", function()
+	for _, v in { { 1180, 820 }, { 1366, 1024 }, { 1024, 768 }, { 820, 1180 }, { 1180, 762 } } do
+		local name = v[1] .. "x" .. v[2]
+		local info = L.compute(v[1], v[2], true, nil)
+		t.eq(info.form, "tablet")
+		local hud = L.hud(info, 6, { quest = true, utility = 4, players = true })
+		local p = MoveTiles.check(t, name, info, hud)
+		local z = L.phoneZones(info)
+		for tn, r in { sprint = p.sprint, autoRun = p.autoRun } :: any do
+			-- the tablet keep-out keeps the HUD out of the right 30 %; the action tiles belong in that column
+			t.ok(r.x >= z.jump.x - 1e-9, name .. ": " .. tn .. " left of the action column")
+		end
+		t.eq(p.arrangement, "column", name .. ": stacked above the jump keep-out")
+	end
+	for _, v in { { 1180, 820 }, { 1366, 1024 }, { 1024, 768 }, { 820, 1180 } } do
+		MoveTiles.checkScreen(t, v[1] .. "x" .. v[2], v[1], v[2])
+	end
+end)
+
+t.test("hud7: no movement tiles on PC (keys and Settings only)", function()
+	local Movement = require("../src/Shared/Config/Movement")
+	t.ok(Movement.shiftLockKeys ~= nil and not string.find(Movement.shiftLockKeys, "LeftShift", 1, true), "shift lock is off LeftShift")
+	-- TouchButtons shows only with Roblox's touch jump button; PC never has one, and its keep-outs are empty
+	t.eq(#L.keepOuts(L.compute(1280, 720, false, nil), false), 0)
 end)
 
 return t.finish()

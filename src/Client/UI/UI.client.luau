@@ -44,6 +44,7 @@ local StageActions = require(UI.StageActions)
 local StageBanner = require(UI.StageBanner)
 local Stands = require(UI.Stands)
 local Toasts = require(UI.Toasts)
+local ToastQueue = require(script.Parent.ToastQueue)
 local Theme = require(UI.Theme)
 local Ui = require(UI.UiKit)
 
@@ -444,54 +445,41 @@ local function seatToasts()
 		local r, rows = Layout.toastsOverPanel(info, rects, bottom)
 		Toasts.applyLayout(r, rows)
 	else
-		Toasts.applyLayout(rects.toasts, rects.toastRows)
+		-- polish 8 (Toasts 4): always 8 px under the coin plate, so a toast and the plate can never overlap
+		-- a compact phone's lane is already under the whole top row (the objective sits beside the plate there)
+		Toasts.applyLayout(if rects.compact then rects.toasts else ToastQueue.underPlate(rects.toasts, rects.coins, info.viewW, info.margin.left), rects.toastRows)
 	end
 end
 local platePanel: string? = nil
 -- Phones: where the coin plate goes while a panel is open (inside the header slab, left of the X). nil elsewhere.
-local function phonePlateSpot(): { x: number, y: number, scale: number }?
+-- Where the coin plate docks while a coin-spending panel is open: inside its header slab, left of the X (Layout.
+-- plateInHeader), on every form. nil on a popup, whose header has no room (QA ui7 round 2, N9).
+local function headerPlateSpot(): { x: number, y: number, scale: number }?
 	local info = currentInfo
-	if not info or info.form ~= "phone" then
+	if not info or Panels.isPopup() then
 		return nil
 	end
-	local cam = workspace.CurrentCamera
-	if not cam then
-		return nil
-	end
-	local vp = cam.ViewportSize
-	local okI, tl, br = pcall(function()
+	local okI, tl = pcall(function()
 		return GuiService:GetGuiInset()
 	end)
-	local insets = { top = 0, left = 0, bottom = 0, right = 0 }
-	if okI and tl and br then
-		insets = { top = (tl :: Vector2).Y, left = (tl :: Vector2).X, bottom = (br :: Vector2).Y, right = (br :: Vector2).X }
-	end
-	-- QA ui7 round 2, N9: on a popup (Welcome back) the plate sat on the header over the title. A popup has no room
-	-- for it, so the plate stays where the HUD has it.
-	if Panels.isPopup() then
-		return nil
-	end
+	local insetTop = if okI and tl then (tl :: Vector2).Y else 0
 	local shell, pscale = Panels.shell()
 	local rects = Layout.hud(info, Hud.buttonCount(), Hud.layoutOpts())
-	local spot = Layout.plateInHeader(shell, pscale, info.scale, insets.top, rects.coins)
-	local _ = vp
+	local spot = Layout.plateInHeader(shell, pscale, info.scale, insetTop, rects.coins)
 	return { x = spot.x, y = spot.y, scale = spot.scale }
 end
 
--- Panels that draw their own coin plate in the header: the HUD's hides while they are open (QA ui7b N16: Shop
--- showed coins twice).
-local OWN_COINS: { [string]: boolean } = { shop = true, eggs = true }
+-- ui8 plan #3 (design lead, docs/ui_polish8.md): the floating coin plate competed with every panel. Only panels that
+-- spend coins keep a coin readout, inside the header: Shop and Eggs draw their own; Pets (level up, fuse), Rebirth
+-- and the stage pod stand dock the HUD plate in theirs. Everywhere else (Quests, Index, Skills, Settings, Map, Daily,
+-- Welcome back...) the plate is put away while the panel is open.
+local COIN_DOCK: { [string]: boolean } = { pets = true, rebirth = true, stageEgg = true }
 
--- Where the HUD's coin plate goes while panel `cur` is open: phones, into the header slab; PC and tablet, its own
--- place but lifted above the panel scrim so it stays at full brightness (QA ui7b N16); nil for a panel with its own.
--- Whether the HUD's coin plate is off screen while panel `cur` is open: a panel with its own coin plate (every form,
--- QA ui7c M7: the PC Shop still showed two), or on a phone one whose header carries another plate (Skills, QA N10).
 local function plateHiddenFor(cur: string?): boolean
 	if cur == nil then
 		return false
 	end
-	local info = currentInfo
-	return OWN_COINS[cur] == true or (info ~= nil and info.form == "phone" and not Panels.wantsCoinPlate())
+	return COIN_DOCK[cur] ~= true
 end
 
 local function panelPlateSpot(cur: string?): { x: number, y: number, scale: number }?
@@ -499,9 +487,11 @@ local function panelPlateSpot(cur: string?): { x: number, y: number, scale: numb
 	if not info or plateHiddenFor(cur) then
 		return nil
 	end
-	if info.form == "phone" then
-		return phonePlateSpot()
+	local spot = headerPlateSpot()
+	if spot then
+		return spot
 	end
+	-- a spending popup: the plate stays at its own place, lifted above the scrim at full brightness
 	local rects = Layout.hud(info, Hud.buttonCount(), Hud.layoutOpts())
 	return { x = rects.coins.x, y = rects.coins.y, scale = 1 }
 end
@@ -516,7 +506,7 @@ task.spawn(function()
 			seatToasts()
 			Toasts.setPanelOpen(open)
 			Hud.setCoinsOnly("panel", open) -- QA ui7 B6: behind a panel only the coin plate stays
-			Hud.setPlateSpot(if open then panelPlateSpot(cur) else nil) -- phones: the plate rides in the panel header
+			Hud.setPlateSpot(if open then panelPlateSpot(cur) else nil) -- a coin-spending panel docks the plate in its header (ui8 #3)
 		end
 		-- one panel replaced by another (a popup-sized one has a different header): re-seat the plate
 		if open and cur ~= platePanel then

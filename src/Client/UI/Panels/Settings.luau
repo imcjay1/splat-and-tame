@@ -34,6 +34,20 @@ do
 	end
 end
 
+-- Movement's session toggles (src/Client/Movement/MovementSettings, 14 Dec), optional the same way.
+local MovementSettings: any = nil
+do
+	local client = script.Parent.Parent.Parent
+	local mv = client:FindFirstChild("Movement")
+	local mod = mv and mv:FindFirstChild("MovementSettings")
+	if mod then
+		local ok, m = pcall(require, mod)
+		if ok then
+			MovementSettings = m
+		end
+	end
+end
+
 -- ui7 3D icons (Icons7.setting in the manifest).
 local ICONS = { lowEffects = "lightning", reducedMotion = "clock", music = "music", sfx = "sound", skipCinematics = "skip" }
 local LABELS: { [string]: string } = {
@@ -79,27 +93,11 @@ return {
 
 		-- Polish 8 (Settings 1, 2; A10): a grid of tiles, two across on tablet and PC, each with a 44 px icon tile,
 		-- the setting's name and a real switch. No "Off" buttons and no grey faces: off is the switch's left side.
-		local rects, gridH = Kit7.settingsGrid(api.contentW - 8, #rows, api.form)
-		local grid = Kit.row(content, gridH + T.edge.card + 2, 1)
-		grid.Name = "Tiles"
-		for i, def in rows do
-			local r = rects[i]
-			local holder, card = Ui.surface({
-				Name = "Setting_" .. def.key, Position = UDim2.fromOffset(r.x + 2, r.y), Size = UDim2.fromOffset(r.w, r.h - T.edge.card),
-				fill = "card", radius = T.radius.card, elevation = 2, edge = T.edge.card, stroke = T.outline.normal, gloss = false, ZIndex = 3,
-			}, grid)
-			table.insert(items, holder)
-			local _, tile = Ui.surface({ Name = "IconTile", Position = UDim2.new(0, 12, 0.5, -22), Size = UDim2.fromOffset(44, 44), fill = "well", radius = T.radius.button, elevation = 0, stroke = T.outline.thin, ZIndex = 4 }, card)
-			local ic = Ui.icon(ICONS[def.key] or "settings", 32, nil, tile)
-			ic.AnchorPoint = Vector2.new(0.5, 0.5)
-			ic.Position = UDim2.fromScale(0.5, 0.5)
-			ic.ZIndex = 5
-			Blocks7.text(card, { text = labelFor(def.copy), token = "heading", form = api.form, colour = INK, align = Enum.TextXAlignment.Left,
-				Size = UDim2.new(1, -(68 + 64 + 24), 1, 0), Position = UDim2.fromOffset(68, 0), ZIndex = 5, fit = true })
-			local on = def.on
-			local function changed(now: boolean)
-				on = now
-				api.audio.play("uiClick", 0.6)
+		-- One tile per saved setting, then the movement toggles (Always sprint, Auto-run; saved by Movement) when that folder exists.
+		type TileDef = { key: string, icon: string, label: string, on: boolean, apply: (boolean) -> () }
+		local tiles: { TileDef } = {}
+		for _, def in rows do
+			table.insert(tiles, { key = def.key, icon = ICONS[def.key] or "settings", label = labelFor(def.copy), on = def.on, apply = function(on: boolean)
 				api.net.send("SetSetting", def.key, on)
 				api.clientState.setLocal("settings." .. def.key, on)
 				api.audio.applySettings(api.state().settings)
@@ -108,6 +106,37 @@ return {
 				elseif def.key == "lowEffects" then
 					Motion.setLowEffects(on)
 				end
+			end })
+		end
+		if MovementSettings then
+			for _, mrow in MovementSettings.rows() do
+				table.insert(tiles, { key = mrow.key, icon = mrow.icon, label = mrow.label, on = MovementSettings.get(mrow.key), apply = function(on: boolean)
+					MovementSettings.set(mrow.key, on) -- Movement saves it (PlayerData v4 settings)
+				end })
+			end
+		end
+		local rects, gridH = Kit7.settingsGrid(api.contentW - 8, #tiles, api.form)
+		local grid = Kit.row(content, gridH + T.edge.card + 2, 1)
+		grid.Name = "Tiles"
+		for i, def in tiles do
+			local r = rects[i]
+			local holder, card = Ui.surface({
+				Name = "Setting_" .. def.key, Position = UDim2.fromOffset(r.x + 2, r.y), Size = UDim2.fromOffset(r.w, r.h - T.edge.card),
+				fill = "card", radius = T.radius.card, elevation = 2, edge = T.edge.card, stroke = T.outline.normal, gloss = false, ZIndex = 3,
+			}, grid)
+			table.insert(items, holder)
+			local _, tile = Ui.surface({ Name = "IconTile", Position = UDim2.new(0, 12, 0.5, -22), Size = UDim2.fromOffset(44, 44), fill = "well", radius = T.radius.button, elevation = 0, stroke = T.outline.thin, ZIndex = 4 }, card)
+			local ic = Ui.icon(def.icon, 32, nil, tile)
+			ic.AnchorPoint = Vector2.new(0.5, 0.5)
+			ic.Position = UDim2.fromScale(0.5, 0.5)
+			ic.ZIndex = 5
+			Blocks7.text(card, { text = def.label, token = "heading", form = api.form, colour = INK, align = Enum.TextXAlignment.Left,
+				Size = UDim2.new(1, -(68 + 64 + 24), 1, 0), Position = UDim2.fromOffset(68, 0), ZIndex = 5, fit = true })
+			local on = def.on
+			local function changed(now: boolean)
+				on = now
+				api.audio.play("uiClick", 0.6)
+				def.apply(on)
 			end
 			local tog = Ui.toggle(card, { on = on, onChange = changed })
 			tog.frame.AnchorPoint = Vector2.new(1, 0.5)

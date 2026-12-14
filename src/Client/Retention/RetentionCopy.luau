@@ -90,6 +90,7 @@ RetentionCopy.panel = {
 	chest = "Open the weekly chest",
 	chestBody = "A skill point and a pod with a 1 in {n} Gold chance",
 	reward = "{coins} coins and {xp} XP",
+	chestOdds = "1 in {n} Gold",
 	setReward = "+{percent} coins forever",
 	setLuck = "+{percent} luck forever",
 	setDamage = "+{percent} paint damage forever",

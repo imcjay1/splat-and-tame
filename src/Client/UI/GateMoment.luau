@@ -97,4 +97,65 @@ function GateMoment.nextTitle(beats: { Beat }, i: number, summaryTitle: string):
 	return summaryTitle
 end
 
+------------------------------------------------------------------------ staging (polish pass 8, A11 and Gate items 1 to 3)
+-- The stage every centre moment gets: the scrim at 45 percent (blur where effects allow, so the world gate sign
+-- behind the card cannot be read), slow rays inside the card face, and the outer burst at 35 percent.
+GateMoment.STAGE = {
+	scrim = 0.45, -- scrim opacity (BackgroundTransparency 0.55)
+	innerRays = 0.55, -- GroupTransparency of the rays inside the card: soft light stripes, as in the mock
+	innerRaySeconds = 24, -- one slow turn
+}
+
+local function pick(t: { number }, form: string?): number
+	return t[if form == "tablet" then 2 elseif form == "desktop" then 3 else 1]
+end
+
+export type Row = { y: number, h: number }
+export type StageLayout = {
+	cardW: number, cardH: number, pad: number, tag: Row, tagW: number, title: Row, sub: Row, tiles: Row, tileIcon: number,
+}
+
+-- The stage beat, top to bottom: the "GATE OPEN" tag, the stage name (mega, fitted), the sub-line "Puffmeadow, Stage 2
+-- of 20" 12 px under it in bodyL, then the reward tiles (72 tall with 52 px icons on tablet and PC, 64 and 44 on a
+-- phone, A7). The card is as tall as that stack, so there is no empty band. `vw` is the design viewport width.
+GateMoment.LAYOUT = {
+	widthShare = { 0.78, 0.54, 0.54 }, maxW = 720, pad = { 10, 14, 14 }, tag = { 26, 30, 30 }, tagW = { 150, 170, 170 },
+	title = { 44, 56, 64 }, sub = { 24, 25, 26 }, tile = { 64, 72, 72 }, icon = { 44, 52, 52 }, subGap = 12,
+}
+function GateMoment.stageLayout(form: string?, vw: number): StageLayout
+	local L = GateMoment.LAYOUT
+	local pad = pick(L.pad, form)
+	local tagH, titleH, subH, tileH = pick(L.tag, form), pick(L.title, form), pick(L.sub, form), pick(L.tile, form)
+	local tagY = pad
+	local titleY = tagY + tagH + 4
+	local subY = titleY + titleH + L.subGap
+	local tilesY = subY + subH + (if form == "phone" or form == nil then 10 else 12)
+	return {
+		cardW = math.floor(math.min(vw * pick(L.widthShare, form), L.maxW)),
+		cardH = tilesY + tileH + pad,
+		pad = pad,
+		tag = { y = tagY, h = tagH }, tagW = pick(L.tagW, form),
+		title = { y = titleY, h = titleH },
+		sub = { y = subY, h = subH },
+		tiles = { y = tilesY, h = tileH },
+		tileIcon = pick(L.icon, form),
+	}
+end
+
+-- One reward tile's columns inside `w`: the icon at the left, then the text column (the big line and the caption).
+-- QA ui7d M5: on a phone the columns were too narrow ("Paint...", "New pet..."); the card is wider there now and the
+-- big line fits down to `minText` px before it would ever cut.
+GateMoment.TILE = { inset = 8, gap = 8, right = 6, minText = 12, maxW = 240 }
+function GateMoment.tileColumns(w: number, icon: number): { iconX: number, textX: number, textW: number }
+	local T = GateMoment.TILE
+	local textX = T.inset + icon + T.gap
+	return { iconX = T.inset, textX = textX, textW = math.max(0, w - textX - T.right) }
+end
+
+-- Each tile's width for `n` tiles across the card's inner width (gap 8), capped at TILE.maxW.
+function GateMoment.tileWidth(cardW: number, pad: number, n: number): number
+	local each = math.floor((cardW - 2 * pad - 8 * (math.max(1, n) - 1)) / math.max(1, n))
+	return math.min(each, GateMoment.TILE.maxW)
+end
+
 return GateMoment

@@ -24,7 +24,8 @@ Engine.Funnel = {
 }
 local STAGE3_ORDER = 3
 
-local SETTINGS: { [string]: boolean } = { lowEffects = true, music = true, sfx = true, skipCinematics = true, reducedMotion = true }
+-- SetSetting keys (anything else is ignored). alwaysSprint and autoRun: 14 Dec movement, PlayerData v4.
+local SETTINGS: { [string]: boolean } = { lowEffects = true, music = true, sfx = true, skipCinematics = true, reducedMotion = true, alwaysSprint = true, autoRun = true }
 local BOOST_FIELD: { [string]: string } = { Luck = "luckUntil", DoubleCoins = "doubleCoinsUntil", Invite = "inviteUntil" }
 local LEGENDARY_RANK = 5
 -- Config.Unlocks feature that opens each walk-up stand.

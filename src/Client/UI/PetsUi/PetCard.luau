@@ -168,7 +168,10 @@ function PetCard.block(parent: Instance, api: any, spec: BlockSpec): Block
 		chip.Name = "Corner"
 	end
 	if spec.look then
-		PetCard.badge(face, spec.look, spec.variant, z + 5, UDim2.new(0.5, -29, 0, 4))
+		local lb = PetCard.badge(face, spec.look, spec.variant, z + 5, UDim2.new(0.5, -29, 0, 4))
+		if lb then
+			lb:SetAttribute("Look", true)
+		end
 	end
 	if spec.isNew then
 		Ui.tag(block, Copy.panels.indexNew, "blue").ZIndex = z + 8
@@ -233,6 +236,91 @@ function PetCard.build(parent: Instance, api: any, card: PetsModel.Card, o: Card
 		end
 	end
 	local hit = Ui.make("TextButton", { Name = "Hit", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), ZIndex = 12 }, holder)
+	Motion.press(hit, { face = holder })
+	hit.Activated:Connect(function()
+		if o.audio then
+			o.audio.play("uiClick", 0.5)
+		end
+		if o.onTap then
+			o.onTap()
+		end
+	end)
+	return holder
+end
+
+------------------------------------------------------------------------ the one-page grid tile
+-- A pet tile for the one-page Pets panel (PageLayout.tile places everything INSIDE the tile, so no badge reaches a
+-- neighbour 12 pt away): the rarity block (its gradient and outline say the rarity), the level chip top-left, the
+-- equipped tick top-right, the creature, the Shiny or Gold mark and the five stars on one row, the name at the foot,
+-- and a small round badge with the action that can be done now (PageLayout.badge: "fuse", "star" or "level_up").
+export type TileOpts = {
+	width: number, height: number, order: number, selected: boolean, action: string?, resting: boolean?, restingText: string?,
+	onTap: (() -> ())?, audio: any?,
+}
+function PetCard.tile(parent: Instance, api: any, card: PetsModel.Card, o: TileOpts): GuiObject
+	local PageLayout = require(script.Parent.PageLayout)
+	local L = PageLayout.tile(o.width, o.height, T7.edge.card)
+	local holder = Ui.make("Frame", { Name = "Pet_" .. card.uid, BackgroundTransparency = 1, LayoutOrder = o.order, Size = UDim2.fromOffset(o.width, o.height) }, parent)
+	local b = PetCard.block(holder, api, { creatureId = card.creatureId, rarity = card.rarity, name = "", look = card.look, variant = card.variant, selected = o.selected, z = 2 })
+	local function at(rr: any): (UDim2, UDim2)
+		return UDim2.fromOffset(rr.x, rr.y), UDim2.fromOffset(rr.w, rr.h)
+	end
+	-- the creature where the tile's layout says (PetCard.block centred it on the whole face)
+	if b.icon then
+		local pos, size = at(L.art)
+		b.icon.AnchorPoint = Vector2.zero
+		b.icon.Position = pos
+		b.icon.Size = size
+	end
+	-- the look badge PetCard.block put at the top: the tile shows the look as a mark beside the stars instead
+	for _, c in b.face:GetChildren() do
+		if c:GetAttribute("Look") then
+			c:Destroy()
+		end
+	end
+	local z = 8
+	local lvlPos, lvlSize = at(L.level)
+	local lvl = Ui.chip({ Name = "Level", text = Copy.render(Copy.ui7.levelShort, { n = card.level }), variant = "paper", width = L.level.w, height = L.level.h,
+		size = Kit.type("micro"), pad = 4, Position = lvlPos, ZIndex = z }, b.block)
+	lvl.Name = "Level"
+	local _ = lvlSize
+	if card.equipped then
+		local tick = Ui.icon("check", L.tick.w, nil, b.block)
+		tick.Name = "Equipped"
+		tick.Position = UDim2.fromOffset(L.tick.x, L.tick.y)
+		tick.ZIndex = z
+	end
+	if card.look then
+		local mark = Ui.icon(if card.look == "Gold" then "golden" else "shiny", L.look.w, nil, b.block)
+		mark.Name = "Look"
+		mark.Position = UDim2.fromOffset(L.look.x, L.look.y)
+		mark.ZIndex = z
+	end
+	PetCard.stars(b.block, card.star, L.star, UDim2.fromOffset(L.stars.x, L.stars.y), nil, z)
+	local namePos, nameSize = at(L.name)
+	local name = Ui.text({ Name = "Name", text = card.name, font = "display", size = Kit.type("label"), colour = P.white, fit = true, minSize = 10,
+		Size = nameSize, Position = namePos, ZIndex = z }, b.block)
+	name.TextTruncate = Enum.TextTruncate.AtEnd
+	if o.action then
+		local badge = Ui.make("Frame", { Name = "Action", BorderSizePixel = 0, BackgroundColor3 = Ui.rgb(T7.colours.white), ZIndex = z + 1,
+			Position = UDim2.fromOffset(L.badge.x, L.badge.y), Size = UDim2.fromOffset(L.badge.w, L.badge.h) }, b.block)
+		Ui.pill(badge)
+		Ui.stroke(badge, T7.outline.thin, P.ink)
+		local ic = Ui.icon(o.action, L.badge.w - 6, nil, badge)
+		ic.AnchorPoint = Vector2.new(0.5, 0.5)
+		ic.Position = UDim2.fromScale(0.5, 0.5)
+		ic.ZIndex = z + 2
+		if Motion.effects().loops then
+			Motion.badge(badge)
+		end
+	end
+	if o.resting and o.restingText then
+		local tag = Ui.chip({ text = o.restingText, variant = "teal", width = math.min(o.width - 12, 86), height = 20, size = Kit.type("micro"), pad = 4 }, b.block)
+		tag.AnchorPoint = Vector2.new(0.5, 0.5)
+		tag.Position = UDim2.fromScale(0.5, 0.5)
+		tag.ZIndex = z + 3
+	end
+	local hit = Ui.make("TextButton", { Name = "Hit", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), ZIndex = 14 }, holder)
 	Motion.press(hit, { face = holder })
 	hit.Activated:Connect(function()
 		if o.audio then

@@ -160,7 +160,11 @@ Theme7.space = { xs = 4, s = 8, m = 12, l = 16, xl = 24, xxl = 32 }
 -- (hudBleed), which is how rects 8 px apart came to touch on screen. Layout mirrors these (it requires nothing).
 Theme7.spacing = {
 	grid = 8,
-	hudGap = { phone = 8, tablet = 12, desktop = 12 }, -- pt between any two separate HUD elements
+	hudGap = { phone = 8, tablet = 12, desktop = 12 }, -- pt between two elements of one group (stage plate and gate chip)
+	-- pt between groups (objective, quest tracker, rail, stage strip, utility row, coin plate): ui8 A1. Phones use 12
+	-- where the row has room and never less than hudGap
+	groupGap = { phone = 12, tablet = 16, desktop = 16 },
+	edge = { phone = 8, tablet = 12, desktop = 12 }, -- pt from the safe area's edges (ui8 A1)
 	tileGap = 8, -- pt between the tiles of the rail and of the utility row or fan
 	panelGap = 12, -- pt between the coin plate and an open panel window
 	hudBleed = { top = 3, side = 3, bottom = 9 }, -- design px drawn outside a HUD rect: outline 3, block edge 6
