@@ -412,7 +412,9 @@ local function renderGrid(parent: Instance, api: any, P: PageLayout.Page, state:
 					PetsNet.equip(api, c.uid, not c.equipped)
 				else
 					session.selected = c.uid
-					NewPets.seen(c.uid) -- looked at: the NEW tag goes
+					if NewPets.seen(c.uid) then -- looked at: the NEW tag goes, and stays gone (saved)
+						Deps.Net.send("HatchSeen", "pet", c.uid)
+					end
 					api.refresh()
 				end
 			end,
@@ -514,7 +516,7 @@ return {
 	accent = "pink",
 	icon = "pets",
 	icon7 = "pets",
-	watch = { "pets", "pen", "passes", "petBuffs", "copies", "tree" },
+	watch = { "pets", "pen", "passes", "petBuffs", "copies", "tree", "hatch" },
 	-- one fixed page: the grid well (and, below their first screen, the phone's detail column) are all that scroll
 	fixed = true,
 	-- the large window (Theme7.largeCoverage, about 80 x 80 percent on PC): owner, "UI should take up more of the screen"
@@ -551,9 +553,10 @@ return {
 		for _, c in cards do
 			present[c.uid] = true
 		end
+		NewPets.sync(state.hatch and state.hatch.newUids)
 		NewPets.keepOnly(present)
-		if api.firstRender and type(args) == "table" and type(args.uid) == "string" then
-			NewPets.seen(args.uid) -- opened on this pet: it has been looked at
+		if api.firstRender and type(args) == "table" and type(args.uid) == "string" and NewPets.seen(args.uid) then
+			Deps.Net.send("HatchSeen", "pet", args.uid) -- opened on this pet: it has been looked at
 		end
 		local items: { GuiObject } = { teamStrip(body, api, P, shown, cards, depsNow) }
 		for i, r in P.chips do

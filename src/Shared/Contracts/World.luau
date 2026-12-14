@@ -96,6 +96,10 @@ World.Tags = {
 	SkillShrine = "SkillShrine", -- Hub Model: opens the stat tree (locked until feature StatTree)
 	FeatureLock = "FeatureLock", -- any Model or Part with attribute FeatureId: the client draws the padlock and "Reach X to unlock" while that Config.Unlocks feature is locked
 	OnboardingTarget = "OnboardingTarget", -- Part with attribute GuideKey ("Bridge", "Stand:FireRate", "Gate:Meadow_02"...): where the guide beam ends
+	-- pass 9 R9: the Paint Nest pedestal on each plot (a Part, or a Model with a PrimaryPart), within about 20 studs
+	-- of the plot spawn and inside the Plots.PlotN model it belongs to. The client draws the countdown billboard and
+	-- the "Open nest" prompt on the local player's own one.
+	PaintNest = "PaintNest",
 	FollowerPet = "FollowerPet", -- client-side pet follower Models (never replicated): VFX and attack lunges find them by this tag
 	-- pass 9 hub (world/hub9): reserved spots, invisible Parts built from hub.json markers
 	LeaderboardMount = "LeaderboardMount", -- Hub Part (12 x 10 x 0.4, the board's face plane) in an H_BoardMount frame; attributes MountId ("South1".."South3"), FaceYaw (0 = the board faces -Z); the three also carry tag Leaderboard and Board = TopIncome, TotalTames, Rebirths (Social/HubBoards draws them)
