@@ -79,6 +79,15 @@ Copy.toasts = {
 	QuestComplete = { text = "Quest complete. Tap Quests to claim.", tone = "good", seconds = 3 },
 	QuestClaimed = { text = "Quest reward: {coins} coins", tone = "good", seconds = 3 },
 	QuestsRefreshed = { text = "New daily quests are ready", tone = "info", seconds = 3 },
+	-- pass 9 Team Tame (Notify TeamTame { creatureId, names, assist }): NotifyPrep joins names with Copy.teamTame
+	TeamTame = { text = "Team tame with {names}!", tone = "good", seconds = 3 },
+	TeamTameAssist = { text = "Team tame! {creature} is yours too, with {names}", tone = "good", seconds = 3.5 },
+}
+
+-- Joining words for a list of player names ("Sam", "Sam and Alex", "Sam, Alex and Jo").
+Copy.teamTame = {
+	sep = ", ",
+	andWord = " and ",
 }
 
 -- Rotating quests (12 Dec). defs: one line per Config.Quests pool id; {n} is the target, {island} the island name.

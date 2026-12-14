@@ -23,6 +23,14 @@ local AmbientAssets = require(script.Parent.AmbientAssets)
 local AmbientModel = require(script.Parent.AmbientModel)
 local AmbientZone = require(script.Parent.AmbientZone)
 local LightingCfg = require(Shared:WaitForChild("Config"):WaitForChild("Lighting")) :: any
+-- pass 9: the quality tier (device form stepped down by a low manual graphics quality) is the Fx layer's, so both
+-- ambience layers cap themselves the same way
+local FxKit = require(script.Parent.Parent:WaitForChild("Fx"):WaitForChild("FxKit")) :: any
+
+local function tier(): string
+	local ok, v = pcall(FxKit.form)
+	return if ok and type(v) == "string" then v else FxSettings.form()
+end
 
 local AmbientController = {}
 
@@ -207,7 +215,7 @@ end
 
 local function applyRates()
 	local low = FxSettings.low()
-	local form = FxSettings.form()
+	local form = tier()
 	local rates = AmbientModel.blend(weights, form, low)
 	rates = AmbientModel.scaleGroups(rates, stageScale)
 	rates = AmbientModel.fitBudget(rates, VfxMath.budget(form, "ambient", low))
@@ -278,7 +286,7 @@ local function strike(camPos: Vector3)
 	lastStrikeAt = now
 	strikeT0 = now
 	ensureCC()
-	local form, low = FxSettings.form(), FxSettings.low()
+	local form, low = tier(), FxSettings.low()
 	if AmbientModel.allowBolt(form, low) then
 		local rig = ensureBolt()
 		local x1, y1, z1 = AmbientModel.boltPoint(camPos.X, camPos.Y, camPos.Z, rand)
@@ -337,7 +345,7 @@ local function stepPen(now: number, camPos: Vector3)
 		return
 	end
 	local near = (pen.Position - camPos).Magnitude < 90
-	local low, form = FxSettings.low(), FxSettings.form()
+	local low, form = FxSettings.low(), tier()
 	-- soft sparkles over the pen
 	if not penSparklePart then
 		local p = Instance.new("Part")

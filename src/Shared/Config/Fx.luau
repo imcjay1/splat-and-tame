@@ -51,7 +51,10 @@ Fx.budget = {
 	-- always has room even when the ambience is busy. Continuous emitters (standing loads) are squeezed
 	-- first when the room runs out, highest priority served first.
 	priorities = { cinematic = 4, tame = 3, reward = 2, ambient = 1 },
-	ceilings = { cinematic = 1.0, tame = 0.9, reward = 0.75, ambient = 0.35 },
+	-- ambient 0.45 (pass 9, was 0.35): waterfalls and under-island clouds joined the camera ambience. Standing
+	-- ambient loads never block a burst above them (they are squeezed on the next rebalance), so this only lets
+	-- the quiet scenes be fuller.
+	ceilings = { cinematic = 1.0, tame = 0.9, reward = 0.75, ambient = 0.45 },
 	lowScale = 0.5, -- Low effects halves the cap and every burst
 	lowAmbient = 0.25, -- and keeps only a quarter of the ambience (layers marked lowOff go entirely)
 	minBurst = 1, -- a granted burst is never below this unless the room is zero
@@ -113,12 +116,15 @@ Fx.tame = {
 ---------------------------------------------------------------- wild creature auras (spot rare ones)
 -- ring: a subtle flat ground ring under the creature; sparkles: rate of slow sparkles around the body;
 -- beam: a light column to the sky (Mythic and Secret), seen from across the island.
+-- Pass 9: every Rare+ gets a rarity-coloured sky beam so it reads from across the island. beamScale scales the
+-- beam's width, height and strength (Rare a thin hint, Secret the full column); the device cap (caps.skyBeams)
+-- still applies, rarest first, so a phone never draws more than 2.
 Fx.aura = {
-	Rare = { ring = true, ringAlpha = 0.65, sparkles = 1.5, beam = false },
-	Epic = { ring = true, ringAlpha = 0.55, sparkles = 2.5, beam = false },
-	Legendary = { ring = true, ringAlpha = 0.45, sparkles = 3.5, beam = false },
-	Mythic = { ring = true, ringAlpha = 0.4, sparkles = 4.5, beam = true },
-	Secret = { ring = true, ringAlpha = 0.35, sparkles = 5.5, beam = true },
+	Rare = { ring = true, ringAlpha = 0.65, sparkles = 1.5, beam = true, beamScale = 0.45 },
+	Epic = { ring = true, ringAlpha = 0.55, sparkles = 2.5, beam = true, beamScale = 0.6 },
+	Legendary = { ring = true, ringAlpha = 0.45, sparkles = 3.5, beam = true, beamScale = 0.8 },
+	Mythic = { ring = true, ringAlpha = 0.4, sparkles = 4.5, beam = true, beamScale = 1 },
+	Secret = { ring = true, ringAlpha = 0.35, sparkles = 5.5, beam = true, beamScale = 1.15 },
 }
 Fx.auraRange = 220 -- creatures further away get no ring or sparkles
 Fx.beamRange = 900 -- sky beams show this far
@@ -217,6 +223,13 @@ Fx.ambient = {
 	deviceScale = { desktop = 1, tablet = 0.7, phone = 0.45 },
 	crossfade = 1, -- short, so a switch never shows two islands at once for long (Studio review 3)
 	islands = {
+		-- Hub: fireflies round the home plots. duskFloor keeps a few out in the hub's afternoon light; the full
+		-- swarm comes with dusk (ClockTime past `dusk.start`). Pollen over the hub is the older Ambient layer's.
+		Home = {
+			{ id = "fireflies", tex = "glow_soft", colour = { 0xD9FF7A, 0xFFF59A }, size = { 0.26, 0.38 }, life = { 3, 5 },
+				speed = { 0.3, 0.9 }, accel = { 0, 0.15, 0 }, light = 1, rate = 5, dusk = true, duskFloor = 0.45,
+				alpha = { 0.1, 1 }, lowOff = true },
+		},
 		Meadow = {
 			{ id = "pollen", tex = "glow_soft", colour = { 0xFFF3B0, 0xFFE38A }, size = { 0.12, 0.22 }, life = { 5, 8 },
 				speed = { 0.2, 0.6 }, accel = { 0.2, 0.15, 0 }, light = 0.6, rate = 6, alpha = { 0.3, 1 } },
@@ -236,6 +249,10 @@ Fx.ambient = {
 				speed = { 0, 0.1 }, light = 1, rate = 6 },
 			{ id = "motes", tex = "glow_soft", colour = { 0xBFE6FF, 0x8FBFF5 }, size = { 0.1, 0.2 }, life = { 6, 9 },
 				speed = { 0.2, 0.5 }, accel = { 0.25, 0.05, 0.1 }, light = 0.5, rate = 6, alpha = { 0.4, 1 } },
+			-- floating shards: the 4-point sparkle squashed tall reads as a slow-turning crystal sliver
+			{ id = "shards", tex = "sparkle_4pt", colour = { 0xE6F4FF, 0x9AD8FF, 0xC9B6FF }, size = { 0.55, 0.4 }, life = { 5, 8 },
+				speed = { 0.1, 0.35 }, accel = { 0.05, 0.22, 0.05 }, light = 0.7, rate = 2.5, squash = 1.2, rotSpeed = { -25, 25 },
+				alpha = { 0.25, 1 }, lowOff = true },
 		},
 		Storm = {
 			{ id = "sheets", tex = "fx_rain_sheet", colour = { 0xC8D6EA }, size = { 6, 9 }, life = { 0.9, 1.2 },
@@ -250,5 +267,111 @@ Fx.ambient = {
 		width = 10, glow = 6, glowRange = 160, time = 0.18, flickerAt = 0.08 },
 	dusk = { start = 17, full = 19, endFull = 5, stop = 6.5, floor = 0.2 }, -- ClockTime window; floor = share by day
 }
+
+---------------------------------------------------------------- pass 9: device quality tiers
+-- The device form (phone, tablet, desktop from the screen and touch) is stepped down by the player's own Roblox
+-- graphics quality when they set one by hand (Automatic leaves the form alone): quality 1 to `phoneAtOrBelow` draws
+-- like a phone, up to `tabletAtOrBelow` like a tablet. Every cap in this file is keyed by that tier.
+Fx.quality = { phoneAtOrBelow = 3, tabletAtOrBelow = 6 }
+
+---------------------------------------------------------------- pass 9: under-island cloud wisps
+-- Slow, big, soft puffs drifting under the island the camera is near (between the island's underside and the cloud
+-- bank far below), so the islands sit in cloud rather than over a void. Standing ambient loads; at most `islands` at
+-- once, nearest first within `range` of the camera. depth: studs under the island origin; spread: share of the
+-- 640-stud footprint the puffs fill. rate is per second on desktop, deviceScale for the rest. lowOff.
+Fx.underClouds = {
+	islands = 2, range = 1100, depth = 150, height = 60, spread = 0.85,
+	rate = { desktop = 0.9, tablet = 0.6, phone = 0.35 },
+	hub = { depth = 85, spread = 0.9 }, -- the hub is 288 studs across, not 640, and its underside is shallower
+	spec = { tex = "glow_soft", colour = { 0xFFFFFF, 0xEAF3FF }, size = { 46, 70 }, life = { 16, 22 }, speed = { 0.6, 1.4 },
+		accel = { 0.25, 0.05, 0.1 }, alpha = { 0.72, 1 }, light = 0, rotSpeed = { -4, 4 } },
+	lowOff = true,
+}
+
+---------------------------------------------------------------- pass 9: waterfalls
+-- Kit waterfalls (KitPiece models whose KitId contains a `match`) get mist at the foot and spray at the lip; the
+-- frozen and toffee falls get their own look. Nearest first within `range`, at most caps[tier] at once. Standing
+-- ambient loads, so a busy fight squeezes them first. Rates are per second on desktop (phone x deviceScale).
+Fx.waterfalls = {
+	range = 200,
+	caps = { desktop = 5, tablet = 3, phone = 2 },
+	deviceScale = { desktop = 1, tablet = 0.7, phone = 0.5 },
+	refresh = 0.75,
+	styles = { -- first match wins, so the specific names come first
+		{ match = "ToffeeFall", style = "toffee" },
+		{ match = "FrozenFall", style = "ice" },
+		{ match = "IceFall", style = "ice" },
+		{ match = "Waterfall", style = "water" },
+	},
+	looks = {
+		water = {
+			mist = { tex = "glow_soft", colour = { 0xFFFFFF, 0xDDF2FF }, size = { 3.5, 7 }, life = { 2.2, 3.2 }, speed = { 1.5, 3 },
+				accel = { 0, 1.4, 0 }, drag = 0.8, alpha = { 0.55, 1 }, light = 0.1, rotSpeed = { -20, 20 }, rate = 4.5 },
+			spray = { tex = "sparkle_4pt", colour = { 0xFFFFFF, 0xBFE8FF }, size = { 0.35, 0 }, life = { 0.5, 0.9 }, speed = { 4, 8 },
+				spread = 50, accel = { 0, -14, 0 }, light = 0.8, rate = 5, lowOff = true },
+		},
+		ice = {
+			mist = { tex = "glow_soft", colour = { 0xE6F4FF, 0xC9E4FF }, size = { 2.5, 4.5 }, life = { 3, 4 }, speed = { 0.3, 0.8 },
+				accel = { 0, 0.4, 0 }, alpha = { 0.7, 1 }, light = 0.2, rate = 2.5 },
+			spray = { tex = "sparkle_4pt", colour = { 0xFFFFFF, 0xC9B6FF }, size = { 0.45, 0 }, life = { 0.4, 0.7 }, speed = { 0, 0.3 },
+				light = 1, rate = 3, lowOff = true },
+		},
+		toffee = {
+			mist = { tex = "glow_soft", colour = { 0xFFE6C4, 0xFFD39A }, size = { 2.5, 4 }, life = { 2, 3 }, speed = { 0.5, 1.2 },
+				accel = { 0, 0.8, 0 }, alpha = { 0.75, 1 }, light = 0, rate = 2 },
+			spray = { tex = "sparkle_4pt", colour = { 0xFFFFFF, 0xFFE6F4 }, size = { 0.3, 0 }, life = { 0.5, 0.8 }, speed = { 0.2, 0.6 },
+				light = 1, rate = 2, lowOff = true },
+		},
+	},
+}
+
+---------------------------------------------------------------- pass 9: rare spawn moments
+-- The first time this client sees a Rare+ wild creature within `range`: a rarity-coloured flare shoots up from it
+-- (a beam that rises in `rise` seconds and fades by `time`), a ground ring and a sparkle burst, and the
+-- Events.client RareSpawnSeen cue (audio hooks it). While it is off screen a soft glint sits on the screen edge in
+-- its direction for `edge.seconds` (closest, rarest one only), then lets go.
+Fx.rareSpawn = {
+	range = 420,
+	remember = 200, -- uids kept to tell a new creature from one that streamed back in
+	rise = 0.35, time = 3.2, height = 140, width = 5, sparkles = 24, ring = 16,
+	edge = {
+		seconds = 9, minRank = 3, range = 260,
+		size = { desktop = 64, tablet = 56, phone = 44 }, -- px, before UI scale
+		inset = 14, -- px from the screen edge (and kept clear of the safe-area insets)
+		pulse = 1.1, alpha = 0.25, -- strongest transparency; it breathes from here to 0.6
+	},
+}
+
+---------------------------------------------------------------- pass 9: gate opening
+-- The barrier shatters into paint shards that splat where they land; as the gate card (Present "gate:<stageId>")
+-- comes up, the path ahead lights up marker by marker and confetti falls over the gateway. presentWait: the path and
+-- confetti wait at most this long for the card. Counts are per tier; Low effects uses `low`.
+Fx.gateOpen = {
+	presentWait = 2.5,
+	shards = { desktop = 18, tablet = 12, phone = 8, low = 4 },
+	shardSize = { 0.7, 1.5 }, shardSpeed = { 10, 22 }, shardUp = { 6, 14 }, gravity = 46, shardLife = 1.4,
+	splat = { size = { 2.2, 3.6 }, hold = 1.6, fade = 1.0 },
+	path = { markers = { desktop = 12, tablet = 10, phone = 8, low = 5 }, step = 4.5, first = 3, interval = 0.07,
+		size = 4.5, hold = 2.4, fade = 0.8, sparkles = 3, probe = 24 },
+	confetti = { desktop = 70, tablet = 50, phone = 30, low = 14 },
+	confettiHeight = 22, confettiArea = 26,
+	confettiSpec = { tex = "fx_confetti", size = { 0.55, 0.45 }, life = { 3.2, 4.4 }, speed = { 1, 4 }, accel = { 0, -7, 0 },
+		drag = 0.7, rot = { 0, 360 }, rotSpeed = { -300, 300 }, shape = "Box" },
+	fallbackDelay = 1.2, -- the StageUnlocked notify plays the old burst only if no barrier opened by then
+}
+
+---------------------------------------------------------------- pass 9: coin numbers and income ticks
+-- "+n" floats over the player when coins land (chests, offline, rewards) and the small income tick a pen can play
+-- (Fx.play("incomeTick", { model | pos, coins })). The number grows with the value on a log scale, capped.
+Fx.coinFloat = {
+	max = { desktop = 8, tablet = 6, phone = 4 }, -- floats on screen at once; the oldest goes first
+	textSize = 26, -- px at scale 1
+	minScale = 0.8, perDecade = 0.16, maxScale = 1.7,
+	rise = 4.5, time = 1.2, lift = 3.2, -- studs it rises, seconds it lives, studs above the target it starts
+	maxDistance = 140,
+	colours = { { at = 0, colour = 0xFFE680 }, { at = 1000, colour = 0xFFC93C }, { at = 1000000, colour = 0xFF9A2E } },
+	ink = 0x1B1B2F,
+}
+Fx.incomeTick = { minGap = 0.6, sparkles = 3, scale = 0.7, hop = 2.2, time = 0.7 }
 
 return Fx

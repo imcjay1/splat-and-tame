@@ -1,6 +1,7 @@
 --!strict
 -- Rewards and player progression in the world:
---   coins          a burst of coin billboards that pop out, then magnet into the player
+--   coins          a burst of coin billboards that pop out, then magnet into the player, and (pass 9) a "+n"
+--                  float over the player as they land when the value is known
 --   chestOpen      a gold burst, ring and lid-pop sparkles, then the coins
 --   offlineShower  coins rain down round the player in waves on join, then magnet in
 --   levelUp        a light pillar plus a ring burst at the player
@@ -14,6 +15,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local FxKit = require(script.Parent.FxKit)
 local FxRarity = require(script.Parent.FxRarity)
+local FxCoinFloat = require(script.Parent.FxCoinFloat)
 
 local World = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Contracts"):WaitForChild("World")) :: any
 
@@ -56,8 +58,9 @@ local function flyCoin(start: Vector3, v: Vector3, delay: number)
 			local d = Vector3.new(tp.X - px, tp.Y + 1 - py, tp.Z - pz).Magnitude
 			if d <= C.arriveDist then
 				done = true
-				FxKit.burst(Vector3.new(px, py, pz), { tex = "sparkle_4pt", size = { 0.5, 0 }, life = { 0.2, 0.3 }, speed = { 2, 5 }, light = 1 },
-					2, { priority = "reward", colour = 0xFFE680 })
+				-- pickup sparkle: a pinch of gold where the coin meets the player
+				FxKit.burst(Vector3.new(px, py, pz), { tex = "sparkle_4pt", size = { 0.6, 0 }, life = { 0.2, 0.35 }, speed = { 3, 7 },
+					spread = 120, light = 1 }, 3, { priority = "reward", colour = { 0xFFF6C8, 0xFFE680 } })
 			end
 		end
 		spin += dt * 540
@@ -90,6 +93,16 @@ function FxRewards.coins(opts: any)
 	end
 	FxKit.burst(pos :: Vector3, { tex = "sparkle_4pt", size = { 0.7, 0 }, life = { 0.3, 0.5 }, speed = { 6, 12 }, light = 1 }, 10,
 		{ priority = "reward", colour = { 0xFFF0A8, 0xFFC93C } })
+	-- the value floats over the player as the first coins arrive (only when the caller said what it was worth)
+	if type(opts.coins) == "number" and opts.coins > 0 and opts.float ~= false then
+		local value = opts.coins
+		task.delay(C.burstTime + 0.3, function()
+			local r = FxKit.root(player)
+			if r then
+				FxCoinFloat.float(r, value)
+			end
+		end)
+	end
 end
 
 -- Fx.play("chestOpen", { pos, coins? }).
@@ -108,7 +121,7 @@ function FxRewards.chestOpen(opts: any)
 	FxKit.flash(pos + Vector3.new(0, 2, 0), col, 3, 16, 0.5)
 	task.delay(0.12, function()
 		FxRewards.coins({ pos = pos + Vector3.new(0, 1.5, 0), count = opts.count,
-			coins = opts.coins or K.coins * Cfg.coins.perCoin })
+			coins = opts.coins or K.coins * Cfg.coins.perCoin, float = type(opts.coins) == "number" })
 	end)
 end
 
@@ -121,6 +134,15 @@ function FxRewards.offlineShower(opts: any)
 		per = math.max(2, math.floor(per * Cfg.budget.lowScale))
 	end
 	local waves = math.clamp(math.floor(math.log10(math.max(10, opts.coins or 100))), 1, O.waves)
+	if type(opts.coins) == "number" and opts.coins > 0 then
+		local total = opts.coins
+		task.delay((waves - 1) * O.waveGap + Cfg.coins.burstTime + 0.6, function()
+			local r = FxKit.root(player)
+			if r then
+				FxCoinFloat.float(r, total)
+			end
+		end)
+	end
 	for w = 1, waves do
 		task.delay((w - 1) * O.waveGap, function()
 			local centre = playerPos()
