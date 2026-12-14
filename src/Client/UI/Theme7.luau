@@ -169,6 +169,15 @@ Theme7.spacing = {
 	panelGap = 12, -- pt between the coin plate and an open panel window
 	hudBleed = { top = 3, side = 3, bottom = 9 }, -- design px drawn outside a HUD rect: outline 3, block edge 6
 	panelBleed = 5, -- design px the panel window's outline draws outside the window
+	-- Inside panels (owner, QA round 8: "no two UI elements touch" failed in every panel). Gaps are between DRAWN
+	-- edges (the outline and the block edge count), never between layout boxes: Kit7.bleed gives what a component
+	-- draws outside its box and Kit7.pad turns a token into the layout padding that produces it.
+	panel = {
+		sibling = 8, -- between any two siblings (tabs, chips, tiles in a grid, a button and a card)
+		card = 12, -- between two cards
+		edge = 12, -- between a card and the panel's edge
+		header = 12, -- between header buttons (Home and Close)
+	},
 }
 Theme7.radius = { chip = 8, button = 14, card = 16, panel = 24, pill = 999 }
 Theme7.outline = { thin = 2, normal = 3, thick = 4, panel = 5 } -- UIStroke thickness in ink

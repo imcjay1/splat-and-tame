@@ -173,16 +173,18 @@ end
 function Kit7.settingsGrid(w: number, n: number, form: string?): ({ { x: number, y: number, w: number, h: number } }, number)
 	local phone = form == nil or form == "phone"
 	local cols = if phone or w < 520 then 1 else 2
-	local gap = if phone then 8 else 12
+	-- a tile's box includes its edge and it draws a 3 px outline all round: 12 px between DRAWN tiles (cards)
+	local tile = Kit7.bleed("tile")
+	local gap = Kit7.pad(Kit7.space("card"), tile, tile, "x")
 	local th = if phone then 76 else 96
-	local tw = math.floor((w - (cols - 1) * gap) / cols)
+	local tw = math.floor((w - 2 * tile.side - (cols - 1) * gap) / cols)
 	local out = {}
 	for i = 1, n do
 		local col, row = (i - 1) % cols, math.floor((i - 1) / cols)
-		out[i] = { x = col * (tw + gap), y = row * (th + gap), w = tw, h = th }
+		out[i] = { x = tile.side + col * (tw + gap), y = tile.top + row * (th + gap), w = tw, h = th }
 	end
 	local rows = math.ceil(n / cols)
-	return out, if n > 0 then rows * th + (rows - 1) * gap else 0
+	return out, if n > 0 then tile.top + rows * th + (rows - 1) * gap + tile.bottom else 0
 end
 
 -- Daily's row of seven with day 7 as the prize (polish 8, Daily 1): six equal tiles and a seventh 1.4 times as wide.
@@ -218,6 +220,103 @@ function Kit7.sortGoals(rows: { any }): { any }
 		out[i] = k.r
 	end
 	return out
+end
+
+------------------------------------------------------------------------ spacing on drawn edges (owner's rule)
+-- What a component DRAWS outside its layout box, in design px: its ink outline all round, and its block edge
+-- below. Two boxes 10 px apart whose cards each bleed 3 above and 8 below are drawn 1 px apart: that is how every
+-- panel came to "touch" (QA round 8). Kinds: card, button (large / medium / small), chip, tab, tile, well, row.
+export type Bleed = { top: number, side: number, bottom: number }
+export type Rect = { x: number, y: number, w: number, h: number }
+
+function Kit7.bleedOf(outline: number, edge: number?): Bleed
+	return { top = outline, side = outline, bottom = outline + (edge or 0) }
+end
+
+function Kit7.bleed(kind: string, size: string?): Bleed
+	if kind == "card" then
+		return Kit7.bleedOf(T.component.card.outline, T.component.card.edge)
+	elseif kind == "button" then
+		local b = (BUTTON :: any)[size or "medium"] or BUTTON.medium
+		return Kit7.bleedOf(b.outline, 0) -- a button's box already includes its edge (height is face plus edge)
+	elseif kind == "chip" then
+		return Kit7.bleedOf(T.component.chip.outline, 0)
+	elseif kind == "tab" then
+		return Kit7.bleedOf(T.outline.normal, 0) -- the tab row's height includes the edge
+	elseif kind == "tile" then
+		return Kit7.bleedOf(T.outline.normal, 0) -- a tile's box includes its edge (PetCard.block, Daily, Settings)
+	elseif kind == "well" then
+		return Kit7.bleedOf(T.component.well.outline, 0)
+	elseif kind == "row" then
+		return Kit7.bleedOf(T.outline.normal, 0) -- a list row: whatever it holds may draw a 3 px outline past it
+	end
+	return { top = 0, side = 0, bottom = 0 }
+end
+
+function Kit7.drawn(r: Rect, b: Bleed?): Rect
+	local bl = b or { top = 0, side = 0, bottom = 0 }
+	return { x = r.x - bl.side, y = r.y - bl.top, w = r.w + 2 * bl.side, h = r.h + bl.top + bl.bottom }
+end
+
+-- The gap between two drawn rects: the clear distance on the axis that separates them; negative when they overlap.
+function Kit7.drawnGap(a: Rect, b: Rect): number
+	local dx = math.max(b.x - (a.x + a.w), a.x - (b.x + b.w))
+	local dy = math.max(b.y - (a.y + a.h), a.y - (b.y + b.h))
+	return math.max(dx, dy)
+end
+
+-- The smallest drawn gap among siblings. items: { rect, bleed?, name? }. Returns the gap and the two names
+-- (math.huge when there are fewer than two items).
+function Kit7.minDrawnGap(items: { { rect: Rect, bleed: Bleed?, name: string? } }): (number, string?, string?)
+	local best, an, bn = math.huge, nil, nil
+	local drawn = {}
+	for i, it in items do
+		drawn[i] = Kit7.drawn(it.rect, it.bleed)
+	end
+	for i = 1, #items do
+		for j = i + 1, #items do
+			local g = Kit7.drawnGap(drawn[i], drawn[j])
+			if g < best then
+				best, an, bn = g, items[i].name or tostring(i), items[j].name or tostring(j)
+			end
+		end
+	end
+	return best, an, bn
+end
+
+-- The layout padding that leaves `token` px between the DRAWN edges of two boxes. axis "y": a above b; "x": a
+-- left of b.
+function Kit7.pad(token: number, a: Bleed?, b: Bleed?, axis: string?): number
+	local za = a or { top = 0, side = 0, bottom = 0 }
+	local zb = b or za
+	if axis == "x" then
+		return token + za.side + zb.side
+	end
+	return token + za.bottom + zb.top
+end
+
+-- Panel spacing tokens (Theme7.spacing.panel).
+function Kit7.space(name: string): number
+	return (T.spacing.panel :: any)[name]
+end
+
+-- A list slot: the layout box a stacked item takes so that the list's padding is the drawn gap. A card `h` tall
+-- takes h plus what it draws above and below; the item sits `top` px down inside its slot.
+function Kit7.slot(h: number, b: Bleed): { h: number, top: number }
+	return { h = h + b.top + b.bottom, top = b.top }
+end
+
+-- Rects of a vertical stack of slots (what a UIListLayout does), `padding` apart, starting at `y0`. Each item:
+-- { h, bleed }. Returns the item rects (the box each item DRAWS from, so Kit7.drawn applies) and the total height.
+function Kit7.stack(items: { { h: number, bleed: Bleed? } }, w: number, padding: number, y0: number?): ({ Rect }, number)
+	local y = y0 or 0
+	local out = {}
+	for i, it in items do
+		local b = it.bleed or { top = 0, side = 0, bottom = 0 }
+		out[i] = { x = 0, y = y + b.top, w = w, h = it.h }
+		y += it.h + b.top + b.bottom + (if i < #items then padding else 0)
+	end
+	return out, y - (y0 or 0)
 end
 
 -- Does a scroller with this canvas and this view (same units) need its bar? Layout rounding is not a scroll.
@@ -351,13 +450,14 @@ function Kit7.tabRow(labelWidths: { number }, available: number, gap: number, pa
 	for _, lw in labelWidths do
 		total += lw + padX * 2 + iconW
 	end
-	total += gap * math.max(0, #labelWidths - 1)
-	local k = if total > available and total > 0 then available / total else 1
+	-- when the row is too wide only the TABS narrow: the gaps stay whole, or squeezed tabs would touch
+	local gaps = gap * math.max(0, #labelWidths - 1)
+	local k = if total + gaps > available and total > 0 then math.max(0.1, (available - gaps) / total) else 1
 	local x = 0
 	for i, lw in labelWidths do
 		local w = math.floor((lw + padX * 2 + iconW) * k)
 		out[i] = { x = math.floor(x), w = w }
-		x += w + gap * k
+		x += w + gap
 	end
 	return out
 end
