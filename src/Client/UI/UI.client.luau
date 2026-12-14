@@ -206,6 +206,17 @@ local function applyLayout()
 	Offers.applyLayout(info, rects.side)
 end
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(applyLayout)
+-- Pass 9: the player's "UI size" (Settings: Small, Normal, Large) is a factor on every UIScale (Layout.setUiSize),
+-- so type and touch targets change together. A change lays the HUD and any open panel out again.
+local function applyUiSize()
+	local s = ClientState.get()
+	if Layout.setUiSize(Layout.uiSizeOf(if s then s.settings else nil)) then
+		applyLayout()
+		Panels.applyLayout()
+	end
+end
+ClientState.onChanged("settings", applyUiSize)
+task.defer(applyUiSize)
 UserInputService:GetPropertyChangedSignal("TouchEnabled"):Connect(applyLayout)
 require(script.Parent.HudSlots).onChanged(applyLayout)
 applyLayout()
@@ -244,7 +255,7 @@ end)
 Panels.setHudHitTest(Hud.sideRects) -- a side-button tap while a panel is open switches to that panel
 Guide.init()
 ChestHint.init()
-PadNav.init(Panels, Hud.sideGroup)
+PadNav.init(Panels, Hud.sideGroup, Hud.utilityGroup)
 DevChecks.run()
 
 local World = Deps.World

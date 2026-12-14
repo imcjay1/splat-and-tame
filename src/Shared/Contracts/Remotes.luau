@@ -192,7 +192,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		args = { { name = "key", type = "string" }, { name = "value", type = "boolean" } },
 		limit = { perSecond = 2, burst = 4 },
 		owner = "Economy",
-		notes = "Keys: lowEffects, music, sfx, skipCinematics, reducedMotion, alwaysSprint, autoRun (v4, 14 Dec movement: the sprint toggle, and whether the player uses auto-run, which highlights its tile; a join never starts a run). The value must be a boolean (Net checks it); unknown keys are ignored.",
+		notes = "Keys: lowEffects, music, sfx, skipCinematics, reducedMotion, uiSmall, uiLarge (pass 9, additive: the UI size option; both off is Normal and the server never leaves both on), alwaysSprint, autoRun (v4, 14 Dec movement: the sprint toggle, and whether the player uses auto-run, which highlights its tile; a join never starts a run). The value must be a boolean (Net checks it); unknown keys are ignored.",
 	},
 	TutorialStep = {
 		kind = "Event",
@@ -208,7 +208,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		args = { { name = "name", type = "string" }, { name = "value", type = "string?" } },
 		limit = { perSecond = 2, burst = 5 },
 		owner = "Analytics",
-		notes = "UI-only analytics (OfferShown, OfferClicked, CinematicShown, CinematicSkipped, IndexOpened, ShopOpened). Server whitelists names flagged clientReported in Analytics.Custom. value format: '<number>|<field1>|<field2>|<field3>' = the event's numeric value then its fields in Analytics.Custom order, e.g. '7.0|Mythic' or '9.5|DoubleCoins|PenFull'. Server parses with Analytics.parseClientValue and drops anything malformed.",
+		notes = "UI-only analytics (OfferShown, OfferClicked, CinematicShown, CinematicSkipped, IndexOpened, ShopOpened, UiSizeChanged). Server whitelists names flagged clientReported in Analytics.Custom. value format: '<number>|<field1>|<field2>|<field3>' = the event's numeric value then its fields in Analytics.Custom order, e.g. '7.0|Mythic' or '9.5|DoubleCoins|PenFull'. Server parses with Analytics.parseClientValue and drops anything malformed.",
 	},
 
 	---------------------------------------------------------------- pass 4, client -> server (docs/pass4_design.md)

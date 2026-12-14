@@ -415,6 +415,14 @@ function Panels.setTab(i: number): boolean
 	return true
 end
 
+-- The open panel's tab and how many it has (0 when it has none): the gamepad's LB / RB step through them.
+function Panels.tabInfo(): (number, number)
+	if not openName or not tabsApi then
+		return 1, 0
+	end
+	return tabIndex, tabCount
+end
+
 function Panels.current(): string?
 	return openName
 end
@@ -722,6 +730,7 @@ function Panels.init(_root: Instance, hooks: { playTame: (any, any?) -> (), auto
 		Name = "PanelBackdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(Theme7.colours.scrim),
 		BackgroundTransparency = 1, Text = "", AutoButtonColor = false, BorderSizePixel = 0, ZIndex = 1,
 	}, rootFrame)
+	backdrop.Selectable = false -- the gamepad closes with B, never by selecting the scrim
 	-- the scale root is smaller than the screen when scale > 1; the backdrop must still cover everything
 	backdrop.AnchorPoint = Vector2.new(0.5, 0.5)
 	backdrop.Position = UDim2.fromScale(0.5, 0.5)
@@ -759,6 +768,7 @@ function Panels.init(_root: Instance, hooks: { playTame: (any, any?) -> (), auto
 	-- a window tap must not fall through to the backdrop and close it (first child, so everything else draws above)
 	local sink = Ui.make("TextButton", { Name = "Sink", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 1 }, face)
 	sink.Active = true
+	sink.Selectable = false -- never a gamepad stop: it is only there to swallow taps
 
 	tabsRow = Ui.make("Frame", { Name = "TabsRow", BackgroundTransparency = 1, Visible = false, ZIndex = 4 }, face)
 	contentGroup = Ui.make("CanvasGroup", { Name = "ContentGroup", BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 3 }, face)
