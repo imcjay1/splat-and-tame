@@ -154,9 +154,28 @@ t.test("with a panel open, the coin plate never sits under the panel (Cameron, 1
 		local s = hinfo.scale
 		local plate = { x = hud.coins.x * s, y = TOP + hud.coins.y * s, w = hud.coins.w * s, h = hud.coins.h * s }
 		local pinfo = L.compute(w, h, touch, { top = TOP, left = 0, bottom = 0, right = 0 })
+		local ps = pinfo.scale
+		if pinfo.form == "phone" then
+			-- phones keep the full panel (clearTop zero); the plate rides inside the header slab, left of the X
+			local shell = Kit7.shell(pinfo.form, pinfo.viewW, pinfo.viewH, pinfo.scale, pinfo.margin)
+			-- (the "under the top bar" sizes are HUD-frame heights already: removing the bar again is not a real screen)
+			if not string.find(name, "under the top bar", 1, true) then
+				t.ok(shell.h / pinfo.viewH >= 0.8 - 1e-9, name .. ": the phone panel kept 80 % of the height")
+			end
+			local spot = L.plateInHeader(shell, ps, s, TOP, hud.coins)
+			local header = { x = shell.x * ps, y = shell.y * ps, w = shell.w * ps, h = shell.header * ps }
+			local close = { x = (shell.x + shell.w - shell.closeInset - shell.close) * ps, y = header.y, w = shell.close * ps, h = header.h }
+			local r = spot.screen
+			t.ok(r.x >= header.x and r.y >= header.y - 1e-6 and r.x + r.w <= header.x + header.w and r.y + r.h <= header.y + header.h + 1e-6, name .. ": the plate leaves the header slab")
+			t.ok(not L.overlaps(r, close), name .. ": the plate covers the close button")
+			t.ok(r.w > 40 and spot.scale > 0.3, name .. ": the plate is still readable in the header")
+			-- the plate's HUD-space spot maps back to the same screen rect
+			t.near(TOP + spot.y * s, r.y, 1e-6)
+			t.near(spot.x * s, r.x, 1e-6)
+			continue
+		end
 		local clear = L.coinPlateBottomPx(hud, s, TOP, 6)
 		local shell = Kit7.shell(pinfo.form, pinfo.viewW, pinfo.viewH, pinfo.scale, pinfo.margin, clear / pinfo.scale)
-		local ps = pinfo.scale
 		local panel = { x = shell.x * ps, y = shell.y * ps, w = shell.w * ps, h = shell.h * ps }
 		t.ok(not L.overlaps(plate, panel), name .. ": the coin plate is under the panel")
 		t.ok(panel.y + panel.h <= h + 1e-6, name .. ": the panel runs off the bottom")

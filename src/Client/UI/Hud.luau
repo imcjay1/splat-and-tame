@@ -44,6 +44,17 @@ type Rect = Layout.Rect
 type Block = { group: any, inner: any, pad: number, base: UDim2, order: number, off: boolean? } -- off: retired, never shown
 
 local els: any = {}
+-- the coin plate while it rides in a phone panel header (Hud.setPlateSpot)
+local plateSpot: { x: number, y: number, scale: number }? = nil
+local plateHome: Instance? = nil
+local plateGui: ScreenGui? = nil
+local plateRoot: Frame? = nil
+local plateScale: UIScale? = nil
+
+local function plateTarget(spot: { x: number, y: number, scale: number }): UDim2
+	local inner = els.coinsBlock.inner.Position
+	return UDim2.fromOffset(spot.x - inner.X.Offset * spot.scale, spot.y - inner.Y.Offset * spot.scale)
+end
 local blocks: { Block } = {}
 local layoutInfo: Layout.Info
 local hudRects: Layout.Hud
@@ -388,6 +399,9 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 
 	-- coins: the pill at the block origin, the sub-pill hanging below it
 	setBlock(els.coinsBlock, rects.coins)
+	if plateSpot then
+		els.coinsBlock.group.Position = plateTarget(plateSpot) -- a resize while the plate sits in a panel header
+	end
 	centre(els.pill, 0, 0, rects.pill.w, rects.pill.h)
 	-- the coin overlaps the plate's left end, a little bigger than the plate is tall (mock ui7_mock_hud_*)
 	local coinSize = math.floor(rects.pill.h * 1.25)
@@ -692,6 +706,59 @@ local function applyCoinsOnly()
 				Motion.tween(g, Motion.dur.base, "standard", { GroupTransparency = 0 }, (blk.order - 1) * 0.03)
 			end
 		end
+	end
+end
+
+-- Phones (coordinator, 14 Dec): while a panel is open the coin plate moves into the panel's header slab, left of the
+-- close button (Layout.plateInHeader gives the spot), so the panel keeps its full height. The plate's block is
+-- lifted into its own gui above the panels (DisplayOrder 21, same insets and scale as the HUD) for the trip and
+-- tweened there and back. nil sends it home.
+
+local function ensurePlateGui(): Frame
+	if not plateGui then
+		local g = Ui.make("ScreenGui", {
+			Name = "SplatCoinsTop", ResetOnSpawn = false, IgnoreGuiInset = false, ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets,
+			DisplayOrder = 21, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, -- above the panels (20), under the popups (22)
+		}, Players.LocalPlayer:WaitForChild("PlayerGui"))
+		plateGui = g
+		plateRoot = Ui.make("Frame", { Name = "Root", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Active = false }, g)
+		plateScale = Ui.make("UIScale", { Scale = 1 }, plateRoot)
+	end
+	local s = if layoutInfo then layoutInfo.scale else 1
+	;(plateScale :: UIScale).Scale = s
+	;(plateRoot :: Frame).Size = UDim2.fromScale(1 / s, 1 / s)
+	return plateRoot :: Frame
+end
+
+function Hud.setPlateSpot(spot: { x: number, y: number, scale: number }?)
+	local blk = els.coinsBlock
+	if not blk then
+		return
+	end
+	local g = blk.group
+	local sc = Motion.scaleOf(g)
+	if spot then
+		if not plateHome then
+			plateHome = g.Parent
+			g.Parent = ensurePlateGui()
+		end
+		plateSpot = spot
+		Motion.cancelAll(g)
+		Motion.cancelAll(sc)
+		Motion.tween(g, Motion.dur.base, "decel", { Position = plateTarget(spot) })
+		Motion.tween(sc, Motion.dur.base, "decel", { Scale = spot.scale })
+	elseif plateHome then
+		plateSpot = nil
+		local home = plateHome
+		Motion.cancelAll(g)
+		Motion.cancelAll(sc)
+		Motion.tween(sc, Motion.dur.base, "decel", { Scale = 1 })
+		Motion.tween(g, Motion.dur.base, "decel", { Position = blk.base }):onDone(function()
+			if plateSpot == nil and plateHome == home then
+				plateHome = nil
+				g.Parent = home
+			end
+		end)
 	end
 end
 

@@ -369,6 +369,22 @@ function Layout.coinPlateBottomPx(h: Hud, hudScale: number, insetTopPx: number, 
 	return insetTopPx + (h.coins.y + h.coins.h) * hudScale + gapPx
 end
 
+-- Phones (coordinator, 14 Dec): the panel keeps its full height and the coin plate moves INTO its header slab while it
+-- is open, right-aligned just left of the close button and sized to the slab. shell: Kit7.shell (panel design px at
+-- panelScale, the panel gui is the whole screen); coins: Layout.hud().coins (HUD design px at hudScale, the HUD gui
+-- starts insetTopPx down). Returns the plate's new top-left in HUD design px, its scale, and its screen rect.
+function Layout.plateInHeader(shell: any, panelScale: number, hudScale: number, insetTopPx: number, coins: Rect): { x: number, y: number, scale: number, screen: Rect }
+	local ps = panelScale
+	local headerTop, headerH = shell.y * ps, shell.header * ps
+	local closeLeft = (shell.x + shell.w - shell.closeInset - shell.close) * ps
+	local targetH = headerH * 0.72
+	local k = targetH / math.max(1, coins.h * hudScale)
+	local targetW = coins.w * hudScale * k
+	local sx = closeLeft - 8 * ps - targetW
+	local sy = headerTop + (headerH - targetH) / 2
+	return { x = sx / hudScale, y = (sy - insetTopPx) / hudScale, scale = k, screen = { x = sx, y = sy, w = targetW, h = targetH } }
+end
+
 -- Cell (column, row) of tile i in a grid of `cols` columns, row-first. Pure.
 function Layout.gridCell(i: number, cols: number): (number, number)
 	local c = math.max(1, cols)
