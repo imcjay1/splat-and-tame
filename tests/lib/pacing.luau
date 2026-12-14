@@ -57,11 +57,12 @@ Pacing.SEEDS = 6
 --   flockJoin: share of Golden Flocks (every Economy.flock.intervalSeconds of play) the player joins, 2 tames each.
 --   rushAccept: share of rush offers taken (all succeed: 12 tames in 5 minutes is about 2 minutes of play).
 --   onboarding: true = the first session pays the onboarding cards' seconds (ONBOARDING below).
+--   assistRate: share of tames that also give an assist tame (Team Tame, creatures/teamtame9; 0 = solo play).
 export type Profile = {
 	name: string, accuracy: number, aimSeconds: number, seekStuds: number, sprintShare: number, gateWalkStuds: number,
 	active: number, bestOf: number, chest: number, sink: number, damagePoints: number, coinPoints: number,
 	sessionMinutes: number, firstSessionMinutes: number, sessionsPerDay: number, starRate: number, claimSeconds: number,
-	flockJoin: number, rushAccept: number, onboarding: boolean,
+	flockJoin: number, rushAccept: number, onboarding: boolean, assistRate: number?,
 }
 Pacing.TYPICAL = {
 	name = "typical", accuracy = 0.70, aimSeconds = 1.5, seekStuds = 56, sprintShare = 0.3, gateWalkStuds = 90, active = 0.75,
@@ -943,6 +944,15 @@ local function tameOnce(state: any, stages: { any }, endgame: boolean): boolean
 		onboardingStep(state, stages, "level3", ONBOARDING.level3)
 	end
 	questEvent(state, stages, { kind = "Tame", rank = RANK[rarity], island = st.island, source = "Tag", isNew = isNew })
+	-- Team Tame: a co-op player sometimes gets a second creature for the same painting time (source Assist).
+	if (state.p.assistRate or 0) > 0 and rand(state) < (state.p.assistRate :: number) then
+		local aId, aRarity, aFinish = rollAt(state, st, best, luck)
+		addCreature(state, aId, aRarity, aFinish, st.order, stages)
+		state.tames += 1
+		local aNew = indexCatch(state, stages, aId, aRarity)
+		tameXp(state, st, aRarity, aNew, stages)
+		questEvent(state, stages, { kind = "Tame", rank = RANK[aRarity], island = st.island, source = "Assist", isNew = aNew })
+	end
 	-- Pet levels and Alphas are side trips the model does not walk: a levelable pet gets a level about every
 	-- 90 s of play, an open Alpha is tamed about a minute after it is there.
 	local dt = state.tm - before

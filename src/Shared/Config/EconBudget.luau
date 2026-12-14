@@ -43,15 +43,19 @@ local EconBudget = {
 		-- One Gift HUD entry (design review 3.2): gifts at fixed play minutes, stopping at about 30 minutes a day.
 		{ id = "PlaytimeGift", minutes = 0.5, perHour = 4, maxMinutes = 1.5, xpLevelShare = 0.05, podsPerHour = 1, luckMinutesPerHour = 5, live = false },
 		-- Free, once a day, odds shown. Average slice 1 minute; the jackpot slice at most 5.
-		{ id = "DailySpin", minutes = 1.0, perHour = 2, maxMinutes = 5, xpLevelShare = 0.10, podsPerHour = 0.5, luckMinutesPerHour = 10, live = false },
+		{ id = "DailySpin", minutes = 1.0, perHour = 2, maxMinutes = 5, xpLevelShare = 0.10, podsPerHour = 0.5, luckMinutesPerHour = 5, live = false },
 		-- Golden Flock and friends: a server-wide moment about twice an hour, the same for everyone at a stage.
 		{ id = "ServerEvent", minutes = 0.75, perHour = 2, maxMinutes = 1.5, xpLevelShare = 0.05, podsPerHour = 0, luckMinutesPerHour = 5, live = false },
-		-- One-off goals; about one an hour once the early ones are done.
-		{ id = "Achievement", minutes = 1.0, perHour = 1, maxMinutes = 3, xpLevelShare = 0.15, podsPerHour = 0.25, luckMinutesPerHour = 0, live = false },
+		-- Config.Achievements (live since ui9/social): about 25 in the first 10 hours, Bronze 3%, Silver 5%, Gold 8% of
+		-- the next gate, which is 0.2 to 0.6 minutes of progress there.
+		{ id = "Achievement", minutes = 0.3, perHour = 2.5, maxMinutes = 3, xpLevelShare = 0.15, podsPerHour = 0.25, luckMinutesPerHour = 5, live = true },
 		-- Reward the peak, never punish the drop (design review 3.7): a small payout at each streak tier.
 		{ id = "ComboStreak", minutes = 0.04, perHour = 30, maxMinutes = 0.2, xpLevelShare = 0, podsPerHour = 0, luckMinutesPerHour = 0, live = false },
 		-- Species or stage mastery levels.
-		{ id = "Mastery", minutes = 1.0, perHour = 1, maxMinutes = 2, xpLevelShare = 0.10, podsPerHour = 0.25, luckMinutesPerHour = 0, live = false },
+		{ id = "Mastery", minutes = 1.0, perHour = 0.5, maxMinutes = 2, xpLevelShare = 0.10, podsPerHour = 0.25, luckMinutesPerHour = 0, live = false },
+		-- Stage Stamps (docs/retention9.md R5): frequent early (5 to 8 a session on Puffmeadow), so each is small; the
+		-- thing (the stamp, a skill point every 5) is the reward, the coins only a nod.
+		{ id = "StageStamp", minutes = 0.25, perHour = 4, maxMinutes = 0.5, xpLevelShare = 0.05, podsPerHour = 0, luckMinutesPerHour = 0, live = false },
 	} :: { Source },
 }
 

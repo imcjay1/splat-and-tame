@@ -1462,6 +1462,8 @@ function Schema.validate(c: Config): { string }
 	-- Pass 9 reward budget (absent in configs built before it)
 	if c.EconBudget ~= nil then
 		Schema.validateEconBudget(c.EconBudget, err)
+	end
+
 	-- Pass 9 achievements (absent in configs built before it)
 	if (c :: any).Achievements ~= nil then
 		Schema.validateAchievements((c :: any).Achievements, c.Badges, c.Rarities, err)

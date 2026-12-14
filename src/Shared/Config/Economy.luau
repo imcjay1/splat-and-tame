@@ -33,7 +33,7 @@ local Economy = {
 		multiplierPerRebirth = 0.5, -- legacy: income multiplier = 1 + rebirths * this when multiplierGrowth is nil
 		minHighestStage = 36, -- rebirth is offered once PlayerData.highestStage >= this (pass 9: Candy_16, hour 2.5)
 		multiplierGrowth = 2, -- income multiplier = multiplierGrowth ^ rebirths
-		costSchedule = { 1.9e+08, 2.9e+11, 2e+15 }, -- cost of rebirth 1, 2, 3 (tuned by tests/lib/pacing_tune.luau: the rebirth lands 25 and 35 minutes before its island gate)
+		costSchedule = { 1.7e+08, 3.3e+11, 1.5e+15 }, -- cost of rebirth 1, 2, 3 (tuned by tests/lib/pacing_tune.luau: the rebirth lands 25 and 35 minutes before its island gate)
 		endgameGrowth = 2.2, -- rebirth 4+ costs the previous x this (income doubles each time, so each takes a little longer)
 		defaultPerk = "Income",
 		-- Upgrades a rebirth keeps (tester, 12 Dec: Pen Space reset left 26 creatures in an 18-slot pen). The
