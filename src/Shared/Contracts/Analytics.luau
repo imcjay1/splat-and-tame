@@ -142,6 +142,10 @@ Analytics.Custom = {
 		notes = "Auto open ended. reason = Rare (Legendary or better), NewSpecies, Coins, Stock, PenFull, Player, Error; hatches = pods opened in the run." },
 	PodOddsOpened = { value = "bestRank", fields = { "eggId" }, clientReported = true,
 		notes = "The pod's drop table was opened from the shelf. bestRank = rank of the best rarity it can give." },
+	NestStarted = { value = "minutes", fields = { "tier", "eggId" }, clientReported = true,
+		notes = "Pass 9 R9: a pod was nested. value = the tier's minutes." },
+	NestCollected = { value = "rarityRank", fields = { "tier", "rarity" }, clientReported = true,
+		notes = "Pass 9 R9: a nested pod was opened." },
 	EquipBestUsed = { value = "changed", fields = { "source" }, clientReported = true,
 		notes = "Equip best on the Pets team strip. changed = 1 when the team changed, else 0." },
 }

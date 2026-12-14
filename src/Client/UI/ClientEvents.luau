@@ -70,4 +70,13 @@ function ClientEvents.gateCard(percent: number, stageId: string, state: string):
 	return string.format("%d|%s|%s", math.clamp(math.floor(percent), 0, 100), clean(stageId), clean(state))
 end
 
+-- Pass 9 Paint Nest
+function ClientEvents.nestStarted(minutes: number, tier: string, eggId: string): string
+	return string.format("%d|%s|%s", math.floor(minutes), clean(tier), clean(eggId))
+end
+
+function ClientEvents.nestCollected(rank: number, tier: string, rarity: string): string
+	return string.format("%d|%s|%s", math.floor(rank), clean(tier), clean(rarity))
+end
+
 return ClientEvents

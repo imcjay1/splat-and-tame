@@ -17,6 +17,7 @@ local Banners = require(UI.Banners)
 local ClientState = require(UI.ClientState)
 local Cinematics = require(UI.Cinematics)
 local Hatch = require(UI.Hatch)
+local NestSpot = require(UI.NestSpot)
 local CollectRule = require(UI.CollectRule)
 local Notify = require(UI.Notify)
 local Present = require(UI.Present)
@@ -610,6 +611,16 @@ Hatch.init({
 	end,
 	toast = function(text: string, tone: string)
 		Toasts.showText("hatch", text, tone, 3)
+	end,
+})
+
+-- Pass 9 R9 Paint Nest: the pedestal on the plot (billboard and prompt) and the "ready" toast.
+NestSpot.init({
+	open = function()
+		Panels.open("nest")
+	end,
+	toast = function(text: string, tone: string)
+		Toasts.showText("nest", text, tone, 3)
 	end,
 })
 

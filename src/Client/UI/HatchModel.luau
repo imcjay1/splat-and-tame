@@ -441,7 +441,7 @@ end
 
 export type OddsLayout = {
 	compact: boolean,
-	card: Rect, title: Rect, auto: Rect, autoLabel: Rect, close: Rect, list: Rect, rowH: number,
+	card: Rect, title: Rect, nest: Rect, auto: Rect, autoLabel: Rect, close: Rect, list: Rect, rowH: number,
 	best: Rect, bestIcon: Rect, bestLabel: Rect, bestName: Rect, bestChip: Rect,
 	one: Rect, three: Rect, all: Rect, hint: Rect, hint2: Rect?,
 }
@@ -452,7 +452,7 @@ function HatchModel.oddsLayout(W: number, H: number, sz: Sizes): OddsLayout
 	local pad = 16
 	local cw = math.min(W - 24, 780)
 	local btnH = math.max(sz.button, sz.touch)
-	local headH = math.max(sz.touch, sz.heading)
+	local headH = math.max(btnH, sz.heading)
 	local gap = 6
 	-- the tall layout when it fits, else compact
 	local tallH = pad + headH + 20 + (pad + sz.label + 10 + 72 + 6 + sz.heading + 6 + sz.chip + pad) + 20 + btnH + 14 + btnH + 12 + sz.label + 4 + sz.label + pad
@@ -469,7 +469,10 @@ function HatchModel.oddsLayout(W: number, H: number, sz: Sizes): OddsLayout
 	local autoLabelW = math.min(150, math.floor(cw * 0.22))
 	local auto = r(close.x - 20 - autoW, pad + (headH - 36) / 2, autoW, 36)
 	local autoLabel = r(auto.x - 12 - autoLabelW, pad + (headH - sz.label) / 2, autoLabelW, sz.label)
-	local title = r(pad, pad + (headH - sz.heading) / 2, autoLabel.x - 16 - pad, sz.heading)
+	-- R9: "Nest it" (a button) left of the Auto open switch
+	local nestW = math.min(150, math.max(96, math.floor(cw * 0.17)))
+	local nest = r(autoLabel.x - 20 - nestW, pad + (headH - btnH) / 2, nestW, btnH)
+	local title = r(pad, pad + (headH - sz.heading) / 2, nest.x - 16 - pad, sz.heading)
 	local bodyY = pad + headH + 20
 	local bodyH = ch - bodyY - pad
 	local leftW = math.floor((cw - pad * 2 - 20) * (if compact then 0.5 else 0.56))
@@ -514,7 +517,7 @@ function HatchModel.oddsLayout(W: number, H: number, sz: Sizes): OddsLayout
 	end
 	return {
 		compact = compact,
-		card = card, title = title, auto = auto, autoLabel = autoLabel, close = close, list = list, rowH = math.max(48, sz.chip + 16),
+		card = card, title = title, nest = nest, auto = auto, autoLabel = autoLabel, close = close, list = list, rowH = math.max(48, sz.chip + 16),
 		best = best, bestIcon = bestIcon, bestLabel = bestLabel, bestName = bestName, bestChip = bestChip,
 		one = one, three = three, all = all, hint = hint, hint2 = hint2,
 	}
