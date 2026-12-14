@@ -8786,11 +8786,13 @@
      0.4
     ],
     "tags": [
-     "LeaderboardMount"
+     "LeaderboardMount",
+     "Leaderboard"
     ],
     "attributes": {
      "MountId": "South1",
      "FaceYaw": 0,
+     "Board": "TopIncome",
      "Note": "board faces -Z (north, the plaza); 12 x 10 studs"
     }
    },
@@ -8807,11 +8809,13 @@
      0.4
     ],
     "tags": [
-     "LeaderboardMount"
+     "LeaderboardMount",
+     "Leaderboard"
     ],
     "attributes": {
      "MountId": "South2",
      "FaceYaw": 0,
+     "Board": "TotalTames",
      "Note": "board faces -Z (north, the plaza); 12 x 10 studs"
     }
    },
@@ -8828,11 +8832,13 @@
      0.4
     ],
     "tags": [
-     "LeaderboardMount"
+     "LeaderboardMount",
+     "Leaderboard"
     ],
     "attributes": {
      "MountId": "South3",
      "FaceYaw": 0,
+     "Board": "Rebirths",
      "Note": "board faces -Z (north, the plaza); 12 x 10 studs"
     }
    }

@@ -98,7 +98,7 @@ World.Tags = {
 	OnboardingTarget = "OnboardingTarget", -- Part with attribute GuideKey ("Bridge", "Stand:FireRate", "Gate:Meadow_02"...): where the guide beam ends
 	FollowerPet = "FollowerPet", -- client-side pet follower Models (never replicated): VFX and attack lunges find them by this tag
 	-- pass 9 hub (world/hub9): reserved spots, invisible Parts built from hub.json markers
-	LeaderboardMount = "LeaderboardMount", -- Hub Part (12 x 10 x 0.4, the board's face plane) in an H_BoardMount frame; attributes MountId ("South1".."South3"), FaceYaw (0 = the board faces -Z)
+	LeaderboardMount = "LeaderboardMount", -- Hub Part (12 x 10 x 0.4, the board's face plane) in an H_BoardMount frame; attributes MountId ("South1".."South3"), FaceYaw (0 = the board faces -Z); the three also carry tag Leaderboard and Board = TopIncome, TotalTames, Rebirths (Social/HubBoards draws them)
 	PlotNestSpot = "PlotNestSpot", -- Plot Part on the ground beside the spawn pad: where the R9 Paint Nest goes; attributes PlotIndex, FaceYaw
 	PlotShowcaseSpot = "PlotShowcaseSpot", -- Plot Part on the ground beside the pen's near gate: the R10 showcase plinth; attributes PlotIndex, FaceYaw
 }

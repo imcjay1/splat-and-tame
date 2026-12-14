@@ -8,6 +8,10 @@ placed in a palette it is already uploaded with, except D_Flag_A's Candy_A, Crys
 Plots (hub2): a P_PenFence_A_Lite ring and the four O_UpgradeStand_<n>_Lite stands (no Neon; the full stands
 took the hub to 70.7k triangles and 47 Neon), so the 8 plots carry 3 Neon parts each (gift chest, rebirth shrine, Index
 board) and the plaza keeps its portals, shop and fountain.
+Pass 9 (hub9, 14 Dec): every plot rebuilt round a two-gate pen (spawn pad at the back, pen ahead, claim spots within
+13 studs of the pad, decoration tiers decor1..3), a path network with H_WayPost signposts, three reserved leaderboard
+mounts, Kaizen banners, lanterns, flower beds and a pond. Budget set by the pass-9 brief: hub + shell within +25 percent
+of 113.6k triangles (142k); HERO_FOUNTAIN switches the hero statue off.
 """
 from __future__ import annotations
 
@@ -350,14 +354,16 @@ class Hub:
         there: markers tagged LeaderboardMount), Kaizen banners and lanterns on the terrace corners and along the
         bridge lane, flower beds round the plaza."""
         mounts = []
-        for n, x in enumerate((-38, -20, 22)):
+        for n, (x, board) in enumerate(((-38, "TopIncome"), (-20, "TotalTames"), (22, "Rebirths"))):
             pc = self.add("H_BoardMount_A", x, TERRACE, 58, 0, cls="M", role="boardMount")
             self.slab([x, TERRACE + 0.5, 58], [16, 1, 3], "prop", "board mount plinth")
             for sx in (-7, 7):
                 self.slab([x + sx, TERRACE + 7.5, 58], [2, 13, 2], "prop", "board mount pillar")
+            # tagged Leaderboard with a Board id too, so Social/HubBoards (pass 9) draws its board on the mount's face
+            # straight away (Config.Achievements.boards); LeaderboardMount marks the spot for any later board
             mounts.append({"name": f"LeaderboardMount{n + 1}", "p": [x, TERRACE + 1 + 5, 57.4], "size": [12, 10, 0.4],
-                           "tags": ["LeaderboardMount"],
-                           "attributes": {"MountId": f"South{n + 1}", "FaceYaw": 0,
+                           "tags": ["LeaderboardMount", "Leaderboard"],
+                           "attributes": {"MountId": f"South{n + 1}", "FaceYaw": 0, "Board": board,
                                           "Note": "board faces -Z (north, the plaza); 12 x 10 studs"}})
         # Kaizen banners: the plaza's south corners and either side of the bridge lane's foot
         for x, z, k in ((-54, 52, "H_Banner_A"), (54, 44, "H_Banner_B"), (-30, 58, "H_Banner_B"), (12, 58, "H_Banner_A"),
