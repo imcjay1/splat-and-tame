@@ -41,8 +41,6 @@ export type PopupSpec = {
 	button: Button?, secondary: Button?,
 	autoClose: number?, sound: string?, confetti: number?,
 	onShow: (() -> ())?, onClose: (() -> ())?,
-	-- pass 7: the welcome-back card (mock ui7_mock_welcome_*) instead of the generic layout
-	welcome: { coins: number, away: number?, cap: number?, onClaim: (() -> ())? }?,
 }
 export type SideSpec = { key: string, text: string, tone: string?, icon: string?, seconds: number? }
 
@@ -259,96 +257,6 @@ local function buildCard(spec: PopupSpec)
 	end
 end
 
--- The welcome-back card (pass 7, mock ui7_mock_welcome_*): a teal header with the clock, the pen in a well on the
--- left, and on the right the line, the amount in hero gold ticking up, "Away 1h 42m" and "Earns for up to 2h" chips
--- and one Collect button. No close button: Collect is the only way out. On Collect the coins fly to the coin plate.
-local function buildWelcome(spec: PopupSpec)
-	local wl = spec.welcome :: any
-	local form = Ui.form()
-	local cov = Theme7.popupCoverage[form] or Theme7.popupCoverage.phone
-	local w = math.floor(math.clamp(viewW * cov.w * 1.05, 320, 700))
-	local h = math.floor(math.clamp(viewH * cov.h, 240, 380))
-	local holder, face = Ui.surface({
-		Name = "Welcome", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(w, h),
-		radius = Theme7.radius.panel, elevation = 3, fill = "paper", stroke = Theme7.outline.panel, canvas = true, ZIndex = 5,
-	}, rootFrame)
-	local hdr = Ui.header(face, "offline", Copy.ui7Hud.welcomeTitle, "clock", { closeSpace = 0 })
-	local top = hdr.frame.Size.Y.Offset + 10
-	local pad = 14
-	local wellW = math.floor((w - pad * 3) * 0.42)
-	local _, well = Ui.well({ Name = "Pen", Size = UDim2.fromOffset(wellW, h - top - pad), Position = UDim2.fromOffset(pad, top), ZIndex = 5 }, face)
-	Ui.burst(well)
-	local pen = Ui.icon("pen", math.floor(math.min(wellW, h - top - pad) * 0.62), nil, well)
-	pen.AnchorPoint = Vector2.new(0.5, 0.5)
-	pen.Position = UDim2.fromScale(0.5, 0.55)
-	pen.ZIndex = 6
-	local stackIc = Ui.icon("coin", math.floor(wellW * 0.22), nil, well)
-	stackIc.AnchorPoint = Vector2.new(1, 0)
-	stackIc.Position = UDim2.new(1, -8, 0, 8)
-	stackIc.ZIndex = 6
-	local rx = pad * 2 + wellW
-	local rw = w - rx - pad
-	local staged: { GuiObject } = {}
-	local line = Ui.text({ Name = "Line", text = Copy.ui7Hud.welcomeLine, type = "body", ink = "soft", wrapped = true, scaled = true,
-		Size = UDim2.fromOffset(rw, 26), Position = UDim2.fromOffset(rx, top), ZIndex = 6 }, face)
-	table.insert(staged, line)
-	local row = Ui.make("Frame", { Name = "Amount", BackgroundTransparency = 1, Position = UDim2.fromOffset(rx, top + 30), Size = UDim2.fromOffset(rw, 60), ZIndex = 6 }, face)
-	Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, row)
-	local coinIc = Ui.icon("coin", 48, nil, row)
-	coinIc.LayoutOrder = 1
-	local amount = Ui.text({ Name = "Value", text = "+0", type = "hero", font = "hero", colour = Theme7.accent.gold.base, Size = UDim2.fromOffset(0, 58), ZIndex = 7 }, row)
-	amount.AutomaticSize = Enum.AutomaticSize.X
-	amount.LayoutOrder = 2
-	table.insert(staged, row)
-	local chips = Ui.make("Frame", { Name = "Chips", BackgroundTransparency = 1, Position = UDim2.fromOffset(rx, top + 96), Size = UDim2.fromOffset(rw, 34), ZIndex = 6 }, face)
-	Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, chips)
-	local cw = math.floor((rw - 8) / 2)
-	if wl.away and wl.away > 0 then
-		local c1 = Ui.chip({ Name = "Away", text = Copy.render(Copy.ui7Hud.awayChip, { away = Format.away(wl.away) }), variant = "teal", width = cw, height = 32, icon = "clock", iconSize = 20, LayoutOrder = 1 }, chips)
-		c1.LayoutOrder = 1
-	end
-	if wl.cap and wl.cap > 0 then
-		local c2 = Ui.chip({ Name = "Cap", text = Copy.render(Copy.ui7Hud.capChip, { cap = Format.away(wl.cap) }), variant = "paper", width = cw, height = 32, LayoutOrder = 2 }, chips)
-		c2.LayoutOrder = 2
-	end
-	table.insert(staged, chips)
-	local bh = math.max(52, Ui.minTouch())
-	local collected = false
-	local btn = Ui.button({
-		Name = "Collect", label = Copy.ui7Hud.collect, variant = "green", width = rw, height = bh, Position = UDim2.fromOffset(rx, h - pad - bh), ZIndex = 7,
-		onClick = function()
-			if collected then
-				return
-			end
-			collected = true
-			local target = hooks and hooks.coinsTarget and hooks.coinsTarget()
-			if target then
-				Motion.flyFrom(amount, target, "coin", 14, {})
-			end
-			if wl.onClaim then
-				task.spawn(wl.onClaim)
-			end
-			task.delay(0.25, closeCard)
-		end,
-	}, face)
-	table.insert(staged, btn)
-	card = { holder = holder, face = face, closing = false, panel = false, seenOpen = true, openedAt = os.clock(), spec = spec, done = pendingDone or function() end }
-	backdrop.Visible = true
-	Cursor.hold("popup")
-	Audio.play("uiOpen", 0.7)
-	Motion.open(face, { backdrop = backdrop, blur = false })
-	fadeShadows(holder, true, 0.2)
-	Motion.stagger(staged, nil, { step = 0.05 })
-	task.delay(0.2, function()
-		if card and card.face == face then
-			Motion.countTo(amount, 0, wl.coins, 0.9, function(n: number): string
-				return "+" .. Format.withCommas(math.floor(n))
-			end)
-		end
-	end)
-	Motion.breathe(btn, {})
-end
-
 local function openPopup(spec: PopupSpec, done: () -> ())
 	local h = hooks
 	if spec.panel then
@@ -365,7 +273,7 @@ local function openPopup(spec: PopupSpec, done: () -> ())
 		return
 	end
 	pendingDone = done
-	local ok, err = pcall(if spec.welcome then buildWelcome else buildCard, spec)
+	local ok, err = pcall(buildCard, spec)
 	pendingDone = nil
 	if not ok then
 		warn("Notify: popup '" .. tostring(spec.id) .. "' failed: " .. tostring(err))
@@ -439,25 +347,13 @@ function Notify.side(spec: SideSpec)
 end
 
 ------------------------------------------------------------------------ ready-made
--- The welcome-back popup. With no arguments it queues the existing Offline panel (it reads the pending amount from
--- state and claims through ClaimOfflineEarnings). Pass coins and onClaim to show a card instead.
-local lastSummary: { away: number?, cap: number? }
+-- The welcome-back card: brief 4's Offline panel (mock ui7_mock_welcome_*), through the Present queue. It reads the
+-- pending coins from state and pays through ClaimOfflineEarnings on Collect; `coins` and `onClaim` are ignored
+-- (kept in the signature for older callers).
 function Notify.offlineEarnings(opts: { coins: number?, body: string?, onClaim: (() -> ())?, priority: number? }?): string
 	local o = opts or {}
-	if o.coins == nil then
-		return Notify.popup({ id = "offline", panel = "offline", priority = o.priority or Notify.priority.high })
-	end
-	-- pass 7: the Paintbox welcome-back card; the away time and the cap come from the last OfflineSummary
-	local away = (o :: any).away or lastSummary.away
-	local cap = (o :: any).cap or lastSummary.cap
-	return Notify.popup({
-		id = "offline", priority = o.priority or Notify.priority.high,
-		welcome = { coins = o.coins, away = away, cap = cap, onClaim = o.onClaim },
-	})
+	return Notify.popup({ id = "offline", panel = "offline", priority = o.priority or Notify.priority.high })
 end
-
--- The last welcome-back summary from the server (Retention sends the card; this remembers what its chips need).
-lastSummary = { away = nil :: number?, cap = nil :: number? }
 
 -- A level-up. big = true: a centre popup with the reward rows (player level, a milestone). Otherwise a side notice
 -- ("Puff Bun reached level 3"). `name` is the pet's name for pet level-ups.
@@ -530,18 +426,6 @@ function Notify.init(h: Hooks)
 		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(3, 3), ZIndex = 1,
 	}, rootFrame)
 	sideColumn = Ui.make("Frame", { Name = "Side", BackgroundTransparency = 1, Active = false, ZIndex = 3, Size = UDim2.fromOffset(200, 140) }, rootFrame)
-	-- the welcome-back chips: remember the away time and cap of the last summary (Retention shows the card)
-	task.spawn(function()
-		local ok, Net = pcall(function()
-			return require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Contracts"):WaitForChild("Net")) :: any
-		end)
-		if ok and Net then
-			Net.onEvent("OfflineSummary", function(_coins: any, seconds: any, capSeconds: any)
-				lastSummary.away = if type(seconds) == "number" then seconds else nil
-				lastSummary.cap = if type(capSeconds) == "number" then capSeconds else nil
-			end)
-		end
-	end)
 	task.spawn(function()
 		while true do
 			task.wait(0.15)

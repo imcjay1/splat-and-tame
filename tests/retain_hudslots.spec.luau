@@ -48,6 +48,14 @@ t.test("xp bar: desktop bottom centre; touch clear of the thumbstick and fire zo
 	t.ok(port.x >= 0 and port.x + port.w <= 390)
 end)
 
+t.test("pass 7: every HUD button uses its ui7 3D icon (Skills included, whatever its registrar passes)", function()
+	local Icons7 = require("../src/Shared/Ui/Icons7")
+	for _, id in { "quests", "pets", "skills", "index", "map", "shop", "daily", "goals", "rebirth", "settings" } do
+		t.eq(HM.slotIcon[id], id, id)
+		t.ok(Icons7.ids[HM.slotIcon[id]] ~= nil, id .. " has uploaded ui7 art")
+	end
+end)
+
 t.test("pass 7 slot groups: six on the main rail, the rest in the utility row, unknown ids default to utility", function()
 	local main = 0
 	for id, g in HM.slotGroup do

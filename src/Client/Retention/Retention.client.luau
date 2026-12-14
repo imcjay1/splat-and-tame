@@ -150,28 +150,11 @@ Net.onEvent("OfflineSummary", function(coins: any, seconds: any, capSeconds: any
 			end
 		end)
 		waitForIntro()
-		local card = R.offlineCard(seconds, capSeconds, capped == true)
-		local text = render(RC.welcome.body, { coins = coins, away = Format.away(seconds) })
-		if card.capped then
-			text ..= "\n" .. render(RC.welcome.capped, { cap = Format.away(capSeconds) })
-		end
-		local claimed = false
-		Notify.offlineEarnings({
-			coins = coins, body = text, priority = Notify.priority.urgent,
-			onClaim = function()
-				if claimed then
-					return
-				end
-				claimed = true
-				local res = Net.invoke("ClaimOfflineEarnings")
-				if res and res.ok then
-					coinShower(28)
-				end
-				task.delay(1, function()
-					welcomeUp = false
-				end)
-			end,
-		})
+		-- pass 7: the welcome-back card is brief 4's Offline panel (mock ui7_mock_welcome_*), opened through the Present
+		-- queue. It reads the pending coins from state and its Collect pays through ClaimOfflineEarnings and flies the
+		-- coins to the coin plate, so nothing here pays or counts.
+		-- the loop above keeps dropping the older "panel:offline" copies (Data's notify) for its full 40 s
+		Notify.offlineEarnings({ priority = Notify.priority.high })
 	end)
 end)
 

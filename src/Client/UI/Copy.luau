@@ -601,11 +601,6 @@ Copy.ui7Hud = {
 	nextGate = "Next gate {cost}",
 	flockChip = "Golden Flock {time}",
 	flockSoon = "Golden Flock in {time}",
-	welcomeTitle = "Welcome back!",
-	welcomeLine = "Your pen kept earning while you were away",
-	awayChip = "Away {away}",
-	capChip = "Earns for up to {cap}",
-	collect = "Collect",
 }
 
 -- ui7: shop and remaining panels (brief 4). Shop card lines follow the mock (ui7_mock_shop_*): one benefit line on
