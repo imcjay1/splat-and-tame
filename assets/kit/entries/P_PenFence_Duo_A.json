@@ -1,0 +1,183 @@
+{
+  "name": "P_PenFence_Duo_A",
+  "kitId": "P_PenFence_Duo_A",
+  "def": "tools/voxel/defs/hub/P_PenFence_Duo.py",
+  "variant": "A",
+  "group": "hub",
+  "category": "fence",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 1570,
+  "tags": [
+    "pen",
+    "fence",
+    "plot"
+  ],
+  "solid": false,
+  "island": "hub",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    56,
+    22,
+    56
+  ],
+  "span": 56,
+  "footprintStuds": [
+    28.0,
+    11.0,
+    28.0
+  ],
+  "meshSizeStuds": [
+    28.0,
+    10.0,
+    28.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 624,
+  "budget": 750,
+  "overBudget": false,
+  "voxelCount": 3724,
+  "roles": [
+    "accent2",
+    "bark",
+    "bark.light",
+    "cloth2",
+    "flower_a",
+    "flower_b",
+    "gold",
+    "leaf",
+    "trim",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "P_PenFence_Duo_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 624,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        28.0,
+        10.0,
+        28.0
+      ],
+      "centre": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -12.0,
+        2.0,
+        -12.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        -12.0,
+        2.0,
+        12.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        2.0,
+        -12.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        12.0,
+        2.0,
+        12.0
+      ],
+      "s": [
+        4.0,
+        4.0,
+        4.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "421f6f34335dfccf",
+  "glbHash": "28e52d482e77083f",
+  "textureHash": {
+    "hub": "7908b82094e2c1ff"
+  },
+  "spec": {},
+  "sockets": {
+    "gateGapFront": {
+      "widthStuds": 8,
+      "centreX": 0
+    },
+    "gateGapBack": {
+      "widthStuds": 8,
+      "centreX": 0
+    },
+    "plateFront": {
+      "face": "Front",
+      "sizeStuds": [
+        7,
+        2.2
+      ],
+      "centreStuds": [
+        0,
+        8.25,
+        -14
+      ],
+      "note": "gate lintel sign plate, flush with the front bounding face (BoardText.SOCKETS.plot)"
+    }
+  },
+  "files": {
+    "glb": "assets/kit/meshes/P_PenFence_Duo_A.glb",
+    "texture:hub": "assets/kit/textures/P_PenFence_Duo_A__hub.png",
+    "preview:hub": "assets/kit/previews/P_PenFence_Duo_A__hub.png"
+  },
+  "timings": {
+    "build": 0.173,
+    "mesh": 0.07,
+    "bake": 0.243,
+    "render": 0.913
+  }
+}

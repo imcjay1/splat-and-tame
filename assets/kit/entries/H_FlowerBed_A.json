@@ -1,0 +1,166 @@
+{
+  "name": "H_FlowerBed_A",
+  "kitId": "H_FlowerBed_A",
+  "def": "tools/voxel/defs/hub/H_FlowerBed.py",
+  "variant": "A",
+  "group": "hub",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 412,
+  "tags": [
+    "hub",
+    "decor",
+    "flowers"
+  ],
+  "solid": false,
+  "island": "hub",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    4,
+    16
+  ],
+  "span": 16,
+  "footprintStuds": [
+    8.0,
+    2.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    2.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 312,
+  "budget": 360,
+  "overBudget": false,
+  "voxelCount": 278,
+  "roles": [
+    "flower_a",
+    "flower_b",
+    "leaf",
+    "soil",
+    "stone"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_FlowerBed_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 312,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        8.0,
+        2.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "s": [
+        8.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        -2.0
+      ],
+      "s": [
+        6.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        2.0
+      ],
+      "s": [
+        6.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        0.5,
+        3.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        0.5,
+        -3.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "c1497fc85f9318ec",
+  "glbHash": "2886ffdcf8db924a",
+  "textureHash": {
+    "hub": "6b571d2f16f1113f"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/H_FlowerBed_A.glb",
+    "texture:hub": "assets/kit/textures/H_FlowerBed_A__hub.png",
+    "preview:hub": "assets/kit/previews/H_FlowerBed_A__hub.png"
+  },
+  "timings": {
+    "build": 0.216,
+    "mesh": 0.003,
+    "bake": 0.1,
+    "render": 1.419
+  }
+}

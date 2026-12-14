@@ -33,6 +33,8 @@ local Config = {
 	Rebalance = require(script.Rebalance),
 	-- 14 Dec movement: walk speed, sprint, auto-run (src/Server/World/WalkSpeed, src/Client/Movement)
 	Movement = require(script.Movement),
+	-- pass 9 hub: plot decoration tiers and the pen sign refresh (src/Server/World/PlotDecor)
+	PlotDecor = require(script.PlotDecor),
 }
 
 -- Lookups by id (built once)

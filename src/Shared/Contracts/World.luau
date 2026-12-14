@@ -97,6 +97,18 @@ World.Tags = {
 	FeatureLock = "FeatureLock", -- any Model or Part with attribute FeatureId: the client draws the padlock and "Reach X to unlock" while that Config.Unlocks feature is locked
 	OnboardingTarget = "OnboardingTarget", -- Part with attribute GuideKey ("Bridge", "Stand:FireRate", "Gate:Meadow_02"...): where the guide beam ends
 	FollowerPet = "FollowerPet", -- client-side pet follower Models (never replicated): VFX and attack lunges find them by this tag
+	-- pass 9 hub (world/hub9): reserved spots, invisible Parts built from hub.json markers
+	LeaderboardMount = "LeaderboardMount", -- Hub Part (12 x 10 x 0.4, the board's face plane) in an H_BoardMount frame; attributes MountId ("South1".."South3"), FaceYaw (0 = the board faces -Z)
+	PlotNestSpot = "PlotNestSpot", -- Plot Part on the ground beside the spawn pad: where the R9 Paint Nest goes; attributes PlotIndex, FaceYaw
+	PlotShowcaseSpot = "PlotShowcaseSpot", -- Plot Part on the ground beside the pen's near gate: the R10 showcase plinth; attributes PlotIndex, FaceYaw
+}
+
+-- Attributes on each Workspace.Plots.PlotN Model (pass 9; the server's World.PlotDecor sets them, clients read them)
+World.PlotAttributes = {
+	OwnerUserId = "PlotOwnerUserId", -- integer, 0 when the plot is free
+	OwnerName = "PlotOwnerName", -- string DisplayName, "" when free
+	Income = "PlotIncome", -- number coins per second of the owner's pen (refreshed every Config.PlotDecor.incomeRefreshSeconds)
+	DecorTier = "PlotDecorTier", -- integer 0..#Config.PlotDecor.penLevel: decoration pieces with Role decor<n> show when n <= tier
 }
 
 -- Attributes on live creature Models (server sets, client reads; never trusted from the client)
