@@ -35,7 +35,7 @@ Adding a sound: add a row to `Config.Sounds.keys` (id, group, volume, variation,
 Four SoundGroups under SoundService: `SplatMusic` (Music), `SplatSfx` (SFX), `SplatUi` (UI), `SplatAmbient` (Ambient).
 
 - Switches (unchanged): `settings.music` mutes Music; `settings.sfx` mutes SFX, UI and Ambient.
-- Levels (new, PlayerData v5): `settings.volMusic`, `volSfx`, `volUi`, `volAmbient`, 0 to 1 in quarters, default 1. Saved with the `SetVolume` remote.
+- Levels (new, PlayerData settings, additive, no version bump per the pass 9 rule): `settings.volMusic`, `volSfx`, `volUi`, `volAmbient`, 0 to 1 in quarters, default 1. Saved with the `SetVolume` remote.
 - Settings panel: four full-width tiles under the switch tiles (Music volume, Effects volume, Menu sounds, World sounds), each with a 44 pt "-" button, a four-block meter (lit blocks, unlit outlines) and a 44 pt "+" button. Narrow tiles (portrait phone) drop the icon tile. Layout: `src/Client/Audio/VolumeRows.luau`, walked by `tests/audio9_volume_rows.spec.luau` at every screen size. No first-time card: they are settings rows.
 
 ## Key list (62)
@@ -117,7 +117,7 @@ Coverage of the brief's list: 28 of 29 moments have a sound. Footsteps are left 
 
 ## Contract changes (pass 9)
 - `Config/Sounds.luau` (new file, in Config/init and Schema.validateSounds).
-- `PlayerData` v5: `settings.volMusic`, `volSfx`, `volUi`, `volAmbient` (default 1), `VOLUME_KEYS`, `cleanVolume`, migration step 4.
+- `PlayerData` (additive, VERSION stays 4): `settings.volMusic`, `volSfx`, `volUi`, `volAmbient` (default 1, filled by fillMissing, cleaned to quarters in normalise), `VOLUME_KEYS`, `cleanVolume`.
 - `Remotes.SetVolume` (C2S, key: string, value: number); `Server/Data` Engine.setVolume and its handler.
 - `Events.Names.PlaySound` (client bus) and `CinematicStarted` payload gains `plan` and `phases`.
 - `Analytics.Custom.VolumeChanged` (client-reported).

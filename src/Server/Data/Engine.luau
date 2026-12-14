@@ -1735,7 +1735,7 @@ function Engine.create(deps: Deps)
 		end
 	end
 
-	-- Pass 9 audio (PlayerData v5): one of the four volume levels, snapped to quarters.
+	-- Pass 9 audio (PlayerData pass 9, additive): one of the four volume levels, snapped to quarters.
 	function E.setVolume(s: Dict, key: string, value: number)
 		if table.find(PlayerData.VOLUME_KEYS, key) and type(value) == "number" then
 			local v = PlayerData.cleanVolume(value)

@@ -1,6 +1,7 @@
 --!strict
--- Pass 9 audio, PlayerData v5: the four volume levels are saved (default full), every older save migrates with them
--- added and nothing else touched, junk is cleaned on load, SetVolume saves quarters only, and the client sees them.
+-- Pass 9 audio: the four volume levels are saved in settings (default full). Additive, so no version bump (pass 9
+-- rule): every older save gains them on load with nothing else touched, junk is cleaned on load, SetVolume saves
+-- quarters only, and the client sees them.
 local t = require("./lib/t")
 local PlayerData = require("../src/Shared/Contracts/PlayerData")
 local Remotes = require("../src/Shared/Contracts/Remotes")
@@ -20,8 +21,8 @@ local function v4Save(): any
 	return d
 end
 
-t.test("v5: version, defaults at full, and the keys match Config.Sounds", function()
-	t.eq(PlayerData.VERSION, 5)
+t.test("defaults at full, no version bump, and the keys match Config.Sounds", function()
+	t.eq(PlayerData.VERSION, 4, "additive fields need no bump (pass 9 rule)")
 	local d = PlayerData.default(NOW) :: any
 	for _, k in PlayerData.VOLUME_KEYS do
 		t.eq(d.settings[k], 1, k)
@@ -31,10 +32,10 @@ t.test("v5: version, defaults at full, and the keys match Config.Sounds", functi
 	end
 end)
 
-t.test("v4 -> v5 adds the levels at full and keeps everything else", function()
+t.test("a save without the levels gains them at full and keeps everything else", function()
 	local before = v4Save()
 	local m = PlayerData.migrate(v4Save(), NOW) :: any
-	t.eq(m.version, 5)
+	t.eq(m.version, PlayerData.VERSION)
 	t.eq(m.coins, 987.5); t.eq(m.rebirths, 1)
 	for k, v in before.settings do
 		t.eq(m.settings[k], v, "settings." .. k .. " kept")
@@ -43,7 +44,7 @@ t.test("v4 -> v5 adds the levels at full and keeps everything else", function()
 		t.eq(m.settings[k], 1, k)
 	end
 	local v1 = PlayerData.migrate({ version = 1, coins = 5 }, NOW) :: any
-	t.eq(v1.version, 5); t.eq(v1.settings.volMusic, 1)
+	t.eq(v1.version, PlayerData.VERSION); t.eq(v1.settings.volMusic, 1)
 end)
 
 t.test("saved levels round-trip; junk is cleaned on load", function()

@@ -15,7 +15,7 @@
 --
 -- Groups: four SoundGroups (Music, SFX, UI, Ambient) under SoundService, set from Settings by applySettings: the
 -- music switch silences Music, the sound-effects switch silences SFX, UI and Ambient, and each has a volume level
--- (PlayerData v5 settings.volMusic / volSfx / volUi / volAmbient).
+-- (PlayerData pass 9 settings.volMusic / volSfx / volUi / volAmbient).
 -- Pool: finished one-shots go back to a per-key pool (up to POOL_PER_KEY idle), so busy keys do not create and
 -- destroy a Sound per play. Positional plays reuse Attachments on one anchored, invisible part.
 
@@ -280,7 +280,7 @@ function SoundService.duckLevel(): number
 end
 
 ------------------------------------------------------------------------ settings
--- Apply the saved settings (on/off switches and v5 volume levels) to the four groups.
+-- Apply the saved settings (on/off switches and pass 9 volume levels) to the four groups.
 function SoundService.applySettings(settings: { [string]: any }?)
 	ensure()
 	for _, name in cfg.groups do

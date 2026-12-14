@@ -46,7 +46,7 @@ export type Entry = {
 local Sounds = {}
 
 -- The four mix groups, their SoundGroup names (SplatSfx and SplatMusic predate pass 9; other code may parent to
--- them) and the PlayerData.settings field holding each volume (v5). The on/off switches stay as they were:
+-- them) and the PlayerData.settings field holding each volume (pass 9, additive). The on/off switches stay as they were:
 -- settings.music silences Music, settings.sfx silences SFX, UI and Ambient.
 Sounds.groups = { "Music", "SFX", "UI", "Ambient" } :: { Group }
 Sounds.groupInstance = { Music = "SplatMusic", SFX = "SplatSfx", UI = "SplatUi", Ambient = "SplatAmbient" } :: { [string]: string }

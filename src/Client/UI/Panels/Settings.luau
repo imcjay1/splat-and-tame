@@ -202,7 +202,7 @@ return {
 			end)
 		end
 		-- Pass 9 audio: one full-width tile per mix group (Music, Effects, Menu sounds, World sounds) with a stepper:
-		-- "-", a four-block meter, "+". Saved with SetVolume (PlayerData v5); the switches above stay the mutes.
+		-- "-", a four-block meter, "+". Saved with SetVolume (PlayerData pass 9, additive); the switches above stay the mutes.
 		local soundsCfg = api.config.Sounds
 		if VolumeRows and SoundLogic and soundsCfg then
 			local vrows = VolumeRows.rows(api.state().settings, soundsCfg)

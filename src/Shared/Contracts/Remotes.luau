@@ -168,6 +168,34 @@ local Remotes: { [string]: RemoteSpec } = {
 		returns = "{ questId: string, coins: number, bonus: { kind: string, minutes: number?, amount: number? }?, claimedToday: integer, remaining: integer }",
 		notes = "12 Dec quests. Claims a finished quest in PlayerData.quests.active: pays coins (a fraction of the next gate, Logic/Quests) plus the occasional LuckBoost or PetXp bonus, then draws the slot's replacement while the daily claim cap (Config.Quests.dailyClaimCap) allows. Codes: Invalid (unknown quest id), NotReady (not finished yet), AlreadyClaimed (already paid; the id is gone).",
 	},
+	-- pass 9: long-term goals and social (owner: Social)
+	ClaimAchievement = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "achievementId", type = "string" } },
+		limit = { perSecond = 3, burst = 6 },
+		owner = "Social",
+		returns = "{ achievementId: string, coins: number, xp: number, points: integer, luckMinutes: number, title: string? }",
+		notes = "Pass 9. Pays a finished achievement (Config.Achievements; the server re-checks the metric on the saved profile). Coins are a share of the next gate by tier. Codes: Invalid (unknown id), MaxLevel (already claimed), Locked (not finished), NotReady (profile loading).",
+	},
+	EquipTitle = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "titleId", type = "string" } },
+		limit = { perSecond = 2, burst = 4 },
+		owner = "Social",
+		returns = "{ title: string }",
+		notes = "Pass 9. Wears a title the player owns (the title of a claimed achievement), or \"\" for none. The server sets the Title player attribute and redraws the nameplate. Codes: Invalid, Locked (not owned), NotReady.",
+	},
+	GetProfile = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "userId", type = "number" } },
+		limit = { perSecond = 2, burst = 4 },
+		owner = "Social",
+		returns = "{ userId: number, name: string, title: string, rebirths: integer, level: integer, indexPercent: integer, species: integer, tames: integer, claimed: integer, pets: { { creatureId, rarity, finish, petLevel, star } } }",
+		notes = "Pass 9 profile card. Only for a player in this server (never a DataStore read); never coins or purchases. Codes: Invalid (not in this server), NotReady (their profile is loading).",
+	},
 	RequestSnapshot = {
 		kind = "Function",
 		dir = "C2S",
@@ -191,7 +219,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		args = { { name = "key", type = "string" }, { name = "value", type = "number" } },
 		limit = { perSecond = 4, burst = 8 },
 		owner = "Economy",
-		notes = "Pass 9 audio (PlayerData v5). Keys: volMusic, volSfx, volUi, volAmbient. value 0..1, snapped to quarters (PlayerData.cleanVolume); unknown keys are ignored. The client applies it locally at once (ClientState.setLocal) and SoundService sets the group volume.",
+		notes = "Pass 9 audio (PlayerData pass 9, additive). Keys: volMusic, volSfx, volUi, volAmbient. value 0..1, snapped to quarters (PlayerData.cleanVolume); unknown keys are ignored. The client applies it locally at once (ClientState.setLocal) and SoundService sets the group volume.",
 	},
 	TutorialStep = {
 		kind = "Event",
@@ -457,6 +485,13 @@ local Remotes: { [string]: RemoteSpec } = {
 		args = { { name = "def", type = "string" }, { name = "target", type = "number" }, { name = "seconds", type = "integer" }, { name = "offerEndsAt", type = "number" }, { name = "coins", type = "number" } },
 		owner = "Retention",
 		notes = "A rush quest is on offer until offerEndsAt (os.time()). RushQuest('Accept') starts it; progress then arrives in StatePatch (rush).",
+	},
+	AchievementDone = {
+		kind = "Event",
+		dir = "S2C",
+		args = { { name = "achievementId", type = "string" } },
+		owner = "Social",
+		notes = "Pass 9. An achievement has just been completed (its reward is waiting in the Achievements panel). Sent once per achievement, ever. The client shows one toast through ToastQueue.",
 	},
 	TreeState = {
 		kind = "Event",

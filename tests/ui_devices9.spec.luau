@@ -205,7 +205,7 @@ t.test("UI size: Small, Normal and Large scale type and touch targets together",
 end)
 
 t.test("PlayerData: an old save gains the UI size flags (additive, no version bump)", function()
-	t.ok(PlayerData.VERSION >= 4, "the UI size flags did not bump it (pass 9 audio's volume levels made it v5)")
+	t.eq(PlayerData.VERSION, 4, "additive fields do not bump the version")
 	local d = PlayerData.default(1000) :: any
 	t.eq(d.settings.uiSmall, false)
 	t.eq(d.settings.uiLarge, false)
@@ -217,7 +217,7 @@ t.test("PlayerData: an old save gains the UI size flags (additive, no version bu
 		old.settings.uiSmall, old.settings.uiLarge = nil, nil
 		old.settings.music = false
 		local m = PlayerData.migrate(old, 2000) :: any
-		t.eq(m.version, PlayerData.VERSION)
+		t.eq(m.version, 4)
 		t.eq(m.coins, 4321)
 		t.eq(m.settings.music, false, "other settings kept")
 		t.eq(m.settings.uiSmall, false, "v" .. version .. " save gains uiSmall")

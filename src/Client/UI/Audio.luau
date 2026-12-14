@@ -14,7 +14,7 @@ local Audio = {}
 
 export type Loop = SoundService.Loop
 
--- Settings: the music and sfx switches plus the v5 volume levels (SoundService.applySettings).
+-- Settings: the music and sfx switches plus the pass 9 volume levels (SoundService.applySettings).
 function Audio.applySettings(settings: { [string]: any })
 	SoundService.applySettings(settings)
 end

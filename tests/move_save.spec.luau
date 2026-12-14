@@ -27,9 +27,9 @@ local function v3Save(): any
 end
 
 t.test("v4: version bumped, defaults off for new players", function()
-	t.ok(PlayerData.VERSION >= 4) -- pass 9 audio made it v5 (volume levels); the movement toggles are unchanged
+	t.eq(PlayerData.VERSION, 4)
 	local d = PlayerData.default(NOW)
-	t.eq(d.version, PlayerData.VERSION)
+	t.eq(d.version, 4)
 	t.eq(d.settings.alwaysSprint, false)
 	t.eq(d.settings.autoRun, false)
 end)
@@ -37,7 +37,7 @@ end)
 t.test("v3 -> v4 keeps the old save and adds the two toggles, off", function()
 	local before = v3Save()
 	local m = PlayerData.migrate(v3Save(), NOW) :: any
-	t.eq(m.version, PlayerData.VERSION)
+	t.eq(m.version, 4)
 	t.eq(m.coins, before.coins); t.eq(m.rebirths, 2); t.eq(m.highestStage, 9); t.ok(m.stages.Meadow_09)
 	t.eq(m.level, 7); t.eq(m.xp, 12.5); t.eq(m.tree.ranks.HeavyPaint, 2)
 	t.eq(#m.pen, 1); t.eq(m.pen[1].petLevel, 3); t.eq(m.pen[1].star, 1)
@@ -53,7 +53,7 @@ t.test("v4 saves round-trip; junk toggle values are reset; older chains reach v4
 	once.settings.alwaysSprint = true
 	once.settings.autoRun = true
 	local twice = PlayerData.migrate(once, NOW + 60) :: any
-	t.eq(twice.version, PlayerData.VERSION)
+	t.eq(twice.version, 4)
 	t.eq(twice.settings.alwaysSprint, true)
 	t.eq(twice.settings.autoRun, true)
 	local junk = v3Save()
@@ -64,8 +64,8 @@ t.test("v4 saves round-trip; junk toggle values are reset; older chains reach v4
 	local m = PlayerData.migrate(noSettings, NOW) :: any
 	t.eq(m.settings.autoRun, false); t.eq(m.settings.music, true)
 	local v1 = PlayerData.migrate({ version = 1, coins = 5 }, NOW) :: any
-	t.eq(v1.version, PlayerData.VERSION); t.eq(v1.coins, 5); t.eq(v1.settings.alwaysSprint, false)
-	t.ok(not pcall(PlayerData.migrate, { version = PlayerData.VERSION + 1 }, NOW), "a newer save still errors")
+	t.eq(v1.version, 4); t.eq(v1.coins, 5); t.eq(v1.settings.alwaysSprint, false)
+	t.ok(not pcall(PlayerData.migrate, { version = 5 }, NOW), "a newer save still errors")
 end)
 
 t.test("the client sees both toggles (toClientState)", function()
