@@ -69,6 +69,9 @@ Events.Names = {
 	CinematicStarted = "CinematicStarted", -- UI/Blaster. { rarity }
 	CinematicEnded = "CinematicEnded", -- UI/Blaster. { rarity, skipped: boolean }
 	AimTargetChanged = "AimTargetChanged", -- Blaster. { uid: string? }
+	-- pass 9, client bus (World VFX: cues for the audio layer; cosmetic, never a reward signal)
+	RareSpawnSeen = "RareSpawnSeen", -- Fx. { uid, creatureId, rarity, position: Vector3, distance } first sight of a Rare+ wild creature
+	GateFxBeat = "GateFxBeat", -- Fx. { stageId, beat: "shatter" | "path" | "confetti" } a beat of the gate-opening sequence
 }
 
 -- CoinReason values for CoinsChanged and analytics economy events.
