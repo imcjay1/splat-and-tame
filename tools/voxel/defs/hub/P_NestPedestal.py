@@ -19,22 +19,18 @@ META = {
     "palettes": ["hub"],
     "voxel": 0.5,
     "size": (8, 6, 8),
-    "budget": 260,
+    "budget": 160,
     "variants": {"A": {}},
     "sockets": {"nestTop": {"centreStuds": [0, 2.5, 0], "note": "where the pod sits (inside the bowl)"}},
 }
 
 
 def build(g, ctx):
+    # (hub9b) chamfered boxes instead of round outlines: about half the triangles
     W, Hh, D = g.shape
-    dx, dz = g.X + 0.5 - W / 2.0, g.Z + 0.5 - D / 2.0
-    r = np.sqrt(dx ** 2 + dz ** 2)
-    g.fill((r < 3.6) & (g.Y < 1), "stone")
-    g.fill((r < 2.6) & (g.Y >= 1) & (g.Y < 4), "stone")
-    g.paint((r < 2.6) & (g.Y == 3), "cloth2")
-    # nest bowl: a ring of twigs two voxels high with a lining in the middle
-    ring = (r < 4.0) & (r >= 2.6) & (g.Y >= 4) & (g.Y < 6)
-    g.fill(ring, "bark")
-    weave = H(g, g.X, g.Y, g.Z, 5) > 0.55
-    g.paint(ring & weave, "wood")
-    g.fill((r < 2.6) & (g.Y == 4), "trim")
+    g.chamfer_box(1, 0, 1, W - 1, 4, D - 1, "stone", corner=1)
+    g.paint(region(g, 0, 3, 0, W, 4, D), "cloth2")
+    g.chamfer_box(0, 4, 0, W, 6, D, "bark", corner=1)          # the twig bowl
+    g.box(2, 5, 2, W - 2, 6, D - 2, None)
+    g.paint(region(g, 0, 5, 0, W, 6, D) & (H(g, g.X, g.Y, g.Z, 5) > 0.6), "wood")
+    g.fill(region(g, 2, 4, 2, W - 2, 5, D - 2) & ~g.solid, "trim")

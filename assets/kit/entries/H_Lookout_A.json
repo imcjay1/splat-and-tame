@@ -1,0 +1,205 @@
+{
+  "name": "H_Lookout_A",
+  "kitId": "H_Lookout_A",
+  "def": "tools/voxel/defs/hub/H_Lookout.py",
+  "variant": "A",
+  "group": "hub",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 618,
+  "tags": [
+    "hub",
+    "landmark"
+  ],
+  "solid": false,
+  "island": "hub",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    46,
+    16
+  ],
+  "span": 46,
+  "footprintStuds": [
+    8.0,
+    23.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    23.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -11.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 384,
+  "budget": 700,
+  "overBudget": false,
+  "voxelCount": 2460,
+  "roles": [
+    "accent",
+    "accent2",
+    "cloth2",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "wood",
+    "wood.dark",
+    "wood.light"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_Lookout_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 384,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        8.0,
+        23.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        11.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        15.0,
+        -3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -3.0,
+        15.0,
+        3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        15.0,
+        -3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        15.0,
+        3.0
+      ],
+      "s": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        19.0,
+        0.0
+      ],
+      "s": [
+        8.0,
+        2.0,
+        4.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        19.0,
+        -3.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        19.0,
+        3.0
+      ],
+      "s": [
+        4.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "11dff5511e04075e",
+  "glbHash": "76187091e72eca30",
+  "textureHash": {
+    "hub": "5765159d90ce7485"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/H_Lookout_A.glb",
+    "texture:hub": "assets/kit/textures/H_Lookout_A__hub.png",
+    "preview:hub": "assets/kit/previews/H_Lookout_A__hub.png"
+  },
+  "timings": {
+    "build": 0.037,
+    "mesh": 0.008,
+    "bake": 0.026,
+    "render": 0.259
+  }
+}
