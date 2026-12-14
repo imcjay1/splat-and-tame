@@ -150,6 +150,7 @@ local REGISTRY: { [string]: { n: number, why: string } } = {
 	["UI/Cinematics.luau"] = { n = 3, why = "aim snapshot at 10 Hz; render binds are transient (a cinematic)" },
 	["UI/Cursor.luau"] = { n = 1, why = "transient: free cursor while a panel is open" },
 	["UI/FeedbackFx.luau"] = { n = 1, why = "bounce pad check at 10 Hz" },
+	["UI/PadNav.luau"] = { n = 1, why = "gamepad focus ring breathe (ui9/devices; writes only while a selection shows)" },
 	["UI/GateSigns.luau"] = { n = 1, why = "near-gate refresh at 2.5 Hz" },
 	["UI/Guide.luau"] = { n = 1, why = "guide beams; writes only when the route or pulse changes" },
 	["UI/Hud.luau"] = { n = 1, why = "coins roll; the rest at 4 Hz" },
