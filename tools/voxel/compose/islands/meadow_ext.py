@@ -277,6 +277,11 @@ def south_fall(spec):
     return []
 
 
+# (pass 6, review item 2) a second fall down the east flank, from Meadow_14's rim at z 424 (stage-local z -24)
+EAST_FALL = [("T_Waterfall_8x32_A", 66, -32, -24), ("T_Waterfall_8x32_B", 66, -64, -24),
+             ("T_Waterfall_8x32_A", 73, -96, -24), ("T_Waterfall_8x32_C", 73, -128, -24)]
+
+
 def post_stage(spec, sid, cur) -> None:
     if sid == "Meadow_01":
         setback_01(spec, cur)
@@ -302,6 +307,10 @@ def post_stage(spec, sid, cur) -> None:
         for k, x, y, z in south_fall(spec):
             cur["pieces"].append({"kit": k, "p": [float(x - o[0]), float(y - o[1]), float(z - o[2])], "yaw": 180,
                                   "solid": False, "class": "border", "note": "ledge dressing (pass 3)"})
+    if sid == "Meadow_14":
+        for k, x, y, z in EAST_FALL:
+            cur["pieces"].append({"kit": k, "p": [float(x), float(y), float(z)], "yaw": 270, "solid": False,
+                                  "class": "border", "note": "ledge dressing (pass 3)"})
     for k, x, z, yaw in LEDGE_DRESS.get(sid, []):
         cur["pieces"].append({"kit": k, "p": [float(x), ledge_y(spec, sid, x, z), float(z)], "yaw": yaw, "solid": False,
                               "class": "detail", "note": "ledge dressing (pass 3)"})
@@ -583,7 +592,7 @@ def ledge_hangs(sh) -> list[dict]:
     return out
 
 
-LIP_BREAK = 3   # (pass 5, review item 8) every 3rd straight rim lip goes: the rim's turf roll is no longer one band
+LIP_BREAK = 3   # (pass 5, review item 8) every 3rd straight rim lip goes (pass 6: and every 2nd: about 2 in 3)
 
 
 def break_rim_lips(pieces) -> list:
@@ -596,7 +605,8 @@ def break_rim_lips(pieces) -> list:
             x, z = p["p"][0], p["p"][2]
             se = (z > 600 and x >= 384) or (x > 600 and z >= 512)
             bridge = z > 600 and 320 < x < 420
-            if not se and not bridge and (int(round(x)) * 7 + int(round(z)) * 13) // 8 % LIP_BREAK == 0:
+            hsh = (int(round(x)) * 7 + int(round(z)) * 13) // 8
+            if not se and not bridge and (hsh % LIP_BREAK == 0 or hsh % 2 == 0):
                 continue
         out.append(p)
     return out
@@ -896,8 +906,9 @@ def south_east(spec, sh, ext):
     # the old corner stack drops to the ledge, a new corner caps the upper courses SETBACK further east
     ledge_top = spec.floor("Meadow_01") + 42.0
     vC = "A"
-    rim("T_Rock_CornerOut_H48_" + vC, 388, ledge_top - 48, 636, 90)
-    rim(ext["lip_out"].format(v=vC), 388, ledge_top + 0.5 - exterior.LIP_DROP, 636, 90)
+    # (pass 6) 4 east of the old 388: at 388 its 24-stud box reached x 376 and cut the bridge's east railing (x 356..380)
+    rim("T_Rock_CornerOut_H48_" + vC, 392, ledge_top - 48, 636, 90)
+    rim(ext["lip_out"].format(v=vC), 392, ledge_top + 0.5 - exterior.LIP_DROP, 636, 90)
     rim("T_Rock_CornerOut_H32_" + vC, 384 + SETBACK + 4, f16 + south_drop(404) - 0.5 - 32, 636, 90)
     rim(ext["lip_out"].format(v=vC), 384 + SETBACK + 4, f16 + south_drop(404) - exterior.LIP_DROP, 636, 90)
     rim(ext["cliff"].format(w=16, h=16, v=vC), 384 + SETBACK + 8, ledge_top + 0.5 - 16, 638, 180)
@@ -927,7 +938,10 @@ def south_east(spec, sh, ext):
     bottom = f15 - 0.5 - 48
     H, top = exterior.lobe_fit(ext, bottom, f15, sh.core_top)
     under(ext["under_rim"].format(h=H, v="B"), x0 - 28, top - H, (z0 + z1) / 2, yaw_for((0, -1), (1, 0)))
-    under(ext["under_rim"].format(h=H, v="C"), (x0 + x1) / 2, top - H, z0 - 28, yaw_for((0, -1), (0, 1)))
+    # (pass 6) the cove's north face (toward the hub) read as one flat brown lobe slab from the NE hub spawns: an H24
+    # course carries the face on down, the lobe hangs from under it, buttresses of different jut break the line
+    rim(ext["cliff"].format(w=64, h=24, v="C"), (x0 + x1) / 2, top - 24, z0 - 2, 180)
+    under(ext["under_rim"].format(h=H, v="C"), (x0 + x1) / 2, top - 24 - H, z0 - 28, yaw_for((0, -1), (0, 1)))
     # (meadow5c) under Meadow_16's stepped south rim the deep body showed navy through a cave at bridge level: lobes
     # hang from the rim's lower course, 28 in from the face (as under_layout), so the face reads as lit rock down to
     # well under the bridge deck
@@ -938,8 +952,24 @@ def south_east(spec, sh, ext):
         v = ("A", "C")[lx // 64 % 2]
         rim(ext["cliff"].format(w=64, h=16, v=v), lx, tp - 16, 640 + STEP - 2, 180)
         under(ext["under_rim"].format(h=72, v=v), lx, tp - 16 - 72, 640 + STEP - 28, yaw_for((0, -1), (0, 1)))
+    # (pass 6, review item 8) the Puff Bridge's end piece (island x 356..380, z 640..656, deck -10) hung its posts in
+    # the air past the face: a buttress rib under it, top just under the deck, so the bridgehead sits on rock
+    add.append(_piece("T_Rock_Buttress_32_H32_A", 368, -10.5 - exterior.grid_h("T_Rock_Buttress_32_H32_A"), 638, 180,
+                      "bluff", outcrop=True))
+    # (pass 6, review item 2) the east flank under Meadow_13..15's rim read as one flat slab of the body from the NE hub
+    # spawns: outcrops of different jut hang from the rim's foot (EAST_OUTCROPS)
+    for k, x, z, yaw, top in EAST_OUTCROPS:
+        lobe = k.startswith("T_Rock_UnderRim")
+        add.append(_piece(k, x, top - exterior.grid_h(k), z, yaw, "underside" if lobe else "bluff", outcrop=True))
     sh.pieces += add
     return len(add)
+
+
+# (kit, island x, z, yaw, top y): outcrops of different jut (4, 12) hanging from the rim foot on the cove's north face
+# (z 576, facing the hub), whose lobe read as one flat brown slab from the NE hub spawns (south_east). Lobes are painted
+# as dark under-rock, so outcrops are buttresses (cliff paint)
+EAST_OUTCROPS = [("T_Rock_Buttress_32_H32_A", 592, 576 - 2 + 4, 180, 21.5),
+                 ("T_Rock_Buttress_32_H48_A", 624, 576 - 2 + 12, 180, 21.5)]
 
 
 RIM_KITS = ("T_Rock_Cliff_", "T_Rock_Corner", "T_Rock_Lip", "T_Rock_Hang", "T_Rock_Headland", "T_Rock_Buttress",
@@ -959,10 +989,13 @@ def in_south_east(p: dict) -> bool:
     """A silhouette feature (headland, buttress, bastion) on the hub-facing south-east rim, which south_east()
     rebuilds stepped (Meadow pass 3): the south rim from x 384, the east rim from z 512 and the cove. That rim keeps
     its own design; south_east() already laid its cliffs."""
-    if not p["kit"].startswith(("T_Rock_Headland", "T_Rock_Buttress", "T_Rock_Bastion")):
+    if p.get("outcrop") or not p["kit"].startswith(("T_Rock_Headland", "T_Rock_Buttress", "T_Rock_Bastion")):
         return False
     x, z = p["p"][0], p["p"][2]
     return (z > 600 and x >= 384) or (x > 600 and z >= 512)
+
+
+MASSIF_TREES = 4
 
 
 def rim_only(mod, spec) -> dict:
@@ -986,9 +1019,20 @@ def rim_only(mod, spec) -> dict:
         shell_mod.Shell.write = orig
     def mist(p):  # the shell's mist clouds (MISTS) come from the composed shell, like the rim
         return p.get("role") == "underside" and p["kit"].startswith("K_Cloud")
-    def landing_frag(p):  # (meadow5c) the big fragment below the landing pays for the plinth under Meadow_16
-        return p["kit"] == "T_Rock_Fragment_L_B" and abs(p["p"][0] - 538) < 2 and abs(p["p"][2] - 736) < 2
+    def landing_frag(p):  # (meadow5c, pass 6) the floating fragments pay for the plinth, bridgehead and east outcrops
+        return p["kit"].startswith("T_Rock_Fragment_") and p.get("role") == "underside"
     keep = [p for p in cur["pieces"] if not rim_owned(p) and not mist(p) and not landing_frag(p)]
+    # (pass 6) the massif woods to MASSIF_TREES per cell (meadow.py massif() does the same on a full run)
+    seen = {}
+    trimmed = []
+    for p in keep:
+        if p.get("role") == "massif" and p["kit"].startswith("N_Tree"):
+            c = (int(p["p"][0] // CELL), int(p["p"][2] // CELL))
+            seen[c] = seen.get(c, 0) + 1
+            if seen[c] > MASSIF_TREES:
+                continue
+        trimmed.append(p)
+    keep = trimmed
     new = [p for p in got["pieces"] if (rim_owned(p) and not in_south_east(p)) or mist(p)]
     cur["pieces"] = keep + new
     # the kept fragments clear the new rim art by 40 (review pass 3 item 15)
