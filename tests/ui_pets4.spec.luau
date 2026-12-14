@@ -353,7 +353,7 @@ t.test("QA pass 4 fixes: slot copy, icon stand-in, pass offer, padlock placement
 	local Text = require("../src/Client/UI/PetsUi/PetIconText")
 	t.eq(Text.initials("Clovertoe"), "Cl"); t.eq(Text.initials("Puff Bun"), "PB"); t.eq(Text.initials(""), "?"); t.eq(Text.initials(nil), "?")
 	-- every Pets surface draws through PetIcon, which never draws nothing (B11)
-	for _, f in { "PetsUi/PetCard", "PetsUi/DetailCard", "PetsUi/FuseTab", "PetsUi/FuseCeremony", "Panels/Pets" } do
+	for _, f in { "PetsUi/PetCard", "PetsUi/DetailCard", "PetsUi/UpgradeSection", "PetsUi/FuseCeremony", "Panels/Pets" } do
 		local src = fs.readFile("src/Client/UI/" .. f .. ".luau")
 		t.ok(string.find(src, "Ui.creatureIcon(", 1, true) == nil, f .. " uses PetIcon")
 	end

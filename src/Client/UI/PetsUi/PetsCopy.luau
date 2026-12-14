@@ -29,6 +29,10 @@ PetsCopy.ui7 = {
 	slotLevel = "Lv {n}",
 	eggsBody = "Hatch new pets from pods.",
 	eggsOpen = "Open pods",
+	-- the one-page panel (14 Dec 2026)
+	getMore = "Get more pets",
+	slotHint = "Pick a pet, then tap Equip",
+	slotLocked = "Reach {stage} to open this slot",
 }
 
 PetsCopy.team = {
@@ -108,6 +112,16 @@ PetsCopy.fuse = {
 	Shiny = "Make Shiny",
 	Gold = "Make Gold",
 	StarBody = "Star {star}: power x{mult}, +5 level cap, boosts every stat",
+	-- the ladder's one line (40 characters at most, polish 8 A5)
+	StarShort = "Star {star}: power x{mult}, +5 levels",
+	ShinyShort = "Power x{mult}, earns x{income}",
+	GoldShort = "Power x{mult}, earns x{income}",
+	StarStep = "Stars {star}/{max}",
+	ShinyStep = "Shiny",
+	GoldStep = "Gold",
+	fuseFor = "Fuse {coins}",
+	allDone = "Fully upgraded",
+	allDoneLine = "Every star and finish is done",
 	ShinyBody = "Shiny: power x{mult}, earns x{income} in the pen",
 	GoldBody = "Gold: power x{mult}, earns x{income} in the pen",
 	needCopies = "{have}/{need} copies",

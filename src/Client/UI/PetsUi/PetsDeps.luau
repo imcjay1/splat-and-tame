@@ -82,6 +82,7 @@ PetsDeps.session = {
 	filter = "All",
 	selected = nil :: string?,
 	fuseUid = nil :: string?,
+	fuseStep = nil :: string?, -- the fuse ladder step the player tapped ("Star" | "Shiny" | "Gold")
 	substitute = false,
 	busy = false,
 }
