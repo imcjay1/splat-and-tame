@@ -125,6 +125,17 @@ t.test("Index cell: undiscovered is a silhouette, not a padlock; the padlock is 
 	end
 	t.eq(n, 0)
 	t.ok(T.rarity.Legendary.frame > T.rarity.Common.frame, "found frames still differ by rarity (greyscale cue)")
+	-- QA ui8 #12: the bands were the block edge's own colour and vanished into it. Never the edge colour below.
+	for _, id in T.rarityOrder do
+		local r = T.rarity[id]
+		local fill = IndexLook.bandFill(true, r, T.colours.paperEdge)
+		t.ok(fill ~= r.edge, id .. ": band is not the edge colour under it")
+		t.eq(fill, r.base, id)
+	end
+	t.eq(IndexLook.bandFill(false, T.rarity.Epic, T.colours.paperEdge), T.colours.paperEdge, "unknown: paperEdge")
+	t.ok(IndexLook.BAND == 6 and IndexLook.BAND_LINE == 2, "6 px band with a 2 px ink line")
+	local idx = fs.readFile("src/Client/UI/Panels/Index.luau")
+	t.ok(string.find(idx, "band(b.face, rl.edge", 1, true) == nil and string.find(idx, "IndexLook.bandFill(true, rl", 1, true) ~= nil, "found cells use bandFill")
 	local copy = fs.readFile("src/Client/UI/Copy.luau")
 	t.ok(string.find(copy, 'indexFindNext = "Find {n}"', 1, true) ~= nil and string.find(copy, 'indexUnknownChip = "?"', 1, true) ~= nil, "Index words live in Copy")
 	t.ok(string.find(fs.readFile("src/Client/UI/IndexLook.luau"), '"Find', 1, true) == nil, "and not in the pure module")
@@ -242,6 +253,11 @@ t.test("a card run announces every feature exactly once", function()
 			table.insert(weak, { id = f.id, at = now })
 		end
 	end
+	-- pet slot grants (QA ui8 #21): the server's PetSlotGained lands between the cards, the same slot more than once
+	for _, at in { 0.3, 3.4, 4.9 } do
+		table.insert(weak, { id = UA.slotKey(1), at = at })
+	end
+	table.insert(weak, { id = UA.slotKey(2), at = 6.4 })
 	-- the cards come out of the queue one by one, 1.5 s apart, long after the toasts asked
 	local cardAt = 2
 	for _, f in run do
@@ -272,6 +288,8 @@ t.test("a card run announces every feature exactly once", function()
 	for _, f in run do
 		t.eq(count[f.id], 1, f.id .. " announced once")
 	end
+	t.eq(count["PetSlot:1"], 1, "pet slot 1 announced once")
+	t.eq(count["PetSlot:2"], 1, "pet slot 2 announced once")
 	t.eq(UA.owner(reg, "Quests"), "beat", "the gate beat owns what it showed")
 	t.eq(UA.owner(reg, "Leaderboard"), "toast")
 	t.eq(UA.owner(reg, "OfflineEarnings"), "beat", "no away-earnings card or side notice after the beat")
@@ -300,6 +318,10 @@ t.test("every unlock announcement path goes through UnlockAnnounce", function()
 	local c = string.find(ret, 'Announce.weak("OfflineEarnings"', 1, true)
 	local d = string.find(ret, 'key = "offlineOn"', 1, true)
 	t.ok(c ~= nil and d ~= nil and c < d, "the away-earnings side notice is that unlock's toast")
+	local ui = fs.readFile("src/Client/UI/UI.client.luau")
+	local e = string.find(ui, "UnlockAnnounceModel.slotKey(n)", 1, true)
+	local f = string.find(ui, 'UnlockAnnounce.weak(key, "toast"', 1, true)
+	t.ok(e ~= nil and f ~= nil and e < f, "pet slot toasts go through the registry, keyed by slot")
 	-- nothing else renders "<feature> unlocked"
 	local function walk(dir: string, out: { string })
 		for _, name in fs.readDir(dir) do

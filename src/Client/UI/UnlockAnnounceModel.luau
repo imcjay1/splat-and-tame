@@ -9,10 +9,18 @@
 --     asked, so a card arriving a moment later (FeatureUnlocked lands a few frames after the Unlock_ attribute, and
 --     cards queue behind each other) takes the announcement; then it plays only if nothing has announced it.
 -- Whichever announces first owns the feature for the session; every later ask is refused.
+--
+-- Pet slots are not features (QA ui8 #21: "New pet slot unlocked" toasted three times in a card run): a slot grant is
+-- keyed by its slot number, "PetSlot:<n>", and goes through the same rules, so each slot is announced once.
 
 local UnlockAnnounceModel = {}
 
 UnlockAnnounceModel.HOLD = 2.5 -- seconds a toast waits for a card that may be on its way
+
+-- The registry key for pet slot number `n` (the Notify PetSlotGained `slots` the server sends).
+function UnlockAnnounceModel.slotKey(n: number): string
+	return "PetSlot:" .. tostring(math.floor(n))
+end
 
 export type Registry = { by: { [string]: string }, at: { [string]: number }, hold: number }
 
