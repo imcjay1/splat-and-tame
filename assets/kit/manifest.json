@@ -60283,11 +60283,11 @@
       "solid": false,
       "island": "hub",
       "texture": "unique",
-      "modelAssetId": "92975959061766",
-      "meshId": "93603954922621",
+      "modelAssetId": "104080504862326",
+      "meshId": "104744609762076",
       "stale": false,
       "textures": {
-        "hub": "88645992002003"
+        "hub": "123113703616251"
       },
       "variants": [
         "hub"
@@ -60314,7 +60314,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 312,
+      "tris": 140,
       "parts": [
         {
           "name": "H_FlowerBed_A",
@@ -60333,7 +60333,7 @@
             1.0,
             0.0
           ],
-          "meshId": "93603954922621"
+          "meshId": "104744609762076"
         }
       ],
       "collision": [
@@ -60346,55 +60346,43 @@
           "s": [
             8.0,
             1.0,
-            2.0
+            6.0
           ]
         },
         {
           "c": [
             0.0,
-            0.5,
-            -2.0
-          ],
-          "s": [
-            6.0,
-            1.0,
-            2.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            0.5,
-            2.0
-          ],
-          "s": [
-            6.0,
-            1.0,
-            2.0
-          ]
-        },
-        {
-          "c": [
-            -1.0,
-            0.5,
-            3.5
-          ],
-          "s": [
-            2.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            1.0,
             0.5,
             -3.5
           ],
           "s": [
-            2.0,
+            6.0,
             1.0,
             1.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            0.5,
+            3.5
+          ],
+          "s": [
+            6.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "s": [
+            6.0,
+            1.0,
+            6.0
           ]
         }
       ],
@@ -60413,11 +60401,11 @@
       "solid": false,
       "island": "hub",
       "texture": "unique",
-      "modelAssetId": "92975959061766",
-      "meshId": "102659101966219",
+      "modelAssetId": "104080504862326",
+      "meshId": "77273091821489",
       "stale": false,
       "textures": {
-        "hub": "105831080362212"
+        "hub": "81621429109422"
       },
       "variants": [
         "hub"
@@ -60444,7 +60432,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 292,
+      "tris": 140,
       "parts": [
         {
           "name": "H_FlowerBed_B",
@@ -60463,7 +60451,7 @@
             1.0,
             0.0
           ],
-          "meshId": "102659101966219"
+          "meshId": "77273091821489"
         }
       ],
       "collision": [
@@ -60476,55 +60464,43 @@
           "s": [
             8.0,
             1.0,
-            2.0
+            6.0
           ]
         },
         {
           "c": [
             0.0,
-            0.5,
-            -2.0
-          ],
-          "s": [
-            6.0,
-            1.0,
-            2.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            0.5,
-            2.0
-          ],
-          "s": [
-            6.0,
-            1.0,
-            2.0
-          ]
-        },
-        {
-          "c": [
-            -1.0,
-            0.5,
-            3.5
-          ],
-          "s": [
-            2.0,
-            1.0,
-            1.0
-          ]
-        },
-        {
-          "c": [
-            1.0,
             0.5,
             -3.5
           ],
           "s": [
-            2.0,
+            6.0,
             1.0,
             1.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            0.5,
+            3.5
+          ],
+          "s": [
+            6.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "s": [
+            6.0,
+            1.0,
+            6.0
           ]
         }
       ],
@@ -62375,6 +62351,171 @@
       },
       "glb": "assets/kit/meshes/H_Leaderboard_A.glb"
     },
+    "H_Lookout_A": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "hub",
+        "landmark"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": "104080504862326",
+      "meshId": "71338067477063",
+      "stale": false,
+      "textures": {
+        "hub": "77071723228258"
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        16,
+        46,
+        16
+      ],
+      "sizeStuds": [
+        8.0,
+        23.0,
+        8.0
+      ],
+      "footprintStuds": [
+        8.0,
+        23.0,
+        8.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -11.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 384,
+      "parts": [
+        {
+          "name": "H_Lookout_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            23.0,
+            8.0
+          ],
+          "centre": [
+            0.0,
+            11.5,
+            0.0
+          ],
+          "meshId": "71338067477063"
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "s": [
+            8.0,
+            4.0,
+            8.0
+          ]
+        },
+        {
+          "c": [
+            -3.0,
+            15.0,
+            -3.0
+          ],
+          "s": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -3.0,
+            15.0,
+            3.0
+          ],
+          "s": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            3.0,
+            15.0,
+            -3.0
+          ],
+          "s": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            3.0,
+            15.0,
+            3.0
+          ],
+          "s": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            19.0,
+            0.0
+          ],
+          "s": [
+            8.0,
+            2.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            19.0,
+            -3.0
+          ],
+          "s": [
+            4.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            19.0,
+            3.0
+          ],
+          "s": [
+            4.0,
+            2.0,
+            2.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/H_Lookout_A.glb"
+    },
     "H_NoticeBoard_A": {
       "category": "prop",
       "group": "hub",
@@ -63105,6 +63246,440 @@
       ],
       "sockets": null,
       "glb": "assets/kit/meshes/H_PlazaTile_C.glb"
+    },
+    "H_PlotHedge_12_A": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "hub",
+        "hedge",
+        "plot"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "hub": null
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        5,
+        3
+      ],
+      "sizeStuds": [
+        12.0,
+        2.5,
+        1.5
+      ],
+      "footprintStuds": [
+        12.0,
+        2.5,
+        1.5
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 12,
+      "parts": [
+        {
+          "name": "H_PlotHedge_12_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            12.0,
+            2.5,
+            1.5
+          ],
+          "centre": [
+            0.0,
+            1.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "s": [
+            12.0,
+            2.0,
+            1.5
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            2.25,
+            -0.25
+          ],
+          "s": [
+            12.0,
+            0.5,
+            1.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/H_PlotHedge_12_A.glb"
+    },
+    "H_PlotHedge_24_A": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "hub",
+        "hedge",
+        "plot"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": "104080504862326",
+      "meshId": "108663731425670",
+      "stale": false,
+      "textures": {
+        "hub": "107186209865519"
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        48,
+        5,
+        3
+      ],
+      "sizeStuds": [
+        24.0,
+        2.5,
+        1.5
+      ],
+      "footprintStuds": [
+        24.0,
+        2.5,
+        1.5
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 12,
+      "parts": [
+        {
+          "name": "H_PlotHedge_24_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            24.0,
+            2.5,
+            1.5
+          ],
+          "centre": [
+            0.0,
+            1.25,
+            0.0
+          ],
+          "meshId": "108663731425670"
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "s": [
+            24.0,
+            2.0,
+            1.5
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            2.25,
+            -0.25
+          ],
+          "s": [
+            24.0,
+            0.5,
+            1.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/H_PlotHedge_24_A.glb"
+    },
+    "H_PlotPath_A": {
+      "category": "path",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "hub",
+        "path",
+        "walkable"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": "104080504862326",
+      "meshId": "74745739967714",
+      "stale": false,
+      "textures": {
+        "hub": "79447111143819"
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        16,
+        1,
+        32
+      ],
+      "sizeStuds": [
+        8.0,
+        0.5,
+        16.0
+      ],
+      "footprintStuds": [
+        8.0,
+        0.5,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.25,
+        -0.0
+      ],
+      "groundY": 0.5,
+      "tris": 10,
+      "parts": [
+        {
+          "name": "H_PlotPath_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            0.5,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            0.25,
+            0.0
+          ],
+          "meshId": "74745739967714"
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            0.25,
+            0.0
+          ],
+          "s": [
+            8.0,
+            0.5,
+            16.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/H_PlotPath_A.glb"
+    },
+    "H_PlotTerrace_A": {
+      "category": "terrain",
+      "group": "hub",
+      "tier": "T",
+      "tags": [
+        "hub",
+        "walkable",
+        "terrain"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": "104080504862326",
+      "meshId": "120397603934522",
+      "stale": false,
+      "textures": {
+        "hub": "93580326529452"
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        72,
+        7,
+        72
+      ],
+      "sizeStuds": [
+        72.0,
+        4.0,
+        72.0
+      ],
+      "footprintStuds": [
+        72.0,
+        7.0,
+        72.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -5.0,
+        -0.0
+      ],
+      "groundY": 7.0,
+      "tris": 124,
+      "parts": [
+        {
+          "name": "H_PlotTerrace_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            72.0,
+            4.0,
+            72.0
+          ],
+          "centre": [
+            0.0,
+            5.0,
+            0.0
+          ],
+          "meshId": "120397603934522"
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            3.5,
+            0.0
+          ],
+          "s": [
+            72.0,
+            7.0,
+            72.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/H_PlotTerrace_A.glb"
+    },
+    "H_PlotTerrace_B": {
+      "category": "terrain",
+      "group": "hub",
+      "tier": "T",
+      "tags": [
+        "hub",
+        "walkable",
+        "terrain"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": "104080504862326",
+      "meshId": "72327835165025",
+      "stale": false,
+      "textures": {
+        "hub": "114605947286315"
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        72,
+        7,
+        72
+      ],
+      "sizeStuds": [
+        72.0,
+        4.0,
+        72.0
+      ],
+      "footprintStuds": [
+        72.0,
+        7.0,
+        72.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -5.0,
+        -0.0
+      ],
+      "groundY": 7.0,
+      "tris": 84,
+      "parts": [
+        {
+          "name": "H_PlotTerrace_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            72.0,
+            4.0,
+            72.0
+          ],
+          "centre": [
+            0.0,
+            5.0,
+            0.0
+          ],
+          "meshId": "72327835165025"
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            3.5,
+            0.0
+          ],
+          "s": [
+            72.0,
+            7.0,
+            72.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/H_PlotTerrace_B.glb"
     },
     "H_Pond_A": {
       "category": "prop",
@@ -64477,6 +65052,88 @@
       ],
       "sockets": null,
       "glb": "assets/kit/meshes/H_SkillShrine_A.glb"
+    },
+    "H_Verge_16_A": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "hub",
+        "decor",
+        "flowers"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": "104080504862326",
+      "meshId": "132974590167715",
+      "stale": false,
+      "textures": {
+        "hub": "127419142097916"
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        3,
+        3
+      ],
+      "sizeStuds": [
+        16.0,
+        1.0,
+        1.5
+      ],
+      "footprintStuds": [
+        16.0,
+        1.5,
+        1.5
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 12,
+      "parts": [
+        {
+          "name": "H_Verge_16_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            1.0,
+            1.5
+          ],
+          "centre": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "meshId": "132974590167715"
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "s": [
+            16.0,
+            1.0,
+            1.5
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/H_Verge_16_A.glb"
     },
     "H_WayPost_A": {
       "category": "prop",
@@ -103875,11 +104532,11 @@
       "solid": false,
       "island": "hub",
       "texture": "unique",
-      "modelAssetId": "92975959061766",
-      "meshId": "129201168881781",
+      "modelAssetId": "104080504862326",
+      "meshId": "89770090549825",
       "stale": false,
       "textures": {
-        "hub": "91783388731201"
+        "hub": "104184274839898"
       },
       "variants": [
         "hub"
@@ -103906,7 +104563,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 252,
+      "tris": 92,
       "parts": [
         {
           "name": "P_NestPedestal_A",
@@ -103925,90 +104582,66 @@
             1.5,
             0.0
           ],
-          "meshId": "129201168881781"
+          "meshId": "89770090549825"
         }
       ],
       "collision": [
         {
           "c": [
             0.0,
-            0.5,
+            1.5,
             0.0
           ],
           "s": [
             4.0,
-            1.0,
+            3.0,
             2.0
           ]
         },
         {
           "c": [
             0.0,
-            0.5,
+            1.5,
             -1.5
           ],
           "s": [
             2.0,
-            1.0,
+            3.0,
             1.0
           ]
         },
         {
           "c": [
             0.0,
-            0.5,
+            1.5,
             1.5
           ],
           "s": [
             2.0,
-            1.0,
+            3.0,
             1.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            2.0,
-            0.0
-          ],
-          "s": [
-            2.0,
-            2.0,
-            2.0
           ]
         },
         {
           "c": [
             -1.5,
             2.5,
-            0.0
-          ],
-          "s": [
-            1.0,
-            1.0,
-            2.0
-          ]
-        },
-        {
-          "c": [
-            0.0,
-            2.5,
             -1.5
           ],
           "s": [
-            2.0,
+            1.0,
             1.0,
             1.0
           ]
         },
         {
           "c": [
-            0.0,
+            -1.5,
             2.5,
             1.5
           ],
           "s": [
-            2.0,
+            1.0,
             1.0,
             1.0
           ]
@@ -104017,12 +104650,24 @@
           "c": [
             1.5,
             2.5,
-            0.0
+            -1.5
           ],
           "s": [
             1.0,
             1.0,
-            2.0
+            1.0
+          ]
+        },
+        {
+          "c": [
+            1.5,
+            2.5,
+            1.5
+          ],
+          "s": [
+            1.0,
+            1.0,
+            1.0
           ]
         }
       ],
