@@ -10,6 +10,17 @@
 local IndexLook = {}
 
 IndexLook.BAND = 6 -- the rarity band along the bottom of a cell, design px
+IndexLook.BAND_LINE = 2 -- the ink line on top of the band (A3: 2 px inside a card), so it reads as a band
+
+-- The band's fill. QA ui8 #12 found no bands: they were drawn in the rarity's EDGE colour, which is exactly the colour
+-- of the cell's block edge directly beneath, so band and edge merged into one thicker edge. The band is the rarity's
+-- base colour (paperEdge while unknown) under a 2 px ink line, which never matches the edge below it.
+function IndexLook.bandFill(found: boolean, rarity: { base: number, edge: number }?, paperEdge: number): number
+	if found and rarity then
+		return rarity.base
+	end
+	return paperEdge
+end
 IndexLook.SILHOUETTE_TRANSPARENCY = 0.2 -- the silhouette at 80 percent
 
 export type CellLook = {

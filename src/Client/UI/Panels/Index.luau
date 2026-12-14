@@ -233,10 +233,16 @@ end
 -- locked (polish pass 8, Index item 1): its ink silhouette on a paper well with a "?" chip and a paperEdge band. The
 -- padlock is only for species on an island the player has not opened. IndexLook decides which.
 local function band(face: GuiObject, colour: number, z: number)
-	Ui.make("Frame", {
-		Name = "RarityBand", AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1), Size = UDim2.new(1, 0, 0, IndexLook.BAND),
+	-- the band, then a 2 px ink line along its top (IndexLook.bandFill: never the edge colour below it)
+	local b = Ui.make("Frame", {
+		Name = "RarityBand", AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1),
+		Size = UDim2.new(1, 0, 0, IndexLook.BAND + IndexLook.BAND_LINE),
 		BackgroundColor3 = Ui.rgb(colour), BorderSizePixel = 0, ZIndex = z, Active = false,
 	}, face)
+	Ui.make("Frame", {
+		Name = "Line", Size = UDim2.new(1, 0, 0, IndexLook.BAND_LINE), BackgroundColor3 = Ui.rgb(T7.colours.ink),
+		BorderSizePixel = 0, ZIndex = z, Active = false,
+	}, b)
 end
 
 local function unknownCell(holder: Instance, api: any, e: PanelModels.IndexEntry, look: IndexLook.CellLook)
@@ -251,7 +257,7 @@ local function unknownCell(holder: Instance, api: any, e: PanelModels.IndexEntry
 		ClipsDescendants = true, Active = false,
 	}, block)
 	Ui.corner(face, T7.component.card.radius)
-	band(face, P.paperEdge, 4)
+	band(face, IndexLook.bandFill(false, nil, P.paperEdge), 4)
 	local def = api.config.CreatureById[e.id]
 	local sil = Silhouette.draw(face, api.config.Icons, def, {
 		Size = UDim2.fromScale(0.82, 0.74), Position = UDim2.fromScale(0.5, 0.08), AnchorPoint = Vector2.new(0.5, 0), ZIndex = 5,
@@ -292,7 +298,7 @@ local function buildCell(grid: Instance, api: any, e: PanelModels.IndexEntry, i:
 		corner = look.chip, isNew = isNew, z = 2,
 	})
 	local rl = (T7.rarity :: any)[e.rarity] or T7.rarity.Common
-	band(b.face, rl.edge, 3)
+	band(b.face, IndexLook.bandFill(true, rl, T7.colours.paperEdge), 3)
 	if rank >= 5 and api.firstRender then
 		Motion.shine(b.face, { once = true })
 	end
