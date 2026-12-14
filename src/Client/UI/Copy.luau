@@ -386,6 +386,38 @@ Copy.panels = {
 	indexHintAny = "Not found yet. It can turn up on any island if you are lucky.",
 }
 
+-- ui8 HUD phone 2: the compact phone's stage pill has room for about ten letters. A name that will not fit at 14 px
+-- shows its short form here (the stage number sits beside it), never an ellipsis. Unlisted names fall back to their
+-- first word (StageStrip).
+Copy.stageShort = {
+	["Mushroom Hollow"] = "Mushroom", ["Windmill Rise"] = "Windmill", ["Sunflower Rows"] = "Sunflowers",
+	["Beehive Orchard"] = "Beehives", ["Old Oak Glade"] = "Old Oak", ["Hay Bale Farm"] = "Hay Bales",
+	["Blossom Hills"] = "Blossoms", ["Waterfall Ledge"] = "Waterfall", ["Cloudberry Bluffs"] = "Cloudberry",
+	["Lantern Grove"] = "Lanterns", ["Puff Tree Roots"] = "Tree Roots", ["Puff Tree Crown"] = "Tree Crown",
+	["Sprinkle Landing"] = "Sprinkles", ["Gumdrop Garden"] = "Gumdrops", ["Lemonade Lagoon"] = "Lemonade",
+	["Licorice Thicket"] = "Licorice", ["Marshmallow Meadow"] = "Mallows", ["Candy Cane Forest"] = "Candy Cane",
+	["Rock Candy Caves"] = "Rock Candy", ["Sorbet Slopes"] = "Sorbet", ["Bonbon Bazaar"] = "Bonbons",
+	["Caramel Dunes"] = "Caramel", ["Frosting Cliffs"] = "Frosting", ["Lollipop Spires"] = "Lollipops",
+	["Sugarloaf Crown"] = "Sugarloaf", ["Frostgate Landing"] = "Frostgate", ["Icicle Terrace"] = "Icicles",
+	["Snowdrift Steps"] = "Snowdrift", ["Shard Gardens"] = "Shards", ["Geode Hollows"] = "Geodes",
+	["Prism Bridges"] = "Prisms", ["Lilac Ice Fields"] = "Lilac Ice", ["Hoarfrost Woods"] = "Hoarfrost",
+	["Frostbell Chapel"] = "Frostbell", ["Lantern Ice Caves"] = "Ice Caves", ["Starfrost Ridge"] = "Starfrost",
+	["Squall Landing"] = "Squall", ["Thundercloud Shelf"] = "Cloudshelf", ["Downpour Docks"] = "Downpour",
+	["Wind Turbines"] = "Turbines", ["Lightning Lanes"] = "Lightning", ["Nimbus Terraces"] = "Nimbus",
+	["Hailstone Hills"] = "Hailstone", ["Eye of the Storm"] = "Storm Eye", ["Skyrender Ridge"] = "Skyrender",
+	["Thunder Anvil"] = "Thunder", ["Cupcake Hill"] = "Cupcakes", ["Cocoa Canyon"] = "Cocoa", ["Toffee Falls"] = "Toffee",
+	["Burrow Green"] = "Burrows", ["Clover Steps"] = "Clovers", ["Pebble Brook"] = "Pebbles", ["Bramble Maze"] = "Brambles",
+}
+
+-- The short form of a stage name: the Copy entry, else the first word.
+function Copy.shortStageName(name: string): string
+	local s = (Copy.stageShort :: any)[name]
+	if s then
+		return s
+	end
+	return string.match(name, "^(%S+)") or name
+end
+
 Copy.stage = {
 	hudStage = "Stage {n}",
 	hudHome = "Home",
@@ -595,6 +627,9 @@ Copy.shopBlurbs = {
 -- ui7: HUD and notification flow (brief 2)
 Copy.ui7Hud = {
 	players = "Players",
+	-- ui8 HUD phone 4: what the compact phone's two unlabelled top-row buttons are, the first time each shows
+	moreCaption = "More buttons",
+	goalCaption = "Your goal",
 	gateOpen = "GATE OPEN",
 	newStage = "NEW STAGE",
 	newIsland = "NEW ISLAND",

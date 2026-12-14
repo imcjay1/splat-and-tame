@@ -578,7 +578,8 @@ function Director.start()
 				-- a reveal, or any centre moment (gate card, level-up): the coach and the guide step aside with the HUD
 				local busy = cinematicPlaying() or Present.isBusy()
 				Coach.setHidden(busy or panelOpen())
-				GuidePath.setHidden(busy)
+				-- ui8 plan #3: the floor guide and its edge arrow also stand down while a panel is open
+				GuidePath.setHidden(busy or panelOpen())
 				if hintNow and not busy and Model.shouldNudge(os.clock() - lastProgress, HINT_IDLE) then
 					lastProgress = os.clock()
 					Coach.nudge()
