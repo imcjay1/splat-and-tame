@@ -231,11 +231,19 @@ return {
 		local streakN = state.daily and state.daily.streak or 0
 		local hasCard = ret ~= nil and streakCopy ~= nil and ret.streak ~= nil
 		-- the streak card needs at least 64 px; it grows into whatever the row of seven leaves (see below)
-		local streakH = if hasCard then 64 + gap else 0
+		-- Spacing on drawn edges (owner's rule; QA round 8: Claim sat on the streak card). The list is 12 px between
+		-- what is drawn; the day row, the streak card's slot and the button row each reserve their own outline and
+		-- edge, and the budget below counts all of it so the three still fit without scrolling.
+		local listGap = Kit7.space("card")
+		local cardBleed, rowBleed = Kit7.bleed("card"), Kit7.bleed("row")
+		local DAYS_TOP = 8 -- room over the day tiles for their outline and the "Today" tag
+		local streakH = if hasCard then 64 + cardBleed.top + cardBleed.bottom + listGap else 0
+		local buttonRowH = btnH + T7.edge.button + rowBleed.top + rowBleed.bottom
 		-- one row of seven, sized so the row, the streak line and the button all show without scrolling
-		local roomH = api.contentH - btnH - T7.edge.button - gap * 3 - streakH - 14
-		local tiles, rowH = Kit7.dailyPrizeRow(api.contentW - 4, roomH, PanelModels.DAILY7_GAP)
-		local canvas = Ui.make("Frame", { Name = "Days", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, rowH + T7.edge.button + 4), LayoutOrder = 1, ClipsDescendants = false }, content)
+		local roomH = api.contentH - buttonRowH - listGap - streakH - DAYS_TOP - T7.edge.button - 4 - 12
+		local tiles, rowH = Kit7.dailyPrizeRow(api.contentW - 6, roomH, PanelModels.DAILY7_GAP)
+		local canvas = Ui.make("Frame", { Name = "Days", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, DAYS_TOP + rowH + T7.edge.button + 4), LayoutOrder = 1, ClipsDescendants = false }, content)
+		Ui.make("UIPadding", { PaddingTop = UDim.new(0, DAYS_TOP), PaddingLeft = UDim.new(0, 3) }, canvas)
 		local items: { GuiObject } = {}
 
 		-- the streak chip lives in the header plate (api.headerRight), not in the body
@@ -269,7 +277,7 @@ return {
 		if hasCard then
 			-- N19: a streak card in the room the row leaves, instead of one thin line over an empty third of the panel
 			local cur, nxt, ratio = PanelModels.dailyStreak(streakN, ret.streak.tiers)
-			local cardH = PanelModels.dailyStreakCardH(api.contentH, rowH + T7.edge.button + 4, btnH + T7.edge.button, gap)
+			local cardH = PanelModels.dailyStreakCardH(api.contentH, DAYS_TOP + rowH + T7.edge.button + 4, buttonRowH, listGap)
 			local card = Kit.card(content, cardH, "card", 2)
 			local iconSize = math.min(48, cardH - 20)
 			local ic = Ui.icon("streak", iconSize, nil, card)

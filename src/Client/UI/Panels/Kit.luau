@@ -68,17 +68,24 @@ end
 
 -- A full-width row with a fixed height inside the content list.
 function Kit.row(content: Instance, height: number, order: number?): Frame
-	return Ui.make("Frame", { Name = "Row", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, height), LayoutOrder = order or 0 }, content)
+	-- The row reserves the 3 px outline of whatever it holds, above and below (Kit7.bleed("row")): a button filling
+	-- a row used to draw 3 px into the list's padding on each side. The content area is still `height` tall.
+	local b = Kit7.bleed("row")
+	local row = Ui.make("Frame", { Name = "Row", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, height + b.top + b.bottom), LayoutOrder = order or 0 }, content)
+	Ui.make("UIPadding", { PaddingTop = UDim.new(0, b.top), PaddingBottom = UDim.new(0, b.bottom) }, row)
+	return row
 end
 
 -- Raised card (e1, large radius, card gradient, gloss). Returns the face; its Parent is the sized holder.
 function Kit.card(content: Instance, height: number, fill: string?, order: number?, strokeThickness: number?): any
-	local holder, face = Ui.surface({
+	-- The card sits in a list slot that is as tall as what it DRAWS: its box, its outline above and below and its
+	-- block edge (QA round 8: cards 10 px apart as boxes were 1 px apart on screen, or overlapping). The list's
+	-- padding is now the gap you see.
+	local slot = Ui.slot(content, height, Kit7.bleed("card"), order, "CardSlot")
+	local _, face = Ui.surface({
 		Name = "Card", Size = UDim2.new(1, 0, 0, height), fill = fill or "card", radius = Theme7.component.card.radius,
-		elevation = 2, edge = Theme7.component.card.edge, stroke = strokeThickness or Theme7.component.card.outline, LayoutOrder = order or 0, gloss = false,
-	}, content)
-	-- room under the card for its 3 px shadow
-	holder.Size = UDim2.new(1, 0, 0, height)
+		elevation = 2, edge = Theme7.component.card.edge, stroke = strokeThickness or Theme7.component.card.outline, gloss = false,
+	}, slot)
 	return face
 end
 

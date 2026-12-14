@@ -90,7 +90,7 @@ end)
 t.test("index cell sizes and grid columns", function()
 	local phone, big = PM.indexCell("phone"), PM.indexCell("desktop")
 	t.eq(phone.w, 92); t.eq(phone.h, 112); t.eq(phone.icon, 74)
-	t.eq(big.w, 104); t.eq(big.h, 124); t.eq(big.icon, 84)
+	t.eq(big.w, 104); t.eq(big.h, 116); t.eq(big.icon, 84) -- 116: header and two rows fit a 720p body on drawn-edge gaps
 	t.ok(PM.gridColumns(338, phone.w, 10) >= 3, "phone portrait fits three columns")
 	t.eq(PM.gridColumns(10, 104, 10), 1)
 end)

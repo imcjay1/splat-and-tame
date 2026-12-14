@@ -118,6 +118,18 @@ end
 -- there is something to scroll to. Every ScrollingFrame made with Ui.make follows it; the bar's own thickness is
 -- remembered and put back when the content outgrows the frame. Kit7.needsScrollBar is the test (16 px of slack,
 -- because layouts round: a 227.4 px canvas in a 225.6 px frame is not a scroll).
+-- A list slot (owner's spacing rule): a transparent frame that takes the room an item DRAWS in (its box plus its
+-- outline and block edge, Kit7.slot), so the list's padding is the gap you see. Build the item inside the returned
+-- frame at Size (1, 0, 0, h) and Position (0, 0): the slot's padding puts it `bleed.top` down. `sidePad` also
+-- insets it by its side outline, for a list that clips.
+function Ui.slot(parent: Instance, h: number, bleed: { top: number, side: number, bottom: number }, order: number?, name: string?): Frame
+	local s = Kit7.slot(h, bleed)
+	local slot = Ui.make("Frame", { Name = name or "Slot", BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.new(1, 0, 0, s.h), LayoutOrder = order or 0 }, parent)
+	Ui.make("UIPadding", { PaddingTop = UDim.new(0, s.top), PaddingBottom = UDim.new(0, bleed.bottom) }, slot)
+	slot:SetAttribute("UiSlot", true)
+	return slot
+end
+
 function Ui.autoScrollBar(scroller: ScrollingFrame)
 	if scroller:GetAttribute("AutoBar") == true then
 		return -- already following the rule (Ui.make and the PlayerGui watcher can both see the same scroller)
@@ -1430,7 +1442,8 @@ function Ui.tabs(parent: Instance, labels: { TabSpec }, onSelect: (number) -> ()
 	local rail = o.rail == true
 	local track = Ui.make("Frame", { Name = "Tabs", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0 }, parent)
 	local size = Theme7.type("label", Ui.form(), Ui.scale()) + 2
-	local padX, gap = Theme7.component.chip.padX + 2, Theme7.component.panel.tabs.gap
+	-- 8 px between DRAWN tabs: each draws a 3 px outline outside its box (QA round 8: tabs were 2 px apart)
+	local padX, gap = Theme7.component.chip.padX + 2, Kit7.pad(Kit7.space("sibling"), Kit7.bleed("tab"), Kit7.bleed("tab"), "x")
 	local available = if parent:IsA("GuiObject") then (parent :: GuiObject).Size.X.Offset else 0
 	local rowH = o.height or (if parent:IsA("GuiObject") and (parent :: GuiObject).Size.Y.Offset > 0 then (parent :: GuiObject).Size.Y.Offset else Theme7.pick(Theme7.component.panel.tabs.height, Ui.form()))
 	local faceH = rowH - edge
@@ -1715,6 +1728,7 @@ function Ui.header(parent: Instance, featureId: string, title: string, iconKey: 
 		x = pad + iconSize + 8
 	end
 	local closeSpace = o.closeSpace or 0
+	local headerGap = Kit7.pad(Kit7.space("header"), Kit7.bleed("button"), Kit7.bleed("button"), "x")
 	-- The title takes all the room up to the close button (QA ui7 B4: it was given half the slab and showed
 	-- "Get stron..."), shrinks to fit down to 12 px, and is never cut with dots. When something is put in `right`
 	-- (a context plate), the title gives up exactly that much.
@@ -1725,8 +1739,9 @@ function Ui.header(parent: Instance, featureId: string, title: string, iconKey: 
 	Ui.fitLine(label, 12, Theme7.type(pc.header.titleToken, form, Ui.scale()), "display")
 	label.TextTruncate = Enum.TextTruncate.None
 	local right = Ui.make("Frame", {
-		Name = "Right", BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -(closeSpace + 8), 0, 0),
-		Size = UDim2.new(0.5, -(closeSpace + 8), 0, h), ZIndex = 4,
+		-- header buttons are 12 px apart on their drawn edges (QA round 8: Map's Home was 6 px from Close)
+		Name = "Right", BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -(closeSpace + headerGap), 0, 0),
+		Size = UDim2.new(0.5, -(closeSpace + headerGap), 0, h), ZIndex = 4,
 	}, frame)
 	-- the slot keeps its size (panels anchor a plate to its right end); the title stops 8 px short of whatever is
 	-- actually in it, measured on screen

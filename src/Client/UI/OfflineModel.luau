@@ -10,7 +10,9 @@ local function pick(v: any, form: string): number
 	return v[if form == "tablet" then 2 elseif form == "desktop" then 3 else 1]
 end
 
-OfflineModel.GAP = 10 -- the host list's gap between rows
+-- The host list's gap between rows as LAYOUT sees it: 12 px between drawn edges (Theme7.spacing.panel.card) plus
+-- the 3 px each list row reserves above and below for its content's outline (Kit.row).
+OfflineModel.GAP = 12 + 6
 OfflineModel.TOP = 4 -- the host list's top padding
 OfflineModel.scene = { 96, 124, 132 } -- the pen scene tile: 680 x 200 px on a 1920 PC screen is about 132 design px tall
 OfflineModel.MIN_SCENE = 56
@@ -31,14 +33,14 @@ end
 -- The body height the card asks its window for: every row, scene included.
 function OfflineModel.want(T: any, form: string): number
 	local amount, body, chips, button = fixed(T, form)
-	return OfflineModel.TOP + pick(OfflineModel.scene, form) + body + amount + chips + button + 4 * OfflineModel.GAP
+	return OfflineModel.TOP + pick(OfflineModel.scene, form) + body + amount + chips + button + 4 * OfflineModel.GAP + 6
 end
 
 -- The rows for a body of h. scene and body are 0 when they do not fit.
 function OfflineModel.layout(T: any, form: string, h: number): Rows
 	local amount, body, chips, button, btnH, chipH = fixed(T, form)
 	local g = OfflineModel.GAP
-	local need = OfflineModel.TOP + amount + chips + button + 2 * g
+	local need = OfflineModel.TOP + amount + chips + button + 2 * g + 6 -- + the last row's own outline room
 	local bodyH = if h - need >= body + g then body else 0
 	if bodyH > 0 then
 		need += bodyH + g

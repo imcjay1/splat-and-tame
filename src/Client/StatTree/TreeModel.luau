@@ -172,7 +172,7 @@ function TreeModel.screen7(T7: any, w: number, h: number, form: string, branchCo
 			detail = { x = w - detailW, y = 0, w = detailW, h = h },
 		}
 	end
-	local gap = T7.space.m
+	local gap = T7.spacing.panel.card + 2 * T7.outline.normal -- 12 px between drawn blocks
 	local tabsH: number = pick(T7.component.panel.tabs.height, form)
 	-- Reset is a quiet small button under the card (polish pass 8 A4: 44 px with its edge), not a full slab
 	local btnH: number = math.max(TreeModel.screen7Config.resetSmall, pick(T7.component.button.height.small, form))
