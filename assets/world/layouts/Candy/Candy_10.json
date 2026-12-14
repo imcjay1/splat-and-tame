@@ -1003,12 +1003,17 @@
    "p": [
     66.0,
     -4.0,
-    60.0
+    60.05
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
-   "palette": "Candy_C"
+   "palette": "Candy_C",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
   },
   {
    "kit": "T_Rock_Lip_8_B",
@@ -1320,7 +1325,7 @@
   {
    "kit": "C_JellyCube_L_A",
    "p": [
-    52.05,
+    52.0,
     -2.05,
     56.0
    ],
@@ -1328,7 +1333,7 @@
    "solid": false,
    "class": "L",
    "nudge": [
-    0.05,
+    0.0,
     -0.05,
     0.0
    ]
