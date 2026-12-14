@@ -131,9 +131,15 @@ function CollectRule.defer(list: { any }, item: any): any?
 	return nil
 end
 
+-- True for a team tame (pass 9 Team Tame: TameResult.teamUserIds lists the other players).
+function CollectRule.isTeam(result: any): boolean
+	return type(result) == "table" and type(result.teamUserIds) == "table" and #result.teamUserIds > 0
+end
+
 -- The small toast: merge key, copy key and params. Same species and variant share a key, so repeats count up.
+-- A team tame gets none: its one toast is the server's Notify TeamTame, which names the creature and the team.
 function CollectRule.toast(result: any, creatureName: string?, variantName: string?): { key: string, copyKey: string, params: { [string]: any } }?
-	if type(result) ~= "table" or type(result.creatureId) ~= "string" then
+	if type(result) ~= "table" or type(result.creatureId) ~= "string" or CollectRule.isTeam(result) then
 		return nil
 	end
 	local variant = CollectRule.variantOf(result)

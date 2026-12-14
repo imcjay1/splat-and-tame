@@ -2,8 +2,9 @@
 -- Pure: tame combos (pass 9). No requires, no Roblox globals (tests/feel_combo.spec.luau). Config.Combat.combo is
 -- passed in. ComboService keeps one State per player and the server's clock, so the client cannot fake a combo.
 --
--- A tame within windowSeconds of the previous counted tame raises the combo by one (up to maxStep); a later tame
--- starts a new combo at 1. A combo of 2 or more pays a capped coin bonus on that tame.
+-- A tame within windowSeconds of the previous counted tame raises the combo by one (up to chainCap: the count feeds
+-- the Combo achievements); a later tame starts a new combo at 1. A combo of 2 or more pays a coin bonus on that tame
+-- whose step stops growing at maxStep.
 
 local ComboLogic = {}
 
@@ -11,6 +12,7 @@ export type State = { count: number, lastAt: number, best: number, logged: { [nu
 export type Cfg = {
 	windowSeconds: number,
 	maxStep: number,
+	chainCap: number?,
 	bonusIncomeSecondsPerStep: number,
 	maxBonusIncomeSeconds: number,
 	minBonusCoins: number,
@@ -38,7 +40,7 @@ end
 -- A counted tame at `now` (server seconds). Returns the new combo count (1 = no combo yet).
 function ComboLogic.onTame(st: State, now: number, cfg: Cfg): number
 	if st.count > 0 and not ComboLogic.expired(st, now, cfg) and now >= st.lastAt then
-		st.count = math.min(st.count + 1, cfg.maxStep)
+		st.count = math.min(st.count + 1, cfg.chainCap or 999)
 	else
 		st.count = 1
 		st.logged = {}

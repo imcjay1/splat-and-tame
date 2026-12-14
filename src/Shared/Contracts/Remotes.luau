@@ -440,7 +440,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		kind = "Event",
 		dir = "S2C",
 		args = {
-			{ name = "combo", type = "integer" }, -- the tame combo after this tame: 1 = none yet, 2..Config.Combat.combo.maxStep
+			{ name = "combo", type = "integer" }, -- the tame combo after this tame: 1 = none yet, then 2, 3, ... (the bonus stops growing at Config.Combat.combo.maxStep)
 			{ name = "coins", type = "number" }, -- the bonus this tame paid (0 below x2), already added as Combo coins
 			{ name = "banked", type = "number" }, -- coins banked in this combo so far (never lost when it breaks)
 			{ name = "window", type = "number" }, -- seconds the combo stays alive without another tame

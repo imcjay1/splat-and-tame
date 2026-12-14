@@ -324,7 +324,7 @@ t.test("client: TeamTame toast joins names with UI words and picks the assist li
 	local a = NotifyPrep.prepare("TeamTame", { creatureId = "PuffBun", names = { "Sam", "Alex" }, assist = false }, ctx :: any)
 	t.eq(a.kind, "toast")
 	t.eq(a.key, "TeamTame")
-	t.eq(Copy.render(Copy.toasts.TeamTame.text, a.params), "Team tame with Sam and Alex!")
+	t.eq(Copy.render(Copy.toasts.TeamTame.text, a.params), "Team tame! Puff Bun with Sam and Alex")
 	local b = NotifyPrep.prepare("TeamTame", { creatureId = "PuffBun", names = { "Sam" }, assist = true }, ctx :: any)
 	t.eq(b.key, "TeamTameAssist")
 	t.eq(Copy.render(Copy.toasts.TeamTameAssist.text, b.params), "Team tame! Puff Bun is yours too, with Sam")

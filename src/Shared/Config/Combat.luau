@@ -207,19 +207,22 @@ Combat.feedback = {
 }
 
 -------------------------------------------------------------------------------- combo (pass 9)
--- Tames within windowSeconds of the last one build a combo (x2 .. x10). Every tame at step k >= 2 pays a coin
+-- Tames within windowSeconds of the last one build a combo (x2, x3, ...). Every tame at step k >= 2 pays a coin
 -- bonus of the tamed creature's incomePerSecond x min(bonusIncomeSecondsPerStep x (k - 1), maxBonusIncomeSeconds),
 -- at least minBonusCoins, banked at once (a break never costs anything). Server-validated: Feel/ComboService keeps
 -- the clock and the count (ComboLogic) from the CreatureTamed bus event.
 -- TODO(economy, pass 9): move the bonus amounts to EconBudget once it lands on main; these are first numbers.
 Combat.combo = {
 	windowSeconds = 12,
-	maxStep = 10,
+	maxStep = 10, -- the bonus stops growing here (the meter and the count go on: the Combo25 and Combo50 achievements)
+	chainCap = 999, -- the count itself stops here (a safety cap)
 	bonusIncomeSecondsPerStep = 1.5,
 	maxBonusIncomeSeconds = 12,
 	minBonusCoins = 1,
-	sources = { Tag = true, Flock = true, Alpha = true }, -- tames from the blaster; eggs and rewards never count
-	analyticsSteps = { 3, 5, 10 }, -- ComboReached is logged when a combo first reaches each of these
+	-- tames from the world (coordinator, pass 9: Lure and Pity count too; Team Tame helpers get the source of the
+	-- creature itself, so they build combos as well); eggs and rewards never count
+	sources = { Tag = true, Flock = true, Alpha = true, Lure = true, Pity = true },
+	analyticsSteps = { 3, 5, 10, 25, 50 }, -- ComboReached is logged when a combo first reaches each of these
 }
 
 -- Sound keys come from UI.Sounds (the audio library); pitch multiplies the profile's own.
@@ -240,6 +243,7 @@ Combat.feelSounds = {
 	tameBurst = { key = "tameBurst", fallback = "splatPop", volume = 0.8, pitch = 0.9 },
 	tameBurstBig = { key = "tameBurstBig", fallback = "flashStinger", volume = 0.75, pitch = 1 }, -- Rare and up
 	newSpecies = { key = "newSpeciesStamp", fallback = "goalDone", volume = 0.8, pitch = 1 },
+	teamTame = { key = "teamTameStamp", fallback = "flockSparkle", volume = 0.75, pitch = 1.1 }, -- the TEAM TAME stamp
 	comboStep = { key = "comboStep", fallback = "coinTick", volume = 0.7, pitch = 1 }, -- pitch climbs per step
 	comboCoins = { key = "comboCoins", fallback = "coinBurst", volume = 0.55, pitch = 1.1 },
 	comboBreak = { key = "comboBreak", fallback = "uiClose", volume = 0.35, pitch = 0.9 }, -- soft, never a fail sound

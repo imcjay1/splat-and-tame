@@ -48,6 +48,29 @@ local function logCustom(player: Player, name: string, value: number, fields: { 
 	end
 end
 
+-- Social/AchievementService (pass 9): the three Combo achievements read stats.bestCombo, which only it writes.
+-- Required lazily and guarded, so a build without it still runs combos.
+local achievements: any = nil
+local function reportCombo(player: Player, n: number)
+	if achievements == nil then
+		achievements = false
+		local folder = server:FindFirstChild("Social")
+		local mod = folder and folder:FindFirstChild("AchievementService")
+		if mod and mod:IsA("ModuleScript") then
+			local ok, m = pcall(require, mod)
+			if ok and type(m) == "table" then
+				achievements = m
+			end
+		end
+	end
+	if achievements and type(achievements.reportCombo) == "function" then
+		local ok, err = pcall(achievements.reportCombo, player, n)
+		if not ok then
+			warn("Feel: reportCombo failed: " .. tostring(err))
+		end
+	end
+end
+
 local function onTamed(player: Player, result: any)
 	local cfg = Config.Combat.combo
 	if not cfg or type(result) ~= "table" or not ComboLogic.counts(result.source, cfg) then
@@ -69,6 +92,10 @@ local function onTamed(player: Player, result: any)
 		DataService.addCoins(player, bonus, Events.CoinReason.Combo)
 	end
 	Net.fire("ComboState", player, count, bonus, banked[id], cfg.windowSeconds)
+	-- every step of a combo is its new peak; AchievementService keeps only a new best
+	if count >= 2 then
+		reportCombo(player, count)
+	end
 	if count == 2 then
 		local ok, first = pcall(DataService.markFirst, player, "combo")
 		if ok and first == true then
