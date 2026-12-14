@@ -102,6 +102,21 @@ Analytics.Custom = {
 		notes = "Pass 9. The welcome-back boost was granted. value = whole days away." },
 	CodeRedeemed = { value = "gateFraction", fields = { "code", "kind" }, clientReported = false,
 		notes = "Pass 9. A code was redeemed. value = the Coins gateFraction (0 for other kinds); kind = Coins | LuckBoost | Egg." },
+	-- Pass 9 (prompts): the gate approach card. Shown once per gate per session; Tapped when the not-ready action is
+	-- pressed (a player trying to open a gate they cannot yet).
+	GateCardShown = { value = "coinPercent", fields = { "stageId", "state" }, clientReported = true,
+		notes = "Pass 9. The full gate approach card opened (once per gate per session). value = coins / gate coins in percent; state = ready | coins | blocked." },
+	GateCardTapped = { value = "coinPercent", fields = { "stageId", "state" }, clientReported = true,
+		notes = "Pass 9. The not-ready action on the gate card was pressed. Same fields as GateCardShown." },
+	-- pass 9: Stage Stamps (docs/retention9.md R5) and the Legendary pity meter (R3)
+	StampEarned = { value = "total", fields = { "stageId", "points" }, clientReported = false,
+		notes = "Pass 9. A Stage Stamp claimed on a tame. value = stamps owned after it; points = skill points it gave (0 or 1)." },
+	StampsBackfilled = { value = "count", fields = { "points", "total" }, clientReported = false,
+		notes = "Pass 9. Logged once on a load that claimed stamps the save already qualified for (older saves). value = stamps claimed, points = skill points given, total = stamps owned after." },
+	StampBookOpened = { value = "stamps", fields = { "source" }, clientReported = true,
+		notes = "Pass 9. The stamp book opened from the Index. value = stamps owned; source = header (the Stamps button) or card (the stage stamp card)." },
+	PityMeterSeen = { value = "left", fields = { "island" }, clientReported = true,
+		notes = "Pass 9. Once per session, the first time the Legendary pity meter shows (Index header). value = tames left to the Legendary." },
 	-- Pass 9 (long-term goals and social)
 	AchievementDone = { value = "minutesPlayed", fields = { "achievementId", "tier" }, clientReported = false },
 	AchievementClaimed = { value = "coins", fields = { "achievementId", "tier" }, clientReported = false },

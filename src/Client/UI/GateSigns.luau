@@ -1,7 +1,7 @@
 --!strict
--- Gate sign UI: a billboard over every StageGate showing the cost, what lives beyond (species silhouettes and the best
--- rarity) and the other requirements with ticks. It pulses when the gate can be opened and a ProximityPrompt opens it
--- through UnlockStage. The sign repaints only when what it shows changes. Roblox runtime; the maths is StageModel.
+-- Gate sign UI: a billboard over every StageGate showing the price with a padlock, or "Ready!" with a gold glow when
+-- the gate can be opened (pass 9; the requirements and what lives beyond are on the approach card, PromptUi). World's
+-- ProximityPrompt opens it through UnlockStage. The sign repaints only when what it shows changes. Roblox runtime; the maths is StageModel.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -11,7 +11,6 @@ local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
 local Motion = require(script.Parent.Motion)
-local RewardAdapter = require(script.Parent.RewardAdapter)
 local StageActions = require(script.Parent.StageActions)
 local Ui = require(script.Parent.UiKit)
 local Theme7 = require(script.Parent.Theme7)
@@ -25,39 +24,23 @@ local T7 = Theme7
 local Config = Deps.Config
 local Model = Deps.StageModel
 local idx = Deps.stages
-local SIGN_W = 260
 -- 13 Dec: the board on the gate (server BoardService) now names the stage and what it needs for everyone, so the billboard
--- only adds the live per-player part (cost bar, ticks, what lies beyond). It is ON, but only for a closed gate and only
--- when close enough to read it; it was reading as a floating poster from 90 studs.
+-- only adds the live per-player part. Pass 9: just the price and a padlock (or "Ready!" with a gold glow), big enough
+-- to read from 40 studs; the detail is the approach card at the gate (PromptUi). Shown within 60 studs.
 local SHOW_WITHIN = 60 -- studs
 
 type Sign = { stageId: string, anchor: Part, gui: BillboardGui, face: any, holder: any, key: string, ready: boolean, loop: any }
 local signs: { Sign } = {}
 
-local function reqLine(r: any): string
-	local S = Copy.stage
-	if r.kind == "Coins" then
-		return Copy.render(S.signCoins, { have = Format.coins(math.min(r.have, r.need)), need = Format.coins(r.need) })
-	elseif r.kind == "Tames" then
-		return Copy.render(S.signTames, { have = math.min(r.have, r.need), need = r.need })
-	elseif r.kind == "IndexSpecies" then
-		local isl = Config.IslandById[r.islandId or ""]
-		return Copy.render(S.signIndex, { island = if isl then isl.displayName else "", have = math.min(r.have, r.need), need = r.need })
-	elseif r.kind == "Rebirths" then
-		return Copy.render(S.signRebirths, { have = math.min(r.have, r.need), need = r.need })
-	end
-	local u = Config.UpgradeById[r.upgradeId or ""]
-	return Copy.render(S.signUpgrade, { upgrade = if u then u.displayName else "", have = math.min(r.have, r.need), need = r.need })
-end
-
 -- What the sign shows, as a string: it repaints only when this changes.
 local function keyFor(state: any, stage: any, gate: any): string
-	local bits = { RewardAdapter.gives(stage.id) or "-", RewardAdapter.slotCountdown() or "-", tostring(Model.isUnlocked(state, stage.id)), tostring(gate.ready), tostring(math.floor(Model.coinRatio(gate.coins, gate.cost) * 50)) }
-	for _, r in gate.reqs do
-		table.insert(bits, r.kind .. tostring(r.ok) .. tostring(math.min(r.have, r.need)))
-	end
-	return table.concat(bits, "|")
+	return table.concat({ tostring(Model.isUnlocked(state, stage.id)), tostring(gate.ready), tostring(gate.affordable), tostring(gate.cost) }, "|")
 end
+
+-- Pass 9: the sign says two things you can read from 40 studs: the price, with a padlock while the gate is shut, and
+-- "Ready!" with a gold glow once it can be opened. Everything else (requirements, what lives beyond, the time to
+-- afford it) moved to the gate approach card the player gets on walking up (PromptUi), so the sign is short and big.
+GateSigns.SIGN = { w = 236, h = 84, priceFont = 40, readyFont = 34 }
 
 local function paint(s: Sign, state: any, stage: any, gate: any)
 	local face = s.face
@@ -70,106 +53,41 @@ local function paint(s: Sign, state: any, stage: any, gate: any)
 		inst:SetAttribute("SignPart", true)
 		return inst
 	end
+	local SG = GateSigns.SIGN
+	s.gui.Size = UDim2.fromOffset(SG.w, SG.h + T7.edge.hud + 8)
 	local open = Model.isUnlocked(state, stage.id)
-	local isl = T7.island[stage.island] or T7.island.Home
-	local white, soft = T7.colours.white, T7.accent.grey.top
-
-	-- Paintbox gate sign (brand section 6): ink plate, the stage name in white with the ink stroke, the stage number in
-	-- an island-coloured chip, the price in a gold chip (red on the plate while short), a gold bar in an ink well.
-	local title = Paint.text(face, { name = "Title", text = stage.displayName, token = "heading", onColour = true, align = Enum.TextXAlignment.Left, size = UDim2.new(1, -96, 0, 28), position = UDim2.fromOffset(12, 6), zindex = 6 })
-	part(title)
-	local badge = Paint.block(face, {
-		name = "Badge", ramp = "blue", size = UDim2.fromOffset(72, 26), position = UDim2.new(1, -12, 0, 8), anchor = Vector2.new(1, 0),
-		radius = T7.radius.chip, outline = T7.outline.thin, edge = T7.edge.chip, zindex = 6, bevel = false, flat = true,
-	})
-	badge.holder.BackgroundColor3 = Paint.rgb(isl.deep)
-	badge.face.BackgroundColor3 = Paint.rgb(isl.primary)
-	Paint.text(badge.face, { text = Copy.render(Copy.stage.bannerStage, { n = stage.index }), token = "label", onColour = isl.label ~= "ink", colour = if isl.label == "ink" then T7.colours.ink else nil, size = UDim2.new(1, -8, 1, 0), position = UDim2.fromOffset(4, 0), zindex = 8 })
-	part(badge.holder)
 	if open then
-		local ok = Paint.chip(face, Copy.stage.signOpened, "green", { icon = "check", position = UDim2.new(0.5, 0, 0, 62), anchor = Vector2.new(0.5, 0), zindex = 6 })
+		local ok = Paint.chip(face, Copy.stage.signOpened, "green", { icon = "check", position = UDim2.fromScale(0.5, 0.5), anchor = Vector2.new(0.5, 0.5), zindex = 6 })
 		part(ok.holder)
-		s.gui.Size = UDim2.fromOffset(SIGN_W, 108)
 		return
 	end
-
-	-- cost row: the price chip and the bar
-	local y = 44
-	local chip = Paint.chip(face, Format.coins(gate.cost), if gate.affordable then "gold" else "plate", {
-		icon = "coin", position = UDim2.fromOffset(12, y), zindex = 6, textColour = if gate.affordable then nil else PaintLayout.RED_ON_DARK,
-	})
-	part(chip.holder)
-	local wellW = SIGN_W - 24 - chip.holder.Size.X.Offset - 12
-	local well = Paint.make("Frame", { Name = "Bar", BackgroundColor3 = Paint.rgb(T7.colours.plateEdge), BorderSizePixel = 0, Size = UDim2.fromOffset(math.max(40, wellW), 14), Position = UDim2.new(1, -12, 0, y + 8), AnchorPoint = Vector2.new(1, 0), ZIndex = 6, Active = false }, face)
-	Paint.corner(well, 999)
-	Paint.stroke(well, T7.outline.thin)
-	local fill = Paint.make("Frame", { Name = "Fill", BackgroundColor3 = Paint.rgb(T7.accent.gold.base), BorderSizePixel = 0, Size = UDim2.fromScale(math.clamp(Model.coinRatio(gate.coins, gate.cost), 0, 1), 1), ZIndex = 7, Active = false }, well)
-	Paint.corner(fill, 999)
-	Paint.make("UIGradient", { Color = ColorSequence.new(Paint.rgb(T7.accent.gold.top), Paint.rgb(T7.accent.gold.bottom)), Rotation = 90 }, fill)
-	part(well)
-	y += 40
-
-	-- other requirements with ticks
-	for _, r in gate.reqs do
-		if r.kind ~= "Coins" then
-			local row = Paint.make("Frame", { Name = "Req", BackgroundTransparency = 1, Size = UDim2.new(1, -24, 0, 22), Position = UDim2.fromOffset(12, y), ZIndex = 6, Active = false }, face)
-			part(row)
-			local ic = Paint.icon(row, if r.ok then "check" else "lock", 20, 7)
-			ic.Position = UDim2.fromOffset(0, 1)
-			Paint.text(row, { text = reqLine(r), token = "label", colour = if r.ok then T7.accent.green.top else white, align = Enum.TextXAlignment.Left, size = UDim2.new(1, -28, 1, 0), position = UDim2.fromOffset(26, 0), zindex = 7 })
-			y += 24
-		end
-	end
-
-	-- what the gate gives, and when the next pet slot comes
-	local gives = RewardAdapter.gives(stage.id)
-	local nextLocked = Model.nextLocked(state, idx)
-	local countdown = if nextLocked and nextLocked.id == stage.id then RewardAdapter.slotCountdown() else nil
-	for _, line in { gives, countdown } do
-		local row = Paint.text(face, { name = "Gives", text = line, token = "label", colour = T7.accent.gold.top, size = UDim2.new(1, -24, 0, 18), position = UDim2.fromOffset(12, y + 2), zindex = 6 })
+	if gate.ready then
+		-- ready: the word, big and gold, with the check
+		local row = Paint.make("Frame", { Name = "Ready", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 6, Active = false }, face)
 		part(row)
-		y += 20
+		Paint.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
+			VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, row)
+		local ic = Paint.icon(row, "check", 44, 7)
+		ic.LayoutOrder = 1
+		local word = Ui.text({ text = Copy.promptUi.signReady, font = "hero", size = SG.readyFont, colour = T7.accent.gold.top, ZIndex = 7 }, row)
+		word.Size = UDim2.new(0, 0, 1, 0)
+		word.AutomaticSize = Enum.AutomaticSize.X
+		word.LayoutOrder = 2
+		return
 	end
-
-	-- beyond the gate: silhouettes, rarest first, and the best rarity
-	local list, topRarity = Model.preview(stage, Config.CreatureById, Config.RarityById)
-	if #list > 0 then
-		local lab = Paint.text(face, { name = "Beyond", text = Copy.stage.signBeyond, token = "micro", colour = soft, align = Enum.TextXAlignment.Left, size = UDim2.new(0.5, -12, 0, 14), position = UDim2.fromOffset(12, y + 2), zindex = 6 })
-		part(lab)
-		if topRarity then
-			local rar = Config.RarityById[topRarity]
-			local tr = T7.rarity[topRarity]
-			local top = Paint.text(face, { name = "Top", text = Copy.render(Copy.stage.signTopRarity, { rarity = if rar then rar.displayName else topRarity }), token = "label", colour = if tr then tr.onDark else white, align = Enum.TextXAlignment.Right, size = UDim2.new(0.5, -12, 0, 14), position = UDim2.new(0.5, 0, 0, y + 2), zindex = 6 })
-			part(top)
-		end
-		y += 20
-		local shown = math.min(#list, 5)
-		local cell = math.min(40, math.floor((SIGN_W - 24 - (shown - 1) * 6) / shown))
-		local row = Paint.make("Frame", { Name = "Species", BackgroundTransparency = 1, Size = UDim2.new(1, -24, 0, cell), Position = UDim2.fromOffset(12, y), ZIndex = 6, Active = false }, face)
-		part(row)
-		Paint.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, row)
-		for i = 1, shown do
-			local sp = list[i]
-			local tile = Paint.make("Frame", { Name = "Tile", Size = UDim2.fromOffset(cell, cell), BackgroundColor3 = Paint.rgb(T7.colours.plateEdge), BorderSizePixel = 0, LayoutOrder = i, ZIndex = 7 }, row)
-			Paint.corner(tile, T7.radius.chip)
-			local tr = T7.rarity[sp.rarity]
-			Paint.stroke(tile, T7.outline.thin, if tr then tr.base else T7.colours.white)
-			local ic = Ui.creatureIcon(tile, Config.Icons, sp.id, false, { Size = UDim2.fromScale(0.86, 0.86), Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 8 })
-			if ic then
-				ic.ImageTransparency = 0.15
-			end
-		end
-		y += cell + 6
-	end
-
-	-- footer: the call to action
-	local foot = Paint.text(face, {
-		name = "Foot", text = if gate.ready then Copy.stage.signReady else Copy.stage.signOpen, token = "label",
-		colour = if gate.ready then T7.accent.gold.top else soft, size = UDim2.new(1, -20, 0, 18), position = UDim2.fromOffset(10, y), zindex = 6,
-	})
-	part(foot)
-	y += 22
-	s.gui.Size = UDim2.fromOffset(SIGN_W, y + 8 + T7.edge.hud)
+	-- shut: the padlock, the coin and the price, red while the player is short
+	local row = Paint.make("Frame", { Name = "Price", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 6, Active = false }, face)
+	part(row)
+	Paint.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, row)
+	local lock = Paint.icon(row, "lock", 44, 7)
+	lock.LayoutOrder = 1
+	local coin = Paint.icon(row, "coin", 40, 7)
+	coin.LayoutOrder = 2
+	local price = Ui.text({ text = Format.coins(gate.cost), font = "hero", size = SG.priceFont, colour = if gate.affordable then T7.colours.white else PaintLayout.RED_ON_DARK, ZIndex = 7 }, row)
+	price.Size = UDim2.new(0, 0, 1, 0)
+	price.AutomaticSize = Enum.AutomaticSize.X
+	price.LayoutOrder = 3
 end
 
 local function refresh(s: Sign, force: boolean?)
@@ -194,7 +112,16 @@ local function refresh(s: Sign, force: boolean?)
 			s.loop:cancel(false)
 			s.loop = nil
 		end
+		local glow = s.holder:FindFirstChild("ReadyGlow")
+		if glow then
+			glow:Destroy()
+		end
 		if ready then
+			-- the "Ready!" glow: a gold ring outside the ink outline, breathing with the sign
+			local ring = Paint.make("Frame", { Name = "ReadyGlow", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+				Size = UDim2.new(1, 12, 1, 12), ZIndex = 1, Active = false }, s.holder)
+			Paint.corner(ring, T7.component.hudPlate.radius + 6)
+			Paint.stroke(ring, T7.outline.thick, T7.accent.gold.base)
 			Motion.pop(s.holder)
 			s.loop = Motion.breathe(s.holder, { peak = 1.04, glow = T7.accent.gold.base })
 		end
@@ -208,7 +135,7 @@ function GateSigns.attach(anchor: Part, stageId: string)
 		return
 	end
 	local bb = Ui.make("BillboardGui", {
-		Name = "GateSign", Adornee = anchor, Size = UDim2.fromOffset(SIGN_W, 200), StudsOffset = Vector3.new(0, 9, 0),
+		Name = "GateSign", Adornee = anchor, Size = UDim2.fromOffset(236, 100), StudsOffset = Vector3.new(0, 9, 0),
 		AlwaysOnTop = false, MaxDistance = SHOW_WITHIN, LightInfluence = 0, ResetOnSpawn = false, Active = false, Enabled = true,
 	}, Players.LocalPlayer:WaitForChild("PlayerGui"))
 	local block = Paint.block(bb, {
