@@ -56,7 +56,7 @@ export type Screen7 = {
 	detail: Rect,
 }
 TreeModel.screen7Config = {
-	railW = 62, railGap = 4, railTile = 48, -- brand book: a 62 px rail of 48 px tiles
+	railW = 62, railGap = 4, railTile = 48, resetH = 40, -- brand book: a 62 px rail of 48 px or taller tiles
 	detail = { phone = { 168, 206 }, wide = { 200, 256 } }, -- the card gives way before the board does
 	stackBelow = 520, -- narrower than this and the card cannot sit beside the board
 	stackTabs = 52, stackDetail = { 150, 190 },
@@ -84,17 +84,20 @@ function TreeModel.screen7(T7: any, w: number, h: number, form: string, branchCo
 		}
 	elseif form == "phone" then
 		local gap = T7.space.s
-		local resetH = math.clamp(h - n * cfg.railTile - n * cfg.railGap, 32, cfg.railTile)
-		local tileH = math.floor((h - resetH - n * cfg.railGap) / n)
+		-- four full touch tiles fill the rail; Reset is a small button in the board's lower left corner, a cell no
+		-- branch uses (tier 1 holds one skill, in the middle lane)
+		local tileH = math.floor((h - (n - 1) * cfg.railGap) / n)
 		for i = 1, n do
 			tabs[i] = { x = 0, y = (i - 1) * (tileH + cfg.railGap), w = cfg.railW, h = tileH }
 		end
 		local boardMin = TreeModel.TIERS * (node + 8) + 16
 		local detailW = math.clamp(w - cfg.railW - 2 * gap - boardMin, cfg.detail.phone[1], cfg.detail.phone[2])
+		local boardX, boardW = cfg.railW + gap, w - cfg.railW - 2 * gap - detailW
+		local resetW = math.floor(math.min(60, boardW / TreeModel.TIERS - 12))
 		return {
 			mode = "rail", gap = gap, tabs = tabs,
-			reset = { x = 0, y = h - resetH, w = cfg.railW, h = resetH },
-			board = { x = cfg.railW + gap, y = 0, w = w - cfg.railW - 2 * gap - detailW, h = h },
+			reset = { x = boardX + 6, y = h - cfg.resetH - 6, w = resetW, h = cfg.resetH },
+			board = { x = boardX, y = 0, w = boardW, h = h },
 			detail = { x = w - detailW, y = 0, w = detailW, h = h },
 		}
 	end
@@ -126,7 +129,7 @@ export type Board7 = {
 	padX: number,
 	pitch: number, -- tier to tier, centre to centre
 	lanePitch: number,
-	under: number, -- room kept under every node for its rank pips or its lock chip
+	under: number, -- room kept under every node for its rank pips or the lower half of its lock chip
 	chipH: number,
 	node: number, cap: number,
 	cell: { w: number, h: number }, -- the tap area around a node: never smaller than the node itself
@@ -139,11 +142,12 @@ export type Board7 = {
 function TreeModel.board7(T7: any, tree: any, branch: string, w: number, h: number, form: string): Board7
 	local tn = T7.component.treeNode
 	local phone = form == "phone"
-	local ruler = if phone then 18 else 28
+	local ruler = if phone then 16 else 24
 	local padX = if phone then 8 else 12
 	local chipH = if phone then 18 elseif form == "tablet" then 22 else 24
-	local under = chipH + 4
-	local bottomPad = if phone then 4 else 8
+	-- under a block: its rank pips, or the lock chip, which sits half over the block's lower edge (as in the mock)
+	local under = math.max(tn.pips.size + 8, chipH / 2 + 4)
+	local bottomPad = if phone then 2 else 8
 	local areaH = math.max(60, h - ruler - bottomPad)
 	local lanePitch = areaH / TreeModel.LANES
 	local pitch = (w - 2 * padX) / TreeModel.TIERS

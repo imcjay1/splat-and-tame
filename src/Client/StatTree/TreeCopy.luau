@@ -85,54 +85,9 @@ TreeCopy.nodes = {
 	AlphaPack = { name = "Alpha Pack", line = "Capstone. A huge jump in every pet boost.", icon = "crown" },
 } :: { [string]: { name: string, line: string, icon: string } }
 
--- The pass 7 voxel icon for each node: a key of assets/ui7/icons/manifest.json (its `node` map; the test pins the two
--- together). The view draws it through the Assets table and falls back to `icon` above until the id is uploaded.
-TreeCopy.icons7 = {
-	HeavyPaint = "node_heavypaint",
-	QuickTrigger = "node_quicktrigger",
-	LongBarrel = "node_longbarrel",
-	SplatCrit = "node_splatcrit",
-	ThickPaint = "node_thickpaint",
-	BigSplat = "node_bigsplat",
-	Splash = "node_splash",
-	RapidFire = "node_rapidfire",
-	Overcharge = "node_overcharge",
-	FirmGrip = "node_firmgrip",
-	Lasso = "branch_taming",
-	StickyPaint = "node_stickypaint",
-	QuickStudy = "stat_xp",
-	AlphaHunter = "node_alphahunter",
-	Tracker = "node_tracker",
-	Patience = "node_patience",
-	Scholar = "node_scholar",
-	MasterTamer = "node_mastertamer",
-	CoinSense = "node_coinsense",
-	LuckyStreak = "node_luckystreak",
-	NightShift = "node_nightshift",
-	DeepPockets = "node_deeppockets",
-	LongNap = "node_longnap",
-	Glint = "node_glint",
-	TreasureNose = "node_treasurenose",
-	Fortune = "stat_luck",
-	GoldenTouch = "node_goldentouch",
-	PackBond = "node_packbond",
-	Fetch = "node_fetch",
-	Trainer = "node_trainer",
-	Frenzy = "node_frenzy",
-	Thrifty = "node_thrifty",
-	Whistle = "node_whistle",
-	Forgemaster = "node_forgemaster",
-	PackHunter = "stat_petpower",
-	AlphaPack = "node_alphapack",
-} :: { [string]: string }
-
--- Branch tab icons and the skill point token, by the same manifest; `fallback` is the old atlas glyph.
-TreeCopy.branchIcons = {
-	Blaster = { key = "branch_blaster", fallback = "blaster" },
-	Taming = { key = "branch_taming", fallback = "rebirth" },
-	Fortune = { key = "branch_fortune", fallback = "coin" },
-	Companion = { key = "branch_companion", fallback = "heart" },
-} :: { [string]: { key: string, fallback: string } }
+-- Pass 7 icons come from Shared/Ui/Icons7 (the uploaded voxel set: Icons7.node, Icons7.branch). These are the old
+-- atlas glyphs drawn instead if an id is ever missing; a node's own fallback is its `icon` above.
+TreeCopy.branchFallback = { Blaster = "blaster", Taming = "rebirth", Fortune = "coin", Companion = "heart" } :: { [string]: string }
 TreeCopy.pointIcon = { key = "skillpoint", fallback = "star" }
 
 TreeCopy.ui = {

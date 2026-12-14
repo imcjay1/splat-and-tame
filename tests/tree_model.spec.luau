@@ -1,5 +1,5 @@
 --!strict
--- Stat tree screen rules (Client/StatTree): node states, connectors, tooltips, pan and zoom, respec button, the XP
+-- Stat tree screen rules (Client/StatTree): node states, connectors, tooltips, respec button, the XP
 -- bar's fills and place, and that every node and stat has its words.
 local t = require("./lib/t")
 local M = require("../src/Client/StatTree/TreeModel")
@@ -35,33 +35,13 @@ t.test("every node, stat and branch has its words, and no emoji or 'bot'", funct
 	t.eq(Copy.render("{missing} stays", {}), "{missing} stays")
 end)
 
-t.test("geometry: 9 nodes a branch, capstones bigger, one edge per requirement, nothing overlaps", function()
+-- Pass 7: the board runs left to right with no pan or zoom; its geometry is pinned in tree_layout7.spec.luau.
+t.test("branches: 9 nodes each, sorted by tier, the capstone last", function()
 	for _, b in Tree.branches do
 		local nodes = M.branchNodes(Tree, b)
 		t.eq(#nodes, 9, b)
-		t.eq(nodes[1].row, 1); t.eq(nodes[9].row, 6); t.ok(M.isCapstone(nodes[9]))
-		t.eq(M.nodeSize(nodes[9]), M.geo.cap); t.eq(M.nodeSize(nodes[1]), M.geo.node)
-		local want = 0
-		for _, n in nodes do
-			want += #n.requires
-		end
-		local edges = M.edges(Tree, b)
-		t.eq(#edges, want, b .. " edges")
-		for _, e in edges do
-			t.ok(e.y2 > e.y1, "edges run downwards"); t.ok(e.length >= M.geo.row - 1)
-		end
-		local w, h = M.canvasSize(Tree, b)
-		for i, a in nodes do
-			local ax, ay = M.nodePos(a)
-			t.ok(ax - M.nodeSize(a) / 2 >= 0 and ax + M.nodeSize(a) / 2 <= w and ay - M.nodeSize(a) / 2 >= 0 and ay + M.nodeSize(a) / 2 <= h, a.id .. " on the canvas")
-			for j = i + 1, #nodes do
-				local bx, by = M.nodePos(nodes[j])
-				local gap = math.sqrt((ax - bx) ^ 2 + (ay - by) ^ 2) - (M.nodeSize(a) + M.nodeSize(nodes[j])) / 2
-				t.ok(gap >= 10, a.id .. " clear of " .. nodes[j].id)
-			end
-		end
+		t.eq(nodes[1].row, 1); t.eq(nodes[9].row, 6); t.ok(M.isCapstone(nodes[9])); t.ok(not M.isCapstone(nodes[1]))
 	end
-	t.ok(M.geo.node >= 56, "a node is a full touch target at scale 1")
 end)
 
 t.test("node states follow the rules the server applies", function()
@@ -97,8 +77,7 @@ t.test("a held-back stat shows as Coming soon and cannot be bought", function()
 end)
 
 t.test("connectors light when the node above is learned and go live when both are", function()
-	local e = M.edges(Tree, "Blaster")[1]
-	t.eq(e.from, "HeavyPaint")
+	local e = { from = "HeavyPaint", to = "QuickTrigger" }
 	local lit, live = M.edgeState({}, e)
 	t.ok(not lit and not live)
 	lit, live = M.edgeState({ HeavyPaint = 1 }, e)
@@ -127,38 +106,6 @@ t.test("tooltip: before and after for the node and the tree total", function()
 	t.eq(M.valueText("hours", 2), "+2h"); t.eq(M.valueText("flag", 1), "On"); t.eq(M.valueText("flag", 0, "Yes", "No"), "No")
 	local spent, total = M.branchSpent(Tree, "Blaster", { HeavyPaint = 5, ThickPaint = 1, CoinSense = 5 })
 	t.eq(spent, 7); t.eq(total, 5 + 5 + 5 + 5 + 10 + 10 + 10 + 10 + 5)
-end)
-
-t.test("pan and zoom: clamped, centred when small, and a pinch keeps its point still", function()
-	-- canvas wider than the view: no gap on either side
-	local x, y = M.clampPan(50, -9999, 1, 300, 400, 500, 800)
-	t.eq(x, 0); t.eq(y, -400)
-	x, y = M.clampPan(50, -9999, 1, 300, 400, 500, 800, 40)
-	t.eq(x, 40); t.eq(y, -440)
-	-- canvas smaller than the view: centred
-	x, y = M.clampPan(123, 456, 1, 600, 900, 300, 500)
-	t.eq(x, 150); t.eq(y, 200)
-	local nx, ny, nz = M.zoomAt(-100, -200, 1, 2, 150, 150)
-	t.eq(nz, M.zoom.max)
-	-- the canvas point under the focus is the same before and after
-	t.near((150 - -100) / 1, (150 - nx) / nz, 1e-9); t.near((150 - -200) / 1, (150 - ny) / nz, 1e-9)
-	local _, _, low = M.zoomAt(0, 0, 1, 0.01, 0, 0)
-	t.eq(low, M.zoom.min)
-	local cx, cy = M.centreOn(100, 200, 1.5, 300, 400)
-	t.eq(cx, 0); t.eq(cy, -100)
-	local gx, gy = M.glide(0, 0, 99999, -100)
-	t.near(gx, 198, 1e-9); t.near(gy, -22, 1e-9)
-	local w = M.canvasSize(Tree, "Blaster")
-	t.ok(M.fitZoom(322, w) >= 0.7 and M.fitZoom(322, w) <= 1.15); t.eq(M.fitZoom(2000, w), 1.15)
-end)
-
-t.test("screen layout: a sheet on a phone, a side card when wide, always inside the window", function()
-	local phone = M.screen(322, 470, 56)
-	t.ok(not phone.side); t.eq(phone.graph.w, 322); t.ok(phone.detail.y + phone.detail.h <= 470); t.ok(phone.detail.h >= 150)
-	local land = M.screen(584, 188, 56)
-	t.ok(land.side); t.ok(land.graph.w + land.detail.w <= 584); t.ok(land.graph.y + land.graph.h <= 188 + 1 or land.graph.h == 120)
-	local desk = M.screen(604, 370, 44)
-	t.ok(desk.side); t.ok(desk.graph.w >= 300); t.eq(desk.detail.x + desk.detail.w, 604)
 end)
 
 t.test("respec button: free, priced, waiting, nothing to reset, too poor", function()
@@ -213,7 +160,9 @@ t.test("the tree view never builds a node with Ui.button, and the lock line read
 	local fs = require("@lune/fs")
 	local src = fs.readFile("src/Client/StatTree/TreeView.luau")
 	t.eq(string.find(src, "Ui.button(", 1, true), nil)
-	t.ok(string.find(src, 'Name = "Node_" .. n.id, Size = UDim2.fromOffset(size, size)', 1, true), "node holders are sized in offset px")
+	-- pass 7: nodes are TreeDraw blocks (no squash at all), still sized in offset px
+	t.ok(string.find(src, 'Name = "Node_" .. n.id, Size = UDim2.fromOffset(p.size, p.size)', 1, true), "node holders are sized in offset px")
+	t.eq(string.find(src, "UserInputService", 1, true), nil, "no drag, pinch or wheel input in the tree view")
 	local LockModel = require("../src/Client/UI/LockModel")
 	local UiCopy = require("../src/Client/UI/Copy") :: any
 	t.eq(LockModel.text({ kind = "Level", value = 3 }, UiCopy.locks), "Reach level 3 to unlock")

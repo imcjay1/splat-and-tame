@@ -4,7 +4,10 @@
 -- Every colour, radius and stroke comes from UI/Theme7. This is the small part of the kit the tree needs while
 -- brief 1's UiKit lands; the tree's screens draw through here so the look changes in one place.
 
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
 local UI = script.Parent.Parent:WaitForChild("UI")
+local Icons7: any = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Ui"):WaitForChild("Icons7"))
 local Assets = require(UI:WaitForChild("Assets"))
 local Motion = require(UI:WaitForChild("Motion"))
 local Theme7 = require(UI:WaitForChild("Theme7"))
@@ -189,20 +192,21 @@ function TreeDraw.well(parent: Instance?, props: { [string]: any }): Frame
 	return f
 end
 
--- True when `key` is uploaded full-colour art (not one of the old flat atlas glyphs, which share a few names).
-function TreeDraw.hasArt(key: string): boolean
-	local e: any = Assets.get(key)
-	return e ~= nil and Assets.isReal(e.id) and e.atlas == nil
+-- Image id of a pass 7 icon: TreeDraw.id("node", "SplatCrit"), TreeDraw.id("branch", "Blaster"), TreeDraw.id("skillpoint").
+-- "" when it is not uploaded.
+function TreeDraw.id(sectionOrKey: string, name: string?): string
+	local ok, id = pcall(Icons7.get, sectionOrKey, name)
+	return if ok and type(id) == "string" and Assets.isReal(id) then id else ""
 end
 
--- A pass 7 icon by its manifest key. Until its id lands in Assets it draws `fallback` (an old glyph) tinted `tint`.
+-- A pass 7 voxel icon by image id. With no id it draws `fallback` (an old atlas glyph) tinted `tint`.
 -- Returns the icon and whether it is the real art (art is never tinted, only dimmed: TreeDraw.dimIcon).
-function TreeDraw.icon(parent: Instance?, key: string, fallback: string, size: number, tint: number?): (any, boolean)
-	if TreeDraw.hasArt(key) then
-		local img = Ui.icon(key, size, nil, parent)
-		if img:IsA("ImageLabel") then
-			img.ImageColor3 = Color3.new(1, 1, 1)
-		end
+function TreeDraw.icon(parent: Instance?, id: string, fallback: string, size: number, tint: number?): (any, boolean)
+	if id ~= "" then
+		local img = Ui.make("ImageLabel", {
+			Name = "Icon", BackgroundTransparency = 1, BorderSizePixel = 0, Image = id, ScaleType = Enum.ScaleType.Fit,
+			Size = UDim2.fromOffset(size, size), Active = false,
+		}, parent)
 		return img, true
 	end
 	return Ui.icon(fallback, size, tint or C.white, parent), false

@@ -1,0 +1,375 @@
+--!strict
+-- Skill tree, pass 7 "Paintbox" layout (Client/StatTree/TreeModel; docs/ui_brand.md section 9): six tiers across and
+-- three lanes down, every node of a branch on the board at once with no pan and no zoom, right-angled connectors,
+-- and a screen split (rail, board, detail card) that fits a phone at 844 x 390.
+local t = require("./lib/t")
+local fs = require("@lune/fs")
+local serde = require("@lune/serde")
+local M = require("../src/Client/StatTree/TreeModel")
+local Copy = require("../src/Client/StatTree/TreeCopy")
+local T7 = require("../src/Client/UI/Theme7")
+local Layout = require("../src/Client/UI/Layout")
+local Icons7 = require("../src/Shared/Ui/Icons7")
+local D = require("../src/Shared/Logic/Design4")
+local Tree = require("../src/Shared/Config/StatTree") :: any
+
+-- The content area of the pass 7 panel shell (Kit7.shell and Kit7.bands, as Panels/init applies them): the scroll
+-- area minus its right padding across, and minus the list's 4 + 10 px padding down. Margins are a phone's top bar
+-- row above and the base margin below.
+local Kit7 = require("../src/Client/UI/Kit7")
+Kit7.use(T7)
+local function shell7(screenW: number, screenH: number, touch: boolean): (number, number, string, number)
+	local info = Layout.compute(screenW, screenH, touch, nil)
+	local shell = Kit7.shell(info.form, info.viewW, info.viewH, info.scale, { top = T7.keepOut.topBar + 4, bottom = 8 })
+	local b = Kit7.bands(shell, false, false)
+	return b.contentW - 8, math.max(200, b.contentH - 14), info.form, info.scale
+end
+
+local SCREENS = {
+	{ name = "iPhone 14 landscape, pass 7 shell", fn = shell7, w = 844, h = 390, touch = true, mode = "rail" },
+	{ name = "iPad landscape, pass 7 shell", fn = shell7, w = 1180, h = 820, touch = true, mode = "row" },
+	{ name = "PC 1280 x 720, pass 7 shell", fn = shell7, w = 1280, h = 720, touch = false, mode = "row" },
+	{ name = "PC 1920 x 1080, pass 7 shell", fn = shell7, w = 1920, h = 1080, touch = false, mode = "row" },
+	{ name = "iPhone 14 portrait, pass 7 shell", fn = shell7, w = 390, h = 844, touch = true, mode = "stack" },
+	{ name = "iPad portrait, pass 7 shell", fn = shell7, w = 820, h = 1180, touch = true, mode = "row" },
+}
+
+local function inside(r: any, w: number, h: number): boolean
+	return r.x >= 0 and r.y >= 0 and r.x + r.w <= w + 0.001 and r.y + r.h <= h + 0.001 and r.w > 0 and r.h > 0
+end
+
+local function overlap(a: any, b: any): boolean
+	return a.x < b.x + b.w and b.x < a.x + a.w and a.y < b.y + b.h and b.y < a.y + a.h
+end
+
+t.test("screen split: tabs, board, detail and reset sit inside the content area and never overlap", function()
+	for _, s in SCREENS do
+		local w, h, form = s.fn(s.w, s.h, s.touch)
+		local scr = M.screen7(T7, w, h, form, #Tree.branches)
+		t.eq(scr.mode, s.mode, s.name)
+		local rects: { any } = { scr.board, scr.detail }
+		if scr.mode == "rail" then
+			-- Reset sits in the board's lower left corner, in the one cell no branch uses, clear of blocks and paths
+			local r = scr.reset
+			t.ok(r.x >= scr.board.x and r.x + r.w <= scr.board.x + scr.board.w and r.y >= scr.board.y and r.y + r.h <= scr.board.y + scr.board.h, s.name .. ": reset on the board")
+			for _, b in Tree.branches do
+				local board = M.board7(T7, Tree, b, scr.board.w, scr.board.h, form)
+				local rb = { x = r.x - scr.board.x, y = r.y - scr.board.y, w = r.w, h = r.h }
+				for id, p in board.nodes do
+					t.ok(not overlap(rb, { x = p.x - p.size / 2, y = p.y - p.size / 2, w = p.size, h = p.size + board.under }), s.name .. ": reset clear of " .. id)
+				end
+				for _, c in M.connectors7(Tree, b, board) do
+					for i = 2, #c.points do
+						local p, q = c.points[i - 1], c.points[i]
+						local half = board.connector.width / 2 + board.connector.outline
+						local leg = { x = math.min(p[1], q[1]) - half, y = math.min(p[2], q[2]) - half, w = math.abs(p[1] - q[1]) + 2 * half, h = math.abs(p[2] - q[2]) + 2 * half }
+						t.ok(not overlap(rb, leg), s.name .. ": reset clear of the path " .. c.from .. " to " .. c.to)
+					end
+				end
+			end
+		else
+			table.insert(rects, scr.reset)
+		end
+		t.eq(#scr.tabs, 4, s.name)
+		for _, r in scr.tabs do
+			table.insert(rects, r)
+		end
+		for i, a in rects do
+			t.ok(inside(a, w, h), s.name .. " rect " .. i .. " inside")
+			for j = i + 1, #rects do
+				t.ok(not overlap(a, rects[j]), s.name .. " rects " .. i .. " and " .. j .. " apart")
+			end
+		end
+		t.ok(scr.board.w >= scr.detail.w or scr.mode == "stack", s.name .. ": the board is the biggest thing on screen")
+	end
+end)
+
+t.test("phone at 844 x 390: a 62 px rail of 48 px tiles, the card on the right, the board in between", function()
+	local w, h, form, scale = shell7(844, 390, true)
+	t.eq(form, "phone"); t.eq(scale, 1)
+	local scr = M.screen7(T7, w, h, form, 4)
+	t.eq(scr.mode, "rail")
+	for i, r in scr.tabs do
+		t.eq(r.w, 62); t.eq(r.x, 0)
+		t.ok(r.h * scale >= T7.touch.min, "rail tile " .. i .. " is a full touch target")
+	end
+	t.eq(scr.detail.w, 206); t.eq(scr.detail.x + scr.detail.w, w)
+	t.ok(scr.tabs[4].y + scr.tabs[4].h <= h, "the rail fits")
+	t.ok(scr.reset.h >= 40 and scr.reset.w >= 48, "reset is tappable")
+	t.ok(scr.board.w >= 420, "board width " .. scr.board.w)
+	t.eq(scr.board.h, h)
+end)
+
+t.test("PC: four tabs across the board, the card 256 wide with Reset under it", function()
+	local w, h, form = shell7(1280, 720, false)
+	local scr = M.screen7(T7, w, h, form, 4)
+	t.eq(scr.detail.w, 256)
+	t.eq(scr.reset.x, scr.detail.x); t.eq(scr.reset.w, scr.detail.w); t.eq(scr.reset.y + scr.reset.h, h)
+	t.ok(scr.reset.y >= scr.detail.y + scr.detail.h)
+	t.eq(scr.tabs[1].x, 0); t.ok(scr.tabs[4].x + scr.tabs[4].w <= scr.board.w)
+	t.eq(scr.tabs[1].h, T7.pick(T7.component.panel.tabs.height, form))
+	t.eq(scr.board.y, scr.tabs[1].h + scr.gap)
+end)
+
+t.test("node positions: tier is the column and lane is the row, on every branch", function()
+	local w, h, form = shell7(1280, 720, false)
+	local scr = M.screen7(T7, w, h, form, 4)
+	for _, b in Tree.branches do
+		local board = M.board7(T7, Tree, b, scr.board.w, scr.board.h, form)
+		t.eq(#board.columns, 6)
+		for tier = 2, 6 do
+			t.near(board.columns[tier] - board.columns[tier - 1], board.pitch, 1)
+		end
+		local count = 0
+		for _, n in Tree.nodes do
+			if n.branch == b then
+				count += 1
+				local p = board.nodes[n.id]
+				t.eq(p.tier, n.row, n.id); t.eq(p.lane, n.col, n.id)
+				t.eq(p.x, board.columns[n.row], n.id .. " x")
+				t.near(p.y, board.ruler + (n.col - 0.5) * board.lanePitch - board.under / 2, 1)
+				t.eq(p.capstone, M.isCapstone(n))
+				t.eq(p.size, if p.capstone then board.cap else board.node)
+			end
+		end
+		t.eq(count, 9, b)
+		-- same lane, same y; a deeper tier is always further right
+		local nodes = M.branchNodes(Tree, b)
+		for _, a in nodes do
+			for _, c in nodes do
+				local pa, pc = board.nodes[a.id], board.nodes[c.id]
+				if a.col == c.col then
+					t.eq(pa.y, pc.y)
+				end
+				if a.row < c.row then
+					t.ok(pa.x < pc.x)
+				end
+				if a.col < c.col then
+					t.ok(pa.y < pc.y)
+				end
+			end
+		end
+	end
+	local board = M.board7(T7, Tree, "Blaster", scr.board.w, scr.board.h, form)
+	local token = T7.pick(T7.component.treeNode.size, form)
+	t.ok(board.node == token, "PC nodes are close to the full token size: " .. board.node)
+	t.ok(board.cap > board.node and board.cap <= T7.pick(T7.component.treeNode.capstone, form))
+end)
+
+t.test("all nine nodes of every branch fit the board with no overlap, with their pips or lock chip under them", function()
+	for _, s in SCREENS do
+		local w, h, form, scale = s.fn(s.w, s.h, s.touch)
+		local scr = M.screen7(T7, w, h, form, 4)
+		for _, b in Tree.branches do
+			local board = M.board7(T7, Tree, b, scr.board.w, scr.board.h, form)
+			local nodes = M.branchNodes(Tree, b)
+			local boxes: { any } = {}
+			for _, n in nodes do
+				local p = board.nodes[n.id]
+				-- the block plus the strip under it (pips or the lock chip)
+				local box = { x = p.x - p.size / 2, y = p.y - p.size / 2, w = p.size, h = p.size + board.under, id = n.id }
+				t.ok(box.x >= 0 and box.x + box.w <= board.w, s.name .. ": " .. n.id .. " inside the board across")
+				t.ok(box.y >= board.ruler - 1 and box.y + box.h <= board.h, s.name .. ": " .. n.id .. " inside the board down (" .. box.y .. " to " .. (box.y + box.h) .. " of " .. board.h .. ")")
+				table.insert(boxes, box)
+			end
+			for i, a in boxes do
+				for j = i + 1, #boxes do
+					t.ok(not overlap(a, boxes[j]), s.name .. ": " .. a.id .. " clear of " .. boxes[j].id)
+				end
+			end
+			t.ok(board.cap >= board.node, "a capstone is never smaller than a node")
+			-- a thumb can always hit a node: the tap cell around it is 48 screen px or more
+			t.ok(math.min(board.cell.w, board.cell.h) * scale >= T7.touch.min, s.name .. ": tap cell " .. board.cell.w .. " x " .. board.cell.h)
+		end
+	end
+end)
+
+t.test("on the pass 7 shell every node is 48 px or more on screen (phone, tablet, PC)", function()
+	for _, s in SCREENS do
+		if s.mode ~= "stack" then
+			local w, h, form, scale = s.fn(s.w, s.h, s.touch)
+			local scr = M.screen7(T7, w, h, form, 4)
+			local board = M.board7(T7, Tree, "Blaster", scr.board.w, scr.board.h, form)
+			t.ok(board.node * scale >= T7.touch.min, s.name .. ": node " .. board.node .. " at scale " .. scale)
+			t.ok(board.cap >= board.node, s.name)
+			if s.w > s.h then
+				t.ok(board.cap > board.node, s.name .. ": the capstone is the biggest block")
+			end
+			if form == "phone" then
+				t.eq(board.node, 48); t.eq(board.cap, 60)
+			end
+		end
+	end
+end)
+
+t.test("connectors: one per requirement, right-angled, never through another node", function()
+	for _, s in SCREENS do
+		local w, h, form = s.fn(s.w, s.h, s.touch)
+		local scr = M.screen7(T7, w, h, form, 4)
+		for _, b in Tree.branches do
+			local board = M.board7(T7, Tree, b, scr.board.w, scr.board.h, form)
+			local conns = M.connectors7(Tree, b, board)
+			local want: { [string]: boolean } = {}
+			local wantCount = 0
+			for _, n in M.branchNodes(Tree, b) do
+				for _, req in n.requires do
+					want[req .. ">" .. n.id] = true
+					wantCount += 1
+				end
+			end
+			t.eq(#conns, wantCount, b)
+			for _, c in conns do
+				t.ok(want[c.from .. ">" .. c.to], c.from .. " to " .. c.to)
+				local a, z = board.nodes[c.from], board.nodes[c.to]
+				t.eq(c.points[1][1], a.x); t.eq(c.points[1][2], a.y)
+				t.eq(c.points[#c.points][1], z.x); t.eq(c.points[#c.points][2], z.y)
+				local length = 0
+				for i = 2, #c.points do
+					local p, q = c.points[i - 1], c.points[i]
+					t.ok(p[1] == q[1] or p[2] == q[2], "leg " .. i .. " of " .. c.from .. " to " .. c.to .. " is not diagonal")
+					t.ok(q[1] >= 0 and q[1] <= board.w and q[2] >= board.ruler and q[2] <= board.h, "on the board")
+					length += math.abs(p[1] - q[1]) + math.abs(p[2] - q[2])
+					-- the centre line of a leg never crosses a third node's block
+					for id, o in board.nodes do
+						if id ~= c.from and id ~= c.to then
+							local hit = math.max(p[1], q[1]) > o.x - o.size / 2 and math.min(p[1], q[1]) < o.x + o.size / 2
+								and math.max(p[2], q[2]) > o.y - o.size / 2 and math.min(p[2], q[2]) < o.y + o.size / 2
+							t.ok(not hit, s.name .. ": " .. c.from .. " to " .. c.to .. " runs through " .. id)
+						end
+					end
+				end
+				t.eq(c.length, length)
+			end
+		end
+	end
+end)
+
+t.test("a lane 1 or lane 3 skill reaches the capstone from above or below, never through tier 5", function()
+	local w, h, form = shell7(844, 390, true)
+	local scr = M.screen7(T7, w, h, form, 4)
+	for _, b in Tree.branches do
+		local board = M.board7(T7, Tree, b, scr.board.w, scr.board.h, form)
+		local seen = 0
+		for _, c in M.connectors7(Tree, b, board) do
+			local a, z = board.nodes[c.from], board.nodes[c.to]
+			if z.capstone and a.lane ~= z.lane then
+				seen += 1
+				local last, before = c.points[#c.points], c.points[#c.points - 1]
+				t.eq(before[1], last[1], "the last leg into the capstone is vertical")
+				t.eq(#c.points, 3)
+			elseif z.capstone then
+				t.eq(#c.points, 2, "tier 5 runs straight into the capstone")
+			end
+		end
+		t.eq(seen, 1, b)
+	end
+end)
+
+t.test("paint runs down a connector one leg after another", function()
+	local times = M.legTimes({ { 0, 0 }, { 30, 0 }, { 30, 60 }, { 40, 60 } }, 1)
+	t.eq(#times, 3)
+	t.near(times[1].delay, 0, 1e-9); t.near(times[1].dur, 0.3, 1e-9)
+	t.near(times[2].delay, 0.3, 1e-9); t.near(times[2].dur, 0.6, 1e-9)
+	t.near(times[3].delay, 0.9, 1e-9); t.near(times[3].dur, 0.1, 1e-9)
+	t.eq(#M.legTimes({ { 5, 5 }, { 5, 5 } }, 1), 1)
+end)
+
+t.test("lock chips name the real gate: stage, then level, then the tier that must be bought first", function()
+	local byId: { [string]: any } = {}
+	for _, n in Tree.nodes do
+		byId[n.id] = n
+	end
+	local g = M.gate(Tree, byId.Overcharge, {}, 50, 5, true, 0)
+	t.eq(g.kind, "Stage"); t.eq(g.value, 30)
+	g = M.gate(Tree, byId.BigSplat, {}, 10, 5, true, 0)
+	t.eq(g.kind, "Level"); t.eq(g.value, 16)
+	g = M.gate(Tree, byId.BigSplat, {}, 16, 5, true, 0)
+	t.eq(g.kind, "Tier"); t.eq(g.value, 3)
+	g = M.gate(Tree, byId.QuickTrigger, {}, 1, 1, true, 0)
+	t.eq(g.kind, "Tier"); t.eq(g.value, 1)
+	t.eq(M.gate(Tree, byId.QuickTrigger, { HeavyPaint = 1 }, 1, 1, true, 0), nil)
+	g = M.gate(Tree, byId.HeavyPaint, {}, 1, 1, false, 5)
+	t.eq(g.kind, "Feature"); t.eq(g.value, 5)
+	-- every node the rules call locked has a gate to show (acceptance: every locked node names its gate)
+	for _, level in { 1, 9, 20, 50 } do
+		for _, stage in { 1, 30, 80 } do
+			local ranks = { HeavyPaint = 1, FirmGrip = 2 }
+			local ctx: any = { ranks = ranks, level = level, highestStage = stage, pointsLeft = 3, featureOpen = true, pending = {} }
+			for _, n in Tree.nodes do
+				local v = M.view(D, Tree, n, ctx)
+				if M.look(v) == "locked" then
+					t.ok(M.gate(Tree, n, ranks, level, stage, true, 0) ~= nil, n.id .. " at level " .. level .. ", stage " .. stage)
+				end
+			end
+		end
+	end
+end)
+
+t.test("node looks: owned, maxed, available, ready (short of points) and locked", function()
+	local function look(over: any, id: string): string
+		local ctx: any = { ranks = {}, level = 10, highestStage = 5, pointsLeft = 9, featureOpen = true, pending = {} }
+		for k, v in over do
+			ctx[k] = v
+		end
+		for _, n in Tree.nodes do
+			if n.id == id then
+				return M.look(M.view(D, Tree, n, ctx))
+			end
+		end
+		return "?"
+	end
+	t.eq(look({}, "HeavyPaint"), "available")
+	t.eq(look({ pointsLeft = 0 }, "HeavyPaint"), "ready")
+	t.eq(look({ ranks = { HeavyPaint = 2 } }, "HeavyPaint"), "owned")
+	t.eq(look({ ranks = { HeavyPaint = 2 }, pointsLeft = 0 }, "HeavyPaint"), "owned")
+	t.eq(look({ ranks = { HeavyPaint = 5 } }, "HeavyPaint"), "maxed")
+	t.eq(look({}, "QuickTrigger"), "locked")
+	t.eq(look({ ranks = { HeavyPaint = 1 } }, "QuickTrigger"), "available")
+	t.eq(look({ ranks = { HeavyPaint = 1, QuickTrigger = 1 }, level = 5 }, "SplatCrit"), "locked")
+end)
+
+t.test("detail card values: 0% before the first rank, the next rank, and the value at max rank", function()
+	t.eq(M.nowText("percent", 0), "0%"); t.eq(M.nowText("hours", 0), "0h"); t.eq(M.nowText("percent", 0.03), "+3%")
+	t.eq(M.nowText("flag", 0, "On", "Off"), "Off")
+	local crit: any
+	for _, n in Tree.nodes do
+		if n.id == "SplatCrit" then
+			crit = n
+		end
+	end
+	local tip = M.tip(Tree, {}, crit)
+	t.near(tip.nodeNow, 0, 1e-9); t.near(tip.nodeNext, 0.03, 1e-9); t.near(tip.nodeMax, 0.15, 1e-9)
+	t.eq(M.valueText("percent", tip.nodeMax), "+15%")
+end)
+
+t.test("every node, branch and the point token has an uploaded pass 7 icon, matching the manifest", function()
+	local manifest = serde.decode("json", fs.readFile("assets/ui7/icons/manifest.json"))
+	for _, n in Tree.nodes do
+		t.eq(Icons7.node[n.id], manifest.node[n.id], n.id)
+		t.ok(string.match(Icons7.get("node", n.id), "^rbxassetid://%d+$") ~= nil, "icon id for " .. n.id)
+		t.ok(#Copy.nodes[n.id].icon > 0, "fallback glyph for " .. n.id)
+	end
+	for _, b in Tree.branches do
+		t.ok(string.match(Icons7.get("branch", b), "^rbxassetid://%d+$") ~= nil, "branch icon " .. b)
+		t.ok(Copy.branchFallback[b] ~= nil, "branch fallback " .. b)
+		t.ok(T7.branch[b] ~= nil and T7.accent[T7.branch[b].accent] ~= nil, "branch ramp " .. b)
+	end
+	t.ok(Icons7.get(Copy.pointIcon.key) ~= "", "skill point token")
+	t.ok(Icons7.get("tiles", "dot_grid") ~= "", "dot grid tile")
+end)
+
+t.test("pass 7 copy: no drag or zoom hint left, UK English strings present, no emoji", function()
+	for key, text in Copy.ui do
+		local low = string.lower(text)
+		t.ok(not string.find(low, "drag", 1, true) and not string.find(low, "pinch", 1, true) and not string.find(low, "zoom", 1, true), key)
+		for _, ch in { string.byte(text, 1, -1) } do
+			t.ok(ch < 128, "plain text in ui." .. key)
+		end
+	end
+	t.eq(Copy.ui.upgrade, "Upgrade")
+	t.eq(Copy.render(Copy.ui.gateLevel, { n = 16 }), "Lv 16")
+	t.eq(Copy.render(Copy.ui.gateStage, { n = 30 }), "Stage 30")
+	t.eq(Copy.render(Copy.ui.rankOf, { rank = 0, max = 5 }), "Rank 0 of 5")
+end)
+
+return t.finish()
