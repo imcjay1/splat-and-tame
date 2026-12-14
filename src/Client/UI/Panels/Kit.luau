@@ -7,20 +7,48 @@ local Theme = require(script.Parent.Parent.Theme)
 local Motion = require(script.Parent.Parent.Motion)
 local Ui: any = require(script.Parent.Parent.UiKit)
 
+local Theme7 = require(script.Parent.Parent.Theme7)
+local Kit7 = require(script.Parent.Parent.Kit7)
+Kit7.use(Theme7)
+
 local Kit = {}
 
 local C = Theme.colours :: any
+local P = Theme7.colours
+
+-- UI pass 7: panel bodies are paper and cards are white, so text in a panel is ink with no outline. Screens written
+-- for the old dark panels pass the light text colours of Theme; Kit.label and Kit.fit translate those here, so a
+-- panel that has not been moved over yet is still readable. New code passes Theme7 ink colours (or nothing).
+local INK_FOR: { [number]: number } = {
+	[C.white] = P.ink, [C.text] = P.ink, [C.muted] = P.inkSoft, [C.faint] = P.inkFaint,
+	[C.coin] = Theme7.accent.gold.onLight, [C.gold] = Theme7.accent.gold.onLight,
+	[C.good] = Theme7.accent.green.onLight, [C.bad] = Theme7.accent.red.onLight,
+	[C.warn] = Theme7.accent.orange.onLight, [C.button] = Theme7.accent.blue.onLight,
+}
+function Kit.ink(colour: number?): number
+	if colour == nil then
+		return P.ink
+	end
+	return INK_FOR[colour] or colour
+end
 
 Kit.form = "desktop" -- set by the host on every layout
 Kit.Motion = Motion
 Kit.Ui = Ui
 
 function Kit.type(token: string): number
+	if Theme7.typeScale[token] then
+		return Theme7.type(token, Kit.form)
+	end
 	return Theme.type(token, Kit.form)
 end
 
 -- { top, bottom, shadow } for a Theme.grad key, "rarity:<id>" or a flat colour key; never nil.
 function Kit.grad(key: string): { top: number, bottom: number, shadow: number }
+	local f = Kit7.fill(key)
+	if f then
+		return { top = f.top, bottom = f.bottom, shadow = f.edge }
+	end
 	local g = Theme.gradFor(key)
 	if g then
 		return g
@@ -46,8 +74,8 @@ end
 -- Raised card (e1, large radius, card gradient, gloss). Returns the face; its Parent is the sized holder.
 function Kit.card(content: Instance, height: number, fill: string?, order: number?, strokeThickness: number?): any
 	local holder, face = Ui.surface({
-		Name = "Card", Size = UDim2.new(1, 0, 0, height), fill = fill or "card", radius = Theme.radius.large,
-		elevation = 1, stroke = strokeThickness or Theme.stroke.normal, LayoutOrder = order or 0,
+		Name = "Card", Size = UDim2.new(1, 0, 0, height), fill = fill or "card", radius = Theme7.component.card.radius,
+		elevation = 2, edge = Theme7.component.card.edge, stroke = strokeThickness or Theme7.component.card.outline, LayoutOrder = order or 0, gloss = false,
 	}, content)
 	-- room under the card for its 3 px shadow
 	holder.Size = UDim2.new(1, 0, 0, height)
@@ -55,26 +83,24 @@ function Kit.card(content: Instance, height: number, fill: string?, order: numbe
 end
 
 function Kit.label(parent: Instance, text: string, size: number, colour: number?, align: Enum.TextXAlignment?, wrapped: boolean?): TextLabel
-	local dark = (colour or C.text) == C.ink
 	return Ui.text({
-		text = text, size = size, colour = colour or C.text, align = align or Enum.TextXAlignment.Left, wrapped = wrapped,
-		Size = UDim2.fromScale(1, 1), outline = not dark, strokeThickness = Theme.textStroke(size),
+		text = text, size = size, colour = Kit.ink(colour), align = align or Enum.TextXAlignment.Left, wrapped = wrapped,
+		Size = UDim2.fromScale(1, 1),
 	}, parent)
 end
 
 -- Text with a fixed place. Shrinks to fit (never below 11) instead of clipping.
 function Kit.fit(parent: Instance, text: string, size: number, colour: number?, align: Enum.TextXAlignment?, size2: UDim2, pos: UDim2, anchor: Vector2?): TextLabel
 	local l = Ui.text({
-		text = text, size = size, colour = colour or C.text, align = align or Enum.TextXAlignment.Left, wrapped = false,
-		Size = size2, Position = pos, AnchorPoint = anchor or Vector2.zero, outline = (colour or C.text) ~= C.ink,
-		strokeThickness = Theme.textStroke(size),
+		text = text, size = size, colour = Kit.ink(colour), align = align or Enum.TextXAlignment.Left, wrapped = false,
+		Size = size2, Position = pos, AnchorPoint = anchor or Vector2.zero,
 	}, parent)
 	Ui.fitLine(l, 11, size, "display") -- one line, shrinks to the box, never wraps
 	return l
 end
 
 function Kit.bar(parent: Instance, ratio: number, variant: string?, height: number?, segments: number?): any
-	return Ui.progress(parent, { ratio = ratio, variant = variant or "good", height = height or 14, stripes = ratio < 1, segments = segments })
+	return Ui.progress(parent, { ratio = ratio, variant = variant or "green", height = height or Theme7.pick(Theme7.component.progress.height, Kit.form), stripes = ratio < 1, segments = segments })
 end
 
 function Kit.icon(parent: Instance, key: string, size: number, tint: number?): GuiObject
@@ -86,7 +112,7 @@ function Kit.section(content: Instance, title: string, order: number, right: str
 	local row = Kit.row(content, 34, order)
 	Kit.fit(row, title, Kit.type("heading"), C.white, Enum.TextXAlignment.Left, UDim2.new(if right then 0.62 else 1, 0, 1, 0), UDim2.new())
 	if right then
-		local chip = Ui.chip({ text = right, variant = "good", width = 110, height = 26 }, row)
+		local chip = Ui.chip({ text = right, variant = "paper", width = 110, height = Theme7.pick(Theme7.component.chip.height, Kit.form) }, row)
 		chip.AnchorPoint = Vector2.new(1, 0.5)
 		chip.Position = UDim2.new(1, 0, 0.5, 0)
 	end

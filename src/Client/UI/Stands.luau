@@ -21,10 +21,16 @@ local StandInfo = require(script.Parent.StandInfo)
 local Theme = require(script.Parent.Theme)
 local Toasts = require(script.Parent.Toasts)
 local Ui = require(script.Parent.UiKit)
+local Theme7 = require(script.Parent.Theme7)
+local Locks = require(script.Parent.Locks)
+local Onboarding = script.Parent.Parent:WaitForChild("Onboarding")
+local Paint = require(Onboarding:WaitForChild("Paint"))
+local PaintLayout = require(Onboarding:WaitForChild("PaintLayout"))
 
 local Stands = {}
 
 local C = Theme.colours
+local T7 = Theme7
 local Net = Deps.Net
 local Config = Deps.Config
 
@@ -45,56 +51,113 @@ type Entry = {
 local entries: { [Instance]: Entry } = {}
 local goalUpgradeId: string? = nil
 
-local function buildGui(anchor: Part, standHeight: number): (any, any)
+-- Paintbox stand board (brand section 6): an ink plate with the block edge, the stand's 3D icon breaking out of the
+-- top-left corner, the name in white with the ink stroke, the level and the stat in light grey and white, and the
+-- price in a gold chip (red on the plate when the player cannot pay it yet, a grey padlock chip while locked).
+local STAND_ICON = { FireRate = "stat_firerate", PaintStrength = "stat_paint", BlasterRange = "stat_range", PenSpace = "pen" } :: { [string]: string }
+local STAND_FEATURE = { FireRate = "StandFireRate", PaintStrength = "StandPaint", BlasterRange = "StandRange", PenSpace = "StandPen" } :: { [string]: string }
+
+local function scaledText(parent: Instance, name: string, row: { number }, colour: number, stroked: boolean, token: string): TextLabel
+	local l = Paint.text(parent, {
+		text = "", name = name, token = token, onColour = stroked, colour = colour,
+		size = UDim2.fromScale(0.92, row[2]), position = UDim2.fromScale(0.04, row[1]), zindex = 5,
+	})
+	-- world-scaled board: the text fills its row at any distance (no pixel cap)
+	local cap = l:FindFirstChildOfClass("UITextSizeConstraint")
+	if cap then
+		cap:Destroy()
+	end
+	l.TextScaled = true
+	return l
+end
+
+local function buildGui(anchor: Part, standHeight: number, upgradeId: string): (any, any)
 	local gui = Ui.make("BillboardGui", {
 		-- Size in studs (scale), not pixels: neighbouring stands are 9 studs apart and the board is narrower
 		Name = "StandBoard", Adornee = anchor, Size = UDim2.fromScale(StandBoard.FULL.w, StandBoard.FULL.h),
 		StudsOffsetWorldSpace = Vector3.new(0, StandBoard.centreOffset(standHeight, true), 0), AlwaysOnTop = false, Active = false,
 		MaxDistance = StandBoard.MAX_DISTANCE, LightInfluence = 0, ResetOnSpawn = false,
 	}, anchor)
-	-- board: surface gradient, e1 shadow and gloss (spec 5.4); the holder takes punches, the face takes the shake
-	local holder, card = Ui.surface({ Name = "Card", Size = UDim2.fromScale(1, 1), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), radius = 16, elevation = 1, fill = "surface", stroke = 4 }, gui)
-	local stroke = card:FindFirstChildOfClass("UIStroke") :: UIStroke
+	-- the holder takes punches (and Locks binds to it as "Card"), the face takes the shake
+	local block = Paint.block(gui, {
+		name = "Card", ramp = "plate", size = UDim2.fromScale(1, 1), position = UDim2.fromScale(0.5, 0.5), anchor = Vector2.new(0.5, 0.5),
+		radius = T7.component.hudPlate.radius, outline = T7.outline.thick, edge = T7.edge.hud, zindex = 2, bevel = false,
+	})
+	local holder, card = block.holder, block.face
+	local stroke = holder:FindFirstChildOfClass("UIStroke") :: UIStroke
 	local scale = Motion.scaleOf(holder)
 	local rows = StandBoard.ROWS
-	local function label(name: string, row: { number }, colour: number): any
-		local l = Ui.text({ text = "", Name = name, Size = UDim2.fromScale(0.92, row[2]), Position = UDim2.fromScale(0.04, row[1]), colour = colour, strokeThickness = 3, ZIndex = 5 }, card)
-		l.TextScaled = true
-		return l
-	end
+	local icon = Paint.icon(gui, STAND_ICON[upgradeId] or "coin", 64, 9)
+	icon.AnchorPoint = Vector2.new(0.5, 0.5)
+	icon.Size = UDim2.fromScale(0.26, 0.42)
+	icon.Position = UDim2.fromScale(0.04, 0.04)
+	Ui.make("UIAspectRatioConstraint", { AspectRatio = 1 }, icon)
 	local refs: any = {
 		scale = scale,
 		holder = holder,
 		card = card,
+		block = block,
 		stroke = stroke,
-		name = label("Name", rows.name, C.white),
-		level = label("Level", rows.level, C.muted),
-		value = label("Value", rows.stat, C.white),
+		icon = icon,
+		featureId = STAND_FEATURE[upgradeId],
+		name = scaledText(card, "Name", rows.name, T7.colours.white, true, "heading"),
+		level = scaledText(card, "Level", rows.level, T7.accent.grey.top, false, "label"),
+		value = scaledText(card, "Value", rows.stat, T7.colours.white, false, "bodyL"),
 	}
 	refs.levelScale = Ui.make("UIScale", { Scale = 1 }, refs.level)
-	-- price: a sunk pill with the coin on the left; it breathes while the upgrade is affordable
-	local costRow = Ui.make("Frame", { Name = "CostRow", AnchorPoint = Vector2.new(0.5, 0), BackgroundColor3 = Ui.rgb(C.sunk), BorderSizePixel = 0, Size = UDim2.fromScale(0.92, rows.price[2]), Position = UDim2.fromScale(0.5, rows.price[1]), ZIndex = 4 }, card)
-	Ui.pill(costRow)
-	local coin = Ui.coin(40, costRow)
+	-- price: a chip block with the coin on the left; it breathes while the upgrade is affordable
+	local chip = Paint.block(card, {
+		name = "CostRow", ramp = "gold", size = UDim2.fromScale(0.92, rows.price[2]), position = UDim2.fromScale(0.5, rows.price[1]),
+		anchor = Vector2.new(0.5, 0), radius = T7.radius.chip, outline = T7.outline.normal, edge = T7.edge.chip, zindex = 4, bevel = false,
+	})
+	local costRow = chip.holder
+	local coin = Paint.icon(chip.face, "coin", 40, 6)
 	coin.AnchorPoint = Vector2.new(0, 0.5)
-	coin.Size = UDim2.fromScale(0.2, 0.84)
-	coin.Position = UDim2.fromScale(0.04, 0.5)
-	coin.ZIndex = 5
+	coin.Size = UDim2.fromScale(0.2, 0.9)
+	coin.Position = UDim2.fromScale(0.03, 0.5)
 	Ui.make("UIAspectRatioConstraint", { AspectRatio = 1 }, coin)
-	local cost = Ui.text({ text = "", Name = "Cost", Size = UDim2.fromScale(0.68, 0.9), Position = UDim2.fromScale(0.3, 0.05), align = Enum.TextXAlignment.Left, colour = C.good, ZIndex = 5 }, costRow)
+	local cost = Paint.text(chip.face, { text = "", name = "Cost", token = "heading", colour = T7.colours.ink, align = Enum.TextXAlignment.Left, size = UDim2.fromScale(0.7, 0.9), position = UDim2.fromScale(0.27, 0.05), zindex = 6 })
+	local cap = cost:FindFirstChildOfClass("UITextSizeConstraint")
+	if cap then
+		cap:Destroy()
+	end
 	cost.TextScaled = true
-	refs.coin, refs.cost, refs.costRow = coin, cost, costRow
-	-- goal marker: a gold arrow bobbing above the board (only while the goal card points here)
+	refs.coin, refs.cost, refs.costRow, refs.chip = coin, cost, costRow, chip
+	-- goal marker: the gold voxel arrow bobbing above the board (only while the goal card points here)
 	local arrowGui = Ui.make("BillboardGui", {
 		Name = "GoalArrow", Adornee = anchor, Size = UDim2.fromScale(1.6, 1.6), StudsOffsetWorldSpace = Vector3.new(0, StandBoard.centreOffset(standHeight, true) + StandBoard.FULL.h / 2 + 1.2, 0),
 		AlwaysOnTop = true, Enabled = false, MaxDistance = 80, LightInfluence = 0, ResetOnSpawn = false,
 	}, anchor)
-	local arrow = Ui.icon("arrowDown", 64, C.gold, arrowGui)
+	local arrow = Paint.arrow(arrowGui, 64, 2)
 	arrow.AnchorPoint = Vector2.new(0.5, 0.5)
 	arrow.Size = UDim2.fromScale(1, 1)
 	arrow.Position = UDim2.fromScale(0.5, 0.5)
 	refs.arrowGui, refs.arrow = arrowGui, arrow
 	return gui, refs
+end
+
+-- Price chip state (PaintLayout.plate): gold and ink when affordable, the plate with red text when short, grey with
+-- the padlock and the requirement while the stand is locked, green when maxed.
+local function setChip(r: any, state: string)
+	if r.chipState == state then
+		return
+	end
+	r.chipState = state
+	local look = PaintLayout.plate(state :: any)
+	Paint.recolour(r.chip, look.chip)
+	r.cost.TextColor3 = Paint.rgb(
+		if look.chipText == "redOnDark" then PaintLayout.RED_ON_DARK elseif look.chipText == "ink" then T7.colours.ink else T7.colours.white
+	)
+	local iconKey = look.icon or "coin"
+	if r.coinKey ~= iconKey then
+		r.coinKey = iconKey
+		local old = r.coin
+		local ic = Paint.icon(r.chip.face, iconKey, 40, 6)
+		ic.AnchorPoint, ic.Size, ic.Position = old.AnchorPoint, old.Size, old.Position
+		Ui.make("UIAspectRatioConstraint", { AspectRatio = 1 }, ic)
+		old:Destroy()
+		r.coin = ic
+	end
 end
 
 -- Compact board: name and level share one line ("Pen Space Lv 1") so nothing needs a second line to fit.
@@ -157,25 +220,31 @@ local function refresh(e: Entry)
 			rolling = true
 		end
 	end
+	local locked = r.featureId ~= nil and Locks.isLocked(r.featureId)
 	if v.isMax then
 		r.value.Text = Format.value(v.valueNow) .. " " .. v.unit
+		setChip(r, "maxed")
 		r.cost.Text = Copy.stand.max
-		r.cost.TextColor3 = Ui.rgb(C.coin)
-		r.coin.Visible = false
+		r.coin.Visible = true
+	elseif locked then
+		r.value.Text = Format.value(v.valueNow) .. " " .. v.unit
+		setChip(r, "locked")
+		r.cost.Text = Locks.text(r.featureId)
+		r.coin.Visible = true
 	else
 		r.value.Text = Format.value(v.valueNow) .. " > " .. Format.value(v.valueNext :: number) .. " " .. v.unit
 		if not rolling then
 			r.cost.Text = costFmt(v.cost :: number)
 		end
 		r.coin.Visible = true
-		-- the price reads green (breathing) when you can buy, red when you cannot
+		-- the price sits in the gold chip (breathing) when you can buy, red on the plate when you cannot
 		if not (r.flashingBad and os.clock() < r.flashingBad) then
-			r.cost.TextColor3 = Ui.rgb(if v.canAfford then C.good else C.bad)
+			setChip(r, if v.canAfford then "ready" else "short")
 		end
 	end
 	r.lastLevel, r.lastCost = v.level, v.cost
 	-- affordability pulse: a slow breathe on the price pill (UIScale 1 to 1.04), off when unaffordable or maxed
-	local wantPulse = v.canAfford and not v.isMax
+	local wantPulse = v.canAfford and not v.isMax and not locked
 	if wantPulse and not r.pulse then
 		r.costRow.AnchorPoint = Vector2.new(0.5, 0.5)
 		r.costRow.Position = UDim2.fromScale(0.5, StandBoard.ROWS.price[1] + StandBoard.ROWS.price[2] / 2)
@@ -184,8 +253,7 @@ local function refresh(e: Entry)
 		r.pulse:cancel(false)
 		r.pulse = nil
 	end
-	r.stroke.Color = Ui.rgb(if e.highlight then C.gold else C.ink)
-	r.costRow.BackgroundColor3 = Ui.rgb(if v.canAfford and not v.isMax then 0x1E4A2B else C.sunk)
+	r.stroke.Color = Paint.rgb(if e.highlight then T7.accent.gold.base else T7.colours.ink)
 	e.prompt.Enabled = not v.isMax
 	e.prompt.ActionText = Copy.prompts.stand.action
 	e.prompt.ObjectText = Copy.render(Copy.prompts.stand.object, { upgrade = v.name, level = v.level })
@@ -205,7 +273,7 @@ local function worldPop(e: Entry, low: boolean)
 	att.Parent = anchor
 	local em = Instance.new("ParticleEmitter")
 	em.Texture = "rbxasset://textures/particles/sparkles_main.dds"
-	em.Color = ColorSequence.new(Ui.rgb(Theme.grad.gold.top))
+	em.Color = ColorSequence.new(Ui.rgb(T7.accent.gold.top))
 	em.LightEmission = 1
 	em.Lifetime = NumberRange.new(0.5, 0.6)
 	em.Speed = NumberRange.new(4, 8)
@@ -225,7 +293,7 @@ local function worldPop(e: Entry, low: boolean)
 		ring.Shape = Enum.PartType.Cylinder
 		ring.Anchored, ring.CanCollide, ring.CanQuery, ring.CanTouch = true, false, false, false
 		ring.Material = Enum.Material.Neon
-		ring.Color = Ui.rgb(Theme.grad.gold.top)
+		ring.Color = Ui.rgb(T7.accent.gold.top)
 		ring.Transparency = 0.3
 		ring.Size = Vector3.new(0.2, 2, 2)
 		ring.CFrame = CFrame.new(base + Vector3.new(0, 0.2, 0)) * CFrame.Angles(0, 0, math.pi / 2)
@@ -258,7 +326,7 @@ local function buy(e: Entry)
 			if cam and anchor and e.refs.lastCost then
 				local v, on = cam:WorldToViewportPoint(anchor.Position + e.gui.StudsOffsetWorldSpace)
 				if on then
-					Motion.floatText(Vector2.new(v.X, v.Y), "-" .. Format.coins(e.refs.lastCost), Theme.grad.bad.top)
+					Motion.floatText(Vector2.new(v.X, v.Y), "-" .. Format.coins(e.refs.lastCost), T7.accent.red.top)
 				end
 			end
 		else
@@ -266,7 +334,8 @@ local function buy(e: Entry)
 				-- can't afford: the board shakes and the price flashes red (Toasts.showCode plays denied)
 				Motion.shake(e.refs.card, { amplitude = 6, flash = false })
 				e.refs.flashingBad = os.clock() + 0.4
-				e.refs.cost.TextColor3 = Ui.rgb(Theme.grad.bad.top)
+				e.refs.chipState = nil
+				setChip(e.refs, "short")
 			end
 			Toasts.showCode(res.code)
 		end
@@ -277,7 +346,7 @@ end
 local function updateHighlight(e: Entry, on: boolean)
 	if on and not e.highlight then
 		local h = Ui.make("Highlight", {
-			Name = "GoalGlow", Adornee = e.model, FillColor = Ui.rgb(C.coin), OutlineColor = Ui.rgb(C.white),
+			Name = "GoalGlow", Adornee = e.model, FillColor = Paint.rgb(T7.accent.gold.base), OutlineColor = Paint.rgb(T7.colours.white),
 			FillTransparency = 0.6, OutlineTransparency = 0, DepthMode = Enum.HighlightDepthMode.Occluded,
 		}, e.model)
 		e.highlight = h
@@ -292,14 +361,14 @@ local function updateHighlight(e: Entry, on: boolean)
 			e.refs.bob = nil
 		end
 	end
-	e.refs.stroke.Color = Ui.rgb(if on then C.gold else C.ink)
+	e.refs.stroke.Color = Paint.rgb(if on then T7.accent.gold.base else T7.colours.ink)
 end
 
 local watching: { [Instance]: boolean } = {}
 
 local function build(inst: Instance, id: string, upgrade: any, cf: CFrame, size: Vector3)
 	local anchor = Ui.anchor(inst, cf.Position, "StandAnchor")
-	local gui, refs = buildGui(anchor, size.Y)
+	local gui, refs = buildGui(anchor, size.Y, id)
 	-- the prompt has its own anchor at chest height, with a reach that matches the server's nearest-part rule
 	local at, reach = Anchoring.promptSpec(cf.Position, size, Deps.World.StandBuyRadius)
 	local promptAnchor = Ui.anchor(inst, Vector3.new(at.x, at.y, at.z), "PromptAnchor")

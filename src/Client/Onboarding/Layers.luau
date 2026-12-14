@@ -19,7 +19,8 @@ local pointerRoot: Frame? = nil
 
 local function screen(name: string, order: number): ScreenGui
 	return Ui.make("ScreenGui", {
-		Name = name, ResetOnSpawn = false, IgnoreGuiInset = false, DisplayOrder = order,
+		-- the same insets as the HUD and Notify, so HUD rects (Targets.hud) line up and nothing reaches the top bar row
+		Name = name, ResetOnSpawn = false, IgnoreGuiInset = false, ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets, DisplayOrder = order,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 	}, Players.LocalPlayer:WaitForChild("PlayerGui"))
 end
