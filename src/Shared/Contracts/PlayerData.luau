@@ -49,6 +49,8 @@ local PlayerData = {}
 -- v3 (pass 4, 13 Dec): pet levels and stars on pen entries, copies, player level and XP, the stat tree, streak
 -- grace, milestones, rush and weekly quests, onboarding, unlock baseline, pods. Nothing is removed.
 -- v4 (14 Dec movement): settings.alwaysSprint and settings.autoRun (both off). Nothing is removed.
+-- Pass 9 (additive, filled by fillMissing on load; no version bump): spin { lastFreeDay, extra, total } for the
+-- daily wheel.
 -- Pass 9 retention boosts (14 Dec, docs/retention9.md R4, R6, R8) are additive with NO version bump: boosts.comebackUntil,
 -- bonuses { groupPodClaimed, favouriteAsked, friendsTipSeen, comebackAt } and codesRedeemed are filled by fillMissing on load and
 -- checked by normaliseBonuses.
@@ -157,6 +159,8 @@ export type Data = {
 	unlockSeen: { [string]: boolean }, -- Config.Unlocks id -> the unlock moment was shown
 	unlockBaseline: { stage: number, level: number, tames: number }, -- features open at or below this were open before pass 4: no unlock moment
 	pods: { shiny: number, goldChance: number }, -- pending special pods (streak day 7, weekly chest)
+	-- pass 9 (additive, no version bump)
+	spin: { lastFreeDay: number, extra: number, total: number }, -- the daily wheel: UTC day of the last free spin, banked extra spins, lifetime spins
 
 	-- pass 9 retention boosts (additive, filled by fillMissing on load; no version bump)
 	bonuses: { groupPodClaimed: boolean, favouriteAsked: boolean, friendsTipSeen: boolean, comebackAt: number }, -- group pod given once; the favourite prompt and the friends tip shown once; os.time() of the last welcome-back boost (0 = never)
@@ -270,6 +274,7 @@ function PlayerData.default(now: number): Data
 		unlockSeen = {},
 		unlockBaseline = { stage = 0, level = 0, tames = 0 },
 		pods = { shiny = 0, goldChance = 0 },
+		spin = { lastFreeDay = 0, extra = 0, total = 0 },
 		bonuses = { groupPodClaimed = false, favouriteAsked = false, friendsTipSeen = false, comebackAt = 0 },
 		codesRedeemed = {},
 		stamps = {},
@@ -665,6 +670,16 @@ local function normalise(data: any)
 	end
 	PlayerData.normaliseQuests(data)
 	PlayerData.normalisePass4(data)
+	-- pass 9: the wheel's counters are whole numbers in range (a corrupt save can neither bank endless spins nor
+	-- block the free one)
+	local sp = data.spin
+	if type(sp) ~= "table" then
+		sp = {}
+		data.spin = sp
+	end
+	sp.lastFreeDay = wholeNumber(sp.lastFreeDay, 0, 1e7) or 0
+	sp.extra = wholeNumber(sp.extra, 0, 1000) or 0
+	sp.total = wholeNumber(sp.total, 0, 1e9) or 0
 	PlayerData.normaliseSocial(data)
 	PlayerData.normaliseHatch(data)
 end
@@ -782,6 +797,7 @@ export type ClientState = {
 	unlockBaseline: { stage: number, level: number, tames: number },
 	pods: { shiny: number, goldChance: number },
 	lastOnlineAt: number, -- for the "while you were away" line
+	spin: { lastFreeDay: number, extra: number, total: number }, -- pass 9: the daily wheel
 	bonuses: { groupPodClaimed: boolean, favouriteAsked: boolean, friendsTipSeen: boolean, comebackAt: number }, -- pass 9 (codesRedeemed stays on the server)
 	stamps: { [string]: boolean }, -- pass 9: StageId -> Stage Stamp claimed
 	hatch: HatchState, -- pass 9 egg hatch: pods opened, intros seen, NEW pets
@@ -855,6 +871,7 @@ function PlayerData.toClientState(
 		unlockBaseline = table.clone(d.unlockBaseline),
 		pods = table.clone(d.pods),
 		lastOnlineAt = d.lastOnlineAt,
+		spin = table.clone(d.spin),
 		bonuses = table.clone(d.bonuses or { groupPodClaimed = false, favouriteAsked = false, friendsTipSeen = false, comebackAt = 0 }),
 		stamps = table.clone(d.stamps or {}),
 		hatch = PlayerData.hatchForClient(d.hatch),

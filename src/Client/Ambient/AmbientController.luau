@@ -27,6 +27,12 @@ local LightingCfg = require(Shared:WaitForChild("Config"):WaitForChild("Lighting
 -- ambience layers cap themselves the same way
 local FxKit = require(script.Parent.Parent:WaitForChild("Fx"):WaitForChild("FxKit")) :: any
 
+-- Reduced motion from either the saved setting or the UI's Motion toggle (FxKit.reduced reads both).
+local function reduced(): boolean
+	local ok, v = pcall(FxKit.reduced)
+	return if ok then v == true else FxSettings.reduced()
+end
+
 local function tier(): string
 	local ok, v = pcall(FxKit.form)
 	return if ok and type(v) == "string" then v else FxSettings.form()
@@ -39,6 +45,12 @@ local player = Players.LocalPlayer
 local rng = Random.new()
 local function rand(): number
 	return rng:NextNumber()
+end
+
+-- Reduced motion: strikes come half as often (fewer flashes) and no bolt is drawn.
+local function strikeGap(): number
+	local g = AmbientModel.nextStrike(rand)
+	return if reduced() then g * 2 else g
 end
 
 local box: Part
@@ -287,7 +299,7 @@ local function strike(camPos: Vector3)
 	strikeT0 = now
 	ensureCC()
 	local form, low = tier(), FxSettings.low()
-	if AmbientModel.allowBolt(form, low) then
+	if AmbientModel.allowBolt(form, low) and not reduced() then
 		local rig = ensureBolt()
 		local x1, y1, z1 = AmbientModel.boltPoint(camPos.X, camPos.Y, camPos.Z, rand)
 		rig.a.Position = Vector3.new(x1, y1, z1)
@@ -304,10 +316,10 @@ end
 local function stepLightning(now: number, camPos: Vector3)
 	if activeIsland == "Storm" and (weights.Storm or 0) > 0.5 then
 		if nextStrikeAt == 0 then
-			nextStrikeAt = now + AmbientModel.nextStrike(rand)
+			nextStrikeAt = now + strikeGap()
 		elseif now >= nextStrikeAt then
 			strike(camPos)
-			nextStrikeAt = now + AmbientModel.nextStrike(rand)
+			nextStrikeAt = now + strikeGap()
 		end
 	else
 		nextStrikeAt = 0
@@ -315,7 +327,7 @@ local function stepLightning(now: number, camPos: Vector3)
 	if strikeT0 >= 0 then
 		local t = now - strikeT0
 		local cc = ensureCC()
-		cc.Brightness = AmbientModel.lightningBrightness(t, FxSettings.reduced())
+		cc.Brightness = AmbientModel.lightningBrightness(t, reduced())
 		if t > AmbientModel.STRIKE_LENGTH then
 			cc.Brightness = 0
 			strikeT0 = -1

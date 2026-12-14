@@ -215,165 +215,206 @@ local function runCelebration(api: any, m: any, ref: TileRef, dots: { any }, day
 	end)
 end
 
+-- The daily gift tab (before pass 9, the whole panel).
+local function renderDaily(content: Instance, api: any, _args: any)
+	local state = api.state()
+	local m = PanelModels.daily(state, api.config.Economy.dailyGift, os.time(), state.incomePerSecond or 0)
+	local gap = api.gap or 8
+	local btnH = math.max(T7.pick(T7.component.button.height.large, api.form), api.minTouch)
+	local streakText = streakLines(state, api)
+	local ret = api.config.Retention
+	local streakN = state.daily and state.daily.streak or 0
+	local hasCard = ret ~= nil and streakCopy ~= nil and ret.streak ~= nil
+	-- the streak card needs at least 64 px; it grows into whatever the row of seven leaves (see below)
+	-- Spacing on drawn edges (owner's rule; QA round 8: Claim sat on the streak card). The list is 12 px between
+	-- what is drawn; the day row, the streak card's slot and the button row each reserve their own outline and
+	-- edge, and the budget below counts all of it so the three still fit without scrolling.
+	local listGap = Kit7.space("card")
+	local cardBleed, rowBleed = Kit7.bleed("card"), Kit7.bleed("row")
+	local DAYS_TOP = 8 -- room over the day tiles for their outline and the "Today" tag
+	local streakH = if hasCard then 64 + cardBleed.top + cardBleed.bottom + listGap else 0
+	local buttonRowH = btnH + T7.edge.button + rowBleed.top + rowBleed.bottom
+	-- one row of seven, sized so the row, the streak line and the button all show without scrolling
+	local roomH = api.contentH - buttonRowH - listGap - streakH - DAYS_TOP - T7.edge.button - 4 - 12
+	local tiles, rowH = Kit7.dailyPrizeRow(api.contentW - 6, roomH, PanelModels.DAILY7_GAP)
+	local canvas = Ui.make("Frame", { Name = "Days", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, DAYS_TOP + rowH + T7.edge.button + 4), LayoutOrder = 1, ClipsDescendants = false }, content)
+	Ui.make("UIPadding", { PaddingTop = UDim.new(0, DAYS_TOP), PaddingLeft = UDim.new(0, 3) }, canvas)
+	local items: { GuiObject } = {}
+
+	-- the streak chip lives in the header plate (api.headerRight), not in the body
+	local streak = state.daily and state.daily.streak or 0
+	if api.headerRight and streak > 0 and not api.headerRight:FindFirstChild("StreakChip") then
+		local chipHolder = Ui.chip({
+			Name = "StreakChip", text = Copy.render(Copy.panels.dailyStreakChip, { n = streak }), variant = "paper", icon = "streak",
+			width = 132, height = T7.pick(T7.component.chip.height, api.form),
+		}, api.headerRight)
+		chipHolder.Name = "StreakChip"
+	end
+
+	local todayRef: TileRef? = nil
+	local claim: () -> ()
+	local claimButton: any = nil
+	local swapToWaiting: (() -> ())? = nil
+	for i, t in tiles do
+		local d = m.days[i]
+		if d then
+			local ref = buildTile(canvas, api, d, t, if d.status == "today" and m.claimable then function()
+				claim()
+			end else nil)
+			table.insert(items, ref.holder)
+			if d.status == "today" then
+				todayRef = ref
+			end
+		end
+	end
+	Kit.enter(items, api)
+
+	if hasCard then
+		-- N19: a streak card in the room the row leaves, instead of one thin line over an empty third of the panel
+		local cur, nxt, ratio = PanelModels.dailyStreak(streakN, ret.streak.tiers)
+		local cardH = PanelModels.dailyStreakCardH(api.contentH, DAYS_TOP + rowH + T7.edge.button + 4, buttonRowH, listGap)
+		local card = Kit.card(content, cardH, "card", 2)
+		local iconSize = math.min(48, cardH - 20)
+		local ic = Ui.icon("streak", iconSize, nil, card)
+		ic.AnchorPoint = Vector2.new(0, 0.5)
+		ic.Position = UDim2.new(0, 12, 0.5, 0)
+		ic.ZIndex = 6
+		local x = 12 + iconSize + 12
+		local tw = api.contentW - x - 14
+		local title = if streakN > 0 then Copy.render(streakCopy.line, { n = streakN }) else Copy.panels.dailyStreakStart
+		Kit.fit(card, title, Kit.type("heading"), T7.colours.ink, Enum.TextXAlignment.Left, UDim2.fromOffset(tw, 24), UDim2.fromOffset(x, 6)).ZIndex = 6
+		local line = if nxt then Copy.render(streakCopy.next, { days = nxt.days, coins = Format.percent(nxt.coins), hours = nxt.offlineCapHours })
+			elseif cur then Copy.render(streakCopy.top, { coins = Format.percent(cur.coins), hours = cur.offlineCapHours }) else ""
+		Kit.fit(card, line, Kit.type("label"), T7.accent.gold.onLight, Enum.TextXAlignment.Left, UDim2.fromOffset(tw, 18), UDim2.fromOffset(x, 30)).ZIndex = 6
+		-- pips toward the next bonus (polish 8, Daily 4): filled ones in gold, the rest empty wells. On a short
+		-- card they sit at the right of the title line instead of on a row of their own.
+		local total, filled = PanelModels.streakPips(streakN, cur, nxt)
+		if total > 0 then
+			local pip, pgap = 16, 6
+			local rowW = total * pip + (total - 1) * pgap
+			local own = cardH >= 84
+			local px = if own then x else api.contentW - 14 - rowW
+			local py = if own then cardH - pip - 14 else 10
+			for i = 1, total do
+				local dot = Ui.make("Frame", {
+					Name = "Pip" .. i, Size = UDim2.fromOffset(pip, pip), Position = UDim2.fromOffset(px + (i - 1) * (pip + pgap), py),
+					BackgroundColor3 = Ui.rgb(if i <= filled then T7.accent.gold.base else T7.colours.paperWell), BorderSizePixel = 0, ZIndex = 6,
+				}, card)
+				Ui.pill(dot)
+				Ui.stroke(dot, T7.outline.thin, T7.colours.ink)
+			end
+		end
+		local _ = ratio
+		local _ = streakText
+	end
+
+	local btnRow = Kit.row(content, btnH + T7.edge.button, 3)
+	local today = m.days[m.day]
+	local label: string
+	if m.claimable then
+		label = Copy.render(Copy.panels.dailyClaimDay, { day = m.day })
+	else
+		label = Copy.render(Copy.panels.dailyNext, { time = Format.clock(PanelModels.dailyCountdown(os.time())) })
+	end
+	claim = function()
+		if celebrating or not m.claimable then
+			return
+		end
+		local res = api.net.invoke("ClaimDailyGift")
+		if not res.ok then
+			api.toasts.showCode(res.code)
+			return
+		end
+		api.toasts.show("DailyGiftClaimed")
+		-- N19: the button kept "Claim day 1" for about 2 s (the panel re-renders after the celebration). It
+		-- turns into the grey countdown the moment the server says yes.
+		m.claimable = false
+		if claimButton and claimButton.Parent then
+			local holder = Kit.holder(claimButton)
+			Motion.cancelAll(holder)
+			holder:Destroy()
+			claimButton = nil
+			if swapToWaiting then
+				swapToWaiting()
+			end
+		end
+		if todayRef then
+			runCelebration(api, m, todayRef, {}, today)
+		end
+	end
+	local bw = math.min(320, api.contentW)
+	local function showWaiting()
+		-- Polish 8 (A4, Daily 3): the timer is the `waiting` state (paper face, the clock, ink), never a grey slab
+		local wait = Ui.stateButton(btnRow, {
+			state = "waiting", Name = "NextGift", width = math.min(280, api.contentW), height = btnH + T7.edge.button, size = "large",
+			text = Copy.render(Copy.panels.dailyNext, { time = Format.clock(PanelModels.dailyCountdown(os.time())) }),
+			AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0),
+		})
+		-- countdown to the next UTC day, once a second; at zero the panel re-reads state and offers the next gift
+		task.spawn(function()
+			while wait.holder.Parent do
+				local left = PanelModels.dailyCountdown(os.time())
+				wait.setText(Copy.render(Copy.panels.dailyNext, { time = Format.clock(left) }))
+				if left >= 86399 then
+					api.refresh()
+					return
+				end
+				task.wait(1)
+			end
+		end)
+	end
+	swapToWaiting = showWaiting
+	if m.claimable then
+		-- the one primary action of the screen: green Claim (it carries the idle shine, Kit.action)
+		claimButton = Kit.action(btnRow, api, label, true, claim, { variant = "green", width = bw, height = btnH, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), breathe = true, size = Kit.type("button") })
+	else
+		showWaiting()
+	end
+end
+
+-- Pass 9 (design review docs/retention9.md 3.2, "the one Gift HUD entry"): Retention's gift tabs (the daily spin and
+-- the playtime gifts, Client/Retention/GiftsPanel) follow the daily gift's own tab. Loaded on first use: Retention
+-- requires the HUD, which loads this panel.
+local gifts: any = nil
+local giftsTried = false
+local function giftTabs(): any
+	if not giftsTried then
+		giftsTried = true
+		local client = script.Parent.Parent.Parent -- Daily -> Panels -> UI -> Client
+		local ret = client:FindFirstChild("Retention")
+		local mod = ret and ret:FindFirstChild("GiftsPanel")
+		if mod then
+			local ok, g = pcall(require, mod)
+			if ok and type(g) == "table" then
+				gifts = g
+			end
+		end
+	end
+	return gifts
+end
+local DAILY_TAB = { label = Copy.panels.dailyTab, icon = "daily" }
+
+
 return {
 	title = Copy.panels.dailyTitle,
 	feature = "daily",
 	accent = "red",
 	icon = "daily",
-	watch = { "daily", "boosts" },
-	render = function(content: Instance, api: any, _args: any)
-		local state = api.state()
-		local m = PanelModels.daily(state, api.config.Economy.dailyGift, os.time(), state.incomePerSecond or 0)
-		local gap = api.gap or 8
-		local btnH = math.max(T7.pick(T7.component.button.height.large, api.form), api.minTouch)
-		local streakText = streakLines(state, api)
-		local ret = api.config.Retention
-		local streakN = state.daily and state.daily.streak or 0
-		local hasCard = ret ~= nil and streakCopy ~= nil and ret.streak ~= nil
-		-- the streak card needs at least 64 px; it grows into whatever the row of seven leaves (see below)
-		-- Spacing on drawn edges (owner's rule; QA round 8: Claim sat on the streak card). The list is 12 px between
-		-- what is drawn; the day row, the streak card's slot and the button row each reserve their own outline and
-		-- edge, and the budget below counts all of it so the three still fit without scrolling.
-		local listGap = Kit7.space("card")
-		local cardBleed, rowBleed = Kit7.bleed("card"), Kit7.bleed("row")
-		local DAYS_TOP = 8 -- room over the day tiles for their outline and the "Today" tag
-		local streakH = if hasCard then 64 + cardBleed.top + cardBleed.bottom + listGap else 0
-		local buttonRowH = btnH + T7.edge.button + rowBleed.top + rowBleed.bottom
-		-- one row of seven, sized so the row, the streak line and the button all show without scrolling
-		local roomH = api.contentH - buttonRowH - listGap - streakH - DAYS_TOP - T7.edge.button - 4 - 12
-		local tiles, rowH = Kit7.dailyPrizeRow(api.contentW - 6, roomH, PanelModels.DAILY7_GAP)
-		local canvas = Ui.make("Frame", { Name = "Days", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, DAYS_TOP + rowH + T7.edge.button + 4), LayoutOrder = 1, ClipsDescendants = false }, content)
-		Ui.make("UIPadding", { PaddingTop = UDim.new(0, DAYS_TOP), PaddingLeft = UDim.new(0, 3) }, canvas)
-		local items: { GuiObject } = {}
-
-		-- the streak chip lives in the header plate (api.headerRight), not in the body
-		local streak = state.daily and state.daily.streak or 0
-		if api.headerRight and streak > 0 and not api.headerRight:FindFirstChild("StreakChip") then
-			local chipHolder = Ui.chip({
-				Name = "StreakChip", text = Copy.render(Copy.panels.dailyStreakChip, { n = streak }), variant = "paper", icon = "streak",
-				width = 132, height = T7.pick(T7.component.chip.height, api.form),
-			}, api.headerRight)
-			chipHolder.Name = "StreakChip"
+	watch = { "daily", "boosts", "spin" },
+	tabs = function(_api: any): { any }
+		local g = giftTabs()
+		if not g then
+			return { DAILY_TAB }
 		end
-
-		local todayRef: TileRef? = nil
-		local claim: () -> ()
-		local claimButton: any = nil
-		local swapToWaiting: (() -> ())? = nil
-		for i, t in tiles do
-			local d = m.days[i]
-			if d then
-				local ref = buildTile(canvas, api, d, t, if d.status == "today" and m.claimable then function()
-					claim()
-				end else nil)
-				table.insert(items, ref.holder)
-				if d.status == "today" then
-					todayRef = ref
-				end
-			end
+		return { DAILY_TAB, g.tabs[1], g.tabs[2] }
+	end,
+	render = function(content: Instance, api: any, args: any)
+		local g = giftTabs()
+		local tab = api.tab or 1
+		if g and tab > 1 then
+			g.renderTab(tab - 1, content, api)
+			return
 		end
-		Kit.enter(items, api)
-
-		if hasCard then
-			-- N19: a streak card in the room the row leaves, instead of one thin line over an empty third of the panel
-			local cur, nxt, ratio = PanelModels.dailyStreak(streakN, ret.streak.tiers)
-			local cardH = PanelModels.dailyStreakCardH(api.contentH, DAYS_TOP + rowH + T7.edge.button + 4, buttonRowH, listGap)
-			local card = Kit.card(content, cardH, "card", 2)
-			local iconSize = math.min(48, cardH - 20)
-			local ic = Ui.icon("streak", iconSize, nil, card)
-			ic.AnchorPoint = Vector2.new(0, 0.5)
-			ic.Position = UDim2.new(0, 12, 0.5, 0)
-			ic.ZIndex = 6
-			local x = 12 + iconSize + 12
-			local tw = api.contentW - x - 14
-			local title = if streakN > 0 then Copy.render(streakCopy.line, { n = streakN }) else Copy.panels.dailyStreakStart
-			Kit.fit(card, title, Kit.type("heading"), T7.colours.ink, Enum.TextXAlignment.Left, UDim2.fromOffset(tw, 24), UDim2.fromOffset(x, 6)).ZIndex = 6
-			local line = if nxt then Copy.render(streakCopy.next, { days = nxt.days, coins = Format.percent(nxt.coins), hours = nxt.offlineCapHours })
-				elseif cur then Copy.render(streakCopy.top, { coins = Format.percent(cur.coins), hours = cur.offlineCapHours }) else ""
-			Kit.fit(card, line, Kit.type("label"), T7.accent.gold.onLight, Enum.TextXAlignment.Left, UDim2.fromOffset(tw, 18), UDim2.fromOffset(x, 30)).ZIndex = 6
-			-- pips toward the next bonus (polish 8, Daily 4): filled ones in gold, the rest empty wells. On a short
-			-- card they sit at the right of the title line instead of on a row of their own.
-			local total, filled = PanelModels.streakPips(streakN, cur, nxt)
-			if total > 0 then
-				local pip, pgap = 16, 6
-				local rowW = total * pip + (total - 1) * pgap
-				local own = cardH >= 84
-				local px = if own then x else api.contentW - 14 - rowW
-				local py = if own then cardH - pip - 14 else 10
-				for i = 1, total do
-					local dot = Ui.make("Frame", {
-						Name = "Pip" .. i, Size = UDim2.fromOffset(pip, pip), Position = UDim2.fromOffset(px + (i - 1) * (pip + pgap), py),
-						BackgroundColor3 = Ui.rgb(if i <= filled then T7.accent.gold.base else T7.colours.paperWell), BorderSizePixel = 0, ZIndex = 6,
-					}, card)
-					Ui.pill(dot)
-					Ui.stroke(dot, T7.outline.thin, T7.colours.ink)
-				end
-			end
-			local _ = ratio
-			local _ = streakText
-		end
-
-		local btnRow = Kit.row(content, btnH + T7.edge.button, 3)
-		local today = m.days[m.day]
-		local label: string
-		if m.claimable then
-			label = Copy.render(Copy.panels.dailyClaimDay, { day = m.day })
-		else
-			label = Copy.render(Copy.panels.dailyNext, { time = Format.clock(PanelModels.dailyCountdown(os.time())) })
-		end
-		claim = function()
-			if celebrating or not m.claimable then
-				return
-			end
-			local res = api.net.invoke("ClaimDailyGift")
-			if not res.ok then
-				api.toasts.showCode(res.code)
-				return
-			end
-			api.toasts.show("DailyGiftClaimed")
-			-- N19: the button kept "Claim day 1" for about 2 s (the panel re-renders after the celebration). It
-			-- turns into the grey countdown the moment the server says yes.
-			m.claimable = false
-			if claimButton and claimButton.Parent then
-				local holder = Kit.holder(claimButton)
-				Motion.cancelAll(holder)
-				holder:Destroy()
-				claimButton = nil
-				if swapToWaiting then
-					swapToWaiting()
-				end
-			end
-			if todayRef then
-				runCelebration(api, m, todayRef, {}, today)
-			end
-		end
-		local bw = math.min(320, api.contentW)
-		local function showWaiting()
-			-- Polish 8 (A4, Daily 3): the timer is the `waiting` state (paper face, the clock, ink), never a grey slab
-			local wait = Ui.stateButton(btnRow, {
-				state = "waiting", Name = "NextGift", width = math.min(280, api.contentW), height = btnH + T7.edge.button, size = "large",
-				text = Copy.render(Copy.panels.dailyNext, { time = Format.clock(PanelModels.dailyCountdown(os.time())) }),
-				AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0),
-			})
-			-- countdown to the next UTC day, once a second; at zero the panel re-reads state and offers the next gift
-			task.spawn(function()
-				while wait.holder.Parent do
-					local left = PanelModels.dailyCountdown(os.time())
-					wait.setText(Copy.render(Copy.panels.dailyNext, { time = Format.clock(left) }))
-					if left >= 86399 then
-						api.refresh()
-						return
-					end
-					task.wait(1)
-				end
-			end)
-		end
-		swapToWaiting = showWaiting
-		if m.claimable then
-			-- the one primary action of the screen: green Claim (it carries the idle shine, Kit.action)
-			claimButton = Kit.action(btnRow, api, label, true, claim, { variant = "green", width = bw, height = btnH, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), breathe = true, size = Kit.type("button") })
-		else
-			showWaiting()
-		end
+		renderDaily(content, api, args)
 	end,
 }

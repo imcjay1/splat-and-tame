@@ -552,6 +552,30 @@ local Remotes: { [string]: RemoteSpec } = {
 		owner = "Retention",
 		notes = "A rush quest is on offer until offerEndsAt (os.time()). RushQuest('Accept') starts it; progress then arrives in StatePatch (rush).",
 	},
+	---------------------------------------------------------------- pass 9 session retention (Retention)
+	SpinWheel = {
+		kind = "Function",
+		dir = "C2S",
+		args = {},
+		limit = { perSecond = 1, burst = 2 },
+		owner = "Retention",
+		returns = "{ segment: integer, segmentId: string, kind: string, coins: number?, luckMinutes: number?, points: integer?, pod: string?, spin: table }",
+		notes = "One spin of the daily wheel: today's free spin first, then a banked extra. The server rolls (Config.Sessions.spin weights) and pays; the client turns the wheel to `segment`. Codes: NoSpins.",
+	},
+	GiftsState = {
+		kind = "Event",
+		dir = "S2C",
+		args = { { name = "startedAt", type = "number" }, { name = "claimed", type = "table" }, { name = "granted", type = "table" } },
+		owner = "Retention",
+		notes = "On join and whenever a playtime gift comes due: the session start (workspace:GetServerTimeNow() seconds), the gift ids already paid, and what was just paid ({ id, coins?, luckMinutes?, points?, pod?, spins? }, empty on join). Gifts pay themselves (design review 3.2); the client only shows them.",
+	},
+	ServerEvent = {
+		kind = "Event",
+		dir = "S2C",
+		args = { { name = "id", type = "string" }, { name = "endsAt", type = "number" }, { name = "nextId", type = "string" }, { name = "nextAt", type = "number" }, { name = "source", type = "string" } },
+		owner = "Retention",
+		notes = "The server event now (id \"\" = none, endsAt os.time()), the next one this server will run, global or its own pre-rolled mini event (nextAt os.time()), and the source of the current one (Global | Mini | None). On join, at every change, and once a minute. The Golden Flock keeps its own FlockState.",
+	},
 	AchievementDone = {
 		kind = "Event",
 		dir = "S2C",
