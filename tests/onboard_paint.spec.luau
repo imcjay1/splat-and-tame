@@ -157,6 +157,28 @@ t.test("the tip bubble keeps clear of every HUD button (QA ui7b N7), read at run
 	t.ok(not L.overlap(co.rect, skills), "not over its own button")
 end)
 
+t.test("a pointing bubble never lies on another rail tile (QA ui7c B1)", function()
+	-- the PC rail: 2 x 3 tiles of 68 at the left, under the quest tracker
+	local tiles = {}
+	for row = 0, 2 do
+		for col = 0, 1 do
+			table.insert(tiles, { x = 16 + col * 76, y = 300 + row * 76, w = 68, h = 68 })
+		end
+	end
+	for _, target in tiles do
+		local co = L.callout(PC, target, 300, 56, T.keepOut, 1, tiles)
+		for _, other in tiles do
+			t.ok(not L.overlap(co.rect, other), "bubble clear of every tile")
+		end
+	end
+end)
+
+t.test("the gate prompt hangs about 4 studs above the barrier base (QA ui7c B2)", function()
+	t.eq(L.promptLift(20), 4 - 10, "20-stud barrier: 6 studs below its centre")
+	t.eq(L.promptLift(6), 0, "a short barrier: its centre")
+	t.ok(L.promptLift(20) + 10 <= 5, "below eye height at the gate")
+end)
+
 t.test("unlock and coach copy", function()
 	t.eq(OCopy.showMe, "Show me")
 	t.eq(OCopy.unlockButton, "Got it")

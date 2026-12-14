@@ -88,7 +88,8 @@ function PromptUi.style(prompt: ProximityPrompt)
 		local h = math.max(T.touch.comfortable + 20, Ui.minTouch() + 20)
 		local g = Ui.make("BillboardGui", {
 			Name = "SplatPrompt", Adornee = prompt.Parent, Size = UDim2.fromOffset(if icon then 300 else 270, h + 18),
-			StudsOffset = Vector3.new(0, 2.5, 0), AlwaysOnTop = true, LightInfluence = 0, ResetOnSpawn = false, Active = true,
+			-- a prompt on an Attachment (the gate's low anchor) sits right on it; on a part, just above it
+			StudsOffset = Vector3.new(0, if prompt.Parent and prompt.Parent:IsA("Attachment") then 0 else 2.5, 0), AlwaysOnTop = true, LightInfluence = 0, ResetOnSpawn = false, Active = true,
 		}, pg)
 		gui = g
 		local block = Paint.block(g, {

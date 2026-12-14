@@ -363,6 +363,10 @@ Net.onEvent("Notify", function(key: string, params: any)
 		return
 	end
 	if action.kind == "toast" then
+		-- QA ui7c M4: a gate card that just opened already showed its pet slot tile; no second announcement
+		if (action.key == "PetSlotGained" or action.key == "PetSlotGainedOne") and StageBanner.anyRecentGate(12) then
+			return
+		end
 		Toasts.show(action.key :: string, action.params)
 	elseif action.kind == "panel" then
 		-- through the popup queue: it waits for a cinematic or an open panel instead of landing on top of it
