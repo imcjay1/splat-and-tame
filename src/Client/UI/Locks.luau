@@ -123,6 +123,80 @@ local function removeOverlay(b: Bound, celebrate: boolean)
 	end
 end
 
+-- Pass 7 locked bubble (mock ui7_mock_locked_*): a white card beside the tapped button with the feature's name, the
+-- requirement and a bar toward it. One at a time; it goes after a few seconds or on the next tap anywhere. Returns
+-- false when the button is not on screen (the caller toasts instead).
+local bubble: GuiObject? = nil
+local function showBubble(featureId: string, b: Bound): boolean
+	local button = b.button
+	local sg = button:FindFirstAncestorOfClass("ScreenGui")
+	if not sg or button.AbsoluteSize.X < 4 then
+		return false
+	end
+	if bubble then
+		bubble:Destroy()
+		bubble = nil
+	end
+	local Theme7 = require(script.Parent.Theme7) :: any
+	local scale = Ui.scale()
+	local w, h = math.floor(300 * scale), math.floor(92 * scale)
+	local pos, size = button.AbsolutePosition, button.AbsoluteSize
+	local gs = sg.AbsoluteSize
+	-- right of the button when there is room, else left of it; vertically centred on it and kept on screen
+	local x = pos.X + size.X + 10 * scale
+	if x + w > gs.X - 8 then
+		x = pos.X - w - 10 * scale
+	end
+	local y = math.clamp(pos.Y + size.Y / 2 - h / 2, 8, math.max(8, gs.Y - h - 8))
+	local holder, face = Ui.surface({
+		Name = "LockBubble", Size = UDim2.fromOffset(w, h), Position = UDim2.fromOffset(x, y), radius = Theme7.radius.card,
+		elevation = 2, fill = "card", stroke = Theme7.outline.normal, ZIndex = 40,
+	}, sg)
+	bubble = holder
+	local pad = math.floor(10 * scale)
+	local ic = Ui.icon("lock", math.floor(40 * scale), nil, face)
+	ic.Position = UDim2.fromOffset(pad, pad)
+	ic.ZIndex = 41
+	local tx = pad * 2 + math.floor(40 * scale)
+	local name = b.opts.name or names[featureId] or featureId
+	Ui.text({ Name = "Title", text = name, type = "heading", ink = true, align = Enum.TextXAlignment.Left, size = math.floor(20 * scale),
+		Size = UDim2.new(1, -tx - pad, 0, math.floor(24 * scale)), Position = UDim2.fromOffset(tx, pad - 2), fit = true, ZIndex = 41 }, face)
+	Ui.text({ Name = "Need", text = Locks.text(featureId), type = "label", ink = "soft", align = Enum.TextXAlignment.Left, size = math.floor(15 * scale),
+		Size = UDim2.new(1, -tx - pad, 0, math.floor(20 * scale)), Position = UDim2.fromOffset(tx, pad + math.floor(22 * scale)), fit = true, ZIndex = 41 }, face)
+	-- progress toward the requirement, when it is a count
+	local _, req = current(featureId)
+	local s = ClientState.get()
+	local have = {
+		level = if s then (s.level or 1) else 1,
+		tames = if s and s.stats then (s.stats.tames or 0) else 0,
+		rebirths = if s then (s.rebirths or 0) else 0,
+		stage = if s then (s.highestStage or 1) else 1,
+	}
+	local cur, need = LockModel.progress(req, have, function(id: string): number?
+		local st = Deps.stages.byId[id]
+		return if st then st.order else nil
+	end)
+	if cur and need then
+		local bar = Ui.progress(face, { height = math.floor(20 * scale), variant = "violet", stripes = true, ratio = cur / need })
+		bar.frame.Position = UDim2.new(0, pad, 1, -pad - math.floor(20 * scale))
+		bar.frame.Size = UDim2.new(1, -pad * 2, 0, math.floor(20 * scale))
+		bar.frame.ZIndex = 41
+		Ui.text({ Name = "Count", text = tostring(cur) .. " / " .. tostring(need), type = "label", ink = true, size = math.floor(13 * scale),
+			Size = UDim2.fromScale(1, 1), ZIndex = 43 }, bar.frame)
+	end
+	holder.Active = false
+	Motion.popIn(holder, { spring = "bouncy" })
+	task.delay(3.2, function()
+		if bubble == holder then
+			bubble = nil
+			Motion.tween(holder, 0.18, "exit", { Size = UDim2.fromOffset(w * 0.9, h * 0.9) }):onDone(function()
+				holder:Destroy()
+			end)
+		end
+	end)
+	return true
+end
+
 local function onLockedTap(featureId: string, b: Bound)
 	local verdict = LockModel.tap(model, featureId, os.clock())
 	if b.icon then
@@ -130,7 +204,7 @@ local function onLockedTap(featureId: string, b: Bound)
 	end
 	Motion.squash(b.button, 0.05)
 	Audio.play("denied", 0.5)
-	if verdict.toast then
+	if not showBubble(featureId, b) and verdict.toast then
 		Toasts.showText("Lock:" .. featureId, Locks.text(featureId), "info", 2.4)
 	end
 	if b.opts.onLockedTap then

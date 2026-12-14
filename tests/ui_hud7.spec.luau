@@ -115,4 +115,22 @@ t.test("hud7: grid cells fill row first", function()
 	t.eq(r, 2)
 end)
 
+t.test("locked bubble progress: have / need per kind, never full while locked", function()
+	local LM = require("../src/Client/UI/LockModel")
+	local have = { level = 2, tames = 7, rebirths = 0, stage = 5 }
+	local h, n = LM.progress({ kind = "Level", value = 3 }, have)
+	t.eq(h, 2)
+	t.eq(n, 3)
+	h, n = LM.progress({ kind = "Tames", value = "5" }, have)
+	t.eq(h, 4) -- capped under the need while the lock is on
+	t.eq(n, 5)
+	h, n = LM.progress({ kind = "Stage", value = "Meadow_08" }, have, function(id: string): number?
+		return if id == "Meadow_08" then 8 else nil
+	end)
+	t.eq(h, 5)
+	t.eq(n, 8)
+	t.eq(LM.progress({ kind = "Text", label = "x" }, have), nil)
+	t.eq(LM.progress(nil, have), nil)
+end)
+
 return t.finish()
