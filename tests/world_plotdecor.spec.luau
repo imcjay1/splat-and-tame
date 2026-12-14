@@ -146,6 +146,14 @@ t.test("hub layout: every plot has decor tiers 0..3, the reserved spots near the
 		end
 	end
 	t.eq(mounts, 3)
+	-- the mounts also carry the Social hub boards (tag Leaderboard, Board = a Config.Achievements board id)
+	local boardsSeen = {}
+	for _, mk in hub.functional.markers do
+		if mk.attributes and mk.attributes.Board then
+			boardsSeen[mk.attributes.Board] = table.find(mk.tags, World.Tags.Leaderboard) ~= nil
+		end
+	end
+	t.ok(boardsSeen.TopIncome and boardsSeen.TotalTames and boardsSeen.Rebirths, "TopIncome, TotalTames, Rebirths mounts")
 end)
 
 t.test("contracts: tags, plot attributes and the analytics event exist", function()
@@ -153,6 +161,19 @@ t.test("contracts: tags, plot attributes and the analytics event exist", functio
 	t.eq(World.Tags.PlotNestSpot, "PlotNestSpot")
 	t.eq(World.Tags.PlotShowcaseSpot, "PlotShowcaseSpot")
 	t.eq(World.PlotAttributes.DecorTier, "PlotDecorTier")
+	t.eq(World.Tags.GroupBoard, "GroupBoard")
+	t.ok(Analytics.Custom.GroupBoardUsed ~= nil and Analytics.Custom.GroupBoardUsed.clientReported == true)
+	local v, f = Analytics.parseClientValue("GroupBoardUsed", "0")
+	t.eq(v, 0)
+	t.ok(f ~= nil)
+	local hub = serde.decode("json", fs.readFile("assets/world/layouts/Hub/hub.json"))
+	local found = false
+	for _, it in hub.functional.interactables do
+		if it.name == "GroupBoard" then
+			found = table.find(it.tags, World.Tags.GroupBoard) ~= nil
+		end
+	end
+	t.ok(found, "the hub layout has the GroupBoard interactable")
 	t.ok(Analytics.Custom.PlotDecorTier ~= nil)
 	t.eq(Analytics.Custom.PlotDecorTier.clientReported, false)
 end)

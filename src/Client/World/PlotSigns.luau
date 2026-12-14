@@ -5,6 +5,8 @@
 --     "Free Plot" on an empty plot; it scales with distance and hides beyond SIGN_RANGE;
 --   * a gentle stream of coins rising off the pen floor, more with more income (HubSignLogic.coinRate), halved on
 --     low effects and off for reduced motion;
+--   * on other players' pens, a coin pop every TICK_SECONDS through the shared Fx.play("incomeTick") (your own pen
+--     already pops coins through Pen/PenFx, so it is skipped there and nothing doubles);
 --   * a short "Plot upgraded!" line and a sparkle when your own plot's decoration tier goes up (the first-time cue
 --     for the tiers; it fades by itself).
 
@@ -53,6 +55,8 @@ local Format = optional({ "UI", "Format" })
 local Assets = optional({ "UI", "Assets" })
 local FxSettings = optional({ "Blaster", "FxSettings" })
 local FxAssets = optional({ "Blaster", "FxAssets" })
+local Fx = optional({ "Fx", "Fx" })
+local TICK_SECONDS = 4 -- a visitor's coin pop over each earning pen (Fx incomeTick also spaces them by its minGap)
 
 local function rateText(n: number): string
 	if Format and type(Format.rate) == "function" then
@@ -281,13 +285,26 @@ function PlotSigns.start()
 		for _, p in folder:GetChildren() do
 			watch(p)
 		end
-		-- the "Plot upgraded!" line clears on a timer, not on an attribute change
+		-- the "Plot upgraded!" line clears on a timer, not on an attribute change; coin pops over other players' pens
+		local since = 0
 		while true do
 			task.wait(1)
+			since += 1
+			local tick = since >= TICK_SECONDS
+			if tick then
+				since = 0
+			end
 			for _, s in signs do
 				if s.flashUntil > 0 and os.clock() >= s.flashUntil then
 					s.flashUntil = 0
 					update(s)
+				end
+				if tick and Fx and type(Fx.play) == "function" and not reduced() then
+					local uid = s.plot:GetAttribute(A_OWNER)
+					local inc = s.plot:GetAttribute(A_INCOME)
+					if type(uid) == "number" and uid ~= 0 and uid ~= player.UserId and type(inc) == "number" and inc > 0 then
+						Fx.play("incomeTick", { pos = s.anchor.Position + Vector3.new(0, 3, 0), coins = math.floor(inc * TICK_SECONDS) })
+					end
 				end
 			end
 		end

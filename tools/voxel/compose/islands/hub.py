@@ -405,7 +405,10 @@ class Hub:
         out = []
         for k, name, role, x, z, yaw, tag, prompt in (
                 ("H_SkillShrine_A", "SkillShrine", "skillShrine", 24, 36, 0, "SkillShrine", [12, 10, 12]),
-                ("H_FusionForge_A", "FusionForge", "fusionForge", 50, 54, 0, "FusionForge", [12, 8, 10])):
+                ("H_FusionForge_A", "FusionForge", "fusionForge", 50, 54, 0, "FusionForge", [12, 8, 10]),
+                # (hub9) the Kaizen Games group board (R4 group perk) at the east end of the south terrace's board row,
+                # facing the plaza; src/Client/World/GroupBoard adds its ProximityPrompt (PromptKind "GroupBoard")
+                ("H_GroupBoard_A", "GroupBoard", "groupBoard", 37, 58, 0, "GroupBoard", [10, 8, 8])):
             y = PY if name == "SkillShrine" else TERRACE      # shrine on the plaza, forge on the lawn terrace by the pens
             pc = self.add(k, x, y, z, yaw, cls="L", role=role)
             self.box_for(pc, 0.85, name)

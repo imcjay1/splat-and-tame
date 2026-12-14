@@ -3015,6 +3015,18 @@
    "role": "fusionForge"
   },
   {
+   "kit": "H_GroupBoard_A",
+   "p": [
+    37.0,
+    3.0,
+    58.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "L",
+   "role": "groupBoard"
+  },
+  {
    "kit": "T_Path_Straight_B",
    "p": [
     48.0,
@@ -6315,6 +6327,20 @@
   {
    "tag": "prop",
    "c": [
+    37.0,
+    10.0,
+    58.0
+   ],
+   "s": [
+    10.2,
+    14.0,
+    1.7
+   ],
+   "note": "GroupBoard"
+  },
+  {
+   "tag": "prop",
+   "c": [
     -88.0,
     5.5,
     -125.0
@@ -8692,6 +8718,25 @@
     ],
     "tags": [
      "FusionForge"
+    ],
+    "attributes": {}
+   },
+   {
+    "name": "GroupBoard",
+    "role": "groupBoard",
+    "p": [
+     37.0,
+     3.0,
+     58.0
+    ],
+    "yaw": 0,
+    "promptSize": [
+     10,
+     8,
+     8
+    ],
+    "tags": [
+     "GroupBoard"
     ],
     "attributes": {}
    }

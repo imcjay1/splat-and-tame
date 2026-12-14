@@ -21,4 +21,11 @@ return {
 	penRate = "+{rate} / sec",
 	penFree = "Free Plot",
 	plotUpgraded = "Plot upgraded!",
+	-- pass 9 hub: the Kaizen Games group board in the plaza ({luck} = Config.Boosts.group.luck as a whole percent)
+	groupBoardTitle = "Join Kaizen Games",
+	groupBoardBody = "+{luck}% luck for ever and a free Prism Pod",
+	groupBoardMember = "Thanks for joining! +{luck}% luck",
+	groupBoardSoon = "Group perks are coming soon",
+	groupBoardAction = "Join",
+	groupBoardObject = "Kaizen Games",
 }

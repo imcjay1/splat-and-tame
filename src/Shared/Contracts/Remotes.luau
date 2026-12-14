@@ -236,7 +236,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		args = { { name = "name", type = "string" }, { name = "value", type = "string?" } },
 		limit = { perSecond = 2, burst = 5 },
 		owner = "Analytics",
-		notes = "UI-only analytics (OfferShown, OfferClicked, CinematicShown, CinematicSkipped, IndexOpened, ShopOpened, UiSizeChanged; pass 9: StampBookOpened, PityMeterSeen). Server whitelists names flagged clientReported in Analytics.Custom. value format: '<number>|<field1>|<field2>|<field3>' = the event's numeric value then its fields in Analytics.Custom order, e.g. '7.0|Mythic' or '9.5|DoubleCoins|PenFull'. Server parses with Analytics.parseClientValue and drops anything malformed.",
+		notes = "UI-only analytics (OfferShown, OfferClicked, CinematicShown, CinematicSkipped, IndexOpened, ShopOpened, UiSizeChanged; pass 9: StampBookOpened, PityMeterSeen, GroupBoardUsed). Server whitelists names flagged clientReported in Analytics.Custom. value format: '<number>|<field1>|<field2>|<field3>' = the event's numeric value then its fields in Analytics.Custom order, e.g. '7.0|Mythic' or '9.5|DoubleCoins|PenFull'. Server parses with Analytics.parseClientValue and drops anything malformed.",
 	},
 
 	---------------------------------------------------------------- pass 4, client -> server (docs/pass4_design.md)

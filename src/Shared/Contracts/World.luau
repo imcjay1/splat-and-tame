@@ -100,6 +100,7 @@ World.Tags = {
 	-- pass 9 hub (world/hub9): reserved spots, invisible Parts built from hub.json markers
 	LeaderboardMount = "LeaderboardMount", -- Hub Part (12 x 10 x 0.4, the board's face plane) in an H_BoardMount frame; attributes MountId ("South1".."South3"), FaceYaw (0 = the board faces -Z); the three also carry tag Leaderboard and Board = TopIncome, TotalTames, Rebirths (Social/HubBoards draws them)
 	PlotNestSpot = "PlotNestSpot", -- Plot Part on the ground beside the spawn pad: where the R9 Paint Nest goes; attributes PlotIndex, FaceYaw
+	GroupBoard = "GroupBoard", -- Hub Model (H_GroupBoard_A + an invisible Prompt part): the Kaizen Games group board; the client (World/GroupBoard) adds its ProximityPrompt (PromptKind "GroupBoard")
 	PlotShowcaseSpot = "PlotShowcaseSpot", -- Plot Part on the ground beside the pen's near gate: the R10 showcase plinth; attributes PlotIndex, FaceYaw
 }
 

@@ -89,6 +89,8 @@ Analytics.Custom = {
 	PenFull = { value = "minutesPlayed", fields = { "capacity" }, clientReported = false },
 	StageUnlocked = { value = "stageOrder", fields = { "stageId", "minutesPlayed" }, clientReported = false,
 		notes = "Every stage unlock. minutesPlayed = stats.playSeconds / 60, rounded to 0.1, compared with Stage.reachMinutes to re-tune pacing." },
+	GroupBoardUsed = { value = "wasMember", fields = {}, clientReported = true,
+		notes = "Pass 9 hub. The plaza Kaizen Games board's prompt was used (it opens Roblox's group join prompt, then CheckGroup). value = 1 when already a member." },
 	PlotDecorTier = { value = "tier", fields = { "source" }, clientReported = false,
 		notes = "Pass 9 hub. An owner's plot decoration tier went up during the session (Config.PlotDecor). source = pen (Pen Space level) or rebirth." },
 	-- pass 9 retention boosts (docs/retention9.md R2, R4, R6, R8)
