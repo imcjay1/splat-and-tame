@@ -6,12 +6,15 @@ local Copy = require(script.Parent.Parent.Copy)
 local Deps = require(script.Parent.Parent.Deps)
 local Format = require(script.Parent.Parent.Format)
 local StageActions = require(script.Parent.Parent.StageActions)
-local Theme = require(script.Parent.Parent.Theme)
+local Blocks7 = require(script.Parent.Parent.Blocks7)
+local Theme7 = require(script.Parent.Parent.Theme7)
 local Kit = require(script.Parent.Kit)
 local Motion = require(script.Parent.Parent.Motion)
 local Ui: any = require(script.Parent.Parent.UiKit)
 
-local C = Theme.colours :: any
+local T = Theme7
+local P = Copy.ui7panels :: any
+local INK, INK_SOFT = T.colours.ink, T.colours.inkSoft
 local Model = Deps.StageModel
 local idx = Deps.stages
 
@@ -33,28 +36,30 @@ local function currentStageId(): string?
 	return if type(v) == "string" and idx.byId[v] then v else nil
 end
 
-local function nodeStyle(action: string, isNext: boolean, col: number): (any, number)
+-- Node fill and number colour (brand book 5: map tiles in the island's colours; grey is locked and nothing else).
+local function nodeStyle(action: string, isNext: boolean, isl: Theme7.Island): (any, number)
 	if action == "here" then
-		return "gold", C.inkText
+		return T.accent.gold.base, INK
 	elseif action == "travel" then
-		return col, C.white
+		return isl.primary, if isl.label == "ink" then INK else T.colours.white
 	elseif action == "walk" then
-		return Theme.lerpHex(col, C.sunk, 0.5), C.white
+		return isl.top, INK
 	elseif isNext then
-		return "neutral", C.white
+		return T.colours.card, INK
 	end
-	return "disabled", C.faint
+	return T.accent.grey.base, T.colours.white
 end
 
 return {
 	title = Copy.stage.mapTitle,
-	accent = "buttonAlt",
-	icon = "island",
+	accent = "good",
+	feature = "map",
+	icon = "map",
 	watch = { "stages", "stageVisited" },
-	tabs = function(api: any): { string }
+	tabs = function(api: any): { any }
 		local labels = {}
 		for _, isl in islands(api) do
-			table.insert(labels, isl.displayName)
+			table.insert(labels, { label = isl.displayName, icon = "island" })
 		end
 		return labels
 	end,
@@ -62,8 +67,7 @@ return {
 		local state = api.state()
 		local list = islands(api)
 		local isl = list[api.tab or 1] or list[1]
-		local col = isl.palette[1] or C.button
-		local col2 = isl.palette[2] or col
+		local islT = T.island[isl.id] or T.island.Meadow
 		local currentId = currentStageId()
 		local items: { GuiObject } = {}
 
@@ -82,20 +86,38 @@ return {
 		end, { variant = "gold", width = half, height = api.minTouch, icon = "arrow_right", Position = UDim2.fromOffset(half + 10, 0), size = Kit.type("heading"), shine = true })
 		table.insert(items, top)
 
-		-- island header: name, count, palette bar
+		-- island tile: the island's colours, its 3D island, name and "n / 20 stages", and a progress bar; a locked
+		-- island is a grey lock tile naming its gate
 		local open = Model.unlockedInIsland(state, idx, isl.id)
-		local head = Kit.card(content, 76, nil, 2)
-		Kit.fit(head, isl.displayName, Kit.type("heading"), C.white, Enum.TextXAlignment.Left, UDim2.new(0.6, 0, 0, 28), UDim2.fromOffset(14, 8))
-		Kit.fit(head, Copy.render(Copy.stage.mapProgress, { n = open }), Kit.type("body"), C.muted, Enum.TextXAlignment.Right, UDim2.new(0.4, -24, 0, 22), UDim2.new(0.6, 10, 0, 11))
-		local track = Ui.frame({ Name = "SetBar", Size = UDim2.new(1, -28, 0, 14), Position = UDim2.fromOffset(14, 48), BackgroundColor3 = Ui.rgb(C.sunk) }, head)
-		Ui.pill(track)
-		Ui.stroke(track, Theme.stroke.normal, C.ink).ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-		if open > 0 then
-			local fill = Ui.frame({ Name = "Fill", Size = UDim2.fromScale(math.clamp(open / 20, 0.05, 1), 1), BackgroundColor3 = Color3.new(1, 1, 1) }, track)
-			Ui.pill(fill)
-			Ui.make("UIGradient", { Color = ColorSequence.new(Ui.rgb(col2), Ui.rgb(col)), Rotation = 90 }, fill)
+		local first = (idx.byIsland[isl.id] or {})[1]
+		local locked = open == 0
+		local headH = 84
+		local headHolder, head = Blocks7.block(content, {
+			top = if locked then T.accent.grey.top else islT.top, bottom = if locked then T.accent.grey.bottom else islT.primary,
+			edgeColour = if locked then T.accent.grey.edge else islT.deep, radius = T.radius.card, outline = T.outline.normal, edge = T.edge.card,
+			Size = UDim2.new(1, 0, 0, headH), LayoutOrder = 2, ZIndex = 3, Name = "IslandTile",
+		})
+		local onTile = if locked or islT.label ~= "ink" then T.colours.white else INK
+		Blocks7.art(head, if locked then "lock" else "island", headH - 12, { Position = UDim2.new(0, 8 + (headH - 12) / 2, 1, -6), ZIndex = 5 })
+		Blocks7.text(head, { text = isl.displayName, token = "heading", form = api.form, colour = onTile, onColour = onTile ~= INK, align = Enum.TextXAlignment.Left,
+			Size = UDim2.new(0.55, -headH, 0, 30), Position = UDim2.fromOffset(headH + 4, 8), ZIndex = 5, fit = true })
+		Blocks7.chip(head, { text = if locked and first then Copy.render(P.mapLockedGate, { stage = first.displayName }) else Copy.render(P.mapStages, { n = open }),
+			ramp = "paper", icon = if locked then "lock" else nil, form = api.form, Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0), ZIndex = 6 })
+		if not locked then
+			local track = Blocks7.well(head, { Size = UDim2.new(1, -(headH + 16), 0, 16), Position = UDim2.fromOffset(headH + 4, headH - 40), ZIndex = 5, Name = "SetBar", radius = 999 })
+			local fill = Instance.new("Frame")
+			fill.Name = "Fill"
+			fill.BorderSizePixel = 0
+			fill.BackgroundColor3 = Blocks7.rgb(islT.secondary)
+			fill.Size = UDim2.fromScale(math.clamp(open / 20, 0.06, 1), 1)
+			fill.ZIndex = 6
+			local fc = Instance.new("UICorner")
+			fc.CornerRadius = UDim.new(1, 0)
+			fc.Parent = fill
+			Blocks7.stroke(fill, T.outline.thin)
+			fill.Parent = track
 		end
-		table.insert(items, Kit.holder(head))
+		table.insert(items, headHolder)
 
 		-- node grid
 		local stages = idx.byIsland[isl.id] or {}
@@ -121,7 +143,7 @@ return {
 			local cx1, cy1 = ax + g.node / 2, ay + g.node / 2
 			local cx2, cy2 = bx + g.node / 2, by + g.node / 2
 			local line = Ui.frame({
-				Name = "Link", BackgroundColor3 = Ui.rgb(if lit then col else C.sunk), ZIndex = 1,
+				Name = "Link", BackgroundColor3 = Ui.rgb(if lit then islT.primary else T.colours.paperEdge), ZIndex = 1,
 				Position = UDim2.fromOffset(math.min(cx1, cx2) - (if cx1 == cx2 then thick / 2 else 0), math.min(cy1, cy2) - (if cy1 == cy2 then thick / 2 else 0)),
 				Size = UDim2.fromOffset(if cx1 == cx2 then thick else math.abs(cx2 - cx1), if cy1 == cy2 then thick else math.abs(cy2 - cy1)),
 			}, grid)
@@ -131,11 +153,11 @@ return {
 			local x, y = Model.nodePos(i, g)
 			local action = Model.nodeAction(state, stage.id, currentId)
 			local isNext = nextStage ~= nil and nextStage.id == stage.id
-			local fill, textCol = nodeStyle(action, isNext, col)
+			local fill, textCol = nodeStyle(action, isNext, islT)
 			local btn: any
 			btn = Ui.button({
-				Name = "Node" .. i, label = "", variant = fill, fill = fill, width = g.node, height = g.node, minSize = 40, radius = Theme.radius.normal,
-				elevation = 1, stroke = if action == "here" or isNext then Theme.stroke.thick else Theme.stroke.normal, ZIndex = 3,
+				Name = "Node" .. i, label = "", variant = fill, fill = fill, width = g.node, height = g.node, minSize = 40, radius = T.radius.button,
+				elevation = 1, stroke = if action == "here" or isNext then T.outline.thick else T.outline.normal, ZIndex = 3,
 				Position = UDim2.fromOffset(x, y), sound = false,
 				onClick = function()
 					describe(stage)
@@ -165,13 +187,13 @@ return {
 			end
 			-- small markers: stage 20 crown, the next gate's cost
 			if stage.index == 20 then
-				local cr = Ui.icon("crown", math.floor(g.node * 0.3), Theme.grad.gold.top, btn)
+				local cr = Blocks7.icon("star", math.floor(g.node * 0.36), btn)
 				cr.AnchorPoint = Vector2.new(1, 0)
 				cr.Position = UDim2.new(1, -2, 0, 2)
 				cr.ZIndex = 7
 			end
 			if action == "here" then
-				Motion.breathe(btn.Parent, { glow = C.gold, peak = 1.06 })
+				Motion.breathe(btn.Parent, { glow = T.accent.gold.top, peak = 1.06 })
 			end
 			table.insert(items, btn.Parent)
 		end
@@ -179,11 +201,11 @@ return {
 		-- caption under the grid: the stage you are on, or the one you last tapped
 		local capRow = Kit.row(content, 30, 4)
 		local here = if currentId then idx.byId[currentId] else nil
-		caption = Kit.label(capRow, if here then here.displayName .. "  -  " .. Copy.stage.mapHere else Copy.stage.mapHomeHint, Kit.type("body"), C.muted, Enum.TextXAlignment.Center)
+		caption = Blocks7.text(capRow, { text = if here then here.displayName .. "  -  " .. Copy.stage.mapHere else Copy.stage.mapHomeHint, token = "body", form = api.form, colour = INK_SOFT, fit = true })
 		if nextStage and nextStage.island == isl.id then
 			local nr = Kit.row(content, 28, 5)
-			Kit.label(nr, Copy.render(Copy.stage.nextGate, { cost = Format.coins(Model.coinCost(nextStage)) }) .. "  -  " .. nextStage.displayName, Kit.type("body"), Theme.grad.gold.top, Enum.TextXAlignment.Center)
+			Blocks7.text(nr, { text = Copy.render(Copy.stage.nextGate, { cost = Format.coins(Model.coinCost(nextStage)) }) .. "  -  " .. nextStage.displayName, token = "body", form = api.form, colour = T.accent.gold.onLight, fit = true })
 		end
-		Kit.enter({ top, Kit.holder(head), gridRow }, api)
+		Kit.enter({ top, headHolder, gridRow }, api)
 	end,
 }
