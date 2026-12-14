@@ -21,6 +21,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")) :: any
 
 local GuideMath = require(script.Parent.GuideMath)
+local Route = require(script.Parent.Route)
+local RouteMath = require(script.Parent.RouteMath)
 
 local GuidePath = {}
 
@@ -41,9 +43,8 @@ local extras: { Marker } = {}
 local target: Instance? = nil
 local colour = GOLD
 local hideWithin = BEAM.fadeDistance
-local heights: { number } = {}
-local heightsAt = 0.0
 local hiddenAll = false
+local route = Route.new()
 local rayParams = RaycastParams.new()
 rayParams.FilterType = Enum.RaycastFilterType.Exclude
 rayParams.IgnoreWater = true
@@ -337,68 +338,51 @@ local function step()
 		return
 	end
 	local from = root.Position - Vector3.new(0, root.Size.Y / 2 + 2.6, 0) -- about the feet
-	local flat = Vector3.new(foot.X - from.X, 0, foot.Z - from.Z)
-	local length = flat.Magnitude
-	local alpha = GuideMath.pathAlpha(length, hideWithin)
-	if alpha <= 0 or length < 0.5 then
+	local flatToGoal = Vector3.new(foot.X - from.X, 0, foot.Z - from.Z).Magnitude
+	local alpha = GuideMath.pathAlpha(flatToGoal, hideWithin)
+	if alpha <= 0 or flatToGoal < 0.5 then
 		hideAll()
 		return
 	end
 	setPartsVisible(alpha)
-	local dir = flat.Unit
+	-- the walkable route (Route: pathfinding, cleaned and snapped to the ground and bridge decks), player first
+	local line = route:update({ x = from.X, y = from.Y, z = from.Z }, { x = foot.X, y = foot.Y, z = foot.Z }, tgt)
+	local cum = RouteMath.cumulative(line)
+	local length = cum[#cum] or 0
+	if length < 0.5 then
+		hideAll()
+		return
+	end
 	local drawn = GuideMath.drawnLength(length)
 	local n = LOOK.segments
-	-- refresh the ground heights a few times a second
-	if t - heightsAt > 0.15 or #heights ~= n + 1 then
-		heightsAt = t
-		local filter: { Instance } = { folder :: Instance }
-		local char = Players.LocalPlayer.Character
-		if char then
-			table.insert(filter, char)
-		end
-		local creatures = Workspace:FindFirstChild("Creatures")
-		if creatures then
-			table.insert(filter, creatures)
-		end
-		rayParams.FilterDescendantsInstances = filter
-		for i = 0, n do
-			local a = i / n
-			local p = from + dir * (drawn * a)
-			local yGuess = from.Y + (foot.Y - from.Y) * (drawn * a / length)
-			heights[i + 1] = groundAt(p.X, yGuess, p.Z)
-		end
-	end
-	local function pointAt(d: number): Vector3
-		local a = math.clamp(d / drawn, 0, 1) * n
-		local i = math.floor(a)
-		local frac = a - i
-		local h0 = heights[i + 1] or from.Y
-		local h1 = heights[math.min(i + 2, n + 1)] or h0
-		local p = from + dir * d
-		return Vector3.new(p.X, h0 + (h1 - h0) * frac + 0.12, p.Z)
+	local function pointAt(d: number): (Vector3, Vector3)
+		local p, dir = RouteMath.at(line, cum, d)
+		return Vector3.new(p.x, p.y, p.z), Vector3.new(dir.x, dir.y, dir.z)
 	end
 	local parts: { BasePart } = {}
 	local cfs: { CFrame } = {}
-	-- the strip, one piece per segment, each lying on the ground between its two ends
+	-- the strip: pieces laid end to end along the route, each on the surface between its two ends
 	local seg = drawn / n
 	for i, s in strip do
-		local a, b = pointAt((i - 1) * seg), pointAt(i * seg)
+		local a = pointAt((i - 1) * seg)
+		local b = pointAt(i * seg)
 		local mid = (a + b) / 2
 		local len = (b - a).Magnitude
-		if s.Size.Z ~= len then
+		if math.abs(s.Size.Z - len) > 0.05 then
 			s.Size = Vector3.new(BEAM.width, 0.06, math.max(len, 0.1))
 		end
 		table.insert(parts, s)
 		table.insert(cfs, if len > 1e-3 then CFrame.lookAt(mid, b) else CFrame.new(mid))
 	end
-	-- chevrons flowing toward the target; each is two arms in a forward-pointing V that shrinks in at the ends
+	-- chevrons flowing along the route toward the target; each is two arms in a V that turns with the path
 	local list = GuideMath.chevrons(length, if reduced then 0 else t)
 	for i, ch in chevrons do
 		local d = list[i]
 		if d then
-			local p = pointAt(d)
-			local ahead = pointAt(d + 0.6)
-			local base = CFrame.lookAt(p, Vector3.new(ahead.X, ahead.Y, ahead.Z) + dir * 0.01)
+			local p, dir = pointAt(d)
+			local flatDir = Vector3.new(dir.X, 0, dir.Z)
+			local fwd = if flatDir.Magnitude > 1e-3 then dir.Unit else Vector3.new(0, 0, 1)
+			local base = CFrame.lookAt(p, p + fwd)
 			local k = GuideMath.chevronAlpha(d, length) * alpha
 			local spread = 0.55 * k
 			ch.left.Transparency = 1 - k * 0.9
@@ -433,6 +417,7 @@ function GuidePath.init()
 	f.Name = "SplatOnboardingGuide"
 	f.Parent = Workspace
 	folder = f
+	rayParams.FilterDescendantsInstances = { f }
 	local gui = make("ScreenGui", {
 		Name = "SplatOnboardingEdge", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 18,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
@@ -478,7 +463,6 @@ function GuidePath.point(inst: Instance, opts: { hideWithin: number? }?)
 	hideWithin = (opts and opts.hideWithin) or BEAM.fadeDistance
 	main = makeMarker(inst, 64)
 	main.gui.Enabled = not hiddenAll
-	heights = {}
 end
 
 -- Small bouncing arrows over extra targets (the next nearest creatures). Replaces the previous set.
@@ -528,6 +512,7 @@ end
 
 function GuidePath.clear()
 	target = nil
+	route:reset()
 	dropMarker(main)
 	main = nil
 	hideAll()
