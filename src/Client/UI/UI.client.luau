@@ -42,6 +42,7 @@ local Panels = require(UI.Panels)
 local GateSigns = require(UI.GateSigns)
 local StageActions = require(UI.StageActions)
 local StageBanner = require(UI.StageBanner)
+local Kit7 = require(UI.Kit7)
 local Stands = require(UI.Stands)
 local Toasts = require(UI.Toasts)
 local Theme = require(UI.Theme)
@@ -172,6 +173,10 @@ local function applyLayout()
 			return GuiService:GetGuiInset()
 		end)
 		local inset = if okI and tl then (tl :: Vector2).Y else 0
+		-- phones keep the full panel height: the coin plate moves into the header slab instead (Hud.setPlateSpot)
+		if info.form == "phone" then
+			return nil
+		end
 		return Layout.coinPlateBottomPx(rects, info.scale, inset, 6)
 	end)
 	Panels.applyLayout(info)
@@ -435,6 +440,32 @@ local function seatToasts()
 		Toasts.applyLayout(rects.toasts, rects.toastRows)
 	end
 end
+-- Phones: where the coin plate goes while a panel is open (inside the header slab, left of the X). nil elsewhere.
+local function phonePlateSpot(): { x: number, y: number, scale: number }?
+	local info = currentInfo
+	if not info or info.form ~= "phone" then
+		return nil
+	end
+	local cam = workspace.CurrentCamera
+	if not cam then
+		return nil
+	end
+	local vp = cam.ViewportSize
+	local okI, tl, br = pcall(function()
+		return GuiService:GetGuiInset()
+	end)
+	local insets = { top = 0, left = 0, bottom = 0, right = 0 }
+	if okI and tl and br then
+		insets = { top = (tl :: Vector2).Y, left = (tl :: Vector2).X, bottom = (br :: Vector2).Y, right = (br :: Vector2).X }
+	end
+	-- the same shell Panels draws (its gui is the whole screen; phones keep clearTop at zero)
+	local pinfo = Layout.compute(vp.X, vp.Y, UserInputService.TouchEnabled, insets)
+	local shell = Kit7.shell(pinfo.form, pinfo.viewW, pinfo.viewH, pinfo.scale, pinfo.margin)
+	local rects = Layout.hud(info, Hud.buttonCount(), Hud.layoutOpts())
+	local spot = Layout.plateInHeader(shell, pinfo.scale, info.scale, insets.top, rects.coins)
+	return { x = spot.x, y = spot.y, scale = spot.scale }
+end
+
 task.spawn(function()
 	while true do
 		task.wait(0.25)
@@ -444,6 +475,7 @@ task.spawn(function()
 			seatToasts()
 			Toasts.setPanelOpen(open)
 			Hud.setCoinsOnly("panel", open) -- QA ui7 B6: behind a panel only the coin plate stays
+			Hud.setPlateSpot(if open then phonePlateSpot() else nil) -- phones: the plate rides in the panel header
 		end
 		if not open then
 			while #deferred > 0 do
