@@ -682,7 +682,11 @@ t.test("fix2: Daily streak card and colour roles (N19, N14)", function()
 	t.eq(PanelModels.dailyStreakCardH(520, 180, 62, 12), 120)
 	t.ok(T.feature.settings ~= "grey", "grey is for locked, never a header")
 	local map = fs.readFile("src/Client/UI/Panels/Map.luau")
-	t.ok(string.find(map, 'variant = "green", width = half', 1, true) ~= nil and string.find(map, 'variant = "blue", width = half', 1, true) ~= nil, "Continue green, Home blue")
+	-- polish pass 8 (Map 4) replaced the half-width blue Home slab: Home is a quiet paper action in the header and the
+	-- card's one action is the panel's only green button
+	t.ok(string.find(map, 'variant = "quiet", text = Copy.buttons.home', 1, true) ~= nil, "Home is a quiet header action")
+	t.eq(string.find(map, 'variant = "blue"', 1, true), nil, "no blue Home slab")
+	t.ok(string.find(map, 'variant = "primary", text = M.travel', 1, true) ~= nil, "Travel here is the primary")
 end)
 
 ------------------------------------------------------------------------ QA round 3 (qa/ui7_report3.md)
