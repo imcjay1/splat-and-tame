@@ -20,6 +20,7 @@ local Workspace = game:GetService("Workspace")
 
 local AutoRunLogic = require(script.Parent.AutoRunLogic)
 local MovementSettings = require(script.Parent.MovementSettings)
+local SettingSync = require(script.Parent.SettingSync)
 local SprintLogic = require(script.Parent.SprintLogic)
 local TouchButtons = require(script.Parent.TouchButtons)
 
@@ -45,6 +46,19 @@ local controls: any = nil
 local fovApplied = 0
 local dust: ParticleEmitter? = nil
 local lastButtons = -10
+-- PlayerData v4: the toggles are saved in settings.alwaysSprint and settings.autoRun and restored on join
+local SAVE_INTERVAL = 0.6 -- SetSetting allows 2/s (burst 4), shared with the other settings
+local sync: SettingSync.State? = nil -- nil until the saved values have been restored
+local ClientState: any = nil
+do
+	local mod = UI:FindFirstChild("ClientState")
+	if mod and mod:IsA("ModuleScript") then
+		local ok, m = pcall(require, mod)
+		if ok then
+			ClientState = m
+		end
+	end
+end
 
 local function toggleAutoRun()
 	AutoRunLogic.toggle(auto)
@@ -189,10 +203,40 @@ local function step(dt: number)
 
 	feel(dt, SprintLogic.showFeel(want, grounded, horiz, cfg.baseWalkSpeed * 0.5))
 
+	local sy = sync
+	if sy then
+		local key, value = SettingSync.next(sy, { alwaysSprint = MovementSettings.get("sprintToggle"), autoRun = MovementSettings.get("autoRun") }, now, SAVE_INTERVAL)
+		if key ~= nil and value ~= nil then
+			Net.send("SetSetting", key, value)
+			pcall(ClientState.setLocal, "settings." .. key, value)
+		end
+	end
+
 	if now - lastButtons > 0.25 then
 		lastButtons = now
 		TouchButtons.update(not blocked)
 	end
+end
+
+-- On join: wait for the first snapshot and the first character (whose spawn stops auto-run), then turn the saved
+-- toggles back on. Auto-run restored this way starts paused under the intro and any centre card.
+local function restoreSaved()
+	if not ClientState then
+		return
+	end
+	local ok, state = pcall(ClientState.waitForReady)
+	if not ok or type(state) ~= "table" then
+		return
+	end
+	while not player.Character do
+		player.CharacterAdded:Wait()
+	end
+	task.wait() -- let onCharacter's stop run first
+	local saved = if type(state.settings) == "table" then state.settings else {}
+	local alwaysSprint, autoRun = saved.alwaysSprint == true, saved.autoRun == true
+	MovementSettings.set("sprintToggle", alwaysSprint)
+	MovementSettings.set("autoRun", autoRun)
+	sync = SettingSync.new({ alwaysSprint = alwaysSprint, autoRun = autoRun })
 end
 
 local function onCharacter(char: Model)
@@ -253,6 +297,7 @@ function MovementController.start()
 	end
 	task.spawn(moveShiftLock)
 	task.spawn(findControls)
+	task.spawn(restoreSaved)
 
 	-- just after Roblox's ControlModule (Input priority), so an auto-run Move is the one that sticks this frame
 	RunService:BindToRenderStep("SplatMovement", Enum.RenderPriority.Input.Value + 1, step)
