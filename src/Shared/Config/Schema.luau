@@ -412,6 +412,99 @@ function Schema.validateMovement(m: any, petSpeedCap: number?, err: (string, ...
 	end
 end
 
+-- Pass 9: achievements and titles. Ids unique; every category, tier, title and badge named exists; targets rise
+-- within a metric so a later tier is never easier than an earlier one.
+function Schema.validateAchievements(a: any, badges: { any }?, rarities: { any }?, err: (string, ...any) -> ())
+	if type(a) ~= "table" or type(a.list) ~= "table" then
+		err("Achievements.list is missing")
+		return
+	end
+	local has = function(list: any, v: any): boolean
+		return type(list) == "table" and table.find(list, v) ~= nil
+	end
+	local titleById: { [string]: any } = {}
+	for _, tt in a.titles or {} do
+		if titleById[tt.id] then
+			err("Achievements.titles: duplicate %s", tostring(tt.id))
+		end
+		titleById[tt.id] = tt
+		local known = rarities == nil
+		for _, r in rarities or {} do
+			if r.id == tt.rarity then
+				known = true
+			end
+		end
+		if not known then
+			err("Achievements.titles.%s: unknown rarity %s", tostring(tt.id), tostring(tt.rarity))
+		end
+	end
+	local badgeIds: { [string]: boolean } = {}
+	for _, b in badges or {} do
+		badgeIds[b.id] = true
+	end
+	local seen: { [string]: boolean } = {}
+	local last: { [string]: number } = {}
+	local granted: { [string]: boolean } = {}
+	for _, d in a.list do
+		if type(d.id) ~= "string" or seen[d.id] then
+			err("Achievements.list: missing or duplicate id %s", tostring(d.id))
+		end
+		seen[d.id] = true
+		if not has(a.categories, d.category) then
+			err("Achievements.%s: unknown category %s", tostring(d.id), tostring(d.category))
+		end
+		if not has(a.tiers, d.tier) or type(a.rewards) ~= "table" or a.rewards[d.tier] == nil then
+			err("Achievements.%s: tier %s has no reward", tostring(d.id), tostring(d.tier))
+		end
+		if type(d.metric) ~= "string" or type(d.target) ~= "number" or d.target < 1 or d.target ~= math.floor(d.target) then
+			err("Achievements.%s: needs a metric and a whole target of 1 or more", tostring(d.id))
+		elseif last[d.metric] ~= nil and d.target <= last[d.metric] then
+			err("Achievements.%s: targets for %s must rise", tostring(d.id), d.metric)
+		else
+			last[d.metric] = d.target
+		end
+		if d.title ~= nil then
+			if not titleById[d.title] then
+				err("Achievements.%s: unknown title %s", tostring(d.id), tostring(d.title))
+			elseif granted[d.title] then
+				err("Achievements.%s: title %s is granted twice", tostring(d.id), tostring(d.title))
+			end
+			granted[d.title] = true
+		end
+		if d.badge ~= nil and badges ~= nil and not badgeIds[d.badge] then
+			err("Achievements.%s: badge %s is not in Config.Badges", tostring(d.id), tostring(d.badge))
+		end
+	end
+	for id in titleById do
+		if not granted[id] then
+			err("Achievements.titles.%s is never granted", id)
+		end
+	end
+	for tier, r in a.rewards or {} do
+		for _, k in { "gateFraction", "minCoins", "xp", "points", "luckMinutes" } do
+			if type(r[k]) ~= "number" or r[k] < 0 then
+				err("Achievements.rewards.%s.%s must be a number of 0 or more", tostring(tier), k)
+			end
+		end
+		if type(r.gateFraction) == "number" and r.gateFraction > 0.5 then
+			err("Achievements.rewards.%s.gateFraction is over half a gate", tostring(tier))
+		end
+	end
+	for _, b in a.boards or {} do
+		if type(b.id) ~= "string" or type(b.store) ~= "string" or type(b.metric) ~= "string" or type(b.pages) ~= "table" or #b.pages == 0 then
+			err("Achievements.boards: each board needs id, store, metric and pages")
+		else
+			for _, page in b.pages do
+				if page ~= "AllTime" and page ~= "Week" and page ~= "Server" then
+					err("Achievements.boards.%s: unknown page %s", b.id, tostring(page))
+				elseif page == "Week" and type(b.weekMetric) ~= "string" then
+					err("Achievements.boards.%s: a Week page needs weekMetric", b.id)
+				end
+			end
+		end
+	end
+end
+
 -- Perf (pass 9): budgets stay inside the ranges the audit (docs/perf9.md) found safe for feel and network.
 function Schema.validatePerf(p: any, err: (string, ...any) -> ())
 	if type(p) ~= "table" then
@@ -1286,6 +1379,11 @@ function Schema.validate(c: Config): { string }
 	-- Pass 4 (absent in configs built before it)
 	if c.Combat ~= nil or c.Rebalance ~= nil or c.StatTree ~= nil then
 		Schema.validatePass4(c, err)
+	end
+
+	-- Pass 9 achievements (absent in configs built before it)
+	if (c :: any).Achievements ~= nil then
+		Schema.validateAchievements((c :: any).Achievements, c.Badges, c.Rarities, err)
 	end
 
 	-- Movement (absent in configs built before it)
