@@ -45,6 +45,7 @@ export type Row = {
 	art: string, -- Assets key to draw
 	stock: number?,
 	island: string?, -- an egg's pool island (its stage chip)
+	islandId: string?, -- an egg's pool island id: its tile wears that island's colours, so pods are told apart (QA ui7 m5)
 }
 
 -- The art to draw: the ui7 art once its id is in Assets, else the old uploaded art, else the egg / star icon (which
@@ -98,6 +99,7 @@ function ShopModel.eggs(pods: { any }): { Row }
 			id = p.eggId or ("slot" .. tostring(p.slot)), kind = "Egg", name = p.name, blurb = p.valueText or p.islandName or "",
 			price = p.price, currency = "Coins", robloxId = 0, slot = p.slot, state = state,
 			ribbon = if p.best then "best" else nil, tile = ShopModel.EGG_TILE, art = "shop_egg", stock = p.stock, island = p.islandName,
+			islandId = p.poolIsland,
 		})
 	end
 	return out
@@ -198,6 +200,22 @@ function ShopModel.priceText(row: Row, coins: ((number) -> string)?): string
 		return if coins then coins(row.price) else tostring(row.price)
 	end
 	return tostring(math.floor(row.price))
+end
+
+-- A button label's text size: the token's size, but never taller than 58 percent of the button face (the rest is
+-- the bevel and breathing room), so hero price digits sit inside the gold block (QA ui7 M3). faceH 0 = unknown.
+ShopModel.LABEL_SHARE = 0.58
+function ShopModel.labelSize(tokenSize: number, faceH: number, floor: number?): number
+	if faceH <= 0 then
+		return tokenSize
+	end
+	return math.max(floor or 12, math.min(tokenSize, math.floor(faceH * ShopModel.LABEL_SHARE)))
+end
+
+-- Natural width of a price label row in design px (glyph, gap, digits), for the fit check: digits are about
+-- 0.62 of the text size wide in the hero face.
+function ShopModel.priceWidth(text: string, size: number): number
+	return size + 6 + math.ceil(#text * size * 0.62)
 end
 
 return ShopModel

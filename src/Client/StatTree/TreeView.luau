@@ -83,7 +83,12 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 	local W: number = api.contentW
 	local H: number = math.max(200, api.contentH - 14) -- the host's list padding (4 above, 10 below): the screen never scrolls
 	local branches: { string } = TREE.branches
-	local scr = TreeModel.screen7(T7, W, H, form, #branches)
+	local tabNames: { string } = {}
+	for i, id in branches do
+		local bc = TreeCopy.branches[id]
+		tabNames[i] = if bc then bc.name else id
+	end
+	local scr = TreeModel.screen7(T7, W, H, form, #branches, tabNames)
 	local small = scr.mode ~= "row" -- rail and stack: icon tiles for branches, a small Reset tile
 
 	local branch: string = memory.branch or branches[1]
@@ -182,23 +187,30 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 			})
 			label.Visible = labelH > 0
 		else
-			local iconSize = faceH - 12
+			-- sized by TreeModel.tabRow7: icon, the whole name at a size that fits, then a small count chip.
+			-- No shrink-to-fit and no truncation here: the width was made for the name.
+			local row: any = scr.tabRow
+			local iconSize: number = if row then row.icon else faceH - 14
+			local pad: number = if row then row.pad else 8
+			local inner: number = if row then row.inner else 5
+			local countW: number = if row then row.count else 22
+			local nameW: number = if row then row.nameW[i] else math.max(20, r.w - iconSize - countW - 2 * pad - 2 * inner)
 			local ic = Draw.icon(f, Draw.id("branch", id), TreeCopy.branchFallback[id] or "star", iconSize, C.inkSoft)
-			ic.AnchorPoint, ic.Position, ic.ZIndex = Vector2.new(0, 0.5), UDim2.new(0, 6, 0.5, 0), 3
-			local countW = 28
+			ic.AnchorPoint, ic.Position, ic.ZIndex = Vector2.new(0, 0.5), UDim2.new(0, pad, 0.5, 0), 3
 			label = Draw.text(f, {
-				Name = "Name", text = name, token = "heading", fit = 11, colour = C.inkSoft, align = Enum.TextXAlignment.Left,
-				Size = UDim2.new(1, -(iconSize + countW + 22), 1, 0), Position = UDim2.fromOffset(iconSize + 10, 0),
+				Name = "Name", text = name, size = if row then row.text else Draw.size("label"), font = "display", colour = C.inkSoft,
+				align = Enum.TextXAlignment.Left, Size = UDim2.new(0, nameW, 1, 0), Position = UDim2.fromOffset(pad + iconSize + inner, 0),
 			})
 			local pill = Draw.well(f, {
-				Name = "Spent", fill = C.card, radius = T7.radius.chip, outline = T7.outline.thin, AnchorPoint = Vector2.new(1, 0.5),
-				Position = UDim2.new(1, -6, 0.5, 0), Size = UDim2.fromOffset(countW, math.min(faceH - 14, 26)), ZIndex = 3,
+				Name = "Spent", fill = C.card, radius = T7.radius.chip - 2, outline = T7.outline.thin, AnchorPoint = Vector2.new(1, 0.5),
+				Position = UDim2.new(1, -pad, 0.5, 0), Size = UDim2.fromOffset(countW, math.min(faceH - 18, 20)), ZIndex = 3,
 			})
-			count = Draw.text(pill, { Name = "Count", text = "0", token = "label", font = "display", fit = 10 })
+			pill.Visible = countW > 0
+			count = Draw.text(pill, { Name = "Count", text = "0", size = Draw.size("micro"), font = "display", fit = 9, Size = UDim2.new(1, -2, 1, 0), Position = UDim2.fromOffset(1, 0) })
 		end
 		-- a green dot when something in the branch can be bought right now
 		local dot: Frame = Ui.make("Frame", {
-			Name = "Ready", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 4, 0, -4), Size = UDim2.fromOffset(14, 14),
+			Name = "Ready", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 2, 0, -4), Size = UDim2.fromOffset(12, 12),
 			BackgroundColor3 = rgb(T7.accent.green.base), BorderSizePixel = 0, ZIndex = 6, Visible = false, Active = false,
 		}, h)
 		Ui.make("UICorner", { CornerRadius = UDim.new(1, 0) }, dot)

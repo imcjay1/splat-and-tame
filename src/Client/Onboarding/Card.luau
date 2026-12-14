@@ -127,6 +127,12 @@ local function build(spec: Spec, done: (How) -> ()): (How) -> ()
 	local head = Ui.header(face, "unlock", spec.title, spec.icon, { height = headerH, variant = spec.accent })
 	local hIcon: GuiObject = head.icon or head.title
 	local title = head.title
+	-- the kit header gives its title half the slab (the other half is for a context plate); a card has no plate and
+	-- no close button, so the title takes the whole width and fits itself to one line (QA ui7 B4: "Get stron...")
+	head.right.Visible = false
+	local titleX = title.Position.X.Offset
+	title.Size = UDim2.new(1, -(titleX + pad), 0, title.Size.Y.Offset)
+	title:SetAttribute("FitMin", T.READABLE_FLOOR_PX)
 
 	-- art tile: the feature colour, rays, the 3D icon large
 	local bodyTop = headerH + 4 + pad
