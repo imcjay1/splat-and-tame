@@ -7,7 +7,7 @@
 -- join with Player:IsInGroup (Roblox caches it for the session), and again on the CheckGroup remote with
 -- GroupService:GetGroupsAsync, which is not cached, so a player who joins the group mid-session gets it at once.
 --
--- Favourite: the client shows AvatarEditorService:PromptSetFavorite once and reports it (FavouritePrompted); the
+-- Favourite: the client shows AvatarEditorService:PromptSetFavorite once and reports it (BoostSeen "Favourite"); the
 -- server only records that it was asked, so no device asks again. Nothing is granted for favouriting (Roblox rules).
 
 local GroupService = game:GetService("GroupService")
@@ -111,16 +111,22 @@ local function checkGroup(player: Player): any
 	return { ok = true, code = "Ok", data = { member = res, podGranted = granted } }
 end
 
-local function favouritePrompted(player: Player, accepted: boolean)
+-- BoostSeen: a one-time client moment was shown. Only the first report counts; unknown keys are ignored.
+local SEEN_FIELD: { [string]: string } = { Favourite = "favouriteAsked", FriendsTip = "friendsTipSeen" }
+local function boostSeen(player: Player, key: string, accepted: boolean?)
+	local field = SEEN_FIELD[key]
+	if field == nil then
+		return
+	end
 	local first = BoostBridge.mutate(player, { "bonuses" }, function(data: any)
-		if data.bonuses.favouriteAsked then
+		if data.bonuses[field] then
 			return false
 		end
-		data.bonuses.favouriteAsked = true
+		data.bonuses[field] = true
 		return true
 	end)
-	if first == true then
-		BoostBridge.log(player, "FavouritePrompted", if accepted then 1 else 0, {})
+	if first == true and key == "Favourite" then
+		BoostBridge.log(player, "FavouritePrompted", if accepted == true then 1 else 0, {})
 	end
 end
 
@@ -130,7 +136,7 @@ function GroupPerkService.start()
 	end
 	started = true
 	Net.onInvoke("CheckGroup", checkGroup)
-	Net.onEvent("FavouritePrompted", favouritePrompted)
+	Net.onEvent("BoostSeen", boostSeen)
 	if not Logic.groupEnabled(cfg) then
 		return -- TODO(Cameron): Config.Boosts.group.groupId; until then the perk is off
 	end

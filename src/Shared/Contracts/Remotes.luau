@@ -326,13 +326,13 @@ local Remotes: { [string]: RemoteSpec } = {
 		returns = "{ member: boolean, podGranted: boolean }",
 		notes = "Pass 9 group perk: the Settings \"Check again\" button after joining the Kaizen Games group. The server re-reads Player:IsInGroup(Config.Boosts.group.groupId) (fresh, not cached), sets the GroupMember attribute and the +luck, and grants the one-time pod. Codes: Off (groupId is 0), NotReady.",
 	},
-	FavouritePrompted = {
+	BoostSeen = {
 		kind = "Event",
 		dir = "C2S",
-		args = { { name = "accepted", type = "boolean" } },
+		args = { { name = "key", type = "string" }, { name = "accepted", type = "boolean?" } },
 		limit = { perSecond = 0.2, burst = 2 },
 		owner = "Social",
-		notes = "Pass 9: the client showed the one favourite prompt (AvatarEditorService:PromptSetFavorite) and reports whether the player favourited. The server sets PlayerData.bonuses.favouriteAsked (so it is never shown again on any device) and logs FavouritePrompted. Nothing is ever granted for favouriting (Roblox rules).",
+		notes = "Pass 9 one-time moments, saved so no device shows them again. key \"Favourite\": the client showed the one favourite prompt (AvatarEditorService:PromptSetFavorite); accepted = the player favourited; the server sets PlayerData.bonuses.favouriteAsked and logs FavouritePrompted. Nothing is ever granted for favouriting (Roblox rules). key \"FriendsTip\": the \"Play with friends for bonus coins\" coach tip was shown; sets bonuses.friendsTipSeen. Other keys are ignored.",
 	},
 
 	---------------------------------------------------------------- server -> client

@@ -50,7 +50,7 @@ local PlayerData = {}
 -- grace, milestones, rush and weekly quests, onboarding, unlock baseline, pods. Nothing is removed.
 -- v4 (14 Dec movement): settings.alwaysSprint and settings.autoRun (both off). Nothing is removed.
 -- Pass 9 retention boosts (14 Dec, docs/retention9.md R4, R6, R8) are additive with NO version bump: boosts.comebackUntil,
--- bonuses { groupPodClaimed, favouriteAsked, comebackAt } and codesRedeemed are filled by fillMissing on load and
+-- bonuses { groupPodClaimed, favouriteAsked, friendsTipSeen, comebackAt } and codesRedeemed are filled by fillMissing on load and
 -- checked by normaliseBonuses.
 -- Pass 9 devices (no version bump: additive, filled by fillMissing on every load): settings.uiSmall and
 --    settings.uiLarge (both off = Normal), the Settings "UI size" option. Two booleans, so they travel through the
@@ -149,7 +149,7 @@ export type Data = {
 	pods: { shiny: number, goldChance: number }, -- pending special pods (streak day 7, weekly chest)
 
 	-- pass 9 retention boosts (additive, filled by fillMissing on load; no version bump)
-	bonuses: { groupPodClaimed: boolean, favouriteAsked: boolean, comebackAt: number }, -- group pod given once; the favourite prompt shown once; os.time() of the last welcome-back boost (0 = never)
+	bonuses: { groupPodClaimed: boolean, favouriteAsked: boolean, friendsTipSeen: boolean, comebackAt: number }, -- group pod given once; the favourite prompt and the friends tip shown once; os.time() of the last welcome-back boost (0 = never)
 	codesRedeemed: { [string]: number }, -- Config.Codes code -> os.time() redeemed (never sent to the client)
 }
 
@@ -242,7 +242,7 @@ function PlayerData.default(now: number): Data
 		unlockSeen = {},
 		unlockBaseline = { stage = 0, level = 0, tames = 0 },
 		pods = { shiny = 0, goldChance = 0 },
-		bonuses = { groupPodClaimed = false, favouriteAsked = false, comebackAt = 0 },
+		bonuses = { groupPodClaimed = false, favouriteAsked = false, friendsTipSeen = false, comebackAt = 0 },
 		codesRedeemed = {},
 	}
 end
@@ -573,6 +573,7 @@ function PlayerData.normaliseBonuses(data: any)
 	end
 	b.groupPodClaimed = b.groupPodClaimed == true
 	b.favouriteAsked = b.favouriteAsked == true
+	b.friendsTipSeen = b.friendsTipSeen == true
 	if type(b.comebackAt) ~= "number" or b.comebackAt ~= b.comebackAt then
 		b.comebackAt = 0
 	end
@@ -671,7 +672,7 @@ export type ClientState = {
 	unlockBaseline: { stage: number, level: number, tames: number },
 	pods: { shiny: number, goldChance: number },
 	lastOnlineAt: number, -- for the "while you were away" line
-	bonuses: { groupPodClaimed: boolean, favouriteAsked: boolean, comebackAt: number }, -- pass 9 (codesRedeemed stays on the server)
+	bonuses: { groupPodClaimed: boolean, favouriteAsked: boolean, friendsTipSeen: boolean, comebackAt: number }, -- pass 9 (codesRedeemed stays on the server)
 }
 
 export type PetBuffs = { Paint: number, Coins: number, Luck: number, Speed: number, Reach: number }
@@ -738,7 +739,7 @@ function PlayerData.toClientState(
 		unlockBaseline = table.clone(d.unlockBaseline),
 		pods = table.clone(d.pods),
 		lastOnlineAt = d.lastOnlineAt,
-		bonuses = table.clone(d.bonuses or { groupPodClaimed = false, favouriteAsked = false, comebackAt = 0 }),
+		bonuses = table.clone(d.bonuses or { groupPodClaimed = false, favouriteAsked = false, friendsTipSeen = false, comebackAt = 0 }),
 	}
 end
 

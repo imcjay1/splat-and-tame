@@ -95,7 +95,7 @@ Analytics.Custom = {
 	GroupJoined = { value = "podGranted", fields = { "source" }, clientReported = false,
 		notes = "Pass 9. First time the server sees the player in the Kaizen Games group. value = 1 when the one-time pod was granted; source = join | check." },
 	FavouritePrompted = { value = "accepted", fields = {}, clientReported = false,
-		notes = "Pass 9. The one favourite prompt was shown (logged by the server from the FavouritePrompted remote). value = 1 when the player favourited." },
+		notes = "Pass 9. The one favourite prompt was shown (logged by the server from the BoostSeen remote, key Favourite). value = 1 when the player favourited." },
 	ComebackGranted = { value = "daysAway", fields = {}, clientReported = false,
 		notes = "Pass 9. The welcome-back boost was granted. value = whole days away." },
 	CodeRedeemed = { value = "gateFraction", fields = { "code", "kind" }, clientReported = false,
