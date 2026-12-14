@@ -252,17 +252,19 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 	end, { variant = if card.equipped then "paper" else "green", width = L.equip.w, height = L.equip.h, size = Kit.type("button"),
 		Position = UDim2.fromOffset(L.equip.x, L.equip.y), ZIndex = 8 })
 
-	-- release: red and the smallest; a second tap within three seconds confirms (it cannot be undone)
-	local armedAt = -math.huge
-	local relBtn: any
-	relBtn = Kit.action(face, api, PetsCopy.ui7.release, not card.equipped, function()
-		if os.clock() - armedAt > 3 then
-			armedAt = os.clock()
-			api.toasts.showText("PetRelease", PetsCopy.ui7.releaseConfirm, "warn", 2.4)
-			Motion.shake(relBtn.Parent or relBtn, { flash = false, amplitude = 5 })
-			return
+	-- release: red and the smallest. It asks first: a confirm card slides over the three buttons, with Keep (the
+	-- safe choice) the larger button and Release the red one. Nothing leaves the pen on a single tap.
+	local confirm: GuiObject? = nil
+	local function closeConfirm()
+		local c = confirm
+		confirm = nil
+		if c then
+			Motion.cancelAll(c)
+			c:Destroy()
 		end
-		armedAt = -math.huge
+	end
+	local function doRelease()
+		closeConfirm()
 		local ok, res = pcall(api.net.invoke, "ReleaseCreature", card.uid)
 		if ok and type(res) == "table" and res.ok then
 			local gained = if type(res.data) == "table" and type(res.data.coinsGained) == "number" then res.data.coinsGained else 0
@@ -271,7 +273,35 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		else
 			api.audio.play("denied", 0.5)
 		end
-	end, { variant = "red", width = L.release.w, height = L.release.h, size = Kit.type("label"),
+	end
+	local function openConfirm()
+		if confirm then
+			return
+		end
+		local CL = PetsModel.releaseConfirm(L, touch, edge)
+		local cHolder, cFace = Ui.surface({
+			Name = "ReleaseConfirm", Position = UDim2.fromOffset(CL.box.x, CL.box.y), Size = UDim2.fromOffset(CL.box.w, CL.box.h),
+			fill = "paper", radius = T7.component.card.radius, elevation = 1, edge = 0, stroke = T7.outline.normal, gloss = false, ZIndex = 20,
+		}, face)
+		confirm = cHolder
+		-- taps on the confirm never reach the buttons under it
+		local sink = Ui.make("TextButton", { Name = "Sink", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), ZIndex = 20 }, cFace)
+		sink.Active = true
+		local text = Ui.text({
+			Name = "Question", text = PetsCopy.render(PetsCopy.ui7.releaseAsk, { name = card.name }), type = "bodyL", ink = true, wrapped = true, scaled = true,
+			Position = UDim2.fromOffset(CL.text.x, CL.text.y), Size = UDim2.fromOffset(CL.text.w, CL.text.h), ZIndex = 21,
+		}, cFace)
+		text.Active = false
+		Kit.action(cFace, api, PetsCopy.ui7.releaseKeep, true, closeConfirm, {
+			variant = "blue", width = CL.keep.w, height = CL.keep.h, size = Kit.type("button"), Position = UDim2.fromOffset(CL.keep.x, CL.keep.y), ZIndex = 22,
+		})
+		Kit.action(cFace, api, PetsCopy.ui7.release, true, doRelease, {
+			variant = "red", width = CL.release.w, height = CL.release.h, size = Kit.type("label"), Position = UDim2.fromOffset(CL.release.x, CL.release.y), ZIndex = 22,
+		})
+		Motion.slideIn(cHolder, "bottom", { distance = 16 })
+		api.audio.play("uiOpen", 0.5)
+	end
+	Kit.action(face, api, PetsCopy.ui7.release, not card.equipped, openConfirm, { variant = "red", width = L.release.w, height = L.release.h, size = Kit.type("label"),
 		Position = UDim2.fromOffset(L.release.x, L.release.y), ZIndex = 8 })
 	return holder
 end

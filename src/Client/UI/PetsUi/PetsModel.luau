@@ -404,6 +404,53 @@ function PetsModel.panelLayout(w: number, h: number, form: string?, gapIn: numbe
 	}
 end
 
+-- The chips at the free end of the tab row, for the width that is left there. In order of importance: Sort (the
+-- only one the player acts on), the team count on phones (there is no Team well there), then how many pets are
+-- owned. Phones get compact chips ("Power", "3 / 4"). A chip that does not fit is left out; when even Sort does not
+-- fit, `sortInGrid` tells the panel to float it on the grid well instead, so Sort is always reachable.
+export type TabChip = { id: string, w: number, compact: boolean }
+function PetsModel.tabChips(rightW: number, form: string?, gapIn: number?): ({ TabChip }, boolean)
+	local gap = gapIn or 8
+	local phone = form == nil or form == "phone"
+	local want: { TabChip } = if phone
+		then { { id = "sort", w = 76, compact = true }, { id = "team", w = 64, compact = true }, { id = "count", w = 72, compact = true } }
+		else { { id = "sort", w = 132, compact = false }, { id = "count", w = 84, compact = false } }
+	local out: { TabChip } = {}
+	local used = 0
+	for _, c in want do
+		local need = c.w + (if #out > 0 then gap else 0)
+		if used + need <= rightW then
+			table.insert(out, c)
+			used += need
+		end
+	end
+	local hasSort = false
+	for _, c in out do
+		hasSort = hasSort or c.id == "sort"
+	end
+	return out, not hasSort
+end
+
+-- What stays of the detail card while the Release confirm is up: the confirm covers the three action buttons and
+-- nothing else, with Keep (the safe choice) the larger of its two buttons.
+export type ConfirmLayout = { box: Rect, text: Rect, keep: Rect, release: Rect }
+function PetsModel.releaseConfirm(d: DetailLayout, minTouch: number, edgeIn: number?): ConfirmLayout
+	local edge = edgeIn or 6
+	local top = d.equip.y - 4
+	local bottom = d.levelUp.y + d.levelUp.h + edge
+	local box = { x = d.equip.x - 4, y = top, w = d.equip.w + 8, h = bottom - top + 2 }
+	local bh = math.max(math.min(minTouch, 56), 40)
+	local by = box.h - 6 - edge - bh
+	local inner = box.w - 16
+	local releaseW = math.floor(math.clamp(inner * 0.38, math.max(minTouch, 64), 160))
+	return {
+		box = box,
+		text = { x = 8, y = 4, w = inner, h = math.max(16, by - 8) },
+		keep = { x = 8, y = by, w = inner - releaseW - 8, h = bh },
+		release = { x = 8 + inner - releaseW, y = by, w = releaseW, h = bh },
+	}
+end
+
 export type DetailLayout = {
 	tall: boolean, -- the art block across the top (PC and tablet); else a small tile beside the name
 	art: Rect, name: Rect, rarity: Rect, level: Rect, xp: Rect,
