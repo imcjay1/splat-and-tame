@@ -171,6 +171,25 @@ function PaintLayout.hintIcon(guide: string, waiting: boolean?): string
 	return "star"
 end
 
+-- Colour, 3D icon and HUD button for EVERY Config.Unlocks feature (the gate's unlock beats, QA ui7b N5). The
+-- later features reuse their unlock card look; the rest follow the brand's colour jobs (Pets pink, Away earnings
+-- teal, Quests orange, Skills violet, Index blue).
+PaintLayout.featureLooks = {
+	StandFireRate = { accent = "orange", icon = "stat_firerate", hud = nil },
+	StandPaint = { accent = "pink", icon = "stat_paint", hud = nil },
+	OfflineEarnings = { accent = "teal", icon = "clock", hud = nil },
+	Quests = { accent = "orange", icon = "quests", hud = "quests" },
+	Index = { accent = "blue", icon = "index", hud = "index" },
+	StatTree = { accent = "violet", icon = "skills", hud = "skills" },
+	Pets = { accent = "pink", icon = "pets", hud = "pets" },
+	StandRange = { accent = "orange", icon = "stat_range", hud = nil },
+	PetUpgrade = { accent = "pink", icon = "stat_petpower", hud = "pets" },
+	StandPen = { accent = "green", icon = "pen", hud = nil },
+} :: { [string]: { accent: string, icon: string, hud: string? } }
+for id, look in PaintLayout.unlockCards do
+	PaintLayout.featureLooks[id] = look
+end
+
 -- Text colour on a ramp face: "ink" (no stroke) or "white" (with the ink stroke Theme7.strokeFor gives).
 function PaintLayout.labelOn(accent: any, key: string): string
 	local r = accent[key]

@@ -120,6 +120,22 @@ t.test("world plates: ink plate, gold price, red when short, grey only when lock
 	t.eq(L.labelOn(T.accent, "pink"), "white")
 end)
 
+t.test("every unlock has a gate beat: ui7 icon, a line, the feature's colour (QA ui7b N5)", function()
+	local icons = readManifest()
+	local Model = require("../src/Client/Onboarding/OnboardingModel") :: any
+	for _, f in Unlocks do
+		local look = L.featureLooks[f.id]
+		t.ok(look ~= nil, "look for " .. f.id)
+		t.ok(icons[look.icon] ~= nil, f.id .. " icon " .. tostring(look.icon))
+		t.ok(T.accent[look.accent] ~= nil and look.accent ~= "grey" and look.accent ~= "blue" or f.id == "Index", f.id .. " has its own colour")
+		local c = Model.beatCopy(OCopy, f.id)
+		t.ok(c ~= nil and #c.title > 0 and #c.body > 0, f.id .. " line")
+	end
+	t.eq(L.featureLooks.Pets.accent, "pink"); t.eq(L.featureLooks.OfflineEarnings.accent, "teal")
+	-- the later features keep their own card; the rest only ever get the beat
+	t.eq(Model.unlockCard(OCopy, "Pets"), nil)
+end)
+
 t.test("unlock and coach copy", function()
 	t.eq(OCopy.showMe, "Show me")
 	t.eq(OCopy.unlockButton, "Got it")
