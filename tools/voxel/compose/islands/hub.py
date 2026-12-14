@@ -72,14 +72,16 @@ SHOWCASE_SPOT = (-10, 22)   # R10 showcase plinth: behind the gift chest (12.8 s
 PLOT_LOCAL = [("P_SpawnPad_A", 0, SPAWN_Z, 0, "spawn"),
               ("O_UpgradeStand_1_Lite", -24, 13, 90, "stand1"), ("O_UpgradeStand_2_Lite", -24, 29, 180, "stand2"),
               ("O_UpgradeStand_3_Lite", 24, 13, 270, "stand3"), ("O_UpgradeStand_4_Lite", 24, 29, 180, "stand4"),
-              ("P_GiftChest_A", -10, SPAWN_Z, 90, "dailyGift"),
+              # (hub9c, Studio v139) the chest steps 2 out and 3 forward (12.4 studs from the pad): it frames the view's
+              # left corner instead of filling a quarter of it
+              ("P_GiftChest_A", -12, SPAWN_Z - 3, 90, "dailyGift"),
               ("P_RebirthShrine_A", 11, 28, 0, "rebirth"), ("P_IndexBoard_A", -11, 28, 0, "index")]
 # Decoration tiers (role decor<n>): src/Server/World/PlotDecor shows tier n and below for the plot's owner
 # (Config.PlotDecor: Pen Space level or rebirths). Walk-through dressing only (no collision slabs: a hidden piece must
 # not leave an invisible wall). Tier 0 is always there.
 PLOT_DECOR = [
     (0, "H_FlowerBed_A", -21, -26, 0), (0, "H_FlowerBed_B", 21, -26, 90),
-    (1, "H_Lantern_A", -16, 9, 0), (1, "H_Lantern_A", 16, 9, 0),
+    (1, "H_Lantern_A", -17, 6, 0), (1, "H_Lantern_A", 17, 6, 0),
     (1, "H_Verge_16_A", -16.5, -8, 90), (1, "H_Verge_16_A", 16.5, -8, 90),
     (2, "H_Banner_A", -7, -25, 0), (2, "H_Banner_B", 7, -25, 0),
     (2, "H_FlowerBed_B", -21, -14, 0), (2, "H_FlowerBed_A", 21, -14, 90),
@@ -229,7 +231,10 @@ class Hub:
         """Fountain garden ring, benches, island banners by each portal, lamps at the Puff Bridge lane, market stalls
         by the egg shop."""
         # garden ring round the fountain basin (x -12..12, z -6..18); the west side is the egg-stand line
-        for x, z, yaw in ((0, -11, 0), (0, 23, 0), (17, 6, 90)):
+        # (hub9c, Studio v139) the south planter (0, 23) stood between the fountain and the board row: a low flower bed
+        # there instead, so the boards read from the plaza
+        self.add("H_FlowerBed_A", 0, PY, 23, 0, cls="S", note="fountain flower bed (south)")
+        for x, z, yaw in ((0, -11, 0), (17, 6, 90)):
             self.box_for(self.add("D_Planter_B", x, PY, z, yaw, cls="M", palette="Meadow_A"), 0.9, "fountain planter")
         # benches facing the fountain
         # (hub4) the third bench (25, 30) made way for the Skill Shrine
