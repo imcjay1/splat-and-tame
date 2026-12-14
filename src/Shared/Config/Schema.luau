@@ -460,6 +460,49 @@ function Schema.validateMovement(m: any, petSpeedCap: number?, err: (string, ...
 	end
 end
 
+-- Pass 9 game feel (feel/juice9): the combo stays bounded and the feel numbers stay in the ranges the design asked for.
+function Schema.validateFeel9(combat: any, err: (string, ...any) -> ())
+	local cb = combat.combo
+	local function num(v: any): boolean
+		return type(v) == "number" and v == v
+	end
+	if not (num(cb.windowSeconds) and cb.windowSeconds >= 3 and cb.windowSeconds <= 30) then
+		err("Combat.combo.windowSeconds: 3 to 30")
+	end
+	if not (num(cb.maxStep) and cb.maxStep >= 2 and cb.maxStep <= 10 and cb.maxStep == math.floor(cb.maxStep)) then
+		err("Combat.combo.maxStep: a whole number 2 to 10")
+	end
+	if not (num(cb.bonusIncomeSecondsPerStep) and cb.bonusIncomeSecondsPerStep > 0) then
+		err("Combat.combo.bonusIncomeSecondsPerStep: > 0")
+	end
+	if not (num(cb.maxBonusIncomeSeconds) and cb.maxBonusIncomeSeconds >= (cb.bonusIncomeSecondsPerStep or 0) and cb.maxBonusIncomeSeconds <= 60) then
+		err("Combat.combo.maxBonusIncomeSeconds: at least one step, at most 60 (a cap, not a jackpot)")
+	end
+	if not (num(cb.minBonusCoins) and cb.minBonusCoins >= 0) then
+		err("Combat.combo.minBonusCoins: >= 0")
+	end
+	if type(cb.sources) ~= "table" or cb.sources.Egg then
+		err("Combat.combo.sources: a set of blaster tame sources (eggs never count)")
+	end
+	local fb = combat.feedback
+	if fb then
+		if not (num(fb.hitStopSeconds) and fb.hitStopSeconds >= 0.03 and fb.hitStopSeconds <= 0.05) then
+			err("Combat.feedback.hitStopSeconds: 0.03 to 0.05")
+		end
+		if not (num(fb.critFovPunch) and fb.critFovPunch >= 0 and fb.critFovPunch <= 6) then
+			err("Combat.feedback.critFovPunch: 0 to 6 degrees")
+		end
+		if not (num(fb.maxNumbersPhone) and fb.maxNumbersPhone >= 3 and fb.maxNumbersPhone <= (fb.maxNumbers or 10)) then
+			err("Combat.feedback.maxNumbersPhone: 3 to maxNumbers")
+		end
+		if type(fb.stickersPerPaint) ~= "table" or not num(fb.stickersBase) then
+			err("Combat.feedback.stickersBase and stickersPerPaint: missing")
+		elseif fb.stickersBase + (fb.stickersPerPaint.phone or 99) > 6 then
+			err("Combat.feedback: phones carry at most 6 splats per creature")
+		end
+	end
+end
+
 -- Pass 9 retention boosts (Config/Boosts) and codes (Config/Codes). eggIds: the pod egg ids that exist.
 function Schema.validateBoosts(b: any, codes: any, eggIds: { [string]: boolean }, err: (string, ...any) -> ())
 	local function frac(name: string, v: any, max: number)
@@ -1515,6 +1558,11 @@ function Schema.validate(c: Config): { string }
 	-- Pass 4 (absent in configs built before it)
 	if c.Combat ~= nil or c.Rebalance ~= nil or c.StatTree ~= nil then
 		Schema.validatePass4(c, err)
+	end
+
+	-- Pass 9 game feel: Combat.combo and the feel numbers (absent in configs built before it)
+	if c.Combat ~= nil and (c.Combat :: any).combo ~= nil then
+		Schema.validateFeel9(c.Combat, err)
 	end
 
 	-- Pass 9 achievements (absent in configs built before it)

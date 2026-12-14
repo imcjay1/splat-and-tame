@@ -15,6 +15,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) :: any
 local Smoothing = require(script.Parent.Smoothing)
+local HitStop = require(script.Parent.HitStop)
 
 local RATE = 18
 local SNAP_DISTANCE = 20
@@ -68,7 +69,8 @@ local function step(dt: number)
 					e.shown = current
 				end
 			end
-			if e.shown ~= e.target then
+			-- pass 9 crit hit-stop: the shown pose holds for a few frames, then eases on
+			if e.shown ~= e.target and HitStop.scale(root.Parent) > 0 then
 				e.shown = e.shown:Lerp(e.target, a)
 			end
 			root.CFrame = e.shown
