@@ -26,7 +26,7 @@ local LightingCfg = require(Shared:WaitForChild("Config"):WaitForChild("Lighting
 
 local AmbientController = {}
 
-local FADE = 2.0
+local FADE = 1.0 -- short crossfade between islands (review 3)
 local player = Players.LocalPlayer
 local rng = Random.new()
 local function rand(): number
@@ -181,10 +181,28 @@ local function build()
 end
 
 -------------------------------------------------------------------------------- islands
+local IslandResolve = require(script.Parent.IslandResolve)
+
+-- Particles follow the island the CAMERA is on (IslandResolve.particleIsland), not the possibly stale
+-- CurrentStage; open sky between islands has none ("None" fades everything out). Lighting and music keep
+-- AmbientZone's rules. The stage tweak applies only when the stage is on that same island.
 local function detectIsland()
 	local place = AmbientZone.get()
-	activeIsland = place.island
-	stageScale = if place.stageId then LightingCfg.stageAmbience[place.stageId] else nil
+	local cam = Workspace.CurrentCamera
+	local p = if cam then cam.CFrame.Position else Vector3.zero
+	local attr = player:GetAttribute(World.PlayerAttributes.CurrentStage)
+	local nextIsland = IslandResolve.particleIsland(attr, p.X, p.Y, p.Z, AmbientZone.islands, AmbientZone.stagesById) or "None"
+	if nextIsland ~= activeIsland then
+		-- the box is already over the new place: the old island's emitters stop at once (they would spawn
+		-- petals in Storm while fading); only the arriving island fades in
+		for id in weights do
+			if id ~= nextIsland then
+				weights[id] = 0
+			end
+		end
+	end
+	activeIsland = nextIsland
+	stageScale = if place.stageId and place.island == activeIsland then LightingCfg.stageAmbience[place.stageId] else nil
 end
 
 local function applyRates()

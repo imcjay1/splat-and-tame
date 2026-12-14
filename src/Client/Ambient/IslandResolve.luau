@@ -98,4 +98,53 @@ function IslandResolve.resolve(
 	return islandPlace(islands, IslandResolve.HOME)
 end
 
+-- Squared distance from a point to a box (0 inside).
+local function dist2(b: { min: Vec, max: Vec }, x: number, y: number, z: number): number
+	local dx = math.max(b.min.x - x, 0, x - b.max.x)
+	local dy = math.max(b.min.y - y, 0, y - b.max.y)
+	local dz = math.max(b.min.z - z, 0, z - b.max.z)
+	return dx * dx + dy * dy + dz * dz
+end
+
+IslandResolve.PARTICLE_PAD = 60 -- studs round an island's bounds that still count as "on" it
+
+-- Which island's PARTICLE ambience plays, decided by where the CAMERA is, never by a possibly stale
+-- CurrentStage (Studio review 3: Meadow petals in Storm, snow in Meadow, Candy sprinkles in Crystal):
+--  1. the camera is inside an island's bounds -> that island;
+--  2. inside the hub's bounds (plus pad) -> "Home" (hub ambience only);
+--  3. within `pad` of an island's bounds -> the nearest such island;
+--  4. otherwise (open sky between islands) -> nil: no island ambience at all.
+-- CurrentStage only breaks a tie when the camera is within pad of two islands at once.
+function IslandResolve.particleIsland(attr: any, camX: number, camY: number, camZ: number, islands: { IslandInfo },
+	stagesById: { [string]: StageInfo }, pad: number?): string?
+	local under = IslandResolve.islandAt(islands, camX, camY, camZ)
+	if under then
+		return under.id
+	end
+	local p = pad or IslandResolve.PARTICLE_PAD
+	local p2 = p * p
+	for _, isl in islands do
+		if isl.id == IslandResolve.HOME and dist2(isl.bounds, camX, camY, camZ) <= p2 then
+			return IslandResolve.HOME
+		end
+	end
+	local preferred = if type(attr) == "string" and stagesById[attr] then stagesById[attr].island else nil
+	local best: string? = nil
+	local bestD = math.huge
+	for _, isl in islands do
+		if isl.id ~= IslandResolve.HOME then
+			local d = dist2(isl.bounds, camX, camY, camZ)
+			if d <= p2 then
+				if isl.id == preferred then
+					return isl.id
+				end
+				if d < bestD then
+					best, bestD = isl.id, d
+				end
+			end
+		end
+	end
+	return best
+end
+
 return IslandResolve

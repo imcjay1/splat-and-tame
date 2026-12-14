@@ -28,20 +28,25 @@ META = {
     "voxel": 1.0,
     "size": (96, 4, 96),
     "ground_y": 4,
-    "budget": 1600,
+    "budget": 3200,
     "variants": {"A": {}},
 }
 
 
 def paint_lawn(g, seed):
+    """(hub6) irregular patches, no grid: the 4-stud-cell blobs of 5b read as pale squares tiling the lawn. Now two
+    smooth noise fields at different scales and thresholds (organic edges, 1-stud steps), plus shapes.ground_decals
+    spots and flower clusters, so no two panels match and nothing lines up with the panel grid."""
+    from voxkit import shapes
     top = g.exposed_top()
     g.fill(g.solid & ~top, "soil")
     g.fill(top, "grass")
     W, _, D = g.shape
-    n = noise.value2d(W // 4 + 1, D // 4 + 1, 5.0, seed, octaves=2)      # 4-stud cells, blobs about 20 across
-    cell = n[(g.X // 4).clip(0, n.shape[0] - 1), (g.Z // 4).clip(0, n.shape[1] - 1)]
-    g.fill(top & (cell > 0.66), "grass.light")
-    g.fill(top & (cell < 0.3), "grass.shade")
+    big = noise.value2d(W, D, 26.0, seed, octaves=2)[:, None, :]
+    small = noise.value2d(W, D, 9.0, seed + 5, octaves=2)[:, None, :]
+    g.fill(top & (big > 0.64) & (small > 0.42), "grass.light")
+    g.fill(top & (big < 0.3) & (small < 0.6), "grass.shade")
+    shapes.ground_decals(g, top, "grass.dark", seed=seed + 9, cluster_roles=("flower_a", "flower_b"))
 
 
 def build(g, ctx):
