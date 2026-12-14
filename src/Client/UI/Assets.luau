@@ -149,11 +149,52 @@ function Assets.shopKey(productId: string): string
 	return Assets.shopFallbackIcon[productId] or "star"
 end
 
+
+------------------------------------------------------------------------ ui7 (Paintbox) art
+-- The 3D voxel icon set (assets/ui7/icons, keys from its manifest.json) and the three tiles (assets/ui7/tiles).
+-- Full-colour art, never tinted. Ids are "" until the orchestrator uploads them and fills them HERE; until then
+-- Ui.icon draws the old glyph of the same name (index, shop, lock, star...) or a shape. Once a ui7 id is set the
+-- ui7 art wins over the old glyph of the same name. A Lune test checks this list against the manifest.
+Assets.UI7_KEYS = {
+	"alert", "branch_blaster", "branch_companion", "branch_fortune", "branch_taming", "check", "chest", "clock",
+	"close", "coin", "daily", "egg", "goals", "index", "island", "lock", "map", "node_alphahunter",
+	"node_alphapack", "node_bigsplat", "node_coinsense", "node_deeppockets", "node_fetch", "node_firmgrip",
+	"node_forgemaster", "node_frenzy", "node_glint", "node_goldentouch", "node_heavypaint", "node_longbarrel",
+	"node_longnap", "node_luckystreak", "node_mastertamer", "node_nightshift", "node_overcharge", "node_packbond",
+	"node_patience", "node_quicktrigger", "node_rapidfire", "node_scholar", "node_splash", "node_splatcrit",
+	"node_stickypaint", "node_thickpaint", "node_thrifty", "node_tracker", "node_trainer", "node_treasurenose",
+	"node_whistle", "pen", "pets", "quests", "rebirth", "settings", "shop", "shop_autotag", "shop_biggerpen",
+	"shop_doublecoins", "shop_egg", "shop_luckboost", "shop_luckylure", "shop_petslots", "shop_vip", "skillpoint",
+	"skills", "star", "stat_coins", "stat_crit", "stat_firerate", "stat_luck", "stat_paint", "stat_petpower",
+	"stat_range", "stat_speed", "stat_xp",
+}
+Assets.UI7_TILES = { ui7_teeth = "header_teeth", ui7_dots = "dot_grid", ui7_burst = "burst" } -- key -> file in assets/ui7/tiles
+
+Assets.ui7 = {} :: { [string]: Entry }
+for _, key in Assets.UI7_KEYS do
+	Assets.ui7[key] = { id = "", colour = true }
+end
+Assets.ui7.ui7_teeth = { id = "", colour = true, tile = { 24, 8 } }
+Assets.ui7.ui7_dots = { id = "", colour = true, tile = { 32, 32 } }
+Assets.ui7.ui7_burst = { id = "", colour = true }
+
+-- Set one ui7 id (the orchestrator's upload step may also edit the table above directly).
+function Assets.setUi7(key: string, id: string)
+	local e = Assets.ui7[key]
+	if e then
+		e.id = id
+	end
+end
+
 -- Atlas glyphs have no id of their own: they take the atlas id.
 function Assets.get(key: string): Entry?
+	local seven = Assets.ui7[key]
+	if seven and (seven.id ~= "" and seven.id ~= "rbxassetid://0") then
+		return seven -- uploaded ui7 art wins
+	end
 	local e = Assets.images[key]
 	if not e then
-		return nil
+		return seven -- a ui7-only key with no art yet: the caller draws a shape
 	end
 	if e.atlas and e.id == "" then
 		return { id = Assets.ATLAS_ID, rect = e.rect, size = e.size, slice = e.slice, tile = e.tile, atlas = e.atlas, colour = e.colour }
