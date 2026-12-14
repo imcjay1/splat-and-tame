@@ -76,6 +76,8 @@ Analytics.Custom = {
 	LevelUp = { value = "level", fields = {}, clientReported = false },
 	IndexOpened = { value = "entries", fields = {}, clientReported = true },
 	ShopOpened = { value = "minutesPlayed", fields = { "source" }, clientReported = true },
+	UiSizeChanged = { value = "factor", fields = { "size" }, clientReported = true,
+		notes = "pass 9 devices: the Settings UI size option. factor = 90, 100 or 115 (percent); size = small, normal or large." },
 	SessionEnd = { value = "minutes", fields = { "tames", "funnelStep", "bucket" }, clientReported = false,
 		notes = "bucket = the session length bucket label (12 Dec), see SessionBucket." },
 	SessionBucket = { value = "bucketMinutes", fields = { "bucket" }, clientReported = false,
@@ -89,6 +91,13 @@ Analytics.Custom = {
 		notes = "Every stage unlock. minutesPlayed = stats.playSeconds / 60, rounded to 0.1, compared with Stage.reachMinutes to re-tune pacing." },
 	PlotDecorTier = { value = "tier", fields = { "source" }, clientReported = false,
 		notes = "Pass 9 hub. An owner's plot decoration tier went up during the session (Config.PlotDecor). source = pen (Pen Space level) or rebirth." },
+	-- Pass 9 (long-term goals and social)
+	AchievementDone = { value = "minutesPlayed", fields = { "achievementId", "tier" }, clientReported = false },
+	AchievementClaimed = { value = "coins", fields = { "achievementId", "tier" }, clientReported = false },
+	TitleEquipped = { value = "rebirths", fields = { "titleId" }, clientReported = false },
+	ProfileViewed = { value = "minutesPlayed", fields = { "source" }, clientReported = true,
+		notes = "source = prompt (walked up to a player), list (player list) or board (hub leaderboard)." },
+	AchievementsOpened = { value = "ready", fields = { "source" }, clientReported = true },
 	GateStuck = { value = "coinsShortFraction", fields = { "stageId" }, clientReported = false,
 		notes = "Logged when the GateStuck offer condition fires (Economy.offers.gateStuck), whether or not the offer is shown. value = 1 - coins / gate coins." },
 }

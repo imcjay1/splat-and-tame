@@ -733,6 +733,9 @@ end
 
 -- 1 -> 1 + amount -> 1 (0.06 snap, then 0.14 back).
 function Motion.punch(inst: GuiObject, amount: number?): Handle
+	if Motion.isReduced() then
+		return doneHandle() -- a punch is decoration: reduced motion skips it (pass 9)
+	end
 	local host = scaleHost(inst)
 	local sc = uiScaleOf(host)
 	return sequence(host, {
