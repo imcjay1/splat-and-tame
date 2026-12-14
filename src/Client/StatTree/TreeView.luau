@@ -750,7 +750,7 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 				local fl = Draw.text(box, { Name = "Now", text = from, token = "label", colour = C.inkSoft, Size = UDim2.new(0, 0, 1, 0) })
 				fl.AutomaticSize, fl.LayoutOrder = Enum.AutomaticSize.X, 1
 			end
-			local arrow = Ui.icon("arrowRight", 12, C.inkFaint, box)
+			local arrow = Ui.icon("arrow_right", 12, C.inkFaint, box)
 			arrow.LayoutOrder = 2
 			local tl = Draw.text(box, { Name = "Next", text = to, token = "bodyL", colour = toColour, Size = UDim2.new(0, 0, 1, 0) })
 			tl.AutomaticSize, tl.LayoutOrder = Enum.AutomaticSize.X, 3

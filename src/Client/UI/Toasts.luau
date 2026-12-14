@@ -22,9 +22,8 @@ local Deps = require(script.Parent.Deps)
 
 local Toasts = {}
 
--- ui7 3D icons where the set has one (QA ui7 M4): the tick, the cross, and the alert in place of the flat warning
--- triangle. "info" keeps its old glyph until ui7/icons2 delivers one.
-local ICON_GLYPH: { [string]: string } = { good = "check", bad = "close", info = "info", warn = "alert" }
+-- ui7 3D icons per tone (Icons7.toast in the manifest): tick, cross, the blue info badge, the warning triangle.
+local ICON_GLYPH: { [string]: string } = { good = "check", bad = "close", info = "info", warn = "warning" }
 
 local queue = ToastQueue.new(Theme7.flow.toastRows, Theme7.flow.toastSeconds)
 local gui: ScreenGui

@@ -51,7 +51,7 @@ function UnlockCards.show(featureId: string, onClose: (() -> ())?): boolean
 	if not c then
 		return false
 	end
-	local look = PaintLayout.unlockCards[featureId] or { accent = "blue", icon = "star", hud = nil }
+	local look = PaintLayout.unlockCards[featureId] or { accent = "blue", icon = "unlock", hud = nil }
 	local canPoint = look.hud ~= nil
 	-- inside a gate moment: one more beat in the same card frame
 	if gateBusy() then

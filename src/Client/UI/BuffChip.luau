@@ -16,7 +16,7 @@ local lastText = ""
 local lastW = 0
 
 function BuffChip.build(parent: Instance, onTap: () -> ())
-	local holder, label = Ui.chip({ Name = "BuffChip", text = "", icon = "heart", iconSize = 18, width = 140, height = BuffModel.CHIP_H, variant = "good", stroke = Theme.stroke.thin, pad = 8 }, parent)
+	local holder, label = Ui.chip({ Name = "BuffChip", text = "", icon = "stat_petpower", iconSize = 18, width = 140, height = BuffModel.CHIP_H, variant = "good", stroke = Theme.stroke.thin, pad = 8 }, parent)
 	els.holder, els.label = holder, label
 	holder.Visible = false
 	local hit = Ui.make("TextButton", { Name = "Hit", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), ZIndex = 12 }, holder)

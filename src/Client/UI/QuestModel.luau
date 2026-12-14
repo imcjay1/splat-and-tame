@@ -24,12 +24,11 @@ export type View = {
 }
 
 -- Icon (Assets key) per quest kind; a few defs have their own.
--- ui7 3D icon keys wherever the set has one that fits (QA ui7 M4). "flock" below is still the old flat bird: the
--- ui7/icons2 branch is making the missing art, so nothing is substituted for it here.
+-- ui7 3D icon keys only (assets/ui7/icons; the same map is Icons7.quest in the manifest).
 QuestModel.kindIcons = {
-	Tame = "stat_paint", Chest = "chest", EquipPet = "pets", EarnCoins = "coin", VisitStage = "island", PetLevel = "stat_petpower", Alpha = "star",
+	Tame = "tame", Chest = "chest", EquipPet = "pets", EarnCoins = "stat_coins", VisitStage = "island", PetLevel = "pet_level", Alpha = "alpha",
 } :: { [string]: string }
-QuestModel.defIcons = { NewSpecies = "index", JoinFlock = "flock", TameRare = "star", TameEpic = "star" } :: { [string]: string }
+QuestModel.defIcons = { NewSpecies = "index", JoinFlock = "flock", TameRare = "rare", TameEpic = "rare" } :: { [string]: string }
 
 function QuestModel.iconFor(def: string, kind: string): string
 	return QuestModel.defIcons[def] or QuestModel.kindIcons[kind] or "star"

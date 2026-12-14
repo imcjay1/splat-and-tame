@@ -69,8 +69,8 @@ local Net: any = Deps.Net
 local FEATURE_ICON: { [string]: string } = {
 	Quests = "quests", Pets = "pets", StatTree = "skills", Index = "index", TravelMap = "map", DailyGift = "daily",
 	OfflineEarnings = "clock", EggShop = "egg", Rebirth = "rebirth", StandPaint = "stat_paint", StandFireRate = "stat_firerate",
-	StandRange = "stat_range", StandPen = "pen", PetUpgrade = "stat_petpower", Fusion = "star", MakeShiny = "star",
-	MakeGold = "star", RushQuests = "clock", WeeklyQuests = "goals",
+	StandRange = "stat_range", StandPen = "pen", PetUpgrade = "stat_petpower", Fusion = "fuse", MakeShiny = "shiny",
+	MakeGold = "golden", RushQuests = "rush", WeeklyQuests = "weekly",
 }
 
 -- Title, body, colour, icon and "Show me" for a feature: onboarding's unlock card copy when it has one, else the
@@ -81,7 +81,7 @@ local function beatFor(featureId: string): BeatSpec
 	local title: string = featureId
 	local body: string? = nil
 	local accent: string = "blue"
-	local icon: string = FEATURE_ICON[featureId] or "star"
+	local icon: string = FEATURE_ICON[featureId] or "unlock"
 	local showMe: (() -> ())? = nil
 	if ob then
 		local ok, res = pcall(function(): any
@@ -343,7 +343,7 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 					tile(row, i, w, h, "star", tl.text or "", Copy.ui7Hud.gateReward)
 				elseif tl.kind == "unlock" and tl.unlock then
 					local u = tl.unlock :: any
-					tile(row, i, w, h, u.icon or u.iconKey or "star", u.title, Copy.ui7Hud.unlocked, Theme7.ramp(u.accent or "blue").onLight)
+					tile(row, i, w, h, u.icon or u.iconKey or "unlock", u.title, Copy.ui7Hud.unlocked, Theme7.ramp(u.accent or "blue").onLight)
 				else
 					tile(row, i, w, h, "star", Copy.render(Copy.ui7Hud.more, { n = tl.more }), Copy.ui7Hud.moreSub)
 				end
@@ -357,7 +357,7 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 		me.refreshTiles = nil
 		Ui.setVariant(face, u.accent or "blue", 0.25)
 		local iconSize = math.floor(cardH * 0.56)
-		local ic = Ui.icon(u.icon or u.iconKey or "star", iconSize, nil, beatHost)
+		local ic = Ui.icon(u.icon or u.iconKey or "unlock", iconSize, nil, beatHost)
 		ic.AnchorPoint = Vector2.new(0, 0.5)
 		ic.Position = UDim2.new(0, 22, 0.46, 0)
 		ic.ZIndex = 8
@@ -397,7 +397,7 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 			if i > 4 then
 				break
 			end
-			tile(list, i, math.min(each, 220), 64, u.icon or "star", u.title, Copy.ui7Hud.unlocked, Theme7.ramp(u.accent or "blue").onLight)
+			tile(list, i, math.min(each, 220), 64, u.icon or "unlock", u.title, Copy.ui7Hud.unlocked, Theme7.ramp(u.accent or "blue").onLight)
 		end
 	end
 

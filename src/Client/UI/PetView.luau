@@ -174,6 +174,6 @@ function PetView.buffs(petBuffs: { [string]: number }?, cfg: any): { Buff }
 end
 
 -- Trait icon key (Assets glyph names).
-PetView.traitIcon = { Paint = "paint", Coins = "coin_outline", Luck = "luck", Speed = "lightning", Reach = "blaster" } :: { [string]: string }
+PetView.traitIcon = { Paint = "stat_paint", Coins = "stat_coins", Luck = "stat_luck", Speed = "stat_speed", Reach = "stat_range" } :: { [string]: string }
 
 return PetView

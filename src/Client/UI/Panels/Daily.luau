@@ -150,7 +150,7 @@ local function runCelebration(api: any, m: any, ref: TileRef, dots: { any }, day
 		Motion.tween(ref.icon, 0.2, "decel", { Position = p - UDim2.fromOffset(0, 30) })
 		-- day 7: the chest opens as the reward lifts out (art only; the shape fallback stays closed)
 		if day.day == 7 and ref.icon:IsA("ImageLabel") then
-			local open = Assets.get("chest_daily_open")
+			local open = Assets.get("chest_open")
 			if open and Assets.isReal(open.id) then
 				ref.icon.Image = open.id
 			end
@@ -160,7 +160,7 @@ local function runCelebration(api: any, m: any, ref: TileRef, dots: { any }, day
 		if day.kind == "Coins" or day.kind == "LuckBoost" then
 			local target = api.coinsTarget()
 			if target then
-				Motion.flyTo(Kit.centre(ref.holder), target, if day.kind == "Coins" then "coin" else "luck", 12, {})
+				Motion.flyTo(Kit.centre(ref.holder), target, if day.kind == "Coins" then "coin" else "stat_luck", 12, {})
 			elseif day.kind == "Coins" then
 				api.coinBurst(12)
 			end
@@ -222,7 +222,7 @@ return {
 		local streak = state.daily and state.daily.streak or 0
 		if api.headerRight and streak > 0 and not api.headerRight:FindFirstChild("StreakChip") then
 			local chipHolder = Ui.chip({
-				Name = "StreakChip", text = Copy.render(Copy.panels.dailyStreakChip, { n = streak }), variant = "paper", icon = "star",
+				Name = "StreakChip", text = Copy.render(Copy.panels.dailyStreakChip, { n = streak }), variant = "paper", icon = "streak",
 				width = 132, height = T7.pick(T7.component.chip.height, api.form),
 			}, api.headerRight)
 			chipHolder.Name = "StreakChip"

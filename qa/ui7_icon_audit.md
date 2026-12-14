@@ -102,3 +102,9 @@ src/Client/UI/IconShapes.luau:25 | Frame silhouettes (flock bird, heart, crown..
 - Index milestones and chests (Panels/Index.luau:124 "chest", :285 star/island tabs), stands (Stands.luau:57 stat_* and pen), gate signs (GateSigns.luau coin/check), stage strip island badge, onboarding coach (PaintLayout.hintIcon), utility row (settings, goals, lock padlocks), Shop tabs: all ui7 keys.
 - Rarity badges are text chips on rarity colours (no glyph).
 - rbxasset://textures/particles/sparkles_main (FeedbackFx.luau:29, ChestHint.luau:58, Stands.luau:279) and sparkle_4pt are particle textures, not icons.
+
+## Status after wiring (merge of main 20207f26)
+Every line above now resolves to a ui7 key. Kept on purpose: the pen full nudge banner (UI.client.luau:283) stays
+text only; the pen chip itself swaps to `pen_full` while the pen is full (Hud.luau refreshPen). Guard:
+tests/ui7_no_flat_glyphs.spec.luau fails on any icon key in src/Client that is not in the manifest, on private-use
+font glyphs (utf8.char 0xE0xx) and on rbxasset://textures other than particles/.

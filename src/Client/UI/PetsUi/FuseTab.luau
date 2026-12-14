@@ -92,7 +92,7 @@ local function actionCard(content: Instance, api: any, card: PetsModel.Card, a: 
 	local h = 96
 	local face = Kit.card(content, h, nil, order)
 	local accent = if a.action == "Gold" then PetCard.GOLD elseif a.action == "Shiny" then PetCard.SHINY else 0xFFD86A
-	local ic = Ui.icon(if a.action == "Star" then "star" elseif a.action == "Shiny" then "sparkle" else "crown", 34, if a.possible then accent else C.faint, face)
+	local ic = Ui.icon(if a.action == "Star" then "star" elseif a.action == "Shiny" then "shiny" else "golden", 34, if a.possible then accent else C.faint, face)
 	ic.Position = UDim2.fromOffset(12, 14)
 	ic.ZIndex = 6
 	local bw = 128

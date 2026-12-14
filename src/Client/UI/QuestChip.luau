@@ -38,7 +38,7 @@ function QuestChip.build(parent: Instance, onTap: () -> ())
 		Name = "Title", text = "", type = "heading", align = Enum.TextXAlignment.Left, ZIndex = 5, fit = true, minSize = 11,
 		Size = UDim2.new(1, -54, 0, 24), Position = UDim2.fromOffset(14, 6),
 	}, face)
-	els.icon = Ui.icon("star", 22, C.coin, face)
+	els.icon = Ui.icon("quests", 22, nil, face)
 	els.icon.AnchorPoint = Vector2.new(1, 0)
 	els.icon.Position = UDim2.new(1, -12, 0, 7)
 	els.icon.ZIndex = 5
