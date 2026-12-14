@@ -508,6 +508,7 @@ Copy.locks = {
 	unlockedPlain = "New feature unlocked",
 	kinds = { Level = "level {n}", Rebirth = "rebirth {n}", Tames = "{n} {n|tame|tames}", Stage = "stage {n}", Pets = "{n} {n|pet|pets}" },
 }
+Copy.leaderboard = { players = "Players", stage = "Stage", rebirths = "Rebirths" }
 Copy.notify = {
 	ok = "OK",
 	collect = "Collect",
@@ -578,6 +579,106 @@ Copy.shopBlurbs = {
 	LuckyLure = "Calls in a Rare or better creature that only you can tag.",
 	LuckBoost30 = "Doubles your luck for 30 minutes. Extra time adds on.",
 	PetSlots = "Two more pet slots, so more pets follow you and add their bonuses.",
+}
+
+-- ui7: HUD and notification flow (brief 2)
+Copy.ui7Hud = {
+	players = "Players",
+	gateOpen = "GATE OPEN",
+	newStage = "NEW STAGE",
+	newIsland = "NEW ISLAND",
+	stageOf = "{island}, Stage {n} of {total}",
+	gateReward = "GATE REWARD",
+	entryReward = "ON ENTRY",
+	unlocked = "UNLOCKED",
+	more = "+{n} more",
+	moreSub = "unlocked",
+	tapContinue = "Tap to continue",
+	tapNext = "Tap to continue. Next: {next}",
+	alsoUnlocked = "Also unlocked",
+	showMe = "Show me",
+	gotIt = "Got it",
+	nextGate = "Next gate {cost}",
+	flockChip = "Golden Flock {time}",
+	flockSoon = "Golden Flock in {time}",
+}
+
+-- ui7: kit and panels (brief 1)
+Copy.panels.dailyStreakChip = "{n}-day streak"
+Copy.ui7 = {
+	teamTitle = "Team",
+	teamOut = "{n} of {max} out",
+	teamChip = "Team {n} / {max}",
+	teamBoost = "Team boost",
+	owned = "{n} / {max}",
+	levelShort = "Lv {n}",
+	level = "Level {n}",
+	unknown = "?",
+	found = "Found {n} / {max}",
+	claim = "Claim",
+	lockedAt = "Opens at {what}",
+	questTabs = { today = "Today", rush = "Rush", weekly = "Weekly" },
+	questsInGoals = "These quests are in your Goals.",
+	openGoals = "Open Goals",
+}
+
+-- ui7: shop and remaining panels (brief 4). Shop card lines follow the mock (ui7_mock_shop_*): one benefit line on
+-- PC (two at most), a shorter one on phones.
+Copy.ui7shop = {
+	tabs = { Passes = "Passes", Boosts = "Boosts", Eggs = "Eggs" },
+	caption = {
+		Passes = "Passes are yours for good",
+		Boosts = "Boosts stack with your passes",
+		Eggs = "Pods restock in {time}",
+	},
+	blurbs = {
+		DoubleCoins = "Double every coin you earn, for good.",
+		AutoTag = "Tags the nearest creature for you.",
+		BiggerPen = "10 more pen slots.",
+		VIP = "Gold tag, gold paint, extra luck.",
+		PetSlots = "Bring two more pets with you.",
+		LuckyLure = "Calls a Rare or better, just for you.",
+		LuckBoost30 = "Double luck for 30 minutes.",
+	},
+	short = {
+		DoubleCoins = "Double coins, for good",
+		AutoTag = "Tags creatures for you",
+		BiggerPen = "10 more pen slots",
+		VIP = "Gold tag, paint and luck",
+		PetSlots = "Two more pets",
+		LuckyLure = "A Rare or better",
+		LuckBoost30 = "2x luck, 30 min",
+	},
+	owned = "Owned",
+	soon = "Coming soon",
+	soldOut = "Sold out",
+	locked = "Locked",
+	mostPopular = "MOST POPULAR",
+	bestValue = "BEST VALUE",
+	bestForYou = "BEST FOR YOU",
+	stock = "{stock} left",
+	eggsEmpty = "Visit the pod shop at home to see today's pods.",
+	thanks = "Thank you!",
+}
+
+-- ui7: the other brief 4 panels (welcome back, map, rebirth, settings, unlock, stage egg).
+Copy.ui7panels = {
+	welcomeTitle = "Welcome back!",
+	welcomeBody = "Your pen kept earning while you were away",
+	away = "Away {away}",
+	earnsFor = "Earns for up to {hours}",
+	collect = "Collect",
+	mapStages = "{n} / 20 stages",
+	mapLockedGate = "Opens at {stage}",
+	mapHere = "You are here",
+	rebirthNow = "Now",
+	rebirthNext = "After rebirth",
+	rebirthKeep = "You keep",
+	rebirthReset = "Resets",
+	settingsOn = "On",
+	settingsOff = "Off",
+	unlockGate = "Open the gate",
+	eggOdds = "Odds",
 }
 
 return Copy

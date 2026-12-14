@@ -1,25 +1,35 @@
 --!strict
--- 3D guidance: a beam from the player to a target plus a bobbing arrow above it. Used for the Sky Ladder
--- pad and the Pen Space stand. Client-only parts under Workspace.SplatGuide. Roblox runtime.
+-- 3D guidance: a glowing line along the walkable route from the player to a target (Onboarding/Route: round
+-- fences, over bridges) plus a bobbing arrow above it. Used for the goal chip's beams: the bridge, the next gate,
+-- the goal stand and the Pen Space stand. Client-only parts under Workspace.SplatGuide. Roblox runtime.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local GuideModel = require(script.Parent.GuideModel)
-local Theme = require(script.Parent.Theme)
 local Ui = require(script.Parent.UiKit)
+-- The walkable route is shared with the onboarding guide (pass 7): both draw the way the player has to walk.
+local Onboarding = script.Parent.Parent:WaitForChild("Onboarding")
+local Route = require(Onboarding:WaitForChild("Route"))
+local RouteMath = require(Onboarding:WaitForChild("RouteMath"))
+local Paint = require(Onboarding:WaitForChild("Paint"))
 
 local Guide = {}
 
-type Entry = { target: Instance, anchor: Part, beam: Beam, glow: Beam, a1: Attachment, arrow: GuiObject, hideWithin: number, glowBase: number, style: string }
+local SEGMENTS = 14 -- beam pieces along the route (enough to bend round a corner and over a bridge)
+local LIFT = 0.45 -- the line floats just over the floor so it never z-fights the deck
+local MAX_DRAWN = 260 -- studs of route drawn ahead of the player
+
+type Entry = {
+	target: Instance, anchor: Part, host: Part, atts: { Attachment }, beams: { Beam }, glows: { Beam },
+	arrow: GuiObject, hideWithin: number, glowBase: number, style: string, route: Route.Tracker,
+}
 local entries: { [string]: Entry } = {}
 local folder: Folder
 -- While the onboarding flow runs it owns the guidance (Onboarding/GuidePath): these beams stay hidden so the player
 -- follows one thing at a time. They come back the moment the flow ends.
 local suppressed = false
-local playerAtt: Attachment? = nil
-local playerRoot: BasePart? = nil
 
 local function pivotOf(inst: Instance): Vector3?
 	if inst:IsA("Model") then
@@ -30,44 +40,29 @@ local function pivotOf(inst: Instance): Vector3?
 	return nil
 end
 
-local function ensurePlayerAttachment(): Attachment?
+local function rootPart(): BasePart?
 	local char = Players.LocalPlayer.Character
 	local root = if char then char:FindFirstChild("HumanoidRootPart") else nil
-	if not root or not root:IsA("BasePart") then
-		return nil
-	end
-	if root ~= playerRoot or not playerAtt or playerAtt.Parent ~= root then
-		playerRoot = root
-		local att = root:FindFirstChild("GuideAttachment")
-		if not att then
-			att = Instance.new("Attachment")
-			att.Name = "GuideAttachment"
-			att.Parent = root
-		end
-		playerAtt = att :: Attachment
-		for _, e in entries do
-			e.beam.Attachment0 = playerAtt
-			e.glow.Attachment0 = playerAtt
-		end
-	end
-	return playerAtt
+	return if root and root:IsA("BasePart") then root else nil
 end
 
 function Guide.clear(key: string)
 	local e = entries[key]
 	if e then
+		e.route:reset()
 		e.anchor:Destroy()
+		e.host:Destroy()
 		entries[key] = nil
 	end
 end
 
--- Points at `target` (Model or BasePart). Replaces any existing guide with the same key. `style` is "bright"
--- (default) or "dim" (GuideModel.styles): a dim beam says "that way, when you are ready".
+-- Points at `target` (Model or BasePart) along the walkable route. Replaces any existing guide with the same key.
+-- `style` is "bright" (default) or "dim" (GuideModel.styles): a dim line says "that way, when you are ready".
 function Guide.set(key: string, target: Instance, colour: number, hideWithin: number?, style: string?)
 	local look = GuideModel.styles[style or "bright"] or GuideModel.styles.bright
 	local existing = entries[key]
 	if existing and existing.target == target and existing.style == (style or "bright") then
-		return -- same target, same look: keep the live beam instead of rebuilding it every second
+		return -- same target, same look: keep the live line instead of rebuilding it every second
 	end
 	Guide.clear(key)
 	local pos = pivotOf(target)
@@ -75,28 +70,69 @@ function Guide.set(key: string, target: Instance, colour: number, hideWithin: nu
 		return
 	end
 	local anchor = Ui.anchor(folder, pos + Vector3.new(0, 2, 0), "Guide_" .. key)
-	local a1 = Instance.new("Attachment")
-	a1.Parent = anchor
-	local beam = Ui.make("Beam", {
-		Attachment0 = ensurePlayerAttachment(), Attachment1 = a1, Width0 = 0.5, Width1 = 0.5,
-		Color = ColorSequence.new(Ui.rgb(colour)), LightEmission = 1, FaceCamera = true,
-		Segments = 1, Transparency = NumberSequence.new(look.beam),
-	}, anchor)
-	-- soft wide glow beam under the crisp one, so the line reads against bright sky and grass
-	local glow = Ui.make("Beam", {
-		Attachment0 = ensurePlayerAttachment(), Attachment1 = a1, Width0 = 1.6, Width1 = 1.6,
-		Color = ColorSequence.new(Ui.rgb(colour)), LightEmission = 1, FaceCamera = true,
-		Segments = 1, Transparency = NumberSequence.new(look.glow),
-	}, anchor)
-	local gui = Ui.make("BillboardGui", { Size = UDim2.fromOffset(64, 64), StudsOffset = Vector3.new(0, 5, 0), AlwaysOnTop = true, MaxDistance = 400, LightInfluence = 0 }, anchor)
-	-- ink-outlined arrow glyph in the accent colour; the bob runs from Heartbeat so it follows the anchor
-	local arrow = Ui.icon("arrowDown", math.floor(56 * look.arrowScale), colour, gui)
-	if arrow:IsA("ImageLabel") then
-		arrow.ImageTransparency = look.arrowAlpha
+	local host = Ui.anchor(folder, Vector3.zero, "GuideRoute_" .. key)
+	local atts: { Attachment } = {}
+	for i = 1, SEGMENTS + 1 do
+		local a = Instance.new("Attachment")
+		a.Name = "R" .. i
+		a.Parent = host
+		atts[i] = a
 	end
+	local beams: { Beam } = {}
+	local glows: { Beam } = {}
+	for i = 1, SEGMENTS do
+		beams[i] = Ui.make("Beam", {
+			Attachment0 = atts[i], Attachment1 = atts[i + 1], Width0 = 0.5, Width1 = 0.5,
+			Color = ColorSequence.new(Ui.rgb(colour)), LightEmission = 1, FaceCamera = true,
+			Segments = 1, Transparency = NumberSequence.new(look.beam), Enabled = false,
+		}, host)
+		-- soft wide glow under the crisp line, so it reads against bright grass
+		glows[i] = Ui.make("Beam", {
+			Attachment0 = atts[i], Attachment1 = atts[i + 1], Width0 = 1.6, Width1 = 1.6,
+			Color = ColorSequence.new(Ui.rgb(colour)), LightEmission = 1, FaceCamera = true,
+			Segments = 1, Transparency = NumberSequence.new(look.glow), Enabled = false,
+		}, host)
+	end
+	local gui = Ui.make("BillboardGui", { Size = UDim2.fromOffset(64, 64), StudsOffset = Vector3.new(0, 5, 0), AlwaysOnTop = true, MaxDistance = 400, LightInfluence = 0 }, anchor)
+	-- the Paintbox gold voxel arrow (the same as the HUD pointer and the onboarding guide); a dim guide is smaller and
+	-- fainter. The bob runs from Heartbeat so it follows the anchor.
+	local size = math.floor(56 * look.arrowScale)
+	local arrow = Ui.make("CanvasGroup", { Name = "ArrowGroup", BackgroundTransparency = 1, Size = UDim2.fromOffset(size, size), GroupTransparency = look.arrowAlpha }, gui)
+	Paint.arrow(arrow, size, 2)
 	arrow.AnchorPoint = Vector2.new(0.5, 0.5)
 	arrow.Position = UDim2.fromScale(0.5, 0.5)
-	entries[key] = { target = target, anchor = anchor, beam = beam, glow = glow, a1 = a1, arrow = arrow, hideWithin = hideWithin or 8, glowBase = look.glow, style = style or "bright" }
+	entries[key] = {
+		target = target, anchor = anchor, host = host, atts = atts, beams = beams, glows = glows, arrow = arrow,
+		hideWithin = hideWithin or 8, glowBase = look.glow, style = style or "bright", route = Route.new(),
+	}
+end
+
+local function setEnabled(e: Entry, on: boolean)
+	for i = 1, SEGMENTS do
+		e.beams[i].Enabled = on
+		e.glows[i].Enabled = on
+	end
+end
+
+-- Lays the beam pieces along the route from the player's feet to the target.
+local function layRoute(e: Entry, root: BasePart, pos: Vector3, glowAlpha: number)
+	local feet = root.Position - Vector3.new(0, root.Size.Y / 2 + 2.6, 0)
+	local line = e.route:update({ x = feet.X, y = feet.Y, z = feet.Z }, { x = pos.X, y = pos.Y, z = pos.Z }, e.target)
+	local cum = RouteMath.cumulative(line)
+	local length = math.min(cum[#cum] or 0, MAX_DRAWN)
+	if length < 0.5 then
+		setEnabled(e, false)
+		return
+	end
+	for i = 1, SEGMENTS + 1 do
+		local p = RouteMath.at(line, cum, length * (i - 1) / SEGMENTS)
+		e.atts[i].WorldPosition = Vector3.new(p.x, p.y + LIFT, p.z)
+	end
+	local glowSeq = NumberSequence.new(glowAlpha)
+	for i = 1, SEGMENTS do
+		e.glows[i].Transparency = glowSeq
+	end
+	setEnabled(e, true)
 end
 
 -- The onboarding flow hides these beams while it runs (see `suppressed`).
@@ -117,7 +153,7 @@ function Guide.init()
 	folder.Name = "SplatGuide"
 	folder.Parent = Workspace
 	RunService.Heartbeat:Connect(function()
-		local att = ensurePlayerAttachment()
+		local root = rootPart()
 		local t = os.clock()
 		for key, e in entries do
 			if not e.target.Parent then
@@ -126,14 +162,20 @@ function Guide.init()
 				local pos = pivotOf(e.target)
 				if pos then
 					e.anchor.Position = pos + Vector3.new(0, 2, 0)
-					local near = playerRoot ~= nil and (playerRoot.Position - pos).Magnitude < e.hideWithin
-					e.beam.Enabled = att ~= nil and not near and not suppressed
-					e.glow.Enabled = e.beam.Enabled
-					e.arrow.Visible = not suppressed
-					-- 0.6 s sine bob, 8 px; the glow beam breathes in step
+					local near = root ~= nil and (root.Position - pos).Magnitude < e.hideWithin
+					-- 0.6 s sine bob, 8 px; the glow breathes in step
 					local ph = math.sin(t * (2 * math.pi / 1.2))
 					e.arrow.Position = UDim2.new(0.5, 0, 0.5, ph * 8)
-					e.glow.Transparency = NumberSequence.new(math.min(1, e.glowBase + ph * 0.08))
+					e.arrow.Visible = not suppressed
+					if root and not near and not suppressed then
+						local ok, err = pcall(layRoute, e, root, pos, math.min(1, e.glowBase + ph * 0.08))
+						if not ok then
+							warn("Guide: " .. tostring(err))
+							setEnabled(e, false)
+						end
+					else
+						setEnabled(e, false)
+					end
 				end
 			end
 		end

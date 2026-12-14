@@ -13,6 +13,8 @@ local RewardAdapter = require(script.Parent.Parent.RewardAdapter)
 local Ui: any = require(script.Parent.Parent.UiKit)
 
 local C = Theme.colours :: any
+local T7 = require(script.Parent.Parent.Theme7)
+local PetCard = require(script.Parent.Parent.PetsUi.PetCard)
 local seen: { [string]: boolean } = {} -- ids the player has looked at this session
 local loadedAt = os.time() - 5
 
@@ -24,23 +26,19 @@ local function island(api: any, id: string): any
 	return api.config.IslandById[id]
 end
 
--- Island-palette bar (palette[1] to palette[2]); UiKit's progress only knows Theme variants.
-local function paletteBar(parent: Instance, ratio: number, top: number, bottom: number, size: UDim2, pos: UDim2): Frame
-	local track = Ui.frame({ Name = "SetBar", Size = size, Position = pos, BackgroundColor3 = Ui.rgb(C.sunk) }, parent)
-	Ui.pill(track)
-	Ui.stroke(track, Theme.stroke.normal, C.ink).ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	if ratio > 0 then
-		local fill = Ui.frame({ Name = "Fill", Size = UDim2.fromScale(math.clamp(ratio, 0.04, 1), 1), BackgroundColor3 = Ui.rgb(bottom) }, track)
-		Ui.pill(fill)
-		Ui.make("UIGradient", { Color = ColorSequence.new(Ui.rgb(top), Ui.rgb(bottom)), Rotation = 90 }, fill)
-		fill.BackgroundColor3 = Color3.new(1, 1, 1) -- a gradient multiplies the fill colour, so the fill must be white
-	end
-	return track
+-- Set completion: a striped bar in the island's own colours (Theme7.island through the "island:<Id>" variant).
+local function paletteBar(parent: Instance, ratio: number, islandId: string, size: UDim2, pos: UDim2): Frame
+	local bar = Ui.progress(parent, { ratio = ratio, variant = if T7.island[islandId] then "island:" .. islandId else "blue", height = size.Y.Offset, stripes = ratio < 1 })
+	bar.frame.Name = "SetBar"
+	bar.frame.Size = size
+	bar.frame.Position = pos
+	bar.frame.ZIndex = 5
+	return bar.frame
 end
 
 local function lockLabel(parent: Instance, text: string, size: UDim2, pos: UDim2, minTouch: number)
 	local tag = Ui.make("Frame", { Name = "LockedLabel", BackgroundTransparency = 1, Size = size, Position = pos }, parent)
-	local ic = Ui.icon("lock", 22, C.faint, tag)
+	local ic = Ui.icon("lock", 22, T7.colours.inkFaint, tag)
 	ic.AnchorPoint = Vector2.new(0, 0.5)
 	ic.Position = UDim2.new(0, 4, 0.5, 0)
 	Kit.fit(tag, text, 16, C.faint, Enum.TextXAlignment.Left, UDim2.new(1, -34, 1, 0), UDim2.fromOffset(32, 0))
@@ -61,18 +59,19 @@ local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, o
 	Kit.fit(card, g.name, Kit.type("heading"), C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(leftW, 28), UDim2.fromOffset(14, 8))
 	local found = Copy.render(Copy.panels.indexSetFound, { found = prog.found, total = prog.total })
 	Kit.fit(card, found, Kit.type("body"), C.muted, Enum.TextXAlignment.Left, UDim2.fromOffset(leftW, 22), UDim2.fromOffset(14, 38))
-	paletteBar(card, prog.ratio, p1, p2, UDim2.fromOffset(leftW, 14), UDim2.fromOffset(14, cardH - 14 - 14))
+	local barH = T7.pick(T7.component.progress.height, api.form)
+	paletteBar(card, prog.ratio, g.id, UDim2.fromOffset(leftW, barH), UDim2.fromOffset(14, cardH - barH - 12))
 
 	if prog.state == "none" then
 		return Kit.holder(card)
 	end
-	local pill = Ui.chip({ text = Copy.render(Copy.panels.indexBoostEach, { percent = Format.percent(each) }), variant = "good", width = rightW, height = 24 }, card)
+	local pill = Ui.chip({ text = Copy.render(Copy.panels.indexBoostEach, { percent = Format.percent(each) }), variant = "green", width = rightW, height = 24 }, card)
 	pill.Position = UDim2.fromOffset(rx, 6)
 	local by = 34
 	if prog.state == "locked" then
 		lockLabel(card, Copy.render(Copy.panels.indexFindAll, { n = prog.needed }), UDim2.fromOffset(rightW, api.minTouch), UDim2.fromOffset(rx, by), api.minTouch)
 	elseif prog.state == "claimed" then
-		local chip = Ui.chip({ text = Copy.panels.indexClaimed, icon = "check", variant = "good", width = rightW, height = 36 }, card)
+		local chip = Ui.chip({ text = Copy.panels.indexClaimed, icon = "check", variant = "green", width = rightW, height = 36 }, card)
 		chip.Position = UDim2.fromOffset(rx, by + math.floor((api.minTouch - 36) / 2))
 	else
 		local busy = false
@@ -94,7 +93,7 @@ local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, o
 			local holder = Kit.holder(btn)
 			local at = Kit.centre(holder)
 			holder:Destroy()
-			local chip = Ui.chip({ text = Copy.panels.indexClaimed, icon = "check", variant = "good", width = rightW, height = 36 }, card)
+			local chip = Ui.chip({ text = Copy.panels.indexClaimed, icon = "check", variant = "green", width = rightW, height = 36 }, card)
 			chip.Position = UDim2.fromOffset(rx, by + math.floor((api.minTouch - 36) / 2))
 			Motion.pop(chip)
 			Motion.confetti(at, 30, { p1 or 0xFFC93C, p2 or 0xFFFFFF, 0xFFFFFF, C.coin }, {})
@@ -122,12 +121,12 @@ local function chestCard(content: Instance, api: any, g: PanelModels.IndexGroup,
 	local text = if done then Copy.panels.indexChestsAll
 		elseif nextCoins > 0 then Copy.render(Copy.panels.indexChestsNext, { opened = counts.opened, total = counts.total, coins = Format.coins(nextCoins) })
 		else Copy.render(Copy.panels.indexChests, { opened = counts.opened, total = counts.total })
-	local ic = Ui.icon("chest_daily", 30, C.coin, card)
+	local ic = Ui.icon("chest", 34, nil, card)
 	ic.AnchorPoint = Vector2.new(0, 0.5)
 	ic.Position = UDim2.new(0, 14, 0.5, -6)
 	ic.ZIndex = 5
 	Kit.fit(card, text, Kit.type("body"), C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(W - 70, 22), UDim2.fromOffset(54, 8)).ZIndex = 5
-	paletteBar(card, if counts.total > 0 then counts.opened / counts.total else 0, p1, p2, UDim2.fromOffset(W - 70, 12), UDim2.fromOffset(54, 38))
+	paletteBar(card, if counts.total > 0 then counts.opened / counts.total else 0, g.id, UDim2.fromOffset(W - 70, 14), UDim2.fromOffset(54, 36))
 	return Kit.holder(card)
 end
 
@@ -160,75 +159,15 @@ local function milestoneCard(content: Instance, api: any, order: number): GuiObj
 	return Kit.holder(card)
 end
 
-local function buildCell(grid: Instance, api: any, e: PanelModels.IndexEntry, i: number, metrics: any, isNew: boolean, rank: number): GuiObject
-	local cfg = api.config
+-- A species as the shared rarity block (PetCard.block); an undiscovered one is the grey lock tile with "?".
+local function buildCell(grid: Instance, api: any, e: PanelModels.IndexEntry, i: number, _metrics: any, isNew: boolean, rank: number): GuiObject
 	local holder = Ui.make("Frame", { Name = "Cell", BackgroundTransparency = 1, LayoutOrder = i }, grid)
-	local radius = Theme.radius.large
-	if not e.found then
-		-- undiscovered: a deep well with a plain thin frame, the silhouette, "???"
-		local f = Ui.frame({ Name = "Frame", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(C.sunkDeep) }, holder)
-		Ui.corner(f, radius)
-		Ui.stroke(f, Theme.stroke.thin, C.faint).ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-		local ic = Ui.creatureIcon(f, cfg.Icons, e.id, false, { Size = UDim2.fromOffset(metrics.icon, metrics.icon), Position = UDim2.new(0.5, 0, 0.5, -6), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 2 })
-		if ic then
-			ic.ImageTransparency = 0.2
-		end
-		local n = Kit.fit(f, Copy.panels.indexUnknown, Kit.type("label"), C.faint, Enum.TextXAlignment.Center, UDim2.new(1, -8, 0, metrics.strip), UDim2.new(0, 4, 1, -metrics.strip - 2))
-		n.ZIndex = 3
-		return holder
-	end
-	local rid = e.rarity
-	local outer = Ui.frame({ Name = "Frame", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(e.colour) }, holder)
-	Ui.corner(outer, radius)
-	Ui.stroke(outer, Theme.stroke.normal, C.ink).ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	Ui.gradientFor(outer, "rarity:" .. rid) -- Mythic and Secret animate
-	-- real art: the 9-slice rarity frame (Mythic and Secret have their own) takes over from the flat gradient border
-	local frameKey = if rid == "Mythic" then "rarity_frame_mythic" elseif rid == "Secret" then "rarity_frame_secret" else "rarity_frame_9s"
-	local frameArt = Ui.slice(frameKey, { Name = "RarityFrame", Size = UDim2.fromScale(1, 1), ZIndex = 8 }, outer)
-	if frameArt then
-		Ui.gradientFor(frameArt, "rarity:" .. rid)
-		outer.BackgroundTransparency = 1
-		for _, d in outer:GetChildren() do
-			if d:IsA("UIGradient") or d:IsA("UIStroke") then
-				d:Destroy()
-			end
-		end
-	end
-	local inner = Ui.frame({ Name = "Well", Position = UDim2.fromOffset(4, 4), Size = UDim2.new(1, -8, 1, -8), BackgroundColor3 = Ui.rgb(C.sunk), ZIndex = 2 }, outer)
-	Ui.corner(inner, radius - 4)
-	-- a soft rarity-tinted disc behind the icon stands in for the radial cell background
-	local glowSize = UDim2.fromOffset(metrics.icon + 14, metrics.icon + 14)
-	local glow = Ui.slice("cell_bg_radial", {
-		Name = "Glow", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, -6), Size = glowSize,
-		ImageColor3 = Ui.rgb((Theme.rarity :: any)[rid].glow), ImageTransparency = 0.55, ZIndex = 3,
-	}, inner)
-	if not glow then
-		glow = Ui.frame({ Name = "Glow", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, -6), Size = UDim2.fromOffset(metrics.icon - 6, metrics.icon - 6), BackgroundColor3 = Ui.rgb((Theme.rarity :: any)[rid].glow), BackgroundTransparency = 0.82, ZIndex = 3 }, inner)
-		Ui.pill(glow)
-	end
-	Ui.creatureIcon(inner, cfg.Icons, e.id, true, { Size = UDim2.fromOffset(metrics.icon, metrics.icon), Position = UDim2.new(0.5, 0, 0.5, -6), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 4 })
-	-- name strip along the bottom
-	local strip = Ui.frame({ Name = "NameStrip", BackgroundColor3 = Ui.rgb(C.ink), BackgroundTransparency = 0.25, Size = UDim2.new(1, 0, 0, metrics.strip), Position = UDim2.new(0, 0, 1, -metrics.strip), ZIndex = 5 }, inner)
-	Ui.corner(strip, radius - 4)
-	Kit.fit(strip, CreatureIcon.tileName(true, e.name, Copy.panels.indexUnknown), Kit.type("label"), C.white, Enum.TextXAlignment.Center, UDim2.new(1, -8, 1, 0), UDim2.fromOffset(4, 0)).ZIndex = 6
-	-- count chip top-right, rarity pip top-left
-	local count = Ui.frame({ Name = "Count", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -4, 0, 4), Size = UDim2.fromOffset(34, 18), BackgroundColor3 = Ui.rgb(C.sunk), ZIndex = 6 }, inner)
-	Ui.pill(count)
-	Ui.stroke(count, Theme.stroke.thin, C.ink)
-	Kit.fit(count, Copy.render(Copy.panels.indexSeen, { count = e.count }), Kit.type("micro"), C.white, Enum.TextXAlignment.Center, UDim2.new(1, -4, 1, 0), UDim2.fromOffset(2, 0)).ZIndex = 7
-	local pip = Ui.frame({ Name = "Pip", Position = UDim2.fromOffset(6, 7), Size = UDim2.fromOffset(10, 10), BackgroundColor3 = Ui.rgb(if rid == "Secret" then Theme.rarityText(rid) else e.colour), ZIndex = 6 }, inner)
-	Ui.pill(pip)
-	Ui.stroke(pip, 2, C.ink)
-	if isNew then
-		local nf = Ui.chip({ text = Copy.panels.indexNew, variant = "bad", width = 48, height = 20, pad = 5, size = 12 }, holder)
-		nf.Position = UDim2.fromOffset(-4, -6)
-		nf.ZIndex = 10
-		if api.firstRender then
-			Motion.pop(nf, { delay = 0.15 })
-		end
-	end
-	if rank >= 5 and api.firstRender then
-		Motion.shine(outer, { once = true })
+	local b = PetCard.block(holder, api, {
+		creatureId = e.id, rarity = e.rarity, name = CreatureIcon.tileName(e.found, e.name, Copy.panels.indexUnknown), found = e.found,
+		corner = if e.found then Copy.render(Copy.panels.indexSeen, { count = e.count }) else nil, isNew = isNew, z = 2,
+	})
+	if e.found and rank >= 5 and api.firstRender then
+		Motion.shine(b.face, { once = true })
 	end
 	return holder
 end
@@ -265,7 +204,7 @@ local function openDetail(api: any, e: PanelModels.IndexEntry)
 	local rdef = cfg.RarityById[rid]
 
 	local backdrop = Ui.make("TextButton", {
-		Name = "DetailBackdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(C.scrim), BackgroundTransparency = 1,
+		Name = "DetailBackdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(T7.colours.scrim), BackgroundTransparency = 1,
 		Text = "", AutoButtonColor = false, BorderSizePixel = 0, ZIndex = 1,
 	}, overlay)
 	Motion.tween(backdrop, 0.15, "standard", { BackgroundTransparency = 0.45 })
@@ -277,7 +216,7 @@ local function openDetail(api: any, e: PanelModels.IndexEntry)
 	local H = math.min(api.windowH - 24, 28 + iconSize + (if d.found then rowsH + 16 else 64))
 	local holder, face = Ui.surface({
 		Name = "Detail", Size = UDim2.fromOffset(W, H), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-		fill = "card", radius = Theme.radius.large, elevation = 3, stroke = Theme.stroke.heavy, ZIndex = 2,
+		fill = "card", radius = T7.component.card.radius, elevation = 3, edge = T7.edge.card, stroke = T7.outline.thick, gloss = false, ZIndex = 2,
 	}, backdrop)
 	-- a tap on the card closes too (the card must not let the tap fall through to the content below)
 	local sink = Ui.make("TextButton", { Name = "Sink", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 20 }, face)
@@ -288,44 +227,26 @@ local function openDetail(api: any, e: PanelModels.IndexEntry)
 		closeDetail(api, backdrop, holder)
 	end)
 
-	-- icon tile with a rarity glow (or a dark well for an undiscovered creature)
-	local tile = Ui.frame({
-		Name = "Tile", Position = UDim2.fromOffset(14, 14), Size = UDim2.fromOffset(iconSize, iconSize),
-		BackgroundColor3 = Ui.rgb(if d.found then C.sunk else C.sunkDeep), ZIndex = 3,
-	}, face)
-	Ui.corner(tile, Theme.radius.large)
-	Ui.stroke(tile, Theme.stroke.normal, if d.found then C.ink else C.faint).ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	if d.found then
-		local glow = Ui.slice("cell_bg_radial", {
-			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1),
-			ImageColor3 = Ui.rgb((Theme.rarity :: any)[rid].glow), ImageTransparency = 0.45, ZIndex = 3,
-		}, tile)
-		if not glow then
-			local disc = Ui.frame({ AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.8, 0.8), BackgroundColor3 = Ui.rgb((Theme.rarity :: any)[rid].glow), BackgroundTransparency = 0.8, ZIndex = 3 }, tile)
-			Ui.pill(disc)
-		end
-	end
-	local ic = Ui.creatureIcon(tile, cfg.Icons, e.id, d.found, {
-		Size = UDim2.fromScale(0.86, 0.86), Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 4,
-	})
-	if ic and not d.found then
-		ic.ImageTransparency = 0.2
-	end
+	-- the creature as the shared rarity block (the grey lock tile with "?" while undiscovered)
+	local tile = Ui.make("Frame", { Name = "Tile", BackgroundTransparency = 1, Position = UDim2.fromOffset(14, 14), Size = UDim2.fromOffset(iconSize, iconSize), ZIndex = 3 }, face)
+	PetCard.block(tile, api, { creatureId = e.id, rarity = rid, name = "", found = d.found, z = 3 })
 
 	-- tier word (rarity gradient) and name beside the icon
 	local textX = 14 + iconSize + 12
 	local textW = W - textX - 12
 	if d.found then
-		local tier = Ui.text({
-			text = if rdef then rdef.displayName else rid, size = Kit.type("heading"), font = "display", colour = C.white, fit = true,
-			align = Enum.TextXAlignment.Left, Size = UDim2.fromOffset(textW, 30), Position = UDim2.fromOffset(textX, 18), ZIndex = 6,
+		-- the tier as a rarity chip: a rarity gradient as text does not read on a white card
+		local tierName: string = if rdef then rdef.displayName else rid
+		local tier = Ui.chip({
+			Name = "Tier", text = tierName, variant = "rarity:" .. rid, width = math.min(textW, math.max(84, #tierName * 11 + 24)),
+			height = T7.pick(T7.component.chip.height, api.form), Position = UDim2.fromOffset(textX, 18), ZIndex = 6,
 		}, face)
-		Ui.textGradient(tier, "rarity:" .. rid)
+		tier.Name = "Tier"
 	end
 	Kit.fit(face, d.title, Kit.type("title"), C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(textW, 34), UDim2.fromOffset(textX, if d.found then 52 else 18)).ZIndex = 6
 	if d.hint then
 		local hint = Ui.text({
-			text = d.hint, size = Kit.type("body"), colour = C.muted, outline = false, wrapped = true, align = Enum.TextXAlignment.Left,
+			text = d.hint, size = Kit.type("body"), colour = T7.colours.inkSoft, wrapped = true, align = Enum.TextXAlignment.Left,
 			alignY = Enum.TextYAlignment.Top, Size = UDim2.fromOffset(textW, iconSize - 36), Position = UDim2.fromOffset(textX, 56), ZIndex = 6,
 		}, face)
 		hint.TextTruncate = Enum.TextTruncate.AtEnd
@@ -352,14 +273,16 @@ end
 
 return {
 	title = Copy.panels.indexTitle,
-	accent = "button",
+	feature = "index",
+	accent = "blue",
 	icon = "index",
 	watch = { "index", "indexRewards", "chests", "indexMilestone", "highestStage" },
-	tabs = function(api: any): { string }
+	-- island tabs wear their island's colours; the rares tab is gold
+	tabs = function(api: any): { any }
 		local tabs = PanelModels.indexTabs(groupsFor(api), Copy.panels.indexTabRares)
-		local out = {}
+		local out: { any } = {}
 		for _, t in tabs do
-			table.insert(out, t.label)
+			table.insert(out, { label = t.label, icon = if t.id == "Special" then "star" else "island", accent = if T7.island[t.id] then "island:" .. t.id else "gold" })
 		end
 		return out
 	end,

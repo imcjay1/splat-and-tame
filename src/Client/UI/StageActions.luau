@@ -65,8 +65,14 @@ function StageActions.unlockResult(stageId: string, res: any): boolean
 		return false
 	end
 	if res.ok then
-		celebrate(stage)
-		Toasts.show("StageUnlocked", { stage = stage.displayName })
+		-- pass 7: the gate moment says it (one card with its beats); the fanfare stays, the toast and flash go
+		Audio.play("gateFanfare", 0.9)
+		local ok, StageBanner = pcall(require, script.Parent.StageBanner)
+		if ok and type(StageBanner) == "table" and (StageBanner :: any).gateOpened then
+			(StageBanner :: any).gateOpened(stageId)
+		else
+			celebrate(stage)
+		end
 		return true
 	end
 	if res.code == "Locked" and type(res.data) == "table" and type((res.data :: any).missing) == "table" then

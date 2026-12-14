@@ -39,7 +39,8 @@ end)
 
 t.test("margins respect notch insets and a floor", function()
 	local m = L.margins({ top = 0, left = 0, bottom = 0, right = 0 }, 1)
-	t.eq(m.top, 8)
+	t.eq(m.top, L.TOP_CLEAR) -- pass 7: a visible gap under the Roblox top bar buttons
+	t.eq(m.left, 8)
 	local n = L.margins({ top = 47, left = 0, bottom = 34, right = 0 }, 1)
 	t.eq(n.top, 51)
 	t.eq(n.bottom, 38)
@@ -95,11 +96,12 @@ end)
 t.test("side button rows and columns at PC, iPhone 14 and iPad", function()
 	-- sideRows used to come back as the toast row count (a shadowed local); pin the real values
 	local cases = {
-		{ "PC", 1280, 720, false, 5, 1 },
+		-- pass 7 main rail: PC and tablet landscape 2 columns, phone landscape 3 x 2, portrait one column
+		{ "PC", 1280, 720, false, 3, 2 },
 		{ "iPhone 14 portrait", 390, 844, true, 5, 1 },
-		{ "iPhone 14 landscape", 844, 390, true, 3, 2 },
+		{ "iPhone 14 landscape", 844, 390, true, 2, 3 },
 		{ "iPad portrait", 820, 1180, true, 5, 1 },
-		{ "iPad landscape", 1180, 820, true, 5, 1 },
+		{ "iPad landscape", 1180, 820, true, 3, 2 },
 	}
 	for _, c in cases do
 		local hud = L.hud(L.compute(c[2], c[3], c[4]), 5)
@@ -109,8 +111,8 @@ t.test("side button rows and columns at PC, iPhone 14 and iPad", function()
 		t.eq(hud.toastRows >= 1 and hud.toastRows <= 3, true, c[1] .. " toast rows")
 	end
 	local pc = L.hud(L.compute(1280, 720, false), 5)
-	t.eq(pc.sideCols, 1, "PC is one column")
-	t.eq(pc.sideRows, 5, "PC rows are not the toast row count")
+	t.eq(pc.sideCols, 2, "PC rail is two columns (pass 7)")
+	t.eq(pc.sideRows, 3, "PC rows are not the toast row count")
 end)
 
 t.test("paint meter never overlaps the fire thumb zone or other HUD blocks on touch", function()
@@ -188,14 +190,14 @@ t.test("HUD sizes follow the device class table", function()
 	t.eq(desk.chipW, 196)
 end)
 
-t.test("the income sub-pill overlaps the coins pill by 10 and the coins rect includes the overhang", function()
+t.test("pass 7: the +n/s chip sits inside the coin plate, right of centre", function()
 	for _, v in VIEWPORTS do
 		local info = L.compute(v.w, v.h, v.touch)
 		local hud = L.hud(info, 5)
-		t.near(hud.income.y, hud.pill.y + hud.pill.h - 10, 1e-9, v.name)
-		t.ok(hud.coins.h >= hud.pill.h + 18 - 1e-9, v.name)
-		t.ok(hud.income.y + hud.income.h <= hud.coins.y + hud.coins.h + 1e-9, v.name .. ": income inside coins rect")
-		t.ok(math.abs((hud.income.x + hud.income.w / 2) - (hud.pill.x + hud.pill.w / 2)) < 1e-9, v.name .. ": centred")
+		t.ok(hud.income.x >= hud.coins.x and hud.income.x + hud.income.w <= hud.coins.x + hud.coins.w, v.name .. ": inside horizontally")
+		t.ok(hud.income.y >= hud.coins.y and hud.income.y + hud.income.h <= hud.coins.y + hud.coins.h + 1e-9, v.name .. ": inside vertically")
+		t.ok(hud.income.x > hud.coins.x + hud.coins.w / 2, v.name .. ": right of centre")
+		t.eq(hud.pill, hud.coins, v.name)
 	end
 end)
 

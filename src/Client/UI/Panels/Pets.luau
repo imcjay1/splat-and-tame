@@ -1,11 +1,14 @@
 --!strict
--- Pets panel v2 (pass 4, design section 3). Two tabs:
---   Pets: team power and the five summed boosts (capped ones in gold), the slot row with Equip Best (it pulses when
---         it would change the team), the selected pet's detail card (Upgrade with hold to repeat, Equip, Fuse), sort
---         and filter chips, and the grid of pet cards (power, boost, stars, Shiny/Gold badge, level and XP, copies).
+-- Pets panel (UI pass 7, Paintbox; rules from pass 4, design section 3). Three tabs:
+--   All pets: a fixed body. The grid well (the only thing that scrolls) holds the pets as rarity blocks, equipped
+--         first with a tick; the detail card beside it never scrolls: Equip (primary), Level up with its coin cost
+--         (hold to repeat), Release (danger, smallest). Tablet and PC add the Team well above the grid; phones show
+--         a "Team 3 / 4" chip at the end of the tab row instead.
 --   Fuse: FuseTab (three actions, substitute toggle, the ceremony). Locked until Fusion with the Locks padlock.
--- Rules and prices come from Shared/Logic/Design4 through PetsUi/PetsModel and FuseModel (Lune-tested); the server
--- (pets4-server: EquipPet, EquipBestPets, UpgradePet, FusePet) decides. Roblox runtime.
+--   Eggs: the way to the pods panel.
+-- Layout is PetsModel.panelLayout and detailLayout; rules and prices come from Shared/Logic/Design4 through
+-- PetsUi/PetsModel and FuseModel (all Lune-tested); the server (EquipPet, UpgradePet, FusePet, ReleaseCreature)
+-- decides. Roblox runtime.
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 
@@ -31,59 +34,30 @@ local PetsNet = require(PetsUi.PetsNet)
 local PetsHud = require(PetsUi.PetsHud)
 local Forge = require(PetsUi.Forge)
 
+local T7 = require(script.Parent.Parent.Theme7)
+local ClientState = require(script.Parent.Parent.ClientState)
+
 local C = Theme.colours :: any
 local petsCfg = Deps.Config.Pets
 local session = PetsDeps.session
 local TRAITS = { "Paint", "Coins", "Luck", "Speed", "Reach" }
 local slotTiles: { GuiObject } = {}
+local sortFloats = false -- the tab row has no room for Sort: it floats on the grid well
+local sortButtonFn: ((Instance, number, boolean, number) -> any)? = nil
 
 ------------------------------------------------------------------------ team
-local function teamCard(content: Instance, api: any, team: PetsModel.Team, order: number): GuiObject
-	local W = api.contentW
-	local h = 104
-	local face = Kit.card(content, h, nil, order)
-	local bolt = Ui.icon("lightning", 30, PetCard.GOLD, face)
-	bolt.Position = UDim2.fromOffset(12, 10)
-	bolt.ZIndex = 6
-	Kit.fit(face, PetsCopy.team.title, Kit.type("micro"), C.muted, Enum.TextXAlignment.Left, UDim2.fromOffset(160, 14), UDim2.fromOffset(48, 8)).ZIndex = 6
-	local p = Kit.fit(face, if team.count > 0 then PetsModel.short(team.power) else "-", Kit.type("heading") + 4, PetCard.GOLD, Enum.TextXAlignment.Left,
-		UDim2.fromOffset(200, 28), UDim2.fromOffset(48, 20))
-	p.ZIndex = 6
-	if team.count == 0 then
-		Kit.fit(face, PetsCopy.team.none, Kit.type("micro"), C.faint, Enum.TextXAlignment.Right, UDim2.fromOffset(W - 260, 16), UDim2.new(1, -12 - (W - 260), 0, 20)).ZIndex = 6
-	end
-	local colW = math.floor((W - 16) / #TRAITS)
-	for i, t in TRAITS do
-		local v = team.boosts[t] or 0
-		local capped = team.capped[t] == true
-		local col = if capped then PetCard.GOLD elseif v > 0 then Theme.grad.good.top else C.faint
-		local x = 8 + (i - 1) * colW
-		local ic = Ui.icon(PetCard.TRAIT_ICON[t] or "star", 18, if v > 0 then C.white else C.faint, face)
-		ic.AnchorPoint = Vector2.new(0.5, 0)
-		ic.Position = UDim2.fromOffset(x + colW / 2, 54)
-		ic.ZIndex = 6
-		Kit.fit(face, if v > 0 then "+" .. PetsModel.percent(v) .. (if capped then " " .. PetsCopy.team.capped else "") else "-", Kit.type("label"), col,
-			Enum.TextXAlignment.Center, UDim2.fromOffset(colW - 4, 18), UDim2.fromOffset(x + 2, 72)).ZIndex = 6
-		Kit.fit(face, PetCard.traitName(t), Kit.type("micro") - 2, C.muted, Enum.TextXAlignment.Center, UDim2.fromOffset(colW - 4, 12), UDim2.fromOffset(x + 2, 90)).ZIndex = 6
-	end
-	return Kit.holder(face)
+local function deps(): PetsModel.Deps
+	return PetsDeps.get(ClientState.get() or {})
 end
 
------------------------------------------------------------------------- slots
-local function slotTile(parent: Instance, api: any, slot: PetView.Slot, size: number, byUid: { [string]: PetsModel.Card })
-	local holder = Ui.make("Frame", { Name = "Slot" .. slot.index, BackgroundTransparency = 1, LayoutOrder = slot.index }, parent)
-	local f = Ui.frame({ Name = "Face", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(if slot.status == "locked" then C.sunkDeep else C.sunk) }, holder)
-	Ui.corner(f, Theme.radius.normal)
+-- UI pass 7 (Paintbox). The Team well (tablet and PC): the equipped pets as rarity blocks, the next empty slot as a
+-- dashed well with a plus, the next locked slot as a grey lock tile naming what opens it, and the team's boost.
+local function slotCell(parent: Instance, api: any, slot: PetView.Slot, x: number, y: number, size: number, byUid: { [string]: PetsModel.Card }): GuiObject
+	local holder = Ui.make("Frame", { Name = "Slot" .. slot.index, BackgroundTransparency = 1, Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(size, size + PetsModel.EDGE), ZIndex = 5 }, parent)
+	local hit = Ui.make("TextButton", { Name = "Hit", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), ZIndex = 12 }, holder)
 	local card = if slot.uid then byUid[slot.uid] else nil
-	local strokeCol = if card then PetCard.rarityColour(card.rarity) elseif slot.status == "locked" then C.faint else C.muted
-	Ui.stroke(f, if card then Theme.stroke.thick else Theme.stroke.thin, strokeCol).ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	local hit = Ui.make("TextButton", { Name = "Hit", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), ZIndex = 9 }, f)
 	if card then
-		PetIcon.draw(f, api, card.creatureId, { Size = UDim2.fromOffset(size - 18, size - 26), Position = UDim2.new(0.5, 0, 0, 3), AnchorPoint = Vector2.new(0.5, 0), ZIndex = 3 })
-		if card.star > 0 then
-			PetCard.stars(f, card.star, 8, UDim2.new(0.5, 0, 0, 2), Vector2.new(0.5, 0), 6)
-		end
-		Kit.fit(f, PetsModel.short(card.power), Kit.type("micro"), PetCard.GOLD, Enum.TextXAlignment.Center, UDim2.new(1, -4, 0, 16), UDim2.new(0, 2, 1, -18)).ZIndex = 5
+		PetCard.block(holder, api, { creatureId = card.creatureId, rarity = card.rarity, name = card.name, level = card.level, equipped = true, selected = card.uid == session.selected, z = 5 })
 		Motion.press(hit, { face = holder })
 		hit.Activated:Connect(function()
 			api.audio.play("uiClick", 0.5)
@@ -91,20 +65,29 @@ local function slotTile(parent: Instance, api: any, slot: PetView.Slot, size: nu
 			api.refresh()
 		end)
 	elseif slot.status == "empty" then
-		local ic = Ui.icon("plus", math.floor(size * 0.4), C.faint, f)
-		ic.AnchorPoint = Vector2.new(0.5, 0.5)
-		ic.Position = UDim2.new(0.5, 0, 0.42, 0)
-		ic.ZIndex = 3
-		Kit.fit(f, PetsCopy.slots.empty, Kit.type("micro"), C.faint, Enum.TextXAlignment.Center, UDim2.new(1, -4, 0, 16), UDim2.new(0, 2, 1, -20)).ZIndex = 5
+		-- an empty slot: a dashed well with a plus
+		local well = Ui.make("Frame", { Name = "Empty", BackgroundColor3 = Ui.rgb(T7.colours.paperWell), BorderSizePixel = 0, Size = UDim2.new(1, 0, 1, -PetsModel.EDGE), ZIndex = 5 }, holder)
+		Ui.corner(well, T7.component.slot.radius)
+		local st = Ui.stroke(well, T7.component.slot.outline, T7.colours.inkSoft)
+		st.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		pcall(function()
+			(st :: any).DashPattern = { 6, 5 } -- a dashed outline where the engine has it; solid otherwise
+		end)
+		local plus = Ui.icon("plus", math.floor(size * 0.4), T7.colours.inkSoft, well)
+		plus.AnchorPoint = Vector2.new(0.5, 0.5)
+		plus.Position = UDim2.fromScale(0.5, 0.5)
+		plus.ZIndex = 6
 		hit.Activated:Connect(function()
 			api.toasts.show("PetSlotHint")
 		end)
 	else
-		local ic = Ui.icon("lock", math.floor(size * 0.36), C.faint, f)
-		ic.AnchorPoint = Vector2.new(0.5, 0.5)
-		ic.Position = UDim2.new(0.5, 0, 0.38, 0)
-		ic.ZIndex = 3
-		Kit.fit(f, PetView.slotLabel(slot, Copy.pets), Kit.type("micro"), C.muted, Enum.TextXAlignment.Center, UDim2.new(1, -4, 0, 16), UDim2.new(0, 2, 1, -20)).ZIndex = 5
+		local _, tile = Ui.surface({ Name = "Locked", Size = UDim2.new(1, 0, 1, -PetsModel.EDGE), fill = "grey", radius = T7.component.slot.radius, elevation = 2, edge = PetsModel.EDGE, ZIndex = 5 }, holder)
+		local lock = Ui.icon("lock", math.floor(size * 0.42), T7.colours.white, tile)
+		lock.AnchorPoint = Vector2.new(0.5, 0.5)
+		lock.Position = UDim2.fromScale(0.5, 0.4)
+		lock.ZIndex = 6
+		local label = Ui.text({ text = PetView.slotLabel(slot, Copy.pets), type = "micro", colour = T7.colours.white, fit = true, Size = UDim2.new(1, -6, 0, 18), Position = UDim2.new(0, 3, 1, -22), ZIndex = 7 }, tile)
+		label.Active = false
 		hit.Activated:Connect(function()
 			if slot.unlock == "pass" then
 				api.open("shop", { tab = 1 })
@@ -116,55 +99,57 @@ local function slotTile(parent: Instance, api: any, slot: PetView.Slot, size: nu
 	return holder
 end
 
-local function slotsCard(content: Instance, api: any, state: any, cards: { PetsModel.Card }, order: number): { GuiObject }
+local function teamWell(parent: Instance, api: any, state: any, cards: { PetsModel.Card }, rect: PetsModel.Rect): GuiObject
+	local holder, face = Ui.well({ Name = "Team", Position = UDim2.fromOffset(rect.x, rect.y), Size = UDim2.fromOffset(rect.w, rect.h), ZIndex = 3 }, parent)
 	local slots = PetView.slots(state, petsCfg, api.config.Stages)
 	local byUid: { [string]: PetsModel.Card } = {}
 	for _, c in cards do
 		byUid[c.uid] = c
 	end
-	local W = api.contentW
-	local gap = 8
-	local cols = math.clamp(math.floor((W - 24 + gap) / (math.max(api.minTouch, 56) + gap)), 3, #slots)
-	local tile = math.floor((W - 24 - (cols - 1) * gap) / cols)
-	local gridRows = math.ceil(#slots / cols)
-	local headH = math.max(api.minTouch, 44) + 8
-	local h = headH + gridRows * tile + (gridRows - 1) * gap + 14
-	local card = Kit.card(content, h, nil, order)
-	local used = 0
+	local used, open = 0, PetView.openSlots(slots)
 	for _, s in slots do
 		if s.status == "equipped" then
 			used += 1
 		end
 	end
-	local open = PetView.openSlots(slots)
-	Kit.fit(card, PetsCopy.render(PetsCopy.slots.title, { used = used, open = open }), Kit.type("heading"), C.white, Enum.TextXAlignment.Left,
-		UDim2.new(1, -170, 0, 30), UDim2.fromOffset(14, 8)).ZIndex = 5
-	local differs = #cards > 0 and open > 0 and PetsModel.bestDiffers(cards, open)
-	local bestBtn = Kit.action(card, api, PetsCopy.slots.equipBest, #cards > 0 and open > 0, function()
-		local res = PetsNet.equipBest(api)
-		if res and res.ok then
-			api.toasts.showText("PetsBest", PetsCopy.slots.bestDone, "good", 1.6)
-			api.audio.play("goalDone", 0.5)
-			for i, t in slotTiles do
-				if t.Parent then
-					Motion.pop(t, { delay = (i - 1) * 0.05 })
-				end
-			end
+	local pad = 12
+	local labelW = 96
+	Kit.fit(face, PetsCopy.ui7.teamTitle, Kit.type("heading"), T7.colours.ink, Enum.TextXAlignment.Left, UDim2.fromOffset(labelW, 26), UDim2.new(0, pad, 0.5, -26)).ZIndex = 6
+	Kit.fit(face, PetsCopy.render(PetsCopy.ui7.teamOut, { n = used, max = open }), Kit.type("label"), T7.accent.pink.onLight, Enum.TextXAlignment.Left, UDim2.fromOffset(labelW, 20), UDim2.new(0, pad, 0.5, 2)).ZIndex = 6
+	-- the boost at the right end: the team's biggest boost, in green
+	local team = PetsModel.team(cards, deps())
+	local best, bestTrait = 0, nil :: string?
+	for _, t in TRAITS do
+		local v = team.boosts[t] or 0
+		if v > best then
+			best, bestTrait = v, t
 		end
-	end, { variant = "good", width = 150, height = math.max(api.minTouch, 44), AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -10, 0, 4),
-		size = Kit.type("label") + 2, ZIndex = 8, shine = differs, breathe = differs })
-	bestBtn:SetAttribute("OnboardingKey", "EquipBest") -- onboarding4 points its guide at this
-	local grid = Ui.make("Frame", { Name = "Slots", BackgroundTransparency = 1, Position = UDim2.fromOffset(12, headH), Size = UDim2.new(1, -24, 0, h - headH - 8), ZIndex = 4, Active = false }, card)
-	Ui.make("UIGridLayout", { CellSize = UDim2.fromOffset(tile, tile), CellPadding = UDim2.fromOffset(gap, gap), SortOrder = Enum.SortOrder.LayoutOrder,
-		HorizontalAlignment = Enum.HorizontalAlignment.Left }, grid)
-	local items: { GuiObject } = {}
-	table.clear(slotTiles)
-	for _, s in slots do
-		local t = slotTile(grid, api, s, tile, byUid)
-		table.insert(items, t)
-		table.insert(slotTiles, t)
 	end
-	return items
+	local boostW = 124
+	Kit.fit(face, PetsCopy.ui7.teamBoost, Kit.type("label"), T7.colours.inkSoft, Enum.TextXAlignment.Right, UDim2.fromOffset(boostW, 20), UDim2.new(1, -pad - boostW, 0.5, -30)).ZIndex = 6
+	Kit.fit(face, if bestTrait then "+" .. PetsModel.percent(best) .. " " .. string.lower(PetCard.traitName(bestTrait)) else PetsCopy.ui7.teamBoostNone,
+		Kit.type("heading"), T7.accent.green.onLight, Enum.TextXAlignment.Right, UDim2.fromOffset(boostW, 30), UDim2.new(1, -pad - boostW, 0.5, -8)).ZIndex = 6
+	-- slots between the label and the boost: every open slot, then the next locked one
+	local shown: { PetView.Slot } = {}
+	local lockedShown = false
+	for _, s in slots do
+		if s.status ~= "locked" then
+			table.insert(shown, s)
+		elseif not lockedShown then
+			lockedShown = true
+			table.insert(shown, s)
+		end
+	end
+	local room = rect.w - pad * 2 - labelW - boostW - 16
+	local gap = 10
+	local size = math.floor(math.min(rect.h - 28 - PetsModel.EDGE, (room - (#shown - 1) * gap) / math.max(#shown, 1)))
+	local x = pad + labelW + 8
+	local y = math.floor((rect.h - size - PetsModel.EDGE) / 2) + 4
+	table.clear(slotTiles)
+	for i, s in shown do
+		table.insert(slotTiles, slotCell(face, api, s, x + (i - 1) * (size + gap), y, size, byUid))
+	end
+	return holder
 end
 
 -- First empty slot (or the first slot): where an equipped pet flies.
@@ -233,19 +218,56 @@ local function passCard(content: Instance, api: any, order: number): GuiObject?
 end
 
 -- Sort and filter chips: one tap cycles each.
-local function controls(content: Instance, api: any, order: number): GuiObject
-	local touch = math.max(api.minTouch, 44)
-	local row = Kit.row(content, touch, order)
-	local half = math.floor((api.contentW - 8) / 2)
-	Kit.action(row, api, PetsCopy.render(PetsCopy.sort.label, { mode = (PetsCopy.sort :: any)[session.sort] }), true, function()
-		session.sort = PetsModel.cycle(PetsModel.SORTS, session.sort)
-		api.refresh()
-	end, { variant = "neutral", width = half, height = touch, size = Kit.type("label"), Position = UDim2.fromOffset(0, 0) })
-	Kit.action(row, api, PetsCopy.render(PetsCopy.filter.label, { mode = (PetsCopy.filter :: any)[session.filter] }), true, function()
-		session.filter = PetsModel.cycle(PetsModel.FILTERS, session.filter)
-		api.refresh()
-	end, { variant = "neutral", width = half, height = touch, size = Kit.type("label"), Position = UDim2.fromOffset(half + 8, 0) })
-	return row
+-- Chips at the free end of the tab row: the team count on phones (there is no Team well there), the sort mode
+-- (tap to change) and how many pets the player owns.
+local function tabChips(api: any, state: any, cards: { PetsModel.Card })
+	local right: Instance? = api.tabsRight
+	if not right then
+		return
+	end
+	for _, c in right:GetChildren() do
+		c:Destroy()
+	end
+	Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Right, VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, right)
+	local chipH = T7.pick(T7.component.chip.height, api.form)
+	local rightW = if right:IsA("GuiObject") then math.max(0, (right :: GuiObject).AbsoluteSize.X / math.max(Ui.scale(), 0.01)) else 0
+	local chips, sortInGrid = PetsModel.tabChips(rightW, api.form, 8)
+	sortFloats = sortInGrid
+	local function sortButton(parent: Instance, w: number, compact: boolean, order: number): any
+		local mode: string = (PetsCopy.sort :: any)[session.sort]
+		local btn = Ui.button({
+			Name = "Sort", label = if compact then mode else PetsCopy.render(PetsCopy.ui7.sort, { mode = mode }), variant = "paper", width = w,
+			height = math.max(chipH, 32), minSize = 1, size = Kit.type("label"), elevation = 1, LayoutOrder = order,
+			onClick = function()
+				session.sort = PetsModel.cycle(PetsModel.SORTS, session.sort)
+				api.refresh()
+			end,
+		}, parent)
+		btn.Name = "Sort"
+		return btn
+	end
+	sortButtonFn = sortButton
+	for i, c in chips do
+		if c.id == "sort" then
+			sortButton(right, c.w, c.compact, i)
+		elseif c.id == "team" then
+			local slots = PetView.slots(state, petsCfg, api.config.Stages)
+			local used, open = 0, PetView.openSlots(slots)
+			for _, sl in slots do
+				if sl.status == "equipped" then
+					used += 1
+				end
+			end
+			local team = Ui.chip({ Name = "TeamChip", text = PetsCopy.render(PetsCopy.ui7.count, { n = used, max = open }), variant = "pink", width = c.w, height = chipH, LayoutOrder = i })
+			team.Name = "TeamChip"
+			team.Parent = right
+		else
+			local cap = state.penCapacity or #cards
+			local count = Ui.chip({ Name = "Count", text = PetsCopy.render(PetsCopy.ui7.count, { n = #cards, max = cap }), variant = "paper", width = c.w, height = chipH, LayoutOrder = i })
+			count.Name = "Count"
+			count.Parent = right
+		end
+	end
 end
 
 ------------------------------------------------------------------------ tabs
@@ -290,23 +312,40 @@ local function openFuse(api: any, uid: string)
 	api.setTab(2) -- the Fuse tab reads session.fuseUid; the panel stays open and the content swaps across
 end
 
-local function renderPets(content: Instance, api: any, state: any, deps: PetsModel.Deps, cards: { PetsModel.Card }): { GuiObject }
+local function renderPets(body: Instance, api: any, state: any, depsNow: PetsModel.Deps, cards: { PetsModel.Card }): { GuiObject }
 	local items: { GuiObject } = {}
 	local rest = PenRest.get(state)
-	table.insert(items, teamCard(content, api, PetsModel.team(cards, deps), 1))
-	for _, it in slotsCard(content, api, state, cards, 2) do
-		table.insert(items, it)
+	local hasSide = (api.sideW or 0) > 0
+	local L = PetsModel.panelLayout(api.contentW, api.contentH, api.form, api.gap, hasSide)
+	tabChips(api, state, cards)
+	if L.team then
+		table.insert(items, teamWell(body, api, state, cards, L.team))
+	else
+		table.clear(slotTiles)
 	end
-	if rest.count > 0 then
-		table.insert(items, restingCard(content, rest.count, 3))
+	-- the one scrolling well: the grid
+	local wellHolder, well = Ui.well({ Name = "GridWell", Position = UDim2.fromOffset(L.grid.x, L.grid.y), Size = UDim2.fromOffset(L.grid.w, L.grid.h), ZIndex = 3 }, body)
+	table.insert(items, wellHolder)
+	local scroll = Ui.make("ScrollingFrame", {
+		Name = "Grid", BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.fromOffset(L.wellPad, L.wellPad),
+		Size = UDim2.new(1, -L.wellPad * 2 + 4, 1, -L.wellPad * 2), AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(),
+		ScrollBarThickness = 6, ScrollBarImageColor3 = Ui.rgb(T7.colours.inkFaint), ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = 4,
+	}, well)
+	-- no room for Sort in the tab row (a narrow phone): it floats on the well's bottom-right corner instead
+	if sortFloats and sortButtonFn then
+		local btn = sortButtonFn(well, 76, true, 0)
+		local holder = btn.Parent
+		if holder and holder:IsA("GuiObject") then
+			holder.AnchorPoint = Vector2.new(1, 1)
+			holder.Position = UDim2.new(1, -10, 1, -10)
+			holder.ZIndex = 9
+		end
 	end
-	local pass = passCard(content, api, 4)
-	if pass then
-		table.insert(items, pass)
-	end
+	-- room for the level chips and ticks that hang off the top corners of the first row
+	Ui.make("UIPadding", { PaddingTop = UDim.new(0, 12), PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 12), PaddingBottom = UDim.new(0, 8) }, scroll)
 	if #cards == 0 then
-		local r = Kit.row(content, 48, 6)
-		Kit.label(r, Copy.pets.empty, Kit.type("body"), C.muted, Enum.TextXAlignment.Center, true)
+		local l = Kit.label(scroll, Copy.pets.empty, Kit.type("body"), T7.colours.inkSoft, Enum.TextXAlignment.Center, true)
+		l.Size = UDim2.new(1, 0, 0, 60)
 		return items
 	end
 	local selected: PetsModel.Card? = nil
@@ -319,13 +358,17 @@ local function renderPets(content: Instance, api: any, state: any, deps: PetsMod
 		selected = PetsModel.sort(cards, "Power")[1]
 		session.selected = (selected :: PetsModel.Card).uid
 	end
-	table.insert(items, DetailCard.build(content, api, selected :: PetsModel.Card, deps, 5, {
-		onFuse = function(uid: string)
-			openFuse(api, uid)
-		end,
+	session.fuseUid = session.selected -- the Fuse tab opens on the pet being looked at
+	-- two columns: the detail card fills the shell's side column (beside the tabs too); else it sits under the grid
+	local detailParent: Instance = if hasSide then api.side else body
+	local detailRect: PetsModel.Rect = if hasSide then { x = 0, y = 0, w = api.sideW, h = api.sideH } else L.detail
+	table.insert(items, DetailCard.build(detailParent, api, selected :: PetsModel.Card, depsNow, detailRect, {
 		slotTarget = slotTarget,
+		onReleased = function(_uid: string)
+			session.selected = nil
+			api.refresh()
+		end,
 	}))
-	table.insert(items, controls(content, api, 6))
 
 	local coins = api.coins()
 	local upgradeOpen = not PetsDeps.locked("PetUpgrade")
@@ -335,7 +378,7 @@ local function renderPets(content: Instance, api: any, state: any, deps: PetsMod
 			return true
 		end
 		if fuseOpen then
-			for _, a in FuseModel.actions(c, state, deps, false, coins) do
+			for _, a in FuseModel.actions(c, state, depsNow, false, coins) do
 				if a.ready and not PetsDeps.locked(a.featureId) then
 					return true
 				end
@@ -343,25 +386,17 @@ local function renderPets(content: Instance, api: any, state: any, deps: PetsMod
 		end
 		return false
 	end
+	-- equipped pets come first (PetsModel.sort), each with its tick: on phones that is the team
 	local list = PetsModel.filter(PetsModel.sort(cards, session.sort), session.filter, ready)
-	table.insert(items, Kit.section(content, Copy.pets.gridTitle, 7, tostring(#list)))
-	local W = api.contentW
-	local gap = 10
-	local cols = math.clamp(math.floor((W + gap) / (112 + gap)), 2, 6)
-	local cw = math.floor((W - (cols - 1) * gap) / cols)
-	local ch = math.max(196, math.floor(cw * 1.6))
-	local grid = Ui.make("Frame", { Name = "Grid", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 8 }, content)
-	Ui.make("UIGridLayout", { CellSize = UDim2.fromOffset(cw, ch), CellPadding = UDim2.fromOffset(gap, gap), SortOrder = Enum.SortOrder.LayoutOrder,
-		HorizontalAlignment = Enum.HorizontalAlignment.Left }, grid)
+	Ui.make("UIGridLayout", { CellSize = UDim2.fromOffset(L.cellW, L.cellH), CellPadding = UDim2.fromOffset(L.cellGap, L.cellGap + 6), SortOrder = Enum.SortOrder.LayoutOrder,
+		HorizontalAlignment = Enum.HorizontalAlignment.Left }, scroll)
 	local cells: { GuiObject } = {}
 	for i, r in list do
 		local c = r
-		local p = if fuseOpen then FuseModel.primary(c, state, deps) else nil
-		local cell = PetCard.build(grid, api, c, {
-			width = cw, height = ch, order = i, selected = c.uid == session.selected, ready = ready(c),
+		local cell = PetCard.build(scroll, api, c, {
+			width = L.cellW, height = L.cellH, order = i, selected = c.uid == session.selected, ready = ready(c),
 			-- over pen capacity: it earns nothing until there is room (it still works as a pet)
-			resting = rest.set[r.uid] == true, restingText = Copy.panels.restingTag,
-			meterHave = if p then p.haveOwn else nil, meterNeed = if p then p.need else nil, audio = api.audio,
+			resting = rest.set[r.uid] == true, restingText = Copy.panels.restingTag, audio = api.audio,
 			onTap = function()
 				if session.selected == c.uid then
 					-- second tap on the selected pet: equip or unequip it, as the old panel did
@@ -380,6 +415,20 @@ local function renderPets(content: Instance, api: any, state: any, deps: PetsMod
 		Motion.entrance(cells, { step = 0.035, cap = 12 })
 	end
 	return items
+end
+
+-- The Eggs tab: pods are hatched in their own panel; this tab is the way there from Pets.
+local function renderEggs(content: Instance, api: any): { GuiObject }
+	local card = Kit.card(content, 150, "card", 1)
+	local ic = Ui.icon("egg", 64, nil, card)
+	ic.AnchorPoint = Vector2.new(0.5, 0)
+	ic.Position = UDim2.new(0.5, 0, 0, 8)
+	ic.ZIndex = 6
+	Kit.fit(card, PetsCopy.ui7.eggsBody, Kit.type("bodyL"), T7.colours.ink, Enum.TextXAlignment.Center, UDim2.new(1, -24, 0, 24), UDim2.fromOffset(12, 76)).ZIndex = 6
+	Kit.action(card, api, PetsCopy.ui7.eggsOpen, true, function()
+		api.open("eggs")
+	end, { variant = "pink", width = math.min(240, api.contentW - 24), height = math.max(api.minTouch, 40), size = Kit.type("button"), AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 104), ZIndex = 7 })
+	return { Kit.holder(card) }
 end
 
 -- The HUD badge starts with the UI (Panels/init requires this module at start). Panels is required lazily: it is
@@ -404,11 +453,24 @@ end)
 
 return {
 	title = Copy.pets.title,
-	accent = "good",
+	feature = "pets",
+	accent = "pink",
 	icon = "heart",
+	icon7 = "pets",
 	watch = { "pets", "pen", "passes", "petBuffs", "copies", "tree" },
-	tabs = function(_api: any): { string }
-		return { PetsCopy.tabs.pets, PetsCopy.tabs.fuse }
+	-- the All pets tab lays out its own fixed body (grid well beside the detail card); Fuse and Eggs use the list
+	fixed = function(tab: number): boolean
+		return tab == 1
+	end,
+	side = function(tab: number, fullW: number, form: string?): number
+		return if tab == 1 then PetsModel.sideWidth(fullW, form) else 0
+	end,
+	tabs = function(_api: any): { any }
+		return {
+			{ label = PetsCopy.tabs.pets, icon = "pets" },
+			{ label = PetsCopy.tabs.fuse, icon = "node_forgemaster" },
+			{ label = PetsCopy.tabs.eggs, icon = "egg" },
+		}
 	end,
 	render = function(content: Instance, api: any, args: any)
 		if api.firstRender and type(args) == "table" and type(args.uid) == "string" then
@@ -417,10 +479,21 @@ return {
 		end
 		bindFuseTab(content)
 		local state = api.state()
-		local deps = PetsDeps.get(state)
-		local cards = PetsModel.cards(state, deps)
-		local items = if api.tab == 2 then FuseTab.render(content, api, state, deps, cards, session, api.refresh)
-			else renderPets(content, api, state, deps, cards)
+		local depsNow = PetsDeps.get(state)
+		local cards = PetsModel.cards(state, depsNow)
+		if api.tab ~= 1 and api.tabsRight then
+			for _, c in api.tabsRight:GetChildren() do
+				c:Destroy()
+			end
+		end
+		local items: { GuiObject }
+		if api.tab == 2 then
+			items = FuseTab.render(content, api, state, depsNow, cards, session, api.refresh)
+		elseif api.tab == 3 then
+			items = renderEggs(content, api)
+		else
+			items = renderPets(content, api, state, depsNow, cards)
+		end
 		Kit.enter(items, api)
 	end,
 }

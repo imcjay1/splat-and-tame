@@ -112,6 +112,11 @@ t.test("quest chip sits inside the margins and clear of every other HUD block", 
 			local info = L.compute(v[2], v[3], v[4], { top = 0, left = 0, bottom = 0, right = 0 })
 			local hud = L.hud(info, buttons, { quest = true })
 			local label = v[1] .. "/" .. buttons
+			-- pass 7: phones have no quest tracker (the Quests button carries a badge); tablets and PC reserve it
+			if info.form == "phone" or not info.landscape then
+				t.eq(hud.quest.h, 0, label .. " no tracker on phones or in portrait")
+				continue
+			end
 			t.ok(hud.quest.h > 0, label .. " reserved")
 			t.ok(L.inside(hud.quest, info.viewW, info.viewH, info.margin), label .. " quest off screen")
 			local others = { coins = hud.coins, goal = hud.goal, flock = hud.flock, pen = hud.pen, side = hud.side, toasts = hud.toasts, paint = hud.paint, strip = hud.strip }

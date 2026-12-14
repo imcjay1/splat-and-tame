@@ -15,6 +15,7 @@ local FxScreen = require(script.Parent.FxScreen)
 local Hud = require(script.Parent.Hud)
 local HudFrame = require(script.Parent.HudFrame)
 local Layout = require(script.Parent.Layout)
+local Present = require(script.Parent.Present)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
 local Toasts = require(script.Parent.Toasts)
@@ -105,20 +106,19 @@ end
 
 local showUnlock: (string, { number }) -> ()
 function Celebrations.islandUnlocked(name: string, palette: { number })
-	-- The server sends the unlock Notify before the TameResult that starts a reveal, so wait a beat before asking
-	-- whether a reveal owns the screen; then hold the ribbon until it ends (up to 20 s).
-	task.spawn(function()
-		task.wait(0.8)
-		local probe = busyProbe
-		if probe and probe() then
-			local t0 = os.clock()
-			while probe() and os.clock() - t0 < 20 do
-				task.wait(0.25)
+	-- Pass 7: the ribbon takes its turn in the presentation queue (Present), behind any reveal or card already up.
+	Present.enqueue({
+		id = "island:" .. name, priority = Present.priority.high,
+		show = function(done: () -> ())
+			local before = lastIslandAt
+			showUnlock(name, palette)
+			if lastIslandAt == before then
+				done() -- a duplicate, or a rebirth re-unlock: nothing was shown
+			else
+				task.delay(0.4 + 2.6 + 0.3, done)
 			end
-			task.wait(0.4)
-		end
-		showUnlock(name, palette)
-	end)
+		end,
+	})
 end
 
 showUnlock = function(name: string, palette: { number })
@@ -180,7 +180,25 @@ showUnlock = function(name: string, palette: { number })
 end
 
 -- Rebirth, 2.2 s, not skippable (spec 5.3). `oldMult` and `newMult` are the income multipliers.
+local rebirthNow: (number, number) -> ()
 function Celebrations.rebirth(oldMult: number, newMult: number)
+	-- island re-unlocks are suppressed from now, not from when the stack gets its turn on screen
+	UnlockGate.rebirthDone(unlockGate, os.clock())
+	Present.enqueue({
+		id = "rebirth", priority = Present.priority.urgent,
+		show = function(done: () -> ())
+			local before = busyUntil
+			rebirthNow(oldMult, newMult)
+			if busyUntil == before then
+				done()
+			else
+				task.delay(2.6, done)
+			end
+		end,
+	})
+end
+
+rebirthNow = function(oldMult: number, newMult: number)
 	local g, r = ensure()
 	local now = os.clock()
 	if now < busyUntil then
@@ -249,6 +267,21 @@ function Celebrations.onToast(key: string, params: { [string]: any }?)
 		end
 		local isl = islandFor(params)
 		local name = if params and type(params.island) == "string" then params.island elseif isl then isl.displayName else nil
+		-- pass 7: the island's first gate already plays its moment (NEW ISLAND); a second card would stack
+		if isl then
+			local firstStage = Deps.stages.byOrder and (function(): any
+				for _, st in Deps.Config.Stages do
+					if st.island == isl.id and st.index == 1 then
+						return st
+					end
+				end
+				return nil
+			end)()
+			local ok, SB = pcall(require, script.Parent.StageBanner)
+			if firstStage and ok and type(SB) == "table" and (SB :: any).recentGate(firstStage.id, 30) then
+				return
+			end
+		end
 		if name then
 			Celebrations.islandUnlocked(name, if isl then isl.palette else {})
 		end

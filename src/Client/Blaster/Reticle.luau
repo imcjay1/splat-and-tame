@@ -198,7 +198,7 @@ function Reticle.setTouchMode(on: boolean)
 end
 
 -- x, y: where to draw (screen px); locked: a creature is under the assist; colour: the paint colour;
--- spreadPx: bloom, opens the ticks.
+-- spreadPx: extra tick gap in pixels (0 since recoil and bloom were removed, 14 Dec).
 function Reticle.update(x: number, y: number, locked: boolean, colour: Color3, spreadPx: number)
 	if not gui then
 		return

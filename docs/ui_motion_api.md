@@ -87,3 +87,28 @@ Player-facing text goes in `Copy.luau` (`Copy.locks`, `Copy.notify`, `Copy.toast
 - every later catch: `Toasts.showCollect`, one small row "<Pet name> collected", tinted by rarity, merging repeats.
 
 If the design pass adds a `variant` field (Shiny, Gold) to `TameResult`, send `isNewVariant` with it; `CollectRule` already reads both. Thresholds are in `CollectRule.config`.
+
+## 5. Presentation queue and cursor (pass 7)
+
+Nothing in the centre of the screen may overlap anything else. Everything centre-screen goes through `Present` (`src/Client/UI/Present.luau`; rules in `PresentQueue.luau`): one item at a time, highest priority first, at least 2.5 s of read time unless the player dismisses it, a short gap, then the next.
+
+- `Notify.popup`, `Notify.levelUp` and `Notify.offlineEarnings` already go through it. Use them for cards and you need nothing else.
+- Anything custom: `Present.enqueue({ id, priority?, ttl?, show = function(done) ... end, hide? })`. Call `done()` when it has left the screen. `ttl` drops an item that would be stale by its turn.
+- A reveal with its own timeline: `Present.hold(name)` (yields until the centre is free) then `Present.release(name)`.
+- While the centre is busy the top toasts and side notices wait, then show merged. `Present.isBusy()` and `Present.onBusyChanged(fn)` are there if you need them.
+- Nothing new starts while a panel is open.
+
+Modal UI must free the pointer on PC: `Cursor.hold("name")` when it opens and `Cursor.release("name")` when it closes (`Panels`, Notify cards and the Goals panel already do). It turns the blaster and its crosshair off and keeps the mouse unlocked and visible.
+
+Roblox's PlayerList is switched off; `Leaderboard` shows a compact list on Tab under the stage strip.
+
+## 6. Paintbox kit (UI pass 7)
+
+`UiKit` draws the brand book's block from `Theme7` through the pure rules in `Kit7.luau`. Function names and arguments are unchanged.
+
+- Variant keys: `green blue pink gold orange red violet teal grey paper plate card well`, `feature:<id>`, `island:<Id>`, `rarity:<Id>`. Old keys (`good`, `button`, `sunk`...) still map (`Kit7.LEGACY`).
+- Text: `Ui.text({ ink = true | "soft" | "faint" })` for ink on paper (no outline); the default is white with the ink outline. In panels, `Kit.label` and `Kit.fit` default to ink.
+- New pieces: `Ui.well`, `Ui.plate`, `Ui.tag`, `Ui.header`, `Ui.lockTile`, `Ui.burst`, `Ui.robux`; `Ui.tabs(parent, rows, onSelect, { accent, rail })` with rows as a string or `{ label, icon, accent }`.
+- Panel modules: `feature` (header colour), `icon7` (3D icon), `rail` (phone tab rail), `noClose`, `fixed` (a body that does not scroll; `true` or `function(tab)`), `side = function(tab, fullW, form)` (width of a right-hand column that never scrolls: `api.side`, `api.sideW`, `api.sideH`). Also `api.headerRight`, `api.tabsRight`, `api.shell`, `api.gap`, `api.padding`.
+- A creature anywhere is `PetCard.block(parent, api, spec)` (the rarity block; `found = false` gives the lock tile).
+- Icons: `Ui.icon("<ui7 key>", size)`; ids come from `Shared.Ui.Icons7` into `Assets.ui7`.

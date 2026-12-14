@@ -1,0 +1,136 @@
+--!strict
+-- Pass 7 HUD layout (docs/ui_brand.md section 11): no standing HUD rect overlaps another, a touch keep-out or the
+-- centre box, everything stays on screen, and touch targets are big enough.
+local t = require("./lib/t")
+local L = require("../src/Client/UI/Layout")
+local Theme7 = require("../src/Client/UI/Theme7")
+
+local SIZES = {
+	{ "phone landscape 844x390", 844, 390, true },
+	{ "phone landscape under the top bar 844x332", 844, 332, true },
+	{ "phone portrait 390x844", 390, 844, true },
+	{ "phone portrait under the top bar 390x786", 390, 786, true },
+	{ "tablet landscape 1180x820", 1180, 820, true },
+	{ "tablet portrait 820x1180", 820, 1180, true },
+	{ "pc 1280x720", 1280, 720, false },
+	{ "pc 1920x1080", 1920, 1080, false },
+}
+
+local function standing(hud: any, players: boolean): { [string]: any }
+	local r: { [string]: any } = {
+		coins = hud.coins, objective = hud.goal, stage = hud.stage, gateChip = hud.gateChip, rail = hud.rail,
+		utility = hud.utility, xp = hud.xp,
+	}
+	if hud.quest.h > 0 then
+		r.quest = hud.quest
+	end
+	if players then
+		r.players = hud.players
+	end
+	return r
+end
+
+t.test("keep-out sizes mirror Theme7", function()
+	t.eq(L.KEEP_STICK.w, Theme7.keepOut.touchStick.w)
+	t.eq(L.KEEP_STICK.h, Theme7.keepOut.touchStick.h)
+	t.eq(L.KEEP_JUMP.w, Theme7.keepOut.touchJump.w)
+	t.eq(L.KEEP_JUMP.h, Theme7.keepOut.touchJump.h)
+end)
+
+for _, v in SIZES do
+	local name, w, h, touch = v[1], v[2], v[3], v[4]
+	t.test("hud7 " .. name .. ": nothing overlaps, nothing in a keep-out or the centre box", function()
+		local info = L.compute(w, h, touch, nil)
+		local hud = L.hud(info, 6, { quest = true, utility = 4, players = touch })
+		local rects = standing(hud, touch)
+		local names = {}
+		for n in rects do
+			table.insert(names, n)
+		end
+		table.sort(names)
+		for i, a in names do
+			local ra = rects[a]
+			t.ok(ra.w > 0 and ra.h > 0, name .. ": " .. a .. " has a size")
+			t.ok(L.inside(ra, info.viewW, info.viewH, info.margin), name .. ": " .. a .. " off screen")
+			t.ok(not L.overlaps(ra, hud.centre), name .. ": " .. a .. " in the centre box")
+			for _, k in hud.keepOuts do
+				t.ok(not L.overlaps(ra, k), name .. ": " .. a .. " in a touch keep-out")
+			end
+			for j = i + 1, #names do
+				local b = names[j]
+				-- the Players tile is the last tile OF the utility row, except on phone landscape where it sits beside the stage plate
+				local inRow = (a == "players" and b == "utility") or (a == "utility" and b == "players")
+				if not inRow or (info.form == "phone" and info.landscape) then
+					t.ok(not L.overlaps(ra, rects[b]), name .. ": " .. a .. " overlaps " .. b)
+				end
+			end
+		end
+		-- the toast row and the tip are transient but must still clear the standing plates beside them
+		for _, n in { "coins", "rail", "stage", "utility" } do
+			t.ok(not L.overlaps(hud.toasts, rects[n]), name .. ": toast over " .. n)
+		end
+		t.eq(hud.toastRows, Theme7.flow.toastRows)
+		-- touch targets
+		t.ok(hud.sideSize * info.scale >= Theme7.touch.min - 1e-9, name .. ": rail tile under 48 px")
+		t.ok(hud.utilSize * info.scale >= Theme7.touch.min - 1e-9, name .. ": utility tile under 48 px")
+		if info.form ~= "phone" then
+			t.ok(hud.sideSize * info.scale >= Theme7.touch.hud - 1e-9, name .. ": rail tile under 64 px on tablet and PC")
+		end
+		-- the rail holds all six main buttons
+		t.ok(hud.sideCols * hud.sideRows >= 6, name .. ": rail holds six")
+	end)
+end
+
+t.test("hud7: phone landscape is the mock's arrangement", function()
+	local info = L.compute(844, 390, true, nil)
+	local hud = L.hud(info, 6, { utility = 4, players = true })
+	t.eq(hud.sideCols, 3)
+	t.eq(hud.sideRows, 2)
+	t.ok(hud.rail.x < hud.coins.x and hud.coins.x + hud.coins.w < hud.stage.x, "rail, coins, stage left to right")
+	t.ok(hud.goal.y > hud.coins.y, "objective under the coin plate")
+	t.ok(hud.utility.y > hud.gateChip.y, "utility under the gate chip")
+	t.ok(hud.toasts.y >= hud.goal.y + hud.goal.h, "toast under the objective")
+	t.ok(hud.xp.y + hud.xp.h <= info.viewH - info.margin.bottom + 1e-9, "xp at the bottom")
+	t.eq(hud.utilDir, "row")
+end)
+
+t.test("hud7: PC rail is 2 x 3 under the quest tracker; utility bottom-right; no Players tile", function()
+	local info = L.compute(1280, 720, false, nil)
+	local hud = L.hud(info, 6, { quest = true, utility = 4, players = true })
+	t.eq(hud.sideCols, 2)
+	t.eq(hud.sideRows, 3)
+	t.ok(hud.rail.y >= hud.quest.y + hud.quest.h, "rail under the tracker")
+	t.eq(hud.players.w, 0)
+	t.ok(hud.utility.x + hud.utility.w >= info.viewW - info.margin.right - 1e-9, "utility right-aligned")
+	t.ok(hud.utility.y > info.viewH * 0.8, "utility at the bottom")
+end)
+
+t.test("hud7: grid cells fill row first", function()
+	t.eq(select(1, L.gridCell(1, 3)), 0)
+	local c, r = L.gridCell(4, 3)
+	t.eq(c, 0)
+	t.eq(r, 1)
+	c, r = L.gridCell(6, 2)
+	t.eq(c, 1)
+	t.eq(r, 2)
+end)
+
+t.test("locked bubble progress: have / need per kind, never full while locked", function()
+	local LM = require("../src/Client/UI/LockModel")
+	local have = { level = 2, tames = 7, rebirths = 0, stage = 5 }
+	local h, n = LM.progress({ kind = "Level", value = 3 }, have)
+	t.eq(h, 2)
+	t.eq(n, 3)
+	h, n = LM.progress({ kind = "Tames", value = "5" }, have)
+	t.eq(h, 4) -- capped under the need while the lock is on
+	t.eq(n, 5)
+	h, n = LM.progress({ kind = "Stage", value = "Meadow_08" }, have, function(id: string): number?
+		return if id == "Meadow_08" then 8 else nil
+	end)
+	t.eq(h, 5)
+	t.eq(n, 8)
+	t.eq(LM.progress({ kind = "Text", label = "x" }, have), nil)
+	t.eq(LM.progress(nil, have), nil)
+end)
+
+return t.finish()

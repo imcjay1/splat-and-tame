@@ -11,6 +11,7 @@ local Copy = require(script.Parent.Copy)
 local Format = require(script.Parent.Format)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
+local Theme7 = require(script.Parent.Theme7)
 local TierStyle = require(script.Parent.TierStyle)
 local NoticeThrottle = require(script.Parent.NoticeThrottle)
 local ToastQueue = require(script.Parent.ToastQueue)
@@ -22,7 +23,7 @@ local Toasts = {}
 
 local ICON_GLYPH: { [string]: string } = { good = "check", bad = "close", info = "info", warn = "warning" }
 
-local queue = ToastQueue.new(3)
+local queue = ToastQueue.new(Theme7.flow.toastRows, Theme7.flow.toastSeconds)
 local gui: ScreenGui
 local uiScale: UIScale
 local rootFrame: Frame
@@ -35,6 +36,35 @@ local held: { ToastQueue.Held } = {}
 local throttle = NoticeThrottle.new()
 local panelOpen = false -- a panel is open: one compact row, and only critical toasts; the rest wait in `panelHeld`
 local panelHeld: { ToastQueue.Held } = {}
+-- Pass 7: one toast row (Theme7.flow.toastRows). A different toast waits here for the row instead of pushing the
+-- showing one out; a repeat of the showing one merges into its count chip.
+type Waiting = { key: string, text: string, tone: string, seconds: number?, creatureId: string?, bump: number, style: ToastQueue.Style? }
+local waiting: { Waiting } = {}
+local MAX_WAITING = 6
+
+-- Every UIStroke on a row: the face's, the holder's and the kit's Shadow block's (the ink outline lives there).
+local function rowStrokes(v: { face: Instance, shadows: { Frame } }): { UIStroke }
+	local out = {}
+	local holder = v.face.Parent
+	local list: { Instance } = { v.face }
+	if holder then
+		table.insert(list, holder)
+	end
+	for _, sh in v.shadows do
+		table.insert(list, sh)
+	end
+	for _, inst in list do
+		for _, st in inst:GetChildren() do
+			if st:IsA("UIStroke") then
+				if st:GetAttribute("BaseTransparency") == nil then
+					st:SetAttribute("BaseTransparency", st.Transparency)
+				end
+				table.insert(out, st)
+			end
+		end
+	end
+	return out
+end
 
 local function numberFmt(_: string, v: any): string
 	if type(v) == "number" then
@@ -62,20 +92,11 @@ local function setRowShown(v: View, shown: boolean, dur: number)
 		Motion.cancelAll(sh)
 		Motion.tween(sh, dur, if shown then "standard" else "exit", { BackgroundTransparency = if shown then 0 else 1 })
 	end
-	-- a CanvasGroup's own UIStroke ignores GroupTransparency: without this an empty outline stays over the reveal
-	local holder = v.face.Parent
-	for _, inst in { v.face, holder } do
-		if inst then
-			for _, st in inst:GetChildren() do
-				if st:IsA("UIStroke") then
-					if st:GetAttribute("BaseTransparency") == nil then
-						st:SetAttribute("BaseTransparency", st.Transparency)
-					end
-					local base: number = st:GetAttribute("BaseTransparency")
-					Motion.tween(st, dur, if shown then "standard" else "exit", { Transparency = if shown then base else 1 })
-				end
-			end
-		end
+	-- a CanvasGroup's own UIStroke ignores GroupTransparency, and the kit puts the ink outline on the Shadow block:
+	-- without this an empty outline stays over the reveal
+	for _, st in rowStrokes(v) do
+		local base: number = st:GetAttribute("BaseTransparency")
+		Motion.tween(st, dur, if shown then "standard" else "exit", { Transparency = if shown then base else 1 })
 	end
 end
 
@@ -98,13 +119,14 @@ local function build(item: ToastQueue.Item)
 		end
 	end
 	local restY = ToastQueue.yOf(queue, slot)
-	local holder, face = Ui.surface({
+	-- pass 7 (brand book 4.7): an ink plate, a 3D icon, one line of white text with the colour on the key word (here
+	-- the whole line takes the tone's colour when it is a rarity or a warning), a gold count chip when repeats merge
+	local t7 = Theme7.component.toast
+	local holder, face = Ui.plate({
 		Name = "Toast", Size = if compact then UDim2.new(0.82, 0, 0, ROW_H) else UDim2.new(1, 0, 0, ROW_H),
 		Position = if compact then UDim2.new(0.09, 0, 0, restY - 16) else UDim2.fromOffset(0, restY - 16),
-		radius = Theme.radius.pill, elevation = 1, fill = tone[2], stroke = Theme.stroke.normal, canvas = true,
+		radius = t7.radius, edge = t7.edge, stroke = t7.outline, canvas = true,
 	}, container)
-	-- on the background frame, not the CanvasGroup: a group gradient would tint the text and icon too
-	Ui.setCanvasGradient(face, TierStyle.ensureContrast(tone[1], 0xFFFFFF, 4.5), TierStyle.ensureContrast(tone[2], 0xFFFFFF, 4.5), 90)
 	face.GroupTransparency = 1
 	local creatureIcon = Ui.creatureIcon(face, Deps.Config.Icons, iconFor[item.id], true, { Size = UDim2.fromOffset(ROW_H - 10, ROW_H - 10), Position = UDim2.fromOffset(8, 5), ZIndex = 5 })
 	if not creatureIcon then
@@ -120,9 +142,14 @@ local function build(item: ToastQueue.Item)
 		align = Enum.TextXAlignment.Left, wrapped = true, scaled = true, ZIndex = 5,
 	}, face)
 	label.Name = "Label"
-	local pill = Ui.surface({ Name = "CountPill", Size = UDim2.fromOffset(46, 28), Position = UDim2.new(1, -54, 0.5, -14), radius = 999, elevation = 0, fill = "sunk", stroke = 0, ZIndex = 5 }, face)
-	pill.Visible = item.count > 1
-	local count = Ui.text({ text = "x" .. item.count, type = "label", colour = Theme.colours.coin, Size = UDim2.fromScale(1, 1), ZIndex = 6 }, pill)
+	if style.tint or item.tone ~= "info" then
+		-- the key colour on the dark plate: lifted until it reads (4.5:1 on the plate)
+		label.TextColor3 = Ui.rgb(TierStyle.ensureContrast(tone[1], Theme7.colours.plate, 4.5))
+	end
+	local pillHolder, pill = Ui.surface({ Name = "CountPill", Size = UDim2.fromOffset(46, 28), Position = UDim2.new(1, -54, 0.5, -14), radius = Theme7.radius.chip, elevation = 1, fill = "gold", stroke = Theme7.outline.thin, ZIndex = 5 }, face)
+	pillHolder.Visible = item.count > 1
+	local count = Ui.text({ text = "x" .. item.count, type = "label", ink = true, Size = UDim2.fromScale(1, 1), ZIndex = 6 }, pill)
+	pill = pillHolder
 	local shadows: { Frame } = {}
 	local sh = holder:FindFirstChild("Shadow")
 	if sh and sh:IsA("Frame") then
@@ -139,11 +166,18 @@ local function build(item: ToastQueue.Item)
 	end
 	holder.Interactable = false
 	views[item.id] = { holder = holder, face = face, shadows = shadows, count = count, countPill = pill, label = label }
-	-- slide in from 16 px above with a little overshoot
-	Motion.tween(holder, 0.24, "back", { Position = UDim2.new(holder.Position.X.Scale, 0, 0, restY) })
+	-- slides down 16 px and fades in (brand book 7)
+	local v = views[item.id]
+	for _, st in rowStrokes(v) do
+		st.Transparency = 1
+	end
+	Motion.tween(holder, 0.24, "decel", { Position = UDim2.new(holder.Position.X.Scale, 0, 0, restY) })
 	Motion.tween(face, 0.2, "standard", { GroupTransparency = 0 })
 	for _, s in shadows do
 		Motion.tween(s, 0.2, "standard", { BackgroundTransparency = 0 })
+	end
+	for _, st in rowStrokes(v) do
+		Motion.tween(st, 0.2, "standard", { Transparency = st:GetAttribute("BaseTransparency") :: number })
 	end
 end
 
@@ -154,10 +188,13 @@ local function remove(item: ToastQueue.Item)
 		return
 	end
 	Motion.cancelAll(v.holder)
-	Motion.tween(v.holder, 0.18, "exit", { Position = v.holder.Position - UDim2.fromOffset(0, 10) })
+	Motion.tween(v.holder, 0.18, "exit", { Position = v.holder.Position - UDim2.fromOffset(0, 16) })
 	for _, sh in v.shadows do
 		Motion.cancelAll(sh)
 		Motion.tween(sh, 0.18, "exit", { BackgroundTransparency = 1 })
+	end
+	for _, st in rowStrokes(v) do
+		Motion.tween(st, 0.18, "exit", { Transparency = 1 })
 	end
 	Motion.tween(v.face, 0.18, "exit", { GroupTransparency = 1 }):onDone(function()
 		v.holder:Destroy()
@@ -165,6 +202,21 @@ local function remove(item: ToastQueue.Item)
 end
 
 local function reallyShow(key: string, text: string, tone: string, seconds: number?, creatureId: string?, bump: number, style: ToastQueue.Style?)
+	-- one row: a different toast waits for it (a repeat of the showing one still merges below)
+	local showing = queue.items[1]
+	if queue.maxVisible <= 1 and showing and showing.key ~= key then
+		for _, w in waiting do
+			if w.key == key then
+				w.bump += 1
+				w.text = text
+				return
+			end
+		end
+		if #waiting < MAX_WAITING then
+			table.insert(waiting, { key = key, text = text, tone = tone, seconds = seconds, creatureId = creatureId, bump = bump, style = style })
+		end
+		return
+	end
 	local item, isNew = ToastQueue.push(queue, key, text, tone, os.clock(), seconds, style)
 	if isNew then
 		if creatureId then
@@ -349,6 +401,11 @@ function Toasts.init(_root: Instance)
 		end
 		if #gone > 0 then
 			layoutRows()
+		end
+		-- the row is free: the next waiting toast takes it, after a short beat so the two do not blur together
+		if #queue.items == 0 and #waiting > 0 and #gone == 0 then
+			local w = table.remove(waiting, 1) :: Waiting
+			reallyShow(w.key, w.text, w.tone, w.seconds, w.creatureId, w.bump, w.style)
 		end
 	end)
 end

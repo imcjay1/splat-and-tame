@@ -10,8 +10,36 @@ HudModel.sideOrder = { "index", "daily", "shop", "pets", "settings", "rebirth" }
 -- Feature slots (Quests 10, Pets 20, Skills 30, Index 40, Map 50) come first, then the always-open buttons, with
 -- Rebirth last so Layout.sideCell keeps it bottom-right. Third-party slots pick their own order.
 HudModel.slotOrder = {
-	quests = 10, pets = 20, skills = 30, index = 40, map = 50, daily = 60, shop = 70, settings = 80, rebirth = 90,
+	quests = 10, pets = 20, skills = 30, index = 40, map = 50, shop = 60,
+	daily = 70, goals = 75, rebirth = 80, settings = 90, players = 95,
 }
+
+-- Pass 7 (docs/ui_brand.md 11): the six buttons a player opens all session form the main rail (colour, captions,
+-- size); the four low-frequency ones plus the touch Players tile form the utility row. Unknown slots: utility.
+HudModel.slotGroup = {
+	quests = "main", pets = "main", skills = "main", index = "main", map = "main", shop = "main",
+	daily = "utility", goals = "utility", rebirth = "utility", settings = "utility", players = "utility",
+} :: { [string]: string }
+
+-- The group of a slot: the design's for known ids, else what the slot asked for, else utility.
+function HudModel.groupOf(id: string, asked: string?): string
+	local g = HudModel.slotGroup[id]
+	if g then
+		return g
+	end
+	return if asked == "main" then "main" else "utility"
+end
+
+-- The ui7 icon key of a HUD slot (Icons7.hud maps the ten HUD buttons to themselves).
+HudModel.slotIcon = {
+	quests = "quests", pets = "pets", skills = "skills", index = "index", map = "map", shop = "shop",
+	daily = "daily", goals = "goals", rebirth = "rebirth", settings = "settings",
+} :: { [string]: string }
+
+-- Main rail tiles carry a caption; utility tiles are icon-only (brand book 11).
+function HudModel.captioned(group: string): boolean
+	return group == "main"
+end
 
 -- Where the stat tree's XP bar sits in the HUD (pass 4). Desktop: bottom centre. Touch: the bottom band between
 -- the side buttons and the fire zone, but never in the left `thumbFraction` of the screen where Roblox's dynamic

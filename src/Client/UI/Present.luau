@@ -1,0 +1,188 @@
+--!strict
+-- Runs PresentQueue: the one door to the centre of the screen (pass 7). Roblox runtime; requires nothing but the
+-- pure queue, so every UI module (and Onboarding, Retention) can require it without a cycle.
+--
+--   Present.enqueue({ id = "stage:Meadow_02", priority = Present.priority.high,
+--       show = function(done) ... call done() when it has left the screen ... end,
+--       hide = function() ... leave at once (a reveal could not wait any longer) ... end })
+--   Present.hold("cinematic")  ... Present.release("cinematic")     -- reveals: yields until the centre is free
+--
+-- Notify.popup goes through here already, so cards from Onboarding, UnlockCards and Retention need no change.
+
+local PresentQueue = require(script.Parent.PresentQueue)
+
+local Present = {}
+
+Present.priority = PresentQueue.priority
+Present.minRead = PresentQueue.config.minRead
+
+export type Item = {
+	id: string,
+	priority: number?,
+	ttl: number?, -- seconds it may wait for its turn before it is dropped (onDropped is called)
+	show: (done: () -> ()) -> (),
+	hide: (() -> ())?, -- leave the screen at once; `done` need not be called after it
+	onDropped: (() -> ())?,
+	maxSeconds: number?,
+}
+
+local state = PresentQueue.new()
+local blockedProbe: (() -> boolean)? = nil
+local listeners: { (boolean) -> () } = {}
+local wasBusy = false
+local running = false
+
+local function notify()
+	local busy = PresentQueue.busy(state)
+	if busy == wasBusy then
+		return
+	end
+	wasBusy = busy
+	for _, fn in listeners do
+		task.spawn(fn, busy)
+	end
+end
+
+local function finish(id: string)
+	if PresentQueue.finish(state, id, os.clock()) then
+		notify()
+	end
+end
+
+local function step()
+	local blocked = false
+	if blockedProbe then
+		local ok, v = pcall(blockedProbe)
+		blocked = ok and v == true
+	end
+	local now = os.clock()
+	local item, dropped = PresentQueue.next(state, now, blocked)
+	for _, d in dropped do
+		local p: Item = d.payload
+		if p.onDropped then
+			task.spawn(p.onDropped)
+		end
+	end
+	local cur = state.current
+	if not item and cur then
+		-- an item that never reports done must not hold the queue for ever
+		local p: Item = cur.payload
+		if now - (cur.shownAt or now) > (p.maxSeconds or PresentQueue.config.maxSeconds) then
+			if p.hide then
+				pcall(p.hide)
+			end
+			finish(cur.id)
+		end
+		return
+	end
+	if item then
+		notify()
+		local p: Item = item.payload
+		local id = item.id
+		local ok, err = pcall(p.show, function()
+			finish(id)
+		end)
+		if not ok then
+			warn("Present: '" .. id .. "' failed to show: " .. tostring(err))
+			finish(id)
+		end
+	end
+end
+
+local function ensureLoop()
+	if running then
+		return
+	end
+	running = true
+	task.spawn(function()
+		while true do
+			local ok, err = pcall(step)
+			if not ok then
+				warn("Present: " .. tostring(err))
+			end
+			task.wait(0.1)
+		end
+	end)
+end
+
+-- Returns "queued", "updated" (the same id was waiting: this one replaces it) or "showing".
+function Present.enqueue(item: Item): string
+	ensureLoop()
+	return PresentQueue.push(state, item.id, item.priority, item, os.clock(), item.ttl)
+end
+
+-- Removes a waiting item, or asks the one on screen to leave.
+function Present.cancel(id: string)
+	if PresentQueue.cancel(state, id) then
+		return
+	end
+	local cur = state.current
+	if cur and cur.id == id then
+		local p: Item = cur.payload
+		if p.hide then
+			pcall(p.hide)
+		end
+		finish(id)
+	end
+end
+
+-- For a reveal with its own timeline (tame cinematics). Yields until the centre is free and then owns it until
+-- release(name). If the item on screen has not gone after PresentQueue.config.holdWait seconds it is told to hide.
+function Present.hold(name: string)
+	ensureLoop()
+	while true do
+		local granted, evict = PresentQueue.hold(state, name, os.clock())
+		if granted then
+			notify()
+			return
+		end
+		local cur = state.current
+		if evict and cur then
+			local p: Item = cur.payload
+			if p.hide then
+				pcall(p.hide)
+			end
+			finish(cur.id)
+		else
+			task.wait(0.1)
+		end
+	end
+end
+
+function Present.release(name: string)
+	PresentQueue.release(state, name, os.clock())
+	notify()
+end
+
+-- True while an item or a reveal owns the centre. Toasts and side notices wait while it is.
+function Present.isBusy(): boolean
+	return PresentQueue.busy(state)
+end
+
+function Present.current(): string?
+	return if state.current then state.current.id else nil
+end
+
+function Present.pending(): number
+	return PresentQueue.pending(state)
+end
+
+-- Whether something automatic may close the item on screen yet (it has had its read time).
+function Present.readDone(): boolean
+	return PresentQueue.readDone(state, os.clock())
+end
+
+function Present.readSeconds(requested: number?): number
+	return PresentQueue.readSeconds(requested)
+end
+
+function Present.onBusyChanged(fn: (boolean) -> ())
+	table.insert(listeners, fn)
+end
+
+-- While the probe is true (a panel is open) nothing new starts.
+function Present.setBlockedProbe(fn: () -> boolean)
+	blockedProbe = fn
+end
+
+return Present

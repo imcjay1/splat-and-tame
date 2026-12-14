@@ -1,6 +1,6 @@
 --!strict
 -- The onboarding guide in the world (Roblox runtime; the maths is GuideMath):
---   * a soft glowing strip on the ground from the player to the target, in the player's paint colour, that hugs
+--   * a soft glowing strip on the ground from the player to the target, a white paper ribbon with gold chevrons (Paintbox), that hugs
 --     the ground and fades out as the player arrives;
 --   * chevrons flowing along it toward the target;
 --   * a ring pulsing at the target's feet and a bouncing arrow over it (squash on landing);
@@ -17,16 +17,23 @@ local Workspace = game:GetService("Workspace")
 local UI = script.Parent.Parent:WaitForChild("UI")
 local Motion = require(UI:WaitForChild("Motion"))
 local Ui: any = require(UI:WaitForChild("UiKit"))
+local Theme7 = require(UI:WaitForChild("Theme7"))
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")) :: any
 
 local GuideMath = require(script.Parent.GuideMath)
+local Paint = require(script.Parent.Paint)
+local Route = require(script.Parent.Route)
+local RouteMath = require(script.Parent.RouteMath)
 
 local GuidePath = {}
 
 local BEAM = Config.Onboarding.beam -- width, bobStuds, bobSeconds, arrowHeight, fadeDistance
 local LOOK = GuideMath.look
-local GOLD = 0xFFC93C
+-- Paintbox (pass 7): the guide is gold on white, the same voxel arrow as the HUD pointer, so "follow the gold" means
+-- the same thing on the HUD and in the world. The strip is a white paper ribbon; chevrons and the ring are gold.
+local GOLD = Theme7.ramp("gold").base
+local STRIP = Theme7.colours.white
 
 type Marker = { target: Instance, anchor: Part, gui: BillboardGui, holder: Frame, icon: GuiObject, phase: number }
 
@@ -41,9 +48,8 @@ local extras: { Marker } = {}
 local target: Instance? = nil
 local colour = GOLD
 local hideWithin = BEAM.fadeDistance
-local heights: { number } = {}
-local heightsAt = 0.0
 local hiddenAll = false
+local route = Route.new()
 local rayParams = RaycastParams.new()
 rayParams.FilterType = Enum.RaycastFilterType.Exclude
 rayParams.IgnoreWater = true
@@ -89,7 +95,7 @@ local function makeMarker(t: Instance, size: number): Marker
 		StudsOffsetWorldSpace = Vector3.new(0, BEAM.arrowHeight, 0),
 	}, anchor) :: BillboardGui
 	local holder = make("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1), Size = UDim2.fromScale(1, 1) }, gui) :: Frame
-	local icon = Ui.icon("arrowDown", size, colour, holder)
+	local icon = Paint.arrow(holder, size, 2)
 	icon.AnchorPoint = Vector2.new(0.5, 1)
 	icon.Position = UDim2.fromScale(0.5, 1)
 	icon.Size = UDim2.fromScale(1, 1)
@@ -126,7 +132,9 @@ local function ensureParts()
 		table.insert(chevrons, { left = neon("ChevronL", arm), right = neon("ChevronR", arm) })
 	end
 	while #strip < LOOK.segments do
-		table.insert(strip, neon("Strip", Vector3.new(BEAM.width, 0.06, 1)))
+		local piece = neon("Strip", Vector3.new(BEAM.width, 0.06, 1))
+		piece.Material = Enum.Material.SmoothPlastic -- paper, not light: the gold chevrons on it are what glow
+		table.insert(strip, piece)
 	end
 	if not ring then
 		local r = neon("Ring", Vector3.new(0.12, 6, 6))
@@ -142,16 +150,10 @@ local function recolour()
 		ch.right.Color = c
 	end
 	for _, s in strip do
-		s.Color = c
+		s.Color = Ui.rgb(STRIP)
 	end
 	if ring then
 		ring.Color = c
-	end
-	if main then
-		Ui.tintIcon(main.icon, colour)
-	end
-	for _, m in extras do
-		Ui.tintIcon(m.icon, colour)
 	end
 end
 
@@ -337,68 +339,51 @@ local function step()
 		return
 	end
 	local from = root.Position - Vector3.new(0, root.Size.Y / 2 + 2.6, 0) -- about the feet
-	local flat = Vector3.new(foot.X - from.X, 0, foot.Z - from.Z)
-	local length = flat.Magnitude
-	local alpha = GuideMath.pathAlpha(length, hideWithin)
-	if alpha <= 0 or length < 0.5 then
+	local flatToGoal = Vector3.new(foot.X - from.X, 0, foot.Z - from.Z).Magnitude
+	local alpha = GuideMath.pathAlpha(flatToGoal, hideWithin)
+	if alpha <= 0 or flatToGoal < 0.5 then
 		hideAll()
 		return
 	end
 	setPartsVisible(alpha)
-	local dir = flat.Unit
+	-- the walkable route (Route: pathfinding, cleaned and snapped to the ground and bridge decks), player first
+	local line = route:update({ x = from.X, y = from.Y, z = from.Z }, { x = foot.X, y = foot.Y, z = foot.Z }, tgt)
+	local cum = RouteMath.cumulative(line)
+	local length = cum[#cum] or 0
+	if length < 0.5 then
+		hideAll()
+		return
+	end
 	local drawn = GuideMath.drawnLength(length)
 	local n = LOOK.segments
-	-- refresh the ground heights a few times a second
-	if t - heightsAt > 0.15 or #heights ~= n + 1 then
-		heightsAt = t
-		local filter: { Instance } = { folder :: Instance }
-		local char = Players.LocalPlayer.Character
-		if char then
-			table.insert(filter, char)
-		end
-		local creatures = Workspace:FindFirstChild("Creatures")
-		if creatures then
-			table.insert(filter, creatures)
-		end
-		rayParams.FilterDescendantsInstances = filter
-		for i = 0, n do
-			local a = i / n
-			local p = from + dir * (drawn * a)
-			local yGuess = from.Y + (foot.Y - from.Y) * (drawn * a / length)
-			heights[i + 1] = groundAt(p.X, yGuess, p.Z)
-		end
-	end
-	local function pointAt(d: number): Vector3
-		local a = math.clamp(d / drawn, 0, 1) * n
-		local i = math.floor(a)
-		local frac = a - i
-		local h0 = heights[i + 1] or from.Y
-		local h1 = heights[math.min(i + 2, n + 1)] or h0
-		local p = from + dir * d
-		return Vector3.new(p.X, h0 + (h1 - h0) * frac + 0.12, p.Z)
+	local function pointAt(d: number): (Vector3, Vector3)
+		local p, dir = RouteMath.at(line, cum, d)
+		return Vector3.new(p.x, p.y, p.z), Vector3.new(dir.x, dir.y, dir.z)
 	end
 	local parts: { BasePart } = {}
 	local cfs: { CFrame } = {}
-	-- the strip, one piece per segment, each lying on the ground between its two ends
+	-- the strip: pieces laid end to end along the route, each on the surface between its two ends
 	local seg = drawn / n
 	for i, s in strip do
-		local a, b = pointAt((i - 1) * seg), pointAt(i * seg)
+		local a = pointAt((i - 1) * seg)
+		local b = pointAt(i * seg)
 		local mid = (a + b) / 2
 		local len = (b - a).Magnitude
-		if s.Size.Z ~= len then
+		if math.abs(s.Size.Z - len) > 0.05 then
 			s.Size = Vector3.new(BEAM.width, 0.06, math.max(len, 0.1))
 		end
 		table.insert(parts, s)
 		table.insert(cfs, if len > 1e-3 then CFrame.lookAt(mid, b) else CFrame.new(mid))
 	end
-	-- chevrons flowing toward the target; each is two arms in a forward-pointing V that shrinks in at the ends
+	-- chevrons flowing along the route toward the target; each is two arms in a V that turns with the path
 	local list = GuideMath.chevrons(length, if reduced then 0 else t)
 	for i, ch in chevrons do
 		local d = list[i]
 		if d then
-			local p = pointAt(d)
-			local ahead = pointAt(d + 0.6)
-			local base = CFrame.lookAt(p, Vector3.new(ahead.X, ahead.Y, ahead.Z) + dir * 0.01)
+			local p, dir = pointAt(d)
+			local flatDir = Vector3.new(dir.X, 0, dir.Z)
+			local fwd = if flatDir.Magnitude > 1e-3 then dir.Unit else Vector3.new(0, 0, 1)
+			local base = CFrame.lookAt(p, p + fwd)
 			local k = GuideMath.chevronAlpha(d, length) * alpha
 			local spread = 0.55 * k
 			ch.left.Transparency = 1 - k * 0.9
@@ -433,29 +418,22 @@ function GuidePath.init()
 	f.Name = "SplatOnboardingGuide"
 	f.Parent = Workspace
 	folder = f
+	rayParams.FilterDescendantsInstances = { f }
 	local gui = make("ScreenGui", {
 		Name = "SplatOnboardingEdge", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 18,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 	}, Players.LocalPlayer:WaitForChild("PlayerGui")) :: ScreenGui
 	local holder = make("Frame", { Name = "EdgeArrow", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(56, 56), Visible = false, Active = false }, gui) :: Frame
-	local disc = make("Frame", { Name = "Disc", BackgroundColor3 = Ui.rgb(0x1B1B2F), BackgroundTransparency = 0.35, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.9, 0.9) }, holder)
-	Ui.pill(disc)
-	Ui.stroke(disc, 2, 0xFFFFFF, 0.4)
-	local ic = Ui.icon("arrowUp", 36, colour, holder)
+	-- an ink HUD plate disc (the one dark surface: it sits on the moving world) with the gold voxel arrow
+	local disc = Paint.block(holder, {
+		name = "Disc", ramp = "plate", size = UDim2.fromScale(1, 1), radius = Theme7.radius.pill, outline = Theme7.outline.normal,
+		edge = Theme7.edge.chip, zindex = 2, bevel = false,
+	})
+	local spin = make("Frame", { Name = "Spin", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Rotation = 180, Active = false, ZIndex = 4 }, disc.face)
+	local ic = Paint.arrow(spin, 34, 4)
 	ic.AnchorPoint = Vector2.new(0.5, 0.5)
 	ic.Position = UDim2.fromScale(0.5, 0.5)
 	edgeHolder = holder
-	local pc = Players.LocalPlayer:GetAttribute("PaintColour")
-	if type(pc) == "number" then
-		colour = pc
-	end
-	Players.LocalPlayer:GetAttributeChangedSignal("PaintColour"):Connect(function()
-		local v = Players.LocalPlayer:GetAttribute("PaintColour")
-		if type(v) == "number" then
-			colour = v
-			recolour()
-		end
-	end)
 	RunService.Heartbeat:Connect(function()
 		if (target or #extras > 0) and not hiddenAll then
 			local ok, err = pcall(step)
@@ -478,7 +456,6 @@ function GuidePath.point(inst: Instance, opts: { hideWithin: number? }?)
 	hideWithin = (opts and opts.hideWithin) or BEAM.fadeDistance
 	main = makeMarker(inst, 64)
 	main.gui.Enabled = not hiddenAll
-	heights = {}
 end
 
 -- Small bouncing arrows over extra targets (the next nearest creatures). Replaces the previous set.
@@ -528,6 +505,7 @@ end
 
 function GuidePath.clear()
 	target = nil
+	route:reset()
 	dropMarker(main)
 	main = nil
 	hideAll()

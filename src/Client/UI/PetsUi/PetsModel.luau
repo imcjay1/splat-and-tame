@@ -349,4 +349,178 @@ function PetsModel.percent(fraction: number): string
 	return (string.gsub(string.format("%.1f", p), "%.0$", "")) .. "%"
 end
 
+------------------------------------------------------------------------ ui7 layout (Paintbox Pets panel)
+export type Rect = { x: number, y: number, w: number, h: number }
+export type PanelLayout = {
+	stacked: boolean, -- narrow screens: the grid over the detail card instead of beside it
+	detail: Rect, grid: Rect, team: Rect?,
+	cols: number, cellW: number, cellH: number, cellGap: number, wellPad: number,
+}
+
+PetsModel.EDGE = 5 -- the block edge under a pet block and a card (Theme7.edge.card)
+
+-- Width of the detail column beside the grid, or 0 when the body is too narrow for two columns (portrait phones:
+-- the detail card then sits under the grid). `w` is the full width of the panel body.
+function PetsModel.sideWidth(w: number, _form: string?): number
+	if w < 520 then
+		return 0
+	end
+	return math.floor(math.clamp(w * 0.34, 236, 420))
+end
+
+-- The panel body. With `hasSide` the detail card lives in the shell's side column (PetsModel.sideWidth, full height
+-- beside the tabs) and the body is the grid well, with the Team well above it on tablet and PC (phones show
+-- equipped pets first in the grid instead). Without it the grid sits over the detail card. Rects are design px
+-- inside the body, which is w by h.
+function PetsModel.panelLayout(w: number, h: number, form: string?, gapIn: number?, hasSide: boolean?): PanelLayout
+	local gap = gapIn or 8
+	local phone = form == nil or form == "phone"
+	local wellPad = if phone then 8 else 12
+	local detail: Rect, grid: Rect
+	local team: Rect? = nil
+	local stacked = hasSide ~= true
+	if stacked then
+		local dh = math.floor(math.clamp(h * 0.48, 200, 320))
+		grid = { x = 0, y = 0, w = w, h = h - dh - gap }
+		detail = { x = 0, y = grid.h + gap, w = w, h = dh }
+	else
+		detail = { x = 0, y = 0, w = 0, h = 0 } -- in the side column
+		local top = 0
+		if not phone and h >= 420 then
+			local th = math.floor(math.clamp(h * 0.26, 104, 150))
+			team = { x = 0, y = 0, w = w, h = th }
+			top = th + gap
+		end
+		grid = { x = 0, y = top, w = w, h = h - top }
+	end
+	local cellGap = if phone then 10 else 12
+	local inner = grid.w - wellPad * 2 - 10 -- 10: the scroll bar and the corner chips that hang off a block
+	local minCell = if phone then 78 else 100
+	local cols = math.clamp(math.floor((inner + cellGap) / (minCell + cellGap)), 3, 7)
+	local cellW = math.floor((inner - (cols - 1) * cellGap) / cols)
+	return {
+		stacked = stacked, detail = detail, grid = grid, team = team,
+		cols = cols, cellW = cellW, cellH = math.floor(cellW * 1.06) + PetsModel.EDGE, cellGap = cellGap, wellPad = wellPad,
+	}
+end
+
+-- The chips at the free end of the tab row, for the width that is left there. In order of importance: Sort (the
+-- only one the player acts on), the team count on phones (there is no Team well there), then how many pets are
+-- owned. Phones get compact chips ("Power", "3 / 4"). A chip that does not fit is left out; when even Sort does not
+-- fit, `sortInGrid` tells the panel to float it on the grid well instead, so Sort is always reachable.
+export type TabChip = { id: string, w: number, compact: boolean }
+function PetsModel.tabChips(rightW: number, form: string?, gapIn: number?): ({ TabChip }, boolean)
+	local gap = gapIn or 8
+	local phone = form == nil or form == "phone"
+	local want: { TabChip } = if phone
+		then { { id = "sort", w = 76, compact = true }, { id = "team", w = 64, compact = true }, { id = "count", w = 72, compact = true } }
+		else { { id = "sort", w = 132, compact = false }, { id = "count", w = 84, compact = false } }
+	local out: { TabChip } = {}
+	local used = 0
+	for _, c in want do
+		local need = c.w + (if #out > 0 then gap else 0)
+		if used + need <= rightW then
+			table.insert(out, c)
+			used += need
+		end
+	end
+	local hasSort = false
+	for _, c in out do
+		hasSort = hasSort or c.id == "sort"
+	end
+	return out, not hasSort
+end
+
+-- What stays of the detail card while the Release confirm is up: the confirm covers the three action buttons and
+-- nothing else, with Keep (the safe choice) the larger of its two buttons.
+export type ConfirmLayout = { box: Rect, text: Rect, keep: Rect, release: Rect }
+function PetsModel.releaseConfirm(d: DetailLayout, minTouch: number, edgeIn: number?): ConfirmLayout
+	local edge = edgeIn or 6
+	local top = d.equip.y - 4
+	local bottom = d.levelUp.y + d.levelUp.h + edge
+	local box = { x = d.equip.x - 4, y = top, w = d.equip.w + 8, h = bottom - top + 2 }
+	local bh = math.max(math.min(minTouch, 56), 40)
+	local by = box.h - 6 - edge - bh
+	local inner = box.w - 16
+	local releaseW = math.floor(math.clamp(inner * 0.38, math.max(minTouch, 64), 160))
+	return {
+		box = box,
+		text = { x = 8, y = 4, w = inner, h = math.max(16, by - 8) },
+		keep = { x = 8, y = by, w = inner - releaseW - 8, h = bh },
+		release = { x = 8 + inner - releaseW, y = by, w = releaseW, h = bh },
+	}
+end
+
+export type DetailLayout = {
+	tall: boolean, -- the art block across the top (PC and tablet); else a small tile beside the name
+	art: Rect, name: Rect, rarity: Rect, level: Rect, xp: Rect,
+	stats: { Rect }, statRows: boolean, -- rows (label and value) when tall, chips in one line when compact
+	equip: Rect, levelUp: Rect, release: Rect,
+}
+
+-- The detail card for a card of w by h. It never scrolls: everything is placed, and the three actions keep the
+-- brand's order of weight: Equip is the largest, Level up next, Release the smallest. Button rects are faces; each
+-- has a block edge of `edge` px under it. minTouch is the touch target in design px.
+function PetsModel.detailLayout(w: number, h: number, minTouch: number, edgeIn: number?): DetailLayout
+	local edge = edgeIn or 6
+	local pad = if w < 300 then 10 else 14
+	local inner = w - pad * 2
+	local b2 = math.max(minTouch, 40) -- level up, release
+	local b1 = math.max(minTouch, 44) -- equip
+	local rowsY = h - pad - edge - b2
+	local equipY = rowsY - 8 - edge - b1
+	local releaseW = math.floor(math.clamp(inner * 0.34, math.max(minTouch, 64), 150))
+	local levelW = inner - releaseW - 8
+	local equip = { x = pad, y = equipY, w = inner, h = b1 }
+	local levelUp = { x = pad, y = rowsY, w = levelW, h = b2 }
+	local release = { x = pad + levelW + 8, y = rowsY, w = releaseW, h = b2 }
+	local room = equipY - 8 - pad -- height above the buttons
+	local tall = room >= 300 and w >= 260
+	local stats: { Rect } = {}
+	if tall then
+		local artH = math.floor(math.clamp(room - 150, 96, 200))
+		local y = pad + artH + edge + 6
+		local name = { x = pad, y = y, w = inner - 88, h = 30 }
+		local level = { x = pad + inner - 88, y = y + 4, w = 88, h = 24 }
+		local xp = { x = pad, y = y + 36, w = inner, h = 22 }
+		local sy = y + 36 + 22 + 8
+		local rowH = math.floor(math.clamp((room + pad - sy) / 3, 20, 30))
+		for i = 1, 3 do
+			stats[i] = { x = pad, y = sy + (i - 1) * rowH, w = inner, h = rowH }
+		end
+		return {
+			tall = true, art = { x = pad, y = pad, w = inner, h = artH },
+			name = name, rarity = { x = pad + 8, y = pad + 8, w = 110, h = 24 }, level = level, xp = xp,
+			stats = stats, statRows = true, equip = equip, levelUp = levelUp, release = release,
+		}
+	end
+	-- compact: tile on the left with name, rarity and level beside it, the XP bar, then one line of stat chips
+	local chipsH = 28
+	local xpH = 18
+	local tile = room - (6 + xpH) - (6 + chipsH)
+	if tile < 56 then
+		chipsH = 0 -- no room: the chips go, the tile, the bar and the buttons stay
+		tile = room - (6 + xpH)
+	end
+	tile = math.floor(math.clamp(tile, 44, 110))
+	local tx = pad + tile + 10
+	local tw = inner - tile - 10
+	local third = math.floor(tile / 3)
+	local xpY = pad + tile + edge + 6
+	if chipsH > 0 then
+		local cw = math.floor((inner - 12) / 3)
+		for i = 1, 3 do
+			stats[i] = { x = pad + (i - 1) * (cw + 6), y = xpY + xpH + 6, w = cw, h = chipsH - 3 }
+		end
+	end
+	return {
+		tall = false, art = { x = pad, y = pad, w = tile, h = tile },
+		name = { x = tx, y = pad, w = tw, h = math.max(18, third) },
+		rarity = { x = tx, y = pad + third + 1, w = math.min(tw, 120), h = math.max(18, math.min(26, third - 2)) },
+		level = { x = tx, y = pad + third * 2 + 1, w = tw, h = math.max(16, third - 2) },
+		xp = { x = pad, y = xpY, w = inner, h = xpH },
+		stats = stats, statRows = false, equip = equip, levelUp = levelUp, release = release,
+	}
+end
+
 return PetsModel

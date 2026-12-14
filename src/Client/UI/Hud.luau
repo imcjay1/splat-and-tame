@@ -30,6 +30,7 @@ local BuffModel = require(script.Parent.BuffModel)
 local Sounds = require(script.Parent.Sounds)
 local StageStrip = require(script.Parent.StageStrip)
 local Theme = require(script.Parent.Theme)
+local Theme7 = require(script.Parent.Theme7)
 local Assets = require(script.Parent.Assets)
 local Ui = require(script.Parent.UiKit)
 
@@ -74,16 +75,22 @@ local penShakeAt = 0
 
 -- The HUD's own side buttons, registered through HudSlots like every feature's (pass 4). `featureId` puts the
 -- Config.Unlocks lock on the button; order comes from HudModel.slotOrder.
+-- Pass 7: colours, 3D icons, order and group (main rail or utility row) come from HudSlots / HudModel by id.
+local UserInputService = game:GetService("UserInputService")
 local buttonDefs = {
-	{ id = "quests", label = Copy.quests.title, variant = "button", icon = "note", featureId = "Quests" },
-	{ id = "pets", label = Copy.buttons.pets, variant = "good", icon = "heart", featureId = "Pets" },
-	{ id = "index", label = Copy.buttons.index, variant = "button", icon = "index", featureId = "Index" },
-	{ id = "map", label = Copy.buttons.map, variant = "button", icon = "island", featureId = "TravelMap" },
-	{ id = "daily", label = Copy.buttons.daily, variant = "buttonAlt", icon = "daily", featureId = "DailyGift" },
-	{ id = "shop", label = Copy.buttons.shop, variant = "pink", icon = "shop" },
-	{ id = "settings", label = Copy.buttons.settings, variant = "neutral", icon = "settings" },
+	{ id = "quests", label = Copy.quests.title, icon = "quests", featureId = "Quests" },
+	{ id = "pets", label = Copy.buttons.pets, icon = "pets", featureId = "Pets" },
+	{ id = "index", label = Copy.buttons.index, icon = "index", featureId = "Index" },
+	{ id = "map", label = Copy.buttons.map, icon = "map", featureId = "TravelMap" },
+	{ id = "shop", label = Copy.buttons.shop, icon = "shop" },
+	{ id = "daily", label = Copy.buttons.daily, icon = "daily", featureId = "DailyGift" },
+	{ id = "settings", label = Copy.buttons.settings, icon = "settings" },
 	{ id = "rebirth", label = Copy.buttons.rebirth, variant = "disabled", icon = "rebirth", featureId = "Rebirth" }, -- quiet until affordable
 }
+-- The Players tile (touch only, and not when a keyboard is present: Tab opens the list there).
+local function wantsPlayersTile(): boolean
+	return UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+end
 local buttonHandlers: { [string]: () -> () } = {}
 local badgeOn: { [string]: number } = {} -- side button id -> badge count (0 = no badge)
 local attentionId: string? = nil
@@ -164,7 +171,8 @@ end
 local function buildCoins(root: Instance)
 	local blk = newBlock("Coins", root, 28, 1)
 	els.coinsBlock = blk
-	local holder, face = Ui.surface({ Name = "Pill", radius = Theme.radius.pill, elevation = 2, fill = "coinsPill", stroke = Theme.stroke.thick }, blk.inner)
+	-- pass 7 coin plate: an ink plate, the 3D coin overlapping its left end, the count in hero gold, the +n/s chip
+	local holder, face = Ui.plate({ Name = "Pill" }, blk.inner)
 	els.pill, els.pillFace = holder, face
 	if Assets.has("glow_soft") then
 		local glow = Ui.icon("glow_soft", 90, C.coin, holder)
@@ -174,19 +182,21 @@ local function buildCoins(root: Instance)
 		glow.ZIndex = 3
 		els.coinGlow = glow
 	end
-	local icon = Ui.coin(52, holder)
+	local icon = Ui.icon("coin", 60, nil, holder)
+	icon.Name = "Coin"
 	icon.AnchorPoint = Vector2.new(0.5, 0.5)
-	icon.Position = UDim2.new(0, 18, 0.5, 0)
+	icon.Position = UDim2.new(0, 10, 0.5, 0)
 	icon.ZIndex = 6
 	els.coinIcon = icon
 	local amount = Ui.text({
-		Name = "Amount", text = "0", size = 40, font = "display", colour = C.white, fit = true, strokeThickness = Theme.stroke.thick,
-		Size = UDim2.new(1, -66, 1, -8), Position = UDim2.new(0.5, 19, 0.5, 0), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 5,
-	}, face) -- centre-anchored so the roll-up punch pivots on the middle of the number
+		Name = "Amount", text = "0", type = "hero", font = "hero", colour = Theme7.accent.gold.base, fit = true,
+		strokeThickness = Theme7.textStroke.large,
+		Size = UDim2.new(0.6, -40, 1, -6), Position = UDim2.new(0, 44, 0.5, 0), AnchorPoint = Vector2.new(0, 0.5), ZIndex = 5,
+	}, face)
+	amount.TextXAlignment = Enum.TextXAlignment.Left
 	els.amount = amount
-	els.amountGradient = Ui.textGradient(amount, "coin")
 
-	local iHolder, iFace = Ui.surface({ Name = "Income", radius = Theme.radius.pill, elevation = 1, fill = "good", stroke = Theme.stroke.thin }, blk.inner)
+	local iHolder, iFace = Ui.surface({ Name = "Income", radius = Theme7.radius.chip, elevation = 1, fill = "green", stroke = Theme7.outline.thin }, blk.inner)
 	els.incomeHolder = iHolder
 	els.income = Ui.text({ Name = "Label", text = "", font = "heavy", size = 15, Size = UDim2.fromScale(1, 1), fit = true, ZIndex = 5 }, iFace)
 	iHolder.Visible = false
@@ -196,23 +206,24 @@ end
 local function buildGoal(root: Instance)
 	local blk = newBlock("Goal", root, 20, 2)
 	els.goalBlock = blk
-	local holder, face = Ui.surface({ Name = "Card", radius = Theme.radius.large, elevation = 2, fill = "surface", stroke = Theme.stroke.thick }, blk.inner)
+	-- pass 7 objective plate: an ink plate, a gold icon tile, the line in white and the next-unlock sub-line in gold
+	local holder, face = Ui.plate({ Name = "Card" }, blk.inner)
 	els.goalHolder, els.goalFace = holder, face
-	els.goalAccent = Ui.frame({ Name = "Accent", Position = UDim2.fromOffset(7, 12), Size = UDim2.new(0, 4, 1, -24), BackgroundColor3 = Ui.rgb(C.good), ZIndex = 4 }, face)
-	Ui.pill(els.goalAccent)
-	local tHolder, tFace = Ui.surface({ Name = "IconTile", Size = UDim2.fromOffset(48, 48), radius = Theme.radius.normal, elevation = 0, fill = "sunk", stroke = 0, gloss = false, ZIndex = 4 }, face)
+	els.goalAccent = Ui.frame({ Name = "Accent", Visible = false, Size = UDim2.fromOffset(0, 0), BackgroundTransparency = 1 }, face)
+	local tHolder, tFace = Ui.surface({ Name = "IconTile", Size = UDim2.fromOffset(40, 40), radius = Theme7.radius.chip, elevation = 1, fill = "gold", stroke = Theme7.outline.thin, ZIndex = 4 }, face)
 	tHolder.AnchorPoint = Vector2.new(0, 0.5)
-	tHolder.Position = UDim2.new(0, 18, 0.5, -4)
+	tHolder.Position = UDim2.new(0, 10, 0.5, 0)
 	els.goalTile = tFace
+	els.goalTileHolder = tHolder
 	els.goalText = Ui.text({
-		Name = "GoalText", text = "", type = "bodyL", wrapped = true, align = Enum.TextXAlignment.Left, ZIndex = 5,
-		Size = UDim2.new(1, -86, 1, -26), Position = UDim2.fromOffset(76, 4),
+		Name = "GoalText", text = "", type = "heading", wrapped = true, align = Enum.TextXAlignment.Left, ZIndex = 5,
+		Size = UDim2.new(1, -66, 1, -6), Position = UDim2.fromOffset(58, 3),
 	}, face)
 	els.goalText.TextTruncate = Enum.TextTruncate.AtEnd
 	els.goalText.RichText = true -- the next-unlock line (pass 4) is a smaller second line in the same label
 	local bar = Ui.progress(face, { height = 10, variant = "good", stripes = true, ratio = 0, stroke = Theme.stroke.thin })
 	bar.frame.AnchorPoint = Vector2.new(0, 1)
-	bar.frame.Position = UDim2.new(0, 76, 1, -9)
+	bar.frame.Position = UDim2.new(0, 58, 1, -9)
 	bar.frame.Size = UDim2.new(1, -90, 0, 10)
 	bar.frame.ZIndex = 5
 	els.goalBar = bar
@@ -320,11 +331,30 @@ end
 
 local relayoutSlots: () -> () = function() end
 
+-- Size a HUD tile's 3D icon to its tile: captioned rail tiles keep room for the caption; utility tiles are icon-only.
+local function fitTile(face: any, size: number, captioned: boolean)
+	local icon = face:FindFirstChild("Icon")
+	if icon and icon:IsA("GuiObject") then
+		local k = if captioned then 0.6 else Theme7.component.hudButton.iconScale
+		icon.Size = UDim2.fromOffset(math.floor(size * k), math.floor(size * k))
+		icon.Position = UDim2.fromScale(0.5, if captioned then 0.4 else 0.48)
+	end
+	local label = face:FindFirstChild("Label")
+	if label and label:IsA("GuiObject") then
+		label.Visible = captioned
+	end
+end
+
 local function buildSide(root: Instance)
 	local blk = newBlock("Side", root, 28, 4)
 	els.sideBlock = blk
+	els.utilBlock = newBlock("Utility", root, 28, 4)
 	els.buttons = {}
-	for _, def in buttonDefs do
+	local defs = table.clone(buttonDefs)
+	if wantsPlayersTile() then
+		table.insert(defs, { id = "players", label = Copy.ui7Hud.players, icon = "crown" })
+	end
+	for _, def in defs do
 		local slot = HudSlots.register({
 			id = def.id, featureId = def.featureId, icon = def.icon, label = def.label, variant = def.variant,
 			order = (HudModel.slotOrder :: any)[def.id],
@@ -353,19 +383,26 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	-- coins: the pill at the block origin, the sub-pill hanging below it
 	setBlock(els.coinsBlock, rects.coins)
 	centre(els.pill, 0, 0, rects.pill.w, rects.pill.h)
-	local coinSize = if info.form == "phone" then 44 else 52
+	-- the coin overlaps the plate's left end, a little bigger than the plate is tall (mock ui7_mock_hud_*)
+	local coinSize = math.floor(rects.pill.h * 1.25)
 	els.coinIcon.Size = UDim2.fromOffset(coinSize, coinSize)
+	els.coinIcon.Position = UDim2.new(0, math.floor(coinSize * 0.2), 0.5, 0)
 	if els.coinGlow then
 		els.coinGlow.Size = UDim2.fromOffset(coinSize * 1.7, coinSize * 1.7)
 	end
-	setLabelCap(els.amount, typeSize("display"))
+	els.amount.Position = UDim2.new(0, math.floor(coinSize * 0.75), 0.5, 0)
+	els.amount.Size = UDim2.new(0, math.max(40, rects.income.x - rects.coins.x - math.floor(coinSize * 0.75) - 6), 1, -6)
+	setLabelCap(els.amount, Theme7.type("hero", info.form, info.scale))
 	centre(els.incomeHolder, rects.income.x - rects.coins.x, rects.income.y - rects.coins.y, rects.income.w, rects.income.h)
 	setLabelCap(els.income, if info.form == "phone" then (if info.landscape then 14 else 15) else 16)
 
 	-- goal card
 	setBlock(els.goalBlock, rects.goal)
 	centre(els.goalHolder, 0, 0, rects.goal.w, rects.goal.h)
-	els.goalText.TextSize = typeSize("bodyL")
+	els.goalText.TextSize = if info.form == "phone" then 16 else 20
+	els.goalTileHolder.Size = UDim2.fromOffset(math.floor(rects.goal.h * 0.72), math.floor(rects.goal.h * 0.72))
+	els.goalText.Position = UDim2.fromOffset(math.floor(rects.goal.h * 0.72) + 18, 3)
+	els.goalText.Size = UDim2.new(1, -math.floor(rects.goal.h * 0.72) - 26, 1, -6)
 
 	-- quest chip (12 Dec): under the goal card; a zero-height rect (Layout.hud called without opts.quest) hides it
 	if els.questBlock and rects.quest then
@@ -383,7 +420,7 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 
 	-- stage strip
 	setBlock(els.stripBlock, rects.strip)
-	StageStrip.applyLayout(info, rects.strip, z.stripH)
+	StageStrip.applyLayout(info, rects.strip, rects.stage.h)
 	-- Belt and braces for QA round 3 issue 2: measure the real card and pull it back inside the gui's safe area.
 	local stripGui = els.stripBlock.group:FindFirstAncestorOfClass("ScreenGui")
 	if stripGui then
@@ -410,18 +447,36 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 
 	-- the stat tree's XP bar (StatTree/XpBar mounted into this block): clear of the thumbstick and the fire zone
 	if els.xpBlock then
-		setBlock(els.xpBlock, HudModel.xpRect({
-			viewW = info.viewW, viewH = info.viewH, margin = info.margin, touch = info.form ~= "desktop",
-			side = rects.side, fireX = rects.fireZone.x, coins = rects.coins,
-		}))
+		setBlock(els.xpBlock, rects.xp) -- pass 7: bottom centre (portrait: under the objective), tested clear of every keep-out
 	end
 
-	-- side buttons: every HudSlots slot in order (the HUD's own and the features')
+	-- pass 7: the main rail (grid, captions) and the utility row (icon-only; a column in portrait). The touch Players
+	-- tile sits at rects.players: the end of the utility row, or beside the stage plate on phone landscape.
 	setBlock(els.sideBlock, rects.side)
-	local slots = HudSlots.list()
-	for i, sl in slots do
-		local col, row = Layout.sideCell(i, #slots, rects.sideCols)
-		centre(sl.holder, col * (rects.sideSize + rects.sideGap), row * (rects.sideSize + rects.sideGap), rects.sideSize, rects.sideSize)
+	setBlock(els.utilBlock, rects.utility)
+	local mainI, utilI = 0, 0
+	local ux, uy = rects.utility.x, rects.utility.y
+	for _, sl in HudSlots.list() do
+		local holder = sl.holder
+		if sl.group == "main" then
+			mainI += 1
+			holder.Parent = els.sideBlock.inner
+			local col, row = Layout.gridCell(mainI, rects.sideCols)
+			centre(holder, col * (rects.sideSize + rects.sideGap), row * (rects.sideSize + rects.sideGap), rects.sideSize, rects.sideSize)
+			fitTile(sl.button, rects.sideSize, true)
+		elseif sl.id == "players" and rects.players.w > 0 and (rects.players.x < ux or rects.players.y < uy or rects.players.x >= ux + rects.utility.w) then
+			-- phone landscape: beside the stage plate, outside the utility block
+			holder.Parent = els.utilBlock.inner
+			centre(holder, rects.players.x - ux, rects.players.y - uy, rects.players.w, rects.players.h)
+			fitTile(sl.button, rects.players.w, false)
+		else
+			utilI += 1
+			holder.Parent = els.utilBlock.inner
+			local step = rects.utilSize + rects.utilGap
+			local dx, dy = if rects.utilDir == "column" then 0 else (utilI - 1) * step, if rects.utilDir == "column" then (utilI - 1) * step else 0
+			centre(holder, dx, dy, rects.utilSize, rects.utilSize)
+			fitTile(sl.button, rects.utilSize, false)
+		end
 	end
 	if hudHidden then
 		Hud.setHidden(true, true)
@@ -491,8 +546,30 @@ local function refreshIndexBadge()
 	Hud.setBadge("index", n > 0, n)
 end
 
+-- Tiles on the main rail (Layout.hud's buttonCount).
 function Hud.buttonCount(): number
-	return math.max(HudSlots.count(), #buttonDefs)
+	local n = 0
+	for _, sl in HudSlots.list() do
+		if sl.group == "main" then
+			n += 1
+		end
+	end
+	return math.max(6, n)
+end
+
+-- Everything else Layout.hud needs from the HUD: the quest tracker, the utility tile count, the Players tile.
+function Hud.layoutOpts(): { quest: boolean, utility: number, players: boolean }
+	local util, players = 0, false
+	for _, sl in HudSlots.list() do
+		if sl.group ~= "main" then
+			if sl.id == "players" then
+				players = true
+			else
+				util += 1
+			end
+		end
+	end
+	return { quest = true, utility = math.max(4, util), players = players }
 end
 
 -- Re-flow after a slot is added or removed. UI.client also re-runs its whole layout on size changes; this keeps the
@@ -501,7 +578,7 @@ relayoutSlots = function()
 	if not layoutInfo or not els.sideBlock then
 		return
 	end
-	Hud.applyLayout(layoutInfo, Layout.hud(layoutInfo, Hud.buttonCount(), { quest = true }))
+	Hud.applyLayout(layoutInfo, Layout.hud(layoutInfo, Hud.buttonCount(), Hud.layoutOpts()))
 end
 
 -- On-screen rects of the side buttons (AbsolutePosition space), for Panels' backdrop: a tap on a side button while
@@ -570,6 +647,35 @@ local entrancePlayed = false
 ------------------------------------------------------------------------ hide and show
 -- Fades every HUD block out (cinematics) or back in staggered 40 ms: coins, goal, chips, side buttons. The paint
 -- meter simply stays hidden while the HUD is hidden. Side buttons also slide 24 px to the left.
+-- Pass 7 (brand book 8): while a centre moment plays, only the coin plate stays (its coins may fly to it).
+local centreBusy = false
+function Hud.setCentreBusy(on: boolean)
+	if centreBusy == on or not els.coinsBlock then
+		centreBusy = on
+		return
+	end
+	centreBusy = on
+	if hudHidden then
+		return -- a cinematic or panel already has everything down; setHidden(false) restores what is allowed
+	end
+	for _, blk in blocks do
+		if blk ~= els.meterBlock and blk ~= els.coinsBlock then
+			local g = blk.group
+			Motion.cancelAll(g)
+			if on then
+				Motion.tween(g, Motion.dur.fast, "exit", { GroupTransparency = 1 }):onDone(function()
+					if centreBusy then
+						g.Visible = false
+					end
+				end)
+			else
+				g.Visible = true
+				Motion.tween(g, Motion.dur.base, "standard", { GroupTransparency = 0 }, (blk.order - 1) * 0.03)
+			end
+		end
+	end
+end
+
 function Hud.setHidden(hidden: boolean, instant: boolean?)
 	if not els.coinsBlock then
 		return
@@ -605,6 +711,10 @@ function Hud.setHidden(hidden: boolean, instant: boolean?)
 						Motion.tween(g, 0.2, "exit", { Position = away })
 					end
 				end
+			elseif centreBusy and blk ~= els.coinsBlock then
+				-- a centre moment is still up: these come back when it ends (setCentreBusy(false))
+				g.Visible = false
+				g.GroupTransparency = 1
 			else
 				g.Visible = true
 				local delay = (blk.order - 1) * 0.04
@@ -1012,6 +1122,8 @@ local function refreshFlock()
 	end
 	els.flockText.Text = text
 	setFlockMode(v.mode)
+	-- pass 7: no standing flock chip; the warning and the flock itself take over the gate chip
+	StageStrip.setFlock(if v.mode == "Active" or v.mode == "Warning" then text else nil)
 	if v.mode == "Active" then
 		flockTotal = math.max(flockTotal, v.seconds)
 		els.flockBar.set(HudModel.flockRatio(v.seconds, flockTotal), false)
@@ -1051,11 +1163,10 @@ end
 local acc = 0
 
 local function flashAmount(hex: number)
-	els.amountGradient.Enabled = false
+	if els.amountGradient then els.amountGradient.Enabled = false end
 	els.amount.TextColor3 = Ui.rgb(hex)
 	task.delay(0.15, function()
-		els.amount.TextColor3 = Color3.new(1, 1, 1)
-		els.amountGradient.Enabled = true
+		els.amount.TextColor3 = Ui.rgb(Theme7.accent.gold.base)
 	end)
 end
 

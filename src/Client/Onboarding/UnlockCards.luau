@@ -1,50 +1,96 @@
 --!strict
 -- Unlock cards for features that open after the flow (daily gift, pods, map, rush, Fusion, weekly, Make Shiny,
--- Make Gold, Rebirth). retention4's unlock moment (FeatureUnlocked) calls UnlockCards.show(featureId, onClose) after
--- its padlock-burst on the button, then sends UnlockSeen from onClose. A spring pop-in card through Notify.popup;
--- tapping anywhere closes it, and it closes by itself after a few seconds so it never holds play up.
+-- Make Gold, Rebirth): the unlock beat of brand book section 8. The feature's colour, its 3D icon large, its name,
+-- one line, then "Show me" (the HUD pointer lands on the feature's button, which plays its Locks unlock) and
+-- "Got it". retention4's unlock moment calls UnlockCards.show(featureId, onClose) and sends UnlockSeen from onClose.
+--
+-- When a gate raised the unlock, the beat belongs inside the gate moment: it is handed to brief 2's
+-- StageBanner.addBeat while a "gate:" item is on screen or waiting, so the player gets ONE card that walks through
+-- its beats. Otherwise it is a Paintbox Card through Present.
 
 local UI = script.Parent.Parent:WaitForChild("UI")
-local Notify = require(UI:WaitForChild("Notify"))
+local Present = require(UI:WaitForChild("Present"))
 
+local Card = require(script.Parent.Card)
 local Copy = require(script.Parent.OnboardingCopy)
+local HudPointer = require(script.Parent.HudPointer)
 local Model = require(script.Parent.OnboardingModel)
-local TapToClose = require(script.Parent.TapToClose)
+local PaintLayout = require(script.Parent.PaintLayout)
+local Targets = require(script.Parent.Targets)
 
 local UnlockCards = {}
 
-local ICONS = {
-	DailyGift = "daily", EggShop = "pod", TravelMap = "island", RushQuests = "lightning", Fusion = "star",
-	WeeklyQuests = "trophy", MakeShiny = "sparkle", MakeGold = "crown", Rebirth = "rebirth",
-} :: { [string]: string }
+local POINT_SECONDS = 6 -- how long "Show me" keeps the pointer on the button
 
 -- Whether a feature has a card (the rest unlock with the button burst alone).
 function UnlockCards.has(featureId: string): boolean
 	return Model.unlockCard(Copy, featureId) ~= nil
 end
 
--- Queues the card. Returns false when the feature has no card (call onClose yourself then).
+-- "Show me": the pointer lands on the feature's HUD button for a few seconds.
+function UnlockCards.point(featureId: string)
+	local look = PaintLayout.unlockCards[featureId]
+	local hud = look and look.hud
+	if not hud then
+		return
+	end
+	HudPointer.show(function(): Targets.Rect?
+		return Targets.hud(hud :: string)
+	end)
+	task.delay(POINT_SECONDS, HudPointer.hide)
+end
+
+local function gateBusy(): boolean
+	local cur = Present.current()
+	return cur ~= nil and string.sub(cur, 1, 5) == "gate:"
+end
+
+-- Queues the card (or the gate beat). Returns false when the feature has no card (call onClose yourself then).
 function UnlockCards.show(featureId: string, onClose: (() -> ())?): boolean
 	local c = Model.unlockCard(Copy, featureId)
 	if not c then
 		return false
 	end
-	local id = "unlock_" .. featureId
-	Notify.popup({
-		id = id,
-		priority = Notify.priority.high,
+	local look = PaintLayout.unlockCards[featureId] or { accent = "blue", icon = "star", hud = nil }
+	local canPoint = look.hud ~= nil
+	-- inside a gate moment: one more beat in the same card frame
+	if gateBusy() then
+		local mod = UI:FindFirstChild("StageBanner")
+		local ok, StageBanner = pcall(function()
+			return if mod and mod:IsA("ModuleScript") then require(mod) else nil
+		end)
+		if ok and type(StageBanner) == "table" and type((StageBanner :: any).addBeat) == "function" then
+			local added = (StageBanner :: any).addBeat({
+				kind = "unlock", featureId = featureId, accent = look.accent, icon = look.icon,
+				title = c.title, body = c.body, showMe = if canPoint then function()
+					UnlockCards.point(featureId)
+				end else nil,
+				onDone = onClose,
+			})
+			if added ~= false then
+				return true
+			end
+		end
+	end
+	Card.show({
+		id = "unlock_" .. featureId,
+		accent = look.accent,
+		icon = look.icon,
 		title = c.title,
 		body = c.body,
-		icon = ICONS[featureId] or "sparkle",
-		accent = "good",
-		button = { text = c.button },
-		confetti = 28,
-		sound = "goalDone",
+		button = if canPoint then Copy.showMe else c.button,
+		secondary = if canPoint then c.button else nil,
 		autoClose = Model.cardAutoClose,
-		onShow = function()
-			TapToClose.attach(id)
+		confetti = true,
+		sound = "goalDone",
+		onClose = function(how: Card.How)
+			if how == "button" and canPoint then
+				UnlockCards.point(featureId)
+			end
+			if onClose then
+				onClose()
+			end
 		end,
-		onClose = onClose,
 	})
 	return true
 end

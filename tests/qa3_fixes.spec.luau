@@ -36,8 +36,9 @@ t.test("toast stack never overlaps the coin pill or the income chip at the 8 vie
 		else
 			t.ok(hud.toastRows <= 3, v.name)
 		end
-		-- the stack's real height matches its row count
-		t.eq(hud.toasts.h, hud.toastRows * 52 + (hud.toastRows - 1) * 6)
+		-- pass 7: exactly one toast row (Theme7.flow.toastRows); repeats merge, the rest wait
+		t.eq(hud.toastRows, 1)
+		t.ok(hud.toasts.h > 0, v.name)
 	end
 end)
 

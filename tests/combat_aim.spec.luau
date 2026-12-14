@@ -32,24 +32,15 @@ t.test("aim: lead a moving target by the travel time", function()
 	t.eq(y, 0)
 end)
 
-t.test("aim: bloom grows with held fire and recovers", function()
-	local b = 0
-	for _ = 1, 20 do
-		b = AimAssist.bloomAfterShot(b, 0.35, 2.5)
+t.test("aim: no recoil, spread or bloom is left in the blaster (14 Dec)", function()
+	t.eq((AimAssist :: any).bloomAfterShot, nil)
+	t.eq((AimAssist :: any).spreadAngles, nil)
+	for _, k in { "spreadDeg", "bloomPerShotDeg", "bloomMaxDeg", "bloomRecoverPerSecond" } do
+		t.eq((Combat.blaster :: any)[k], nil, k)
 	end
-	t.eq(b, 2.5)
-	t.near(AimAssist.bloomRecover(2.5, 0.1, 6), 1.9, 1e-9)
-	t.eq(AimAssist.bloomRecover(0.1, 1, 6), 0)
-end)
-
-t.test("aim: spread stays inside the cone", function()
-	for i = 0, 20 do
-		local yaw, pitch = AimAssist.spreadAngles(2, i / 20, (i * 7 % 20) / 20)
-		t.ok(math.sqrt(yaw * yaw + pitch * pitch) <= math.rad(2) + 1e-9)
+	for _, k in { "cameraKickDeg", "cameraKickCritDeg", "cameraKickMaxDeg", "cameraKickRecover" } do
+		t.eq((Combat.feedback :: any)[k], nil, k)
 	end
-	local y0, p0 = AimAssist.spreadAngles(0, 0.7, 0.3)
-	t.eq(y0, 0)
-	t.eq(p0, 0)
 end)
 
 t.test("aim: touch classification (camera swipes never fire)", function()
@@ -66,13 +57,28 @@ t.test("aim: velocity smoothing ignores teleports", function()
 	t.eq(AimAssist.velocity(3, 0, 1, 0, 1), 3)
 end)
 
-t.test("feel: camera kick adds, caps and settles", function()
-	local k = FeelMath.kickAdd(0, 0.7, 2.5)
-	t.eq(k, 0.7)
-	k = FeelMath.kickAdd(2.2, 1.4, 2.5)
-	t.eq(k, 2.5)
-	t.ok(FeelMath.kickDecay(1, 0.1, 12) < 0.35)
-	t.eq(FeelMath.kickDecay(0.02, 1, 12), 0)
+t.test("feel: camera bounce is tiny, quick and returns to rest", function()
+	local fb = Combat.feedback
+	t.ok(fb.cameraBounceSeconds >= 0.08 and fb.cameraBounceSeconds <= 0.12, "back within 80 to 120 ms")
+	t.ok(fb.cameraBounceStuds > 0 and fb.cameraBounceStuds <= 0.1, "a dip of hundredths of a stud")
+	t.ok(fb.cameraBounceCritStuds >= fb.cameraBounceStuds and fb.cameraBounceCritStuds <= 0.15)
+	local d = fb.cameraBounceSeconds
+	t.eq(FeelMath.bounceAt(0, d, 0.06), 0)
+	t.near(FeelMath.bounceAt(d / 2, d, 0.06), 0.06, 1e-9)
+	t.eq(FeelMath.bounceAt(d, d, 0.06), 0, "fully back at the end")
+	t.eq(FeelMath.bounceAt(d + 0.5, d, 0.06), 0)
+	t.ok(FeelMath.bounceAt(d * 0.25, d, 0.06) > 0)
+end)
+
+t.test("feel: the bounce only translates the camera (the aim point cannot move)", function()
+	local src = require("@lune/fs").readFile("src/Client/Blaster/CameraBounce.luau")
+	t.ok(string.find(src, "CFrame.Angles", 1, true) == nil, "no rotation")
+	t.ok(string.find(src, "FieldOfView", 1, true) == nil, "no FOV change")
+	t.ok(string.find(src, "UpVector * dip", 1, true) ~= nil, "translation along the camera's up axis")
+	t.ok(string.find(src, "FxSettings.reduced()", 1, true) ~= nil, "respects reduced motion")
+	local ctl = require("@lune/fs").readFile("src/Client/Blaster/BlasterController.luau")
+	t.ok(string.find(ctl, "Effects.kick", 1, true) == nil, "no blaster kick")
+	t.ok(string.find(ctl, "bloom", 1, true) == nil or string.find(ctl, "bloom =", 1, true) == nil, "no bloom state")
 end)
 
 t.test("feel: projectile arc and travel", function()

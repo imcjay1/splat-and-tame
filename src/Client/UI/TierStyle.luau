@@ -70,7 +70,48 @@ end
 -- accent colour is darkened toward black so white text clears 4.5:1 on the lighter (top) stop too. The text colour is
 -- always white or the tier's own light text colour, never a tier `base` (Secret's is near black).
 function TierStyle.infoFace(flat: number): (number, number)
-	return TierStyle.ensureContrast(TierStyle.lerp(flat, 0x000000, 0.4), 0xFFFFFF, 4.5), TierStyle.ensureContrast(TierStyle.lerp(flat, 0x000000, 0.6), 0xFFFFFF, 4.5)
+	------------------------------------------------------------------------ Paintbox (pass 7, docs/ui_brand.md 2 and 6)
+-- `row` here is a Theme7.rarity entry; `recipes` is Theme7.recipes. These are what the reveal and the tier chip use
+-- since pass 7; the older functions above stay for the banners and toasts that still read Theme.
+
+local INK7 = 0x1B1D42
+
+-- The tier word's fill: the tier's own top-to-base gradient (light on top, as a toy catches the light), or the
+-- animated recipe for Mythic and Secret. It always sits under the ink stroke, which carries it on any background.
+function TierStyle.wordStops(row: any, recipes: any): { { number } }
+	if row.animated == "mythic" then
+		local out = {}
+		for i, s in recipes.mythic.stops do
+			out[i] = { s[1], s[2] }
+		end
+		return out
+	elseif row.animated == "aurora" then
+		-- Secret's word on the reveal is its light onDark tone into the aurora pink: its base is near black
+		return { { 0, row.onDark }, { 0.5, 0xA8F5EE }, { 1, 0xFFB4DA } }
+	end
+	return { { 0, row.top }, { 1, row.base } }
+end
+
+-- The tier chip (the word on cards and the reveal card): a block in the tier gradient with the ink outline; its
+-- label is ink or white with the ink stroke, as Theme7.rarity says. Secret's face is its deep violet, never its base.
+function TierStyle.chip(row: any): { top: number, bottom: number, edge: number, label: number, stroked: boolean }
+	local white = row.chipLabel ~= "ink"
+	return { top = row.top, bottom = row.bottom, edge = row.edge, label = if white then 0xFFFFFF else INK7, stroked = white }
+end
+
+-- Ink stroke for white or gradient glyphs by size: the brand's Theme7.strokeFor steps (2 / 3 / 4 / 5).
+function TierStyle.strokeFor7(size: number): number
+	if size <= 18 then
+		return 2
+	elseif size <= 28 then
+		return 3
+	elseif size <= 44 then
+		return 4
+	end
+	return 5
+end
+
+return TierStyle.ensureContrast(TierStyle.lerp(flat, 0x000000, 0.4), 0xFFFFFF, 4.5), TierStyle.ensureContrast(TierStyle.lerp(flat, 0x000000, 0.6), 0xFFFFFF, 4.5)
 end
 
 -- Darkens `fill` toward black in small steps until `text` reads on it at `minRatio` (white on a bright toast tone).
@@ -118,7 +159,48 @@ function TierStyle.bannerFace(r: Row): (number, number)
 	end
 	-- 5.2 rather than 4.5: the retest measured Legendary at 4.3 from pixels (anti-aliased glyph edges and the tier rim
 	-- cost a few tenths), so the design target carries that margin.
-	return TierStyle.ensureContrast(top, 0xFFFFFF, BANNER_RATIO), TierStyle.ensureContrast(bottom, 0xFFFFFF, BANNER_RATIO)
+	------------------------------------------------------------------------ Paintbox (pass 7, docs/ui_brand.md 2 and 6)
+-- `row` here is a Theme7.rarity entry; `recipes` is Theme7.recipes. These are what the reveal and the tier chip use
+-- since pass 7; the older functions above stay for the banners and toasts that still read Theme.
+
+local INK7 = 0x1B1D42
+
+-- The tier word's fill: the tier's own top-to-base gradient (light on top, as a toy catches the light), or the
+-- animated recipe for Mythic and Secret. It always sits under the ink stroke, which carries it on any background.
+function TierStyle.wordStops(row: any, recipes: any): { { number } }
+	if row.animated == "mythic" then
+		local out = {}
+		for i, s in recipes.mythic.stops do
+			out[i] = { s[1], s[2] }
+		end
+		return out
+	elseif row.animated == "aurora" then
+		-- Secret's word on the reveal is its light onDark tone into the aurora pink: its base is near black
+		return { { 0, row.onDark }, { 0.5, 0xA8F5EE }, { 1, 0xFFB4DA } }
+	end
+	return { { 0, row.top }, { 1, row.base } }
+end
+
+-- The tier chip (the word on cards and the reveal card): a block in the tier gradient with the ink outline; its
+-- label is ink or white with the ink stroke, as Theme7.rarity says. Secret's face is its deep violet, never its base.
+function TierStyle.chip(row: any): { top: number, bottom: number, edge: number, label: number, stroked: boolean }
+	local white = row.chipLabel ~= "ink"
+	return { top = row.top, bottom = row.bottom, edge = row.edge, label = if white then 0xFFFFFF else INK7, stroked = white }
+end
+
+-- Ink stroke for white or gradient glyphs by size: the brand's Theme7.strokeFor steps (2 / 3 / 4 / 5).
+function TierStyle.strokeFor7(size: number): number
+	if size <= 18 then
+		return 2
+	elseif size <= 28 then
+		return 3
+	elseif size <= 44 then
+		return 4
+	end
+	return 5
+end
+
+return TierStyle.ensureContrast(top, 0xFFFFFF, BANNER_RATIO), TierStyle.ensureContrast(bottom, 0xFFFFFF, BANNER_RATIO)
 end
 
 -- Ink outline on banner text: none on the dark tier faces (an outline centred on small glyphs eats the white fill and
@@ -134,7 +216,48 @@ end
 -- lies over it. The big title is drawn above the flash so this should never happen; the number is what the tests
 -- hold the design to if a wash ever does reach it.
 function TierStyle.washedPlate(r: Row, wash: number, alpha: number): number
-	return TierStyle.lerp(TierStyle.plate(r).top, wash, alpha)
+	------------------------------------------------------------------------ Paintbox (pass 7, docs/ui_brand.md 2 and 6)
+-- `row` here is a Theme7.rarity entry; `recipes` is Theme7.recipes. These are what the reveal and the tier chip use
+-- since pass 7; the older functions above stay for the banners and toasts that still read Theme.
+
+local INK7 = 0x1B1D42
+
+-- The tier word's fill: the tier's own top-to-base gradient (light on top, as a toy catches the light), or the
+-- animated recipe for Mythic and Secret. It always sits under the ink stroke, which carries it on any background.
+function TierStyle.wordStops(row: any, recipes: any): { { number } }
+	if row.animated == "mythic" then
+		local out = {}
+		for i, s in recipes.mythic.stops do
+			out[i] = { s[1], s[2] }
+		end
+		return out
+	elseif row.animated == "aurora" then
+		-- Secret's word on the reveal is its light onDark tone into the aurora pink: its base is near black
+		return { { 0, row.onDark }, { 0.5, 0xA8F5EE }, { 1, 0xFFB4DA } }
+	end
+	return { { 0, row.top }, { 1, row.base } }
+end
+
+-- The tier chip (the word on cards and the reveal card): a block in the tier gradient with the ink outline; its
+-- label is ink or white with the ink stroke, as Theme7.rarity says. Secret's face is its deep violet, never its base.
+function TierStyle.chip(row: any): { top: number, bottom: number, edge: number, label: number, stroked: boolean }
+	local white = row.chipLabel ~= "ink"
+	return { top = row.top, bottom = row.bottom, edge = row.edge, label = if white then 0xFFFFFF else INK7, stroked = white }
+end
+
+-- Ink stroke for white or gradient glyphs by size: the brand's Theme7.strokeFor steps (2 / 3 / 4 / 5).
+function TierStyle.strokeFor7(size: number): number
+	if size <= 18 then
+		return 2
+	elseif size <= 28 then
+		return 3
+	elseif size <= 44 then
+		return 4
+	end
+	return 5
+end
+
+return TierStyle.lerp(TierStyle.plate(r).top, wash, alpha)
 end
 
 -- Worst case contrast of the glyph fill against the plate's lightest colour.
@@ -145,6 +268,47 @@ function TierStyle.worstContrast(r: Row): number
 		worst = math.min(worst, TierStyle.contrast(s[2], plate.top))
 	end
 	return worst
+end
+
+------------------------------------------------------------------------ Paintbox (pass 7, docs/ui_brand.md 2 and 6)
+-- `row` here is a Theme7.rarity entry; `recipes` is Theme7.recipes. These are what the reveal and the tier chip use
+-- since pass 7; the older functions above stay for the banners and toasts that still read Theme.
+
+local INK7 = 0x1B1D42
+
+-- The tier word's fill: the tier's own top-to-base gradient (light on top, as a toy catches the light), or the
+-- animated recipe for Mythic and Secret. It always sits under the ink stroke, which carries it on any background.
+function TierStyle.wordStops(row: any, recipes: any): { { number } }
+	if row.animated == "mythic" then
+		local out = {}
+		for i, s in recipes.mythic.stops do
+			out[i] = { s[1], s[2] }
+		end
+		return out
+	elseif row.animated == "aurora" then
+		-- Secret's word on the reveal is its light onDark tone into the aurora pink: its base is near black
+		return { { 0, row.onDark }, { 0.5, 0xA8F5EE }, { 1, 0xFFB4DA } }
+	end
+	return { { 0, row.top }, { 1, row.base } }
+end
+
+-- The tier chip (the word on cards and the reveal card): a block in the tier gradient with the ink outline; its
+-- label is ink or white with the ink stroke, as Theme7.rarity says. Secret's face is its deep violet, never its base.
+function TierStyle.chip(row: any): { top: number, bottom: number, edge: number, label: number, stroked: boolean }
+	local white = row.chipLabel ~= "ink"
+	return { top = row.top, bottom = row.bottom, edge = row.edge, label = if white then 0xFFFFFF else INK7, stroked = white }
+end
+
+-- Ink stroke for white or gradient glyphs by size: the brand's Theme7.strokeFor steps (2 / 3 / 4 / 5).
+function TierStyle.strokeFor7(size: number): number
+	if size <= 18 then
+		return 2
+	elseif size <= 28 then
+		return 3
+	elseif size <= 44 then
+		return 4
+	end
+	return 5
 end
 
 return TierStyle

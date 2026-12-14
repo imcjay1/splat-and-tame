@@ -33,6 +33,7 @@ local FxScreen = require(script.Parent.FxScreen)
 local Hud = require(script.Parent.Hud)
 local HudFrame = require(script.Parent.HudFrame)
 local Layout = require(script.Parent.Layout)
+local Present = require(script.Parent.Present)
 local Motion = require(script.Parent.Motion)
 local Panels = require(script.Parent.Panels)
 local RevealPolicy = require(script.Parent.RevealPolicy)
@@ -41,6 +42,7 @@ local SkipPlace = require(script.Parent.SkipPlace)
 local Sounds = require(script.Parent.Sounds)
 local Theme = require(script.Parent.Theme)
 local TierWord = require(script.Parent.TierWord)
+local Theme7 = require(script.Parent.Theme7)
 local CardLayout = require(script.Parent.CardLayout)
 local Toasts = require(script.Parent.Toasts)
 local Ui = require(script.Parent.UiKit)
@@ -146,7 +148,8 @@ local function ensureGui()
 	end
 
 	-- the big centre tier word (Mythic, Secret), with two glitch copies for Secret
-	ui.title = TierWord.build(root, { Name = "BigTier", size = 64, Size = UDim2.fromOffset(10, 84), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.22), ZIndex = TITLE_Z })
+	-- Paintbox: the big word is the hero face in mega, the tier gradient in the glyphs and the ink stroke, no plate
+	ui.title = TierWord.build(root, { Name = "BigTier", size = 64, bare = true, Size = UDim2.fromOffset(10, 96), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.22), ZIndex = TITLE_Z })
 	ui.titleScale = Ui.make("UIScale", { Scale = 1 }, ui.title.holder)
 	ui.titleGhosts = {}
 	for i, tint in { 0x3FE0D0, 0xFF4FA3 } do
@@ -162,17 +165,22 @@ local function ensureGui()
 	ui.cardHolder = holder
 	ui.cardH = 200 -- set from CardLayout in setCard; the holder and card are never AutomaticSize (no feedback)
 	ui.cardScale = Ui.make("UIScale", { Scale = 1 }, holder)
-	ui.cardShadow = Ui.frame({ Name = "Shadow", Size = UDim2.fromScale(1, 1), Position = UDim2.fromOffset(0, 8), BackgroundColor3 = Ui.rgb(Theme.colours.shadow), ZIndex = 4 }, holder)
-	Ui.corner(ui.cardShadow, Theme.radius.xl)
+	-- Paintbox card (brand 6: the collected-pet card is the Pets rarity block): the tier's block edge under a white
+	-- card, the tier frame round it, a flat ink shadow straight down
+	ui.cardShadow = Ui.frame({ Name = "Shadow", Size = UDim2.new(1, 0, 1, Theme7.edge.card), Position = UDim2.fromOffset(0, Theme7.edge.card + Theme7.shadow.offsetY), BackgroundColor3 = Ui.rgb(Theme7.colours.shadow), BackgroundTransparency = Theme7.shadow.transparency, ZIndex = 3 }, holder)
+	Ui.corner(ui.cardShadow, Theme7.radius.panel)
+	ui.cardEdge = Ui.frame({ Name = "Edge", Size = UDim2.fromScale(1, 1), Position = UDim2.fromOffset(0, Theme7.edge.card), BackgroundColor3 = Ui.rgb(Theme7.rarity.Common.edge), ZIndex = 4 }, holder)
+	Ui.corner(ui.cardEdge, Theme7.radius.panel)
+	Ui.stroke(ui.cardEdge, Theme7.outline.normal, Theme7.colours.ink)
 	local card = Ui.make("CanvasGroup", { Name = "Card", BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.05, BorderSizePixel = 0, Size = UDim2.fromScale(1, 1), ZIndex = 5 }, holder)
-	Ui.corner(card, Theme.radius.xl)
+	Ui.corner(card, Theme7.radius.panel)
 	-- The face colour lives on a background frame under the content. A UIGradient on the CanvasGroup itself tints the
 	-- tier word and every text row (QA 11 Dec issue 5: dark text on a dark plate).
 	card.BackgroundTransparency = 1
 	local cardFill = Ui.canvasFill(card)
-	cardFill.BackgroundTransparency = 0.05
-	ui.cardFace = Ui.gradient(cardFill, Theme.colours.surfaceTop, Theme.colours.panel, 90)
-	ui.cardStroke = Ui.stroke(card, Theme.stroke.heavy, Theme.colours.ink)
+	cardFill.BackgroundTransparency = 0
+	ui.cardFace = Ui.gradient(cardFill, Theme7.colours.card, Theme7.colours.paper, 90)
+	ui.cardStroke = Ui.stroke(card, 5, Theme7.colours.ink)
 	ui.cardStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	-- The list layout lives on an inner Content frame, never on the card itself: Ui.shineLayer (and any other overlay)
 	-- parented into a layout container becomes a list row and inflates it (QA 10 Dec issue 1).
@@ -181,7 +189,8 @@ local function ensureGui()
 	Ui.make("UIPadding", { PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 14), PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }, content)
 	ui.cardContent = content
 	local function row(name: string, order: number, h: number, size: number): TextLabel
-		local l = Ui.text({ text = "", Name = name, size = size, Size = UDim2.new(1, 0, 0, h), strokeThickness = 3 }, content)
+		-- ink on the paper card: no outline (brand 2.3)
+		local l = Ui.text({ text = "", Name = name, size = size, ink = true, font = if name == "Name" then "display" else "bodyBold", Size = UDim2.new(1, 0, 0, h) }, content)
 		l.LayoutOrder = order
 		l.TextScaled = true
 		Ui.make("UITextSizeConstraint", { MaxTextSize = size, MinTextSize = 11 }, l)
@@ -212,7 +221,7 @@ local function ensureGui()
 		ui.scale:GetPropertyChangedSignal("Scale"):Connect(function()
 			skipScale.Scale = ui.scale.Scale
 		end)
-		ui.skip = Ui.button({ Name = "Skip", text = Copy.buttons.skip, width = 150, height = 56, variant = "neutral", size = 22, AnchorPoint = Vector2.zero, ZIndex = 7 }, skipRoot)
+		ui.skip = Ui.button({ Name = "Skip", text = Copy.buttons.skip, width = 150, height = 56, variant = "quiet", size = 22, AnchorPoint = Vector2.zero, ZIndex = 7 }, skipRoot)
 		ui.skipHolder = ui.skip.Parent
 		ui.skipHolder.Visible = false
 		local g2: any = gui
@@ -364,21 +373,21 @@ end
 ------------------------------------------------------------------------ one cinematic
 -- Confetti colours per tier (spec 5.1 and 5.2).
 local function confettiPalette(rank: number, rarityId: string): { number }
-	local row = (Theme.rarity :: any)[rarityId]
+	local row = (Theme7.rarity :: any)[rarityId] or Theme7.rarity.Common
 	if rank == 2 then
-		return { Theme.grad.good.top, 0xFFFFFF }
+		return { Theme7.accent.green.top, 0xFFFFFF }
 	elseif rank == 3 then
 		return { row.top, row.base, 0xFFFFFF }
 	elseif rank == 4 then
 		return { row.top, row.base, 0xFFFFFF }
 	elseif rank == 5 then
-		return { Theme.grad.gold.top, 0xFFFFFF, row.top }
+		return { Theme7.accent.gold.top, 0xFFFFFF, row.top }
 	elseif rarityId == "Secret" then
-		return { 0x7A3CFF, 0x3FE0D0, 0xFF4FA3, 0xFFFFFF }
+		return { Theme7.recipes.aurora.stops[1][2], Theme7.recipes.aurora.stops[2][2], Theme7.recipes.aurora.stops[3][2], 0xFFFFFF }
 	elseif rank >= 6 then
-		return { 0xFF9AD5, 0xFF4FA3, 0xA23CFF, 0xFFFFFF }
+		return { Theme7.recipes.mythic.stops[1][2], Theme7.recipes.mythic.stops[2][2], Theme7.recipes.mythic.stops[3][2], 0xFFFFFF }
 	end
-	return { Theme.grad.good.top, 0xFFFFFF }
+	return { Theme7.accent.green.top, 0xFFFFFF }
 end
 
 -- Drops every shine layer a previous reveal left on or beside the card, so each reveal starts from a clean card.
@@ -410,7 +419,7 @@ local function setCard(result: any, rarity: any, plan: any, preset: Celebration.
 	local colour = Theme.rarityText(result.rarity)
 	TierWord.set(ui.tierWord, result.rarity, string.upper(rarity.displayName) .. (if result.isNewToIndex then "  " .. Copy.cinematic.newEntry else ""))
 	TierWord.set(ui.title, result.rarity, string.upper(rarity.displayName))
-	ui.title.label.TextSize = Theme.type("hero", Ui.form(), Ui.scale())
+	ui.title.label.TextSize = Theme7.type("mega", Ui.form(), Ui.scale())
 	TierWord.styleLabel(ui.title.label, result.rarity, ui.title.label.TextSize)
 	for _, gl in ui.titleGhosts do
 		gl.Text = string.upper(rarity.displayName)
@@ -422,10 +431,11 @@ local function setCard(result: any, rarity: any, plan: any, preset: Celebration.
 	if isAlpha then
 		ui.name.Text = Copy.render(Copy.cinematic.alphaName, { creature = ui.name.Text })
 	end
-	ui.name.TextColor3 = Ui.rgb(Theme.colours.white)
+	local row7 = (Theme7.rarity :: any)[result.rarity] or Theme7.rarity.Common
+	ui.name.TextColor3 = Ui.rgb(Theme7.colours.ink)
 	if finish and result.finish ~= "None" and finish.displayName ~= "" then
 		ui.finish.Text = finish.displayName
-		ui.finish.TextColor3 = Ui.rgb(Theme.lerpHex(colour, 0xFFFFFF, 0.35))
+		ui.finish.TextColor3 = Ui.rgb(row7.onLight)
 		ui.finish.Visible = true
 	else
 		ui.finish.Visible = false
@@ -449,10 +459,12 @@ local function setCard(result: any, rarity: any, plan: any, preset: Celebration.
 		meta = Copy.cinematic.alphaMeta
 	end
 	ui.meta.Text = meta
-	ui.meta.TextColor3 = Ui.rgb(if result.penFull then Theme.colours.warn else Theme.colours.muted)
-	-- card face: the surface gradient, or the deep Secret ink (0x161233); the border carries the tier gradient
-	local secret = result.rarity == "Secret"
-	ui.cardFace.Color = if secret then ColorSequence.new(Ui.rgb(0x1E1946), Ui.rgb(0x161233)) else ColorSequence.new(Ui.rgb(Theme.colours.surfaceTop), Ui.rgb(Theme.colours.panel))
+	ui.meta.TextColor3 = Ui.rgb(if result.penFull then Theme7.accent.orange.onLight else Theme7.colours.inkSoft)
+	-- card face: white into paper for every tier (Secret too: its word and frame carry it); the block edge under the
+	-- card is the tier's edge colour, the frame round it the tier gradient
+	ui.cardFace.Color = ColorSequence.new(Ui.rgb(Theme7.colours.card), Ui.rgb(Theme7.colours.paper))
+	ui.cardEdge.BackgroundColor3 = Ui.rgb(row7.edge)
+	ui.cardStroke.Thickness = row7.frame + 2
 	local old = ui.cardStroke:FindFirstChild("StrokeGradient")
 	if old then
 		Motion.cancelAll(old)
@@ -1144,6 +1156,10 @@ local function runOne(item: CinematicQueue.Item)
 end
 
 local function loop()
+	-- Pass 7: a reveal owns the centre of the screen through the presentation queue. It waits for a card that is up
+	-- (the card keeps its read time; after PresentQueue.config.holdWait it steps aside) and nothing else starts
+	-- until the last queued reveal has played.
+	Present.hold("cinematic")
 	while true do
 		local item = CinematicQueue.pop(queue)
 		if not item then
@@ -1174,6 +1190,7 @@ local function loop()
 		task.wait(CinematicStyle.gap)
 	end
 	running = false
+	Present.release("cinematic")
 end
 
 ------------------------------------------------------------------------ public API

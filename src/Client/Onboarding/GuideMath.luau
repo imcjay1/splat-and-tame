@@ -15,7 +15,7 @@ GuideMath.look = {
 	endGap = 3, -- or inside the target ring
 	edgeFade = 2.5, -- studs over which a chevron fades in and out at each end
 	maxChevrons = 16, -- phone budget; low effects halves it
-	segments = 10, -- ground strip pieces (each follows the ground)
+	segments = 18, -- ground strip pieces laid along the route (enough to bend round a corner and up a bridge ramp)
 	maxPathLength = 260, -- beyond this the path shows only its first part (the arrow and edge arrow still point)
 	edgeMargin = 46, -- px from the screen edge to the edge arrow centre
 }

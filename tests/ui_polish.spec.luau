@@ -103,6 +103,7 @@ end)
 
 -- Every icon key written as a literal in the UI must be a real Assets key, or a missing glyph silently draws a disc.
 local fs = require("@lune/fs")
+local Icons7 = require("../src/Shared/Ui/Icons7") :: any
 t.test("every literal icon key in src/Client/UI is an Assets key", function()
 	local function walk(dir: string)
 		for _, name in fs.readDir(dir) do
@@ -112,10 +113,11 @@ t.test("every literal icon key in src/Client/UI is an Assets key", function()
 			elseif string.match(name, "%.luau$") then
 				local src = fs.readFile(path)
 				for key in string.gmatch(src, 'icon = "([%w_]+)"') do
-					t.ok(Assets.images[key] ~= nil, path .. ": unknown icon key " .. key)
+					-- pass 7: a ui7 voxel icon key (Assets.ui7, ids from Shared/Ui/Icons7) is a real key too
+					t.ok(Assets.images[key] ~= nil or Assets.ui7[key] ~= nil or Icons7.ids[key] ~= nil, path .. ": unknown icon key " .. key)
 				end
 				for key in string.gmatch(src, 'Ui%.icon%("([%w_]+)"') do
-					t.ok(Assets.images[key] ~= nil, path .. ": unknown icon key " .. key)
+					t.ok(Assets.images[key] ~= nil or Assets.ui7[key] ~= nil or Icons7.ids[key] ~= nil, path .. ": unknown icon key " .. key)
 				end
 			end
 		end
