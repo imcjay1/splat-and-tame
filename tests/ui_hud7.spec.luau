@@ -19,6 +19,10 @@ local SIZES = {
 }
 
 local function standing(hud: any, players: boolean): { [string]: any }
+	if hud.compact then
+		-- compact phones: the gate detail and the utility fan show on a tap, one at a time (ui_phone_hud covers them)
+		return { coins = hud.coins, objective = hud.goal, stage = hud.stage, rail = hud.rail, more = hud.more, xp = hud.xp }
+	end
 	local r: { [string]: any } = {
 		coins = hud.coins, objective = hud.goal, stage = hud.stage, gateChip = hud.gateChip, rail = hud.rail,
 		utility = hud.utility, xp = hud.xp,
@@ -69,7 +73,7 @@ for _, v in SIZES do
 		end
 		-- the toast row and the tip are transient but must still clear the standing plates beside them
 		for _, n in { "coins", "rail", "stage", "utility" } do
-			t.ok(not L.overlaps(hud.toasts, rects[n]), name .. ": toast over " .. n)
+			t.ok(rects[n] == nil or not L.overlaps(hud.toasts, rects[n]), name .. ": toast over " .. n)
 		end
 		t.eq(hud.toastRows, Theme7.flow.toastRows)
 		-- QA ui7 B5: every rect, transient ones too, sits inside the safe area, and so does every block's padded bounds
@@ -80,8 +84,10 @@ for _, v in SIZES do
 			t.ok(b.x >= -1e-9 and b.y >= -1e-9 and b.x + b.w <= info.viewW + 1e-9 and b.y + b.h <= info.viewH + 1e-9, name .. ": " .. n .. " block bounds off screen")
 		end
 		-- touch targets
-		t.ok(hud.sideSize * info.scale >= Theme7.touch.min - 1e-9, name .. ": rail tile under 48 px")
-		t.ok(hud.utilSize * info.scale >= Theme7.touch.min - 1e-9, name .. ": utility tile under 48 px")
+		-- compact phones: 44 pt tiles (owner's brief, 14 Dec); 48 elsewhere
+		local minTile = if hud.compact then 44 else Theme7.touch.min
+		t.ok(hud.sideSize * info.scale >= minTile - 1e-9, name .. ": rail tile under the minimum")
+		t.ok(hud.utilSize * info.scale >= minTile - 1e-9, name .. ": utility tile under the minimum")
 		if info.form ~= "phone" then
 			t.ok(hud.sideSize * info.scale >= Theme7.touch.hud - 1e-9, name .. ": rail tile under 64 px on tablet and PC")
 		end
@@ -90,8 +96,10 @@ for _, v in SIZES do
 	end)
 end
 
-t.test("hud7: phone landscape is the mock's arrangement", function()
-	local info = L.compute(844, 390, true, nil)
+t.test("hud7: a big phone (short side over 450) keeps the mock's arrangement", function()
+	local info = L.compute(1000, 500, true, nil)
+	t.eq(info.form, "phone")
+	t.ok(not info.compact, "not compact")
 	local hud = L.hud(info, 6, { utility = 4, players = true })
 	t.eq(hud.sideCols, 3)
 	t.eq(hud.sideRows, 2)
@@ -101,6 +109,20 @@ t.test("hud7: phone landscape is the mock's arrangement", function()
 	t.ok(hud.toasts.y >= hud.goal.y + hud.goal.h, "toast under the objective")
 	t.ok(hud.xp.y + hud.xp.h <= info.viewH - info.margin.bottom + 1e-9, "xp at the bottom")
 	t.eq(hud.utilDir, "row")
+end)
+
+t.test("hud7: tablet utility row hangs under the gate chip, clear of the jump and fire zone (QA ui7b N2)", function()
+	for _, v in { { 1180, 820 }, { 1366, 1024 }, { 1024, 768 } } do
+		local info = L.compute(v[1], v[2], true, nil)
+		t.eq(info.form, "tablet")
+		local hud = L.hud(info, 6, { quest = true, utility = 4, players = true })
+		local z = L.phoneZones(info)
+		t.ok(hud.utility.y > hud.gateChip.y, "under the gate chip")
+		for n, r in { utility = hud.utility, players = hud.players, rail = hud.rail, xp = hud.xp, tip = hud.tip, objective = hud.goal } :: any do
+			t.ok(not L.overlaps(r, z.jump), v[1] .. "x" .. v[2] .. ": " .. n .. " on the jump zone")
+			t.ok(not L.overlaps(r, z.stick), v[1] .. "x" .. v[2] .. ": " .. n .. " on the thumbstick zone")
+		end
+	end
 end)
 
 t.test("hud7: PC rail is 2 x 3 under the quest tracker; utility bottom-right; no Players tile", function()
