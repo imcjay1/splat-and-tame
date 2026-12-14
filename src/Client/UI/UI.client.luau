@@ -42,7 +42,6 @@ local Panels = require(UI.Panels)
 local GateSigns = require(UI.GateSigns)
 local StageActions = require(UI.StageActions)
 local StageBanner = require(UI.StageBanner)
-local Kit7 = require(UI.Kit7)
 local Stands = require(UI.Stands)
 local Toasts = require(UI.Toasts)
 local Theme = require(UI.Theme)
@@ -440,6 +439,7 @@ local function seatToasts()
 		Toasts.applyLayout(rects.toasts, rects.toastRows)
 	end
 end
+local platePanel: string? = nil
 -- Phones: where the coin plate goes while a panel is open (inside the header slab, left of the X). nil elsewhere.
 local function phonePlateSpot(): { x: number, y: number, scale: number }?
 	local info = currentInfo
@@ -458,11 +458,11 @@ local function phonePlateSpot(): { x: number, y: number, scale: number }?
 	if okI and tl and br then
 		insets = { top = (tl :: Vector2).Y, left = (tl :: Vector2).X, bottom = (br :: Vector2).Y, right = (br :: Vector2).X }
 	end
-	-- the same shell Panels draws (its gui is the whole screen; phones keep clearTop at zero)
-	local pinfo = Layout.compute(vp.X, vp.Y, UserInputService.TouchEnabled, insets)
-	local shell = Kit7.shell(pinfo.form, pinfo.viewW, pinfo.viewH, pinfo.scale, pinfo.margin)
+	-- the shell Panels is actually drawing (a popup panel such as Welcome back is smaller than a full one)
+	local shell, pscale = Panels.shell()
 	local rects = Layout.hud(info, Hud.buttonCount(), Hud.layoutOpts())
-	local spot = Layout.plateInHeader(shell, pinfo.scale, info.scale, insets.top, rects.coins)
+	local spot = Layout.plateInHeader(shell, pscale, info.scale, insets.top, rects.coins)
+	local _ = vp
 	return { x = spot.x, y = spot.y, scale = spot.scale }
 end
 
@@ -477,6 +477,12 @@ task.spawn(function()
 			Hud.setCoinsOnly("panel", open) -- QA ui7 B6: behind a panel only the coin plate stays
 			Hud.setPlateSpot(if open then phonePlateSpot() else nil) -- phones: the plate rides in the panel header
 		end
+		-- one panel replaced by another (a popup-sized one has a different header): re-seat the plate
+		local cur = if open then Panels.current() else nil
+		if open and cur ~= platePanel then
+			Hud.setPlateSpot(phonePlateSpot())
+		end
+		platePanel = cur
 		if not open then
 			while #deferred > 0 do
 				local d = table.remove(deferred, 1) :: any

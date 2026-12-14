@@ -340,6 +340,11 @@ function Panels.bandsBottom(): number?
 end
 
 -- The open panel's window, for gamepad focus (PadNav). nil while closed.
+-- The shell Panels is drawing now and its scale (brief 2: a phone's coin plate rides in this header).
+function Panels.shell(): (Kit7.Shell, number)
+	return shell, if layoutInfo then layoutInfo.scale else 1
+end
+
 function Panels.window(): GuiObject?
 	return if openName ~= nil then window else nil
 end
