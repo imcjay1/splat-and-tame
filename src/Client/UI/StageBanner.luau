@@ -10,8 +10,10 @@
 -- Own ScreenGui (DisplayOrder 27, with the other celebrations). Sequencing is GateMoment (Lune-tested).
 
 local Players = game:GetService("Players")
+local Lighting = game:GetService("Lighting")
 local UserInputService = game:GetService("UserInputService")
 
+local Announce = require(script.Parent.UnlockAnnounce)
 local Audio = require(script.Parent.Audio)
 local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
@@ -22,6 +24,7 @@ local HudFrame = require(script.Parent.HudFrame)
 local Layout = require(script.Parent.Layout)
 local Present = require(script.Parent.Present)
 local Motion = require(script.Parent.Motion)
+local Curves = require(script.Parent.MotionCurves)
 local RewardAdapter = require(script.Parent.RewardAdapter)
 local Theme7 = require(script.Parent.Theme7)
 local Ui = require(script.Parent.UiKit)
@@ -132,8 +135,15 @@ local function beatFor(featureId: string): BeatSpec
 	}
 end
 
+-- A gate card carries this unlock: it is the unlock's one announcement for the session (QA ui7d M2), so no card,
+-- intro card or toast says it again.
+local function cover(featureId: string, at: number)
+	covered[featureId] = at
+	Announce.strong(featureId, "beat")
+end
+
 local function capture(featureId: string)
-	covered[featureId] = os.clock()
+	cover(featureId, os.clock())
 	Present.cancel("unlock_" .. featureId) -- the separate card this beat replaces
 	StageBanner.addBeat(beatFor(featureId))
 end
@@ -196,26 +206,56 @@ local function islandCount(islandId: string): number
 end
 
 -- A white card tile in the stage beat's reward row: icon, a big line, a small caption.
-local function tile(parent: Instance, order: number, w: number, h: number, iconKey: string, big: string, small: string, smallColour: number?): any
+-- Polish pass 8 (Gate item 3): every tile's icon is the same size (52 PC, 44 phone, A7); a number is in the value face
+-- (hero) and a name in heading; the caption is `label`. Columns are GateMoment.tileColumns, and both lines fit their
+-- column (never "Paint..." on a phone, QA ui7d M5).
+local function tile(parent: Instance, order: number, w: number, h: number, iconKey: string, big: string, small: string, smallColour: number?, iconSize: number?, isValue: boolean?): any
 	local holder, face = Ui.surface({
 		Name = "Tile" .. order, Size = UDim2.fromOffset(w, h), radius = Theme7.radius.card, elevation = 1, fill = "card",
 		stroke = Theme7.outline.normal, LayoutOrder = order, ZIndex = 8,
 	}, parent)
 	holder.LayoutOrder = order
-	local iconSize = math.floor(h * 0.7)
-	local ic = Ui.icon(iconKey, iconSize, nil, face)
+	local icon = iconSize or math.floor(h * 0.7)
+	local cols = GateMoment.tileColumns(w, icon)
+	local ic = Ui.icon(iconKey, icon, nil, face)
 	ic.AnchorPoint = Vector2.new(0, 0.5)
-	ic.Position = UDim2.new(0, 8, 0.5, 0)
+	ic.Position = UDim2.new(0, cols.iconX, 0.5, 0)
 	ic.ZIndex = 9
-	local tx = iconSize + 14
-	Ui.text({ Name = "Big", text = big, type = "heading", ink = true, align = Enum.TextXAlignment.Left,
-		Size = UDim2.new(1, -tx - 6, 0.55, 0), Position = UDim2.new(0, tx, 0.06, 0), fit = true, minSize = 12, ZIndex = 9 }, face)
+	local tx = cols.textX
+	local bigLabel = Ui.text({ Name = "Big", text = big, type = "heading", font = if isValue then "hero" else nil, ink = true, align = Enum.TextXAlignment.Left,
+		Size = UDim2.new(0, cols.textW, 0.55, 0), Position = UDim2.new(0, tx, 0.06, 0), fit = true, minSize = GateMoment.TILE.minText, ZIndex = 9 }, face)
+	bigLabel.TextTruncate = Enum.TextTruncate.None
 	local cap = Ui.text({ Name = "Small", text = small, type = "label", ink = "soft", align = Enum.TextXAlignment.Left,
-		Size = UDim2.new(1, -tx - 6, 0.34, 0), Position = UDim2.new(0, tx, 0.58, 0), fit = true, minSize = 10, ZIndex = 9 }, face)
+		Size = UDim2.new(0, cols.textW, 0.34, 0), Position = UDim2.new(0, tx, 0.58, 0), fit = true, minSize = 10, ZIndex = 9 }, face)
+	cap.TextTruncate = Enum.TextTruncate.None
 	if smallColour then
 		cap.TextColor3 = Ui.rgb(smallColour)
 	end
 	return holder
+end
+
+-- The world blur behind the gate card (A11). Its own BlurEffect, so it never fights the panels' blur; none with Low
+-- effects on (MotionCurves.blurSize gives 0 then).
+local function setBlur(on: boolean, form: string)
+	local e = Lighting:FindFirstChild("SplatGateBlur")
+	if not on then
+		if e and e:IsA("BlurEffect") then
+			Motion.tween(e, Motion.dur.fast, "exit", { Size = 0 })
+		end
+		return
+	end
+	local size = Curves.blurSize(form, Motion.isLowEffects())
+	if size <= 0 then
+		return
+	end
+	if not (e and e:IsA("BlurEffect")) then
+		local n = Instance.new("BlurEffect")
+		n.Name = "SplatGateBlur"
+		n.Size = 0
+		n.Parent = Lighting
+		e = n
+	end
+	Motion.tween(e :: BlurEffect, Motion.dur.base, "decel", { Size = size })
 end
 
 -- ONE card, its beats swapping inside it. `first` = the stage's first entry (coins paid now), `gate` = a gate opened.
@@ -236,7 +276,7 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 		for _, id in seed do
 			if not seen[id] then
 				seen[id] = true
-				covered[id] = os.clock()
+				cover(id, os.clock())
 				Present.cancel("unlock_" .. id)
 				table.insert(me.unlocks, beatFor(id))
 			end
@@ -245,15 +285,18 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 		collectUntil = math.max(collectUntil, os.clock() + 0.4)
 	end
 
-	-- backdrop: a light dim that also takes the taps
+	-- the stage (polish pass 8, A11): the scrim at 45 percent that also takes the taps, and the world blurred behind it
+	-- where effects allow, so the gate's own sign cannot be read through the card (Gate item 1)
 	local dim = Ui.make("TextButton", {
 		Name = "GateDim", Text = "", AutoButtonColor = false, BackgroundColor3 = Ui.rgb(C7.scrim), BackgroundTransparency = 1,
 		Size = UDim2.fromScale(1, 1), ZIndex = 2,
 	}, r)
-	Motion.tween(dim, Motion.dur.base, "decel", { BackgroundTransparency = 0.55 })
+	Motion.tween(dim, Motion.dur.base, "decel", { BackgroundTransparency = 1 - GateMoment.STAGE.scrim })
+	setBlur(true, form)
 
-	local cardW = math.floor(math.min(vw * (if form == "phone" then 0.62 else 0.46), 680))
-	local cardH = if form == "phone" then 200 else 248
+	local lay = GateMoment.stageLayout(form, vw)
+	local cardW = lay.cardW
+	local cardH = lay.cardH
 	local safeTop = HudFrame.safeTop(g.AbsoluteSize, 0, info.scale)
 	local centreY = math.max(safeTop + cardH / 2 + 12, vh * 0.46)
 	local holder, face = Ui.surface({
@@ -261,6 +304,15 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 		Position = UDim2.new(0.5, 0, 0, centreY), radius = Theme7.radius.panel, elevation = 3, fill = "island:" .. islandId,
 		stroke = Theme7.outline.panel, ZIndex = 5,
 	}, r)
+	-- soft rays turning inside the card face (the mock's light stripes), clipped to the rounded face
+	if not Motion.isLowEffects() then
+		local clip = Ui.make("CanvasGroup", { Name = "RayClip", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), GroupTransparency = GateMoment.STAGE.innerRays, ZIndex = 3 }, face)
+		Ui.corner(clip, Theme7.radius.panel)
+		local inner = Ui.burst(clip)
+		inner.Size = UDim2.fromScale(1.6, 1.6)
+		inner.ZIndex = 3
+		Motion.loop(inner, GateMoment.STAGE.innerRaySeconds, "linear", { Rotation = 360 }, false)
+	end
 	local rayHost = Ui.make("Frame", { Name = "RayHost", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(cardW * 1.4, cardW * 1.4), ZIndex = 1, Active = false }, holder)
 	local rays: any = nil
 	-- the stage number badge, breaking out of the top-left corner
@@ -319,21 +371,22 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 
 	local renderBeat: (beat: GateMoment.Beat) -> ()
 	local function stageBeat()
-		local pad = 14
-		local tag = Ui.chip({ text = if opts.gate then Copy.ui7Hud.gateOpen elseif stage.index == 1 then Copy.ui7Hud.newIsland else Copy.ui7Hud.newStage, variant = "gold", height = 30, width = 170 }, beatHost)
+		local pad = lay.pad
+		local tag = Ui.chip({ text = if opts.gate then Copy.ui7Hud.gateOpen elseif stage.index == 1 then Copy.ui7Hud.newIsland else Copy.ui7Hud.newStage, variant = "gold", height = lay.tag.h, width = lay.tagW }, beatHost)
 		tag.AnchorPoint = Vector2.new(0.5, 0)
-		tag.Position = UDim2.new(0.5, 0, 0, pad)
+		tag.Position = UDim2.new(0.5, 0, 0, lay.tag.y)
 		tag.ZIndex = 8
 		-- QA ui7 B4: the title starts right of the stage badge and shrinks to its box (never "MUSHROOM...")
 		local left = math.floor(badge * 0.8) + 8
-		local titleH = math.floor(cardH * 0.26)
+		local titleH = lay.title.h
 		local title = Ui.text({ Name = "StageName", text = string.upper(stage.displayName), type = "mega", colour = C7.white,
-			Size = UDim2.new(1, -left - pad, 0, titleH), Position = UDim2.fromOffset(left, pad + 36), fit = true, minSize = 12, ZIndex = 8 }, beatHost)
+			Size = UDim2.new(1, -left - pad, 0, titleH), Position = UDim2.fromOffset(left, lay.title.y), fit = true, minSize = 12, ZIndex = 8 }, beatHost)
 		Ui.setFitMax(title, math.floor(titleH * 0.92))
 		title.TextTruncate = Enum.TextTruncate.None
+		-- Gate item 2: the sub-line is bodyL, white with the ink stroke, 12 px under the title
 		Ui.text({ Name = "Sub", text = Copy.render(Copy.ui7Hud.stageOf, { island = if island then island.displayName else "", n = stage.index, total = islandCount(islandId) }),
-			type = "label", colour = C7.white, Size = UDim2.new(1, -2 * pad, 0, 22), Position = UDim2.new(0.5, 0, 0.53, 0), AnchorPoint = Vector2.new(0.5, 0), fit = true, ZIndex = 8 }, beatHost)
-		local row = Ui.make("Frame", { Name = "Tiles", BackgroundTransparency = 1, Position = UDim2.new(0, pad, 1, -pad - math.floor(cardH * 0.27)), Size = UDim2.new(1, -2 * pad, 0, math.floor(cardH * 0.27)), ZIndex = 7 }, beatHost)
+			type = "bodyL", colour = C7.white, Size = UDim2.new(1, -2 * pad, 0, lay.sub.h), Position = UDim2.new(0.5, 0, 0, lay.sub.y), AnchorPoint = Vector2.new(0.5, 0), fit = true, ZIndex = 8 }, beatHost)
+		local row = Ui.make("Frame", { Name = "Tiles", BackgroundTransparency = 1, Position = UDim2.fromOffset(pad, lay.tiles.y), Size = UDim2.new(1, -2 * pad, 0, lay.tiles.h), ZIndex = 7 }, beatHost)
 		Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, row)
 		local function fill()
 			for _, c in row:GetChildren() do
@@ -342,19 +395,19 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 				end
 			end
 			local list = GateMoment.tiles(me.coins, me.unlocks, 3, if me.coins > 0 then nil else RewardAdapter.rewardLines(stage.id))
-			local each = math.floor((cardW - 2 * pad - 8 * (#list - 1)) / math.max(1, #list))
+			local w = GateMoment.tileWidth(cardW, pad, #list)
+			local ic = lay.tileIcon
 			for i, tl in list do
 				local h = row.Size.Y.Offset
-				local w = math.min(each, 240)
 				if tl.kind == "coins" then
-					tile(row, i, w, h, "coin", "+" .. Format.coins(me.coins), if opts.coinsPaid or not opts.gate then Copy.ui7Hud.gateReward else Copy.ui7Hud.entryReward)
+					tile(row, i, w, h, "coin", "+" .. Format.coins(me.coins), if opts.coinsPaid or not opts.gate then Copy.ui7Hud.gateReward else Copy.ui7Hud.entryReward, nil, ic, true)
 				elseif tl.kind == "line" then
-					tile(row, i, w, h, "star", tl.text or "", Copy.ui7Hud.gateReward)
+					tile(row, i, w, h, "star", tl.text or "", Copy.ui7Hud.gateReward, nil, ic)
 				elseif tl.kind == "unlock" and tl.unlock then
 					local u = tl.unlock :: any
-					tile(row, i, w, h, u.icon or u.iconKey or "unlock", u.title, Copy.ui7Hud.unlocked, Theme7.ramp(u.accent or "blue").onLight)
+					tile(row, i, w, h, u.icon or u.iconKey or "unlock", u.title, Copy.ui7Hud.unlocked, Theme7.ramp(u.accent or "blue").onLight, ic)
 				else
-					tile(row, i, w, h, "star", Copy.render(Copy.ui7Hud.more, { n = tl.more }), Copy.ui7Hud.moreSub)
+					tile(row, i, w, h, "star", Copy.render(Copy.ui7Hud.more, { n = tl.more }), Copy.ui7Hud.moreSub, nil, ic)
 				end
 			end
 		end
@@ -451,6 +504,7 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 		if rays then
 			rays:cancel(false)
 		end
+		setBlur(false, form)
 		Motion.tween(dim, Motion.dur.fast, "exit", { BackgroundTransparency = 1 })
 		Motion.tween(under, Motion.dur.fast, "exit", { Position = UDim2.new(0.5, 0, 0, centreY + cardH / 2 + 22) })
 		local function gone()
@@ -779,7 +833,7 @@ function StageBanner.init()
 				capture(featureId)
 			else
 				table.insert(pendingSeed, featureId) -- the card is queued but not on screen yet
-				covered[featureId] = now
+				cover(featureId, now)
 				Present.cancel("unlock_" .. featureId)
 			end
 		end

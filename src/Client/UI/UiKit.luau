@@ -723,7 +723,7 @@ function Ui.text(props: { [string]: any }, parent: Instance?): any
 		TextYAlignment = props.alignY or Enum.TextYAlignment.Center,
 		TextWrapped = props.wrapped or false,
 		TextScaled = props.scaled or false,
-		Text = props.text or "",
+		Text = Kit7.heroCase(props.text or "", fontToken, props.keepCase),
 		Size = props.Size or UDim2.fromScale(1, 1),
 		Position = props.Position or UDim2.new(),
 		AnchorPoint = props.AnchorPoint or Vector2.zero,
@@ -732,6 +732,15 @@ function Ui.text(props: { [string]: any }, parent: Instance?): any
 		RichText = false,
 		Active = false,
 	}, parent)
+	if fontToken == "hero" and not props.keepCase then
+		-- text written later (count-ups, beat titles, setButtonText) stays upper case too
+		label:GetPropertyChangedSignal("Text"):Connect(function()
+			local up = string.upper(label.Text)
+			if up ~= label.Text then
+				label.Text = up
+			end
+		end)
+	end
 	if props.fit then
 		Ui.fitLine(label, props.minSize or 10, size, fontToken)
 	elseif props.scaled then

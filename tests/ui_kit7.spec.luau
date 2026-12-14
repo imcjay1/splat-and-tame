@@ -9,6 +9,7 @@ local T = require("../src/Client/UI/Theme7")
 local K = require("../src/Client/UI/Kit7")
 local Assets = require("../src/Client/UI/Assets")
 local L = require("../src/Client/UI/Layout")
+local IndexLook = require("../src/Client/UI/IndexLook")
 K.use(T)
 
 local function walk(dir: string, out: { string })
@@ -363,7 +364,9 @@ t.test("Quest card: tile, title, bar and reward chip never collide; Claim takes 
 		t.ok(not overlap(r.tile, r.title) and not overlap(r.tile, r.bar), v.name)
 		t.ok(not overlap(r.reward, r.title) and not overlap(r.reward, r.bar), v.name .. ": the reward chip is clear")
 		t.ok(not overlap(r.title, r.bar), v.name)
-		t.ok(r.bar.h * info.scale >= 35.5, v.name .. ": the Claim button that replaces the bar is tappable")
+		-- polish pass 8: the Claim button takes the reward chip's place (the reward rides inside it), not the bar's
+		t.ok(r.claim.h * info.scale >= 35.5, v.name .. ": the Claim button that replaces the reward is tappable")
+		t.ok(not overlap(r.claim, r.title) and not overlap(r.claim, r.bar) and not overlap(r.claim, r.tile), v.name .. ": Claim is clear")
 		t.ok(r.h <= 140, v.name .. ": three quests fit a screen (" .. r.h .. ")")
 	end
 end)
@@ -558,8 +561,17 @@ t.test("fix: Index shows two full rows of creatures on a PC, and rewards are a r
 		local cell = PanelModels.indexCell(info.form)
 		t.ok(4 + cell.h * 2 + cell.pad <= b.contentH, s[1] .. ": two rows (" .. (cell.h * 2 + cell.pad) .. ") in a body of " .. b.contentH)
 	end
+	-- polish pass 8 (Index item 2): the collection header leads now; it is one 64 px band, so two full rows still fit
+	for _, s in { { 1280, 720 }, { 1920, 1080 } } do
+		local info = L.compute(s[1], s[2], false, nil)
+		local shell = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+		local b = K.bands(shell, true, false, 0)
+		local cell = PanelModels.indexCell(info.form)
+		local head = IndexLook.header(b.contentW, info.form, true)
+		t.ok(head.h + 5 + 10 + cell.h * 2 + cell.pad <= b.contentH, s[1] .. ": header and two rows in " .. b.contentH)
+	end
 	local index = fs.readFile("src/Client/UI/Panels/Index.luau")
-	t.ok(string.find(index, "LayoutOrder = if rares then 2 else 1 }, content)", 1, true) ~= nil, "the grid is the first row")
+	t.ok(string.find(index, "AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 2 }, content)", 1, true) ~= nil, "the grid follows the header")
 	for _, w in { 300, 480, 560, 900 } do
 		for n = 1, 4 do
 			local rects, h = PanelModels.rewardChips(w, n, "phone")
@@ -710,7 +722,8 @@ t.test("fix3: the Index grid starts at the left edge and fills the row (m7)", fu
 	end
 	local index = fs.readFile("src/Client/UI/Panels/Index.luau")
 	t.ok(string.find(index, "HorizontalAlignment = Enum.HorizontalAlignment.Left", 1, true) ~= nil)
-	t.ok(string.find(index, "rewardsCard(content, api, g, if rares then 1 else 3)", 1, true) ~= nil, "Rares: rewards lead")
+	-- polish pass 8: the header leads on every tab (Rares too) and carries the next milestone, so rewards follow
+	t.ok(string.find(index, "setCard(content, api, g, 1)", 1, true) ~= nil, "the header leads on every tab")
 	local sil = fs.readFile("src/Client/UI/Silhouette.luau")
 	t.ok(string.find(sil, "0.15", 1, true) == nil or string.find(sil, "p.transparency or 0.15", 1, true) == nil, "silhouettes are opaque")
 	t.ok(string.find(sil, "Color3.new(0, 0, 0)", 1, true) ~= nil, "and one flat colour")
