@@ -288,6 +288,11 @@ local function evaluate(featureId: string)
 			for _, b in list do
 				removeOverlay(b, true)
 			end
+			-- QA ui7 B2: a gate card that carries this unlock as a beat already says it: no second chime or toast
+			local okSB, SB = pcall(require, script.Parent.StageBanner)
+			if okSB and type(SB) == "table" and (SB :: any).covers and (SB :: any).covers(featureId) then
+				return
+			end
 			Audio.play(LockModel.config.sound, 0.8)
 			local name = names[featureId]
 			Toasts.showText("Unlocked:" .. featureId, if name then Copy.render(Copy.locks.unlocked, { feature = name }) else Copy.locks.unlockedPlain, "good", 3)

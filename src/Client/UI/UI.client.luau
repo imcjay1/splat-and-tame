@@ -434,6 +434,7 @@ task.spawn(function()
 			toastsOverPanel = open
 			seatToasts()
 			Toasts.setPanelOpen(open)
+			Hud.setCoinsOnly("panel", open) -- QA ui7 B6: behind a panel only the coin plate stays
 		end
 		if not open then
 			while #deferred > 0 do

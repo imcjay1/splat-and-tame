@@ -55,6 +55,91 @@ type Live = {
 }
 local live: Live? = nil
 
+------------------------------------------------------------------------ the unlocks a gate raised (QA ui7 B2)
+-- StageBanner hears FeatureUnlocked itself, so the gate card gets its beats whatever the timing of the other
+-- listeners (UnlockCards, Locks). Unlocks from just before the gate opened, and during the next COLLECT_AFTER, belong
+-- to it. A captured feature's separate unlock card is cancelled, its Locks "unlocked" toast is dropped (covers), and
+-- the beat sends UnlockSeen when it ends (the card that would have sent it never shows).
+local recent: { { featureId: string, at: number } } = {}
+local covered: { [string]: number } = {}
+local collectUntil = 0
+local pendingSeed: { string } = {} -- captured before the gate card was on screen: added as it opens
+local Net: any = Deps.Net
+
+local FEATURE_ICON: { [string]: string } = {
+	Quests = "quests", Pets = "pets", StatTree = "skills", Index = "index", TravelMap = "map", DailyGift = "daily",
+	OfflineEarnings = "clock", EggShop = "egg", Rebirth = "rebirth", StandPaint = "stat_paint", StandFireRate = "stat_firerate",
+	StandRange = "stat_range", StandPen = "pen", PetUpgrade = "stat_petpower", Fusion = "star", MakeShiny = "star",
+	MakeGold = "star", RushQuests = "clock", WeeklyQuests = "goals",
+}
+
+-- Title, body, colour, icon and "Show me" for a feature: onboarding's unlock card copy when it has one, else the
+-- feature's name. Required lazily (Onboarding is another brief's folder and loads after UI).
+local function beatFor(featureId: string): BeatSpec
+	local client = script.Parent.Parent
+	local ob = client:FindFirstChild("Onboarding")
+	local title: string = featureId
+	local body: string? = nil
+	local accent: string = "blue"
+	local icon: string = FEATURE_ICON[featureId] or "star"
+	local showMe: (() -> ())? = nil
+	if ob then
+		local ok, res = pcall(function(): any
+			local Model = require(ob:WaitForChild("OnboardingModel", 2) :: any) :: any
+			local OCopy = require(ob:WaitForChild("OnboardingCopy", 2) :: any) :: any
+			local Paint = require(ob:WaitForChild("PaintLayout", 2) :: any) :: any
+			return { card = Model.unlockCard(OCopy, featureId), look = Paint.unlockCards[featureId] }
+		end)
+		if ok and res then
+			if res.card then
+				title, body = res.card.title, res.card.body
+			end
+			if res.look then
+				accent = res.look.accent or accent
+				icon = res.look.icon or icon
+				if res.look.hud then
+					showMe = function()
+						local okU, UC = pcall(function(): any
+							return require(ob:WaitForChild("UnlockCards", 2) :: any)
+						end)
+						if okU and UC and UC.point then
+							UC.point(featureId)
+						end
+					end
+				end
+			end
+		end
+	end
+	if title == featureId then
+		local ret = client:FindFirstChild("Retention")
+		local rc = ret and ret:FindFirstChild("RetentionCopy")
+		if rc then
+			local ok, RC = pcall(require, rc)
+			if ok and type(RC) == "table" and (RC :: any).features then
+				title = (RC :: any).features[featureId] or title
+			end
+		end
+	end
+	return {
+		kind = "unlock", featureId = featureId, accent = accent, icon = icon, title = title, body = body, showMe = showMe,
+		onDone = function()
+			Net.send("UnlockSeen", featureId)
+		end,
+	}
+end
+
+local function capture(featureId: string)
+	covered[featureId] = os.clock()
+	Present.cancel("unlock_" .. featureId) -- the separate card this beat replaces
+	StageBanner.addBeat(beatFor(featureId))
+end
+
+-- Locks asks before it toasts "<feature> unlocked": a gate card that showed (or shows) it already said it.
+function StageBanner.covers(featureId: string): boolean
+	local at = covered[featureId]
+	return at ~= nil and os.clock() - at < 30
+end
+
 function StageBanner.setBusyProbe(fn: () -> boolean)
 	busyProbe = fn
 end
@@ -135,6 +220,21 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 	local coins = RewardAdapter.firstEntryCoins(stage.id)
 	local me: Live = { stageId = stage.id, unlocks = {}, coinsPaid = opts.coinsPaid, coins = coins, closing = false, rebuild = nil }
 	live = me
+	local seed = pendingSeed
+	pendingSeed = {}
+	if opts.gate then
+		local seen: { [string]: boolean } = {}
+		for _, id in seed do
+			if not seen[id] then
+				seen[id] = true
+				covered[id] = os.clock()
+				Present.cancel("unlock_" .. id)
+				table.insert(me.unlocks, beatFor(id))
+			end
+		end
+		-- the window runs on from when the card shows if it had to wait its turn
+		collectUntil = math.max(collectUntil, os.clock() + 0.4)
+	end
 
 	-- backdrop: a light dim that also takes the taps
 	local dim = Ui.make("TextButton", {
@@ -215,8 +315,13 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 		tag.AnchorPoint = Vector2.new(0.5, 0)
 		tag.Position = UDim2.new(0.5, 0, 0, pad)
 		tag.ZIndex = 8
-		Ui.text({ Name = "StageName", text = string.upper(stage.displayName), type = "mega", colour = C7.white, Size = UDim2.new(1, -2 * pad - badge * 0.4, 0.3, 0),
-			Position = UDim2.new(0.5, 0, 0, pad + 34), AnchorPoint = Vector2.new(0.5, 0), fit = true, minSize = 18, ZIndex = 8 }, beatHost)
+		-- QA ui7 B4: the title starts right of the stage badge and shrinks to its box (never "MUSHROOM...")
+		local left = math.floor(badge * 0.8) + 8
+		local titleH = math.floor(cardH * 0.26)
+		local title = Ui.text({ Name = "StageName", text = string.upper(stage.displayName), type = "mega", colour = C7.white,
+			Size = UDim2.new(1, -left - pad, 0, titleH), Position = UDim2.fromOffset(left, pad + 36), fit = true, minSize = 12, ZIndex = 8 }, beatHost)
+		Ui.setFitMax(title, math.floor(titleH * 0.92))
+		title.TextTruncate = Enum.TextTruncate.None
 		Ui.text({ Name = "Sub", text = Copy.render(Copy.ui7Hud.stageOf, { island = if island then island.displayName else "", n = stage.index, total = islandCount(islandId) }),
 			type = "label", colour = C7.white, Size = UDim2.new(1, -2 * pad, 0, 22), Position = UDim2.new(0.5, 0, 0.53, 0), AnchorPoint = Vector2.new(0.5, 0), fit = true, ZIndex = 8 }, beatHost)
 		local row = Ui.make("Frame", { Name = "Tiles", BackgroundTransparency = 1, Position = UDim2.new(0, pad, 1, -pad - math.floor(cardH * 0.27)), Size = UDim2.new(1, -2 * pad, 0, math.floor(cardH * 0.27)), ZIndex = 7 }, beatHost)
@@ -227,13 +332,15 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 					c:Destroy()
 				end
 			end
-			local list = GateMoment.tiles(me.coins, me.unlocks, 3)
+			local list = GateMoment.tiles(me.coins, me.unlocks, 3, if me.coins > 0 then nil else RewardAdapter.rewardLines(stage.id))
 			local each = math.floor((cardW - 2 * pad - 8 * (#list - 1)) / math.max(1, #list))
 			for i, tl in list do
 				local h = row.Size.Y.Offset
 				local w = math.min(each, 240)
 				if tl.kind == "coins" then
 					tile(row, i, w, h, "coin", "+" .. Format.coins(me.coins), if opts.coinsPaid or not opts.gate then Copy.ui7Hud.gateReward else Copy.ui7Hud.entryReward)
+				elseif tl.kind == "line" then
+					tile(row, i, w, h, "star", tl.text or "", Copy.ui7Hud.gateReward)
 				elseif tl.kind == "unlock" and tl.unlock then
 					local u = tl.unlock :: any
 					tile(row, i, w, h, u.icon or u.iconKey or "star", u.title, Copy.ui7Hud.unlocked, Theme7.ramp(u.accent or "blue").onLight)
@@ -396,6 +503,7 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 	renderBeat(beats[1])
 	paintPips()
 	me.rebuild = rebuild
+	rebuild() -- unlocks seeded before the card opened already count as beats
 	Motion.popIn(holder, { spring = "bouncy" })
 	Motion.pop(bHolder, { delay = 0.15, peak = 1.3 })
 	Audio.play("stageBanner", 0.9)
@@ -407,11 +515,19 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 	Motion.confetti(Vector2.new(g.AbsoluteSize.X / 2, g.AbsoluteSize.Y * 0.46), 40, { isl.primary, isl.secondary, Theme7.accent.gold.base, C7.white })
 	token += 1
 	local first = token
-	task.delay(GateMoment.autoSeconds(CFG, beats[1]), function()
-		if first == token and not finished then
-			goTo(2)
+	local function leaveStage()
+		if first ~= token or finished then
+			return
 		end
-	end)
+		-- still collecting this gate's unlocks: hold the stage beat until the window closes
+		local wait = collectUntil - os.clock()
+		if wait > 0 then
+			task.delay(wait, leaveStage)
+			return
+		end
+		goTo(2)
+	end
+	task.delay(GateMoment.autoSeconds(CFG, beats[1]), leaveStage)
 end
 StageBanner._advance = function() end
 
@@ -425,7 +541,20 @@ function StageBanner.addBeat(spec: BeatSpec): boolean
 	end
 	for _, u in me.unlocks do
 		if u.featureId == spec.featureId then
-			return true -- the same unlock twice: already a beat
+			-- the same unlock twice (StageBanner captured it, then UnlockCards handed it in): one beat, both callbacks
+			local mine, theirs = u.onDone, spec.onDone
+			if theirs and theirs ~= mine then
+				u.onDone = function()
+					if mine then
+						mine()
+					end
+					theirs()
+				end
+			end
+			if spec.showMe and not u.showMe then
+				u.showMe = spec.showMe
+			end
+			return true
 		end
 	end
 	table.insert(me.unlocks, spec)
@@ -489,7 +618,17 @@ function StageBanner.gateOpened(stageId: string)
 	if not stage or StageBanner.recentGate(stageId, 20) then
 		return
 	end
+	local now = os.clock()
+	collectUntil = now + GateMoment.COLLECT_AFTER
 	enqueueMoment(stage, true, false)
+	-- unlocks that landed just before the gate's own notify belong to it too
+	local seed = {}
+	for _, r in recent do
+		if now - r.at <= GateMoment.COLLECT_BEFORE then
+			table.insert(seed, r.featureId)
+		end
+	end
+	pendingSeed = seed
 end
 
 -- A small "entering" banner for an old stage: a plate under the coin plate, dropped if it cannot show soon.
@@ -583,6 +722,26 @@ local function entered(stageId: string)
 end
 
 function StageBanner.init()
+	Net.onEvent("FeatureUnlocked", function(featureId: any)
+		if type(featureId) ~= "string" then
+			return
+		end
+		local now = os.clock()
+		table.insert(recent, { featureId = featureId, at = now })
+		while #recent > 0 and now - recent[1].at > 5 do
+			table.remove(recent, 1)
+		end
+		-- inside a gate's collection window (or while its card is up): one more beat in that card
+		if now <= collectUntil or StageBanner.acceptsBeats() then
+			if live then
+				capture(featureId)
+			else
+				table.insert(pendingSeed, featureId) -- the card is queued but not on screen yet
+				covered[featureId] = now
+				Present.cancel("unlock_" .. featureId)
+			end
+		end
+	end)
 	local attr = Deps.World.PlayerAttributes.CurrentStage
 	player:GetAttributeChangedSignal(attr):Connect(function()
 		local v = player:GetAttribute(attr)

@@ -14,6 +14,8 @@ local SIZES = {
 	{ "tablet portrait 820x1180", 820, 1180, true },
 	{ "pc 1280x720", 1280, 720, false },
 	{ "pc 1920x1080", 1920, 1080, false },
+	{ "pc Studio 1199x655", 1199, 655, false }, -- QA ui7: the tester's viewport
+	{ "pc Studio under the top bar 1199x597", 1199, 597, false },
 }
 
 local function standing(hud: any, players: boolean): { [string]: any }
@@ -70,6 +72,13 @@ for _, v in SIZES do
 			t.ok(not L.overlaps(hud.toasts, rects[n]), name .. ": toast over " .. n)
 		end
 		t.eq(hud.toastRows, Theme7.flow.toastRows)
+		-- QA ui7 B5: every rect, transient ones too, sits inside the safe area, and so does every block's padded bounds
+		for _, n in { "toasts", "tip", "xp", "gateChip", "stage", "rail", "utility", "coins", "goal" } do
+			local r = hud[n]
+			t.ok(L.inside(r, info.viewW, info.viewH, info.margin), name .. ": " .. n .. " outside the safe area")
+			local b = L.blockBounds(r, 28, info.viewW, info.viewH)
+			t.ok(b.x >= -1e-9 and b.y >= -1e-9 and b.x + b.w <= info.viewW + 1e-9 and b.y + b.h <= info.viewH + 1e-9, name .. ": " .. n .. " block bounds off screen")
+		end
 		-- touch targets
 		t.ok(hud.sideSize * info.scale >= Theme7.touch.min - 1e-9, name .. ": rail tile under 48 px")
 		t.ok(hud.utilSize * info.scale >= Theme7.touch.min - 1e-9, name .. ": utility tile under 48 px")

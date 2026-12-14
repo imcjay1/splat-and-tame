@@ -98,6 +98,7 @@ function StageStrip.build(parent: Instance, h: { openMap: () -> (), continue: ()
 	-- pass 7: the gold next-gate chip sits under the plate (its own rect, Layout.hud().gateChip)
 	local chip, label = Ui.chip({ Name = "GateChip", text = "", width = 150, height = 28, variant = "gold", stroke = Theme7.outline.normal, ZIndex = 6, icon = "lock", iconSize = 18 }, parent)
 	els.chip, els.chipLabel = chip, label
+	Ui.fitLine(label, 10, 16, "bodyBold") -- QA ui7 B5: a long gate line shrinks to the chip, never runs off the screen
 	els.chipFace = chip:FindFirstChild("Face")
 	chip.AnchorPoint = Vector2.new(0, 0)
 	chip.ZIndex = 6
