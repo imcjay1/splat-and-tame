@@ -114,6 +114,32 @@ local Remotes: { [string]: RemoteSpec } = {
 		returns = "TameResult",
 		notes = "Codes: OutOfStock, NotEnoughCoins, PenFull, Invalid. Pass 9: the client plays the egg hatch (UI Hatch) for the result.",
 	},
+	HatchSeen = {
+		kind = "Event",
+		dir = "C2S",
+		args = { { name = "kind", type = "string" }, { name = "id", type = "string" } },
+		limit = { perSecond = 4, burst = 10 },
+		owner = "Economy",
+		notes = "Pass 9 egg hatch. kind \"pet\": the player looked at a pet that wore NEW (id = its uid; removed from hatch.newUids). kind \"intro\": a one-time intro was shown (id podOdds | autoOpen | nest; set in hatch.intros). Anything else is ignored.",
+	},
+	NestPod = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "slot", type = "integer" }, { name = "tierId", type = "string" } },
+		limit = { perSecond = 1, burst = 3 },
+		owner = "Economy",
+		returns = "{ slot: integer, readyAt: number, tierId: string }",
+		notes = "Pass 9 R9 Paint Nest: buys the pod in pod-shop slot `slot` (same price, stock and stand check as BuyEgg) and nests it for Config.Retention.nest tier tierId (Quick, Nap, Overnight) in the first free nest slot. Codes: Invalid, NoSlot (nest full or not open), OutOfStock, NotEnoughCoins, TooFar. readyAt is os.time() epoch seconds. No paid skips.",
+	},
+	CollectNest = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "nestSlot", type = "integer" } },
+		limit = { perSecond = 1, burst = 3 },
+		owner = "Economy",
+		returns = "TameResult (with nestTier)",
+		notes = "Pass 9 R9: opens a nested pod once os.time() >= startedAt + tier minutes x 60 (else NotReady). The normal pod roll with the tier's luck multiplied in (global luck cap applies) and its rarity floor (Overnight: Rare). Codes: Invalid, NotReady. The client plays the egg hatch in nest mode.",
+	},
 	BuyEggs = {
 		kind = "Function",
 		dir = "C2S",
@@ -440,7 +466,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		kind = "Event",
 		dir = "S2C",
 		args = {
-			{ name = "combo", type = "integer" }, -- the tame combo after this tame: 1 = none yet, 2..Config.Combat.combo.maxStep
+			{ name = "combo", type = "integer" }, -- the tame combo after this tame: 1 = none yet, then 2, 3, ... (the bonus stops growing at Config.Combat.combo.maxStep)
 			{ name = "coins", type = "number" }, -- the bonus this tame paid (0 below x2), already added as Combo coins
 			{ name = "banked", type = "number" }, -- coins banked in this combo so far (never lost when it breaks)
 			{ name = "window", type = "number" }, -- seconds the combo stays alive without another tame

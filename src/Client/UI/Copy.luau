@@ -84,7 +84,7 @@ Copy.toasts = {
 	QuestClaimed = { text = "Quest reward: {coins} coins", tone = "good", seconds = 3 },
 	QuestsRefreshed = { text = "New daily quests are ready", tone = "info", seconds = 3 },
 	-- pass 9 Team Tame (Notify TeamTame { creatureId, names, assist }): NotifyPrep joins names with Copy.teamTame
-	TeamTame = { text = "Team tame with {names}!", tone = "good", seconds = 3 },
+	TeamTame = { text = "Team tame! {creature} with {names}", tone = "good", seconds = 3 }, -- the only toast on a team tame (no Collected toast)
 	TeamTameAssist = { text = "Team tame! {creature} is yours too, with {names}", tone = "good", seconds = 3.5 },
 }
 
@@ -602,6 +602,7 @@ Copy.combat = {
 	crit = "Crit",
 	-- pass 9 game feel (src/Client/Blaster)
 	newSpecies = "New species", -- the stamp over a creature tamed for the first time (micro caps)
+	teamTame = "Team tame!", -- the stamp on a team tame (pass 9 Team Tame), finisher and helpers
 	comboStep = "x{n}", -- the combo meter's big number
 	comboLabel = "Combo",
 	comboCoins = "+{coins}", -- the coin bonus under the meter
@@ -827,12 +828,9 @@ Copy.toasts.StageStampBackfillPoints = { text = "{count} stage stamps added to y
 Copy.toasts.PityNear = { text = "Legendary in {n} tames", tone = "info", seconds = 3 }
 Copy.toasts.PityDue = { text = "A Legendary is waiting nearby. Find it!", tone = "good", seconds = 4 }
 Copy.stamps = {
-	-- the Index strip
-	stripTitle = "{stage} stamp",
-	stripLine = "{have} of {total} species: {list}",
-	stripLineShort = "{have} of {total} species, {n} to find",
-	stripDone = "Stamped. All {total} species caught",
-	unknown = "?",
+	-- the stamp row folded into the Index header
+	headerLine = "{stage}: {have} of {total}",
+	headerDone = "{stage}: stamped",
 	pointIn = "Skill point in {n} stamps",
 	pointInOne = "Skill point in 1 stamp",
 	-- the book
