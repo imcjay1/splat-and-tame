@@ -176,7 +176,7 @@ local function applyLayout()
 		if info.form == "phone" then
 			return nil
 		end
-		return Layout.coinPlateBottomPx(rects, info.scale, inset, 6)
+		return Layout.panelClearPx(rects, info.scale, inset)
 	end)
 	Panels.applyLayout(info)
 	Notify.applyLayout(info, rects)
