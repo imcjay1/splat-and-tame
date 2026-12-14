@@ -49,7 +49,7 @@ local HeldGuard = require(script.Parent.HeldGuard)
 local Reticle = require(script.Parent.Reticle)
 local HitNumbers = require(script.Parent.HitNumbers)
 local HealthRing = require(script.Parent.HealthRing)
-local CameraKick = require(script.Parent.CameraKick)
+local CameraBounce = require(script.Parent.CameraBounce)
 local CombatLink = require(script.Parent.CombatLink)
 local CombatCopy = require(script.Parent.CombatCopy)
 
@@ -79,7 +79,6 @@ local pendingTouches: { [InputObject]: { t0: number, start: Vector2, pos: Vector
 local lastInputAt = os.clock()
 local lastKind = if UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled then "Touch" else "Mouse"
 local nextFireAt = 0
-local bloom = 0
 local aimUid: string? = nil
 local aimModel: Model? = nil
 local aimPointWorld: Vector3? = nil
@@ -98,7 +97,6 @@ local mouseIconHidden = false
 local rayParams = RaycastParams.new()
 rayParams.FilterType = Enum.RaycastFilterType.Exclude
 rayParams.RespectCanCollide = true
-local rng = Random.new()
 
 -------------------------------------------------------------------------------- helpers
 local function paintColour(): number
@@ -295,7 +293,7 @@ local function applyResult(shot: Shot?, uid: string, result: string, drops: numb
 	elseif crit then
 		Reticle.hit("Crit")
 		Sfx.cue(SND.crit, pos)
-		CameraKick.add(true)
+		CameraBounce.add(true)
 		if model and model.Parent and shot then
 			CreatureHit.onHit(model, shot.dir, true)
 		end
@@ -577,8 +575,7 @@ local function fire(tapAt: Vector2?)
 		local wp = worldPointAt(tapAt or aimScreen, range) or (origin + Vector3.zAxis)
 		local base = (wp - origin)
 		base = if base.Magnitude > 1e-3 then base.Unit else Vector3.zAxis
-		local yaw, pitch = AimAssist.spreadAngles(BL.spreadDeg + bloom, rng:NextNumber(), rng:NextNumber())
-		dir = (CFrame.lookAt(Vector3.zero, base) * CFrame.Angles(pitch, yaw, 0)).LookVector
+		dir = base -- no spread or bloom: the glob goes exactly where the crosshair points
 		local ex: { Instance } = {}
 		if player.Character then
 			table.insert(ex, player.Character)
@@ -594,11 +591,9 @@ local function fire(tapAt: Vector2?)
 
 	Net.send("FireShot", origin, dir, uid, Workspace:GetServerTimeNow())
 	local id = Effects.shoot(origin, hitPos, paintColour(), uid ~= nil, model)
-	Effects.kick()
-	CameraKick.add(false)
+	CameraBounce.add(false) -- a tiny camera bounce; no recoil, no kick on the blaster
 	Sfx.cue(SND.shoot)
 	Sfx.cue(SND.shootLayer)
-	bloom = AimAssist.bloomAfterShot(bloom, BL.bloomPerShotDeg, BL.bloomMaxDeg)
 	if uid then
 		lastOwnShotAt[uid] = os.clock()
 		local shot: Shot = { id = id, at = os.clock(), dir = dir, model = model, landed = false, landPos = nil, missed = false, result = nil }
@@ -629,9 +624,7 @@ local function updateReticle()
 	end
 	if show then
 		local dp = drawPos or aimScreen
-		local cam = Workspace.CurrentCamera
-		local pxPerDeg = if cam then viewportSize().Y / math.max(1, cam.FieldOfView) else 10
-		Reticle.update(dp.X, dp.Y, aimModel ~= nil, Effects.colour3(paintColour()), (BL.spreadDeg + bloom) * pxPerDeg * 0.5)
+		Reticle.update(dp.X, dp.Y, aimModel ~= nil, Effects.colour3(paintColour()), 0) -- no bloom: the ticks never open
 	end
 end
 
@@ -664,8 +657,6 @@ local function onRender(dt: number)
 			nextFireAt = now + AimAssist.fireInterval(fireRateNow())
 			fire(nil)
 		end
-	else
-		bloom = AimAssist.bloomRecover(bloom, dt, BL.bloomRecoverPerSecond)
 	end
 	updateReticle()
 end
@@ -821,7 +812,7 @@ function BlasterController.start()
 	HitNumbers.start()
 	HealthRing.setColourResolver(paintColourOf)
 	HealthRing.start()
-	CameraKick.start()
+	CameraBounce.start()
 	CombatLink.start(onShotResult, onPetShot)
 
 	UserInputService.InputBegan:Connect(onInputBegan)
