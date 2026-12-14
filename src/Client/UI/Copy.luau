@@ -350,7 +350,22 @@ Copy.panels = {
 	rebirthPerkMaxed = "Maxed",
 	rebirthPerkNext = "Next: {effect}",
 	rebirthPerkNames = { Income = "Income", Luck = "Luck", Paint = "Paint", Pen = "Pen slots" },
-	rebirthPerkEffect = { Income = "+{amount}% income", Luck = "+{amount}% luck", Paint = "+{amount}% paint per hit", Pen = "+{amount} pen slot" },
+	-- one line on a perk card (polish 8: "+10% paint", not "+10% paint per hit")
+	rebirthPerkEffect = { Income = "+{amount}% income", Luck = "+{amount}% luck", Paint = "+{amount}% paint", Pen = "+{amount} pen slot" },
+	-- ui8 Rebirth (mock ui8_mock_rebirth.png)
+	rebirthMultTitle = "Income multiplier",
+	rebirthMultDoubled = "Every coin you earn, doubled",
+	rebirthMultTimes = "Every coin you earn, x{ratio}",
+	rebirthCostLabel = "Cost",
+	rebirthIncomeRow = "Income",
+	rebirthPerkRow = "Perk",
+	rebirthRate = "{rate}/s",
+	rebirthPerkFrom = "{perk} Lv {level}",
+	rebirthPerkTo = "Lv {level}, {effect}",
+	rebirthPerkCaption = "Added on every rebirth",
+	rebirthFills = "Fills as you earn. Hold to rebirth when full.",
+	rebirthProgressCoins = "{have} / {cost} coins",
+	rebirthPerkLevelOf = "Level {level} / {max}",
 	rebirthPerkNow = "Now {effect}",
 	rebirthAllMaxed = "Every perk is maxed. Rebirth still doubles your income.",
 	-- resting creatures (pen over capacity)
