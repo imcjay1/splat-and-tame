@@ -9,6 +9,7 @@
 --   everything sits inside the safe area.
 local t = require("./lib/t")
 local L = require("../src/Client/UI/Layout")
+local MoveTiles = require("./lib/movetiles")
 
 -- the brief's sizes, then the HUD frames the game really gets on those phones (under the 58 pt top bar; the iPhone 14
 -- frame is also inside its notch insets, QA ui7b measured 749 x 388 for the viewport)
@@ -213,6 +214,33 @@ t.test("ui8 HUD phone 2: every stage name fits the compact pill whole or by its 
 		end
 	end
 	t.eq(n, 80)
+end)
+
+-- 14 Dec movement: the touch sprint and auto-run tiles sit above the jump keep-out, 44 pt or more, square, at least
+-- 8 pt (drawn) from every HUD element and the hud gap token, 12 pt from the keep-out, clear of the thumbstick zone and
+-- the centre box (tests/lib/movetiles). On compact phones the tap-only gate detail and fan draw over them.
+for _, v in BRIEF do
+	t.test("movement tiles on the compact phone HUD at " .. v[1], function()
+		local info = L.compute(v[2], v[3], true, nil)
+		MoveTiles.check(t, v[1], info, L.hud(info, 6, OPTS))
+	end)
+end
+for _, v in FRAMES do
+	t.test("movement tiles in the real frame " .. v[1], function()
+		local info = L.compute(v[2], v[3], true, nil)
+		MoveTiles.check(t, v[1], info, L.hud(info, 6, OPTS))
+	end)
+end
+t.test("movement tiles on a big phone (pass 7 layout) 1000x500 and 1000x442", function()
+	for _, v in { { 1000, 500 }, { 1000, 442 } } do
+		local info = L.compute(v[1], v[2], true, nil)
+		MoveTiles.check(t, v[1] .. "x" .. v[2], info, L.hud(info, 6, OPTS))
+	end
+end)
+t.test("movement tiles clear Roblox's jump button and the fire button on phone screens", function()
+	for _, v in BRIEF do
+		MoveTiles.checkScreen(t, v[1], v[2], v[3])
+	end
 end)
 
 return t.finish()

@@ -1,0 +1,175 @@
+--!strict
+-- The one-page Pets panel (owner request 14 Dec 2026): no tabs, team strip on top, grid left, detail right, the
+-- upgrade actions in the detail column, an 8 pt grid with nothing closer than 8 pt and cards 12 pt apart.
+local fs = require("@lune/fs")
+local t = require("./lib/t")
+local T = require("../src/Client/UI/Theme7")
+local K = require("../src/Client/UI/Kit7")
+local L = require("../src/Client/UI/Layout")
+local PL = require("../src/Client/UI/PetsUi/PageLayout")
+K.use(T)
+
+local DEVICES = {
+	{ name = "phone landscape", w = 844, h = 390, touch = true },
+	{ name = "iPhone SE landscape", w = 667, h = 375, touch = true },
+	{ name = "phone portrait", w = 390, h = 844, touch = true },
+	{ name = "tablet landscape", w = 1180, h = 820, touch = true },
+	{ name = "desktop 720p", w = 1280, h = 720, touch = false },
+	{ name = "desktop 1080p", w = 1920, h = 1080, touch = false },
+}
+local INSET = { top = 58, left = 0, bottom = 0, right = 0 }
+
+-- the body the shell gives a panel with no tabs and no side column, and the device's form and touch size
+local function bodyFor(v: any): (number, number, any)
+	local info = L.compute(v.w, v.h, v.touch, INSET)
+	local s = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+	local b = K.bands(s, false, false, 0)
+	return b.contentW, b.contentH, info
+end
+
+local function pageFor(v: any, pets: number, slots: number): (any, number, number, any)
+	local w, h, info = bodyFor(v)
+	return PL.page(w, h, info.form, info.minTouch, pets + 1, slots, T.edge.button, T.edge.card), w, h, info
+end
+
+t.test("no two sibling cards, buttons, chips or text blocks closer than 8 pt, at every size", function()
+	for _, v in DEVICES do
+		for _, pets in { 0, 3, 11, 40 } do
+			for _, slots in { 1, 3, 5 } do
+				local p = pageFor(v, pets, slots)
+				local bad = PL.violations(PL.tree(p, T.edge.button, T.edge.card, pets), PL.GAP)
+				t.eq(#bad, 0, string.format("%s, %d pets, %d slots: %s", v.name, pets, slots, table.concat(bad, "; ")))
+			end
+		end
+	end
+end)
+
+t.test("cards are 12 pt apart: grid tiles, the two detail cards, the page's columns; the ladder's steps are joined", function()
+	for _, v in DEVICES do
+		local p, w, h = pageFor(v, 11, 4)
+		local g = p.grid
+		t.eq(g.gap, PL.CARD_GAP, v.name)
+		t.eq(PL.gapBetween(PL.cell(g, 1), PL.cell(g, 2)), 12, v.name .. ": tiles side by side")
+		if g.cols < 12 then
+			t.eq(PL.gapBetween(PL.cell(g, 1), PL.cell(g, g.cols + 1)), 12, v.name .. ": tiles row to row")
+		end
+		local u = p.upgrade
+		t.eq(#u.steps, 3, v.name .. ": three steps")
+		t.ok(u.steps[1].x < u.steps[2].x and u.steps[2].x < u.steps[3].x, v.name .. ": a ladder, left to right")
+		t.ok(u.links[1].w > 0 and u.links[2].w > 0, v.name .. ": the steps are joined")
+		t.eq(u.stepSize, 56, v.name .. ": 56 px step tiles")
+		t.ok(u.button.w <= 320, v.name .. ": the progress button is never a runaway bar")
+		t.ok(PL.gapBetween(p.gridCol, p.detailCol) >= 12, v.name .. ": grid and detail columns")
+		t.ok(PL.gapBetween(p.strip.rect, p.gridCol) >= 12 and PL.gapBetween(p.strip.rect, p.detailCol) >= 12, v.name .. ": strip apart")
+		-- everything inside the body
+		t.ok(p.detailCol.x + p.detailCol.w <= w and p.detailCol.y + p.detailCol.h <= h and p.gridCol.y + p.gridCol.h <= h, v.name .. ": inside")
+	end
+end)
+
+t.test("landscape: grid left about 60 percent, detail right about 40; portrait phones stack", function()
+	for _, v in DEVICES do
+		local p, w, _h, info = pageFor(v, 11, 4)
+		if v.w > v.h then
+			t.ok(not p.stacked, v.name)
+			local share = p.gridCol.w / (p.gridCol.w + p.detailCol.w)
+			t.ok(share > 0.55 and share < 0.65, v.name .. " grid share " .. share)
+			t.ok(p.detailCol.x > p.gridCol.x, v.name .. ": detail on the right")
+		else
+			t.ok(p.stacked, v.name)
+		end
+		t.ok(p.grid.cellW * info.scale >= 48, v.name .. ": a tile is a touch target")
+		t.ok(p.grid.well.h >= p.grid.cellH, v.name .. ": a full row of tiles shows (" .. p.grid.well.h .. " for " .. p.grid.cellH .. ")")
+		-- the detail column scrolls; its Equip button is in its first screen on landscape phones and bigger
+		if v.w > v.h then
+			t.ok(p.detail.equip.y < p.detailCol.h + 200, v.name)
+		end
+		local d = p.detail
+		t.ok(d.equip.h >= info.minTouch and d.levelUp.h >= info.minTouch and d.release.h >= info.minTouch, v.name .. ": touch sizes")
+		t.ok(d.release.w < d.levelUp.w and d.levelUp.w < d.equip.w, v.name .. ": Equip largest, Release smallest")
+		t.ok(p.upgrade.button.h >= PL.buttonH("medium", info.form), v.name .. ": the fuse button is a medium button")
+		t.ok(d.equip.h + 6 >= PL.buttonH("large", info.form), v.name .. ": Equip is a large button (A4)")
+		local _ = w
+	end
+	-- phones carry Sort and Show in the strip (landscape); tablets and PCs above the grid
+	local phone = pageFor(DEVICES[1], 11, 4)
+	t.eq(#phone.strip.chips, 2)
+	t.eq(#phone.chips, 0)
+	local pc = pageFor(DEVICES[5], 11, 4)
+	t.eq(#pc.strip.chips, 0)
+	t.eq(#pc.chips, 2)
+end)
+
+t.test("pet tiles: every badge inside the tile; the action badge picks the most valuable action", function()
+	for _, size in { { 84, 99 }, { 100, 117 }, { 140, 162 } } do
+		local tile = PL.tile(size[1], size[2], 5)
+		for _, k in { "level", "tick", "art", "look", "stars", "name", "badge" } do
+			local rr = (tile :: any)[k]
+			t.ok(rr.x >= 0 and rr.y >= 0 and rr.x + rr.w <= size[1] and rr.y + rr.h <= size[2] - 5, size[1] .. ": " .. k .. " inside")
+		end
+		t.ok(PL.gapBetween(tile.level, tile.tick) >= 4, "level chip and tick apart")
+		t.ok(PL.gapBetween(tile.stars, tile.name) >= 4 and PL.gapBetween(tile.art, tile.stars) >= 4, "rows apart")
+	end
+	t.eq(PL.badge(true, true, true), "fuse")
+	t.eq(PL.badge(true, true, false), "star")
+	t.eq(PL.badge(true, false, false), "level_up")
+	t.eq(PL.badge(false, false, false), nil)
+	local Icons7 = require("../src/Shared/Ui/Icons7") :: any
+	for _, k in { "fuse", "star", "level_up", "lock", "check", "shiny", "golden", "plus", "egg", "pets", "coin" } do
+		t.ok(string.find(Icons7.get(k), "^rbxassetid://%d+$") ~= nil, k .. " is ui7 art")
+	end
+end)
+
+t.test("the panel is one page: no tabs, the same server calls, Eggs through the shop", function()
+	local src = fs.readFile("src/Client/UI/Panels/Pets.luau")
+	t.ok(string.find(src, "tabs = function", 1, true) == nil, "no tabs")
+	t.ok(string.find(src, "fixed = true", 1, true) ~= nil, "one fixed page")
+	t.ok(string.find(src, "PageLayout.page(", 1, true) ~= nil)
+	t.ok(string.find(src, 'api.open("shop", { tab = 3 })', 1, true) ~= nil, "Get more pets opens Shop > Eggs")
+	local up = fs.readFile("src/Client/UI/PetsUi/UpgradeSection.luau")
+	t.ok(string.find(up, "FuseCeremony.play(", 1, true) ~= nil, "fuse goes through the ceremony (FusePet)")
+	t.ok(string.find(up, "FuseModel.ladder(", 1, true) ~= nil and string.find(up, "FuseModel.pickStep(", 1, true) ~= nil, "a ladder with a chosen step")
+	t.ok(string.find(up, "Ui.toggle(", 1, true) ~= nil and string.find(up, "session.substitute", 1, true) ~= nil, "substitutes switch")
+	t.ok(string.find(up, "Locks.text(", 1, true) ~= nil, "a locked tile names its gate")
+	local dc = fs.readFile("src/Client/UI/PetsUi/DetailCard.luau")
+	t.ok(string.find(dc, "PetsNet.equip(", 1, true) ~= nil and string.find(dc, "PetsNet.upgrade(", 1, true) ~= nil
+		and string.find(dc, '"ReleaseCreature"', 1, true) ~= nil, "equip, level and release calls kept")
+	t.ok(string.find(dc, "EquipGate.verdict(", 1, true) ~= nil, "honest 0-slot Equip")
+	t.ok(string.find(dc, "notice(", 1, true) ~= nil, "refusals through Panels.notice")
+	-- no outlined (white, stroked) text on paper in the new modules
+	for _, f in { "src/Client/UI/Panels/Pets.luau", "src/Client/UI/PetsUi/UpgradeSection.luau" } do
+		local s = fs.readFile(f)
+		t.ok(string.find(s, "C.white", 1, true) == nil and string.find(s, "Theme.colours", 1, true) == nil, f .. ": ink on paper")
+	end
+end)
+
+t.test("the fuse ladder: steps done, open, later or locked, and which one the card shows", function()
+	local function act(action: string, possible: boolean, reason: string?, ready: boolean): any
+		return { action = action, featureId = ({ Star = "Fusion", Shiny = "MakeShiny", Gold = "MakeGold" } :: any)[action], possible = possible, reason = reason, ready = ready }
+	end
+	local FM = require("../src/Client/UI/PetsUi/FuseModel")
+	local none = function(_: string): boolean
+		return false
+	end
+	-- a fresh pet: star open, shiny open, gold later (needs Shiny)
+	local a1 = { act("Star", true, nil, false), act("Shiny", true, nil, true), act("Gold", false, "NeedShiny", false) }
+	local s1 = FM.ladder(a1 :: any, none)
+	t.eq(s1[1].state, "open"); t.eq(s1[2].state, "open"); t.eq(s1[3].state, "later")
+	t.eq(FM.pickStep(s1, a1 :: any, nil), "Shiny", "the ready step first")
+	t.eq(FM.pickStep(s1, a1 :: any, "Star"), "Star", "the player's pick while it is open")
+	t.eq(FM.pickStep(s1, a1 :: any, "Gold"), "Gold", "a later step can be picked to see what it needs")
+	local a4 = { act("Star", false, "MaxStars", false), act("Shiny", true, nil, false), act("Gold", false, "NeedShiny", false) }
+	t.eq(FM.pickStep(FM.ladder(a4 :: any, none), a4 :: any, "Star"), "Shiny", "a done pick falls back")
+	-- 5 stars and Gold: everything done
+	local a2 = { act("Star", false, "MaxStars", false), act("Shiny", false, "AlreadyGold", false), act("Gold", false, "AlreadyGold", false) }
+	local s2 = FM.ladder(a2 :: any, none)
+	t.ok(s2[1].state == "done" and s2[2].state == "done" and s2[3].state == "done")
+	t.eq(FM.pickStep(s2, a2 :: any, nil), nil)
+	-- Make Gold behind its gate: locked, and named when it is all that is left
+	local s3 = FM.ladder(a2 :: any, function(f: string): boolean
+		return f == "MakeGold"
+	end)
+	t.eq(s3[3].state, "locked")
+	t.eq(FM.pickStep(s3, a2 :: any, nil), "Gold")
+end)
+
+return t.finish()

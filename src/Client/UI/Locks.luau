@@ -16,6 +16,7 @@
 
 local Players = game:GetService("Players")
 
+local Announce = require(script.Parent.UnlockAnnounce)
 local Audio = require(script.Parent.Audio)
 local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
@@ -375,8 +376,9 @@ local function evaluate(featureId: string)
 			if okSB and type(SB) == "table" and (SB :: any).covers and (SB :: any).covers(featureId) then
 				return
 			end
-			-- QA ui7c M4: one announcement per unlock, always named. A card, a gate beat or an onboarding intro card that
-			-- already said it wins; a feature with no name gets the chime and the padlock pop, never a nameless toast.
+			-- One announcement per unlock for the whole session (QA ui7c M4, ui7d M2), always named. A feature with its
+			-- own card (an unlock card or an onboarding intro) is announced by that card, never by a toast. Anything
+			-- else goes through Announce: the toast waits a moment for a card or beat and plays only if none came.
 			local name = names[featureId]
 			local UC: any = nil
 			local client = script.Parent.Parent
@@ -388,19 +390,21 @@ local function evaluate(featureId: string)
 					UC = mod
 				end
 			end
-			if UC and type(UC.announced) == "function" and UC.announced(featureId) then
+			if UC and type(UC.hasAnnouncer) == "function" and UC.hasAnnouncer(featureId) then
 				return
 			end
 			if not name and UC and type(UC.nameOf) == "function" then
 				name = UC.nameOf(featureId)
 			end
-			Audio.play(LockModel.config.sound, 0.8)
-			if name then
-				Toasts.showText("Unlocked:" .. featureId, Copy.render(Copy.locks.unlocked, { feature = name }), "good", 3)
-				if UC and type(UC.markAnnounced) == "function" then
-					UC.markAnnounced(featureId)
+			Announce.weak(featureId, "toast", function()
+				if okSB and type(SB) == "table" and (SB :: any).covers and (SB :: any).covers(featureId) then
+					return
 				end
-			end
+				Audio.play(LockModel.config.sound, 0.8)
+				if name then
+					Toasts.showText("Unlocked:" .. featureId, Copy.render(Copy.locks.unlocked, { feature = name }), "good", 3)
+				end
+			end)
 		end)
 	else
 		for _, b in list do

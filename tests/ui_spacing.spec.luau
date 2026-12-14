@@ -9,6 +9,7 @@
 local t = require("./lib/t")
 local L = require("../src/Client/UI/Layout")
 local Theme7 = require("../src/Client/UI/Theme7")
+local MoveTiles = require("./lib/movetiles")
 
 local SIZES = {
 	{ "phone landscape 844x390", 844, 390, true },
@@ -40,7 +41,7 @@ end
 type Item = { name: string, group: string, rect: any }
 
 -- Every HUD element as drawn, with its group (tiles of one group are held to the tile gap among themselves).
-local function collect(info: any, hud: any): { Item }
+local function collect(info: any, hud: any, touch: boolean?): { Item }
 	local out: { Item } = {}
 	local function add(name: string, group: string, r: any, coin: boolean?)
 		if r and r.w > 0 and r.h > 0 then
@@ -78,6 +79,12 @@ local function collect(info: any, hud: any): { Item }
 	if hud.players.w > 0 and not inside(hud.players, u) then
 		add("players", "players", hud.players)
 	end
+	-- 14 Dec movement: the touch sprint and auto-run tiles are HUD tiles of one group (tests/lib/movetiles)
+	if touch then
+		local p = MoveTiles.place(info, hud)
+		add("sprint tile", "move", p.sprint)
+		add("auto-run tile", "move", p.autoRun)
+	end
 	return out
 end
 
@@ -91,6 +98,10 @@ local function exclusive(compact: boolean, a: string, b: string): boolean
 		if pair("gateChip", "utility") or pair("gateChip", "players") then
 			return true
 		end
+		-- the tap-only drop-downs are drawn over the movement tiles while open (HUD gui 10 over the tiles' gui 9)
+		if pair("move", "gateChip") or pair("move", "utility") or pair("move", "players") then
+			return true
+		end
 	end
 	-- the tip and a toast share one lane on every form only on compact phones; elsewhere they have their own places
 	if compact and pair("toasts", "tip") then
@@ -102,13 +113,14 @@ end
 -- The group an element belongs to (ui8 A1): the stage plate and its gate chip are one strip; the utility tiles, the
 -- Players tile and the "more" button are one utility group.
 local CLUSTER: { [string]: string } = { stage = "strip", gateChip = "strip", utility = "util", players = "util", more = "util" }
+-- (The touch movement tiles are held to the element gap here; tests/lib/movetiles holds their own rules.)
 local function cluster(g: string): string
 	return CLUSTER[g] or g
 end
 
 -- Smallest gaps in pt: between groups, inside a group, between tiles; and the worst pairs.
-local function minGaps(info: any, hud: any): (number, number, number, string, string)
-	local items = collect(info, hud)
+local function minGaps(info: any, hud: any, touch: boolean?): (number, number, number, string, string)
+	local items = collect(info, hud, touch)
 	local s = info.scale
 	local minGroup, minEl, minTile, worstG, worstE = math.huge, math.huge, math.huge, "", ""
 	for i = 1, #items do
@@ -118,7 +130,7 @@ local function minGaps(info: any, hud: any): (number, number, number, string, st
 				local d = gap(a.rect, b.rect) * s -- pt
 				if a.group == b.group then
 					minTile = math.min(minTile, d)
-				elseif cluster(a.group) == cluster(b.group) then
+				elseif cluster(a.group) == cluster(b.group) or a.group == "move" or b.group == "move" then
 					if d < minEl then
 						minEl, worstE = d, a.name .. " / " .. b.name
 					end
@@ -169,7 +181,7 @@ for _, v in SIZES do
 	t.test("spacing " .. name .. ": no two HUD elements closer than the token, tiles 8 pt apart", function()
 		local info = L.compute(w, h, touch, nil)
 		local hud = L.hud(info, MAIN, OPTS)
-		local minGroup, minEl, minTile, worstG, worstE = minGaps(info, hud)
+		local minGroup, minEl, minTile, worstG, worstE = minGaps(info, hud, touch)
 		local token = L.SPACING.hudGap[info.form]
 		-- groups: the full token on tablet and PC; a phone may fall back to the element gap where a row has no room
 		local groupMin = if info.form == "phone" then token else L.SPACING.groupGap[info.form]
