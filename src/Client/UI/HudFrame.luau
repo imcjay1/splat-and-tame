@@ -27,7 +27,7 @@ local function measure(screen: Vector2): Frame
 		end
 	end
 	local info = Layout.compute(size.X, size.Y, touch, nil)
-	return { info = info, hud = Layout.hud(info, Hud.buttonCount(), { quest = true }), insetPx = inset }
+	return { info = info, hud = Layout.hud(info, Hud.buttonCount(), Hud.layoutOpts()), insetPx = inset }
 end
 
 -- Toast rows the HUD allows right now (3, or 2 on phones).

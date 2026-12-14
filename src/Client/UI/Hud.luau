@@ -30,6 +30,7 @@ local BuffModel = require(script.Parent.BuffModel)
 local Sounds = require(script.Parent.Sounds)
 local StageStrip = require(script.Parent.StageStrip)
 local Theme = require(script.Parent.Theme)
+local Theme7 = require(script.Parent.Theme7)
 local Assets = require(script.Parent.Assets)
 local Ui = require(script.Parent.UiKit)
 
@@ -74,16 +75,22 @@ local penShakeAt = 0
 
 -- The HUD's own side buttons, registered through HudSlots like every feature's (pass 4). `featureId` puts the
 -- Config.Unlocks lock on the button; order comes from HudModel.slotOrder.
+-- Pass 7: colours, 3D icons, order and group (main rail or utility row) come from HudSlots / HudModel by id.
+local UserInputService = game:GetService("UserInputService")
 local buttonDefs = {
-	{ id = "quests", label = Copy.quests.title, variant = "button", icon = "note", featureId = "Quests" },
-	{ id = "pets", label = Copy.buttons.pets, variant = "good", icon = "heart", featureId = "Pets" },
-	{ id = "index", label = Copy.buttons.index, variant = "button", icon = "index", featureId = "Index" },
-	{ id = "map", label = Copy.buttons.map, variant = "button", icon = "island", featureId = "TravelMap" },
-	{ id = "daily", label = Copy.buttons.daily, variant = "buttonAlt", icon = "daily", featureId = "DailyGift" },
-	{ id = "shop", label = Copy.buttons.shop, variant = "pink", icon = "shop" },
-	{ id = "settings", label = Copy.buttons.settings, variant = "neutral", icon = "settings" },
+	{ id = "quests", label = Copy.quests.title, icon = "quests", featureId = "Quests" },
+	{ id = "pets", label = Copy.buttons.pets, icon = "pets", featureId = "Pets" },
+	{ id = "index", label = Copy.buttons.index, icon = "index", featureId = "Index" },
+	{ id = "map", label = Copy.buttons.map, icon = "map", featureId = "TravelMap" },
+	{ id = "shop", label = Copy.buttons.shop, icon = "shop" },
+	{ id = "daily", label = Copy.buttons.daily, icon = "daily", featureId = "DailyGift" },
+	{ id = "settings", label = Copy.buttons.settings, icon = "settings" },
 	{ id = "rebirth", label = Copy.buttons.rebirth, variant = "disabled", icon = "rebirth", featureId = "Rebirth" }, -- quiet until affordable
 }
+-- The Players tile (touch only, and not when a keyboard is present: Tab opens the list there).
+local function wantsPlayersTile(): boolean
+	return UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+end
 local buttonHandlers: { [string]: () -> () } = {}
 local badgeOn: { [string]: number } = {} -- side button id -> badge count (0 = no badge)
 local attentionId: string? = nil
@@ -320,11 +327,30 @@ end
 
 local relayoutSlots: () -> () = function() end
 
+-- Size a HUD tile's 3D icon to its tile: captioned rail tiles keep room for the caption; utility tiles are icon-only.
+local function fitTile(face: any, size: number, captioned: boolean)
+	local icon = face:FindFirstChild("Icon")
+	if icon and icon:IsA("GuiObject") then
+		local k = if captioned then 0.6 else Theme7.component.hudButton.iconScale
+		icon.Size = UDim2.fromOffset(math.floor(size * k), math.floor(size * k))
+		icon.Position = UDim2.fromScale(0.5, if captioned then 0.4 else 0.48)
+	end
+	local label = face:FindFirstChild("Label")
+	if label and label:IsA("GuiObject") then
+		label.Visible = captioned
+	end
+end
+
 local function buildSide(root: Instance)
 	local blk = newBlock("Side", root, 28, 4)
 	els.sideBlock = blk
+	els.utilBlock = newBlock("Utility", root, 28, 4)
 	els.buttons = {}
-	for _, def in buttonDefs do
+	local defs = table.clone(buttonDefs)
+	if wantsPlayersTile() then
+		table.insert(defs, { id = "players", label = Copy.ui7Hud.players, icon = "crown" })
+	end
+	for _, def in defs do
 		local slot = HudSlots.register({
 			id = def.id, featureId = def.featureId, icon = def.icon, label = def.label, variant = def.variant,
 			order = (HudModel.slotOrder :: any)[def.id],
@@ -416,12 +442,33 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 		}))
 	end
 
-	-- side buttons: every HudSlots slot in order (the HUD's own and the features')
+	-- pass 7: the main rail (grid, captions) and the utility row (icon-only; a column in portrait). The touch Players
+	-- tile sits at rects.players: the end of the utility row, or beside the stage plate on phone landscape.
 	setBlock(els.sideBlock, rects.side)
-	local slots = HudSlots.list()
-	for i, sl in slots do
-		local col, row = Layout.sideCell(i, #slots, rects.sideCols)
-		centre(sl.holder, col * (rects.sideSize + rects.sideGap), row * (rects.sideSize + rects.sideGap), rects.sideSize, rects.sideSize)
+	setBlock(els.utilBlock, rects.utility)
+	local mainI, utilI = 0, 0
+	local ux, uy = rects.utility.x, rects.utility.y
+	for _, sl in HudSlots.list() do
+		local holder = sl.holder
+		if sl.group == "main" then
+			mainI += 1
+			holder.Parent = els.sideBlock.inner
+			local col, row = Layout.gridCell(mainI, rects.sideCols)
+			centre(holder, col * (rects.sideSize + rects.sideGap), row * (rects.sideSize + rects.sideGap), rects.sideSize, rects.sideSize)
+			fitTile(sl.button, rects.sideSize, true)
+		elseif sl.id == "players" and rects.players.w > 0 and (rects.players.x < ux or rects.players.y < uy or rects.players.x >= ux + rects.utility.w) then
+			-- phone landscape: beside the stage plate, outside the utility block
+			holder.Parent = els.utilBlock.inner
+			centre(holder, rects.players.x - ux, rects.players.y - uy, rects.players.w, rects.players.h)
+			fitTile(sl.button, rects.players.w, false)
+		else
+			utilI += 1
+			holder.Parent = els.utilBlock.inner
+			local step = rects.utilSize + rects.utilGap
+			local dx, dy = if rects.utilDir == "column" then 0 else (utilI - 1) * step, if rects.utilDir == "column" then (utilI - 1) * step else 0
+			centre(holder, dx, dy, rects.utilSize, rects.utilSize)
+			fitTile(sl.button, rects.utilSize, false)
+		end
 	end
 	if hudHidden then
 		Hud.setHidden(true, true)
@@ -491,8 +538,30 @@ local function refreshIndexBadge()
 	Hud.setBadge("index", n > 0, n)
 end
 
+-- Tiles on the main rail (Layout.hud's buttonCount).
 function Hud.buttonCount(): number
-	return math.max(HudSlots.count(), #buttonDefs)
+	local n = 0
+	for _, sl in HudSlots.list() do
+		if sl.group == "main" then
+			n += 1
+		end
+	end
+	return math.max(6, n)
+end
+
+-- Everything else Layout.hud needs from the HUD: the quest tracker, the utility tile count, the Players tile.
+function Hud.layoutOpts(): { quest: boolean, utility: number, players: boolean }
+	local util, players = 0, false
+	for _, sl in HudSlots.list() do
+		if sl.group ~= "main" then
+			if sl.id == "players" then
+				players = true
+			else
+				util += 1
+			end
+		end
+	end
+	return { quest = true, utility = math.max(4, util), players = players }
 end
 
 -- Re-flow after a slot is added or removed. UI.client also re-runs its whole layout on size changes; this keeps the
@@ -501,7 +570,7 @@ relayoutSlots = function()
 	if not layoutInfo or not els.sideBlock then
 		return
 	end
-	Hud.applyLayout(layoutInfo, Layout.hud(layoutInfo, Hud.buttonCount(), { quest = true }))
+	Hud.applyLayout(layoutInfo, Layout.hud(layoutInfo, Hud.buttonCount(), Hud.layoutOpts()))
 end
 
 -- On-screen rects of the side buttons (AbsolutePosition space), for Panels' backdrop: a tap on a side button while
