@@ -446,7 +446,8 @@ local function seatToasts()
 		Toasts.applyLayout(r, rows)
 	else
 		-- polish 8 (Toasts 4): always 8 px under the coin plate, so a toast and the plate can never overlap
-		Toasts.applyLayout(ToastQueue.underPlate(rects.toasts, rects.coins, info.viewW, info.margin.left), rects.toastRows)
+		-- a compact phone's lane is already under the whole top row (the objective sits beside the plate there)
+		Toasts.applyLayout(if rects.compact then rects.toasts else ToastQueue.underPlate(rects.toasts, rects.coins, info.viewW, info.margin.left), rects.toastRows)
 	end
 end
 local platePanel: string? = nil
