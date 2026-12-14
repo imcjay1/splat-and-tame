@@ -6,9 +6,21 @@
 -- Brief 1's kit (checkpoint K) gives UiKit the same anatomy; these helpers keep this brief's screens on the brand
 -- before and after it lands, and use Ui.icon for the 3D voxel icons so they pick up the ui7 asset ids automatically.
 
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
 local UI = script.Parent.Parent:WaitForChild("UI")
 local Theme7 = require(UI:WaitForChild("Theme7"))
 local Ui: any = require(UI:WaitForChild("UiKit"))
+
+local Icons7: any = nil
+do
+	local ok, mod = pcall(function()
+		return require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Ui"):WaitForChild("Icons7", 10) :: ModuleScript)
+	end)
+	if ok and type(mod) == "table" then
+		Icons7 = mod
+	end
+end
 
 local Paint = {}
 
@@ -163,16 +175,31 @@ function Paint.text(parent: Instance, o: TextOpts): TextLabel
 	return l
 end
 
--- A 3D voxel icon by ui7 key (Ui.icon resolves the uploaded art; before the ids land it draws its fallback).
+-- A 3D voxel icon by ui7 key: the uploaded art from Icons7 (full colour, never tinted, brand 6). Before an id exists
+-- for a key, Ui.icon draws its fallback.
 function Paint.icon(parent: Instance, key: string, size: number, zindex: number?): GuiObject
+	local z = zindex or 4
+	local id = if Icons7 and Icons7.ids then Icons7.ids[key] else nil
+	if type(id) == "string" and id ~= "" then
+		return make("ImageLabel", {
+			Name = "Icon", BackgroundTransparency = 1, BorderSizePixel = 0, Image = id, ScaleType = Enum.ScaleType.Fit,
+			Size = UDim2.fromOffset(size, size), Active = false, ZIndex = z,
+		}, parent)
+	end
 	local ic = Ui.icon(key, size, nil, parent)
-	ic.ZIndex = zindex or 4
+	ic.ZIndex = z
 	for _, d in ic:GetDescendants() do
 		if d:IsA("GuiObject") then
-			d.ZIndex = (zindex or 4)
+			d.ZIndex = z
 		end
 	end
 	return ic
+end
+
+-- Whether a ui7 icon has its uploaded art (callers with a hand-drawn fallback use this).
+function Paint.hasIcon(key: string): boolean
+	local id = if Icons7 and Icons7.ids then Icons7.ids[key] else nil
+	return type(id) == "string" and id ~= ""
 end
 
 -- A chip (brand 4.5): small block with a label, ramp face; ink or white-stroked label by the ramp.

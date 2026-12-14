@@ -13,6 +13,7 @@ local Ui = require(script.Parent.UiKit)
 local Onboarding = script.Parent.Parent:WaitForChild("Onboarding")
 local Route = require(Onboarding:WaitForChild("Route"))
 local RouteMath = require(Onboarding:WaitForChild("RouteMath"))
+local Paint = require(Onboarding:WaitForChild("Paint"))
 
 local Guide = {}
 
@@ -93,11 +94,11 @@ function Guide.set(key: string, target: Instance, colour: number, hideWithin: nu
 		}, host)
 	end
 	local gui = Ui.make("BillboardGui", { Size = UDim2.fromOffset(64, 64), StudsOffset = Vector3.new(0, 5, 0), AlwaysOnTop = true, MaxDistance = 400, LightInfluence = 0 }, anchor)
-	-- ink-outlined arrow glyph in the accent colour; the bob runs from Heartbeat so it follows the anchor
-	local arrow = Ui.icon("arrowDown", math.floor(56 * look.arrowScale), colour, gui)
-	if arrow:IsA("ImageLabel") then
-		arrow.ImageTransparency = look.arrowAlpha
-	end
+	-- the Paintbox gold voxel arrow (the same as the HUD pointer and the onboarding guide); a dim guide is smaller and
+	-- fainter. The bob runs from Heartbeat so it follows the anchor.
+	local size = math.floor(56 * look.arrowScale)
+	local arrow = Ui.make("CanvasGroup", { Name = "ArrowGroup", BackgroundTransparency = 1, Size = UDim2.fromOffset(size, size), GroupTransparency = look.arrowAlpha }, gui)
+	Paint.arrow(arrow, size, 2)
 	arrow.AnchorPoint = Vector2.new(0.5, 0.5)
 	arrow.Position = UDim2.fromScale(0.5, 0.5)
 	entries[key] = {
