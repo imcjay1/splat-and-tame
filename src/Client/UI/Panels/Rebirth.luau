@@ -327,6 +327,7 @@ return {
 	icon = "rebirth",
 	watch = { "coins", "rebirths", "rebirthPerks" },
 	fixed = true,
+	dockCoins = true, -- the HUD coin plate rides in this header (UI.client COIN_DOCK), so the window need not clear it
 	onClose = function()
 		picked = nil
 	end,

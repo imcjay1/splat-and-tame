@@ -538,6 +538,7 @@ local topClear: (() -> number?)? = nil -- set by Panels.setTopClear (UI.client: 
 -- Size and place the window for the open module: a full panel, or a compact card for a module with popup = true.
 local shellPopup = false
 local shellLarge = false -- module.large = true: the larger window (Theme7.largeCoverage)
+local shellDocks = false -- the window was sized without clearing the coin plate (module.large or module.dockCoins)
 local function sizeWindow()
 	local info = layoutInfo
 	if not info then
@@ -546,8 +547,12 @@ local function sizeWindow()
 	local mod = if openName then modules[openName] else nil
 	shellPopup = mod ~= nil and mod.popup == true
 	shellLarge = mod ~= nil and mod.large == true
-	-- the coin plate stays on screen while a panel is open: the shell's top clears it (screen px -> design px)
-	local clearPx = topClear and topClear() or nil
+	-- the coin plate stays on screen while a panel is open: the shell's top clears it (screen px -> design px). A panel
+	-- that docks the plate in its own header (module.large or module.dockCoins: Pets, Rebirth; UI.client COIN_DOCK)
+	-- has no plate above it to clear, so it keeps the full window (QA ui8: Pets lost 134 pt of body to it on PC)
+	local docks = mod ~= nil and (mod.large == true or mod.dockCoins == true)
+	shellDocks = docks
+	local clearPx = if docks then nil else (topClear and topClear() or nil)
 	-- a popup module may say how much body its rows need (module.popupBody(form)); the card is then that tall
 	local wantBody: number? = nil
 	if mod and shellPopup and type(mod.popupBody) == "function" then
@@ -585,7 +590,7 @@ function Panels.open(name: string, args: any?)
 	end
 	openName = name
 	openArgs = args
-	if (mod.popup == true) ~= shellPopup or (mod.large == true) ~= shellLarge then
+	if (mod.popup == true) ~= shellPopup or (mod.large == true) ~= shellLarge or (mod.large == true or mod.dockCoins == true) ~= shellDocks then
 		sizeWindow() -- a compact card, a full panel and a large panel are different windows
 	end
 	ProximityPromptService.Enabled = PanelClose.promptsEnabled(true)

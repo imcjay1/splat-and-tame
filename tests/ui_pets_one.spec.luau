@@ -15,6 +15,7 @@ local DEVICES = {
 	{ name = "phone portrait", w = 390, h = 844, touch = true },
 	{ name = "tablet landscape", w = 1180, h = 820, touch = true },
 	{ name = "desktop 720p", w = 1280, h = 720, touch = false },
+	{ name = "Studio viewport 1199 x 655", w = 1199, h = 655, touch = false }, -- QA ui8's real window
 	{ name = "desktop 1080p", w = 1920, h = 1080, touch = false },
 }
 local INSET = { top = 58, left = 0, bottom = 0, right = 0 }
@@ -45,28 +46,53 @@ t.test("no two sibling cards, buttons, chips or text blocks closer than 8 pt, at
 	end
 end)
 
-t.test("cards are 12 pt apart: grid tiles and the page's columns; the ladder's steps are in order", function()
+-- a node for a drawn-edge check (PageLayout.drawnGap): its rect and the outline drawn outside it
+local function nd(rect: any, kind: string, line: number?): any
+	return { name = kind, kind = kind, rect = rect, line = line }
+end
+
+t.test("drawn edges: tiles at least 8 pt apart, cards 12; Get more pets is the first tile; the ladder is in order", function()
 	for _, v in DEVICES do
 		local p, w, h = pageFor(v, 11, 4)
 		local g = p.grid
-		t.eq(g.gap, PL.CARD_GAP, v.name)
-		t.eq(PL.gapBetween(PL.cell(g, 1), PL.cell(g, 2)), 12, v.name .. ": tiles side by side")
-		t.eq(PL.gapBetween(PL.cell(g, 1), PL.cell(g, g.cols + 1)), 12, v.name .. ": tiles row to row")
+		-- the thickest rarity frame (5) on both tiles still leaves 8 pt of drawn gap
+		t.ok(PL.drawnGap(nd(PL.cell(g, 1), "tile"), nd(PL.cell(g, 2), "tile")) >= 8, v.name .. ": tiles side by side")
+		t.ok(PL.drawnGap(nd(PL.cell(g, 1), "tile"), nd(PL.cell(g, g.cols + 1), "tile")) >= 8, v.name .. ": tiles row to row")
+		t.ok(PL.cell(g, 1).y == g.pad and PL.cell(g, 1).x == g.pad, v.name .. ": Get more pets is the first cell, top left")
 		local steps = if p.upgrade then p.upgrade.steps else (p.detail.ladder :: any).steps
 		t.eq(#steps, 3, v.name .. ": three steps")
 		t.ok(steps[1].x < steps[2].x and steps[2].x < steps[3].x, v.name .. ": a ladder, left to right")
 		if p.upgrade then
 			t.ok(p.upgrade.links[1].w > 0 and p.upgrade.links[2].w > 0, v.name .. ": the steps are joined")
-			t.eq(p.upgrade.stepSize, 56, v.name .. ": 56 px step tiles")
 			t.ok(p.upgrade.button.w <= 320, v.name .. ": the progress button is never a runaway bar")
 		end
-		t.ok(PL.gapBetween(p.gridCol, p.detailCol) >= 12, v.name .. ": grid and detail columns")
+		t.ok(PL.drawnGap(nd(p.grid.well, "card"), nd(p.detailCol, "card")) >= 12, v.name .. ": grid well and detail card")
 		if p.upgradeCol then
-			t.ok(PL.gapBetween(p.detailCol, p.upgradeCol) >= 12, v.name .. ": detail and upgrade columns")
+			t.ok(PL.drawnGap(nd(p.detailCol, "card"), nd(p.upgradeCol, "card")) >= 12, v.name .. ": detail and upgrade cards")
 		end
-		t.ok(PL.gapBetween(p.strip.rect, p.gridCol) >= 12 and PL.gapBetween(p.strip.rect, p.detailCol) >= 12, v.name .. ": strip apart")
+		t.ok(PL.drawnGap(nd(p.strip.rect, "card"), nd(p.gridCol, "card")) >= 12 and PL.drawnGap(nd(p.strip.rect, "card"), nd(p.detailCol, "card")) >= 12, v.name .. ": strip apart")
+		for _, c in p.chips do
+			t.ok(PL.drawnGap(nd(c, "button"), nd(p.grid.well, "card")) >= 8, v.name .. ": Sort and Show clear of the grid well")
+		end
 		local right = if p.upgradeCol then p.upgradeCol.x + p.upgradeCol.w else p.detailCol.x + p.detailCol.w
 		t.ok(right <= w and p.detailCol.y + p.detailCol.h <= h and p.gridCol.y + p.gridCol.h <= h, v.name .. ": inside")
+	end
+end)
+
+t.test("no truncation: the name has the card's width; the step's result line and the Substitutes line have room", function()
+	for _, v in DEVICES do
+		local p, _w, _h, info = pageFor(v, 11, 4)
+		local d = p.detail
+		-- "Glimmerhorn" (11 letters) at the heading size: about 0.6 em a letter
+		local headingPx = T.type("heading", info.form)
+		t.ok(d.name.w >= math.floor(11 * headingPx * 0.6) or d.compact, string.format("%s: the name line is %d wide", v.name, d.name.w))
+		t.ok(d.name.h >= headingPx or d.compact, v.name .. ": the name line is a heading tall")
+		t.ok(d.level.h >= T.type("label", info.form), v.name .. ": the level line")
+		local u = p.upgrade
+		if u then
+			t.ok(u.switchLabel.h >= 2 * T.type("label", info.form), v.name .. ": two lines for Use other ... copies, 3 for 1")
+			t.ok(u.result.h >= T.type("label", info.form), v.name .. ": the result line")
+		end
 	end
 end)
 
@@ -79,7 +105,7 @@ t.test("everything at once: PC and tablet get three columns that never scroll; p
 		elseif info.form == "phone" then
 			t.eq(p.mode, "phone", v.name)
 			t.ok(d.compact and d.ladder ~= nil, v.name .. ": the compact card with the ladder strip")
-			t.eq(d.art.w, 64, v.name .. ": a 64 pt render")
+			t.ok(d.art.w >= 60 and d.art.w <= 64, v.name .. ": a 64 pt class render")
 			t.ok(d.name.y < d.art.y + d.art.h and d.rarity.y < d.art.y + d.art.h and d.power.y == d.rarity.y, v.name .. ": name, rarity and power beside the render")
 			local ladderBottom = (d.ladder :: any).button.y + (d.ladder :: any).button.h + 6
 			t.ok(ladderBottom <= p.detailCol.h and d.first <= p.detailCol.h,

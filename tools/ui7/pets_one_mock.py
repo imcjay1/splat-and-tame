@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ICONS = ROOT / "assets" / "ui7" / "icons"
 S = 2
+M_S = S
 
 INK, INK_SOFT, INK_FAINT = 0x1B1D42, 0x4A4F7A, 0x5F648C
 PAPER, WELL, PAPER_EDGE, CARD, CARD_EDGE = 0xFFF8EA, 0xF3E7CE, 0xD9C7A3, 0xFFFFFF, 0xE2D3B5
@@ -142,9 +143,8 @@ def pet_tile(cv, pet, cell, tile, ox, oy, selected, creatures):
     t, bt, e, frame = RARITY[rarity]
     x0, y0 = ox + cell["x"], oy + cell["y"]
     b = (x0, y0, x0 + cell["w"], y0 + cell["h"])
-    if selected:
-        cv.box((b[0] - 6, b[1] - 6, b[2] + 6, b[3] + 6), RAMP["blue"][1], radius=22, width=4)
-    cv.block(b, top=t, bottom=bt, edge_c=e, edge=5, outline=frame)
+    # the selection is the tile's own outline in blue
+    cv.block(b, top=t, bottom=bt, edge_c=e, edge=5, outline=max(frame, 4) if selected else frame, outline_c=RAMP["blue"][1] if selected else INK)
     creature(cv, name, rr(tile["art"], x0, y0), creatures)
     L = tile["level"]
     cv.box(rr(L, x0, y0), INK, fill=hx(0xFFFFFF), radius=8, width=2)
@@ -216,7 +216,19 @@ def ladder(cv, ox, oy, steps, labels, links, step_title, result, btn, sw, sl, co
         bs = rr(sw, ox, oy)
         cv.box(bs, INK, fill=hx(WELL), radius=18, width=3)
         cv.box((bs[0] + 4, bs[1] + 4, bs[0] + 32, bs[3] - 4), INK, fill=hx(0xFFFFFF), radius=14, width=2)
-        cv.text((ox + sl["x"], oy + sl["y"] + sl["h"] / 2), "Use other Legendary copies (3 for 1)", "bold", 14, INK_SOFT, "lm", maxw=sl["w"])
+        # up to two lines
+        f = cv.font("bold", 14)
+        words, lines, cur = "Use other Legendary copies, 3 for 1".split(), [], ""
+        for wd in words:
+            t2 = (cur + " " + wd).strip()
+            if f.getlength(t2) / M_S > sl["w"] and cur:
+                lines.append(cur)
+                cur = wd
+            else:
+                cur = t2
+        lines.append(cur)
+        for li, ln in enumerate(lines[:2]):
+            cv.text((ox + sl["x"], oy + sl["y"] + 10 + li * 20), ln, "bold", 14, INK_SOFT, "lm")
 
 
 def detail_card(cv, page, ox, oy, w, creatures):
@@ -228,8 +240,11 @@ def detail_card(cv, page, ox, oy, w, creatures):
     cv.block(rr(a, ox, oy), top=t, bottom=bt, edge_c=e, edge=5, outline=frame, radius=12 if compact else 16)
     creature(cv, "Stormmane", (ox + a["x"] + 5, oy + a["y"] + 5, ox + a["x"] + a["w"] - 5, oy + a["y"] + a["h"] - 10), creatures)
     n, lv, ra, pw = d["name"], d["level"], d["rarity"], d["power"]
-    cv.text((ox + n["x"], oy + n["y"] + n["h"] / 2), "Stormmane", "display", 18 if compact else 22, INK, "lm", maxw=n["w"])
-    cv.text((ox + lv["x"] + lv["w"], oy + lv["y"] + lv["h"] / 2), "Lv 18", "bold", 14, INK_SOFT, "rm")
+    cv.text((ox + n["x"], oy + n["y"] + n["h"] / 2), "Stormmane", "display", 18 if compact else 26, INK, "lm", maxw=n["w"])
+    if compact:
+        cv.text((ox + lv["x"] + lv["w"], oy + lv["y"] + lv["h"] / 2), "Lv 18", "bold", 14, INK_SOFT, "rm")
+    else:
+        cv.text((ox + lv["x"], oy + lv["y"] + lv["h"] / 2), "Level 18", "bold", 16, INK_SOFT, "lm")
     cv.block(rr(ra, ox, oy), top=RARITY["Legendary"][0], bottom=RARITY["Legendary"][1], edge_c=RARITY["Legendary"][2], edge=3, radius=10, outline=2)
     cv.text((ox + ra["x"] + ra["w"] / 2, oy + ra["y"] + (ra["h"] - 3) / 2), "Gold Legendary", "bold", 12, INK, "mm", maxw=ra["w"] - 10)
     ph = pw["h"]
@@ -242,7 +257,7 @@ def detail_card(cv, page, ox, oy, w, creatures):
         cv.text((ox + x["x"] + x["w"] / 2, oy + x["y"] + x["h"] / 2), "1.2K / 2K XP", "bold", 13, INK, "mm")
     eq, lu, re = d["equip"], d["levelUp"], d["release"]
     button(cv, (ox + eq["x"], oy + eq["y"], ox + eq["x"] + eq["w"], oy + eq["y"] + eq["h"] + 6), "paper", "Unequip", size=18 if compact else 22)
-    button(cv, (ox + lu["x"], oy + lu["y"], ox + lu["x"] + lu["w"], oy + lu["y"] + lu["h"] + 6), "blue", "4.6K" if compact else "Level up 4.6K", "coin", 18)
+    button(cv, (ox + lu["x"], oy + lu["y"], ox + lu["x"] + lu["w"], oy + lu["y"] + lu["h"] + 6), "blue", "Lv up 4.6K" if compact else "Level up 4.6K", "level_up" if compact else "coin", 16 if compact else 18)
     button(cv, (ox + re["x"], oy + re["y"], ox + re["x"] + re["w"], oy + re["y"] + re["h"] + 6), "red", "Release", size=15)
     stats = d["stats"] if isinstance(d["stats"], list) else []
     for i, (ic, lab, val) in enumerate([("stat_paint", "Damage boost", "+18%"), ("stat_luck", "Trait: Damage", "+6%")][: len(stats)]):
@@ -318,8 +333,8 @@ def render(m, out, fonts, bg, creatures, name):
     base = cv.img
     cv.img = Image.new("RGBA", base.size, (0, 0, 0, 0))
     for i, cell in enumerate(m["cells"]):
-        if i < len(PETS):
-            pet_tile(cv, PETS[i], cell, m["tile"], wb[0], wb[1], i == 0, creatures)
+        if i > 0:  # "Get more pets" is the first tile
+            pet_tile(cv, PETS[i - 1], cell, m["tile"], wb[0], wb[1], i == 1, creatures)
         else:
             x0, y0 = wb[0] + cell["x"], wb[1] + cell["y"]
             cv.block((x0, y0, x0 + cell["w"], y0 + cell["h"]), ramp="pink", edge=5, radius=16)
