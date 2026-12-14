@@ -124,6 +124,15 @@ function Model.unlockCard(copy: any, featureId: string): { title: string, body: 
 	return { title = c.title, body = c.body, button = copy.unlockButton }
 end
 
+-- Title and one line for a feature's unlock beat in a gate moment: its unlock card copy, else its feature line.
+function Model.beatCopy(copy: any, featureId: string): { title: string, body: string }?
+	local c = copy.unlockCards[featureId] or copy.featureLines[featureId]
+	if not c then
+		return nil
+	end
+	return { title = c.title, body = c.body }
+end
+
 -- How long after a step starts (or since the last progress) before the coach line nudges again.
 function Model.shouldNudge(idleSeconds: number, hintIdle: number): boolean
 	return idleSeconds >= hintIdle

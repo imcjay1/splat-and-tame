@@ -67,6 +67,10 @@ PetsCopy.detail = {
 	levelUp = "+{n} Lv",
 	powerUp = "+{n}",
 	stats = "Boosts",
+	-- Equip with no free slot (EquipGate): said on the button tap, never a green button that fails
+	noSlotsYet = "Your first pet slot opens at {stage}",
+	noSlotsNone = "No pet slots yet",
+	slotsFull = "All {n} pet slots are in use. Unequip a pet first",
 }
 
 PetsCopy.sort = {
@@ -135,7 +139,7 @@ PetsCopy.codes = {
 	NotEnoughXp = "Tame more creatures to earn pet XP",
 	NotEnoughCoins = "Not enough coins",
 	NotEnoughCopies = "Not enough copies",
-	NoSlot = "All pet slots are full",
+	NoSlot = "No free pet slot. Unequip a pet first", -- the server's code; with 0 slots EquipGate speaks before it
 	RateLimited = "Slow down a little",
 	Busy = "Try again in a moment",
 }

@@ -192,6 +192,25 @@ t.test("edge arrow stays clear of the HUD rail, top bar and XP bar", function()
 	t.eq(s4, true)
 end)
 
+t.test("edge arrow slides along its edge off HUD buttons (QA ui7b N7)", function()
+	local tile = { { x = 0, y = 380, w = 90, h = 140 } }
+	-- left edge, right on the tile: it slides up or down, stays on the left edge
+	local x, y = G.edgeArrow(-500, 450, true, 1280, 720, 40)
+	local _, x0, y0 = G.edgeArrow(-500, 450, true, 1280, 720, 40)
+	t.ok(x0 and y0)
+	local nx, ny = G.clearAlongEdge(46, 450, 56, tile, 1280, 720)
+	t.eq(nx, 46, "same edge")
+	t.ok(ny + 28 + 6 <= 380 or ny - 28 - 6 >= 520, "off the tile")
+	-- already clear: unchanged
+	local cx, cy = G.clearAlongEdge(46, 200, 56, tile, 1280, 720)
+	t.eq(cx, 46); t.eq(cy, 200)
+	-- bottom edge: slides sideways off a tip pill
+	local pill = { { x = 420, y = 600, w = 440, h = 60 } }
+	local bx, by = G.clearAlongEdge(640, 660, 56, pill, 1280, 720)
+	t.eq(by, 660); t.ok(bx + 34 <= 420 or bx - 34 >= 860)
+	local _ = x; local _2 = y
+end)
+
 t.test("welcome card is quick", function()
 	t.ok(Model.welcomeAutoClose <= 4)
 	t.ok(Model.cardDelay < 1.5)

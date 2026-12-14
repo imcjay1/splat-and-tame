@@ -264,7 +264,8 @@ local function buildOverlay(featureId: string, b: Bound)
 	local scale = math.max(Ui.scale(), 0.01)
 	local h = if size.Y > 0 then size.Y / scale else 56
 	local withLabel = b.opts.compact ~= true and h >= 76
-	local iconSize = math.clamp(math.floor(h * 0.34), 18, 24)
+	-- a tile gets the brand book's 24 to 28 px padlock; a small button or tab (compact) the 18 to 24 px one
+	local iconSize = if b.opts.compact == true then math.clamp(math.floor(h * 0.34), 18, 24) else Ui.padlockSize(h)
 	local icon = Ui.icon("lock", iconSize, Theme7.colours.white, overlay)
 	icon.Name = "Padlock"
 	icon.AnchorPoint = Vector2.new(1, 0)

@@ -1009,6 +1009,15 @@ function Hud.setPlateSpot(spot: { x: number, y: number, scale: number }?)
 	end
 end
 
+-- Phones: a panel whose header carries its own plate (Skills shows skill points) takes the coin plate off screen
+-- while it is open. Safe to call every tick; the plate comes back the moment this is cleared.
+function Hud.setPlateHidden(hidden: boolean)
+	local blk = els.coinsBlock
+	if blk and blk.group.Visible == hidden then
+		blk.group.Visible = not hidden
+	end
+end
+
 function Hud.setCoinsOnly(reason: string, on: boolean)
 	coinsOnly[reason] = if on then true else nil
 	applyCoinsOnly()

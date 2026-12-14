@@ -106,13 +106,16 @@ local function buildAllDone(content: Instance, api: any, view: any, order: numbe
 	return card
 end
 
--- A tab that is not open yet: a grey lock tile and the requirement, nothing to tap.
-local function buildLocked(content: Instance, feature: string, title: string)
-	local card = Kit.card(content, 120, "well", 1)
-	local _, tile = Ui.surface({ Name = "Lock", Position = UDim2.new(0.5, -28, 0, 10), Size = UDim2.fromOffset(56, 52), fill = "grey", radius = T7.radius.button, elevation = 1, ZIndex = 5 }, card)
-	Ui.lockTile(tile, "quests")
-	Kit.fit(card, title, Kit.type("heading"), P.ink, Enum.TextXAlignment.Center, UDim2.new(1, -24, 0, 26), UDim2.fromOffset(12, 68)).ZIndex = 6
-	Kit.fit(card, Locks.text(feature), Kit.type("body"), P.inkSoft, Enum.TextXAlignment.Center, UDim2.new(1, -24, 0, 22), UDim2.fromOffset(12, 94)).ZIndex = 6
+-- A tab that is not open yet (QA ui7 round 2, N22: it was one small card in an empty panel, wearing the scroll
+-- icon). The locked state fills the body: a large grey tile with the TAB'S OWN icon (rush, weekly) and its corner
+-- padlock, the tab's name, and what opens it. Nothing to tap. Sizes are QuestModel.lockedRects.
+local function buildLocked(content: Instance, api: any, feature: string, title: string, icon: string)
+	local r = QuestModel.lockedRects(api.contentW, api.contentH or 240)
+	local card = Kit.card(content, r.h, "well", 1)
+	local _, tile = Ui.surface({ Name = "Lock", Position = UDim2.fromOffset(r.tile.x, r.tile.y), Size = UDim2.fromOffset(r.tile.w, r.tile.h - T7.edge.button), fill = "grey", radius = T7.radius.card, elevation = 2, edge = T7.edge.button, ZIndex = 5 }, card)
+	Ui.lockTile(tile, icon)
+	Kit.fit(card, title, Kit.type("title"), P.ink, Enum.TextXAlignment.Center, UDim2.fromOffset(r.title.w, r.title.h), UDim2.fromOffset(r.title.x, r.title.y)).ZIndex = 6
+	Kit.fit(card, Locks.text(feature), Kit.type("bodyL"), P.inkSoft, Enum.TextXAlignment.Center, UDim2.fromOffset(r.text.w, r.text.h), UDim2.fromOffset(r.text.x, r.text.y)).ZIndex = 6
 end
 
 -- Rush and Weekly quests are played from the Goals panel (Retention); once open this tab sends the player there.
@@ -127,8 +130,7 @@ local function buildElsewhere(content: Instance, api: any, title: string, tabInd
 		if mod then
 			local ok, Goals = pcall(require, mod)
 			if ok and type(Goals) == "table" and Goals.open then
-				api.close()
-				Goals.open(tabIndex)
+				Goals.open(tabIndex) -- Goals is a panel in this same shell now: the window stays and its content swaps
 			end
 		end
 	end, { variant = "blue", width = math.min(240, api.contentW - 24), height = math.max(api.minTouch, 44), AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 68), size = Kit.type("button"), ZIndex = 7 })
@@ -157,7 +159,7 @@ return {
 		local label = (Copy.ui7.questTabs :: any)[tab.id]
 		if tab.id ~= "today" then
 			if tab.locked and tab.feature then
-				buildLocked(content, tab.feature, label)
+				buildLocked(content, api, tab.feature, label, if tab.id == "rush" then "rush" else "weekly")
 			else
 				buildElsewhere(content, api, label, 2)
 			end

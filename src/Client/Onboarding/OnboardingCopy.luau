@@ -56,6 +56,20 @@ Copy.unlockCards = {
 	MakeGold = { title = "Make Gold", body = "A Shiny pet with 2 stars can become Gold." },
 	Rebirth = { title = "Rebirth unlocked", body = "Start your coins again for double income and a permanent perk." },
 } :: { [string]: { title: string, body: string } }
+-- The one line every other feature says in a gate's unlock beat (UI pass 7, QA ui7b N5). These features open at a
+-- gate (or have their own onboarding card), so they never get a separate unlock card: only this beat.
+Copy.featureLines = {
+	StandFireRate = { title = "Fire Rate stand", body = "Spend coins at the stand to paint faster." },
+	StandPaint = { title = "Paint Power", body = "Every hit paints more, so tough creatures fall faster." },
+	OfflineEarnings = { title = "Away earnings", body = "Your pen keeps earning for 2 hours after you leave." },
+	Quests = { title = "Quests", body = "Finish quests for coins and XP. New ones every day." },
+	Index = { title = "Index", body = "Every species you find is recorded here." },
+	StatTree = { title = "Skill tree", body = "Every level gives a skill point to spend on your style." },
+	Pets = { title = "Pets", body = "Equip a creature. It follows you, boosts you and helps you paint." },
+	StandRange = { title = "Range stand", body = "Spend coins to reach creatures further away." },
+	PetUpgrade = { title = "Pet upgrades", body = "Spend coins to turn your pet's XP into levels." },
+	StandPen = { title = "Pen Space", body = "A bigger pen holds more creatures and earns more coins." },
+} :: { [string]: { title: string, body: string } }
 Copy.unlockButton = "Got it"
 Copy.showMe = "Show me"
 

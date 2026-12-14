@@ -259,6 +259,28 @@ function PanelModels.rewardChips(w: number, n: number, form: string?): ({ { x: n
 	return out, if n > 0 then rows * ch + (rows - 1) * gap else 0
 end
 
+-- Daily's streak card (QA ui7 round 2, N19: about a third of the panel stood empty under a thin line of text).
+-- Given the body height, what the button takes and the height the row of seven actually used, the card takes the
+-- room that is left, between 64 and 120 px. `tiers` are Retention.streak.tiers ({ days }), ascending. Returns the
+-- card height, the tier in force, the next tier, and progress toward the next (1 at the top tier).
+function PanelModels.dailyStreak(streak: number, tiers: { any }): (any?, any?, number)
+	local cur, nxt = nil, nil
+	for _, t in tiers do
+		if streak >= t.days then
+			cur = t
+		elseif not nxt then
+			nxt = t
+		end
+	end
+	local from = if cur then cur.days else 0
+	local ratio = if nxt then math.clamp((streak - from) / math.max(1, nxt.days - from), 0, 1) else 1
+	return cur, nxt, ratio
+end
+
+function PanelModels.dailyStreakCardH(bodyH: number, rowH: number, buttonH: number, gap: number): number
+	return math.floor(math.clamp(bodyH - rowH - buttonH - gap * 3 - 28, 64, 120))
+end
+
 -- Welcome back is a compact card with no scroll (QA ui7 M9): its rows are budgeted to the body height `h`. The
 -- amount, the chips and Collect always show; the "kept earning" line shows when there is room for it; the pen
 -- scene takes what is left and is dropped when that is under 56 px. `gap` is the list gap, `pad` the list's own

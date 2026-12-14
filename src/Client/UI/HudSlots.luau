@@ -106,7 +106,7 @@ local function applyBadge(e: Entry, n: number?)
 	if v == 0 then
 		e.badge.show(false)
 	else
-		e.badge.set(if v > 1 then v else nil)
+		e.badge.set(v) -- always the count, a lone 1 included (QA ui7 round 2, N21 m2: Daily and Goals wore empty dots)
 	end
 end
 
