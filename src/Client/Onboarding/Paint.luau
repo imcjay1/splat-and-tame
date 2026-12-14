@@ -131,28 +131,55 @@ end
 
 -- The voxel arrow (HUD pointer, world guide, edge arrow): a gold arrow with an ink outline sitting on its darker gold
 -- edge, so it reads as a little toy block. Points down in its own frame; rotate the returned holder to aim it.
+-- The 2D gold voxel arrow (HUD pointer, edge arrow), pointing down. Owner, 15 Dec: the old one read as "a square and a
+-- rectangle" (a diamond under a bar). The head is now a true triangle: the lower half of a square turned 45 degrees,
+-- cut by a CanvasGroup (which clips rotated content), with its ink line along the top edge, under the shaft.
 function Paint.arrow(parent: Instance, size: number, zindex: number?): Frame
 	local z = zindex or 4
 	local gold = T.ramp("gold")
 	local holder = make("Frame", { Name = "Arrow", BackgroundTransparency = 1, Size = UDim2.fromOffset(size, size), Active = false, ZIndex = z }, parent) :: Frame
-	local function piece(name: string, x: number, y: number, w: number, h: number, rot: number, hex: number, dy: number, zz: number)
+	local stroke = T.outline.normal
+	local edgeDy = math.max(2, math.floor(size * 0.07))
+	local headTop = 0.46 -- the triangle's flat top, as a share of the size
+	local half = 0.42 -- half the triangle's width (and its height: a right-angled point)
+	local function head(name: string, hex: number, dy: number, zz: number, outlined: boolean)
+		-- a clip that shows only what lies below the head's top line
+		local clip = make("CanvasGroup", {
+			Name = name, BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, headTop, dy),
+			Size = UDim2.new(half * 2, stroke * 2, half, stroke + 2), Active = false, ZIndex = zz,
+		}, holder)
+		-- the square's centre sits on the clip's top edge, so its lower half is the triangle
+		local side = half * math.sqrt(2) / (half * 2) -- the square's side as a share of the clip width
+		local sq = make("Frame", {
+			Name = "Square", BackgroundColor3 = Paint.rgb(hex), BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0.5, 0, 0, 0), Size = UDim2.fromScale(side, side * 2), Rotation = 45, Active = false, ZIndex = zz,
+		}, clip)
+		make("UIAspectRatioConstraint", { AspectRatio = 1 }, sq)
+		Paint.corner(sq, math.max(2, math.floor(size * 0.05)))
+		if outlined then
+			Paint.stroke(sq, stroke)
+			make("UIGradient", { Color = ColorSequence.new(Paint.rgb(gold.top), Paint.rgb(gold.bottom)), Rotation = 90 }, sq)
+			-- the ink line along the flat top
+			make("Frame", { Name = "TopLine", BackgroundColor3 = Paint.rgb(T.colours.ink), BorderSizePixel = 0, Size = UDim2.new(1, 0, 0, stroke),
+				Position = UDim2.fromOffset(0, 0), Active = false, ZIndex = zz + 1 }, clip)
+		end
+		return clip
+	end
+	local function shaft(name: string, hex: number, dy: number, zz: number): Frame
 		local f = make("Frame", {
-			Name = name, BackgroundColor3 = Paint.rgb(hex), BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.new(x, 0, y, dy), Size = UDim2.fromScale(w, h), Rotation = rot, Active = false, ZIndex = zz,
+			Name = name, BackgroundColor3 = Paint.rgb(hex), BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0),
+			Position = UDim2.new(0.5, 0, 0.06, dy), Size = UDim2.fromScale(0.3, headTop - 0.06 + 0.04), Active = false, ZIndex = zz,
 		}, holder)
 		Paint.corner(f, math.max(2, math.floor(size * 0.06)))
 		return f
 	end
-	local edgeDy = math.max(2, math.floor(size * 0.07))
-	-- the edge copy (darker, a few px lower), then the face with the ink outline
-	piece("ShaftEdge", 0.5, 0.36, 0.3, 0.46, 0, gold.edge, edgeDy, z)
-	piece("HeadEdge", 0.5, 0.62, 0.48, 0.48, 45, gold.edge, edgeDy, z)
-	local shaft = piece("Shaft", 0.5, 0.36, 0.3, 0.46, 0, gold.base, 0, z + 1)
-	local head = piece("Head", 0.5, 0.62, 0.48, 0.48, 45, gold.base, 0, z + 1)
-	Paint.stroke(shaft, T.outline.normal)
-	Paint.stroke(head, T.outline.normal)
-	make("UIGradient", { Color = ColorSequence.new(Paint.rgb(gold.top), Paint.rgb(gold.bottom)), Rotation = 90 }, shaft)
-	make("UIGradient", { Color = ColorSequence.new(Paint.rgb(gold.top), Paint.rgb(gold.bottom)), Rotation = 45 }, head)
+	-- the edge copies (darker, a few px lower), then the faces with the ink outline; the shaft sits over the head's top
+	shaft("ShaftEdge", gold.edge, edgeDy, z)
+	head("HeadEdge", gold.edge, edgeDy, z, false)
+	head("Head", gold.base, 0, z + 1, true)
+	local sh = shaft("Shaft", gold.base, 0, z + 3)
+	Paint.stroke(sh, stroke)
+	make("UIGradient", { Color = ColorSequence.new(Paint.rgb(gold.top), Paint.rgb(gold.bottom)), Rotation = 90 }, sh)
 	return holder
 end
 

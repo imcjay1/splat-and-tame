@@ -1,5 +1,5 @@
 --!strict
--- The hand-off between the intro and the rest of the client (Roblox runtime).
+-- The hand-off between the join cover (Intro.client) and the rest of the client (Roblox runtime).
 --   player attribute "SplatIntroState": nil (no intro) -> "active" -> "revealing" -> "done"
 --   IntroSignal.ready: BindableEvent signal, fires once when the reveal starts (the world is about to show)
 --   IntroSignal.waitDone(timeout): yields until the reveal starts, never longer than `timeout`; returns at once if the
@@ -25,7 +25,7 @@ function IntroSignal.isReleased(): boolean
 	return s == "revealing" or s == "done"
 end
 
--- Intro only.
+-- Intro.client only.
 function IntroSignal.set(state: string)
 	player:SetAttribute(IntroSignal.ATTR, state)
 	if state == "revealing" then

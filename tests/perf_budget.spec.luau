@@ -138,8 +138,6 @@ local REGISTRY: { [string]: { n: number, why: string } } = {
 	["Blaster/SkyTakeover.luau"] = { n = 1, why = "transient: rare reveal sky" },
 	["Blaster/Stickers.luau"] = { n = 1, why = "paint stickers fade" },
 	["Fx/FxKit.luau"] = { n = 1, why = "transient: one-shot FX driver" },
-	["Intro/IntroRun.luau"] = { n = 1, why = "transient: intro" },
-	["Intro/KaizenIntro.luau"] = { n = 2, why = "transient: studio intro" },
 	["Movement/MovementController.luau"] = { n = 1, why = "sprint and auto-run input" },
 	["Onboarding/GuidePath.luau"] = { n = 1, why = "onboarding route line" },
 	["Pen/PenController.luau"] = { n = 1, why = "pen life, 8 full-rate creatures, 10 Hz for the rest, 120-stud gate" },
@@ -160,6 +158,7 @@ local REGISTRY: { [string]: { n: number, why: string } } = {
 	["UI/PetsUi/DetailCard.luau"] = { n = 1, why = "transient: pet detail card spin" },
 	["UI/Stands.luau"] = { n = 2, why = "stand focus at 6.7 Hz, affordability at 4 Hz (writes only on change)" },
 	["UI/Toasts.luau"] = { n = 1, why = "toast queue" },
+	["UI/WorldArrow.luau"] = { n = 1, why = "every 3D guide arrow (bob, turn, distance size) in one loop; GuidePath, Guide and Stands no longer bob their own" },
 	["World/BounceClient.luau"] = { n = 1, why = "transient: a bounce-pad launch" },
 	["World/GliderClient.luau"] = { n = 1, why = "transient: gliding" },
 }
