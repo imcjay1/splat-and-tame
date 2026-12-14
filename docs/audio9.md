@@ -38,7 +38,7 @@ Four SoundGroups under SoundService: `SplatMusic` (Music), `SplatSfx` (SFX), `Sp
 - Levels (new, PlayerData settings, additive, no version bump per the pass 9 rule): `settings.volMusic`, `volSfx`, `volUi`, `volAmbient`, 0 to 1 in quarters, default 1. Saved with the `SetVolume` remote.
 - Settings panel: four full-width tiles under the switch tiles (Music volume, Effects volume, Menu sounds, World sounds), each with a 44 pt "-" button, a four-block meter (lit blocks, unlit outlines) and a 44 pt "+" button. Narrow tiles (portrait phone) drop the icon tile. Layout: `src/Client/Audio/VolumeRows.luau`, walked by `tests/audio9_volume_rows.spec.luau` at every screen size. No first-time card: they are settings rows.
 
-## Key list (76)
+## Key list (77)
 
 | key | group | asset id | asset | creator | used for |
 | --- | --- | --- | --- | --- | --- |
@@ -54,6 +54,7 @@ Four SoundGroups under SoundService: `SplatMusic` (Music), `SplatSfx` (SFX), `Sp
 | flockTick | UI | 15675059323 | Roblox_UI_Bright_Click | Roblox | golden flock countdown |
 | upgradeBuy | UI | 9040476898 | Early Bird - Hit1 | APMOfficial | upgrades, stat nodes |
 | levelUpFanfare | SFX | 9039637427 | Full of Wonder (sting a), 6 s | APMOfficial | **new**: the player's level-up celebration (ducks 4 s) |
+| reward | SFX | (none) | falls back to goalDone | | **new**: a redeemed code (BoostRows already called `reward`, which was silent) |
 | goalDone | SFX | 9045808250 | High Five Happy (sting) | APMOfficial | goals, claims |
 | coinBurst | SFX | 9113704271 | Candy Machine Coin Drops 7 | ProSoundEffects | coin rewards |
 | jingleNote | SFX | 9119802009 | Synth Chime Single Synth Tone 3 | ProSoundEffects | **new**: tame jingle notes |

@@ -14,6 +14,7 @@ local Motion = require(script.Parent.Parent.Motion)
 local Ui: any = require(script.Parent.Parent.UiKit)
 local Invite = require(script.Parent.Parent.Invite)
 local InviteModel = require(script.Parent.Parent.InviteModel)
+local BoostRows = require(script.Parent.BoostRows)
 
 local T = Theme7
 local P = Copy.ui7panels :: any
@@ -100,8 +101,9 @@ return {
 		local textW = api.contentW - 54 - btnW - 24
 		Blocks7.text(invCard, { text = Copy.panels.inviteTitle, token = "heading", form = api.form, colour = INK, align = Enum.TextXAlignment.Left,
 			Size = UDim2.fromOffset(textW, 26), Position = UDim2.fromOffset(58, 10), ZIndex = 5, fit = true })
-		Blocks7.text(invCard, { text = Copy.render(Copy.panels.inviteBody, { minutes = InviteModel.minutes(api.config.Economy.inviteDoubleSeconds) }), token = "label",
-			form = api.form, colour = INK_SOFT, align = Enum.TextXAlignment.Left, yAlign = Enum.TextYAlignment.Top, wrap = true,
+		-- pass 9: the Friends Together line rides on the invite body (BoostRows.inviteLine); fit shrinks it into the card
+		Blocks7.text(invCard, { text = Copy.render(Copy.panels.inviteBody, { minutes = InviteModel.minutes(api.config.Economy.inviteDoubleSeconds) }) .. " " .. BoostRows.inviteLine(api), token = "label",
+			form = api.form, colour = INK_SOFT, align = Enum.TextXAlignment.Left, yAlign = Enum.TextYAlignment.Top, wrap = true, fit = true,
 			Size = UDim2.fromOffset(textW, 40), Position = UDim2.fromOffset(58, 38), ZIndex = 5 })
 		local invBtn = Kit.action(invCard, api, Copy.panels.inviteTitle, true, function()
 			if not Invite.prompt(Copy.panels.inviteMessage) then
@@ -109,6 +111,9 @@ return {
 			end
 		end, { variant = "green", width = btnW, height = api.minTouch, size = Kit.type("label"), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, 0) }) -- the screen's primary; gold is money (N14). No breathe: its glow leaked past the button (polish 8, Settings 3)
 		invBtn.ZIndex = 8
+
+		-- pass 9 (docs/retention9.md R4, R8): the codes box and the Kaizen Games group card (Panels/BoostRows)
+		BoostRows.render(content, api, items)
 
 		-- Pass 9 (accessibility): UI size. One card with a three-way control; Small, Normal and Large scale the whole
 		-- type scale and every touch target together (Layout.setUiSize, applied by UI.client when the setting

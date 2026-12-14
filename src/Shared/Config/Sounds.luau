@@ -79,6 +79,8 @@ Sounds.keys = {
 	goalDone = { id = "rbxassetid://9045808250", group = "SFX", volume = 0.8, trim = 0.9, maxActive = 1 },
 	flockTick = { id = "rbxassetid://15675059323", group = "UI", volume = 0.5, pitchVar = 0.03, maxActive = 2 },
 	penIncomeTick = { id = "rbxassetid://15675059323", group = "UI", volume = 0.25, pitchVar = 0.03, volVar = 0.1, maxActive = 2 },
+	-- pass 9: a generic "you got something" (a redeemed code, BoostRows); plays goalDone's sting until it has its own
+	reward = { id = "", group = "SFX", volume = 0.7, maxActive = 1, cooldown = 0.3, fallback = "goalDone" },
 	-- pass 9: the player's level-up celebration (Notify's staged LevelUp); ducks the music for its length
 	levelUpFanfare = { id = "rbxassetid://9039637427", group = "SFX", volume = 0.85, trim = 0.85, maxActive = 1, cooldown = 1, duck = 4, fallback = "goalDone" },
 

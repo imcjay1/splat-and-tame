@@ -27,7 +27,8 @@ local STAGE3_ORDER = 3
 -- SetSetting keys (anything else is ignored). alwaysSprint and autoRun: 14 Dec movement, PlayerData v4.
 -- uiSmall and uiLarge: pass 9 devices, additive settings (the "UI size" option: both off is Normal, never both on).
 local SETTINGS: { [string]: boolean } = { lowEffects = true, music = true, sfx = true, skipCinematics = true, reducedMotion = true, alwaysSprint = true, autoRun = true, uiSmall = true, uiLarge = true }
-local BOOST_FIELD: { [string]: string } = { Luck = "luckUntil", DoubleCoins = "doubleCoinsUntil", Invite = "inviteUntil" }
+-- Comeback (pass 9 welcome-back boost) is the same x2 as Invite and never stacks past it (Engine.multipliers).
+local BOOST_FIELD: { [string]: string } = { Luck = "luckUntil", DoubleCoins = "doubleCoinsUntil", Invite = "inviteUntil", Comeback = "comebackUntil" }
 local LEGENDARY_RANK = 5
 -- Config.Unlocks feature that opens each walk-up stand.
 local STAND_FEATURE: { [string]: string } = { FireRate = "StandFireRate", PaintStrength = "StandPaint", BlasterRange = "StandRange", PenSpace = "StandPen" }
@@ -54,6 +55,8 @@ function Engine.newSession(data: Dict, userId: number): Dict
 		currentStage = nil,
 		-- pass 4, transient: the stat tree's summed stats (StatTreeService hands them over; empty = no tree yet).
 		treeStats = {},
+		-- pass 9, transient: standing bonuses other services hand over (DataService.setBonusSource), name -> { coins, luck }
+		bonusSources = {},
 	}
 end
 
@@ -239,9 +242,31 @@ function Engine.create(deps: Deps)
 		return L.IndexSets.stepBonus(Retention.indexSets, s.data.indexRewards)
 	end
 
+	-- Pass 9: the summed standing bonuses from other services (Friends Together, the group perk), as fractions.
+	function E.sourceBonus(s: Dict): (number, number)
+		local coins, luck = 0, 0
+		for _, b in s.bonusSources or {} do
+			coins += b.coins
+			luck += b.luck
+		end
+		return coins, luck
+	end
+
+	-- Sets (or with 0, 0 removes) one named standing bonus. Bad numbers read as 0.
+	function E.setBonusSource(s: Dict, name: string, coins: number, luck: number)
+		local function clean(v: number): number
+			return if type(v) == "number" and v == v and v > 0 and v < 10 then v else 0
+		end
+		local c, l = clean(coins), clean(luck)
+		s.bonusSources = s.bonusSources or {}
+		s.bonusSources[name] = if c == 0 and l == 0 then nil else { coins = c, luck = l }
+		touch(s, "boosts") -- income and the client's boost chip follow
+	end
+
 	function E.coinBonus(s: Dict, now: number): number
 		local tier = E.streakTier(s, now)
-		return tree(s, "Coins") + (if tier then tier.coins else 0) + E.setBonus(s).coins
+		local sources = E.sourceBonus(s)
+		return tree(s, "Coins") + (if tier then tier.coins else 0) + E.setBonus(s).coins + sources
 	end
 
 	function E.multipliers(s: Dict, now: number): Dict
@@ -250,7 +275,8 @@ function Engine.create(deps: Deps)
 			-- Rebirth multiplier x the Income perk (Economy.rebirth.perks).
 			rebirth = L.Costs.rebirthMultiplier(Config.Economy, d.rebirths) * (1 + perkBonus(s, "Income")),
 			doubleCoins = s.passes.DoubleCoins == true,
-			invite = d.boosts.inviteUntil > now,
+			-- pass 9: the welcome-back boost is the same x2 and never stacks past it
+			invite = d.boosts.inviteUntil > now or (d.boosts.comebackUntil or 0) > now,
 			indexBoost = L.IndexSets.totalBoost(d.indexRewards, Config.Economy.indexSetBoost),
 			petCoins = s.petBuffs.Coins,
 			islandBonus = islandBonuses(s),
@@ -273,7 +299,8 @@ function Engine.create(deps: Deps)
 			paintStorm = ctx.paintStorm == true,
 			-- The Luck rebirth perk multiplies like any other source (the global cap still applies).
 			-- Pass 4: the tree's Luck and the Shiny set bonus add together, then multiply in.
-			extra = (extra or 1) * (1 + perkBonus(s, "Luck")) * (1 + tree(s, "Luck") + E.setBonus(s).luck),
+			-- Pass 9: friends in the server and the group perk multiply in as one (1 + sum) factor.
+			extra = (extra or 1) * (1 + perkBonus(s, "Luck")) * (1 + tree(s, "Luck") + E.setBonus(s).luck) * (1 + select(2, E.sourceBonus(s))),
 			pet = s.petBuffs.Luck,
 		}, Config.Economy)
 	end

@@ -49,6 +49,9 @@ local PlayerData = {}
 -- v3 (pass 4, 13 Dec): pet levels and stars on pen entries, copies, player level and XP, the stat tree, streak
 -- grace, milestones, rush and weekly quests, onboarding, unlock baseline, pods. Nothing is removed.
 -- v4 (14 Dec movement): settings.alwaysSprint and settings.autoRun (both off). Nothing is removed.
+-- Pass 9 retention boosts (14 Dec, docs/retention9.md R4, R6, R8) are additive with NO version bump: boosts.comebackUntil,
+-- bonuses { groupPodClaimed, favouriteAsked, friendsTipSeen, comebackAt } and codesRedeemed are filled by fillMissing on load and
+-- checked by normaliseBonuses.
 -- Pass 9 (14 Dec, long-term goals and social) is additive and has NO version bump: achievements { claimed, told },
 -- title (the equipped title id, "" for none), weekBoard (the weekly hub board's baseline) and stats.bestCombo are
 -- filled by fillMissing on load and checked by normaliseSocial. Every achievement is worked out from what was
@@ -115,7 +118,7 @@ export type Data = {
 
 	-- time-based
 	daily: { streak: number, lastClaimDay: number, best: number, graceDay: number }, -- lastClaimDay = floor(os.time()/86400) UTC; v3: best streak, UTC day the grace was last used (0 = never)
-	boosts: { luckUntil: number, doubleCoinsUntil: number, inviteUntil: number }, -- os.time()
+	boosts: { luckUntil: number, doubleCoinsUntil: number, inviteUntil: number, comebackUntil: number }, -- os.time(); comebackUntil: pass 9 welcome-back double coins
 	eggShop: { restockId: number, bought: { [string]: number } }, -- slot index (as string) -> bought count
 	offline: { pendingCoins: number, pendingSeconds: number },
 	lastOnlineAt: number, -- os.time() at last save while online; 0 = never
@@ -159,6 +162,10 @@ export type Data = {
 	unlockSeen: { [string]: boolean }, -- Config.Unlocks id -> the unlock moment was shown
 	unlockBaseline: { stage: number, level: number, tames: number }, -- features open at or below this were open before pass 4: no unlock moment
 	pods: { shiny: number, goldChance: number }, -- pending special pods (streak day 7, weekly chest)
+
+	-- pass 9 retention boosts (additive, filled by fillMissing on load; no version bump)
+	bonuses: { groupPodClaimed: boolean, favouriteAsked: boolean, friendsTipSeen: boolean, comebackAt: number }, -- group pod given once; the favourite prompt and the friends tip shown once; os.time() of the last welcome-back boost (0 = never)
+	codesRedeemed: { [string]: number }, -- Config.Codes code -> os.time() redeemed (never sent to the client)
 }
 
 -- Constants mirrored from Config (pure modules cannot require it); tests/design4_contract.spec.luau checks them.
@@ -217,7 +224,7 @@ function PlayerData.default(now: number): Data
 		index = {},
 		pity = { sinceLegendary = 0, sinceMythic = 0 },
 		daily = { streak = 0, lastClaimDay = 0, best = 0, graceDay = 0 },
-		boosts = { luckUntil = 0, doubleCoinsUntil = 0, inviteUntil = 0 },
+		boosts = { luckUntil = 0, doubleCoinsUntil = 0, inviteUntil = 0, comebackUntil = 0 },
 		eggShop = { restockId = 0, bought = {} },
 		offline = { pendingCoins = 0, pendingSeconds = 0 },
 		lastOnlineAt = 0,
@@ -254,6 +261,8 @@ function PlayerData.default(now: number): Data
 		unlockSeen = {},
 		unlockBaseline = { stage = 0, level = 0, tames = 0 },
 		pods = { shiny = 0, goldChance = 0 },
+		bonuses = { groupPodClaimed = false, favouriteAsked = false, friendsTipSeen = false, comebackAt = 0 },
+		codesRedeemed = {},
 	}
 end
 
@@ -617,6 +626,34 @@ local function normalise(data: any)
 	PlayerData.normaliseSocial(data)
 end
 
+-- Pass 9: a hand-edited or corrupt save must never crash the boosts readers: wrong types fall back to the defaults,
+-- codesRedeemed keeps only short string keys with number values.
+function PlayerData.normaliseBonuses(data: any)
+	local b = data.bonuses
+	if type(b) ~= "table" then
+		b = {}
+		data.bonuses = b
+	end
+	b.groupPodClaimed = b.groupPodClaimed == true
+	b.favouriteAsked = b.favouriteAsked == true
+	b.friendsTipSeen = b.friendsTipSeen == true
+	if type(b.comebackAt) ~= "number" or b.comebackAt ~= b.comebackAt then
+		b.comebackAt = 0
+	end
+	if type(data.boosts) == "table" and (type(data.boosts.comebackUntil) ~= "number" or data.boosts.comebackUntil ~= data.boosts.comebackUntil) then
+		data.boosts.comebackUntil = 0
+	end
+	local codes: { [string]: number } = {}
+	if type(data.codesRedeemed) == "table" then
+		for k, v in data.codesRedeemed do
+			if type(k) == "string" and #k <= 40 and type(v) == "number" then
+				codes[k] = v
+			end
+		end
+	end
+	data.codesRedeemed = codes
+end
+
 -- Accepts nil (new player), an older version or the current version. Returns a valid Data.
 -- Errors if the stored version is NEWER than this code (never downgrade-save; Data must not save it).
 function PlayerData.migrate(stored: any, now: number): Data
@@ -638,6 +675,7 @@ function PlayerData.migrate(stored: any, now: number): Data
 	end
 	fillMissing(data, PlayerData.default(now))
 	normalise(data)
+	PlayerData.normaliseBonuses(data)
 	return data :: Data
 end
 
@@ -674,7 +712,7 @@ export type ClientState = {
 	index: { [string]: IndexEntry },
 	pity: { sinceLegendary: number, sinceMythic: number },
 	daily: { streak: number, lastClaimDay: number, best: number, graceDay: number },
-	boosts: { luckUntil: number, doubleCoinsUntil: number, inviteUntil: number },
+	boosts: { luckUntil: number, doubleCoinsUntil: number, inviteUntil: number, comebackUntil: number },
 	offline: { pendingCoins: number, pendingSeconds: number },
 	stats: { tames: number, mythics: number, secrets: number, playSeconds: number, bestCombo: number }, -- pass 9: the last two, for achievement bars
 	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean, uiSmall: boolean, uiLarge: boolean, volMusic: number, volSfx: number, volUi: number, volAmbient: number },
@@ -701,6 +739,7 @@ export type ClientState = {
 	unlockBaseline: { stage: number, level: number, tames: number },
 	pods: { shiny: number, goldChance: number },
 	lastOnlineAt: number, -- for the "while you were away" line
+	bonuses: { groupPodClaimed: boolean, favouriteAsked: boolean, friendsTipSeen: boolean, comebackAt: number }, -- pass 9 (codesRedeemed stays on the server)
 }
 
 export type PetBuffs = { Paint: number, Coins: number, Luck: number, Speed: number, Reach: number }
@@ -770,6 +809,7 @@ function PlayerData.toClientState(
 		unlockBaseline = table.clone(d.unlockBaseline),
 		pods = table.clone(d.pods),
 		lastOnlineAt = d.lastOnlineAt,
+		bonuses = table.clone(d.bonuses or { groupPodClaimed = false, favouriteAsked = false, friendsTipSeen = false, comebackAt = 0 }),
 	}
 end
 

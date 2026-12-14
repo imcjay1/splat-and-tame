@@ -92,6 +92,17 @@ Analytics.Custom = {
 	-- Pass 9 audio
 	VolumeChanged = { value = "level", fields = { "group" }, clientReported = true,
 		notes = "Pass 9. A Settings volume step: value = the new level (0, 0.25 .. 1), group = Music | SFX | UI | Ambient. Shows which sounds players turn down." },
+	-- pass 9 retention boosts (docs/retention9.md R2, R4, R6, R8)
+	FriendsBonusActive = { value = "friends", fields = {}, clientReported = false,
+		notes = "Pass 9. Logged when a player's friends-in-server count changes to a non-zero value (at most once a minute per player). value = friends counted (capped at Config.Boosts.friends.maxFriends)." },
+	GroupJoined = { value = "podGranted", fields = { "source" }, clientReported = false,
+		notes = "Pass 9. First time the server sees the player in the Kaizen Games group. value = 1 when the one-time pod was granted; source = join | check." },
+	FavouritePrompted = { value = "accepted", fields = {}, clientReported = false,
+		notes = "Pass 9. The one favourite prompt was shown (logged by the server from the BoostSeen remote, key Favourite). value = 1 when the player favourited." },
+	ComebackGranted = { value = "daysAway", fields = {}, clientReported = false,
+		notes = "Pass 9. The welcome-back boost was granted. value = whole days away." },
+	CodeRedeemed = { value = "gateFraction", fields = { "code", "kind" }, clientReported = false,
+		notes = "Pass 9. A code was redeemed. value = the Coins gateFraction (0 for other kinds); kind = Coins | LuckBoost | Egg." },
 	-- Pass 9 (long-term goals and social)
 	AchievementDone = { value = "minutesPlayed", fields = { "achievementId", "tier" }, clientReported = false },
 	AchievementClaimed = { value = "coins", fields = { "achievementId", "tier" }, clientReported = false },
