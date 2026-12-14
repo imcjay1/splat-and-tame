@@ -1,0 +1,168 @@
+{
+  "name": "H_Banner_B",
+  "kitId": "H_Banner_B",
+  "def": "tools/voxel/defs/hub/H_Banner.py",
+  "variant": "B",
+  "group": "hub",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 236,
+  "tags": [
+    "hub",
+    "decor",
+    "banner"
+  ],
+  "solid": false,
+  "island": "hub",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    10,
+    30,
+    4
+  ],
+  "span": 30,
+  "footprintStuds": [
+    5.0,
+    15.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    15.0,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 120,
+  "budget": 300,
+  "overBudget": false,
+  "voxelCount": 338,
+  "roles": [
+    "accent",
+    "accent2",
+    "cloth2",
+    "stone",
+    "trim",
+    "wood",
+    "wood.dark"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_Banner_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 120,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        15.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        7.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        7.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        15.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        -1.5,
+        8.5,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        9.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.5,
+        8.5,
+        -0.5
+      ],
+      "s": [
+        2.0,
+        9.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -2.0,
+        13.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        2.0,
+        13.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "e6e4e5996159f675",
+  "glbHash": "0ef2e5064d95927e",
+  "textureHash": {
+    "hub": "265c386cf4b05bf2"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/H_Banner_B.glb",
+    "texture:hub": "assets/kit/textures/H_Banner_B__hub.png",
+    "preview:hub": "assets/kit/previews/H_Banner_B__hub.png"
+  },
+  "timings": {
+    "build": 0.139,
+    "mesh": 0.023,
+    "bake": 0.047,
+    "render": 0.521
+  }
+}

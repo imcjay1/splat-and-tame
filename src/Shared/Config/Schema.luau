@@ -42,6 +42,7 @@ export type Config = {
 	Onboarding: any?,
 	Rebalance: any?,
 	Movement: any?, -- 14 Dec movement (absent in configs built before it)
+	PlotDecor: any?, -- pass 9 hub plot decoration tiers (absent in configs built before it)
 	Sessions: any?, -- pass 9 session retention (absent in configs built before it)
 	Boosts: any?, -- pass 9 retention boosts (absent in configs built before it)
 	Codes: { any }?, -- pass 9 codes (validated with Boosts)
@@ -421,6 +422,35 @@ function Schema.validatePass4(c: Config, err: (string, ...any) -> ())
 			end
 		end
 		lastGate = g
+	end
+end
+
+-- PlotDecor (pass 9): tiers 1..n, both thresholds whole, non-decreasing, Pen Space levels within the upgrade's range.
+function Schema.validatePlotDecor(d: any, penMax: number?, err: (string, ...any) -> ())
+	if type(d) ~= "table" or type(d.penLevel) ~= "table" or type(d.rebirths) ~= "table" then
+		err("PlotDecor: needs penLevel and rebirths lists")
+		return
+	end
+	if #d.penLevel == 0 or #d.penLevel ~= #d.rebirths then
+		err("PlotDecor: penLevel and rebirths need the same number of tiers (at least 1)")
+	end
+	for _, key in { "penLevel", "rebirths" } do
+		local prev = 0
+		for i, v in d[key] do
+			if type(v) ~= "number" or v ~= math.floor(v) or v < 1 then
+				err("PlotDecor.%s[%d]: needs a whole number >= 1", key, i)
+			elseif v < prev then
+				err("PlotDecor.%s: must not decrease (tier %d)", key, i)
+			else
+				prev = v
+			end
+			if key == "penLevel" and penMax and type(v) == "number" and v > penMax then
+				err("PlotDecor.penLevel[%d]: %s is above Pen Space's max level %s", i, tostring(v), tostring(penMax))
+			end
+		end
+	end
+	if type(d.incomeRefreshSeconds) ~= "number" or d.incomeRefreshSeconds < 0.5 or d.incomeRefreshSeconds > 30 then
+		err("PlotDecor.incomeRefreshSeconds: 0.5 to 30")
 	end
 end
 
@@ -1697,6 +1727,15 @@ function Schema.validate(c: Config): { string }
 	end
 
 	-- Movement (absent in configs built before it)
+	if c.PlotDecor ~= nil then
+		local penMax: number? = nil
+		for _, u in c.Upgrades or {} do
+			if u.id == "PenSpace" then
+				penMax = u.maxLevel
+			end
+		end
+		Schema.validatePlotDecor(c.PlotDecor, penMax, err)
+	end
 	if c.Movement ~= nil then
 		Schema.validateMovement(c.Movement, if c.Pets and c.Pets.caps then c.Pets.caps.Speed else nil, err)
 	end

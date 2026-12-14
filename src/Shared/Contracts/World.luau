@@ -101,6 +101,19 @@ World.Tags = {
 	-- the "Open nest" prompt on the local player's own one.
 	PaintNest = "PaintNest",
 	FollowerPet = "FollowerPet", -- client-side pet follower Models (never replicated): VFX and attack lunges find them by this tag
+	-- pass 9 hub (world/hub9): reserved spots, invisible Parts built from hub.json markers
+	LeaderboardMount = "LeaderboardMount", -- Hub Part (12 x 10 x 0.4, the board's face plane) in an H_BoardMount frame; attributes MountId ("South1".."South3"), FaceYaw (0 = the board faces -Z); the three also carry tag Leaderboard and Board = TopIncome, TotalTames, Rebirths (Social/HubBoards draws them)
+	PlotNestSpot = "PlotNestSpot", -- Plot Part on top of the P_NestPedestal_A beside the spawn pad (10 studs); also tagged PaintNest (above); attributes PlotIndex, FaceYaw
+	GroupBoard = "GroupBoard", -- Hub Model (H_GroupBoard_A + an invisible Prompt part): the Kaizen Games group board; the client (World/GroupBoard) adds its ProximityPrompt (PromptKind "GroupBoard")
+	PlotShowcaseSpot = "PlotShowcaseSpot", -- Plot Part on the ground beside the pen's near gate: the R10 showcase plinth; attributes PlotIndex, FaceYaw
+}
+
+-- Attributes on each Workspace.Plots.PlotN Model (pass 9; the server's World.PlotDecor sets them, clients read them)
+World.PlotAttributes = {
+	OwnerUserId = "PlotOwnerUserId", -- integer, 0 when the plot is free
+	OwnerName = "PlotOwnerName", -- string DisplayName, "" when free
+	Income = "PlotIncome", -- number coins per second of the owner's pen (refreshed every Config.PlotDecor.incomeRefreshSeconds)
+	DecorTier = "PlotDecorTier", -- integer 0..#Config.PlotDecor.penLevel: decoration pieces with Role decor<n> show when n <= tier
 }
 
 -- Attributes on live creature Models (server sets, client reads; never trusted from the client)

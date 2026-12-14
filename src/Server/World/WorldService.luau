@@ -12,6 +12,7 @@ local Movement = require(script.Parent.Movement)
 local Summit = require(script.Parent.Summit)
 local WorldLookup = require(script.Parent.WorldLookup)
 local BoardService = require(script.Parent.BoardService)
+local PlotDecor = require(script.Parent.PlotDecor)
 
 local WorldService = {}
 
@@ -53,6 +54,7 @@ function WorldService.start()
 	safeStart("WalkSpeed", WalkSpeed.start)
 	safeStart("Summit", Summit.start)
 	safeStart("Boards", BoardService.start)
+	safeStart("PlotDecor", PlotDecor.start) -- pass 9: pen sign attributes and plot decoration tiers
 end
 
 return WorldService

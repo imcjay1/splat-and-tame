@@ -5,7 +5,8 @@
  "generator": "tools/voxel/compose/islands/hub.py",
  "notes": [
   "Plaza: fountain (Golden Flock ring), four island portals (Meadow and Candy on the north side, Crystal west, Storm east), egg shop with four egg stands on the west, the Highest-stage leaderboard on the east.",
-  "Plots: spawn pad at the front, P_PenFence_A_Lite pen behind it (gate gap toward the spawn), four O_UpgradeStand_<n>_Lite pieces in two columns either side of the spawn pad (boards facing inward), gift chest and rebirth shrine beside the pen, Index board beside the pen, border posts.",
+  "Plots (hub9): spawn pad at the back, the two-gate P_PenFence_Duo_A pen ahead of it (walk through your creatures), four O_UpgradeStand_<n>_Lite pieces either side of the pad, gift chest and the reserved Paint Nest and showcase spots within 13 studs of the pad, rebirth shrine and Index board behind the pad, decoration tiers (role decor1..3, src/Server/World/PlotDecor). front = the view from the pad.",
+  "Hub9: path network (bridge lane, north promenade behind plots 1 to 3, a spur out of every pen's far gate), H_WayPost signposts at the junctions (role waypost:<upper>:<lower>, words drawn by src/Client/World/HubSigns), three reserved leaderboard mounts on the south terrace (markers tagged LeaderboardMount), Kaizen banners, lanterns, flower beds, a pond.",
   "The Puff Bridge (bridges4: two B_BridgeGrand_32 spans between B_BridgeGrand_End heads, 20 studs walkable, 16-stud gate mouths, one flat deck slab) leaves the north edge between Plot2 and Plot3 (x = +48) and lands on Meadow_01's south rim.",
   "Dressing (hub2): stone paths from every spawn pad to the plaza (corner plots turn along the gap beside the side plot), hedges, planters and trees in the gaps between plots, a planter ring round the fountain, benches, island-colour banners at each portal, two lamps at the Puff Bridge lane, market stalls by the egg shop, H24 rim cliffs with a low parapet, and mini-islets and clouds beyond the south, east and west edges (shell).",
   "Pieces are art (solid false); collisionSlabs hold the floor, the bridge deck and one box per prop.",
@@ -123,61 +124,6 @@
    "solid": false,
    "class": "ground",
    "note": "plaza dais, top +6"
-  },
-  {
-   "kit": "T_Path_Straight_B",
-   "p": [
-    48.0,
-    0.0,
-    -72.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "path"
-  },
-  {
-   "kit": "T_Path_Straight_B",
-   "p": [
-    48.0,
-    0.0,
-    -88.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "path"
-  },
-  {
-   "kit": "T_Path_Straight_B",
-   "p": [
-    48.0,
-    0.0,
-    -104.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "path"
-  },
-  {
-   "kit": "T_Path_Straight_B",
-   "p": [
-    48.0,
-    0.0,
-    -120.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "path"
-  },
-  {
-   "kit": "T_Path_Straight_B",
-   "p": [
-    48.0,
-    0.0,
-    -136.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "path"
   },
   {
    "kit": "H_HeroFountain_A",
@@ -463,7 +409,7 @@
    "p": [
     -96.0,
     0.0,
-    -76.0
+    -74.0
    ],
    "yaw": 0,
    "solid": false,
@@ -473,167 +419,290 @@
   },
   {
    "kit": "O_UpgradeStand_1_Lite",
-   "p": [
-    -122.0,
-    0.0,
-    -88.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot1",
-   "role": "stand1",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "O_UpgradeStand_2_Lite",
-   "p": [
-    -122.0,
-    0.0,
-    -72.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot1",
-   "role": "stand2",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "O_UpgradeStand_3_Lite",
-   "p": [
-    -70.0,
-    0.0,
-    -88.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot1",
-   "role": "stand3",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "O_UpgradeStand_4_Lite",
-   "p": [
-    -70.0,
-    0.0,
-    -72.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot1",
-   "role": "stand4",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "P_GiftChest_A",
-   "p": [
-    -118.0,
-    0.0,
-    -120.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot1",
-   "role": "dailyGift"
-  },
-  {
-   "kit": "P_RebirthShrine_A",
-   "p": [
-    -74.0,
-    0.0,
-    -106.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot1",
-   "role": "rebirth"
-  },
-  {
-   "kit": "P_IndexBoard_A",
    "p": [
     -120.0,
     0.0,
-    -108.0
+    -90.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "M",
    "plot": "Plot1",
-   "role": "index"
-  },
-  {
-   "kit": "P_PenFence_A_Lite",
-   "p": [
-    -96.0,
-    0.0,
-    -108.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot1",
-   "role": "penFence",
+   "role": "stand1",
    "palette": "Meadow"
   },
   {
-   "kit": "T_Path_Straight_B",
+   "kit": "O_UpgradeStand_2_Lite",
    "p": [
-    -96.0,
+    -120.0,
     0.0,
-    -60.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "path",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "T_Path_Corner_B",
-   "p": [
-    -96.0,
-    0.0,
-    -44.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "path",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "T_Path_Straight_B",
-   "p": [
-    -80.0,
-    0.0,
-    -44.0
+    -74.0
    ],
    "yaw": 90,
    "solid": false,
-   "class": "path",
+   "class": "M",
+   "plot": "Plot1",
+   "role": "stand2",
    "palette": "Meadow"
   },
   {
-   "kit": "N_Tree_Puff_S_A",
+   "kit": "O_UpgradeStand_3_Lite",
    "p": [
     -72.0,
     0.0,
-    -120.0
+    -90.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot1",
+   "role": "stand3",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_4_Lite",
+   "p": [
+    -72.0,
+    0.0,
+    -74.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot1",
+   "role": "stand4",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "P_GiftChest_A",
+   "p": [
+    -106.0,
+    0.0,
+    -74.0
    ],
    "yaw": 90,
    "solid": false,
-   "class": "L",
-   "plot": "Plot1"
+   "class": "M",
+   "plot": "Plot1",
+   "role": "dailyGift"
+  },
+  {
+   "kit": "P_RebirthShrine_A",
+   "p": [
+    -84.0,
+    0.0,
+    -66.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot1",
+   "role": "rebirth"
+  },
+  {
+   "kit": "P_IndexBoard_A",
+   "p": [
+    -108.0,
+    0.0,
+    -66.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot1",
+   "role": "index"
+  },
+  {
+   "kit": "P_PenFence_Duo_A",
+   "p": [
+    -96.0,
+    0.0,
+    -100.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot1",
+   "role": "penFence"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    -96.0,
+    0.0,
+    -120.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "H_FlowerBed_A",
+   "p": [
+    -117.0,
+    0.0,
+    -122.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot1",
+   "role": null
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    -112.0,
+    0.0,
+    -83.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot1",
+   "role": "decor1"
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    -80.0,
+    0.0,
+    -83.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot1",
+   "role": "decor1"
+  },
+  {
+   "kit": "N_Flower_Tulip_A",
+   "p": [
+    -117.0,
+    0.0,
+    -111.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot1",
+   "role": "decor1",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Flower_Tulip_A",
+   "p": [
+    -75.0,
+    0.0,
+    -111.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot1",
+   "role": "decor1",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "H_Banner_A",
+   "p": [
+    -103.0,
+    0.0,
+    -117.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot1",
+   "role": "decor2"
+  },
+  {
+   "kit": "H_Banner_B",
+   "p": [
+    -89.0,
+    0.0,
+    -117.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot1",
+   "role": "decor2"
+  },
+  {
+   "kit": "N_Flower_Daisy_A",
+   "p": [
+    -125.0,
+    0.0,
+    -102.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot1",
+   "role": "decor2",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Flower_Daisy_A",
+   "p": [
+    -67.0,
+    0.0,
+    -102.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot1",
+   "role": "decor2",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "P_PlotTrophy_A",
+   "p": [
+    -108.0,
+    0.0,
+    -123.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot1",
+   "role": "decor3"
+  },
+  {
+   "kit": "H_FlowerBed_B",
+   "p": [
+    -75.0,
+    0.0,
+    -122.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot1",
+   "role": "decor3"
+  },
+  {
+   "kit": "P_NestPedestal_A",
+   "p": [
+    -86.0,
+    0.0,
+    -74.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot1",
+   "role": "nest"
   },
   {
    "kit": "P_SpawnPad_A",
    "p": [
     0.0,
     0.0,
-    -76.0
+    -74.0
    ],
    "yaw": 0,
    "solid": false,
@@ -643,119 +712,300 @@
   },
   {
    "kit": "O_UpgradeStand_1_Lite",
-   "p": [
-    -26.0,
-    0.0,
-    -88.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot2",
-   "role": "stand1",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "O_UpgradeStand_2_Lite",
-   "p": [
-    -26.0,
-    0.0,
-    -72.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot2",
-   "role": "stand2",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "O_UpgradeStand_3_Lite",
-   "p": [
-    26.0,
-    0.0,
-    -88.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot2",
-   "role": "stand3",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "O_UpgradeStand_4_Lite",
-   "p": [
-    26.0,
-    0.0,
-    -72.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot2",
-   "role": "stand4",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "P_GiftChest_A",
-   "p": [
-    -22.0,
-    0.0,
-    -120.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot2",
-   "role": "dailyGift"
-  },
-  {
-   "kit": "P_RebirthShrine_A",
-   "p": [
-    22.0,
-    0.0,
-    -106.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot2",
-   "role": "rebirth"
-  },
-  {
-   "kit": "P_IndexBoard_A",
    "p": [
     -24.0,
     0.0,
-    -108.0
+    -90.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "M",
    "plot": "Plot2",
-   "role": "index"
+   "role": "stand1",
+   "palette": "Meadow"
   },
   {
-   "kit": "P_PenFence_A_Lite",
+   "kit": "O_UpgradeStand_2_Lite",
    "p": [
+    -24.0,
     0.0,
-    0.0,
-    -108.0
+    -74.0
    ],
-   "yaw": 180,
+   "yaw": 90,
    "solid": false,
    "class": "M",
    "plot": "Plot2",
-   "role": "penFence",
+   "role": "stand2",
    "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_3_Lite",
+   "p": [
+    24.0,
+    0.0,
+    -90.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot2",
+   "role": "stand3",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_4_Lite",
+   "p": [
+    24.0,
+    0.0,
+    -74.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot2",
+   "role": "stand4",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "P_GiftChest_A",
+   "p": [
+    -10.0,
+    0.0,
+    -74.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot2",
+   "role": "dailyGift"
+  },
+  {
+   "kit": "P_RebirthShrine_A",
+   "p": [
+    12.0,
+    -0.05,
+    -66.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot2",
+   "role": "rebirth",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "P_IndexBoard_A",
+   "p": [
+    -12.0,
+    -0.05,
+    -66.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot2",
+   "role": "index",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "P_PenFence_Duo_A",
+   "p": [
+    0.0,
+    0.0,
+    -100.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot2",
+   "role": "penFence"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    0.0,
+    0.0,
+    -120.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "H_FlowerBed_A",
+   "p": [
+    -21.0,
+    0.0,
+    -122.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot2",
+   "role": null
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    -16.0,
+    0.0,
+    -83.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot2",
+   "role": "decor1"
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    16.0,
+    0.0,
+    -83.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot2",
+   "role": "decor1"
+  },
+  {
+   "kit": "N_Flower_Tulip_A",
+   "p": [
+    -21.0,
+    0.0,
+    -111.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot2",
+   "role": "decor1",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Flower_Tulip_A",
+   "p": [
+    21.0,
+    0.0,
+    -111.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot2",
+   "role": "decor1",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "H_Banner_A",
+   "p": [
+    -7.0,
+    0.0,
+    -117.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot2",
+   "role": "decor2"
+  },
+  {
+   "kit": "H_Banner_B",
+   "p": [
+    7.0,
+    0.0,
+    -117.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot2",
+   "role": "decor2"
+  },
+  {
+   "kit": "N_Flower_Daisy_A",
+   "p": [
+    -29.0,
+    0.0,
+    -102.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot2",
+   "role": "decor2",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Flower_Daisy_A",
+   "p": [
+    29.0,
+    0.0,
+    -102.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot2",
+   "role": "decor2",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "P_PlotTrophy_A",
+   "p": [
+    -12.0,
+    0.0,
+    -123.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot2",
+   "role": "decor3"
+  },
+  {
+   "kit": "H_FlowerBed_B",
+   "p": [
+    21.0,
+    0.0,
+    -122.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot2",
+   "role": "decor3"
+  },
+  {
+   "kit": "P_NestPedestal_A",
+   "p": [
+    10.0,
+    0.0,
+    -74.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot2",
+   "role": "nest"
   },
   {
    "kit": "P_SpawnPad_A",
    "p": [
     96.0,
     0.0,
-    -76.0
+    -74.0
    ],
    "yaw": 0,
    "solid": false,
@@ -766,9 +1016,9 @@
   {
    "kit": "O_UpgradeStand_1_Lite",
    "p": [
-    70.0,
+    72.0,
     0.0,
-    -88.0
+    -90.0
    ],
    "yaw": 90,
    "solid": false,
@@ -780,9 +1030,9 @@
   {
    "kit": "O_UpgradeStand_2_Lite",
    "p": [
-    70.0,
+    72.0,
     0.0,
-    -72.0
+    -74.0
    ],
    "yaw": 90,
    "solid": false,
@@ -794,9 +1044,9 @@
   {
    "kit": "O_UpgradeStand_3_Lite",
    "p": [
-    122.0,
+    120.0,
     0.0,
-    -88.0
+    -90.0
    ],
    "yaw": 270,
    "solid": false,
@@ -808,9 +1058,9 @@
   {
    "kit": "O_UpgradeStand_4_Lite",
    "p": [
-    122.0,
+    120.0,
     0.0,
-    -72.0
+    -74.0
    ],
    "yaw": 270,
    "solid": false,
@@ -822,11 +1072,11 @@
   {
    "kit": "P_GiftChest_A",
    "p": [
-    74.0,
+    86.0,
     0.0,
-    -120.0
+    -74.0
    ],
-   "yaw": 180,
+   "yaw": 90,
    "solid": false,
    "class": "M",
    "plot": "Plot3",
@@ -835,11 +1085,11 @@
   {
    "kit": "P_RebirthShrine_A",
    "p": [
-    118.0,
+    108.0,
     0.0,
-    -106.0
+    -66.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
    "class": "M",
    "plot": "Plot3",
@@ -848,36 +1098,35 @@
   {
    "kit": "P_IndexBoard_A",
    "p": [
-    72.0,
+    84.0,
     0.0,
-    -108.0
+    -66.0
    ],
-   "yaw": 90,
+   "yaw": 0,
    "solid": false,
    "class": "M",
    "plot": "Plot3",
    "role": "index"
   },
   {
-   "kit": "P_PenFence_A_Lite",
+   "kit": "P_PenFence_Duo_A",
    "p": [
     96.0,
     0.0,
-    -108.0
+    -100.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
    "class": "M",
    "plot": "Plot3",
-   "role": "penFence",
-   "palette": "Meadow"
+   "role": "penFence"
   },
   {
    "kit": "T_Path_Straight_B",
    "p": [
     96.0,
     0.0,
-    -60.0
+    -120.0
    ],
    "yaw": 0,
    "solid": false,
@@ -885,45 +1134,169 @@
    "palette": "Meadow"
   },
   {
-   "kit": "T_Path_Corner_B",
+   "kit": "H_FlowerBed_A",
    "p": [
-    96.0,
+    75.0,
     0.0,
-    -44.0
+    -122.0
    ],
-   "yaw": 90,
+   "yaw": 0,
    "solid": false,
-   "class": "path",
-   "palette": "Meadow"
+   "class": "S",
+   "plot": "Plot3",
+   "role": null
   },
   {
-   "kit": "T_Path_Straight_B",
+   "kit": "H_Lantern_A",
    "p": [
     80.0,
     0.0,
-    -44.0
+    -83.0
    ],
-   "yaw": 90,
+   "yaw": 0,
    "solid": false,
-   "class": "path",
+   "class": "S",
+   "plot": "Plot3",
+   "role": "decor1"
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    112.0,
+    0.0,
+    -83.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot3",
+   "role": "decor1"
+  },
+  {
+   "kit": "N_Flower_Tulip_A",
+   "p": [
+    75.0,
+    0.0,
+    -111.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot3",
+   "role": "decor1",
    "palette": "Meadow"
   },
   {
-   "kit": "N_Tree_Puff_S_A",
+   "kit": "N_Flower_Tulip_A",
    "p": [
-    120.0,
+    117.0,
     0.0,
-    -120.0
+    -111.0
    ],
-   "yaw": 270,
+   "yaw": 90,
    "solid": false,
-   "class": "L",
-   "plot": "Plot3"
+   "class": "S",
+   "plot": "Plot3",
+   "role": "decor1",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "H_Banner_A",
+   "p": [
+    89.0,
+    0.0,
+    -117.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot3",
+   "role": "decor2"
+  },
+  {
+   "kit": "H_Banner_B",
+   "p": [
+    103.0,
+    0.0,
+    -117.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot3",
+   "role": "decor2"
+  },
+  {
+   "kit": "N_Flower_Daisy_A",
+   "p": [
+    67.0,
+    0.0,
+    -102.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot3",
+   "role": "decor2",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Flower_Daisy_A",
+   "p": [
+    125.0,
+    0.0,
+    -102.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot3",
+   "role": "decor2",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "P_PlotTrophy_A",
+   "p": [
+    84.0,
+    0.0,
+    -123.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot3",
+   "role": "decor3"
+  },
+  {
+   "kit": "H_FlowerBed_B",
+   "p": [
+    117.0,
+    0.0,
+    -122.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot3",
+   "role": "decor3"
+  },
+  {
+   "kit": "P_NestPedestal_A",
+   "p": [
+    106.0,
+    0.0,
+    -74.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot3",
+   "role": "nest"
   },
   {
    "kit": "P_SpawnPad_A",
    "p": [
-    76.0,
+    118.0,
     0.0,
     0.0
    ],
@@ -936,89 +1309,7 @@
   {
    "kit": "O_UpgradeStand_1_Lite",
    "p": [
-    72.0,
-    0.0,
-    26.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot4",
-   "role": "stand1",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "O_UpgradeStand_2_Lite",
-   "p": [
-    88.0,
-    0.0,
-    26.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot4",
-   "role": "stand2",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "O_UpgradeStand_3_Lite",
-   "p": [
-    72.0,
-    0.0,
-    -26.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot4",
-   "role": "stand3",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "O_UpgradeStand_4_Lite",
-   "p": [
-    88.0,
-    0.0,
-    -26.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot4",
-   "role": "stand4",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "P_GiftChest_A",
-   "p": [
-    120.0,
-    0.0,
-    22.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot4",
-   "role": "dailyGift"
-  },
-  {
-   "kit": "P_RebirthShrine_A",
-   "p": [
-    106.0,
-    0.0,
-    -22.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot4",
-   "role": "rebirth"
-  },
-  {
-   "kit": "P_IndexBoard_A",
-   "p": [
-    108.0,
+    102.0,
     0.0,
     24.0
    ],
@@ -1026,12 +1317,94 @@
    "solid": false,
    "class": "M",
    "plot": "Plot4",
+   "role": "stand1",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_2_Lite",
+   "p": [
+    118.0,
+    0.0,
+    24.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot4",
+   "role": "stand2",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_3_Lite",
+   "p": [
+    102.0,
+    0.0,
+    -24.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot4",
+   "role": "stand3",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_4_Lite",
+   "p": [
+    118.0,
+    0.0,
+    -24.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot4",
+   "role": "stand4",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "P_GiftChest_A",
+   "p": [
+    118.0,
+    0.0,
+    10.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot4",
+   "role": "dailyGift"
+  },
+  {
+   "kit": "P_RebirthShrine_A",
+   "p": [
+    126.0,
+    0.0,
+    -12.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot4",
+   "role": "rebirth"
+  },
+  {
+   "kit": "P_IndexBoard_A",
+   "p": [
+    126.0,
+    0.0,
+    12.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot4",
    "role": "index"
   },
   {
-   "kit": "P_PenFence_A_Lite",
+   "kit": "P_PenFence_Duo_A",
    "p": [
-    108.0,
+    92.0,
     0.0,
     0.0
    ],
@@ -1039,137 +1412,307 @@
    "solid": false,
    "class": "M",
    "plot": "Plot4",
-   "role": "penFence",
-   "palette": "Meadow"
+   "role": "penFence"
   },
   {
-   "kit": "P_SpawnPad_A",
-   "p": [
-    96.0,
-    0.0,
-    76.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot5",
-   "role": "spawn"
-  },
-  {
-   "kit": "O_UpgradeStand_1_Lite",
-   "p": [
-    70.0,
-    0.0,
-    72.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot5",
-   "role": "stand1",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "O_UpgradeStand_2_Lite",
-   "p": [
-    70.0,
-    0.0,
-    88.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot5",
-   "role": "stand2",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "O_UpgradeStand_3_Lite",
-   "p": [
-    122.0,
-    0.0,
-    72.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot5",
-   "role": "stand3",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "O_UpgradeStand_4_Lite",
-   "p": [
-    122.0,
-    0.0,
-    88.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot5",
-   "role": "stand4",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "P_GiftChest_A",
-   "p": [
-    74.0,
-    0.0,
-    120.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot5",
-   "role": "dailyGift"
-  },
-  {
-   "kit": "P_RebirthShrine_A",
-   "p": [
-    118.0,
-    0.0,
-    106.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot5",
-   "role": "rebirth"
-  },
-  {
-   "kit": "P_IndexBoard_A",
+   "kit": "T_Path_Straight_B",
    "p": [
     72.0,
     0.0,
-    108.0
+    0.0
    ],
    "yaw": 90,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "H_FlowerBed_A",
+   "p": [
+    70.0,
+    0.0,
+    21.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot4",
+   "role": null
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    109.0,
+    0.0,
+    16.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot4",
+   "role": "decor1"
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    109.0,
+    0.0,
+    -16.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot4",
+   "role": "decor1"
+  },
+  {
+   "kit": "N_Flower_Tulip_A",
+   "p": [
+    81.0,
+    0.0,
+    21.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot4",
+   "role": "decor1",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Flower_Tulip_A",
+   "p": [
+    81.0,
+    0.0,
+    -21.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot4",
+   "role": "decor1",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "H_Banner_A",
+   "p": [
+    75.0,
+    0.0,
+    7.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot4",
+   "role": "decor2"
+  },
+  {
+   "kit": "H_Banner_B",
+   "p": [
+    75.0,
+    0.0,
+    -7.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot4",
+   "role": "decor2"
+  },
+  {
+   "kit": "N_Flower_Daisy_A",
+   "p": [
+    90.0,
+    0.0,
+    29.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot4",
+   "role": "decor2",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Flower_Daisy_A",
+   "p": [
+    90.0,
+    0.0,
+    -29.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot4",
+   "role": "decor2",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "P_PlotTrophy_A",
+   "p": [
+    69.0,
+    0.0,
+    12.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot4",
+   "role": "decor3"
+  },
+  {
+   "kit": "H_FlowerBed_B",
+   "p": [
+    70.0,
+    0.0,
+    -21.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot4",
+   "role": "decor3"
+  },
+  {
+   "kit": "P_NestPedestal_A",
+   "p": [
+    118.0,
+    0.0,
+    -10.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot4",
+   "role": "nest"
+  },
+  {
+   "kit": "P_SpawnPad_A",
+   "p": [
+    96.0,
+    0.0,
+    118.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot5",
+   "role": "spawn"
+  },
+  {
+   "kit": "O_UpgradeStand_1_Lite",
+   "p": [
+    72.0,
+    0.0,
+    102.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot5",
+   "role": "stand1",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_2_Lite",
+   "p": [
+    72.0,
+    0.0,
+    118.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot5",
+   "role": "stand2",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_3_Lite",
+   "p": [
+    120.0,
+    0.0,
+    102.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot5",
+   "role": "stand3",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_4_Lite",
+   "p": [
+    120.0,
+    0.0,
+    118.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot5",
+   "role": "stand4",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "P_GiftChest_A",
+   "p": [
+    86.0,
+    0.0,
+    118.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot5",
+   "role": "dailyGift"
+  },
+  {
+   "kit": "P_RebirthShrine_A",
+   "p": [
+    108.0,
+    0.0,
+    126.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot5",
+   "role": "rebirth"
+  },
+  {
+   "kit": "P_IndexBoard_A",
+   "p": [
+    84.0,
+    0.0,
+    126.0
+   ],
+   "yaw": 0,
    "solid": false,
    "class": "M",
    "plot": "Plot5",
    "role": "index"
   },
   {
-   "kit": "P_PenFence_A_Lite",
+   "kit": "P_PenFence_Duo_A",
    "p": [
     96.0,
     0.0,
-    108.0
+    92.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "M",
    "plot": "Plot5",
-   "role": "penFence",
-   "palette": "Meadow"
+   "role": "penFence"
   },
   {
    "kit": "T_Path_Straight_B",
    "p": [
     96.0,
     0.0,
-    60.0
+    72.0
    ],
    "yaw": 0,
    "solid": false,
@@ -1177,47 +1720,171 @@
    "palette": "Meadow"
   },
   {
-   "kit": "T_Path_Corner_B",
+   "kit": "H_FlowerBed_A",
    "p": [
-    96.0,
+    75.0,
     0.0,
-    44.0
+    70.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "solid": false,
-   "class": "path",
-   "palette": "Meadow"
+   "class": "S",
+   "plot": "Plot5",
+   "role": null
   },
   {
-   "kit": "T_Path_Straight_B",
+   "kit": "H_Lantern_A",
    "p": [
     80.0,
     0.0,
-    44.0
+    109.0
    ],
-   "yaw": 90,
+   "yaw": 0,
    "solid": false,
-   "class": "path",
+   "class": "S",
+   "plot": "Plot5",
+   "role": "decor1"
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    112.0,
+    0.0,
+    109.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot5",
+   "role": "decor1"
+  },
+  {
+   "kit": "N_Flower_Tulip_A",
+   "p": [
+    75.0,
+    0.0,
+    81.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot5",
+   "role": "decor1",
    "palette": "Meadow"
   },
   {
-   "kit": "N_Tree_Puff_S_A",
+   "kit": "N_Flower_Tulip_A",
    "p": [
-    120.0,
+    117.0,
     0.0,
-    120.0
+    81.0
    ],
    "yaw": 90,
    "solid": false,
-   "class": "L",
-   "plot": "Plot5"
+   "class": "S",
+   "plot": "Plot5",
+   "role": "decor1",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "H_Banner_A",
+   "p": [
+    89.0,
+    0.0,
+    75.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot5",
+   "role": "decor2"
+  },
+  {
+   "kit": "H_Banner_B",
+   "p": [
+    103.0,
+    0.0,
+    75.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot5",
+   "role": "decor2"
+  },
+  {
+   "kit": "N_Flower_Daisy_A",
+   "p": [
+    67.0,
+    0.0,
+    90.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot5",
+   "role": "decor2",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Flower_Daisy_A",
+   "p": [
+    125.0,
+    0.0,
+    90.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot5",
+   "role": "decor2",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "P_PlotTrophy_A",
+   "p": [
+    84.0,
+    0.0,
+    69.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot5",
+   "role": "decor3"
+  },
+  {
+   "kit": "H_FlowerBed_B",
+   "p": [
+    117.0,
+    0.0,
+    70.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot5",
+   "role": "decor3"
+  },
+  {
+   "kit": "P_NestPedestal_A",
+   "p": [
+    106.0,
+    0.0,
+    118.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot5",
+   "role": "nest"
   },
   {
    "kit": "P_SpawnPad_A",
    "p": [
     0.0,
     0.0,
-    76.0
+    118.0
    ],
    "yaw": 0,
    "solid": false,
@@ -1228,9 +1895,9 @@
   {
    "kit": "O_UpgradeStand_1_Lite",
    "p": [
-    -26.0,
+    -24.0,
     0.0,
-    72.0
+    102.0
    ],
    "yaw": 90,
    "solid": false,
@@ -1242,9 +1909,9 @@
   {
    "kit": "O_UpgradeStand_2_Lite",
    "p": [
-    -26.0,
+    -24.0,
     0.0,
-    88.0
+    118.0
    ],
    "yaw": 90,
    "solid": false,
@@ -1256,9 +1923,9 @@
   {
    "kit": "O_UpgradeStand_3_Lite",
    "p": [
-    26.0,
+    24.0,
     0.0,
-    72.0
+    102.0
    ],
    "yaw": 270,
    "solid": false,
@@ -1270,9 +1937,9 @@
   {
    "kit": "O_UpgradeStand_4_Lite",
    "p": [
-    26.0,
+    24.0,
     0.0,
-    88.0
+    118.0
    ],
    "yaw": 270,
    "solid": false,
@@ -1284,11 +1951,11 @@
   {
    "kit": "P_GiftChest_A",
    "p": [
-    -22.0,
+    -10.0,
     0.0,
-    120.0
+    118.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "solid": false,
    "class": "M",
    "plot": "Plot6",
@@ -1297,9 +1964,9 @@
   {
    "kit": "P_RebirthShrine_A",
    "p": [
-    22.0,
+    12.0,
     0.0,
-    106.0
+    126.0
    ],
    "yaw": 0,
    "solid": false,
@@ -1310,36 +1977,207 @@
   {
    "kit": "P_IndexBoard_A",
    "p": [
-    -24.0,
+    -12.0,
     0.0,
-    108.0
+    126.0
    ],
-   "yaw": 90,
+   "yaw": 0,
    "solid": false,
    "class": "M",
    "plot": "Plot6",
    "role": "index"
   },
   {
-   "kit": "P_PenFence_A_Lite",
+   "kit": "P_PenFence_Duo_A",
    "p": [
     0.0,
     0.0,
-    108.0
+    92.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "M",
    "plot": "Plot6",
-   "role": "penFence",
+   "role": "penFence"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    0.0,
+    0.0,
+    72.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "path",
    "palette": "Meadow"
+  },
+  {
+   "kit": "H_FlowerBed_A",
+   "p": [
+    -21.0,
+    0.0,
+    70.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot6",
+   "role": null
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    -16.0,
+    0.0,
+    109.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot6",
+   "role": "decor1"
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    16.0,
+    0.0,
+    109.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot6",
+   "role": "decor1"
+  },
+  {
+   "kit": "N_Flower_Tulip_A",
+   "p": [
+    -21.0,
+    0.0,
+    81.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot6",
+   "role": "decor1",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Flower_Tulip_A",
+   "p": [
+    21.0,
+    0.0,
+    81.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot6",
+   "role": "decor1",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "H_Banner_A",
+   "p": [
+    -7.0,
+    0.0,
+    75.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot6",
+   "role": "decor2"
+  },
+  {
+   "kit": "H_Banner_B",
+   "p": [
+    7.0,
+    0.0,
+    75.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot6",
+   "role": "decor2"
+  },
+  {
+   "kit": "N_Flower_Daisy_A",
+   "p": [
+    -29.0,
+    0.0,
+    90.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot6",
+   "role": "decor2",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Flower_Daisy_A",
+   "p": [
+    29.0,
+    0.0,
+    90.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot6",
+   "role": "decor2",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "P_PlotTrophy_A",
+   "p": [
+    -12.0,
+    0.0,
+    69.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot6",
+   "role": "decor3"
+  },
+  {
+   "kit": "H_FlowerBed_B",
+   "p": [
+    21.0,
+    0.0,
+    70.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot6",
+   "role": "decor3"
+  },
+  {
+   "kit": "P_NestPedestal_A",
+   "p": [
+    10.0,
+    0.0,
+    118.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot6",
+   "role": "nest"
   },
   {
    "kit": "P_SpawnPad_A",
    "p": [
     -96.0,
     0.0,
-    76.0
+    118.0
    ],
    "yaw": 0,
    "solid": false,
@@ -1350,9 +2188,9 @@
   {
    "kit": "O_UpgradeStand_1_Lite",
    "p": [
-    -122.0,
+    -120.0,
     0.0,
-    72.0
+    102.0
    ],
    "yaw": 90,
    "solid": false,
@@ -1364,9 +2202,9 @@
   {
    "kit": "O_UpgradeStand_2_Lite",
    "p": [
-    -122.0,
+    -120.0,
     0.0,
-    88.0
+    118.0
    ],
    "yaw": 90,
    "solid": false,
@@ -1378,9 +2216,9 @@
   {
    "kit": "O_UpgradeStand_3_Lite",
    "p": [
-    -70.0,
+    -72.0,
     0.0,
-    72.0
+    102.0
    ],
    "yaw": 270,
    "solid": false,
@@ -1392,14 +2230,307 @@
   {
    "kit": "O_UpgradeStand_4_Lite",
    "p": [
-    -70.0,
+    -72.0,
     0.0,
-    88.0
+    118.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "M",
    "plot": "Plot7",
+   "role": "stand4",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "P_GiftChest_A",
+   "p": [
+    -106.0,
+    0.0,
+    118.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot7",
+   "role": "dailyGift"
+  },
+  {
+   "kit": "P_RebirthShrine_A",
+   "p": [
+    -84.0,
+    0.0,
+    126.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot7",
+   "role": "rebirth"
+  },
+  {
+   "kit": "P_IndexBoard_A",
+   "p": [
+    -108.0,
+    0.0,
+    126.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot7",
+   "role": "index"
+  },
+  {
+   "kit": "P_PenFence_Duo_A",
+   "p": [
+    -96.0,
+    0.0,
+    92.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot7",
+   "role": "penFence"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    -96.0,
+    0.0,
+    72.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "H_FlowerBed_A",
+   "p": [
+    -117.0,
+    0.0,
+    70.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot7",
+   "role": null
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    -112.0,
+    0.0,
+    109.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot7",
+   "role": "decor1"
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    -80.0,
+    0.0,
+    109.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot7",
+   "role": "decor1"
+  },
+  {
+   "kit": "N_Flower_Tulip_A",
+   "p": [
+    -117.0,
+    0.0,
+    81.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot7",
+   "role": "decor1",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Flower_Tulip_A",
+   "p": [
+    -75.0,
+    0.0,
+    81.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot7",
+   "role": "decor1",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "H_Banner_A",
+   "p": [
+    -103.0,
+    0.0,
+    75.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot7",
+   "role": "decor2"
+  },
+  {
+   "kit": "H_Banner_B",
+   "p": [
+    -89.0,
+    0.0,
+    75.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot7",
+   "role": "decor2"
+  },
+  {
+   "kit": "N_Flower_Daisy_A",
+   "p": [
+    -125.0,
+    0.0,
+    90.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot7",
+   "role": "decor2",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Flower_Daisy_A",
+   "p": [
+    -67.0,
+    0.0,
+    90.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot7",
+   "role": "decor2",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "P_PlotTrophy_A",
+   "p": [
+    -108.0,
+    0.0,
+    69.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot7",
+   "role": "decor3"
+  },
+  {
+   "kit": "H_FlowerBed_B",
+   "p": [
+    -75.0,
+    0.0,
+    70.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot7",
+   "role": "decor3"
+  },
+  {
+   "kit": "P_NestPedestal_A",
+   "p": [
+    -86.0,
+    0.0,
+    118.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot7",
+   "role": "nest"
+  },
+  {
+   "kit": "P_SpawnPad_A",
+   "p": [
+    -118.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot8",
+   "role": "spawn"
+  },
+  {
+   "kit": "O_UpgradeStand_1_Lite",
+   "p": [
+    -102.0,
+    0.0,
+    -24.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot8",
+   "role": "stand1",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_2_Lite",
+   "p": [
+    -118.0,
+    0.0,
+    -24.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot8",
+   "role": "stand2",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_3_Lite",
+   "p": [
+    -102.0,
+    0.0,
+    24.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot8",
+   "role": "stand3",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_4_Lite",
+   "p": [
+    -118.0,
+    0.0,
+    24.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot8",
    "role": "stand4",
    "palette": "Meadow"
   },
@@ -1408,179 +2539,9 @@
    "p": [
     -118.0,
     0.0,
-    120.0
+    -10.0
    ],
    "yaw": 0,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot7",
-   "role": "dailyGift"
-  },
-  {
-   "kit": "P_RebirthShrine_A",
-   "p": [
-    -74.0,
-    0.0,
-    106.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot7",
-   "role": "rebirth"
-  },
-  {
-   "kit": "P_IndexBoard_A",
-   "p": [
-    -120.0,
-    0.0,
-    108.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot7",
-   "role": "index"
-  },
-  {
-   "kit": "P_PenFence_A_Lite",
-   "p": [
-    -96.0,
-    0.0,
-    108.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot7",
-   "role": "penFence",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "T_Path_Straight_B",
-   "p": [
-    -96.0,
-    0.0,
-    60.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "path",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "T_Path_Corner_B",
-   "p": [
-    -96.0,
-    0.0,
-    44.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "path",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "T_Path_Straight_B",
-   "p": [
-    -80.0,
-    0.0,
-    44.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "path",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "N_Tree_Puff_S_A",
-   "p": [
-    -72.0,
-    0.0,
-    120.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "L",
-   "plot": "Plot7"
-  },
-  {
-   "kit": "P_SpawnPad_A",
-   "p": [
-    -76.0,
-    0.0,
-    0.0
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot8",
-   "role": "spawn"
-  },
-  {
-   "kit": "O_UpgradeStand_1_Lite",
-   "p": [
-    -72.0,
-    0.0,
-    -26.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot8",
-   "role": "stand1",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "O_UpgradeStand_2_Lite",
-   "p": [
-    -88.0,
-    0.0,
-    -26.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot8",
-   "role": "stand2",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "O_UpgradeStand_3_Lite",
-   "p": [
-    -72.0,
-    0.0,
-    26.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot8",
-   "role": "stand3",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "O_UpgradeStand_4_Lite",
-   "p": [
-    -88.0,
-    0.0,
-    26.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "M",
-   "plot": "Plot8",
-   "role": "stand4",
-   "palette": "Meadow"
-  },
-  {
-   "kit": "P_GiftChest_A",
-   "p": [
-    -120.0,
-    0.0,
-    -22.0
-   ],
-   "yaw": 270,
    "solid": false,
    "class": "M",
    "plot": "Plot8",
@@ -1589,9 +2550,9 @@
   {
    "kit": "P_RebirthShrine_A",
    "p": [
-    -106.0,
+    -126.0,
     0.0,
-    22.0
+    12.0
    ],
    "yaw": 270,
    "solid": false,
@@ -1602,20 +2563,20 @@
   {
    "kit": "P_IndexBoard_A",
    "p": [
-    -108.0,
+    -126.0,
     0.0,
-    -24.0
+    -12.0
    ],
-   "yaw": 0,
+   "yaw": 270,
    "solid": false,
    "class": "M",
    "plot": "Plot8",
    "role": "index"
   },
   {
-   "kit": "P_PenFence_A_Lite",
+   "kit": "P_PenFence_Duo_A",
    "p": [
-    -108.0,
+    -92.0,
     0.0,
     0.0
    ],
@@ -1623,8 +2584,179 @@
    "solid": false,
    "class": "M",
    "plot": "Plot8",
-   "role": "penFence",
+   "role": "penFence"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    -72.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "path",
    "palette": "Meadow"
+  },
+  {
+   "kit": "H_FlowerBed_A",
+   "p": [
+    -70.0,
+    0.0,
+    -21.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot8",
+   "role": null
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    -109.0,
+    0.0,
+    -16.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot8",
+   "role": "decor1"
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    -109.0,
+    0.0,
+    16.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot8",
+   "role": "decor1"
+  },
+  {
+   "kit": "N_Flower_Tulip_A",
+   "p": [
+    -81.0,
+    0.0,
+    -21.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot8",
+   "role": "decor1",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Flower_Tulip_A",
+   "p": [
+    -81.0,
+    0.0,
+    21.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot8",
+   "role": "decor1",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "H_Banner_A",
+   "p": [
+    -75.0,
+    0.0,
+    -7.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot8",
+   "role": "decor2"
+  },
+  {
+   "kit": "H_Banner_B",
+   "p": [
+    -75.0,
+    0.0,
+    7.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot8",
+   "role": "decor2"
+  },
+  {
+   "kit": "N_Flower_Daisy_A",
+   "p": [
+    -90.0,
+    0.0,
+    -29.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot8",
+   "role": "decor2",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Flower_Daisy_A",
+   "p": [
+    -90.0,
+    0.0,
+    29.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot8",
+   "role": "decor2",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "P_PlotTrophy_A",
+   "p": [
+    -69.0,
+    0.0,
+    -12.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot8",
+   "role": "decor3"
+  },
+  {
+   "kit": "H_FlowerBed_B",
+   "p": [
+    -70.0,
+    0.0,
+    21.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot8",
+   "role": "decor3"
+  },
+  {
+   "kit": "P_NestPedestal_A",
+   "p": [
+    -118.0,
+    0.0,
+    10.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "S",
+   "plot": "Plot8",
+   "role": "nest"
   },
   {
    "kit": "B_BridgeGrand_End_A",
@@ -1985,6 +3117,892 @@
    "solid": false,
    "class": "L",
    "role": "fusionForge"
+  },
+  {
+   "kit": "H_GroupBoard_A",
+   "p": [
+    37.0,
+    3.0,
+    58.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "L",
+   "role": "groupBoard"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    48.0,
+    0.0,
+    -72.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    48.0,
+    0.0,
+    -88.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    48.0,
+    0.0,
+    -104.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    48.0,
+    0.0,
+    -120.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Cross_B",
+   "p": [
+    48.0,
+    0.0,
+    -136.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    -80.0,
+    0.0,
+    -136.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    -64.0,
+    0.0,
+    -136.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    -48.0,
+    0.0,
+    -136.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    -32.0,
+    0.0,
+    -136.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    -16.0,
+    0.0,
+    -136.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Tee_B",
+   "p": [
+    0.0,
+    0.0,
+    -136.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    16.0,
+    0.0,
+    -136.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    32.0,
+    0.0,
+    -136.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    64.0,
+    0.0,
+    -136.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    80.0,
+    0.0,
+    -136.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Corner_B",
+   "p": [
+    -96.0,
+    0.0,
+    -136.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Corner_B",
+   "p": [
+    96.0,
+    0.0,
+    -136.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Corner_B",
+   "p": [
+    -96.0,
+    0.0,
+    56.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    -80.0,
+    0.0,
+    56.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Corner_B",
+   "p": [
+    96.0,
+    0.0,
+    56.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "T_Path_Straight_B",
+   "p": [
+    80.0,
+    0.0,
+    56.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "path",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "H_WayPost_A",
+   "p": [
+    -88.0,
+    0.0,
+    -125.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "waypost:Bridge:Plaza"
+  },
+  {
+   "kit": "H_WayPost_A",
+   "p": [
+    8.0,
+    0.0,
+    -125.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "waypost:Bridge:Plaza"
+  },
+  {
+   "kit": "H_WayPost_A",
+   "p": [
+    104.0,
+    0.0,
+    -125.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "S",
+   "role": "waypost:Bridge:Plaza"
+  },
+  {
+   "kit": "H_WayPost_B",
+   "p": [
+    67.0,
+    0.0,
+    -8.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "S",
+   "role": "waypost:Bridge:Shop"
+  },
+  {
+   "kit": "H_WayPost_B",
+   "p": [
+    104.0,
+    0.0,
+    67.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "role": "waypost:Bridge:Shop"
+  },
+  {
+   "kit": "H_WayPost_B",
+   "p": [
+    8.0,
+    0.0,
+    67.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "role": "waypost:Bridge:Shop"
+  },
+  {
+   "kit": "H_WayPost_B",
+   "p": [
+    -88.0,
+    0.0,
+    67.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "role": "waypost:Bridge:Shop"
+  },
+  {
+   "kit": "H_WayPost_B",
+   "p": [
+    -67.0,
+    0.0,
+    8.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "waypost:Bridge:Shop"
+  },
+  {
+   "kit": "H_WayPost_A",
+   "p": [
+    57.0,
+    0.0,
+    -70.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "role": "waypost:Bridge:Plaza"
+  },
+  {
+   "kit": "H_WayPost_A",
+   "p": [
+    57.0,
+    0.0,
+    -128.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "role": "waypost:Bridge:Plots"
+  },
+  {
+   "kit": "H_WayPost_B",
+   "p": [
+    -74.0,
+    0.0,
+    49.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "waypost:Plaza:Bridge"
+  },
+  {
+   "kit": "H_WayPost_B",
+   "p": [
+    74.0,
+    0.0,
+    49.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "S",
+   "role": "waypost:Plaza:Bridge"
+  },
+  {
+   "kit": "H_BoardMount_A",
+   "p": [
+    -38.0,
+    3.0,
+    58.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "role": "boardMount"
+  },
+  {
+   "kit": "H_BoardMount_A",
+   "p": [
+    -20.0,
+    3.0,
+    58.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "role": "boardMount"
+  },
+  {
+   "kit": "H_BoardMount_A",
+   "p": [
+    22.0,
+    3.0,
+    58.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "role": "boardMount"
+  },
+  {
+   "kit": "H_Banner_A",
+   "p": [
+    -54.0,
+    3.0,
+    52.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "banner"
+  },
+  {
+   "kit": "H_Banner_B",
+   "p": [
+    54.0,
+    3.0,
+    44.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "banner"
+  },
+  {
+   "kit": "H_Banner_B",
+   "p": [
+    -29.95,
+    2.95,
+    58.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "banner",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "H_Banner_A",
+   "p": [
+    12.05,
+    2.95,
+    58.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "banner",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "H_Banner_A",
+   "p": [
+    40.0,
+    0.0,
+    -68.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "banner"
+  },
+  {
+   "kit": "H_Banner_B",
+   "p": [
+    56.0,
+    0.0,
+    -80.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "banner"
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    41.0,
+    0.0,
+    -96.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "lantern"
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    55.0,
+    0.0,
+    -112.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "lantern"
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    41.0,
+    0.0,
+    -128.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "lantern"
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    24.0,
+    0.0,
+    -129.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "lantern"
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    -24.0,
+    0.0,
+    -129.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "lantern"
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    -72.0,
+    0.0,
+    -129.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "lantern"
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    72.0,
+    0.0,
+    -129.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "lantern"
+  },
+  {
+   "kit": "H_FlowerBed_A",
+   "p": [
+    -56.0,
+    3.0,
+    -24.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "note": "terrace flower bed"
+  },
+  {
+   "kit": "H_FlowerBed_B",
+   "p": [
+    -56.0,
+    3.0,
+    24.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "note": "terrace flower bed"
+  },
+  {
+   "kit": "H_FlowerBed_B",
+   "p": [
+    56.0,
+    3.0,
+    -30.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "S",
+   "note": "terrace flower bed"
+  },
+  {
+   "kit": "H_FlowerBed_A",
+   "p": [
+    56.0,
+    3.0,
+    20.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "note": "terrace flower bed"
+  },
+  {
+   "kit": "H_FlowerBed_B",
+   "p": [
+    -24.0,
+    3.0,
+    -56.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "note": "terrace flower bed"
+  },
+  {
+   "kit": "H_FlowerBed_A",
+   "p": [
+    24.0,
+    3.0,
+    -56.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "note": "terrace flower bed"
+  },
+  {
+   "kit": "H_FlowerBed_A",
+   "p": [
+    -8.0,
+    3.0,
+    56.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "note": "terrace flower bed"
+  },
+  {
+   "kit": "H_Pond_A",
+   "p": [
+    120.0,
+    0.0,
+    44.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "note": "pond"
+  },
+  {
+   "kit": "D_Bench_B",
+   "p": [
+    108.0,
+    0.0,
+    56.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "S",
+   "palette": "Meadow_A"
+  },
+  {
+   "kit": "N_Tree_Puff_M_A",
+   "p": [
+    -120.0,
+    0.0,
+    40.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "L",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Tree_Puff_M_B",
+   "p": [
+    132.0,
+    0.0,
+    -40.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "L",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Tree_Puff_S_A",
+   "p": [
+    -118.0,
+    0.0,
+    -42.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "L",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Tree_Puff_S_C",
+   "p": [
+    136.0,
+    0.0,
+    24.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "L",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Tree_Puff_M_A",
+   "p": [
+    -60.0,
+    0.0,
+    -120.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "L",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Tree_Puff_S_A",
+   "p": [
+    64.0,
+    0.0,
+    136.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "L",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Bush_M_A",
+   "p": [
+    -108.0,
+    0.0,
+    58.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "S",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Bush_M_B",
+   "p": [
+    108.0,
+    0.0,
+    -58.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "S",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Bush_S_A",
+   "p": [
+    76.0,
+    0.0,
+    40.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "N_Bush_S_B",
+   "p": [
+    -76.0,
+    0.0,
+    -58.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "S",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "H_FlowerBed_A",
+   "p": [
+    -72.0,
+    0.0,
+    -46.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "note": "lawn flower bed"
+  },
+  {
+   "kit": "H_FlowerBed_B",
+   "p": [
+    72.0,
+    0.0,
+    -44.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "note": "lawn flower bed"
+  },
+  {
+   "kit": "H_FlowerBed_A",
+   "p": [
+    -112.0,
+    0.0,
+    -138.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "note": "lawn flower bed"
+  },
+  {
+   "kit": "H_FlowerBed_B",
+   "p": [
+    112.0,
+    0.0,
+    -138.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "note": "lawn flower bed"
   }
  ],
  "collisionSlabs": [
@@ -2495,9 +4513,9 @@
   {
    "tag": "prop",
    "c": [
-    -122.0,
+    -120.0,
     5.75,
-    -88.0
+    -90.0
    ],
    "s": [
     4.8,
@@ -2509,9 +4527,9 @@
   {
    "tag": "prop",
    "c": [
-    -122.0,
+    -120.0,
     5.75,
-    -72.0
+    -74.0
    ],
    "s": [
     4.8,
@@ -2523,9 +4541,9 @@
   {
    "tag": "prop",
    "c": [
-    -70.0,
+    -72.0,
     5.75,
-    -88.0
+    -90.0
    ],
    "s": [
     4.8,
@@ -2537,9 +4555,9 @@
   {
    "tag": "prop",
    "c": [
-    -70.0,
+    -72.0,
     5.75,
-    -72.0
+    -74.0
    ],
    "s": [
     4.8,
@@ -2551,9 +4569,9 @@
   {
    "tag": "prop",
    "c": [
-    -118.0,
+    -106.0,
     4.5,
-    -120.0
+    -74.0
    ],
    "s": [
     4.8,
@@ -2565,9 +4583,9 @@
   {
    "tag": "prop",
    "c": [
-    -74.0,
+    -84.0,
     10.0,
-    -106.0
+    -66.0
    ],
    "s": [
     4.8,
@@ -2579,14 +4597,14 @@
   {
    "tag": "prop",
    "c": [
-    -120.0,
+    -108.0,
     8.5,
-    -108.0
+    -66.0
    ],
    "s": [
-    4.8,
+    8.0,
     17.0,
-    8.0
+    4.8
    ],
    "note": "Plot1 index"
   },
@@ -2595,7 +4613,7 @@
    "c": [
     -105.0,
     2.5,
-    -95.0
+    -86.5
    ],
    "s": [
     10.0,
@@ -2609,7 +4627,7 @@
    "c": [
     -87.0,
     2.5,
-    -95.0
+    -86.5
    ],
    "s": [
     10.0,
@@ -2621,12 +4639,12 @@
   {
    "tag": "prop",
    "c": [
-    -96.0,
+    -105.0,
     2.5,
-    -121.0
+    -113.5
    ],
    "s": [
-    28.0,
+    10.0,
     5.0,
     1.0
    ],
@@ -2635,51 +4653,65 @@
   {
    "tag": "prop",
    "c": [
-    -109.0,
+    -87.0,
     2.5,
-    -108.0
+    -113.5
    ],
    "s": [
-    1.0,
+    10.0,
     5.0,
-    26.0
+    1.0
    ],
    "note": "Plot1 pen fence"
   },
   {
    "tag": "prop",
    "c": [
-    -83.0,
+    -109.5,
     2.5,
-    -108.0
+    -100.0
    ],
    "s": [
     1.0,
     5.0,
-    26.0
+    28.0
    ],
    "note": "Plot1 pen fence"
   },
   {
    "tag": "prop",
    "c": [
-    -72.0,
-    4.0,
-    -120.0
+    -82.5,
+    2.5,
+    -100.0
    ],
    "s": [
-    2.0,
-    8.0,
-    2.0
+    1.0,
+    5.0,
+    28.0
    ],
-   "note": "Plot1 tree trunk"
+   "note": "Plot1 pen fence"
   },
   {
    "tag": "prop",
    "c": [
-    -26.0,
+    -86.0,
+    1.5,
+    -74.0
+   ],
+   "s": [
+    3.4,
+    3.0,
+    3.4
+   ],
+   "note": "Plot1 nest pedestal"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -24.0,
     5.75,
-    -88.0
+    -90.0
    ],
    "s": [
     4.8,
@@ -2691,9 +4723,9 @@
   {
    "tag": "prop",
    "c": [
-    -26.0,
+    -24.0,
     5.75,
-    -72.0
+    -74.0
    ],
    "s": [
     4.8,
@@ -2705,9 +4737,9 @@
   {
    "tag": "prop",
    "c": [
-    26.0,
+    24.0,
     5.75,
-    -88.0
+    -90.0
    ],
    "s": [
     4.8,
@@ -2719,9 +4751,9 @@
   {
    "tag": "prop",
    "c": [
-    26.0,
+    24.0,
     5.75,
-    -72.0
+    -74.0
    ],
    "s": [
     4.8,
@@ -2733,9 +4765,9 @@
   {
    "tag": "prop",
    "c": [
-    -22.0,
+    -10.0,
     4.5,
-    -120.0
+    -74.0
    ],
    "s": [
     4.8,
@@ -2747,9 +4779,9 @@
   {
    "tag": "prop",
    "c": [
-    22.0,
+    12.0,
     10.0,
-    -106.0
+    -66.0
    ],
    "s": [
     4.8,
@@ -2761,14 +4793,14 @@
   {
    "tag": "prop",
    "c": [
-    -24.0,
+    -12.0,
     8.5,
-    -108.0
+    -66.0
    ],
    "s": [
-    4.8,
+    8.0,
     17.0,
-    8.0
+    4.8
    ],
    "note": "Plot2 index"
   },
@@ -2777,7 +4809,7 @@
    "c": [
     -9.0,
     2.5,
-    -95.0
+    -86.5
    ],
    "s": [
     10.0,
@@ -2791,7 +4823,7 @@
    "c": [
     9.0,
     2.5,
-    -95.0
+    -86.5
    ],
    "s": [
     10.0,
@@ -2803,12 +4835,12 @@
   {
    "tag": "prop",
    "c": [
-    0.0,
+    -9.0,
     2.5,
-    -121.0
+    -113.5
    ],
    "s": [
-    28.0,
+    10.0,
     5.0,
     1.0
    ],
@@ -2817,37 +4849,65 @@
   {
    "tag": "prop",
    "c": [
-    -13.0,
+    9.0,
     2.5,
-    -108.0
+    -113.5
    ],
    "s": [
-    1.0,
+    10.0,
     5.0,
-    26.0
+    1.0
    ],
    "note": "Plot2 pen fence"
   },
   {
    "tag": "prop",
    "c": [
-    13.0,
+    -13.5,
     2.5,
-    -108.0
+    -100.0
    ],
    "s": [
     1.0,
     5.0,
-    26.0
+    28.0
    ],
    "note": "Plot2 pen fence"
   },
   {
    "tag": "prop",
    "c": [
-    70.0,
+    13.5,
+    2.5,
+    -100.0
+   ],
+   "s": [
+    1.0,
+    5.0,
+    28.0
+   ],
+   "note": "Plot2 pen fence"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    10.0,
+    1.5,
+    -74.0
+   ],
+   "s": [
+    3.4,
+    3.0,
+    3.4
+   ],
+   "note": "Plot2 nest pedestal"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    72.0,
     5.75,
-    -88.0
+    -90.0
    ],
    "s": [
     4.8,
@@ -2859,9 +4919,9 @@
   {
    "tag": "prop",
    "c": [
-    70.0,
+    72.0,
     5.75,
-    -72.0
+    -74.0
    ],
    "s": [
     4.8,
@@ -2873,9 +4933,9 @@
   {
    "tag": "prop",
    "c": [
-    122.0,
+    120.0,
     5.75,
-    -88.0
+    -90.0
    ],
    "s": [
     4.8,
@@ -2887,9 +4947,9 @@
   {
    "tag": "prop",
    "c": [
-    122.0,
+    120.0,
     5.75,
-    -72.0
+    -74.0
    ],
    "s": [
     4.8,
@@ -2901,9 +4961,9 @@
   {
    "tag": "prop",
    "c": [
-    74.0,
+    86.0,
     4.5,
-    -120.0
+    -74.0
    ],
    "s": [
     4.8,
@@ -2915,9 +4975,9 @@
   {
    "tag": "prop",
    "c": [
-    118.0,
+    108.0,
     10.0,
-    -106.0
+    -66.0
    ],
    "s": [
     4.8,
@@ -2929,14 +4989,14 @@
   {
    "tag": "prop",
    "c": [
-    72.0,
+    84.0,
     8.5,
-    -108.0
+    -66.0
    ],
    "s": [
-    4.8,
+    8.0,
     17.0,
-    8.0
+    4.8
    ],
    "note": "Plot3 index"
   },
@@ -2945,7 +5005,7 @@
    "c": [
     87.0,
     2.5,
-    -95.0
+    -86.5
    ],
    "s": [
     10.0,
@@ -2959,7 +5019,7 @@
    "c": [
     105.0,
     2.5,
-    -95.0
+    -86.5
    ],
    "s": [
     10.0,
@@ -2971,12 +5031,12 @@
   {
    "tag": "prop",
    "c": [
-    96.0,
+    87.0,
     2.5,
-    -121.0
+    -113.5
    ],
    "s": [
-    28.0,
+    10.0,
     5.0,
     1.0
    ],
@@ -2985,51 +5045,65 @@
   {
    "tag": "prop",
    "c": [
-    83.0,
+    105.0,
     2.5,
-    -108.0
+    -113.5
    ],
    "s": [
-    1.0,
+    10.0,
     5.0,
-    26.0
+    1.0
    ],
    "note": "Plot3 pen fence"
   },
   {
    "tag": "prop",
    "c": [
-    109.0,
+    82.5,
     2.5,
-    -108.0
+    -100.0
    ],
    "s": [
     1.0,
     5.0,
-    26.0
+    28.0
    ],
    "note": "Plot3 pen fence"
   },
   {
    "tag": "prop",
    "c": [
-    120.0,
-    4.0,
-    -120.0
+    109.5,
+    2.5,
+    -100.0
    ],
    "s": [
-    2.0,
-    8.0,
-    2.0
+    1.0,
+    5.0,
+    28.0
    ],
-   "note": "Plot3 tree trunk"
+   "note": "Plot3 pen fence"
   },
   {
    "tag": "prop",
    "c": [
-    72.0,
+    106.0,
+    1.5,
+    -74.0
+   ],
+   "s": [
+    3.4,
+    3.0,
+    3.4
+   ],
+   "note": "Plot3 nest pedestal"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    102.0,
     5.75,
-    26.0
+    24.0
    ],
    "s": [
     6.4,
@@ -3041,9 +5115,9 @@
   {
    "tag": "prop",
    "c": [
-    88.0,
+    118.0,
     5.75,
-    26.0
+    24.0
    ],
    "s": [
     6.4,
@@ -3055,9 +5129,9 @@
   {
    "tag": "prop",
    "c": [
-    72.0,
+    102.0,
     5.75,
-    -26.0
+    -24.0
    ],
    "s": [
     6.4,
@@ -3069,9 +5143,9 @@
   {
    "tag": "prop",
    "c": [
-    88.0,
+    118.0,
     5.75,
-    -26.0
+    -24.0
    ],
    "s": [
     6.4,
@@ -3083,9 +5157,9 @@
   {
    "tag": "prop",
    "c": [
-    120.0,
+    118.0,
     4.5,
-    22.0
+    10.0
    ],
    "s": [
     4.8,
@@ -3097,9 +5171,9 @@
   {
    "tag": "prop",
    "c": [
-    106.0,
+    126.0,
     10.0,
-    -22.0
+    -12.0
    ],
    "s": [
     4.8,
@@ -3111,21 +5185,21 @@
   {
    "tag": "prop",
    "c": [
-    108.0,
+    126.0,
     8.5,
-    24.0
+    12.0
    ],
    "s": [
-    8.0,
+    4.8,
     17.0,
-    4.8
+    8.0
    ],
    "note": "Plot4 index"
   },
   {
    "tag": "prop",
    "c": [
-    95.0,
+    105.5,
     2.5,
     9.0
    ],
@@ -3139,7 +5213,7 @@
   {
    "tag": "prop",
    "c": [
-    95.0,
+    105.5,
     2.5,
     -9.0
    ],
@@ -3153,26 +5227,40 @@
   {
    "tag": "prop",
    "c": [
-    121.0,
+    78.5,
     2.5,
-    0.0
+    9.0
    ],
    "s": [
     1.0,
     5.0,
-    28.0
+    10.0
    ],
    "note": "Plot4 pen fence"
   },
   {
    "tag": "prop",
    "c": [
-    108.0,
+    78.5,
     2.5,
-    13.0
+    -9.0
    ],
    "s": [
-    26.0,
+    1.0,
+    5.0,
+    10.0
+   ],
+   "note": "Plot4 pen fence"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    92.0,
+    2.5,
+    13.5
+   ],
+   "s": [
+    28.0,
     5.0,
     1.0
    ],
@@ -3181,12 +5269,12 @@
   {
    "tag": "prop",
    "c": [
-    108.0,
+    92.0,
     2.5,
-    -13.0
+    -13.5
    ],
    "s": [
-    26.0,
+    28.0,
     5.0,
     1.0
    ],
@@ -3195,9 +5283,23 @@
   {
    "tag": "prop",
    "c": [
-    70.0,
+    118.0,
+    1.5,
+    -10.0
+   ],
+   "s": [
+    3.4,
+    3.0,
+    3.4
+   ],
+   "note": "Plot4 nest pedestal"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    72.0,
     5.75,
-    72.0
+    102.0
    ],
    "s": [
     4.8,
@@ -3209,9 +5311,9 @@
   {
    "tag": "prop",
    "c": [
-    70.0,
+    72.0,
     5.75,
-    88.0
+    118.0
    ],
    "s": [
     4.8,
@@ -3223,9 +5325,9 @@
   {
    "tag": "prop",
    "c": [
-    122.0,
+    120.0,
     5.75,
-    72.0
+    102.0
    ],
    "s": [
     4.8,
@@ -3237,9 +5339,9 @@
   {
    "tag": "prop",
    "c": [
-    122.0,
+    120.0,
     5.75,
-    88.0
+    118.0
    ],
    "s": [
     4.8,
@@ -3251,9 +5353,9 @@
   {
    "tag": "prop",
    "c": [
-    74.0,
+    86.0,
     4.5,
-    120.0
+    118.0
    ],
    "s": [
     4.8,
@@ -3265,9 +5367,9 @@
   {
    "tag": "prop",
    "c": [
-    118.0,
+    108.0,
     10.0,
-    106.0
+    126.0
    ],
    "s": [
     4.8,
@@ -3279,14 +5381,14 @@
   {
    "tag": "prop",
    "c": [
-    72.0,
+    84.0,
     8.5,
-    108.0
+    126.0
    ],
    "s": [
-    4.8,
+    8.0,
     17.0,
-    8.0
+    4.8
    ],
    "note": "Plot5 index"
   },
@@ -3295,7 +5397,7 @@
    "c": [
     87.0,
     2.5,
-    95.0
+    105.5
    ],
    "s": [
     10.0,
@@ -3309,7 +5411,7 @@
    "c": [
     105.0,
     2.5,
-    95.0
+    105.5
    ],
    "s": [
     10.0,
@@ -3321,12 +5423,12 @@
   {
    "tag": "prop",
    "c": [
-    96.0,
+    87.0,
     2.5,
-    121.0
+    78.5
    ],
    "s": [
-    28.0,
+    10.0,
     5.0,
     1.0
    ],
@@ -3335,51 +5437,65 @@
   {
    "tag": "prop",
    "c": [
-    83.0,
+    105.0,
     2.5,
-    108.0
+    78.5
    ],
    "s": [
-    1.0,
+    10.0,
     5.0,
-    26.0
+    1.0
    ],
    "note": "Plot5 pen fence"
   },
   {
    "tag": "prop",
    "c": [
-    109.0,
+    82.5,
     2.5,
-    108.0
+    92.0
    ],
    "s": [
     1.0,
     5.0,
-    26.0
+    28.0
    ],
    "note": "Plot5 pen fence"
   },
   {
    "tag": "prop",
    "c": [
-    120.0,
-    4.0,
-    120.0
+    109.5,
+    2.5,
+    92.0
    ],
    "s": [
-    2.0,
-    8.0,
-    2.0
+    1.0,
+    5.0,
+    28.0
    ],
-   "note": "Plot5 tree trunk"
+   "note": "Plot5 pen fence"
   },
   {
    "tag": "prop",
    "c": [
-    -26.0,
+    106.0,
+    1.5,
+    118.0
+   ],
+   "s": [
+    3.4,
+    3.0,
+    3.4
+   ],
+   "note": "Plot5 nest pedestal"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -24.0,
     5.75,
-    72.0
+    102.0
    ],
    "s": [
     4.8,
@@ -3391,9 +5507,9 @@
   {
    "tag": "prop",
    "c": [
-    -26.0,
+    -24.0,
     5.75,
-    88.0
+    118.0
    ],
    "s": [
     4.8,
@@ -3405,9 +5521,9 @@
   {
    "tag": "prop",
    "c": [
-    26.0,
+    24.0,
     5.75,
-    72.0
+    102.0
    ],
    "s": [
     4.8,
@@ -3419,9 +5535,9 @@
   {
    "tag": "prop",
    "c": [
-    26.0,
+    24.0,
     5.75,
-    88.0
+    118.0
    ],
    "s": [
     4.8,
@@ -3433,9 +5549,9 @@
   {
    "tag": "prop",
    "c": [
-    -22.0,
+    -10.0,
     4.5,
-    120.0
+    118.0
    ],
    "s": [
     4.8,
@@ -3447,9 +5563,9 @@
   {
    "tag": "prop",
    "c": [
-    22.0,
+    12.0,
     10.0,
-    106.0
+    126.0
    ],
    "s": [
     4.8,
@@ -3461,14 +5577,14 @@
   {
    "tag": "prop",
    "c": [
-    -24.0,
+    -12.0,
     8.5,
-    108.0
+    126.0
    ],
    "s": [
-    4.8,
+    8.0,
     17.0,
-    8.0
+    4.8
    ],
    "note": "Plot6 index"
   },
@@ -3477,7 +5593,7 @@
    "c": [
     -9.0,
     2.5,
-    95.0
+    105.5
    ],
    "s": [
     10.0,
@@ -3491,7 +5607,7 @@
    "c": [
     9.0,
     2.5,
-    95.0
+    105.5
    ],
    "s": [
     10.0,
@@ -3503,12 +5619,12 @@
   {
    "tag": "prop",
    "c": [
-    0.0,
+    -9.0,
     2.5,
-    121.0
+    78.5
    ],
    "s": [
-    28.0,
+    10.0,
     5.0,
     1.0
    ],
@@ -3517,37 +5633,65 @@
   {
    "tag": "prop",
    "c": [
-    -13.0,
+    9.0,
     2.5,
-    108.0
+    78.5
    ],
    "s": [
-    1.0,
+    10.0,
     5.0,
-    26.0
+    1.0
    ],
    "note": "Plot6 pen fence"
   },
   {
    "tag": "prop",
    "c": [
-    13.0,
+    -13.5,
     2.5,
-    108.0
+    92.0
    ],
    "s": [
     1.0,
     5.0,
-    26.0
+    28.0
    ],
    "note": "Plot6 pen fence"
   },
   {
    "tag": "prop",
    "c": [
-    -122.0,
+    13.5,
+    2.5,
+    92.0
+   ],
+   "s": [
+    1.0,
+    5.0,
+    28.0
+   ],
+   "note": "Plot6 pen fence"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    10.0,
+    1.5,
+    118.0
+   ],
+   "s": [
+    3.4,
+    3.0,
+    3.4
+   ],
+   "note": "Plot6 nest pedestal"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -120.0,
     5.75,
-    72.0
+    102.0
    ],
    "s": [
     4.8,
@@ -3559,9 +5703,9 @@
   {
    "tag": "prop",
    "c": [
-    -122.0,
+    -120.0,
     5.75,
-    88.0
+    118.0
    ],
    "s": [
     4.8,
@@ -3573,9 +5717,9 @@
   {
    "tag": "prop",
    "c": [
-    -70.0,
+    -72.0,
     5.75,
-    72.0
+    102.0
    ],
    "s": [
     4.8,
@@ -3587,9 +5731,9 @@
   {
    "tag": "prop",
    "c": [
-    -70.0,
+    -72.0,
     5.75,
-    88.0
+    118.0
    ],
    "s": [
     4.8,
@@ -3601,9 +5745,9 @@
   {
    "tag": "prop",
    "c": [
-    -118.0,
+    -106.0,
     4.5,
-    120.0
+    118.0
    ],
    "s": [
     4.8,
@@ -3615,9 +5759,9 @@
   {
    "tag": "prop",
    "c": [
-    -74.0,
+    -84.0,
     10.0,
-    106.0
+    126.0
    ],
    "s": [
     4.8,
@@ -3629,14 +5773,14 @@
   {
    "tag": "prop",
    "c": [
-    -120.0,
+    -108.0,
     8.5,
-    108.0
+    126.0
    ],
    "s": [
-    4.8,
+    8.0,
     17.0,
-    8.0
+    4.8
    ],
    "note": "Plot7 index"
   },
@@ -3645,7 +5789,7 @@
    "c": [
     -105.0,
     2.5,
-    95.0
+    105.5
    ],
    "s": [
     10.0,
@@ -3659,7 +5803,7 @@
    "c": [
     -87.0,
     2.5,
-    95.0
+    105.5
    ],
    "s": [
     10.0,
@@ -3671,12 +5815,12 @@
   {
    "tag": "prop",
    "c": [
-    -96.0,
+    -105.0,
     2.5,
-    121.0
+    78.5
    ],
    "s": [
-    28.0,
+    10.0,
     5.0,
     1.0
    ],
@@ -3685,51 +5829,65 @@
   {
    "tag": "prop",
    "c": [
-    -109.0,
+    -87.0,
     2.5,
-    108.0
+    78.5
    ],
    "s": [
-    1.0,
+    10.0,
     5.0,
-    26.0
+    1.0
    ],
    "note": "Plot7 pen fence"
   },
   {
    "tag": "prop",
    "c": [
-    -83.0,
+    -109.5,
     2.5,
-    108.0
+    92.0
    ],
    "s": [
     1.0,
     5.0,
-    26.0
+    28.0
    ],
    "note": "Plot7 pen fence"
   },
   {
    "tag": "prop",
    "c": [
-    -72.0,
-    4.0,
-    120.0
+    -82.5,
+    2.5,
+    92.0
    ],
    "s": [
-    2.0,
-    8.0,
-    2.0
+    1.0,
+    5.0,
+    28.0
    ],
-   "note": "Plot7 tree trunk"
+   "note": "Plot7 pen fence"
   },
   {
    "tag": "prop",
    "c": [
-    -72.0,
+    -86.0,
+    1.5,
+    118.0
+   ],
+   "s": [
+    3.4,
+    3.0,
+    3.4
+   ],
+   "note": "Plot7 nest pedestal"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -102.0,
     5.75,
-    -26.0
+    -24.0
    ],
    "s": [
     6.4,
@@ -3741,9 +5899,9 @@
   {
    "tag": "prop",
    "c": [
-    -88.0,
+    -118.0,
     5.75,
-    -26.0
+    -24.0
    ],
    "s": [
     6.4,
@@ -3755,9 +5913,9 @@
   {
    "tag": "prop",
    "c": [
-    -72.0,
+    -102.0,
     5.75,
-    26.0
+    24.0
    ],
    "s": [
     6.4,
@@ -3769,9 +5927,9 @@
   {
    "tag": "prop",
    "c": [
-    -88.0,
+    -118.0,
     5.75,
-    26.0
+    24.0
    ],
    "s": [
     6.4,
@@ -3783,9 +5941,9 @@
   {
    "tag": "prop",
    "c": [
-    -120.0,
+    -118.0,
     4.5,
-    -22.0
+    -10.0
    ],
    "s": [
     4.8,
@@ -3797,9 +5955,9 @@
   {
    "tag": "prop",
    "c": [
-    -106.0,
+    -126.0,
     10.0,
-    22.0
+    12.0
    ],
    "s": [
     4.8,
@@ -3811,21 +5969,21 @@
   {
    "tag": "prop",
    "c": [
-    -108.0,
+    -126.0,
     8.5,
-    -24.0
+    -12.0
    ],
    "s": [
-    8.0,
+    4.8,
     17.0,
-    4.8
+    8.0
    ],
    "note": "Plot8 index"
   },
   {
    "tag": "prop",
    "c": [
-    -95.0,
+    -105.5,
     2.5,
     -9.0
    ],
@@ -3839,7 +5997,7 @@
   {
    "tag": "prop",
    "c": [
-    -95.0,
+    -105.5,
     2.5,
     9.0
    ],
@@ -3853,26 +6011,40 @@
   {
    "tag": "prop",
    "c": [
-    -121.0,
+    -78.5,
     2.5,
-    -0.0
+    -9.0
    ],
    "s": [
     1.0,
     5.0,
-    28.0
+    10.0
    ],
    "note": "Plot8 pen fence"
   },
   {
    "tag": "prop",
    "c": [
-    -108.0,
+    -78.5,
     2.5,
-    -13.0
+    9.0
    ],
    "s": [
-    26.0,
+    1.0,
+    5.0,
+    10.0
+   ],
+   "note": "Plot8 pen fence"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -92.0,
+    2.5,
+    -13.5
+   ],
+   "s": [
+    28.0,
     5.0,
     1.0
    ],
@@ -3881,16 +6053,30 @@
   {
    "tag": "prop",
    "c": [
-    -108.0,
+    -92.0,
     2.5,
-    13.0
+    13.5
    ],
    "s": [
-    26.0,
+    28.0,
     5.0,
     1.0
    ],
    "note": "Plot8 pen fence"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -118.0,
+    1.5,
+    10.0
+   ],
+   "s": [
+    3.4,
+    3.0,
+    3.4
+   ],
+   "note": "Plot8 nest pedestal"
   },
   {
    "tag": "ground",
@@ -4353,6 +6539,608 @@
     8.5
    ],
    "note": "FusionForge"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    37.0,
+    10.0,
+    58.0
+   ],
+   "s": [
+    10.2,
+    14.0,
+    1.7
+   ],
+   "note": "GroupBoard"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -88.0,
+    5.5,
+    -125.0
+   ],
+   "s": [
+    1.4,
+    11.0,
+    1.4
+   ],
+   "note": "signpost"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    8.0,
+    5.5,
+    -125.0
+   ],
+   "s": [
+    1.4,
+    11.0,
+    1.4
+   ],
+   "note": "signpost"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    104.0,
+    5.5,
+    -125.0
+   ],
+   "s": [
+    1.4,
+    11.0,
+    1.4
+   ],
+   "note": "signpost"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    67.0,
+    5.5,
+    -8.0
+   ],
+   "s": [
+    1.4,
+    11.0,
+    1.4
+   ],
+   "note": "signpost"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    104.0,
+    5.5,
+    67.0
+   ],
+   "s": [
+    1.4,
+    11.0,
+    1.4
+   ],
+   "note": "signpost"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    8.0,
+    5.5,
+    67.0
+   ],
+   "s": [
+    1.4,
+    11.0,
+    1.4
+   ],
+   "note": "signpost"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -88.0,
+    5.5,
+    67.0
+   ],
+   "s": [
+    1.4,
+    11.0,
+    1.4
+   ],
+   "note": "signpost"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -67.0,
+    5.5,
+    8.0
+   ],
+   "s": [
+    1.4,
+    11.0,
+    1.4
+   ],
+   "note": "signpost"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    57.0,
+    5.5,
+    -70.0
+   ],
+   "s": [
+    1.4,
+    11.0,
+    1.4
+   ],
+   "note": "signpost"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    57.0,
+    5.5,
+    -128.0
+   ],
+   "s": [
+    1.4,
+    11.0,
+    1.4
+   ],
+   "note": "signpost"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -74.0,
+    5.5,
+    49.0
+   ],
+   "s": [
+    1.4,
+    11.0,
+    1.4
+   ],
+   "note": "signpost"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    74.0,
+    5.5,
+    49.0
+   ],
+   "s": [
+    1.4,
+    11.0,
+    1.4
+   ],
+   "note": "signpost"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -38.0,
+    3.5,
+    58.0
+   ],
+   "s": [
+    16.0,
+    1.0,
+    3.0
+   ],
+   "note": "board mount plinth"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -45.0,
+    10.5,
+    58.0
+   ],
+   "s": [
+    2.0,
+    13.0,
+    2.0
+   ],
+   "note": "board mount pillar"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -31.0,
+    10.5,
+    58.0
+   ],
+   "s": [
+    2.0,
+    13.0,
+    2.0
+   ],
+   "note": "board mount pillar"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -20.0,
+    3.5,
+    58.0
+   ],
+   "s": [
+    16.0,
+    1.0,
+    3.0
+   ],
+   "note": "board mount plinth"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -27.0,
+    10.5,
+    58.0
+   ],
+   "s": [
+    2.0,
+    13.0,
+    2.0
+   ],
+   "note": "board mount pillar"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -13.0,
+    10.5,
+    58.0
+   ],
+   "s": [
+    2.0,
+    13.0,
+    2.0
+   ],
+   "note": "board mount pillar"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    22.0,
+    3.5,
+    58.0
+   ],
+   "s": [
+    16.0,
+    1.0,
+    3.0
+   ],
+   "note": "board mount plinth"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    15.0,
+    10.5,
+    58.0
+   ],
+   "s": [
+    2.0,
+    13.0,
+    2.0
+   ],
+   "note": "board mount pillar"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    29.0,
+    10.5,
+    58.0
+   ],
+   "s": [
+    2.0,
+    13.0,
+    2.0
+   ],
+   "note": "board mount pillar"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -54.0,
+    10.0,
+    52.0
+   ],
+   "s": [
+    1.2,
+    14.0,
+    1.2
+   ],
+   "note": "banner pole"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    54.0,
+    10.0,
+    44.0
+   ],
+   "s": [
+    1.2,
+    14.0,
+    1.2
+   ],
+   "note": "banner pole"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -30.0,
+    10.0,
+    58.0
+   ],
+   "s": [
+    1.2,
+    14.0,
+    1.2
+   ],
+   "note": "banner pole"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    12.0,
+    10.0,
+    58.0
+   ],
+   "s": [
+    1.2,
+    14.0,
+    1.2
+   ],
+   "note": "banner pole"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    40.0,
+    7.0,
+    -68.0
+   ],
+   "s": [
+    1.2,
+    14.0,
+    1.2
+   ],
+   "note": "banner pole"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    56.0,
+    7.0,
+    -80.0
+   ],
+   "s": [
+    1.2,
+    14.0,
+    1.2
+   ],
+   "note": "banner pole"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    41.0,
+    5.0,
+    -96.0
+   ],
+   "s": [
+    1.2,
+    10.0,
+    1.2
+   ],
+   "note": "lantern post"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    55.0,
+    5.0,
+    -112.0
+   ],
+   "s": [
+    1.2,
+    10.0,
+    1.2
+   ],
+   "note": "lantern post"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    41.0,
+    5.0,
+    -128.0
+   ],
+   "s": [
+    1.2,
+    10.0,
+    1.2
+   ],
+   "note": "lantern post"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    24.0,
+    5.0,
+    -129.0
+   ],
+   "s": [
+    1.2,
+    10.0,
+    1.2
+   ],
+   "note": "lantern post"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -24.0,
+    5.0,
+    -129.0
+   ],
+   "s": [
+    1.2,
+    10.0,
+    1.2
+   ],
+   "note": "lantern post"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -72.0,
+    5.0,
+    -129.0
+   ],
+   "s": [
+    1.2,
+    10.0,
+    1.2
+   ],
+   "note": "lantern post"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    72.0,
+    5.0,
+    -129.0
+   ],
+   "s": [
+    1.2,
+    10.0,
+    1.2
+   ],
+   "note": "lantern post"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    120.0,
+    0.5,
+    44.0
+   ],
+   "s": [
+    11.0,
+    1.0,
+    11.0
+   ],
+   "note": "pond rim"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    108.0,
+    4.0,
+    56.0
+   ],
+   "s": [
+    3.2,
+    8.0,
+    8.0
+   ],
+   "note": "pond bench"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -120.0,
+    4.0,
+    40.0
+   ],
+   "s": [
+    2.0,
+    8.0,
+    2.0
+   ],
+   "note": "tree trunk"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    132.0,
+    4.0,
+    -40.0
+   ],
+   "s": [
+    2.0,
+    8.0,
+    2.0
+   ],
+   "note": "tree trunk"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -118.0,
+    4.0,
+    -42.0
+   ],
+   "s": [
+    2.0,
+    8.0,
+    2.0
+   ],
+   "note": "tree trunk"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    136.0,
+    4.0,
+    24.0
+   ],
+   "s": [
+    2.0,
+    8.0,
+    2.0
+   ],
+   "note": "tree trunk"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -60.0,
+    4.0,
+    -120.0
+   ],
+   "s": [
+    2.0,
+    8.0,
+    2.0
+   ],
+   "note": "tree trunk"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    64.0,
+    4.0,
+    136.0
+   ],
+   "s": [
+    2.0,
+    8.0,
+    2.0
+   ],
+   "note": "tree trunk"
   }
  ],
  "functional": {
@@ -4373,81 +7161,81 @@
      "p": [
       -96.0,
       0.0,
-      -76.0
+      -74.0
      ],
-     "yaw": 0
+     "yaw": 340
     },
     "dailyGift": {
      "p": [
-      -118.0,
+      -106.0,
       0.0,
-      -120.0
+      -74.0
      ],
-     "yaw": 180
+     "yaw": 90
     },
     "rebirth": {
      "p": [
-      -74.0,
+      -84.0,
       0.0,
-      -106.0
+      -66.0
      ],
-     "yaw": 180
+     "yaw": 0
     },
     "index": {
      "p": [
-      -120.0,
+      -108.0,
       0.0,
-      -108.0
+      -66.0
      ],
-     "yaw": 90
+     "yaw": 0
     },
     "stands": [
      {
       "slot": 1,
       "p": [
-       -122.0,
+       -120.0,
        0.0,
-       -88.0
+       -90.0
       ],
       "yaw": 90,
       "kit": "O_UpgradeStand_1_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "FireRate"
      },
      {
       "slot": 2,
       "p": [
-       -122.0,
+       -120.0,
        0.0,
-       -72.0
+       -74.0
       ],
       "yaw": 90,
       "kit": "O_UpgradeStand_2_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "BlasterRange"
      },
      {
       "slot": 3,
       "p": [
-       -70.0,
+       -72.0,
        0.0,
-       -88.0
+       -90.0
       ],
       "yaw": 270,
       "kit": "O_UpgradeStand_3_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PaintStrength"
      },
      {
       "slot": 4,
       "p": [
-       -70.0,
+       -72.0,
        0.0,
-       -72.0
+       -74.0
       ],
       "yaw": 270,
       "kit": "O_UpgradeStand_4_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PenSpace"
      }
     ],
@@ -4455,20 +7243,20 @@
      "p": [
       -96,
       0,
-      -108
+      -100
      ],
      "size": [
       22,
       1,
       22
      ],
-     "note": "Pen part: the fenced lawn (pen floor top at y 0)"
+     "note": "Pen part: the fenced lawn (pen floor top at y 0); gates toward the pad and the far side"
     },
     "startSpawnZone": {
      "p": [
-      -96,
+      -86,
       3,
-      -91
+      -84
      ],
      "size": [
       12,
@@ -4476,15 +7264,15 @@
       6
      ],
      "yaw": 0,
-     "note": "15 studs from the spawn pad, axis-aligned (spec 3.3)"
+     "note": "beside the pen gate, 13 studs from the spawn pad, axis-aligned"
     },
     "markers": [
      {
       "name": "Guide_StandFireRate",
       "p": [
-       -122.0,
+       -120.0,
        3,
-       -88.0
+       -90.0
       ],
       "size": [
        4,
@@ -4504,7 +7292,7 @@
       "p": [
        -96,
        3,
-       -108
+       -100
       ],
       "size": [
        6,
@@ -4517,6 +7305,47 @@
       "attributes": {
        "GuideKey": "Pen",
        "PlotIndex": 1
+      }
+     },
+     {
+      "name": "NestSpot",
+      "p": [
+       -86.0,
+       3,
+       -74.0
+      ],
+      "size": [
+       3,
+       0.5,
+       3
+      ],
+      "tags": [
+       "PlotNestSpot",
+       "PaintNest"
+      ],
+      "attributes": {
+       "PlotIndex": 1,
+       "FaceYaw": 180
+      }
+     },
+     {
+      "name": "ShowcaseSpot",
+      "p": [
+       -105.0,
+       0.5,
+       -82.0
+      ],
+      "size": [
+       5,
+       1,
+       5
+      ],
+      "tags": [
+       "PlotShowcaseSpot"
+      ],
+      "attributes": {
+       "PlotIndex": 1,
+       "FaceYaw": 180
       }
      }
     ]
@@ -4537,81 +7366,81 @@
      "p": [
       0.0,
       0.0,
-      -76.0
+      -74.0
      ],
      "yaw": 0
     },
     "dailyGift": {
      "p": [
-      -22.0,
+      -10.0,
       0.0,
-      -120.0
+      -74.0
      ],
-     "yaw": 180
+     "yaw": 90
     },
     "rebirth": {
      "p": [
-      22.0,
+      12.0,
       0.0,
-      -106.0
+      -66.0
      ],
-     "yaw": 180
+     "yaw": 0
     },
     "index": {
      "p": [
-      -24.0,
+      -12.0,
       0.0,
-      -108.0
+      -66.0
      ],
-     "yaw": 90
+     "yaw": 0
     },
     "stands": [
      {
       "slot": 1,
       "p": [
-       -26.0,
+       -24.0,
        0.0,
-       -88.0
+       -90.0
       ],
       "yaw": 90,
       "kit": "O_UpgradeStand_1_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "FireRate"
      },
      {
       "slot": 2,
       "p": [
-       -26.0,
+       -24.0,
        0.0,
-       -72.0
+       -74.0
       ],
       "yaw": 90,
       "kit": "O_UpgradeStand_2_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "BlasterRange"
      },
      {
       "slot": 3,
       "p": [
-       26.0,
+       24.0,
        0.0,
-       -88.0
+       -90.0
       ],
       "yaw": 270,
       "kit": "O_UpgradeStand_3_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PaintStrength"
      },
      {
       "slot": 4,
       "p": [
-       26.0,
+       24.0,
        0.0,
-       -72.0
+       -74.0
       ],
       "yaw": 270,
       "kit": "O_UpgradeStand_4_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PenSpace"
      }
     ],
@@ -4619,20 +7448,20 @@
      "p": [
       0,
       0,
-      -108
+      -100
      ],
      "size": [
       22,
       1,
       22
      ],
-     "note": "Pen part: the fenced lawn (pen floor top at y 0)"
+     "note": "Pen part: the fenced lawn (pen floor top at y 0); gates toward the pad and the far side"
     },
     "startSpawnZone": {
      "p": [
-      0,
+      10,
       3,
-      -91
+      -84
      ],
      "size": [
       12,
@@ -4640,15 +7469,15 @@
       6
      ],
      "yaw": 0,
-     "note": "15 studs from the spawn pad, axis-aligned (spec 3.3)"
+     "note": "beside the pen gate, 13 studs from the spawn pad, axis-aligned"
     },
     "markers": [
      {
       "name": "Guide_StandFireRate",
       "p": [
-       -26.0,
+       -24.0,
        3,
-       -88.0
+       -90.0
       ],
       "size": [
        4,
@@ -4668,7 +7497,7 @@
       "p": [
        0,
        3,
-       -108
+       -100
       ],
       "size": [
        6,
@@ -4681,6 +7510,47 @@
       "attributes": {
        "GuideKey": "Pen",
        "PlotIndex": 2
+      }
+     },
+     {
+      "name": "NestSpot",
+      "p": [
+       10.0,
+       3,
+       -74.0
+      ],
+      "size": [
+       3,
+       0.5,
+       3
+      ],
+      "tags": [
+       "PlotNestSpot",
+       "PaintNest"
+      ],
+      "attributes": {
+       "PlotIndex": 2,
+       "FaceYaw": 180
+      }
+     },
+     {
+      "name": "ShowcaseSpot",
+      "p": [
+       -9.0,
+       0.5,
+       -82.0
+      ],
+      "size": [
+       5,
+       1,
+       5
+      ],
+      "tags": [
+       "PlotShowcaseSpot"
+      ],
+      "attributes": {
+       "PlotIndex": 2,
+       "FaceYaw": 180
       }
      }
     ]
@@ -4701,81 +7571,81 @@
      "p": [
       96.0,
       0.0,
-      -76.0
+      -74.0
      ],
      "yaw": 0
     },
     "dailyGift": {
      "p": [
-      74.0,
+      86.0,
       0.0,
-      -120.0
+      -74.0
      ],
-     "yaw": 180
+     "yaw": 90
     },
     "rebirth": {
      "p": [
-      118.0,
+      108.0,
       0.0,
-      -106.0
+      -66.0
      ],
-     "yaw": 180
+     "yaw": 0
     },
     "index": {
      "p": [
-      72.0,
+      84.0,
       0.0,
-      -108.0
+      -66.0
      ],
-     "yaw": 90
+     "yaw": 0
     },
     "stands": [
      {
       "slot": 1,
       "p": [
-       70.0,
+       72.0,
        0.0,
-       -88.0
+       -90.0
       ],
       "yaw": 90,
       "kit": "O_UpgradeStand_1_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "FireRate"
      },
      {
       "slot": 2,
       "p": [
-       70.0,
+       72.0,
        0.0,
-       -72.0
+       -74.0
       ],
       "yaw": 90,
       "kit": "O_UpgradeStand_2_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "BlasterRange"
      },
      {
       "slot": 3,
       "p": [
-       122.0,
+       120.0,
        0.0,
-       -88.0
+       -90.0
       ],
       "yaw": 270,
       "kit": "O_UpgradeStand_3_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PaintStrength"
      },
      {
       "slot": 4,
       "p": [
-       122.0,
+       120.0,
        0.0,
-       -72.0
+       -74.0
       ],
       "yaw": 270,
       "kit": "O_UpgradeStand_4_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PenSpace"
      }
     ],
@@ -4783,20 +7653,20 @@
      "p": [
       96,
       0,
-      -108
+      -100
      ],
      "size": [
       22,
       1,
       22
      ],
-     "note": "Pen part: the fenced lawn (pen floor top at y 0)"
+     "note": "Pen part: the fenced lawn (pen floor top at y 0); gates toward the pad and the far side"
     },
     "startSpawnZone": {
      "p": [
-      96,
+      106,
       3,
-      -91
+      -84
      ],
      "size": [
       12,
@@ -4804,15 +7674,15 @@
       6
      ],
      "yaw": 0,
-     "note": "15 studs from the spawn pad, axis-aligned (spec 3.3)"
+     "note": "beside the pen gate, 13 studs from the spawn pad, axis-aligned"
     },
     "markers": [
      {
       "name": "Guide_StandFireRate",
       "p": [
-       70.0,
+       72.0,
        3,
-       -88.0
+       -90.0
       ],
       "size": [
        4,
@@ -4832,7 +7702,7 @@
       "p": [
        96,
        3,
-       -108
+       -100
       ],
       "size": [
        6,
@@ -4845,6 +7715,47 @@
       "attributes": {
        "GuideKey": "Pen",
        "PlotIndex": 3
+      }
+     },
+     {
+      "name": "NestSpot",
+      "p": [
+       106.0,
+       3,
+       -74.0
+      ],
+      "size": [
+       3,
+       0.5,
+       3
+      ],
+      "tags": [
+       "PlotNestSpot",
+       "PaintNest"
+      ],
+      "attributes": {
+       "PlotIndex": 3,
+       "FaceYaw": 180
+      }
+     },
+     {
+      "name": "ShowcaseSpot",
+      "p": [
+       87.0,
+       0.5,
+       -82.0
+      ],
+      "size": [
+       5,
+       1,
+       5
+      ],
+      "tags": [
+       "PlotShowcaseSpot"
+      ],
+      "attributes": {
+       "PlotIndex": 3,
+       "FaceYaw": 180
       }
      }
     ]
@@ -4863,89 +7774,89 @@
     ],
     "spawn": {
      "p": [
-      76.0,
+      118.0,
       0.0,
       0.0
      ],
-     "yaw": 90
+     "yaw": 70
     },
     "dailyGift": {
      "p": [
-      120.0,
+      118.0,
       0.0,
-      22.0
+      10.0
      ],
-     "yaw": 90
+     "yaw": 180
     },
     "rebirth": {
      "p": [
-      106.0,
+      126.0,
       0.0,
-      -22.0
+      -12.0
      ],
      "yaw": 90
     },
     "index": {
      "p": [
-      108.0,
+      126.0,
       0.0,
-      24.0
+      12.0
      ],
-     "yaw": 180
+     "yaw": 90
     },
     "stands": [
      {
       "slot": 1,
       "p": [
-       72.0,
+       102.0,
        0.0,
-       26.0
+       24.0
       ],
       "yaw": 180,
       "kit": "O_UpgradeStand_1_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "FireRate"
      },
      {
       "slot": 2,
       "p": [
-       88.0,
+       118.0,
        0.0,
-       26.0
+       24.0
       ],
       "yaw": 180,
       "kit": "O_UpgradeStand_2_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "BlasterRange"
      },
      {
       "slot": 3,
       "p": [
-       72.0,
+       102.0,
        0.0,
-       -26.0
+       -24.0
       ],
       "yaw": 0,
       "kit": "O_UpgradeStand_3_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PaintStrength"
      },
      {
       "slot": 4,
       "p": [
-       88.0,
+       118.0,
        0.0,
-       -26.0
+       -24.0
       ],
       "yaw": 0,
       "kit": "O_UpgradeStand_4_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PenSpace"
      }
     ],
     "pen": {
      "p": [
-      108,
+      92,
       0,
       0
      ],
@@ -4954,13 +7865,13 @@
       1,
       22
      ],
-     "note": "Pen part: the fenced lawn (pen floor top at y 0)"
+     "note": "Pen part: the fenced lawn (pen floor top at y 0); gates toward the pad and the far side"
     },
     "startSpawnZone": {
      "p": [
-      91,
+      108,
       3,
-      0
+      -10
      ],
      "size": [
       12,
@@ -4968,15 +7879,15 @@
       6
      ],
      "yaw": 0,
-     "note": "15 studs from the spawn pad, axis-aligned (spec 3.3)"
+     "note": "beside the pen gate, 13 studs from the spawn pad, axis-aligned"
     },
     "markers": [
      {
       "name": "Guide_StandFireRate",
       "p": [
-       72.0,
+       102.0,
        3,
-       26.0
+       24.0
       ],
       "size": [
        4,
@@ -4994,7 +7905,7 @@
      {
       "name": "Guide_Pen",
       "p": [
-       108,
+       92,
        3,
        0
       ],
@@ -5009,6 +7920,47 @@
       "attributes": {
        "GuideKey": "Pen",
        "PlotIndex": 4
+      }
+     },
+     {
+      "name": "NestSpot",
+      "p": [
+       118.0,
+       3,
+       -10.0
+      ],
+      "size": [
+       3,
+       0.5,
+       3
+      ],
+      "tags": [
+       "PlotNestSpot",
+       "PaintNest"
+      ],
+      "attributes": {
+       "PlotIndex": 4,
+       "FaceYaw": 270
+      }
+     },
+     {
+      "name": "ShowcaseSpot",
+      "p": [
+       110.0,
+       0.5,
+       9.0
+      ],
+      "size": [
+       5,
+       1,
+       5
+      ],
+      "tags": [
+       "PlotShowcaseSpot"
+      ],
+      "attributes": {
+       "PlotIndex": 4,
+       "FaceYaw": 270
       }
      }
     ]
@@ -5029,81 +7981,81 @@
      "p": [
       96.0,
       0.0,
-      76.0
+      118.0
      ],
-     "yaw": 0
+     "yaw": 10
     },
     "dailyGift": {
      "p": [
-      74.0,
+      86.0,
       0.0,
-      120.0
+      118.0
      ],
-     "yaw": 0
+     "yaw": 90
     },
     "rebirth": {
      "p": [
-      118.0,
+      108.0,
       0.0,
-      106.0
+      126.0
      ],
      "yaw": 0
     },
     "index": {
      "p": [
-      72.0,
+      84.0,
       0.0,
-      108.0
+      126.0
      ],
-     "yaw": 90
+     "yaw": 0
     },
     "stands": [
      {
       "slot": 1,
       "p": [
-       70.0,
+       72.0,
        0.0,
-       72.0
+       102.0
       ],
       "yaw": 90,
       "kit": "O_UpgradeStand_1_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "FireRate"
      },
      {
       "slot": 2,
       "p": [
-       70.0,
+       72.0,
        0.0,
-       88.0
+       118.0
       ],
       "yaw": 90,
       "kit": "O_UpgradeStand_2_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "BlasterRange"
      },
      {
       "slot": 3,
       "p": [
-       122.0,
+       120.0,
        0.0,
-       72.0
+       102.0
       ],
       "yaw": 270,
       "kit": "O_UpgradeStand_3_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PaintStrength"
      },
      {
       "slot": 4,
       "p": [
-       122.0,
+       120.0,
        0.0,
-       88.0
+       118.0
       ],
       "yaw": 270,
       "kit": "O_UpgradeStand_4_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PenSpace"
      }
     ],
@@ -5111,20 +8063,20 @@
      "p": [
       96,
       0,
-      108
+      92
      ],
      "size": [
       22,
       1,
       22
      ],
-     "note": "Pen part: the fenced lawn (pen floor top at y 0)"
+     "note": "Pen part: the fenced lawn (pen floor top at y 0); gates toward the pad and the far side"
     },
     "startSpawnZone": {
      "p": [
-      96,
+      106,
       3,
-      91
+      108
      ],
      "size": [
       12,
@@ -5132,15 +8084,15 @@
       6
      ],
      "yaw": 0,
-     "note": "15 studs from the spawn pad, axis-aligned (spec 3.3)"
+     "note": "beside the pen gate, 13 studs from the spawn pad, axis-aligned"
     },
     "markers": [
      {
       "name": "Guide_StandFireRate",
       "p": [
-       70.0,
+       72.0,
        3,
-       72.0
+       102.0
       ],
       "size": [
        4,
@@ -5160,7 +8112,7 @@
       "p": [
        96,
        3,
-       108
+       92
       ],
       "size": [
        6,
@@ -5173,6 +8125,47 @@
       "attributes": {
        "GuideKey": "Pen",
        "PlotIndex": 5
+      }
+     },
+     {
+      "name": "NestSpot",
+      "p": [
+       106.0,
+       3,
+       118.0
+      ],
+      "size": [
+       3,
+       0.5,
+       3
+      ],
+      "tags": [
+       "PlotNestSpot",
+       "PaintNest"
+      ],
+      "attributes": {
+       "PlotIndex": 5,
+       "FaceYaw": 180
+      }
+     },
+     {
+      "name": "ShowcaseSpot",
+      "p": [
+       87.0,
+       0.5,
+       110.0
+      ],
+      "size": [
+       5,
+       1,
+       5
+      ],
+      "tags": [
+       "PlotShowcaseSpot"
+      ],
+      "attributes": {
+       "PlotIndex": 5,
+       "FaceYaw": 180
       }
      }
     ]
@@ -5193,81 +8186,81 @@
      "p": [
       0.0,
       0.0,
-      76.0
+      118.0
      ],
      "yaw": 0
     },
     "dailyGift": {
      "p": [
-      -22.0,
+      -10.0,
       0.0,
-      120.0
+      118.0
      ],
-     "yaw": 0
+     "yaw": 90
     },
     "rebirth": {
      "p": [
-      22.0,
+      12.0,
       0.0,
-      106.0
+      126.0
      ],
      "yaw": 0
     },
     "index": {
      "p": [
-      -24.0,
+      -12.0,
       0.0,
-      108.0
+      126.0
      ],
-     "yaw": 90
+     "yaw": 0
     },
     "stands": [
      {
       "slot": 1,
       "p": [
-       -26.0,
+       -24.0,
        0.0,
-       72.0
+       102.0
       ],
       "yaw": 90,
       "kit": "O_UpgradeStand_1_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "FireRate"
      },
      {
       "slot": 2,
       "p": [
-       -26.0,
+       -24.0,
        0.0,
-       88.0
+       118.0
       ],
       "yaw": 90,
       "kit": "O_UpgradeStand_2_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "BlasterRange"
      },
      {
       "slot": 3,
       "p": [
-       26.0,
+       24.0,
        0.0,
-       72.0
+       102.0
       ],
       "yaw": 270,
       "kit": "O_UpgradeStand_3_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PaintStrength"
      },
      {
       "slot": 4,
       "p": [
-       26.0,
+       24.0,
        0.0,
-       88.0
+       118.0
       ],
       "yaw": 270,
       "kit": "O_UpgradeStand_4_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PenSpace"
      }
     ],
@@ -5275,20 +8268,20 @@
      "p": [
       0,
       0,
-      108
+      92
      ],
      "size": [
       22,
       1,
       22
      ],
-     "note": "Pen part: the fenced lawn (pen floor top at y 0)"
+     "note": "Pen part: the fenced lawn (pen floor top at y 0); gates toward the pad and the far side"
     },
     "startSpawnZone": {
      "p": [
-      0,
+      10,
       3,
-      91
+      108
      ],
      "size": [
       12,
@@ -5296,15 +8289,15 @@
       6
      ],
      "yaw": 0,
-     "note": "15 studs from the spawn pad, axis-aligned (spec 3.3)"
+     "note": "beside the pen gate, 13 studs from the spawn pad, axis-aligned"
     },
     "markers": [
      {
       "name": "Guide_StandFireRate",
       "p": [
-       -26.0,
+       -24.0,
        3,
-       72.0
+       102.0
       ],
       "size": [
        4,
@@ -5324,7 +8317,7 @@
       "p": [
        0,
        3,
-       108
+       92
       ],
       "size": [
        6,
@@ -5337,6 +8330,47 @@
       "attributes": {
        "GuideKey": "Pen",
        "PlotIndex": 6
+      }
+     },
+     {
+      "name": "NestSpot",
+      "p": [
+       10.0,
+       3,
+       118.0
+      ],
+      "size": [
+       3,
+       0.5,
+       3
+      ],
+      "tags": [
+       "PlotNestSpot",
+       "PaintNest"
+      ],
+      "attributes": {
+       "PlotIndex": 6,
+       "FaceYaw": 180
+      }
+     },
+     {
+      "name": "ShowcaseSpot",
+      "p": [
+       -9.0,
+       0.5,
+       110.0
+      ],
+      "size": [
+       5,
+       1,
+       5
+      ],
+      "tags": [
+       "PlotShowcaseSpot"
+      ],
+      "attributes": {
+       "PlotIndex": 6,
+       "FaceYaw": 180
       }
      }
     ]
@@ -5357,81 +8391,81 @@
      "p": [
       -96.0,
       0.0,
-      76.0
+      118.0
      ],
      "yaw": 0
     },
     "dailyGift": {
      "p": [
-      -118.0,
+      -106.0,
       0.0,
-      120.0
+      118.0
      ],
-     "yaw": 0
+     "yaw": 90
     },
     "rebirth": {
      "p": [
-      -74.0,
+      -84.0,
       0.0,
-      106.0
+      126.0
      ],
      "yaw": 0
     },
     "index": {
      "p": [
-      -120.0,
+      -108.0,
       0.0,
-      108.0
+      126.0
      ],
-     "yaw": 90
+     "yaw": 0
     },
     "stands": [
      {
       "slot": 1,
       "p": [
-       -122.0,
+       -120.0,
        0.0,
-       72.0
+       102.0
       ],
       "yaw": 90,
       "kit": "O_UpgradeStand_1_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "FireRate"
      },
      {
       "slot": 2,
       "p": [
-       -122.0,
+       -120.0,
        0.0,
-       88.0
+       118.0
       ],
       "yaw": 90,
       "kit": "O_UpgradeStand_2_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "BlasterRange"
      },
      {
       "slot": 3,
       "p": [
-       -70.0,
+       -72.0,
        0.0,
-       72.0
+       102.0
       ],
       "yaw": 270,
       "kit": "O_UpgradeStand_3_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PaintStrength"
      },
      {
       "slot": 4,
       "p": [
-       -70.0,
+       -72.0,
        0.0,
-       88.0
+       118.0
       ],
       "yaw": 270,
       "kit": "O_UpgradeStand_4_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PenSpace"
      }
     ],
@@ -5439,20 +8473,20 @@
      "p": [
       -96,
       0,
-      108
+      92
      ],
      "size": [
       22,
       1,
       22
      ],
-     "note": "Pen part: the fenced lawn (pen floor top at y 0)"
+     "note": "Pen part: the fenced lawn (pen floor top at y 0); gates toward the pad and the far side"
     },
     "startSpawnZone": {
      "p": [
-      -96,
+      -86,
       3,
-      91
+      108
      ],
      "size": [
       12,
@@ -5460,15 +8494,15 @@
       6
      ],
      "yaw": 0,
-     "note": "15 studs from the spawn pad, axis-aligned (spec 3.3)"
+     "note": "beside the pen gate, 13 studs from the spawn pad, axis-aligned"
     },
     "markers": [
      {
       "name": "Guide_StandFireRate",
       "p": [
-       -122.0,
+       -120.0,
        3,
-       72.0
+       102.0
       ],
       "size": [
        4,
@@ -5488,7 +8522,7 @@
       "p": [
        -96,
        3,
-       108
+       92
       ],
       "size": [
        6,
@@ -5501,6 +8535,47 @@
       "attributes": {
        "GuideKey": "Pen",
        "PlotIndex": 7
+      }
+     },
+     {
+      "name": "NestSpot",
+      "p": [
+       -86.0,
+       3,
+       118.0
+      ],
+      "size": [
+       3,
+       0.5,
+       3
+      ],
+      "tags": [
+       "PlotNestSpot",
+       "PaintNest"
+      ],
+      "attributes": {
+       "PlotIndex": 7,
+       "FaceYaw": 180
+      }
+     },
+     {
+      "name": "ShowcaseSpot",
+      "p": [
+       -105.0,
+       0.5,
+       110.0
+      ],
+      "size": [
+       5,
+       1,
+       5
+      ],
+      "tags": [
+       "PlotShowcaseSpot"
+      ],
+      "attributes": {
+       "PlotIndex": 7,
+       "FaceYaw": 180
       }
      }
     ]
@@ -5519,7 +8594,7 @@
     ],
     "spawn": {
      "p": [
-      -76.0,
+      -118.0,
       0.0,
       0.0
      ],
@@ -5527,81 +8602,81 @@
     },
     "dailyGift": {
      "p": [
-      -120.0,
+      -118.0,
       0.0,
-      -22.0
+      -10.0
      ],
-     "yaw": 270
+     "yaw": 0
     },
     "rebirth": {
      "p": [
-      -106.0,
+      -126.0,
       0.0,
-      22.0
+      12.0
      ],
      "yaw": 270
     },
     "index": {
      "p": [
-      -108.0,
+      -126.0,
       0.0,
-      -24.0
+      -12.0
      ],
-     "yaw": 0
+     "yaw": 270
     },
     "stands": [
      {
       "slot": 1,
       "p": [
-       -72.0,
+       -102.0,
        0.0,
-       -26.0
+       -24.0
       ],
       "yaw": 0,
       "kit": "O_UpgradeStand_1_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "FireRate"
      },
      {
       "slot": 2,
       "p": [
-       -88.0,
+       -118.0,
        0.0,
-       -26.0
+       -24.0
       ],
       "yaw": 0,
       "kit": "O_UpgradeStand_2_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "BlasterRange"
      },
      {
       "slot": 3,
       "p": [
-       -72.0,
+       -102.0,
        0.0,
-       26.0
+       24.0
       ],
       "yaw": 180,
       "kit": "O_UpgradeStand_3_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PaintStrength"
      },
      {
       "slot": 4,
       "p": [
-       -88.0,
+       -118.0,
        0.0,
-       26.0
+       24.0
       ],
       "yaw": 180,
       "kit": "O_UpgradeStand_4_Lite",
-      "note": "O_UpgradeStand: board faces the lane beside the spawn pad",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PenSpace"
      }
     ],
     "pen": {
      "p": [
-      -108,
+      -92,
       0,
       0
      ],
@@ -5610,13 +8685,13 @@
       1,
       22
      ],
-     "note": "Pen part: the fenced lawn (pen floor top at y 0)"
+     "note": "Pen part: the fenced lawn (pen floor top at y 0); gates toward the pad and the far side"
     },
     "startSpawnZone": {
      "p": [
-      -91,
+      -108,
       3,
-      0
+      10
      ],
      "size": [
       12,
@@ -5624,15 +8699,15 @@
       6
      ],
      "yaw": 0,
-     "note": "15 studs from the spawn pad, axis-aligned (spec 3.3)"
+     "note": "beside the pen gate, 13 studs from the spawn pad, axis-aligned"
     },
     "markers": [
      {
       "name": "Guide_StandFireRate",
       "p": [
-       -72.0,
+       -102.0,
        3,
-       -26.0
+       -24.0
       ],
       "size": [
        4,
@@ -5650,7 +8725,7 @@
      {
       "name": "Guide_Pen",
       "p": [
-       -108,
+       -92,
        3,
        0
       ],
@@ -5665,6 +8740,47 @@
       "attributes": {
        "GuideKey": "Pen",
        "PlotIndex": 8
+      }
+     },
+     {
+      "name": "NestSpot",
+      "p": [
+       -118.0,
+       3,
+       10.0
+      ],
+      "size": [
+       3,
+       0.5,
+       3
+      ],
+      "tags": [
+       "PlotNestSpot",
+       "PaintNest"
+      ],
+      "attributes": {
+       "PlotIndex": 8,
+       "FaceYaw": 90
+      }
+     },
+     {
+      "name": "ShowcaseSpot",
+      "p": [
+       -110.0,
+       0.5,
+       -9.0
+      ],
+      "size": [
+       5,
+       1,
+       5
+      ],
+      "tags": [
+       "PlotShowcaseSpot"
+      ],
+      "attributes": {
+       "PlotIndex": 8,
+       "FaceYaw": 90
       }
      }
     ]
@@ -5828,6 +8944,25 @@
      "FusionForge"
     ],
     "attributes": {}
+   },
+   {
+    "name": "GroupBoard",
+    "role": "groupBoard",
+    "p": [
+     37.0,
+     3.0,
+     58.0
+    ],
+    "yaw": 0,
+    "promptSize": [
+     10,
+     8,
+     8
+    ],
+    "tags": [
+     "GroupBoard"
+    ],
+    "attributes": {}
    }
   ],
   "markers": [
@@ -5905,6 +9040,75 @@
     ],
     "attributes": {
      "GuideKey": "Gate:Meadow_04"
+    }
+   },
+   {
+    "name": "LeaderboardMount1",
+    "p": [
+     -38,
+     9,
+     57.4
+    ],
+    "size": [
+     12,
+     10,
+     0.4
+    ],
+    "tags": [
+     "LeaderboardMount",
+     "Leaderboard"
+    ],
+    "attributes": {
+     "MountId": "South1",
+     "FaceYaw": 0,
+     "Board": "TopIncome",
+     "Note": "board faces -Z (north, the plaza); 12 x 10 studs"
+    }
+   },
+   {
+    "name": "LeaderboardMount2",
+    "p": [
+     -20,
+     9,
+     57.4
+    ],
+    "size": [
+     12,
+     10,
+     0.4
+    ],
+    "tags": [
+     "LeaderboardMount",
+     "Leaderboard"
+    ],
+    "attributes": {
+     "MountId": "South2",
+     "FaceYaw": 0,
+     "Board": "TotalTames",
+     "Note": "board faces -Z (north, the plaza); 12 x 10 studs"
+    }
+   },
+   {
+    "name": "LeaderboardMount3",
+    "p": [
+     22,
+     9,
+     57.4
+    ],
+    "size": [
+     12,
+     10,
+     0.4
+    ],
+    "tags": [
+     "LeaderboardMount",
+     "Leaderboard"
+    ],
+    "attributes": {
+     "MountId": "South3",
+     "FaceYaw": 0,
+     "Board": "Rebirths",
+     "Note": "board faces -Z (north, the plaza); 12 x 10 studs"
     }
    }
   ],
@@ -6123,16 +9327,16 @@
     "kit": "T_Rock_Lip_64_C",
     "p": [
      -96.05,
-     -5.0,
-     -142.95
+     -5.05,
+     -143.05
     ],
     "yaw": 0,
     "solid": false,
     "role": "bluff",
     "nudge": [
      -0.05,
-     0.0,
-     0.05
+     -0.05,
+     -0.05
     ]
    },
    {
@@ -6203,7 +9407,7 @@
     "kit": "T_Rock_Lip_64_A",
     "p": [
      95.95,
-     -5.0,
+     -5.05,
      -142.9
     ],
     "yaw": 0,
@@ -6211,7 +9415,7 @@
     "role": "bluff",
     "nudge": [
      -0.05,
-     0.0,
+     -0.05,
      0.1
     ]
    },
@@ -6877,7 +10081,7 @@
     "p": [
      -130.05,
      -52.55,
-     -130.05
+     -130.1
     ],
     "yaw": 0,
     "solid": false,
@@ -6885,7 +10089,7 @@
     "nudge": [
      -0.05,
      -0.05,
-     -0.05
+     -0.1
     ]
    },
    {
@@ -7069,7 +10273,7 @@
     "p": [
      -78.95,
      -243.55,
-     79.95
+     80.0
     ],
     "yaw": 0,
     "solid": false,
@@ -7077,7 +10281,7 @@
     "nudge": [
      0.05,
      -0.05,
-     -0.05
+     0.0
     ]
    },
    {
@@ -7085,7 +10289,7 @@
     "p": [
      79.9,
      -243.45,
-     79.9
+     79.95
     ],
     "yaw": 0,
     "solid": false,
@@ -7093,7 +10297,7 @@
     "nudge": [
      -0.1,
      0.05,
-     -0.1
+     -0.05
     ]
    },
    {
