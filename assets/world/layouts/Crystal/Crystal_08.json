@@ -1095,13 +1095,18 @@
   {
    "kit": "T_Rock_Lip_8_C",
    "p": [
-    65.0,
+    65.05,
     0.0,
     60.0
    ],
    "yaw": 90,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
   },
   {
    "kit": "T_Ramp_Stairs_H5_A",

@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 1286,
+  "sharedTris": 1214,
   "tags": [
     "terrain",
     "cliff",
@@ -49,10 +49,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1286,
+  "tris": 1214,
   "budget": 3200,
   "overBudget": false,
-  "voxelCount": 18090,
+  "voxelCount": 18147,
   "roles": [
     "cliff",
     "cliff.dark",
@@ -73,7 +73,7 @@
       "name": "T_Rock_CornerOut_H48_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1286,
+      "tris": 1214,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -92,8 +92,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "af3114e71cc6f5fc",
-  "glbHash": "b8ea190555ea375e",
+  "geometryHash": "0b8659a1a3508610",
+  "glbHash": "4613fa9980ce001f",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -102,7 +102,7 @@
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.003,
+    "mesh": 0.004,
     "bake": 0.0,
     "render": 0.0
   }
