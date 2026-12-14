@@ -184,6 +184,13 @@ Theme7.coverage = {
 	tablet = { w = 0.80, h = 0.80 },
 	desktop = { w = 0.70, h = 0.72 },
 } :: { [string]: { w: number, h: number } }
+-- A large panel (module.large = true; the one-page Pets panel, owner 15 Dec: "UI should take up more of the
+-- screen"): about 80 x 80 percent on PC, still centred, still under the coin plate (Kit7.shell clears it).
+Theme7.largeCoverage = {
+	phone = { w = 0.90, h = 0.82 },
+	tablet = { w = 0.86, h = 0.84 },
+	desktop = { w = 0.80, h = 0.80 },
+} :: { [string]: { w: number, h: number } }
 Theme7.popupCoverage = {
 	phone = { w = 0.62, h = 0.78 },
 	tablet = { w = 0.50, h = 0.55 },
@@ -370,8 +377,9 @@ function Theme7.labelOn(key: string): number
 end
 
 -- Panel window size in design px for a screen of w by h design px.
-function Theme7.panelSize(form: string?, w: number, h: number): (number, number)
-	local c = Theme7.coverage[form or "phone"] or Theme7.coverage.phone
+function Theme7.panelSize(form: string?, w: number, h: number, large: boolean?): (number, number)
+	local cov = if large then Theme7.largeCoverage else Theme7.coverage
+	local c = cov[form or "phone"] or cov.phone
 	local g = Theme7.grid
 	return math.floor(w * c.w / g) * g, math.floor(h * c.h / g) * g
 end

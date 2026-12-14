@@ -1,17 +1,20 @@
 --!strict
--- The one-page Pets panel (owner request, 14 Dec 2026: "integrated all into one single page"). Pure: sizes in, rects
--- out, so Lune walks every rect at phone, tablet and PC sizes (tests/ui_pets_one.spec.luau).
---
---   TOP     the team strip: "Team" and the count, the slots, the team boost (phones also carry Sort and Show here)
---   LEFT    about 60 percent: Sort and Show chips (tablet and PC), then the one grid well; the last tile is
---           "Get more pets"
---   RIGHT   about 40 percent: the selected pet in a scrolling column: the detail card (render, name, rarity,
---           power, stats, then Equip, Level up and Release in one block) and the Upgrade card (Add star, Make Shiny,
---           Make Gold as action tiles, with the Substitutes switch in its header)
---
--- Spacing is an 8 pt grid: nothing touches, the smallest gap is GAP (8) and cards sit CARD_GAP (12) apart. A
--- button's rect here is its face AND its block edge, so the gap is measured from what the player sees.
--- Portrait phones (a body under STACK_W wide) put the grid over the detail column.
+-- The one-page Pets panel (owner request, 14 Dec 2026: "integrated all into one single page"; 15 Dec: everything
+-- visible at once). Pure: sizes in, rects out, so Lune walks every rect at phone, tablet and PC sizes
+-- (tests/ui_pets_one.spec.luau). Four modes:
+--   "three"   PC and tablet landscape (body at least THREE_W wide): the team strip across the top, then three
+--             columns that never scroll: the grid (about 44 percent), the selected pet's detail card with Equip,
+--             Level up and Release (about 28), and the Upgrade card, Fuse as a three-step ladder (about 28).
+--   "phone"   landscape phones: two columns. The team strip (with compact Sort and Show) heads the grid column;
+--             the detail column runs the full height with a compact card: a 64 pt render with name, level, rarity
+--             and power beside it, Equip / Level up / Release in one row, then the ladder strip (three steps and
+--             the fuse button). All of that is on the first screen; the result line, Substitutes and the boosts
+--             follow below it.
+--   "two"     narrower PC and tablet bodies: the strip on top, the grid (60) and a scrolling detail column (40)
+--             with the Upgrade card under the detail card.
+--   "stacked" portrait phones (a body under STACK_W wide): the grid over the scrolling detail column.
+-- Spacing is a 4 pt grid: nothing touches, the smallest gap is GAP (8) and cards sit CARD_GAP (12) apart. A
+-- button's rect is its face AND its block edge, so gaps are measured from what the player sees (polish 8, A1).
 
 local PageLayout = {}
 
@@ -43,9 +46,9 @@ export type Strip = {
 -- the Sort and Show chips (landscape phones).
 function PageLayout.strip(w: number, h: number, slotCount: number, phone: boolean, withChips: boolean?): Strip
 	local pad = PageLayout.PAD
-	local labelW = if phone then 64 else 96
+	local labelW = if phone then 56 else 96
 	local boostW = if phone then 112 else 160
-	local chipW = 96
+	local chipW = if phone then 72 else 96 -- phones: the mode alone ("Power", "All")
 	local chips: { Rect } = {}
 	local right = w - pad
 	if withChips then
@@ -133,61 +136,6 @@ function PageLayout.tile(w: number, h: number, edge: number): Tile
 end
 
 ------------------------------------------------------------------------ the detail column
--- The detail card in the same shape DetailCard.build reads (PetsModel.DetailLayout plus `power`), at its natural
--- height (the column scrolls). Order: the pet render with its name, level, rarity and power beside it; the XP bar;
--- the action block (Equip across, then Level up and Release); then the two boost rows. The render grows with the
--- column (colH) so that the whole action block is on the first screen where the column allows it (tablet and PC).
--- Button rects here are faces, as DetailCard expects; `h` is the card's face height.
-export type Detail = {
-	tall: boolean, art: Rect, name: Rect, rarity: Rect, level: Rect, power: Rect, xp: Rect, stats: { Rect }, statRows: boolean,
-	equip: Rect, levelUp: Rect, release: Rect, h: number, edge: number,
-}
-function PageLayout.detail(w: number, minTouch: number, edge: number, phone: boolean, colH: number?, form: string?): Detail
-	local pad = PageLayout.PAD
-	local gap = PageLayout.GAP
-	local inner = w - pad * 2
-	-- A4: Equip is a large button, Level up medium, Release small (heights are face plus edge; never under the
-	-- touch target)
-	local f = form or (if phone then "phone" else "desktop")
-	local b1 = math.max(PageLayout.buttonH("large", f), minTouch + edge) - edge
-	local b2 = math.max(PageLayout.buttonH("medium", f), minTouch + edge) - edge
-	local b3 = math.max(PageLayout.buttonH("small", f), minTouch + edge) - edge
-	-- everything under the render down to the end of the action block
-	local below = PageLayout.CARD_GAP + 24 + gap + b1 + edge + gap + b2 + edge + pad
-	local art = math.floor(math.clamp((colH or 0) - pad - below, 92, math.max(92, math.min(160, math.floor(inner * 0.45)))))
-	local y = pad
-	local tx = pad + art + PageLayout.CARD_GAP
-	local tw = inner - art - PageLayout.CARD_GAP
-	-- name, rarity and power beside the render, centred on it
-	local block = 28 + gap + 24 + gap + 24
-	local ty = y + math.max(0, math.floor((art - block) / 2))
-	local levelW = math.min(72, math.floor(tw * 0.4))
-	local name = r(tx, ty, tw - levelW - gap, 28)
-	local level = r(tx + tw - levelW, ty + 4, levelW, 20)
-	local rarity = r(tx, ty + 28 + gap, math.min(128, tw), 24)
-	local power = r(tx, ty + 28 + gap + 24 + gap, tw, 24)
-	local artR = r(pad, y, art, art)
-	y += art + PageLayout.CARD_GAP
-	local xp = r(pad, y, inner, 24)
-	y += 24 + gap
-	local equip = r(pad, y, inner, b1)
-	y += b1 + edge + gap
-	local releaseW = math.floor(math.clamp(inner * 0.34, math.max(minTouch, 72), 136))
-	local levelUp = r(pad, y, inner - releaseW - gap, b2)
-	local release = r(pad + inner - releaseW, y + math.floor((b2 - b3) / 2), releaseW, b3)
-	y += b2 + edge + pad
-	local stats: { Rect } = {}
-	for i = 1, 2 do
-		stats[i] = r(pad, y, inner, 24)
-		y += 24 + if i < 2 then gap else 0
-	end
-	y += pad
-	return {
-		tall = false, art = artR, name = name, rarity = rarity, level = level, power = power, xp = xp, stats = stats, statRows = true,
-		equip = equip, levelUp = levelUp, release = release, h = y, edge = edge,
-	}
-end
-
 -- Button heights by A4 (docs/ui_polish8.md), face plus edge, phone / tablet / PC.
 PageLayout.BUTTON = {
 	large = { phone = 56, tablet = 60, desktop = 64 },
@@ -250,12 +198,142 @@ function PageLayout.upgrade(w: number, form: string?): Upgrade
 	}
 end
 
+-- The detail card in the shape DetailCard.build reads (PetsModel.DetailLayout plus `power`, and for the compact phone
+-- card `ladder`, `extra` and `confirm`). Button rects are faces, as DetailCard expects; `h` is the card's face height
+-- and `first` the height of what must be on the first screen.
+export type Ladder = { steps: { Rect }, button: Rect }
+export type Extra = { stepTitle: Rect, result: Rect, switch: Rect, switchLabel: Rect }
+export type Detail = {
+	tall: boolean, compact: boolean, art: Rect, name: Rect, rarity: Rect, level: Rect, power: Rect, xp: Rect?, stats: { Rect }, statRows: boolean,
+	equip: Rect, levelUp: Rect, release: Rect, h: number, first: number, edge: number,
+	ladder: Ladder?, extra: Extra?, confirm: Rect?,
+}
+
+-- The full card (modes "three", "two", "stacked"): the render with name, level, rarity and power beside it; the XP
+-- bar; Equip (large) across, then Level up (medium) and Release (small); then the boost rows. The render grows with
+-- the column. fit: the column does not scroll, so the boost rows are left out when they would not fit in colH.
+function PageLayout.detail(w: number, minTouch: number, edge: number, phone: boolean, colH: number?, form: string?, fit: boolean?): Detail
+	local pad = PageLayout.PAD
+	local gap = PageLayout.GAP
+	local inner = w - pad * 2
+	-- A4: Equip is a large button, Level up medium, Release small (heights are face plus edge; never under the
+	-- touch target)
+	local f = form or (if phone then "phone" else "desktop")
+	local b1 = math.max(PageLayout.buttonH("large", f), minTouch + edge) - edge
+	local b2 = math.max(PageLayout.buttonH("medium", f), minTouch + edge) - edge
+	local b3 = math.max(PageLayout.buttonH("small", f), minTouch + edge) - edge
+	-- everything under the render down to the end of the action block
+	local below = PageLayout.CARD_GAP + 24 + gap + b1 + edge + gap + b2 + edge + pad
+	local art = math.floor(math.clamp((colH or 0) - pad - below, 72, math.max(72, math.min(160, math.floor(inner * 0.45)))))
+	local y = pad
+	local tx = pad + art + PageLayout.CARD_GAP
+	local tw = inner - art - PageLayout.CARD_GAP
+	-- name, rarity and power beside the render, centred on it
+	local block = 28 + gap + 24 + gap + 24
+	local rowH = math.max(art, block)
+	local ty = y + math.floor((rowH - block) / 2)
+	local levelW = math.min(72, math.floor(tw * 0.4))
+	local name = r(tx, ty, tw - levelW - gap, 28)
+	local level = r(tx + tw - levelW, ty + 4, levelW, 20)
+	local rarity = r(tx, ty + 28 + gap, math.min(128, tw), 24)
+	local power = r(tx, ty + 28 + gap + 24 + gap, tw, 24)
+	local artR = r(pad, y + math.floor((rowH - art) / 2), art, art)
+	y += rowH + PageLayout.CARD_GAP
+	local xp = r(pad, y, inner, 24)
+	y += 24 + gap
+	local equip = r(pad, y, inner, b1)
+	y += b1 + edge + gap
+	local releaseW = math.floor(math.clamp(inner * 0.34, math.max(minTouch, 72), 136))
+	local levelUp = r(pad, y, inner - releaseW - gap, b2)
+	local release = r(pad + inner - releaseW, y + math.floor((b2 - b3) / 2), releaseW, b3)
+	y += b2 + edge + pad
+	local first = y
+	local stats: { Rect } = {}
+	local statsH = gap + 24 + gap + 24
+	if not fit or colH == nil or y + statsH + edge <= colH then
+		y += gap - pad -- the boosts follow the actions a GAP lower, then the card's padding
+		for i = 1, 2 do
+			stats[i] = r(pad, y, inner, 24)
+			y += 24 + if i < 2 then gap else 0
+		end
+		y += pad
+	end
+	return {
+		tall = false, compact = false, art = artR, name = name, rarity = rarity, level = level, power = power, xp = xp, stats = stats, statRows = true,
+		equip = equip, levelUp = levelUp, release = release, h = y, first = first, edge = edge,
+	}
+end
+
+-- The compact phone card (mode "phone"), padding 8: the 64 pt render with the name and level on one line and the
+-- rarity and power on the next beside it; Equip, Level up and Release in one row; the ladder strip (the three
+-- 40 pt steps, then the fuse button). That is the first screen. Below it: the chosen step's name and result line,
+-- the Substitutes switch, and the two boost rows. confirm: where the Release confirm covers the first screen.
+function PageLayout.compact(w: number, minTouch: number, edge: number, form: string?): Detail
+	local pad = PageLayout.GAP
+	local gap = PageLayout.GAP
+	local inner = w - pad * 2
+	local art = 64
+	local y = pad
+	local tx = pad + art + PageLayout.CARD_GAP
+	local tw = inner - art - PageLayout.CARD_GAP
+	local levelW = 48
+	local name = r(tx, y + 2, tw - levelW - gap, 24)
+	local level = r(tx + tw - levelW, y + 4, levelW, 20)
+	local rarityW = math.min(104, math.floor(tw * 0.55))
+	local rarity = r(tx, y + 2 + 24 + gap, rarityW, 24)
+	local power = r(tx + rarityW + gap, y + 2 + 24 + gap, tw - rarityW - gap, 24)
+	local artR = r(pad, y, art, art)
+	y += art + gap
+	local b = math.max(PageLayout.buttonH("medium", form), minTouch + edge) - edge
+	local equipW = math.floor(inner * 0.3)
+	local releaseW = math.floor(inner * 0.26)
+	local levelW2 = inner - equipW - releaseW - gap * 2
+	local equip = r(pad, y, equipW, b)
+	local levelUp = r(pad + equipW + gap, y, levelW2, b)
+	local release = r(pad + inner - releaseW, y, releaseW, b)
+	y += b + edge + gap
+	-- the ladder strip: three 40 pt steps (5 pt edge), then the fuse button
+	local step = 40
+	local rowH = b + edge
+	local steps: { Rect } = {}
+	for i = 1, 3 do
+		steps[i] = r(pad + (i - 1) * (step + gap), y + math.floor((rowH - step - 5) / 2), step, step + 5)
+	end
+	local bx = pad + 3 * step + 2 * gap + PageLayout.CARD_GAP
+	local ladder = { steps = steps, button = r(bx, y, pad + inner - bx, b) }
+	y += rowH + pad
+	local first = y
+	-- below the first screen
+	y += 4
+	local stepTitle = r(pad, y, inner, 24)
+	y += 24 + gap
+	local result = r(pad, y, inner, 20)
+	y += 20 + PageLayout.CARD_GAP
+	local switch = r(pad, y, 64, 36)
+	local switchLabel = r(pad + 64 + PageLayout.CARD_GAP, y + 6, inner - 64 - PageLayout.CARD_GAP, 24)
+	y += 36 + PageLayout.CARD_GAP
+	local stats: { Rect } = {}
+	for i = 1, 2 do
+		stats[i] = r(pad, y, inner, 24)
+		y += 24 + if i < 2 then gap else 0
+	end
+	y += pad
+	return {
+		tall = false, compact = true, art = artR, name = name, rarity = rarity, level = level, power = power, xp = nil, stats = stats, statRows = true,
+		equip = equip, levelUp = levelUp, release = release, h = y, first = first, edge = edge,
+		ladder = ladder, extra = { stepTitle = stepTitle, result = result, switch = switch, switchLabel = switchLabel },
+		confirm = r(4, 4, w - 8, first - 8),
+	}
+end
+
 ------------------------------------------------------------------------ the page
+PageLayout.THREE_W = 860 -- a non-phone body at least this wide gets three columns
+
 export type Page = {
-	stacked: boolean, phone: boolean,
-	strip: Strip, chips: { Rect }, -- Sort and Show above the grid (tablet and PC; empty on phones, where the strip has them)
+	mode: string, stacked: boolean, phone: boolean,
+	strip: Strip, chips: { Rect }, -- Sort and Show above the grid (empty when the strip has them)
 	gridCol: Rect, grid: Grid,
-	detailCol: Rect, detail: Detail, upgrade: Upgrade, detailContentH: number,
+	detailCol: Rect, detail: Detail, upgradeCol: Rect?, upgrade: Upgrade?, detailContentH: number,
 }
 
 -- w, h: the panel body (design px). form: "phone" | "tablet" | "desktop". tiles: pets + 1 ("Get more pets").
@@ -264,47 +342,80 @@ function PageLayout.page(w: number, h: number, form: string?, minTouch: number, 
 	buttonEdge: number?, cardEdge: number?): Page
 	local bEdge = buttonEdge or 6
 	local cEdge = cardEdge or 5
+	local G = PageLayout.CARD_GAP
 	local phone = form == nil or form == "phone"
 	local stacked = w < PageLayout.STACK_W
+	local mode = if stacked then "stacked" elseif phone then "phone" elseif w >= PageLayout.THREE_W then "three" else "two"
+	local chips: { Rect } = {}
+	local function chipsAt(col: Rect): number
+		local cw = if phone then 112 else 152
+		chips[1] = r(col.x, col.y, cw, PageLayout.CHIP_H)
+		chips[2] = r(col.x + cw + PageLayout.GAP, col.y, cw, PageLayout.CHIP_H)
+		return col.y + PageLayout.CHIP_H + PageLayout.GAP
+	end
+	if mode == "phone" then
+		local stripH = 56
+		local gw = math.floor((w - G) * 0.6)
+		local strip = PageLayout.strip(gw, stripH, slotCount, true, true)
+		local gridCol = r(0, stripH + G, gw, h - stripH - G)
+		local detailCol = r(gw + G, 0, w - gw - G, h)
+		local grid = PageLayout.grid(gridCol, tiles, true, cEdge)
+		local detail = PageLayout.compact(detailCol.w - 8, minTouch, bEdge, form)
+		return {
+			mode = mode, stacked = false, phone = true, strip = strip, chips = chips, gridCol = gridCol, grid = grid,
+			detailCol = detailCol, detail = detail, upgradeCol = nil, upgrade = nil, detailContentH = detail.h + cEdge,
+		}
+	end
 	local stripH = if phone then 56 else 72
-	-- a portrait phone's strip is too narrow for the chips: they go back above the grid
-	local stripChips = phone and not stacked
-	local strip = PageLayout.strip(w, stripH, slotCount, phone, stripChips)
-	local top = stripH + PageLayout.CARD_GAP
+	local strip = PageLayout.strip(w, stripH, slotCount, phone, false)
+	local top = stripH + G
 	local colH = h - top
+	if mode == "three" then
+		local avail = w - G * 2
+		local gw = math.floor(avail * 0.44)
+		local dw = math.floor(avail * 0.28)
+		local uw = avail - gw - dw
+		local gridCol = r(0, top, gw, colH)
+		local detailCol = r(gw + G, top, dw, colH)
+		local upgradeCol = r(gw + G + dw + G, top, uw, colH)
+		local wellY = chipsAt(gridCol)
+		local grid = PageLayout.grid(r(0, wellY, gw, top + colH - wellY), tiles, false, cEdge)
+		local detail = PageLayout.detail(dw, minTouch, bEdge, false, colH, form, true)
+		local upgrade = PageLayout.upgrade(uw, form)
+		return {
+			mode = mode, stacked = false, phone = false, strip = strip, chips = chips, gridCol = gridCol, grid = grid,
+			detailCol = detailCol, detail = detail, upgradeCol = upgradeCol, upgrade = upgrade, detailContentH = detail.h + cEdge,
+		}
+	end
+	-- "two" and "stacked": the detail column scrolls, the Upgrade card under the detail card
 	local gridCol: Rect, detailCol: Rect
 	if stacked then
 		local gh = math.floor(colH * 0.45)
 		gridCol = r(0, top, w, gh)
-		detailCol = r(0, top + gh + PageLayout.CARD_GAP, w, colH - gh - PageLayout.CARD_GAP)
+		detailCol = r(0, top + gh + G, w, colH - gh - G)
 	else
-		local share = if phone then 0.6 else 0.6
-		local gw = math.floor((w - PageLayout.CARD_GAP) * share)
+		local gw = math.floor((w - G) * 0.6)
 		gridCol = r(0, top, gw, colH)
-		detailCol = r(gw + PageLayout.CARD_GAP, top, w - gw - PageLayout.CARD_GAP, colH)
+		detailCol = r(gw + G, top, w - gw - G, colH)
 	end
-	local chips: { Rect } = {}
-	local wellY = gridCol.y
-	if not stripChips then
-		chips[1] = r(gridCol.x, gridCol.y, if phone then 112 else 152, PageLayout.CHIP_H)
-		chips[2] = r(chips[1].x + chips[1].w + PageLayout.GAP, gridCol.y, if phone then 112 else 152, PageLayout.CHIP_H)
-		wellY = gridCol.y + PageLayout.CHIP_H + PageLayout.GAP
-	end
-	local well = r(gridCol.x, wellY, gridCol.w, gridCol.y + gridCol.h - wellY)
-	local grid = PageLayout.grid(well, tiles, phone, cEdge)
-	-- the detail column scrolls: 8 px of room for its bar on the right
-	local dw = detailCol.w - 8
-	local detail = PageLayout.detail(dw, minTouch, bEdge, phone, detailCol.h, form)
+	local wellY = chipsAt(gridCol)
+	local grid = PageLayout.grid(r(gridCol.x, wellY, gridCol.w, gridCol.y + gridCol.h - wellY), tiles, phone, cEdge)
+	local dw = detailCol.w - 8 -- room for the column's scroll bar
+	local detail = PageLayout.detail(dw, minTouch, bEdge, phone, detailCol.h, form, false)
 	local upgrade = PageLayout.upgrade(dw, form)
 	return {
-		stacked = stacked, phone = phone, strip = strip, chips = chips, gridCol = gridCol, grid = grid,
-		detailCol = detailCol, detail = detail, upgrade = upgrade,
-		detailContentH = detail.h + cEdge + PageLayout.CARD_GAP + upgrade.h + cEdge,
+		mode = mode, stacked = stacked, phone = phone, strip = strip, chips = chips, gridCol = gridCol, grid = grid,
+		detailCol = detailCol, detail = detail, upgradeCol = nil, upgrade = upgrade,
+		detailContentH = detail.h + cEdge + G + upgrade.h + cEdge,
 	}
 end
 
--- Where the Upgrade card starts in the detail column's scroll (the Fusion Forge opens the panel scrolled to it).
+-- Where the Upgrade card starts in the detail column's scroll ("two" and "stacked"; the Fusion Forge opens the panel
+-- scrolled to it). 0 in the other modes, where it is always in view.
 function PageLayout.upgradeY(p: Page, cardEdge: number?): number
+	if p.upgradeCol or p.upgrade == nil then
+		return 0
+	end
 	return p.detail.h + (cardEdge or 5) + PageLayout.CARD_GAP
 end
 
@@ -329,6 +440,21 @@ end
 
 -- Every card, button, chip and text block of the page as a tree, buttons with their block edge. `pets` tiles are
 -- listed in the grid (capped, the grid scrolls).
+local function upgradeKids(u: Upgrade): { Node }
+	local kids: { Node } = {
+		node("Title", "text", u.title), node("StepTitle", "text", u.stepTitle), node("Result", "text", u.result),
+		node("Fuse", "button", u.button), node("Switch", "button", u.switch), node("SwitchLabel", "text", u.switchLabel),
+	}
+	for i, st in u.steps do
+		table.insert(kids, node("Step" .. i, "card", st))
+		table.insert(kids, node("StepLabel" .. i, "text", u.stepLabels[i]))
+	end
+	for i, l in u.links do
+		table.insert(kids, node("Link" .. i, "art", l))
+	end
+	return kids
+end
+
 function PageLayout.tree(p: Page, buttonEdge: number?, cardEdge: number?, pets: number?): Node
 	local bEdge = buttonEdge or 6
 	local cEdge = cardEdge or 5
@@ -351,39 +477,52 @@ function PageLayout.tree(p: Page, buttonEdge: number?, cardEdge: number?, pets: 
 	local d = p.detail
 	local detailKids: { Node } = {
 		node("Art", "art", d.art), node("Name", "text", d.name), node("Level", "text", d.level), node("Rarity", "chip", d.rarity),
-		node("Power", "text", d.power), node("Xp", "chip", d.xp),
+		node("Power", "text", d.power),
 		node("Equip", "button", buttonRect(d.equip, bEdge)), node("LevelUp", "button", buttonRect(d.levelUp, bEdge)),
 		node("Release", "button", buttonRect(d.release, bEdge)),
 	}
+	if d.xp then
+		table.insert(detailKids, node("Xp", "chip", d.xp))
+	end
 	for i, st in d.stats do
 		table.insert(detailKids, node("Stat" .. i, "text", st))
 	end
-	local u = p.upgrade
-	local upKids: { Node } = {
-		node("Title", "text", u.title), node("StepTitle", "text", u.stepTitle), node("Result", "text", u.result),
-		node("Fuse", "button", u.button), node("Switch", "button", u.switch), node("SwitchLabel", "text", u.switchLabel),
-	}
-	for i, st in u.steps do
-		table.insert(upKids, node("Step" .. i, "card", st))
-		table.insert(upKids, node("StepLabel" .. i, "text", u.stepLabels[i]))
+	if d.ladder then
+		for i, st in d.ladder.steps do
+			table.insert(detailKids, node("Step" .. i, "card", st))
+		end
+		table.insert(detailKids, node("Fuse", "button", buttonRect(d.ladder.button, bEdge)))
 	end
-	for i, l in u.links do
-		table.insert(upKids, node("Link" .. i, "art", l))
+	if d.extra then
+		local e = d.extra
+		table.insert(detailKids, node("StepTitle", "text", e.stepTitle))
+		table.insert(detailKids, node("Result", "text", e.result))
+		table.insert(detailKids, node("Switch", "button", e.switch))
+		table.insert(detailKids, node("SwitchLabel", "text", e.switchLabel))
 	end
 	local dcol = p.detailCol
-	local columnKids: { Node } = {
-		node("DetailCard", "card", r(0, 0, dcol.w - 8, d.h + cEdge), detailKids),
-		node("UpgradeCard", "card", r(0, d.h + cEdge + PageLayout.CARD_GAP, dcol.w - 8, u.h + cEdge), upKids),
-	}
+	local dw = if p.mode == "three" then dcol.w else dcol.w - 8
+	local columnKids: { Node } = { node("DetailCard", "card", r(0, 0, dw, d.h + cEdge), detailKids) }
+	if p.upgrade and not p.upgradeCol then
+		table.insert(columnKids, node("UpgradeCard", "card", r(0, d.h + cEdge + PageLayout.CARD_GAP, dw, p.upgrade.h + cEdge), upgradeKids(p.upgrade)))
+	end
 	local gridNode = node("GridWell", "card", p.grid.well, gridKids)
 	gridNode.contentH = p.grid.contentH
 	local colNode = node("DetailColumn", "group", dcol, columnKids)
-	colNode.contentH = p.detailContentH
+	colNode.contentH = math.max(dcol.h, p.detailContentH)
 	local pageKids: { Node } = { node("Strip", "card", s.rect, stripKids), gridNode, colNode }
+	if p.upgradeCol and p.upgrade then
+		local uc = p.upgradeCol
+		table.insert(pageKids, node("UpgradeColumn", "group", uc, { node("UpgradeCard", "card", r(0, 0, uc.w, p.upgrade.h + cEdge), upgradeKids(p.upgrade)) }))
+	end
 	for i, c in p.chips do
 		table.insert(pageKids, node(if i == 1 then "Sort" else "Show", "button", c))
 	end
-	return node("Page", "group", r(0, 0, s.rect.w, dcol.y + dcol.h), pageKids)
+	local right = dcol.x + dcol.w
+	if p.upgradeCol then
+		right = p.upgradeCol.x + p.upgradeCol.w
+	end
+	return node("Page", "group", r(0, 0, math.max(s.rect.w, right), math.max(dcol.y + dcol.h, p.gridCol.y + p.gridCol.h)), pageKids)
 end
 
 -- The smallest gap between two rects (negative when they overlap): the larger of the horizontal and vertical gaps.

@@ -233,9 +233,10 @@ end
 Kit7.POPUP_MIN = { w = 380, h = 300 }
 Kit7.PHONE_LIFT = 4
 
-function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, margins: { top: number, bottom: number }?, clearTop: number?, popup: boolean?): Shell
+-- large: the module asked for the large window (Theme7.largeCoverage); a popup ignores it.
+function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, margins: { top: number, bottom: number }?, clearTop: number?, popup: boolean?, large: boolean?): Shell
 	local p = T.component.panel
-	local w, h = T.panelSize(form, viewW, viewH)
+	local w, h = T.panelSize(form, viewW, viewH, large == true and not popup)
 	local m = margins or { top = 0, bottom = 0 }
 	local under = Kit7.shellUnder(form)
 	-- the edge and shadow are decoration, so they may sit in the bottom margin, but never off the screen
