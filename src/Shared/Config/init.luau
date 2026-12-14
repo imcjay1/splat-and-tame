@@ -35,6 +35,8 @@ local Config = {
 	Movement = require(script.Movement),
 	-- pass 9 session retention: playtime gifts, the daily spin, server events (src/Server/Retention/SessionService)
 	Sessions = require(script.Sessions),
+	-- pass 9 performance budgets (docs/perf9.md): patch batching, creature update rate by distance
+	Perf = require(script.Perf),
 }
 
 -- Lookups by id (built once)

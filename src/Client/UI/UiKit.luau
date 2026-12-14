@@ -1325,6 +1325,63 @@ function Ui.toggle(parent: Instance, props: { on: boolean, onChange: (boolean) -
 	return { frame = track, set = apply }
 end
 
+-- A segmented control (pass 9; the Settings "UI size" option): one choice of a few, side by side. The chosen
+-- segment is the secondary blue block, raised; the others are flat paper wells with ink labels (never grey: grey
+-- means locked). Each segment is a button, so the gamepad walks them. props: options ({ id, label }), selected
+-- (id), width, height, onChange(id). Returns { frame, set(id) }.
+function Ui.segmented(parent: Instance, props: { [string]: any }): { frame: Frame, set: (id: string) -> () }
+	local w: number, h: number = props.width or 300, props.height or 44
+	local frame = Ui.make("Frame", { Name = props.Name or "Segmented", BackgroundTransparency = 1, Size = UDim2.fromOffset(w, h + Theme7.edge.chip), Position = props.Position, AnchorPoint = props.AnchorPoint, ZIndex = props.ZIndex or 5 }, parent)
+	local options: { { id: string, label: string } } = props.options
+	local rects = Kit7.segments(w, h, #options)
+	local faces: { [string]: any } = {}
+	local selected: string = props.selected
+	local function paint()
+		for id, face in faces do
+			local on = id == selected
+			Ui.setVariant(face, if on then "blue" else "well")
+			local label = face:FindFirstChild("Label")
+			if label and label:IsA("TextLabel") and not on then
+				label.TextColor3 = Ui.rgb(P.ink)
+			end
+			face:SetAttribute("Selected", on)
+		end
+	end
+	for i, opt in options do
+		local r = rects[i]
+		local _, face = buildSurface({
+			Name = "Segment_" .. opt.id, Position = UDim2.fromOffset(r.x, 0), Size = UDim2.fromOffset(r.w, r.h),
+			radius = Theme7.radius.button, elevation = 1, fill = "well", stroke = Theme7.outline.normal, ZIndex = (props.ZIndex or 5) + 1,
+		}, "TextButton", frame)
+		face.AutoButtonColor = false
+		face.Text = ""
+		local size = Theme7.type("label", Ui.form(), Ui.scale())
+		local l = Ui.text({ Name = "Label", text = opt.label, font = "display", size = size + 2, colour = P.ink, Size = UDim2.new(1, -8, 1, 0), Position = UDim2.fromOffset(4, 0), fit = true, ZIndex = (props.ZIndex or 5) + 2 }, face)
+		if not l:FindFirstChildOfClass("UIStroke") then
+			Ui.stroke(l, Theme7.strokeFor(size), P.ink).Enabled = false
+		end
+		faces[opt.id] = face
+		Motion.press(face, { face = face })
+		face.Activated:Connect(function()
+			if selected ~= opt.id then
+				selected = opt.id
+				paint()
+				if props.onChange then
+					props.onChange(opt.id)
+				end
+			end
+		end)
+	end
+	paint()
+	return {
+		frame = frame,
+		set = function(id: string)
+			selected = id
+			paint()
+		end,
+	}
+end
+
 -- Polish 8 (A4): the two button states that replace every grey "not yet" slab.
 --   state = "waiting": paper face, ink label, the clock, the timer in `value`. For timers and "come back later".
 --   state = "progress": a grey face that fills from the left in `ramp` as the requirement fills, a padlock on the
@@ -1447,7 +1504,7 @@ function Ui.tabs(parent: Instance, labels: { TabSpec }, onSelect: (number) -> ()
 	local available = if parent:IsA("GuiObject") then (parent :: GuiObject).Size.X.Offset else 0
 	local rowH = o.height or (if parent:IsA("GuiObject") and (parent :: GuiObject).Size.Y.Offset > 0 then (parent :: GuiObject).Size.Y.Offset else Theme7.pick(Theme7.component.panel.tabs.height, Ui.form()))
 	local faceH = rowH - edge
-	local iconSize = math.max(18, math.min(30, faceH - 10))
+	local iconSize = math.max(18, math.min(Kit7.iconSize("tab", Ui.form()), faceH - 8)) -- A7: 26 / 28 / 32
 	local widths: { number } = {}
 	local specs: { { label: string, icon: string? } } = {}
 	for i, l in labels do

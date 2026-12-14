@@ -76,6 +76,8 @@ Analytics.Custom = {
 	LevelUp = { value = "level", fields = {}, clientReported = false },
 	IndexOpened = { value = "entries", fields = {}, clientReported = true },
 	ShopOpened = { value = "minutesPlayed", fields = { "source" }, clientReported = true },
+	UiSizeChanged = { value = "factor", fields = { "size" }, clientReported = true,
+		notes = "pass 9 devices: the Settings UI size option. factor = 90, 100 or 115 (percent); size = small, normal or large." },
 	SessionEnd = { value = "minutes", fields = { "tames", "funnelStep", "bucket" }, clientReported = false,
 		notes = "bucket = the session length bucket label (12 Dec), see SessionBucket." },
 	SessionBucket = { value = "bucketMinutes", fields = { "bucket" }, clientReported = false,

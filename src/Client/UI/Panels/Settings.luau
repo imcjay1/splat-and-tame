@@ -7,6 +7,8 @@ local PanelModels = require(script.Parent.Parent.PanelModels)
 local Blocks7 = require(script.Parent.Parent.Blocks7)
 local Theme7 = require(script.Parent.Parent.Theme7)
 local Kit7 = require(script.Parent.Parent.Kit7)
+local Layout = require(script.Parent.Parent.Layout)
+local ClientEvents = require(script.Parent.Parent.ClientEvents)
 local Kit = require(script.Parent.Kit)
 local Motion = require(script.Parent.Parent.Motion)
 local Ui: any = require(script.Parent.Parent.UiKit)
@@ -90,6 +92,39 @@ return {
 			end
 		end, { variant = "green", width = btnW, height = api.minTouch, size = Kit.type("label"), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, 0) }) -- the screen's primary; gold is money (N14). No breathe: its glow leaked past the button (polish 8, Settings 3)
 		invBtn.ZIndex = 8
+
+		-- Pass 9 (accessibility): UI size. One card with a three-way control; Small, Normal and Large scale the whole
+		-- type scale and every touch target together (Layout.setUiSize, applied by UI.client when the setting
+		-- changes). Saved as settings.uiSmall / uiLarge through SetSetting.
+		do
+			local sizeCard = Kit.card(content, math.max(h, 76), nil, 0)
+			table.insert(items, Kit.holder(sizeCard))
+			local _, stile = Ui.surface({ Name = "IconTile", Position = UDim2.new(0, 12, 0.5, -22), Size = UDim2.fromOffset(44, 44), fill = "well", radius = T.radius.button, elevation = 0, stroke = T.outline.thin, ZIndex = 4 }, sizeCard)
+			local sic = Ui.icon("settings", 32, nil, stile)
+			sic.AnchorPoint = Vector2.new(0.5, 0.5)
+			sic.Position = UDim2.fromScale(0.5, 0.5)
+			sic.ZIndex = 5
+			local segW = math.min(330, math.floor((api.contentW - 68) * 0.62))
+			Blocks7.text(sizeCard, { text = Copy.panels.settingsUiSize, token = "heading", form = api.form, colour = INK, align = Enum.TextXAlignment.Left,
+				Size = UDim2.new(1, -(68 + segW + 24), 1, 0), Position = UDim2.fromOffset(68, 0), ZIndex = 5, fit = true })
+			local segH = math.max(40, api.minTouch - T.edge.chip)
+			Ui.segmented(sizeCard, {
+				Name = "UiSize", width = segW, height = segH, selected = Layout.uiSizeOf(api.state().settings),
+				AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, 0), ZIndex = 6,
+				options = {
+					{ id = "small", label = Copy.panels.settingsUiSmall }, { id = "normal", label = Copy.panels.settingsUiNormal }, { id = "large", label = Copy.panels.settingsUiLarge },
+				},
+				onChange = function(id: string)
+					api.audio.play("uiClick", 0.6)
+					-- two flags, one choice: the server clears the other when one is turned on
+					api.net.send("SetSetting", "uiSmall", id == "small")
+					api.net.send("SetSetting", "uiLarge", id == "large")
+					api.clientState.setLocal("settings.uiSmall", id == "small")
+					api.clientState.setLocal("settings.uiLarge", id == "large")
+					api.net.send("ClientEvent", "UiSizeChanged", ClientEvents.uiSizeChanged(id))
+				end,
+			})
+		end
 
 		-- Polish 8 (Settings 1, 2; A10): a grid of tiles, two across on tablet and PC, each with a 44 px icon tile,
 		-- the setting's name and a real switch. No "Off" buttons and no grey faces: off is the switch's left side.

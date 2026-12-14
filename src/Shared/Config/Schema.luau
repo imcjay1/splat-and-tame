@@ -43,6 +43,7 @@ export type Config = {
 	Rebalance: any?,
 	Movement: any?, -- 14 Dec movement (absent in configs built before it)
 	Sessions: any?, -- pass 9 session retention (absent in configs built before it)
+	Perf: any?, -- pass 9 performance budgets (absent in configs built before it)
 }
 
 local function relClose(a: number, b: number, tol: number): boolean
@@ -502,6 +503,40 @@ function Schema.validateMovement(m: any, petSpeedCap: number?, err: (string, ...
 		err("Movement.touchButton: tilePt >= minPt >= 48 (Theme7.touch.min)")
 	elseif type(b.jumpGapPt) ~= "number" or b.jumpGapPt < 8 then
 		err("Movement.touchButton.jumpGapPt: at least 8")
+	end
+end
+
+-- Perf (pass 9): budgets stay inside the ranges the audit (docs/perf9.md) found safe for feel and network.
+function Schema.validatePerf(p: any, err: (string, ...any) -> ())
+	if type(p) ~= "table" then
+		err("Perf: missing")
+		return
+	end
+	local iv = p.statePatchMinInterval
+	if type(iv) ~= "number" or iv < 0 or iv > 0.25 then
+		err("Perf.statePatchMinInterval: 0 to 0.25 s (longer makes purchases feel late)")
+	end
+	local lod = p.creatureLod
+	if type(lod) ~= "table" then
+		err("Perf.creatureLod: missing")
+	else
+		for _, k in { "farStuds", "farDivisor", "idleStuds", "idleDivisor" } do
+			if type(lod[k]) ~= "number" or lod[k] <= 0 then
+				err("Perf.creatureLod.%s: needs a number > 0", k)
+			end
+		end
+		if type(lod.farStuds) == "number" and lod.farStuds < 160 then
+			err("Perf.creatureLod.farStuds: at least 160 (past the longest blaster reach, so a target never slows)")
+		end
+		if type(lod.farStuds) == "number" and type(lod.idleStuds) == "number" and lod.idleStuds < lod.farStuds then
+			err("Perf.creatureLod: idleStuds must be >= farStuds")
+		end
+		if type(lod.farDivisor) == "number" and type(lod.idleDivisor) == "number" and (lod.farDivisor < 1 or lod.idleDivisor < lod.farDivisor) then
+			err("Perf.creatureLod: 1 <= farDivisor <= idleDivisor")
+		end
+	end
+	if type(p.maxFrameHandlers) ~= "number" or p.maxFrameHandlers < 1 then
+		err("Perf.maxFrameHandlers: needs a number >= 1")
 	end
 end
 
@@ -1355,6 +1390,10 @@ function Schema.validate(c: Config): { string }
 	-- Movement (absent in configs built before it)
 	if c.Movement ~= nil then
 		Schema.validateMovement(c.Movement, if c.Pets and c.Pets.caps then c.Pets.caps.Speed else nil, err)
+	end
+	-- Perf (absent in configs built before it)
+	if c.Perf ~= nil then
+		Schema.validatePerf(c.Perf, err)
 	end
 
 	return errors
