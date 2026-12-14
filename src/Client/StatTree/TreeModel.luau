@@ -51,6 +51,7 @@ export type Screen7 = {
 	mode: string,
 	gap: number,
 	tabs: { Rect }, -- one per branch, in Config.StatTree.branches order
+	tabRow: TabRow7?, -- "row" mode with names given: how each tab is drawn (text size, icon, name width)
 	reset: Rect,
 	board: Rect,
 	detail: Rect,
@@ -62,7 +63,56 @@ TreeModel.screen7Config = {
 	stackTabs = 52, stackDetail = { 150, 190 },
 }
 
-function TreeModel.screen7(T7: any, w: number, h: number, form: string, branchCount: number): Screen7
+-- The branch tab row on tablet and PC: every tab is as wide as its own icon, full name and count chip, laid left to
+-- right from the board's left edge. The name is never cut short: the text steps down a size until the whole row
+-- fits the board with `clear` px to spare, so a hovered or pressed tab cannot reach the detail card beside it.
+-- Widths come from an average glyph width (the row is laid out before any text exists to measure), kept generous.
+export type TabRow7 = { text: number, icon: number, count: number, -- count 0: no chip, the row is too tight for one
+	 pad: number, inner: number, nameW: { number }, widths: { number }, total: number }
+TreeModel.tabRow7Config = { glyph = 0.62, maxText = 18, minText = 11, count = 22, pad = 8, inner = 5, clear = 8 }
+function TreeModel.tabRow7(names: { string }, available: number, tabsH: number, gap: number): TabRow7
+	local cfg = TreeModel.tabRow7Config
+	local n = math.max(1, #names)
+	local room = available - cfg.clear - (n - 1) * gap
+	local icon = math.max(16, tabsH - 22)
+	local out: TabRow7 = { text = cfg.minText, icon = icon, count = cfg.count, pad = cfg.pad, inner = cfg.inner, nameW = {}, widths = {}, total = 0 }
+	local function build(text: number, ic: number, pad: number, count: number): number
+		local sum = 0
+		for i, name in names do
+			local nameW = math.ceil(#name * text * cfg.glyph) + 2
+			out.nameW[i] = nameW
+			out.widths[i] = pad + ic + cfg.inner + nameW + (if count > 0 then cfg.inner + count else 0) + pad
+			sum += out.widths[i]
+		end
+		out.text, out.icon, out.pad, out.count = text, ic, pad, count
+		return sum
+	end
+	local sum = 0
+	for text = cfg.maxText, cfg.minText, -1 do
+		-- a readable name matters more than a big icon: the icon and padding step down before the text does
+		sum = build(text, icon, cfg.pad, cfg.count)
+		if sum > room then
+			sum = build(text, math.min(icon, 22), 6, cfg.count)
+		end
+		if sum <= room then
+			break
+		end
+	end
+	if sum > room then
+		-- a narrow board (a tablet held upright): the count chip goes, then the icon and padding shrink; the name
+		-- is the last thing to give
+		for text = cfg.maxText - 4, cfg.minText, -1 do
+			sum = build(text, 16, 5, 0)
+			if sum <= room then
+				break
+			end
+		end
+	end
+	out.total = sum + (n - 1) * gap
+	return out
+end
+
+function TreeModel.screen7(T7: any, w: number, h: number, form: string, branchCount: number, tabNames: { string }?): Screen7
 	local cfg = TreeModel.screen7Config
 	local node: number = pick(T7.component.treeNode.size, form)
 	local n = math.max(1, branchCount)
@@ -108,12 +158,24 @@ function TreeModel.screen7(T7: any, w: number, h: number, form: string, branchCo
 	local detailW = math.clamp(w - gap - boardMin, cfg.detail.wide[1], cfg.detail.wide[2])
 	local boardW = w - gap - detailW
 	local tabGap = T7.component.panel.tabs.gap
-	local tw = math.floor((boardW - (n - 1) * tabGap) / n)
-	for i = 1, n do
-		tabs[i] = { x = (i - 1) * (tw + tabGap), y = 0, w = tw, h = tabsH }
+	local row: TabRow7? = nil
+	if tabNames and #tabNames == n then
+		-- sized to their content, inside the board's width, never under the detail card
+		local r = TreeModel.tabRow7(tabNames, boardW, tabsH, tabGap)
+		local x = 0
+		for i = 1, n do
+			tabs[i] = { x = x, y = 0, w = r.widths[i], h = tabsH }
+			x += r.widths[i] + tabGap
+		end
+		row = r
+	else
+		local tw = math.floor((boardW - (n - 1) * tabGap) / n)
+		for i = 1, n do
+			tabs[i] = { x = (i - 1) * (tw + tabGap), y = 0, w = tw, h = tabsH }
+		end
 	end
 	return {
-		mode = "row", gap = gap, tabs = tabs,
+		mode = "row", gap = gap, tabs = tabs, tabRow = row,
 		reset = { x = w - detailW, y = h - btnH, w = detailW, h = btnH },
 		board = { x = 0, y = tabsH + gap, w = boardW, h = h - tabsH - gap },
 		detail = { x = w - detailW, y = 0, w = detailW, h = h - btnH - gap },
