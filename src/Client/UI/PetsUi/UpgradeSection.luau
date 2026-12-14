@@ -3,8 +3,8 @@
 -- 3): Add star, then Make Shiny, then Make Gold, as 56 px step tiles joined left to right. Each step shows where the
 -- pet is (done with a tick, open, later, or locked with a padlock); the chosen step (the first one ready, or the one
 -- the player taps) has the blue selection outline, and under the ladder its name, one result line and its
--- `progress` button: a grey face that fills pink as copies come in ("7 / 20 copies", padlock on the left), turning
--- green "Fuse [coin] 400" at 100 percent (A4). A locked step names its gate ("Make Gold unlocks at Sprinkle
+-- `progress` button (the kit's Ui.stateButton): a grey face that fills pink as copies come in ("7 / 20 copies", padlock
+-- on the left), then the green "Fuse [coin] 400" (A4). A locked step names its gate ("Make Gold unlocks at Sprinkle
 -- Landing") and a later step what it needs, with no button (A10). The Substitutes switch sits at the foot with its
 -- one line. Rules and prices are FuseModel; FusePet decides (FuseCeremony sends it). Layout is PageLayout.upgrade.
 -- Roblox runtime.
@@ -116,8 +116,8 @@ local function stepTile(face: Instance, api: any, step: FuseModel.Step, chosen: 
 	end)
 end
 
--- The `progress` button (A4): grey, filling pink with the copies and a padlock on the left until there are enough;
--- then green with the coin and the price. (Builds the A4 state locally until the kit has it.)
+-- The `progress` button (A4, the kit's Ui.stateButton): grey, filling pink with the copies (own and substitutes) and
+-- a padlock on the left until there are enough; then the green coin button with the price.
 local function progressButton(face: Instance, api: any, a: FuseModel.Action, rr: PageLayout.Rect, notice: (string) -> (), onFuse: () -> ())
 	if a.enoughCopies then
 		local holder = Blocks7.button(face, {
@@ -139,42 +139,15 @@ local function progressButton(face: Instance, api: any, a: FuseModel.Action, rr:
 		end
 		return
 	end
-	local edge = T.component.button.edge
-	local holder, bface = Blocks7.block(face, {
-		ramp = "grey", radius = T.component.button.radius, outline = T.component.button.outline, edge = edge, bevel = false, className = "TextButton",
-		Size = UDim2.fromOffset(rr.w, rr.h), Position = UDim2.fromOffset(rr.x, rr.y), ZIndex = 6, Name = "Fuse",
+	Ui.stateButton(face, {
+		state = "progress", ramp = "pink", size = "medium", width = rr.w, height = rr.h, Name = "Fuse",
+		ratio = math.clamp(a.have / math.max(1, a.need), 0, 1), text = PetsCopy.render(PetsCopy.fuse.needCopies, { have = a.have, need = a.need }),
+		Position = UDim2.fromOffset(rr.x, rr.y), ZIndex = 6,
+		onClick = function(_done: boolean)
+			api.audio.play("denied", 0.5)
+			notice(PetsCopy.codes.NotEnoughCopies)
+		end,
 	})
-	local need = math.max(1, a.need)
-	local own = math.clamp(a.haveOwn / need, 0, 1)
-	local function fill(name: string, from: number, ratio: number, top: number, bottom: number)
-		if ratio <= 0 then
-			return
-		end
-		local f = Ui.make("Frame", { Name = name, BorderSizePixel = 0, BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 7,
-			Position = UDim2.fromScale(from, 0), Size = UDim2.fromScale(ratio, 1) }, bface)
-		Ui.make("UISizeConstraint", { MinSize = Vector2.new(rr.h - edge, 0) }, f) -- a pill, never a sliver (A6)
-		Ui.corner(f, T.component.button.radius)
-		Ui.gradient(f, top, bottom, 90)
-	end
-	-- own copies pink, substitutes after them in the lighter pink
-	fill("Own", 0, own, T.accent.pink.top, T.accent.pink.bottom)
-	if a.haveSub > 0 and own < 1 then
-		fill("Sub", own, math.clamp(a.haveSub / need, 0, 1 - own), 0xFFD0E6, 0xFFB3D6)
-	end
-	local lock = Blocks7.icon("lock", math.min(28, rr.h - edge - 12), bface)
-	lock.AnchorPoint = Vector2.new(0, 0.5)
-	lock.Position = UDim2.new(0, 12, 0.5, 0)
-	lock.ZIndex = 9
-	-- white with the ink stroke: it sits on the grey and pink faces, not on paper
-	Blocks7.text(bface, { text = PetsCopy.render(PetsCopy.fuse.needCopies, { have = a.have, need = a.need }), token = "button", form = api.form,
-		colour = T.colours.white, onColour = true, Size = UDim2.new(1, -56, 1, 0), Position = UDim2.fromOffset(44, 0), ZIndex = 9, fit = true })
-	local btn = bface :: any
-	Blocks7.pressable(btn, bface)
-	btn.Activated:Connect(function()
-		api.audio.play("denied", 0.5)
-		notice(PetsCopy.codes.NotEnoughCopies)
-	end)
-	local _ = holder
 end
 
 -- Renders the card into `parent` at (x, y), width w (U = PageLayout.upgrade for w). session: PetsDeps.session
