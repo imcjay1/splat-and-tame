@@ -152,6 +152,14 @@ function UnlockCards.show(featureId: string, onClose: (() -> ())?): boolean
 				onClose()
 			end
 		end,
+		-- R1 first-session budget: in a first session's first ten minutes the unlock is its toast, not a card
+		downgrade = function()
+			local okT, Toasts = pcall(require, UI:WaitForChild("Toasts"))
+			local okC, UICopy = pcall(require, UI:WaitForChild("Copy"))
+			if okT and okC then
+				(Toasts :: any).showText("Unlocked:" .. featureId, (UICopy :: any).render((UICopy :: any).locks.unlocked, { feature = c.title }), "good", 3)
+			end
+		end,
 	})
 	return true
 end

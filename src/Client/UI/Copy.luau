@@ -259,6 +259,7 @@ Copy.promptUi = {
 	rate = "Your pen earns {rate}/s",
 	needMore = "Need {need} more: {eta} of income",
 	orAlt = "{base}, or {alt}",
+	needAlt = "Need {need} more: {alt}",
 	gateAction = "Open gate",
 	ready = "You can open it now",
 	hint = {
@@ -273,6 +274,7 @@ Copy.promptUi = {
 
 Copy.cinematic = {
 	newEntry = "NEW",
+	guaranteed = "Guaranteed!", -- R3: the stamp on a pity Legendary's reveal
 	penFull = "Pen full, released for coins",
 	income = "+{rate}/s",
 	odds = "{odds}",
