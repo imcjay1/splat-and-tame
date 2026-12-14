@@ -14,7 +14,6 @@
 
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
-local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
 local Audio = require(script.Parent.Audio)
@@ -660,23 +659,22 @@ local function start()
 	ProximityPromptService.PromptHidden:Connect(function(p: ProximityPrompt)
 		shown[p] = nil
 	end)
-	local acc, refreshAcc = 0, 0
-	RunService.Heartbeat:Connect(function(dt: number)
-		acc += dt
-		refreshAcc += dt
-		if acc >= 0.1 then
-			acc = 0
+	-- a 10 Hz loop, not a per-frame handler (tests/perf_budget): the choice at 10 Hz, the live card at 2 Hz
+	task.spawn(function()
+		local tick = 0
+		while true do
+			task.wait(0.1)
+			tick += 1
 			choose()
-		end
-		if refreshAcc >= 0.5 then
-			refreshAcc = 0
-			local v = view
-			if v and v.refresh then
-				v.refresh()
-			elseif v and v.kind == "Gate" then
-				local sid = v.prompt:GetAttribute("StageId")
-				if type(sid) == "string" then
-					syncGatePrompt(v.prompt, sid)
+			if tick % 5 == 0 then
+				local v = view
+				if v and v.refresh then
+					v.refresh()
+				elseif v and v.kind == "Gate" then
+					local sid = v.prompt:GetAttribute("StageId")
+					if type(sid) == "string" then
+						syncGatePrompt(v.prompt, sid)
+					end
 				end
 			end
 		end
