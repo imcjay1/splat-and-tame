@@ -121,6 +121,95 @@ export type Shell = {
 -- (Cameron, 14 Dec: only "18" of the count showed under the Quests header). The shell stays centred when it already
 -- clears it; otherwise it starts there and gives back height before it would run off the bottom.
 -- A phone panel has no flat shadow (the shell hides it): every pixel of height there is worth more than a shadow.
+------------------------------------------------------------------------ polish 8: button anatomy (A4) and states
+-- Button anatomy per size (brand A4), design px for a form: height is face plus edge. `sink` is how far the face
+-- drops when pressed: the edge less 2, so 2 px of edge always shows.
+local BUTTON = {
+	large = { height = { 56, 60, 64 }, edge = 7, radius = 16, outline = 3, padX = 24 },
+	medium = { height = { 48, 52, 56 }, edge = 6, radius = 14, outline = 3, padX = 20 },
+	small = { height = { 40, 44, 44 }, edge = 4, radius = 12, outline = 2, padX = 16 },
+}
+function Kit7.pressSink(edge: number): number
+	return math.max(1, math.floor(edge) - 2)
+end
+
+function Kit7.buttonSpec(size: string?, form: string?): { height: number, edge: number, radius: number, outline: number, padX: number, sink: number }
+	local b = (BUTTON :: any)[size or "medium"] or BUTTON.medium
+	return { height = T.pick(b.height, form or "phone"), edge = b.edge, radius = b.radius, outline = b.outline, padX = b.padX, sink = Kit7.pressSink(b.edge) }
+end
+
+-- The `progress` button state (A4): a grey face that fills from the left as the requirement fills and becomes the
+-- primary button at 100 percent. `fillW` is the fill's width inside a face `faceW` by `faceH`: never thinner than
+-- the face is tall (a pill, not a sliver, A6) and nothing at all at 0.
+function Kit7.progressState(have: number, need: number, faceW: number?, faceH: number?): { ratio: number, complete: boolean, fillW: number }
+	local ratio = if need > 0 then math.clamp(have / need, 0, 1) else 1
+	local w, h = faceW or 0, faceH or 0
+	local fillW = if ratio <= 0 then 0 else math.floor(math.max(math.min(h, w), w * ratio))
+	return { ratio = ratio, complete = ratio >= 1, fillW = fillW }
+end
+
+-- A3: may this text carry an ink stroke? Only white (or light) text on a colour face. Never ink text, never any
+-- text on paper, card or a well, and never on the ink plate.
+function Kit7.strokeAllowed(textIsInk: boolean, surfaceKey: string): boolean
+	local key = Kit7.LEGACY[surfaceKey] or surfaceKey
+	if textIsInk or key == "paper" or key == "card" or key == "well" or key == "plate" then
+		return false
+	end
+	return true
+end
+
+-- Settings tiles (polish 8, Settings 2): two columns on tablet and PC, one on phones; tiles 96 tall (phones 76),
+-- 12 px apart. Returns the tile rects and the height they take.
+function Kit7.settingsGrid(w: number, n: number, form: string?): ({ { x: number, y: number, w: number, h: number } }, number)
+	local phone = form == nil or form == "phone"
+	local cols = if phone or w < 520 then 1 else 2
+	local gap = if phone then 8 else 12
+	local th = if phone then 76 else 96
+	local tw = math.floor((w - (cols - 1) * gap) / cols)
+	local out = {}
+	for i = 1, n do
+		local col, row = (i - 1) % cols, math.floor((i - 1) / cols)
+		out[i] = { x = col * (tw + gap), y = row * (th + gap), w = tw, h = th }
+	end
+	local rows = math.ceil(n / cols)
+	return out, if n > 0 then rows * th + (rows - 1) * gap else 0
+end
+
+-- Daily's row of seven with day 7 as the prize (polish 8, Daily 1): six equal tiles and a seventh 1.4 times as wide.
+function Kit7.dailyPrizeRow(innerW: number, maxH: number, gap: number): ({ { day: number, x: number, y: number, w: number, h: number } }, number)
+	local unit = math.floor((innerW - 6 * gap) / 7.4)
+	local last = innerW - 6 * gap - 6 * unit
+	local h = math.floor(math.max(72, math.min(maxH, unit * 1.4)))
+	local tiles = {}
+	for day = 1, 7 do
+		tiles[day] = { day = day, x = (day - 1) * (unit + gap), y = 0, w = if day == 7 then last else unit, h = h }
+	end
+	return tiles, h
+end
+
+-- Goals order (polish 8, Goals 4): claimable first, then the nearest to done; claimed last. Stable for ties.
+function Kit7.sortGoals(rows: { any }): { any }
+	local keyed = {}
+	for i, r in rows do
+		local ratio = if r.need and r.need > 0 then math.clamp((r.have or 0) / r.need, 0, 1) else 0
+		keyed[i] = { r = r, i = i, rank = if r.claimed then 2 elseif r.ready then 0 else 1, ratio = ratio }
+	end
+	table.sort(keyed, function(a, b)
+		if a.rank ~= b.rank then
+			return a.rank < b.rank
+		end
+		if a.ratio ~= b.ratio then
+			return a.ratio > b.ratio
+		end
+		return a.i < b.i
+	end)
+	local out = {}
+	for i, k in keyed do
+		out[i] = k.r
+	end
+	return out
+end
+
 -- Does a scroller with this canvas and this view (same units) need its bar? Layout rounding is not a scroll.
 -- QA ui7 round 3, m3: Skills on PC ran 9 px over its window and showed a bar for it. A bar earns its place only when
 -- there is a real amount to scroll to, so the slack is 16 px (the content still scrolls under that, without a bar).

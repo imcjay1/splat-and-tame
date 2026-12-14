@@ -17,6 +17,7 @@ local Hud = require(UI:WaitForChild("Hud"))
 local Locks = require(UI:WaitForChild("Locks"))
 local Motion = require(UI:WaitForChild("Motion"))
 local Theme = require(UI:WaitForChild("Theme"))
+local Kit7 = require(UI:WaitForChild("Kit7"))
 local Theme7 = require(UI:WaitForChild("Theme7"))
 local Toasts = require(UI:WaitForChild("Toasts"))
 local Ui: any = require(UI:WaitForChild("UiKit"))
@@ -124,35 +125,41 @@ local function makeRow(parent: Instance, order: number, spec: { title: string, h
 	local textX = tileSize + 22
 	local btnW = if form == "phone" then 104 else 124
 	Ui.text({ Name = "Title", text = spec.title, type = "heading", ink = true, align = Enum.TextXAlignment.Left, Size = UDim2.new(1, -(textX + btnW + 24), 0, 26), Position = UDim2.fromOffset(textX, 6), fit = true, ZIndex = 5 }, face)
-	-- striped teal bar, the count centred in it
-	local bar = Ui.progress(face, { height = T7.pick(T7.component.progress.height, form), variant = if spec.claimed then "gold" else "teal", stripes = not spec.claimed, ratio = 0 })
-	bar.frame.Position = UDim2.fromOffset(textX, 36)
-	bar.frame.Size = UDim2.new(1, -(textX + btnW + 24 + 96), 0, T7.pick(T7.component.progress.height, form))
-	bar.frame.ZIndex = 5
-	local ratio = if spec.need > 0 then math.clamp(spec.have / spec.need, 0, 1) else 1
-	bar.set(if spec.claimed then 1 else ratio, true)
-	Ui.text({ Name = "Count", text = Format.coins(math.min(spec.have, spec.need)) .. " / " .. Format.coins(spec.need), type = "label", ink = true, align = Enum.TextXAlignment.Center, Size = UDim2.fromScale(1, 1), ZIndex = 7 }, bar.frame)
-	-- the reward chip, gold, to the right of the bar
-	local chipHolder = Ui.chip({ Name = "Reward", text = spec.reward, variant = "gold", icon = "coin", width = 92 + 0, height = T7.pick(T7.component.chip.height, form) }, face)
-	chipHolder.AnchorPoint = Vector2.new(1, 0)
-	chipHolder.Position = UDim2.new(1, -(btnW + 20), 0, 32)
-	chipHolder.Size = UDim2.fromOffset(math.min(180, math.max(92, #spec.reward * 7 + 40)), T7.pick(T7.component.chip.height, form))
+	-- Polish 8 (A4, A10, Goals 1): an unfinished goal has NO button and no long bar. Its progress is the `progress`
+	-- button state (a face that fills in teal, the count as its label), which becomes the green Claim when the goal
+	-- is done. The reward chip sits under the title. A claimed row shows a quiet "Done" with a tick.
+	local chipH = T7.pick(T7.component.chip.height, form)
+	local chipHolder = Ui.chip({ Name = "Reward", text = spec.reward, variant = "gold", icon = "coin", width = 92, height = chipH }, face)
+	chipHolder.Position = UDim2.fromOffset(textX, 36)
+	chipHolder.Size = UDim2.fromOffset(math.min(200, math.max(92, #spec.reward * 7 + 40)), chipH)
 	chipHolder.ZIndex = 5
-	local label = if spec.claimed then RC.panel.claimed elseif spec.locked then RC.panel.locked else RC.panel.claim
+	local slotH = math.max(48, h - 28)
+	local count = Format.coins(math.min(spec.have, spec.need)) .. " / " .. Format.coins(spec.need)
 	local btn: any
-	btn = Ui.button({
-		Name = "Claim", label = label, variant = if spec.ready then "primary" elseif spec.claimed then "quiet" else "locked",
-		width = btnW, height = math.max(48, h - 24), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, -2),
-		icon = if spec.claimed then "check" elseif not spec.ready then "lock" else nil, iconSize = 22,
-		onClick = function()
-			if spec.ready and spec.onClaim then
-				spec.onClaim(btn, holder)
-			else
+	if spec.ready or spec.claimed then
+		btn = Ui.button({
+			Name = "Claim", label = if spec.claimed then RC.panel.claimed else RC.panel.claim, variant = if spec.ready then "primary" else "quiet",
+			width = btnW, height = slotH, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, -2),
+			icon = if spec.claimed then "check" else nil, iconSize = 22,
+			onClick = function()
+				if spec.ready and spec.onClaim then
+					spec.onClaim(btn, holder)
+				end
+			end,
+		}, face)
+	else
+		local pw = if form == "phone" then 150 else 200
+		local state = Ui.stateButton(face, {
+			state = "progress", Name = "Progress", width = pw, height = slotH, ramp = "teal", text = count,
+			ratio = if spec.need > 0 then math.clamp(spec.have / spec.need, 0, 1) else 0,
+			AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, -2), ZIndex = 5,
+			onClick = function()
 				Motion.shake(face, { amplitude = 4 })
 				Audio.play("denied", 0.5)
-			end
-		end,
-	}, face)
+			end,
+		})
+		btn = state.face
+	end
 	if spec.ready then
 		-- the one thing to do here breathes (brand 7: one breathing element per region)
 		Motion.breathe(btn, { glow = T7.accent.green.top, period = 0.8 })
@@ -205,6 +212,7 @@ local function milestoneRows(state: any, parent: Instance)
 	end
 	local gate = GoalsPanel.gateCoins(state)
 	local out = {}
+	rows = Kit7.sortGoals(rows) -- claimable first, then the nearest to done (polish 8, Goals 4)
 	for _, m in rows do
 		order += 1
 		local coins = math.floor(gate * m.gateFraction)

@@ -1660,7 +1660,10 @@ function Motion.press(btn: GuiButton, opts: { face: GuiObject?, sound: string? }
 			baseY = face.Position.Y.Offset
 		end
 		local p = face.Position
-		local lift = if on then P.sink elseif hovering and mouseOnly and not Motion.isReduced() then -P.hoverLift else 0
+		-- per-size depth (A4): the face's own PressDepth (edge less 2), so 2 px of edge always shows
+		local own = face:GetAttribute("PressDepth")
+		local depth = if type(own) == "number" and own > 0 then own else P.sink
+		local lift = if on then depth elseif hovering and mouseOnly and not Motion.isReduced() then -P.hoverLift else 0
 		local y = (baseY :: number) + lift
 		if Motion.isReduced() then
 			face.Position = UDim2.new(p.X.Scale, p.X.Offset, p.Y.Scale, y)
@@ -1725,6 +1728,10 @@ function Motion.press(btn: GuiButton, opts: { face: GuiObject?, sound: string? }
 		if not held then
 			scaleTo(P.hoverScale, 0.12, "standard")
 			sink(false)
+			-- one shine sweep per hover entry (A4); Motion.shine skips it under reduced motion
+			if btn.Active ~= false and Motion.effects().loops ~= false then
+				pcall(Motion.shine, face, { once = true })
+			end
 		end
 	end)
 	btn.MouseLeave:Connect(function()
