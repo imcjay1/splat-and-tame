@@ -559,7 +559,7 @@ t.test("fix: Index shows two full rows of creatures on a PC, and rewards are a r
 		t.ok(4 + cell.h * 2 + cell.pad <= b.contentH, s[1] .. ": two rows (" .. (cell.h * 2 + cell.pad) .. ") in a body of " .. b.contentH)
 	end
 	local index = fs.readFile("src/Client/UI/Panels/Index.luau")
-	t.ok(string.find(index, "LayoutOrder = 1 }, content)", 1, true) ~= nil, "the grid is the first row")
+	t.ok(string.find(index, "LayoutOrder = if rares then 2 else 1 }, content)", 1, true) ~= nil, "the grid is the first row")
 	for _, w in { 300, 480, 560, 900 } do
 		for n = 1, 4 do
 			local rects, h = PanelModels.rewardChips(w, n, "phone")
