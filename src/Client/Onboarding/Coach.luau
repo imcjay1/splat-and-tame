@@ -1,75 +1,175 @@
 --!strict
--- The coach line and the onboarding celebrations (Roblox runtime; motion through Motion, sounds through Audio).
---   Coach.set(text)        one short line in a pill above the bottom of the screen; springs in, swaps with a bounce
---   Coach.done(then)       the pill flashes green with a tick and "Nice!", confetti pops, then the next line comes
---   Coach.nudge()          the line asks again after a quiet spell (a hop and a shine)
---   Coach.ready()          the last moment: "You're ready!" with rays and confetti; never takes a tap
--- On phones the pill sits between the move stick and the paint button; it never takes taps either.
+-- The coach bubble and the onboarding celebrations, in the Paintbox look (pass 7, docs/ui_brand.md sections 6 to 8).
+-- Roblox runtime; motion through Motion, sounds through Audio, placement through PaintLayout (pure, tested).
+--
+--   Coach.set(text, icon?)  one short line in a white card bubble with an ink outline and a block edge, never the
+--                           dark plate. It lives in the tip lane (bottom centre, above the XP bar, clear of the touch
+--                           controls) unless it is pointing at something.
+--   Coach.attach(rectFn?)   point at a HUD button: the bubble moves beside it with a tail toward it, kept out of
+--                           Roblox's top bar row and the touch zones (ui7_mock_hud_zones_*, ui7_mock_locked_*).
+--   Coach.done()            the bubble flashes green with the tick and "Nice!", confetti pops, then the next line
+--   Coach.nudge()           a hop and a shine after a quiet spell
+--   Coach.ready()           the last moment: "YOU'RE READY!" in the hero face, through Present so it never stacks
+-- One bubble, one line, never the centre of the screen, never takes a tap.
+
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
 
 local UI = script.Parent.Parent:WaitForChild("UI")
 local Audio = require(UI:WaitForChild("Audio"))
 local Motion = require(UI:WaitForChild("Motion"))
-local Theme = require(UI:WaitForChild("Theme"))
+local Present = require(UI:WaitForChild("Present"))
+local Theme7 = require(UI:WaitForChild("Theme7"))
 local Ui: any = require(UI:WaitForChild("UiKit"))
 
 local Copy = require(script.Parent.OnboardingCopy)
 local Layers = require(script.Parent.Layers)
+local Paint = require(script.Parent.Paint)
+local PaintLayout = require(script.Parent.PaintLayout)
 
 local Coach = {}
 
-local C = Theme.colours
-local HEIGHT = 46
+local T = Theme7
+local C = T.colours
 
-type Pill = { holder: GuiObject, face: GuiObject, label: TextLabel, icon: GuiObject, iconHolder: Frame }
-local pill: Pill? = nil
+type Bubble = {
+	holder: Frame, -- positioned frame; the block lives inside it
+	block: Paint.Block,
+	label: TextLabel,
+	iconHolder: Frame,
+	icon: GuiObject?,
+	tail: Frame,
+	tailStroke: UIStroke,
+}
+local bubble: Bubble? = nil
 local current: string? = nil
+local currentIcon = "star"
 local hidden = false
-local busy = 0 -- a done flash is playing: set() waits for it
+local busy = 0 -- the done flash is playing: set() stores the line and shows it after
+local pointFn: (() -> any)? = nil
+local placeToken = 0
 
-local function build(): Pill
-	local root = Layers.coach()
-	local holder, face = Ui.surface({
-		Name = "Coach", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 0.8, 0), Size = UDim2.fromOffset(320, HEIGHT),
-		radius = Theme.radius.large, elevation = 2, fill = "surface", canvas = true, ZIndex = 2,
-	}, root)
-	holder.Active = false
-	face.Active = false
-	local iconHolder = Ui.make("Frame", { Name = "IconHolder", BackgroundTransparency = 1, Size = UDim2.fromOffset(30, 30), Position = UDim2.fromOffset(10, (HEIGHT - 30) / 2), ZIndex = 3, Active = false }, face)
-	local icon = Ui.icon("sparkle", 30, C.coin, iconHolder)
-	local label = Ui.text({
-		text = "", type = "body", colour = C.text, align = Enum.TextXAlignment.Left, scaled = true,
-		Size = UDim2.new(1, -56, 1, -12), Position = UDim2.fromOffset(46, 6), ZIndex = 3,
-	}, face)
-	holder.Visible = false
-	return { holder = holder, face = face, label = label, icon = icon, iconHolder = iconHolder }
-end
-
-local function ensure(): Pill
-	local p = pill
-	if p then
-		return p
+local function ensure(): Bubble
+	local b = bubble
+	if b then
+		return b
 	end
-	p = build()
-	pill = p
-	return p
+	local root = Layers.coach()
+	local holder = Paint.make("Frame", { Name = "Coach", BackgroundTransparency = 1, Size = UDim2.fromOffset(320, 56), Active = false, Visible = false, ZIndex = 2 }, root) :: Frame
+	-- the tail sits under the bubble; only its outer half (with its ink outline) shows
+	local tail = Paint.make("Frame", { Name = "Tail", BackgroundColor3 = Paint.rgb(C.card), BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(PaintLayout.look.tail * 1.6, PaintLayout.look.tail * 1.6), Rotation = 45, Visible = false, ZIndex = 2, Active = false }, holder) :: Frame
+	local tailStroke = Paint.stroke(tail, T.outline.normal)
+	local block = Paint.block(holder, {
+		name = "Bubble", ramp = "paper", size = UDim2.fromScale(1, 1), radius = T.radius.card, outline = T.outline.normal,
+		edge = T.edge.card, zindex = 3, bevel = false, flat = true,
+	})
+	block.face.BackgroundColor3 = Paint.rgb(C.card)
+	block.holder.BackgroundColor3 = Paint.rgb(C.cardEdge)
+	local iconHolder = Paint.make("Frame", { Name = "IconHolder", BackgroundTransparency = 1, Size = UDim2.fromOffset(36, 36), AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 10, 0.5, 0), ZIndex = 5, Active = false }, block.face) :: Frame
+	local label = Paint.text(block.face, {
+		text = "", token = "bodyL", colour = C.ink, align = Enum.TextXAlignment.Left,
+		size = UDim2.new(1, -62, 1, -8), position = UDim2.fromOffset(52, 4), zindex = 5,
+	})
+	b = { holder = holder, block = block, label = label, iconHolder = iconHolder, icon = nil, tail = tail, tailStroke = tailStroke }
+	bubble = b
+	return b :: Bubble
 end
 
--- Width fits the text (one line on a phone; the label scales down for long copy).
-local function fit(p: Pill, text: string)
+local function setIcon(b: Bubble, key: string)
+	if b.icon then
+		b.icon:Destroy()
+	end
+	local ic = Paint.icon(b.iconHolder, key, 36, 6)
+	ic.AnchorPoint = Vector2.new(0.5, 0.5)
+	ic.Position = UDim2.fromScale(0.5, 0.5)
+	b.icon = ic
+end
+
+-- The coach layer's view in design px, with the XP bar's top when we can see it.
+local function view(): PaintLayout.View
 	local size = Layers.coachSize()
-	local maxW = math.max(200, math.min(460, size.X - 40))
-	local w = math.clamp(62 + #text * 8.6, 200, maxW)
-	p.holder.Size = UDim2.fromOffset(w, HEIGHT)
-	-- above the bottom controls, a little higher on short (landscape phone) screens
-	p.holder.Position = UDim2.new(0.5, 0, if size.Y < 420 then 0.74 else 0.8, 0)
+	local scale = Paint.scale()
+	local xpTop: number? = nil
+	local pg = Players.LocalPlayer:FindFirstChild("PlayerGui")
+	local xp = pg and pg:FindFirstChild("XpBar", true)
+	if xp and xp:IsA("GuiObject") and xp.Visible and xp.AbsoluteSize.Y > 2 then
+		xpTop = xp.AbsolutePosition.Y / scale
+	end
+	local ok, Layout = pcall(require, UI:WaitForChild("Layout") :: ModuleScript)
+	local topClear = if ok and type(Layout) == "table" and (Layout :: any).TOP_CLEAR then (Layout :: any).TOP_CLEAR else 14
+	return {
+		w = size.X, h = size.Y, form = Paint.form(), touch = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled,
+		topClear = topClear, xpTop = xpTop,
+	}
 end
 
-local function setIcon(p: Pill, key: string, tint: number)
-	p.icon:Destroy()
-	p.icon = Ui.icon(key, 30, tint, p.iconHolder)
+local function widthFor(text: string): number
+	local px = Paint.size("bodyL")
+	return 70 + math.ceil(#text * px * 0.55)
 end
 
-function Coach.set(text: string?)
+-- Places the bubble: beside the pointed-at button (with the tail), else in the tip lane.
+local function place(b: Bubble)
+	local text = b.label.Text
+	local v = view()
+	local scale = Paint.scale()
+	local h = math.max(52, Paint.size("bodyL") + 30)
+	local target = if pointFn then pointFn() else nil
+	if target then
+		local r = { x = target.x / scale, y = target.y / scale, w = target.w / scale, h = target.h / scale }
+		local w = math.min(widthFor(text), PaintLayout.look.calloutW[if v.form == "tablet" then 2 elseif v.form == "desktop" then 3 else 1])
+		local co = PaintLayout.callout(v, r, w, h, T.keepOut, scale)
+		b.holder.Position = UDim2.fromOffset(co.rect.x, co.rect.y)
+		b.holder.Size = UDim2.fromOffset(co.rect.w, co.rect.h)
+		local half = PaintLayout.look.tail * 0.55
+		local tx, ty = 0, 0
+		if co.tail == "left" then
+			tx, ty = -half, co.tailAt
+		elseif co.tail == "right" then
+			tx, ty = co.rect.w + half, co.tailAt
+		elseif co.tail == "up" then
+			tx, ty = co.tailAt, -half
+		else
+			tx, ty = co.tailAt, co.rect.h + half - T.edge.card
+		end
+		b.tail.Position = UDim2.fromOffset(tx, ty)
+		b.tail.Visible = true
+	else
+		local r = PaintLayout.tip(v, widthFor(text), h, T.keepOut, scale)
+		b.holder.Position = UDim2.fromOffset(r.x, r.y)
+		b.holder.Size = UDim2.fromOffset(r.w, r.h)
+		b.tail.Visible = false
+	end
+end
+
+-- Re-places the bubble a few times a second while it shows (the target or the XP bar can move with layout).
+local function follow()
+	placeToken += 1
+	local my = placeToken
+	task.spawn(function()
+		while placeToken == my do
+			local b = bubble
+			if b and b.holder.Visible then
+				pcall(place, b)
+			end
+			task.wait(if pointFn then 0.1 else 0.5)
+		end
+	end)
+end
+
+local function show(b: Bubble, gentle: boolean?)
+	b.holder.Visible = not hidden
+	if not hidden then
+		place(b)
+		Motion.popIn(b.holder, { from = if gentle then 0.75 else 0.55, spring = if gentle then "gentle" else "bouncy" })
+		Motion.pop(b.iconHolder, { peak = 1.3, rotate = 12, delay = 0.08 })
+	end
+end
+
+function Coach.set(text: string?, icon: string?)
+	if icon then
+		currentIcon = icon
+	end
 	if text == current then
 		return
 	end
@@ -77,129 +177,156 @@ function Coach.set(text: string?)
 	if busy > 0 then
 		return -- the done flash shows the new line when it ends
 	end
-	local p = ensure()
-	Motion.cancelAll(p.holder)
+	local b = ensure()
+	Motion.cancelAll(b.holder)
 	if text == nil then
-		if p.holder.Visible then
-			Motion.slideOut(p.holder, "bottom", function()
+		if b.holder.Visible then
+			Motion.tween(b.holder, Motion.dur.fast, "backIn", { Position = b.holder.Position + UDim2.fromOffset(0, 16) }):onDone(function()
 				if current == nil then
-					p.holder.Visible = false
+					b.holder.Visible = false
 				end
-			end, { distance = 30 })
+			end)
 		end
 		return
 	end
-	p.label.Text = text
-	setIcon(p, "sparkle", C.coin)
-	fit(p, text)
-	p.holder.Visible = not hidden
-	if not hidden then
-		Motion.popIn(p.holder, { from = 0.55, spring = "bouncy" })
-		Motion.pop(p.iconHolder, { peak = 1.3, rotate = 12, delay = 0.08 })
+	b.label.Text = text
+	setIcon(b, currentIcon)
+	show(b)
+	follow()
+end
+
+-- Point the bubble at a HUD button (rect in screen px, as Targets.hud gives it), or back to the tip lane with nil.
+function Coach.attach(rectFn: (() -> any)?)
+	pointFn = rectFn
+	local b = bubble
+	if b and b.holder.Visible then
+		pcall(place, b)
+		follow()
 	end
 end
 
 -- The quiet-spell nudge: a hop, a shine, a soft tick.
 function Coach.nudge()
-	local p = pill
-	if not p or not p.holder.Visible or current == nil or hidden then
+	local b = bubble
+	if not b or not b.holder.Visible or current == nil or hidden then
 		return
 	end
-	Motion.pop(p.holder, { peak = 1.08 })
-	Motion.shine(p.face, { once = true })
-	Motion.pop(p.iconHolder, { peak = 1.4, rotate = -14 })
+	Motion.pop(b.holder, { peak = 1.08 })
+	Motion.pop(b.iconHolder, { peak = 1.4, rotate = -14 })
 	Audio.play("toast", 0.35)
 end
 
--- Hidden while a reveal or a panel owns the screen; the line comes back as it was.
+-- Hidden while a centre moment or a panel owns the screen (one voice at a time); the line comes back as it was.
 function Coach.setHidden(on: boolean)
 	if hidden == on then
 		return
 	end
 	hidden = on
-	local p = pill
-	if not p then
+	local b = bubble
+	if not b then
 		return
 	end
 	if on then
-		Motion.cancelAll(p.holder)
-		p.holder.Visible = false
+		Motion.cancelAll(b.holder)
+		b.holder.Visible = false
 	elseif current ~= nil and busy == 0 then
-		p.holder.Visible = true
-		Motion.popIn(p.holder, { from = 0.7, spring = "gentle" })
+		show(b, true)
 	end
 end
 
--- A step was completed: green tick, "Nice!", a puff of confetti from the pill, the goal sound, then the next line.
+-- A step was completed: the bubble turns green with the tick and "Nice!", confetti pops from it, then the next line.
 function Coach.done()
 	Audio.play("goalDone", 0.8)
-	local p = ensure()
 	if hidden then
 		return
 	end
+	local b = ensure()
 	busy += 1
-	Motion.cancelAll(p.holder)
-	p.holder.Visible = true
-	p.label.Text = Copy.stepDone
-	fit(p, Copy.stepDone)
-	setIcon(p, "check", C.good)
-	Ui.setVariant(p.face, "good", 0.12)
-	Motion.popIn(p.holder, { from = 0.8, spring = "bouncy" })
-	Motion.pop(p.iconHolder, { peak = 1.5, rotate = 18 })
-	local at = p.holder.AbsolutePosition + Vector2.new(p.holder.AbsoluteSize.X / 2, 0)
-	Motion.confetti(at, 18, { C.good, C.coin, C.white, C.pink })
+	Motion.cancelAll(b.holder)
+	b.label.Text = Copy.stepDone
+	b.label.TextColor3 = Paint.rgb(C.white)
+	local st = Paint.make("UIStroke", { Thickness = T.strokeFor(Paint.size("bodyL")), Color = Paint.rgb(C.ink), ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual, Name = "DoneStroke" }, b.label)
+	Paint.recolour(b.block, "green")
+	setIcon(b, "check")
+	b.holder.Visible = true
+	place(b)
+	Motion.popIn(b.holder, { from = 0.8, spring = "bouncy" })
+	Motion.pop(b.iconHolder, { peak = 1.5, rotate = 18 })
+	local at = b.holder.AbsolutePosition + Vector2.new(b.holder.AbsoluteSize.X / 2, 0)
+	Motion.confetti(at, 18, { T.ramp("green").base, T.ramp("gold").base, C.white, T.ramp("pink").base })
 	task.delay(0.85, function()
 		busy -= 1
 		if busy > 0 then
 			return
 		end
-		Ui.setVariant(p.face, "surface", 0.15)
-		-- show whatever line arrived during the flash (or slide away if there is none)
+		st:Destroy()
+		b.label.TextColor3 = Paint.rgb(C.ink)
+		Paint.recolour(b.block, "paper")
+		b.block.face.BackgroundColor3 = Paint.rgb(C.card)
+		b.block.holder.BackgroundColor3 = Paint.rgb(C.cardEdge)
+		local g = b.block.face:FindFirstChildOfClass("UIGradient")
+		if g then
+			g:Destroy()
+		end
 		local nextText = current
 		current = "\0" -- differs from any real line, so set() redraws
 		if hidden then
 			current = nextText
-			p.holder.Visible = false
+			b.holder.Visible = false
 		else
 			Coach.set(nextText)
 		end
 	end)
 end
 
--- The end of the flow: a centred "You're ready!" with rays, a flash and a burst of confetti, gone after 2.6 s.
--- Never takes a tap and never waits for one.
+-- The end of the flow, a centre moment through Present: "YOU'RE READY!" in the hero face with the gold gradient and
+-- the ink stroke, rays, a flash and confetti. Never takes a tap and never waits for one.
 function Coach.ready()
-	local root = Layers.coach()
-	local size = Layers.coachSize()
-	local holder = Ui.make("CanvasGroup", {
-		Name = "Ready", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.4),
-		Size = UDim2.fromOffset(math.max(260, math.min(520, size.X - 24)), 170), Active = false, ZIndex = 10,
-	}, root)
-	local rayHost = Ui.make("Frame", { Name = "RayHost", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42), Size = UDim2.fromOffset(120, 120), Active = false }, holder)
-	local title = Ui.text({ text = Copy.ready.title, type = "display", colour = C.white, Size = UDim2.new(1, 0, 0, 72), Position = UDim2.fromScale(0, 0.12), ZIndex = 12 }, holder)
-	Ui.textGradient(title, "coin")
-	local sub = Ui.text({ text = Copy.ready.sub, type = "heading", colour = C.white, Size = UDim2.new(1, 0, 0, 34), Position = UDim2.fromScale(0, 0.62), ZIndex = 12 }, holder)
-	Audio.play("gateFanfare", 0.8)
-	Motion.flash(C.white, 0.22, 0.35)
-	local rays = Motion.rays(rayHost, C.coin)
-	Motion.popIn(title, { from = 0.3, spring = "bouncy" })
-	Motion.popIn(sub, { from = 0.6, spring = "bouncy", delay = 0.14 })
-	task.delay(0.1, function()
-		if holder.Parent then
-			local c = holder.AbsolutePosition + holder.AbsoluteSize / 2
-			Motion.confetti(c, 60, { C.coin, C.good, C.pink, C.button, C.white }, { spread = 1.4 })
-		end
-	end)
-	task.delay(2.6, function()
-		if not holder.Parent then
-			return
-		end
-		Motion.tween(holder, 0.35, "exit", { GroupTransparency = 1 }):onDone(function()
-			rays:cancel()
-			Motion.cancelAll(holder)
-			holder:Destroy()
-		end)
-	end)
+	Present.enqueue({
+		id = "onboard_ready",
+		priority = Present.priority.normal,
+		show = function(done: () -> ())
+			local root = Layers.coach()
+			local size = Layers.coachSize()
+			local holder = Paint.make("CanvasGroup", {
+				Name = "Ready", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.45),
+				Size = UDim2.fromOffset(math.max(280, math.min(640, size.X - 24)), 200), Active = false, ZIndex = 10,
+			}, root) :: CanvasGroup
+			local rayHost = Paint.make("Frame", { Name = "RayHost", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42), Size = UDim2.fromOffset(160, 160), Active = false }, holder)
+			local title = Paint.text(holder, { text = Copy.ready.title, token = "mega", onColour = true, size = UDim2.new(1, 0, 0, Paint.size("mega") + 16), position = UDim2.fromScale(0, 0.08), zindex = 12 })
+			Ui.textGradient(title, "coin")
+			local sub = Paint.text(holder, { text = Copy.ready.sub, token = "heading", onColour = true, size = UDim2.new(1, 0, 0, Paint.size("heading") + 8), position = UDim2.fromScale(0, 0.66), zindex = 12 })
+			Audio.play("gateFanfare", 0.8)
+			Motion.flash(C.white, 0.22, 0.35)
+			local rays = Motion.rays(rayHost, T.ramp("gold").top)
+			Motion.popIn(title, { from = 0.3, spring = "bouncy" })
+			Motion.popIn(sub, { from = 0.6, spring = "bouncy", delay = 0.14 })
+			task.delay(0.1, function()
+				if holder.Parent then
+					local c = holder.AbsolutePosition + holder.AbsoluteSize / 2
+					Motion.confetti(c, 60, { T.ramp("gold").base, T.ramp("green").base, T.ramp("pink").base, T.ramp("blue").base, C.white }, { spread = 1.4 })
+				end
+			end)
+			task.delay(math.max(2.6, Present.minRead), function()
+				if not holder.Parent then
+					done()
+					return
+				end
+				Motion.tween(holder, 0.35, "exit", { GroupTransparency = 1 }):onDone(function()
+					rays:cancel()
+					Motion.cancelAll(holder)
+					holder:Destroy()
+					done()
+				end)
+			end)
+		end,
+		hide = function()
+			local r = Layers.coach():FindFirstChild("Ready")
+			if r then
+				r:Destroy()
+			end
+		end,
+	})
 end
 
 return Coach
