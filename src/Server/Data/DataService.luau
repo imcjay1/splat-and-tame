@@ -597,12 +597,17 @@ function DataService.start()
 		onPlayerAdded(p)
 	end
 
-	-- Patches: batched to once per frame per player.
+	-- Patches: batched per player, at most one send every Config.Perf.statePatchMinInterval (pass 9 perf; it was
+	-- once per frame). The first change after a quiet spell still goes on the next frame, so a purchase is instant;
+	-- a burst of tames, XP, quests and pen changes inside the window is merged into one send of the latest values.
+	local patchInterval = if Config.Perf then Config.Perf.statePatchMinInterval else 0
 	RunService.Heartbeat:Connect(function()
+		local clock = os.clock()
 		for player, s in sessions do
-			if s.loaded and next(s.queue.dirty) ~= nil then
+			if s.loaded and next(s.queue.dirty) ~= nil and clock - (s.lastPatchAt or -math.huge) >= patchInterval then
 				local patches = E.takePatches(s, os.time())
 				if #patches > 0 then
+					s.lastPatchAt = clock
 					Net.fire("StatePatch", player, patches)
 				end
 			end
