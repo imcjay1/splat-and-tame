@@ -134,7 +134,7 @@ Achievements.boards = {
 	{ id = "TotalTames", store = "HubTotalTames_v1", metric = "tames", weekMetric = "weekTames", pages = { "Week", "Server", "AllTime" } },
 	{ id = "Rebirths", store = "HubRebirths_v1", metric = "rebirths", pages = { "Server", "AllTime" } },
 }
-Achievements.boardRows = 8
+Achievements.boardRows = 7 -- three podium rows, then rows 4 to 7 in two columns (readability beats depth)
 Achievements.boardTop = 3 -- rows that show the avatar and the title
 Achievements.boardPageSeconds = 10 -- how long a board stays on one page
 Achievements.boardRefreshSeconds = 60
