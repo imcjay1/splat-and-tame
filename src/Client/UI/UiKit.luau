@@ -113,6 +113,31 @@ function Ui.fontFace(token: string): Font
 end
 
 ------------------------------------------------------------------------ basics
+-- Kit rule (QA ui7 round 2, N24: thin scroll tracks on wells whose content fits): a scroller shows its bar only when
+-- there is something to scroll to. Every ScrollingFrame made with Ui.make follows it; the bar's own thickness is
+-- remembered and put back when the content outgrows the frame. Kit7.needsScrollBar is the test (2 px of slack,
+-- because layouts round: a 227.4 px canvas in a 225.6 px frame is not a scroll).
+function Ui.autoScrollBar(scroller: ScrollingFrame)
+	local thickness: number? = nil
+	local applying = false
+	local function apply()
+		if applying then
+			return
+		end
+		applying = true
+		if thickness == nil or scroller.ScrollBarThickness > 0 then
+			thickness = scroller.ScrollBarThickness
+		end
+		local need = Kit7.needsScrollBar(scroller.AbsoluteCanvasSize.Y, scroller.AbsoluteSize.Y)
+			or Kit7.needsScrollBar(scroller.AbsoluteCanvasSize.X, scroller.AbsoluteSize.X)
+		scroller.ScrollBarThickness = if need then (thickness :: number) else 0
+		applying = false
+	end
+	scroller:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(apply)
+	scroller:GetPropertyChangedSignal("AbsoluteSize"):Connect(apply)
+	task.defer(apply)
+end
+
 function Ui.make(className: string, props: { [string]: any }?, parent: Instance?): any
 	local inst: any = Instance.new(className)
 	if props then
@@ -122,6 +147,9 @@ function Ui.make(className: string, props: { [string]: any }?, parent: Instance?
 	end
 	if parent then
 		inst.Parent = parent
+	end
+	if className == "ScrollingFrame" then
+		Ui.autoScrollBar(inst)
 	end
 	return inst
 end
@@ -1457,6 +1485,12 @@ end
 
 -- A locked tile: the feature's own icon, muted, with a padlock on the corner. `face` is the tile's face.
 -- Returns { icon, lock }.
+-- The corner padlock of a locked tile: 24 to 28 px ON SCREEN (brand book; QA ui7 round 2, N20 measured 13), so the
+-- design size grows when the HUD's UIScale is under 1. Never more than 60 percent of the tile.
+function Ui.padlockSize(side: number): number
+	return Kit7.padlock(side, Ui.scale())
+end
+
 function Ui.lockTile(face: GuiObject, iconKey: string): { icon: GuiObject, lock: GuiObject }
 	-- brand book: a locked tile is GREY (never its feature colour, never darkened), with its icon muted and a small
 	-- padlock on the corner
@@ -1477,7 +1511,7 @@ function Ui.lockTile(face: GuiObject, iconKey: string): { icon: GuiObject, lock:
 		icon.ImageTransparency = 0.45
 		icon.ImageColor3 = Ui.rgb(Theme7.accent.grey.top) -- full-colour art is washed towards grey
 	end
-	local lock = Ui.icon("lock", math.clamp(math.floor(side * 0.34), 18, 24), P.white, face)
+	local lock = Ui.icon("lock", Ui.padlockSize(side), P.white, face)
 	lock.Name = "Padlock"
 	lock.AnchorPoint = Vector2.new(1, 1)
 	lock.Position = UDim2.new(1, -2, 1, -2)

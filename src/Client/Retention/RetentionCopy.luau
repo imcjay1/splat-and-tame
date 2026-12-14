@@ -62,7 +62,7 @@ RetentionCopy.welcome = {
 
 -- Away earnings notifier (section 5.1).
 RetentionCopy.away = {
-	firstEarn = "Your pen keeps earning for {hours}h while you are away",
+	firstEarn = "Your pen earns for {hours}h while away",
 	reminder = "Leaving soon? Your pen earns for {hours}h while you are away",
 	chip = "Earns {hours}h while away",
 }
@@ -97,17 +97,17 @@ RetentionCopy.panel = {
 	noSets = "Find creatures to fill your Index sets",
 }
 RetentionCopy.milestones = {
-	tames = "Tame {n} creatures",
+	tames = "Tame {n} {n|creature|creatures}",
 	species = "Find {n} species",
-	shinies = "Own {n} Shiny pets",
-	stars = "Earn {n} pet stars",
+	shinies = "Own {n} Shiny {n|pet|pets}",
+	stars = "Earn {n} pet {n|star|stars}",
 }
 RetentionCopy.weekly = {
-	WeekTames = "Tame {n} creatures",
-	WeekQuests = "Claim {n} quests",
-	WeekStages = "Open {n} stages",
-	WeekFuse = "Fuse pets {n} times",
-	WeekLogin = "Claim {n} daily gifts",
+	WeekTames = "Tame {n} {n|creature|creatures}",
+	WeekQuests = "Claim {n} {n|quest|quests}",
+	WeekStages = "Open {n} {n|stage|stages}",
+	WeekFuse = "Fuse pets {n} {n|time|times}",
+	WeekLogin = "Claim {n} daily {n|gift|gifts}",
 }
 RetentionCopy.sets = {
 	["25"] = "Find a quarter of {island}",
@@ -122,9 +122,9 @@ RetentionCopy.rush = {
 	accept = "Accept",
 	later = "Not now",
 	claim = "Claim",
-	RushTame = "Tame {n} creatures",
+	RushTame = "Tame {n} {n|creature|creatures}",
 	RushRare = "Tame {n} Rare or better",
-	RushCoins = "Earn {n} coins",
+	RushCoins = "Earn {n} {n|coin|coins}",
 	offer = "{task} in {minutes} minutes for {coins} coins",
 	progress = "Rush: {have}/{need}  {time}",
 	done = "Rush complete",
@@ -133,13 +133,13 @@ RetentionCopy.rush = {
 
 -- Daily streak (section 5.2).
 RetentionCopy.streak = {
-	line = "Streak {n} days",
+	line = "Streak {n} {n|day|days}",
 	next = "Next bonus at {days} days: +{coins} coins, +{hours}h away",
 	top = "Top streak bonus: +{coins} coins, +{hours}h away",
 	active = "Streak bonus: +{coins} coins, +{hours}h away",
 	-- moments on a claim (Engine sends StreakChanged on the server; the client sees it in state.daily)
-	kept = "Streak {n} days. Keep it going",
-	keptGrace = "Streak saved. You missed a day, so it used your grace day. {n} days",
+	kept = "Streak {n} {n|day|days}. Keep it going",
+	keptGrace = "Streak saved. You missed a day, so it used your grace day. {n} {n|day|days}",
 	tier = "{days}-day streak bonus: +{coins} coins, +{hours}h away",
 }
 

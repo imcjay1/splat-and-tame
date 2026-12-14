@@ -458,7 +458,11 @@ local function phonePlateSpot(): { x: number, y: number, scale: number }?
 	if okI and tl and br then
 		insets = { top = (tl :: Vector2).Y, left = (tl :: Vector2).X, bottom = (br :: Vector2).Y, right = (br :: Vector2).X }
 	end
-	-- the shell Panels is actually drawing (a popup panel such as Welcome back is smaller than a full one)
+	-- QA ui7 round 2, N9: on a popup (Welcome back) the plate sat on the header over the title. A popup has no room
+	-- for it, so the plate stays where the HUD has it.
+	if Panels.isPopup() then
+		return nil
+	end
 	local shell, pscale = Panels.shell()
 	local rects = Layout.hud(info, Hud.buttonCount(), Hud.layoutOpts())
 	local spot = Layout.plateInHeader(shell, pscale, info.scale, insets.top, rects.coins)

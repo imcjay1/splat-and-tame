@@ -63,6 +63,9 @@ end
 -- CanvasGroup, which would tint the label too. Rarity banners use a rich tier face with a bright tier rim (white text reads on it),
 -- Secret adds the aurora rim, the flock uses the gold flock gradient with ink text, everything else its accent colour.
 local function skin(b: Pending)
+	if not faceStroke or not face then
+		return -- not built yet: the text still shows, unskinned, rather than the banner being lost to an error
+	end
 	local oldStroke = faceStroke:FindFirstChild("RimGradient")
 	if oldStroke then
 		Motion.cancelAll(oldStroke)
@@ -251,7 +254,15 @@ function Banners.init(_root: Instance)
 	holder, face = h, f :: CanvasGroup
 	holder.Visible = false
 	shadow = holder:FindFirstChild("Shadow") :: Frame
-	faceStroke = face:FindFirstChildOfClass("UIStroke") :: UIStroke
+	-- QA ui7 round 2, N13: since the Paintbox kit the face carries no stroke of its own (the one ink outline is on
+	-- the block frame, "Shadow", in the holder), so this was nil and skin() threw: those banners never showed.
+	-- Take the outline from wherever the kit put it, and make one if there is none, so skin() always has a stroke.
+	local block = h:FindFirstChild("Shadow")
+	local found = face:FindFirstChildOfClass("UIStroke") or (if block then block:FindFirstChildOfClass("UIStroke") else nil)
+	if not found then
+		found = Ui.stroke(if block and block:IsA("GuiObject") then block else face, 3, Theme.colours.ink)
+	end
+	faceStroke = found :: UIStroke
 	-- icon overhangs the left edge by 12 px, with a soft glow behind it
 	iconGlow = Ui.frame({ Name = "IconGlow", Size = UDim2.fromOffset(76, 76), AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, -18, 0.5, 0), BackgroundColor3 = Ui.rgb(0xFFFFFF), BackgroundTransparency = 0.78, ZIndex = 9, Visible = false, Active = false }, holder)
 	Ui.pill(iconGlow)

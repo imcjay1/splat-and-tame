@@ -68,7 +68,8 @@ Theme7.role = {
 -- Panel header colour per feature (the header slab and the panel's HUD button share it).
 Theme7.feature = {
 	quests = "orange", goals = "teal", pets = "pink", skills = "violet", index = "blue", map = "green",
-	daily = "red", shop = "gold", settings = "grey", rebirth = "teal", eggs = "pink", offline = "teal",
+	-- settings is blue (QA ui7 round 2, N14): grey is reserved for locked and disabled, so it cannot be a header
+	daily = "red", shop = "gold", settings = "blue", rebirth = "teal", eggs = "pink", offline = "teal",
 	stage = "green", unlock = "blue",
 } :: { [string]: string }
 

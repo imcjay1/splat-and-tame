@@ -71,19 +71,20 @@ return {
 		local currentId = currentStageId()
 		local items: { GuiObject } = {}
 
-		-- Home and Continue
+		-- Home and Continue. Brand roles (QA ui7 round 2, N14): Continue is the screen's one primary (green), Home a
+		-- secondary action (blue). Grey is for locked things and gold is for money, so neither was right here.
 		local top = Kit.row(content, math.max(64, api.minTouch + 8), 1)
 		local half = math.floor((api.contentW - 10) / 2)
 		Kit.action(top, api, Copy.buttons.home, true, function()
 			if StageActions.travel("Home") then
 				api.close()
 			end
-		end, { variant = "neutral", width = half, height = api.minTouch, icon = "island", Position = UDim2.fromOffset(0, 0), size = Kit.type("heading") })
+		end, { variant = "blue", width = half, height = api.minTouch, icon = "island", Position = UDim2.fromOffset(0, 0), size = Kit.type("heading") })
 		Kit.action(top, api, Copy.buttons.continue, true, function()
 			if StageActions.continue() then
 				api.close()
 			end
-		end, { variant = "gold", width = half, height = api.minTouch, icon = "arrow_right", Position = UDim2.fromOffset(half + 10, 0), size = Kit.type("heading"), shine = true })
+		end, { variant = "green", width = half, height = api.minTouch, icon = "arrow_right", Position = UDim2.fromOffset(half + 10, 0), size = Kit.type("heading"), shine = true })
 		table.insert(items, top)
 
 		-- island tile: the island's colours, its 3D island, name and "n / 20 stages", and a progress bar; a locked
