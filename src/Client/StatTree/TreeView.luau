@@ -697,8 +697,17 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 		-- a phone's card is short: everything tightens a little so the cost chip never meets the button
 		local tight = not sheet and dh < 236
 
+		-- The stat row is sized first: the stat's whole name must show, so a long one takes two lines and the icon
+		-- tile gives up the height on a phone (QA round 3: "Paint damage" was clipped to "Paint").
+		local rowH = if tight then 24 elseif phone or sheet then 26 else 32
+		local nowSize, nextSize = Draw.size("label"), Draw.size("bodyL")
+		local fromText: string? = if tip.nodeNext ~= nil then nowValue(n.stat, tip.nodeNow) else nil
+		local toText = if tip.nodeNext ~= nil then value(n.stat, tip.nodeNext) else value(n.stat, tip.nodeNow)
+		local statRow = TreeModel.statRow7(sc.label, fromText, toText, colW, nowSize, nextSize)
+		local statH = math.max(rowH, statRow.label.height + 2)
+
 		-- the icon tile, the name and the rank
-		local tile = if tight then 44 elseif phone or sheet then 48 else 64
+		local tile = if tight then math.max(36, 44 - (statH - rowH)) elseif phone or sheet then 48 else 64
 		local tileRamp = if look == "maxed" then T7.ramp("gold") elseif look == "locked" then T7.ramp("grey") else ramp
 		local _, tileFace = Draw.block(detailBody, {
 			Name = "Icon", Size = UDim2.fromOffset(tile, tile), Position = UDim2.fromOffset(pad, y), ramp = tileRamp,
@@ -725,16 +734,14 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 		-- the button is pinned to the foot of the card; the rows above it share what is left
 		local btnH: number = if tight then Theme7.touchSize(1, "min") else Draw.pick(T7.component.button.height.large)
 		local btnY = dh - pad - btnH
-		local rowH = if tight then 24 elseif phone or sheet then 26 else 32
 		local afterLine = if tight then 2 else 4
 		local afterRows = if tight then 6 else 8
 		local afterChip = if tight then 6 else 10
 		local chipH: number = Draw.pick(T7.component.chip.height)
 		local maxed = look == "maxed"
-		local room = if sheet then btnY - pad - 2 * rowH - chipH - 22 else btnY - y - 40 - 2 * rowH - chipH - 22
+		local room = if sheet then btnY - pad - statH - rowH - chipH - 22 else btnY - y - 40 - statH - rowH - chipH - 22
 		local showMax = not maxed and n.maxRank > 1 and sc.kind ~= "flag" and room >= 0
-		local rows = 1 + (if showMax then 1 else 0)
-		local lower = rows * rowH + 4 + afterRows + (if maxed then 0 else chipH + afterChip)
+		local lower = statH + (if showMax then rowH else 0) + 4 + afterRows + (if maxed then 0 else chipH + afterChip)
 		local lineH = if sheet then math.max(24, dh - pad - y) else math.max(24, btnY - y - lower - afterLine)
 		Draw.text(detailBody, {
 			Name = "Line", text = nc.line, token = "body", scaled = 11, colour = C.inkSoft, align = Enum.TextXAlignment.Left, alignY = Enum.TextYAlignment.Top,
@@ -746,25 +753,26 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 			Ui.make("Frame", { Name = "Rule", BorderSizePixel = 0, BackgroundColor3 = rgb(C.paperEdge), Position = UDim2.fromOffset(x2, at), Size = UDim2.fromOffset(colW, 2), Active = false, ZIndex = 2 }, detailBody)
 		end
 		-- "Crit chance   0% -> +3%": what this skill gives now and at the next rank (green)
-		local function valueRow(at: number, label: string, from: string?, to: string, toColour: number): TextLabel
-			local valuesW = math.floor(colW * 0.56)
-			local long = #label > 14
+		local function valueRow(at: number, height: number, label: string, from: string?, to: string, toColour: number): TextLabel
+			local row = if label == sc.label then statRow else TreeModel.statRow7(label, from, to, colW, nowSize, nextSize)
+			local valuesW, fit = row.valuesW, row.label
+			-- the name is broken into lines by the model and never wrapped or cut by the engine
 			Draw.text(detailBody, {
-				Name = "Stat", text = label, size = Draw.size(if long then "micro" else "label"), font = "bodyBold", colour = C.inkSoft, wrapped = true,
-				align = Enum.TextXAlignment.Left, Size = UDim2.fromOffset(colW - valuesW - 2, rowH), Position = UDim2.fromOffset(x2, at),
+				Name = "Stat", text = table.concat(fit.lines, "\n"), size = fit.size, font = "bodyBold", colour = C.inkSoft,
+				align = Enum.TextXAlignment.Left, Size = UDim2.fromOffset(colW - valuesW - 4, height), Position = UDim2.fromOffset(x2, at),
 			})
-			local box: Frame = Ui.make("Frame", { Name = "Values", BackgroundTransparency = 1, Position = UDim2.fromOffset(x2 + colW - valuesW, at), Size = UDim2.fromOffset(valuesW, rowH), ZIndex = 2 }, detailBody)
+			local box: Frame = Ui.make("Frame", { Name = "Values", BackgroundTransparency = 1, Position = UDim2.fromOffset(x2 + colW - valuesW, at), Size = UDim2.fromOffset(valuesW, height), ZIndex = 2 }, detailBody)
 			Ui.make("UIListLayout", {
 				FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Right, VerticalAlignment = Enum.VerticalAlignment.Center,
 				Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder,
 			}, box)
 			if from then
-				local fl = Draw.text(box, { Name = "Now", text = from, token = "label", colour = C.inkSoft, Size = UDim2.new(0, 0, 1, 0) })
+				local fl = Draw.text(box, { Name = "Now", text = from, size = row.nowSize, font = "bodyBold", colour = C.inkSoft, Size = UDim2.new(0, 0, 1, 0) })
 				fl.AutomaticSize, fl.LayoutOrder = Enum.AutomaticSize.X, 1
 			end
 			local arrow = Ui.icon("arrow_right", 12, C.inkFaint, box)
 			arrow.LayoutOrder = 2
-			local tl = Draw.text(box, { Name = "Next", text = to, token = "bodyL", colour = toColour, Size = UDim2.new(0, 0, 1, 0) })
+			local tl = Draw.text(box, { Name = "Next", text = to, size = row.nextSize, font = "bodyBold", colour = toColour, Size = UDim2.new(0, 0, 1, 0) })
 			tl.AutomaticSize, tl.LayoutOrder = Enum.AutomaticSize.X, 3
 			return tl
 		end
@@ -772,13 +780,13 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 		y2 += 4
 		local green = T7.accent.green.onLight
 		if tip.nodeNext ~= nil then
-			nowValueLabel = valueRow(y2, sc.label, nowValue(n.stat, tip.nodeNow), value(n.stat, tip.nodeNext), green)
+			nowValueLabel = valueRow(y2, statH, sc.label, fromText, toText, green)
 		else
-			nowValueLabel = valueRow(y2, sc.label, nil, value(n.stat, tip.nodeNow), T7.accent.gold.onLight)
+			nowValueLabel = valueRow(y2, statH, sc.label, nil, toText, T7.accent.gold.onLight)
 		end
-		y2 += rowH
+		y2 += statH
 		if showMax then
-			valueRow(y2, T.atMax, nil, value(n.stat, tip.nodeMax), green)
+			valueRow(y2, rowH, T.atMax, nil, value(n.stat, tip.nodeMax), green)
 			y2 += rowH
 		end
 		rule(y2 + 1)
