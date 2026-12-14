@@ -38,7 +38,7 @@ Four SoundGroups under SoundService: `SplatMusic` (Music), `SplatSfx` (SFX), `Sp
 - Levels (new, PlayerData settings, additive, no version bump per the pass 9 rule): `settings.volMusic`, `volSfx`, `volUi`, `volAmbient`, 0 to 1 in quarters, default 1. Saved with the `SetVolume` remote.
 - Settings panel: four full-width tiles under the switch tiles (Music volume, Effects volume, Menu sounds, World sounds), each with a 44 pt "-" button, a four-block meter (lit blocks, unlit outlines) and a 44 pt "+" button. Narrow tiles (portrait phone) drop the icon tile. Layout: `src/Client/Audio/VolumeRows.luau`, walked by `tests/audio9_volume_rows.spec.luau` at every screen size. No first-time card: they are settings rows.
 
-## Key list (85)
+## Key list (93)
 
 | key | group | asset id | asset | creator | used for |
 | --- | --- | --- | --- | --- | --- |
@@ -59,6 +59,10 @@ Four SoundGroups under SoundService: `SplatMusic` (Music), `SplatSfx` (SFX), `Sp
 | teamTame | SFX | 9045808250 | High Five Happy (sting) (goalDone's asset) at 1.08x, quieter | APMOfficial | **new**: the Team Tame toast |
 | stampThud | SFX | 9119909107 | Table Hit Hand Smacks On Wood Table 10, 0.8 s, 0.9x | ProSoundEffects | **new**: the Stage Stamp slam (StampMoment, was impact + splatPop) |
 | gateHold | SFX | 9119816710 | Synth Power Up Rise 2 (riser's asset), sped to peak as the hold ends | ProSoundEffects | **new**: "Hold to open" charge; stops if let go |
+| critStop, tameSpin, tameBurst, comboCoins, comboBreak | SFX | (none) | fall back to impact, orbitWhoosh, splatPop, coinBurst, uiClose | | feel/juice9 moments (Combat.feelSounds), declared so the scan and Settings groups cover them |
+| tameBurstBig | SFX | 9116420738 | Magic Transformation 1 (hatchBurst's asset) | ProSoundEffects | **new asset**: Rare+ tame burst (was flashStinger) |
+| newSpeciesStamp | SFX | 9119909107 | Table Hit Hand Smacks 10 (stampThud's asset) | ProSoundEffects | **new asset**: NEW SPECIES stamp (was goalDone) |
+| comboStep | SFX | 9119802009 | Synth Chime Single Synth Tone 3 | ProSoundEffects | **new asset**: combo step (climbs by the caller's pitch; was coinTick, which the coin count-up also uses) |
 | giftOpen | SFX | 9116422213 | Magic Transformation 17 | ProSoundEffects | **reserved** for retention9's gift |
 | spinTick | UI | 15675032796 | Roblox_UI_Small_Click at 1.3x | Roblox | **reserved** for retention9's spin ticks |
 | spinWin | SFX | (none) | falls back to jingleEpic | | **reserved** for retention9's spin win |

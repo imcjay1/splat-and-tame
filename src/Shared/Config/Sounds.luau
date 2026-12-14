@@ -146,6 +146,17 @@ Sounds.keys = {
 	fuseSuccess = { id = "rbxassetid://9116426727", group = "SFX", volume = 0.8, trim = 0.85, maxActive = 1, cooldown = 0.5, duck = 3 },
 	rebirthSwell = { id = "rbxassetid://9116426815", group = "SFX", volume = 0.85, trim = 0.85, maxActive = 1, cooldown = 2, duck = 4 },
 
+	-- pass 9 game feel (Config.Combat.feelSounds, played by Blaster.Sfx.cue: a key with no id plays its fallback). Three
+	-- get their own asset now; the rest keep the sound feel/juice9 picked, through the fallback.
+	critStop = { id = "", group = "SFX", maxActive = 2, fallback = "impact" },
+	tameSpin = { id = "", group = "SFX", maxActive = 2, fallback = "orbitWhoosh" },
+	tameBurst = { id = "", group = "SFX", maxActive = 3, fallback = "splatPop" },
+	tameBurstBig = { id = "rbxassetid://9116420738", group = "SFX", trim = 0.85, maxActive = 1, duck = 2 },
+	newSpeciesStamp = { id = "rbxassetid://9119909107", group = "SFX", pitchVar = 0.03, maxActive = 1, cooldown = 0.3 },
+	comboStep = { id = "rbxassetid://9119802009", group = "SFX", volVar = 0.08, maxActive = 3, cooldown = 0.04 },
+	comboCoins = { id = "", group = "SFX", maxActive = 2, fallback = "coinBurst" },
+	comboBreak = { id = "", group = "SFX", maxActive = 1, fallback = "uiClose" },
+
 	------------------------------------------------------------------ world FX and feedback moments
 	thunder = { id = "rbxassetid://9120018172", group = "Ambient", pitch = 0.95, pitchVar = 0.05, trim = 0.85, maxActive = 2 },
 	gateFanfare = { id = "rbxassetid://1844584907", group = "SFX", volume = 0.9, trim = 0.9, maxActive = 1, duck = 2, fallback = "goalDone" },

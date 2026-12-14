@@ -90,6 +90,10 @@ Sound keys for Splat and Tame. `sounds.json` maps each key to `rbxassetid://<id>
 | giftOpen | 9116422213 | Magic Transformation 17 (SFX) | ProSoundEffects | 1.7 s | Reserved for retention9's gift. |
 | spinTick | 15675032796 | Roblox_UI_Small_Click (uiClick's asset) | Roblox | under 1 s | Reserved for retention9's spin ticks, 1.3x. |
 | spinWin, eventStart | (none) | fall back to jingleEpic / gateFanfare | | | Reserved for retention9. |
+| tameBurstBig | 9116420738 | Magic Transformation 1 (SFX) (hatchBurst's asset) | ProSoundEffects | 2.4 s | Rare+ tame burst (Combat.feelSounds). |
+| newSpeciesStamp | 9119909107 | Table Hit Hand Smacks On Wood Table 10 (SFX) (stampThud's asset) | ProSoundEffects | 0.8 s | NEW SPECIES stamp slam. |
+| comboStep | 9119802009 | Synth Chime Single Synth Tone 3 (toast's asset) | ProSoundEffects | 1.6 s | Combo step; the caller climbs its pitch. |
+| critStop, tameSpin, tameBurst, comboCoins, comboBreak | (none) | fall back to impact, orbitWhoosh, splatPop, coinBurst, uiClose | | | Feel moments kept on their chosen sounds. |
 | gateShatter | 9114592102 | Glass Breaks 11 (SFX) | ProSoundEffects | 2.2 s | Glass breaks with debris shards, 1.15x and trimmed: the gate barrier shattering. |
 | gatePath | 15675046931 | Roblox_UI_Sweep | Roblox | about 1 s | Sweep as the path opens. |
 | gateConfetti | 15675055424 | Roblox_UI_Cute_Pop (tameCommon's asset) | Roblox | about 1 s | 1.25x pop under the confetti. |

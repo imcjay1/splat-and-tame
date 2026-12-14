@@ -46,7 +46,7 @@ t.test("every asset is a Creator Store id or a built-in sound; every key has a g
 		t.ok(e.id == "" or L.isAssetId(e.id), key .. " id")
 		t.ok(cfg.groupInstance[e.group] ~= nil, key .. " group")
 	end
-	t.eq(n, 85)
+	t.eq(n, 93)
 	for _, g in cfg.groups do
 		t.ok(cfg.volumeSetting[g] ~= nil and cfg.switchSetting[g] ~= nil, g)
 	end
@@ -274,6 +274,11 @@ t.test("every sound key named in src/Client and Config.Combat is declared in Con
 	for name, cue in Combat.sounds do
 		if not L.isKey(cfg.keys, cue.key) then
 			table.insert(bad, "Combat.sounds." .. name .. ": " .. cue.key)
+		end
+	end
+	for name, cue in (Combat :: any).feelSounds or {} do
+		if not L.isKey(cfg.keys, cue.key) then
+			table.insert(bad, "Combat.feelSounds." .. name .. ": " .. cue.key)
 		end
 	end
 	t.ok(found > 80, "the scan sees the calls (" .. found .. ")")
