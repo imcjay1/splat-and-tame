@@ -190,7 +190,7 @@ export type BoardLayout = {
 -- Where everything on a board face goes, in pixels, for a canvas w x h. Read from 20 to 30 studs: a header band
 -- (icon, title), three large podium rows (medal, avatar, name over title, big value), rows 4 to `rows` in two
 -- columns, and a footer with the page dots. Text sizes are shares of the height, so the podium names are about
--- a fifteenth of the board and nothing is smaller than a twenty-fifth.
+-- a twelfth of the board and rows 4 and on about a fifteenth.
 function HubBoardLogic.layout(w: number, h: number, rows: number): BoardLayout
 	local function px(f: number): number
 		return math.floor(h * f + 0.5)
@@ -198,7 +198,7 @@ function HubBoardLogic.layout(w: number, h: number, rows: number): BoardLayout
 	local border = math.max(6, px(0.012))
 	local side = math.max(border + 8, math.floor(w * 0.035 + 0.5))
 	local innerW = w - 2 * side
-	local headerH = px(0.14)
+	local headerH = px(0.13)
 	local iconS = headerH - 2 * px(0.02)
 	local noteW = math.floor(innerW * 0.3)
 	local header = { x = 0, y = 0, w = w, h = headerH }
@@ -216,11 +216,11 @@ function HubBoardLogic.layout(w: number, h: number, rows: number): BoardLayout
 	}
 	-- podium: three large rows
 	local gap = px(0.015)
-	local bigH = px(0.145)
+	local bigH = px(0.17)
 	local y = headerH + gap + px(0.005)
 	local bodyTop = y
 	local pad = px(0.014)
-	local nameSize, tagSize, scoreSize = px(0.066), px(0.04), px(0.086)
+	local nameSize, tagSize, scoreSize = px(0.08), px(0.036), px(0.092)
 	for i = 1, 3 do
 		local medal = bigH - 2 * pad - px(0.02)
 		local av = bigH - 2 * pad
@@ -256,15 +256,15 @@ function HubBoardLogic.layout(w: number, h: number, rows: number): BoardLayout
 	local smallH = math.floor((areaH - (perCol - 1) * smallGap) / perCol)
 	local colGap = px(0.02)
 	local colW = math.floor((innerW - colGap) / 2)
-	local textSize = math.min(px(0.046), math.floor(smallH * 0.78))
+	local textSize = math.min(px(0.065), math.floor(smallH * 0.84))
 	out.smallArea = { x = side, y = y, w = innerW, h = areaH }
 	for i = 1, count do
 		local col = (i - 1) // perCol
 		local row = (i - 1) % perCol
 		local rx = side + col * (colW + colGap)
 		local ry = y + row * (smallH + smallGap)
-		local rankW = math.floor(smallH * 1.1)
-		local scoreW = math.floor(colW * 0.3)
+		local rankW = textSize
+		local scoreW = math.floor(colW * 0.27)
 		out.small[i] = {
 			rect = { x = rx, y = ry, w = colW, h = smallH },
 			rank = { x = rx + px(0.006), y = ry, w = rankW, h = smallH },

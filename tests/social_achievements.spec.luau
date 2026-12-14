@@ -514,7 +514,7 @@ local function apart(a: any, b: any): boolean
 end
 
 t.test("board faces: a fixed pixel canvas, big enough to read from 20 to 30 studs", function()
-	t.eq(A.boardRows, 10, "three podium rows and rows 4 to 10")
+	t.eq(A.boardRows, 7, "three podium rows and rows 4 to 7")
 	for _, face in FACES do
 		local pps = Board.pixelsPerStud(face[2])
 		local w, h = math.floor(face[1] * pps), math.floor(face[2] * pps)
@@ -522,12 +522,12 @@ t.test("board faces: a fixed pixel canvas, big enough to read from 20 to 30 stud
 		t.ok(h >= 800 and h <= 1000, name .. ": canvas " .. h .. " px high")
 		local L = Board.layout(w, h, A.boardRows)
 		local canvas = { x = 0, y = 0, w = w, h = h }
-		t.eq(#L.podium, 3); t.eq(#L.small, 7)
+		t.eq(#L.podium, 3); t.eq(#L.small, 4)
 		-- sizes in studs: the podium name is at least 0.55 studs of text on a 9 stud board, the value more
 		local big = L.podium[1]
-		t.ok(big.nameSize / h >= 0.06 and big.scoreSize / h >= 0.08, name .. ": podium text")
-		t.ok(L.small[1].textSize / h >= 0.04, name .. ": small rows " .. L.small[1].textSize)
-		t.ok(big.nameSize >= 1.4 * L.small[1].textSize, name .. ": the podium is clearly larger")
+		t.ok(big.nameSize / h >= 0.078 and big.scoreSize / h >= 0.09, name .. ": podium text")
+		t.ok(L.small[1].textSize / h >= 0.063, name .. ": small rows " .. L.small[1].textSize)
+		t.ok(big.nameSize >= 1.2 * L.small[1].textSize, name .. ": the podium is clearly larger")
 		t.ok(L.titleSize / h >= 0.085 and L.emptyTitleSize / h >= 0.1, name .. ": header and empty headline")
 		for _, size in { L.titleSize, L.emptyTitleSize, big.scoreSize, big.nameSize } do
 			t.ok(size <= 100, name .. ": Roblox caps TextSize at 100")
@@ -558,7 +558,7 @@ t.test("board faces: a fixed pixel canvas, big enough to read from 20 to 30 stud
 				t.ok(apart(r.rect, L.small[j].rect), name .. ": rows " .. (i + 3) .. " and " .. (j + 3))
 			end
 		end
-		t.ok(L.small[5].rect.x > L.small[1].rect.x and L.small[5].rect.y == L.small[1].rect.y, name .. ": two columns")
+		t.ok(L.small[3].rect.x > L.small[1].rect.x and L.small[3].rect.y == L.small[1].rect.y, name .. ": two columns")
 		t.ok(L.footer.y >= L.smallArea.y + L.smallArea.h + 8 and inside(L.footer, canvas, L.border), name .. ": footer")
 		t.ok(L.pill.h <= L.footer.h and L.pill.h >= L.pillSize, name .. ": pill")
 		-- the empty state fills the body
