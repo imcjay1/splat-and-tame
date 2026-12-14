@@ -61,6 +61,26 @@ local autoIntroShown = false
 local autoIntroPending = false
 local gui: ScreenGui? = nil
 
+-- Pods opened ever (saved, PlayerData.hatch.opened), or this session's count before the state has it.
+local function openedEver(): number
+	local st = ClientState.get()
+	local saved = if st and type(st.hatch) == "table" then st.hatch.opened or 0 else 0
+	return math.max(saved, hatchesThisSession)
+end
+
+-- A one-time intro: shown once ever (saved through HatchSeen), and once per session if the state is not in yet.
+local function introDue(key: string): boolean
+	local st = ClientState.get()
+	local seen = st and type(st.hatch) == "table" and type(st.hatch.intros) == "table" and st.hatch.intros[key] == true
+	return not seen
+end
+
+local function introShown(key: string)
+	pcall(function()
+		Deps.Net.send("HatchSeen", "intro", key)
+	end)
+end
+
 local function rankOf(rarity: string): number
 	local r = Config.RarityById[rarity]
 	return if r then r.rank else 1
@@ -295,7 +315,7 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 	local isAuto = auto ~= nil
 	local opts: HatchModel.Opts = { fast = isAuto and fastOn, reduced = Motion.isReduced(), nest = ctx.nest == true or ctx.mode == "nest" }
 	local slots, totalT = HatchModel.group(results, rankOf, opts)
-	local S = HatchModel.stage(viewW, viewH, #slots, sizes(form), isAuto, HatchModel.fastAvailable(hatchesThisSession), summary ~= nil)
+	local S = HatchModel.stage(viewW, viewH, #slots, sizes(form), isAuto, HatchModel.fastAvailable(openedEver()), summary ~= nil)
 	local stage = Instance.new("Frame")
 	stage.Name = "Stage"
 	stage.BackgroundTransparency = 1
@@ -665,9 +685,10 @@ function Hatch.startAuto(eggId: string, art: string?)
 	if auto ~= nil then
 		return
 	end
-	if not autoIntroShown then
+	if not autoIntroShown and introDue("autoOpen") then
 		autoIntroShown = true
-		autoIntroPending = true -- the first-time intro, once per session, on the first auto screen's hint line
+		autoIntroPending = true -- the first-time intro, once ever (saved), on the first auto screen's hint line
+		introShown("autoOpen")
 	end
 	enqueue({ results = {}, ctx = { mode = "auto", eggId = eggId, art = art }, auto = true })
 end
