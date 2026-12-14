@@ -286,12 +286,26 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 	end
 
 	-- the stage (polish pass 8, A11): the scrim at 45 percent that also takes the taps, and the world blurred behind it
-	-- where effects allow, so the gate's own sign cannot be read through the card (Gate item 1)
+	-- where effects allow, so the gate's own sign cannot be read through the card (Gate item 1).
+	-- QA ui7d showed no scrim. It was in this same ScreenGui (DisplayOrder 27, IgnoreGuiInset on) under the card, so
+	-- neither the order nor the inset hid it; but it hung off the UIScaled Root and only reached its colour through a
+	-- tween. Now it sits on the ScreenGui itself, under Root (ZIndex 0), full screen whatever the scale, and its
+	-- final transparency is written outright once the fade's time is up.
+	local old = g:FindFirstChild("GateDim")
+	if old then
+		old:Destroy()
+	end
+	local dimTarget = 1 - GateMoment.STAGE.scrim
 	local dim = Ui.make("TextButton", {
 		Name = "GateDim", Text = "", AutoButtonColor = false, BackgroundColor3 = Ui.rgb(C7.scrim), BackgroundTransparency = 1,
-		Size = UDim2.fromScale(1, 1), ZIndex = 2,
-	}, r)
-	Motion.tween(dim, Motion.dur.base, "decel", { BackgroundTransparency = 1 - GateMoment.STAGE.scrim })
+		Size = UDim2.fromScale(1, 1), ZIndex = 0, BorderSizePixel = 0,
+	}, g)
+	Motion.tween(dim, Motion.dur.base, "decel", { BackgroundTransparency = dimTarget })
+	task.delay(Motion.dur.base + 0.05, function()
+		if dim.Parent and live == me and not me.closing then
+			dim.BackgroundTransparency = dimTarget
+		end
+	end)
 	setBlur(true, form)
 
 	local lay = GateMoment.stageLayout(form, vw)
@@ -689,7 +703,10 @@ local function enqueueMoment(stage: any, gate: boolean, coinsPaid: boolean)
 			if me then
 				live = nil
 				local g, r = ensure()
-				local _ = g
+				local dimNow = g:FindFirstChild("GateDim")
+				if dimNow then
+					dimNow:Destroy()
+				end
 				for _, c in r:GetChildren() do
 					if c:IsA("GuiObject") then
 						Motion.cancelAll(c)

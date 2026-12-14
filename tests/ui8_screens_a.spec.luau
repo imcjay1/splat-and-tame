@@ -106,7 +106,7 @@ end)
 
 ------------------------------------------------------------------------ Index
 t.test("Index cell: undiscovered is a silhouette, not a padlock; the padlock is for unopened islands only", function()
-	local open = IndexLook.cell(false, true, nil)
+	local open = IndexLook.cell(false, true, nil, "?")
 	t.eq(open.padlock, false); t.eq(open.silhouette, true); t.eq(open.band, "paperEdge"); t.eq(open.chip, "?")
 	local closed = IndexLook.cell(false, false, nil)
 	t.eq(closed.padlock, true)
@@ -125,6 +125,9 @@ t.test("Index cell: undiscovered is a silhouette, not a padlock; the padlock is 
 	end
 	t.eq(n, 0)
 	t.ok(T.rarity.Legendary.frame > T.rarity.Common.frame, "found frames still differ by rarity (greyscale cue)")
+	local copy = fs.readFile("src/Client/UI/Copy.luau")
+	t.ok(string.find(copy, 'indexFindNext = "Find {n}"', 1, true) ~= nil and string.find(copy, 'indexUnknownChip = "?"', 1, true) ~= nil, "Index words live in Copy")
+	t.ok(string.find(fs.readFile("src/Client/UI/IndexLook.luau"), '"Find', 1, true) == nil, "and not in the pure module")
 end)
 
 t.test("Index header: one band above the grid, bar at most 280, chips clear, nothing over 45 percent", function()
@@ -179,7 +182,12 @@ t.test("gate moment: sub-line 12 px under the title, equal reward tiles, the car
 	end
 	t.eq(GateMoment.STAGE.scrim, 0.45)
 	local sb = fs.readFile("src/Client/UI/StageBanner.luau")
-	t.ok(string.find(sb, "BackgroundTransparency = 1 - GateMoment.STAGE.scrim", 1, true) ~= nil, "the scrim")
+	t.ok(string.find(sb, "local dimTarget = 1 - GateMoment.STAGE.scrim", 1, true) ~= nil, "the scrim")
+	-- QA ui7d: no scrim on screen. It now sits on the ScreenGui itself under Root (not inside the UIScaled Root) and
+	-- its final value is written outright after the fade
+	t.ok(string.find(sb, 'Size = UDim2.fromScale(1, 1), ZIndex = 0, BorderSizePixel = 0,\n\t}, g)', 1, true) ~= nil, "scrim parented to the ScreenGui")
+	t.ok(string.find(sb, "dim.BackgroundTransparency = dimTarget", 1, true) ~= nil, "scrim value pinned")
+	t.ok(string.find(sb, 'IgnoreGuiInset = true, DisplayOrder = 27', 1, true) ~= nil, "same ScreenGui as the card, inset ignored")
 	t.ok(string.find(sb, "SplatGateBlur", 1, true) ~= nil, "the world blur")
 	t.ok(string.find(sb, "RayClip", 1, true) ~= nil, "rays inside the card")
 	t.ok(string.find(sb, 'type = "bodyL", colour = C7.white', 1, true) ~= nil, "the sub-line in bodyL, white (stroked)")

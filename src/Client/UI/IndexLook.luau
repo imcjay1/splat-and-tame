@@ -9,12 +9,6 @@
 
 local IndexLook = {}
 
--- Player-facing words this file adds (UI copy; move to Copy.panels when that file is free to edit).
-IndexLook.copy = {
-	findNext = "Find {n}", -- before the next milestone's reward: "Find 6 [coin] 380"
-	unknownChip = "?",
-}
-
 IndexLook.BAND = 6 -- the rarity band along the bottom of a cell, design px
 IndexLook.SILHOUETTE_TRANSPARENCY = 0.2 -- the silhouette at 80 percent
 
@@ -27,12 +21,13 @@ export type CellLook = {
 }
 
 -- `islandOpen` is false only when the species belongs to an island the player has not opened (Mythic and Secret
--- belong to no island and are never padlocked). `seenText` is the found corner chip ("x3").
-function IndexLook.cell(found: boolean, islandOpen: boolean, seenText: string?): CellLook
+-- belong to no island and are never padlocked). `seenText` is the found corner chip ("x3"), `unknownText` the
+-- undiscovered one (Copy.panels.indexUnknownChip, "?").
+function IndexLook.cell(found: boolean, islandOpen: boolean, seenText: string?, unknownText: string?): CellLook
 	if found then
 		return { found = true, silhouette = false, padlock = false, band = "rarity", chip = seenText }
 	end
-	return { found = false, silhouette = true, padlock = not islandOpen, band = "paperEdge", chip = IndexLook.copy.unknownChip }
+	return { found = false, silhouette = true, padlock = not islandOpen, band = "paperEdge", chip = unknownText }
 end
 
 -- Is an island open? `islands` is ClientState.islands ({ [IslandId]: true }); unknown state counts as open, like

@@ -105,7 +105,7 @@ local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, o
 	local need, part = nextMilestonePart(api)
 	if need and part then
 		local chip = chipFrame(card, "NextReward", r.next, QuestModel.wash(T7.accent.gold.base, 0.25))
-		autoText(chip, Copy.render(IndexLook.copy.findNext, { n = need }), "display", Kit.type("label"), ink, 1)
+		autoText(chip, Copy.render(Copy.panels.indexFindNext, { n = need }), "display", Kit.type("label"), ink, 1)
 		local ic = Ui.icon(part.icon, math.floor(r.next.h * 0.7), nil, chip)
 		ic.LayoutOrder = 2
 		ic.ZIndex = 7
@@ -259,12 +259,12 @@ local function unknownCell(holder: Instance, api: any, e: PanelModels.IndexEntry
 	})
 	if not sil then
 		-- no art to silhouette: a big ink "?" in its place (never the grey padlock tile)
-		Ui.text({ Name = "Unknown", text = IndexLook.copy.unknownChip, font = "hero", size = 44, colour = P.inkFaint, outline = false,
+		Ui.text({ Name = "Unknown", text = Copy.panels.indexUnknownChip, font = "hero", size = 44, colour = P.inkFaint, outline = false,
 			Size = UDim2.fromScale(1, 0.8), ZIndex = 5 }, face)
 	end
 	-- the "?" number chip on the top-right corner, like the found cells' "x3"
 	local chip = Ui.chip({
-		text = look.chip or "?", variant = "paper", width = 32, height = 20, size = Kit.type("micro"), pad = 4,
+		text = look.chip or Copy.panels.indexUnknownChip, variant = "paper", width = 32, height = 20, size = Kit.type("micro"), pad = 4,
 		AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 6, 0, -8), ZIndex = 8,
 	}, block)
 	chip.Name = "Corner"
@@ -282,7 +282,7 @@ local function buildCell(grid: Instance, api: any, e: PanelModels.IndexEntry, i:
 	local holder = Ui.make("Frame", { Name = "Cell", BackgroundTransparency = 1, LayoutOrder = i }, grid)
 	local state = api.state() or {}
 	local seenText = if e.found then Copy.render(Copy.panels.indexSeen, { count = e.count }) else nil
-	local look = IndexLook.cell(e.found, IndexLook.islandOpen(state.islands, e.island), seenText)
+	local look = IndexLook.cell(e.found, IndexLook.islandOpen(state.islands, e.island), seenText, Copy.panels.indexUnknownChip)
 	if not look.found then
 		unknownCell(holder, api, e, look)
 		return holder
