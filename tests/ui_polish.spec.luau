@@ -112,10 +112,10 @@ t.test("every literal icon key in src/Client/UI is an Assets key", function()
 			elseif string.match(name, "%.luau$") then
 				local src = fs.readFile(path)
 				for key in string.gmatch(src, 'icon = "([%w_]+)"') do
-					t.ok(Assets.images[key] ~= nil, path .. ": unknown icon key " .. key)
+					t.ok(Assets.images[key] ~= nil or Assets.ui7[key] ~= nil, path .. ": unknown icon key " .. key) -- ui7: the Paintbox set counts too
 				end
 				for key in string.gmatch(src, 'Ui%.icon%("([%w_]+)"') do
-					t.ok(Assets.images[key] ~= nil, path .. ": unknown icon key " .. key)
+					t.ok(Assets.images[key] ~= nil or Assets.ui7[key] ~= nil, path .. ": unknown icon key " .. key) -- ui7: the Paintbox set counts too
 				end
 			end
 		end

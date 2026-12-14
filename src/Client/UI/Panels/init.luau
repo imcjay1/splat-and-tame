@@ -64,6 +64,9 @@ local headerLayer: CanvasGroup?
 local closeHolder: GuiObject
 local tabsRow: Frame
 local content: ScrollingFrame
+local body: Frame -- the fixed (non-scrolling) body a `fixed` module draws into
+local sideFrame: Frame -- the right-hand column a module may ask for (module.side): api.side
+local applyBandsNow: () -> () = function() end
 local contentGroup: CanvasGroup -- wraps the scroll area so a tab switch can fade it as one
 local fadeTop: Frame
 local fadeBottom: Frame
@@ -140,6 +143,23 @@ local function setHeader(mod: any, args: any, animate: boolean)
 	end
 end
 
+local railWanted = false -- the open panel asked for the phone tab rail (module.rail = true)
+local sideWanted = 0 -- width of the right-hand column the open panel's current tab asked for (module.side)
+local function bandsNow(hasTabs: boolean): Kit7.Bands
+	return Kit7.bands(shell, hasTabs, railWanted, sideWanted)
+end
+
+-- module.side(tab, fullWidth, form) -> width of a right-hand column that never scrolls, or 0. The host sizes
+-- api.side for it (from the top of the tab row down) and narrows the tabs and the content to make room.
+local function sideFor(mod: any, tab: number): number
+	if type(mod.side) ~= "function" then
+		return 0
+	end
+	local full = Kit7.bands(shell, true, railWanted, 0)
+	local ok, w = pcall(mod.side, tab, full.contentW, layoutInfo.form)
+	return if ok and type(w) == "number" and w > 0 then math.floor(w) else 0
+end
+
 ------------------------------------------------------------------------ rendering
 local function updateFades()
 	local pos, canvas, view = content.CanvasPosition.Y, content.AbsoluteCanvasSize.Y, content.AbsoluteSize.Y
@@ -156,9 +176,24 @@ local function render()
 	pendingFirst = false
 	local scroll = content.CanvasPosition
 	Kit.clear(content)
+	Kit.clear(body)
+	Kit.clear(sideFrame)
+	local wantSide = sideFor(mod, tabIndex)
+	if wantSide ~= sideWanted then
+		sideWanted = wantSide
+		applyBandsNow()
+	end
+	sideFrame.Visible = sideWanted > 0
+	-- A module with `fixed = true` (or a function of the tab) lays out its own body at api.contentW by api.contentH
+	-- and nothing scrolls unless it builds a well that does (brand book 4.2: at most one scrolling well, and the
+	-- detail card and the action buttons never scroll away). Everything else renders into the scrolling list.
+	local fixed = mod.fixed == true or (type(mod.fixed) == "function" and mod.fixed(tabIndex) == true)
+	content.Visible = not fixed
+	body.Visible = fixed
 	api.firstRender = first
 	api.tab = tabIndex
-	local ok, err = pcall(mod.render, content, api, openArgs)
+	api.contentW = if fixed then bandsNow(tabsApi ~= nil).contentW else bandsNow(tabsApi ~= nil).contentW - 8
+	local ok, err = pcall(mod.render, if fixed then body else content, api, openArgs)
 	api.firstRender = false
 	if not ok then
 		warn("Panels: " .. tostring(openName) .. " render failed: " .. tostring(err))
@@ -169,10 +204,6 @@ local function render()
 	end)
 end
 
-local railWanted = false -- the open panel asked for the phone tab rail (module.rail = true)
-local function bandsNow(hasTabs: boolean): Kit7.Bands
-	return Kit7.bands(shell, hasTabs, railWanted)
-end
 
 local function applyBands(hasTabs: boolean)
 	local b = bandsNow(hasTabs)
@@ -181,6 +212,14 @@ local function applyBands(hasTabs: boolean)
 	tabsRow.Visible = hasTabs
 	tabsRow.Position = UDim2.fromOffset(b.tabsX, b.tabsY)
 	tabsRow.Size = UDim2.fromOffset(b.tabsW, b.tabsH)
+	if b.side then
+		sideFrame.Position = UDim2.fromOffset(b.side.x, b.side.y)
+		sideFrame.Size = UDim2.fromOffset(b.side.w, b.side.h)
+		api.sideW, api.sideH = b.side.w, b.side.h
+	else
+		api.sideW, api.sideH = 0, 0
+	end
+	api.side = sideFrame
 	contentGroup.Position = UDim2.fromOffset(b.contentX, b.contentY)
 	contentGroup.Size = UDim2.fromOffset(b.contentW, b.contentH)
 	fadeTop.Position = contentGroup.Position
@@ -195,6 +234,10 @@ local function applyBands(hasTabs: boolean)
 	api.shell = shell
 	api.gap, api.padding = shell.gap, shell.padding
 	Kit.form = layoutInfo.form
+end
+
+applyBandsNow = function()
+	applyBands(tabsApi ~= nil)
 end
 
 local selectTab: ((number) -> ())? = nil -- what a tap on tab i does (the connected swap and re-render)
@@ -215,6 +258,7 @@ local function buildTabs(mod: any)
 	-- a panel with many tabs asks for the icon rail on phones (module.rail = true); a `tabs` row may be a string
 	-- or { label, icon }
 	railWanted = mod.rail == true and shell.rail > 0
+	sideWanted = sideFor(mod, tabIndex)
 	applyBands(true) -- the tab row needs its size before the tabs are built at their natural widths
 	tabsFor = openName
 	tabCount = #labels
@@ -561,6 +605,8 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 		ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = 3,
 	}, contentGroup)
 	Ui.make("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, content)
+	body = Ui.make("Frame", { Name = "Body", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false, ZIndex = 3 }, contentGroup)
+	sideFrame = Ui.make("Frame", { Name = "Side", BackgroundTransparency = 1, Visible = false, ZIndex = 3 }, face)
 	Ui.make("UIPadding", { PaddingBottom = UDim.new(0, 10), PaddingRight = UDim.new(0, 8), PaddingTop = UDim.new(0, 4) }, content)
 
 	-- edge fades hint at more content above or below

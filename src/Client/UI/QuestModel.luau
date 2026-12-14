@@ -145,4 +145,40 @@ function QuestModel.bonusText(bonus: { kind: string, minutes: number?, amount: n
 	return ""
 end
 
+------------------------------------------------------------------------ ui7 card layout
+-- One quest card (UI pass 7): an icon tile on the left, the title over a striped bar, and the reward chip on the
+-- right. A finished quest shows a Claim button exactly where its bar was, so nothing else on the card moves.
+-- All rects are design px inside the card face.
+export type Rect = { x: number, y: number, w: number, h: number }
+export type CardRects = { h: number, tile: Rect, title: Rect, bar: Rect, reward: Rect }
+function QuestModel.cardRects(contentW: number, form: string?, minTouch: number?): CardRects
+	local phone = form == nil or form == "phone"
+	local pad = if phone then 8 else 12
+	-- the action row must hold a full touch target, because the Claim button replaces the bar in place
+	local actionH = math.max(if phone then 36 else 40, math.min(minTouch or 0, 56))
+	local titleH = if phone then 22 else 26
+	local h = pad * 2 + titleH + 4 + actionH
+	local tile = h - pad * 2
+	local rewardW = math.clamp(math.floor(contentW * 0.22), 96, 170)
+	local x = pad + tile + pad
+	local midW = math.max(60, contentW - x - pad - rewardW - pad)
+	return {
+		h = h,
+		tile = { x = pad, y = pad, w = tile, h = tile },
+		title = { x = x, y = pad, w = midW, h = titleH },
+		bar = { x = x, y = pad + titleH + 4, w = midW, h = actionH },
+		reward = { x = contentW - pad - rewardW, y = pad + math.floor((tile - 32) / 2), w = rewardW, h = 32 },
+	}
+end
+
+-- The Quests tabs: Today is always there; Rush and Weekly show as locked, naming what opens them, until open.
+export type Tab = { id: string, feature: string?, locked: boolean }
+function QuestModel.tabs(isLocked: (string) -> boolean): { Tab }
+	return {
+		{ id = "today", feature = nil, locked = false },
+		{ id = "rush", feature = "RushQuests", locked = isLocked("RushQuests") },
+		{ id = "weekly", feature = "WeeklyQuests", locked = isLocked("WeeklyQuests") },
+	}
+end
+
 return QuestModel

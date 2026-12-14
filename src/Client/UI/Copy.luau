@@ -581,4 +581,23 @@ Copy.shopBlurbs = {
 	PetSlots = "Two more pet slots, so more pets follow you and add their bonuses.",
 }
 
+-- ui7: kit and panels (brief 1)
+Copy.panels.dailyStreakChip = "{n}-day streak"
+Copy.ui7 = {
+	teamTitle = "Team",
+	teamOut = "{n} of {max} out",
+	teamChip = "Team {n} / {max}",
+	teamBoost = "Team boost",
+	owned = "{n} / {max}",
+	levelShort = "Lv {n}",
+	level = "Level {n}",
+	unknown = "?",
+	found = "Found {n} / {max}",
+	claim = "Claim",
+	lockedAt = "Opens at {what}",
+	questTabs = { today = "Today", rush = "Rush", weekly = "Weekly" },
+	questsInGoals = "These quests are in your Goals.",
+	openGoals = "Open Goals",
+}
+
 return Copy

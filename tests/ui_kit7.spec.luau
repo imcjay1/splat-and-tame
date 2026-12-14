@@ -238,4 +238,163 @@ t.test("ui7 art wins over an old glyph once its id is set; until then the glyph 
 	t.ok(not Assets.has("node_bigsplat"))
 end)
 
+------------------------------------------------------------------------ panels (Pets, Quests, Daily)
+local PetsModel = require("../src/Client/UI/PetsUi/PetsModel")
+local QuestModel = require("../src/Client/UI/QuestModel")
+local PanelModels = require("../src/Client/UI/PanelModels")
+
+local function inside(r: any, w: number, h: number): boolean
+	return r.x >= 0 and r.y >= 0 and r.x + r.w <= w + 0.5 and r.y + r.h <= h + 0.5
+end
+local function overlap(a: any, b: any): boolean
+	return a.x < b.x + b.w and b.x < a.x + a.w and a.y < b.y + b.h and b.y < a.y + a.h
+end
+-- the body each device gives a tabbed panel (design px), and its touch target
+local function bodyFor(v: any): (number, number, any)
+	local info = L.compute(v.w, v.h, v.touch, INSET)
+	local s = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+	local b = K.bands(s, true, false)
+	return b.contentW, b.contentH, info
+end
+
+-- what the shell gives the Pets tab: the body, and the side column when the screen is wide enough for one
+local function petsFor(v: any): (number, number, number, number, any)
+	local info = L.compute(v.w, v.h, v.touch, INSET)
+	local s = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+	local full = K.bands(s, true, false, 0)
+	local b = K.bands(s, true, false, PetsModel.sideWidth(full.contentW, info.form))
+	return b.contentW, b.contentH, if b.side then b.side.w else 0, if b.side then b.side.h else 0, info
+end
+
+t.test("the shell's side column runs beside the tabs and the content, never over them", function()
+	for _, v in DEVICES do
+		local info = L.compute(v.w, v.h, v.touch, INSET)
+		local s = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+		local b = K.bands(s, true, false, 260)
+		local side = b.side :: any
+		t.ok(side ~= nil, v.name)
+		t.ok(side.x >= b.contentX + b.contentW and side.x >= b.tabsX + b.tabsW, v.name .. ": right of the tabs and the content")
+		t.eq(side.y, b.tabsY, v.name .. ": it starts level with the tab row")
+		t.near(side.y + side.h, b.contentY + b.contentH, 0.5, v.name .. ": and ends with the content")
+		t.ok(side.x + side.w <= s.w - s.padding + 0.5, v.name .. ": inside the window")
+		t.ok(side.w <= (s.w - s.padding * 2) * 0.5 + 0.5, v.name .. ": never more than half the body")
+		t.eq(K.bands(s, true, false, 0).side, nil)
+	end
+end)
+
+t.test("Pets body: the grid well (and the Team well on big screens) fit, with the detail card in its own column", function()
+	for _, v in DEVICES do
+		local w, h, sideW, sideH, info = petsFor(v)
+		local lay = PetsModel.panelLayout(w, h, info.form, 8, sideW > 0)
+		t.ok(inside(lay.grid, w, h), v.name .. ": grid inside the body")
+		if sideW > 0 then
+			t.ok(not lay.stacked, v.name)
+			t.ok(sideH > h, v.name .. ": the detail column is taller than the body (it has the tab row's height too)")
+		else
+			t.ok(lay.stacked and inside(lay.detail, w, h) and not overlap(lay.detail, lay.grid), v.name .. ": stacked, apart")
+			t.ok(v.w < v.h, v.name .. ": only portrait phones stack")
+		end
+		if lay.team then
+			t.ok(inside(lay.team, w, h) and not overlap(lay.team, lay.grid), v.name .. ": team well apart")
+			t.ok(info.form ~= "phone", v.name .. ": no Team well on phones (equipped pets lead the grid instead)")
+		end
+		t.ok(lay.cols >= 3 and lay.cols <= 7, v.name .. " columns " .. lay.cols)
+		t.ok(lay.cols * lay.cellW + (lay.cols - 1) * lay.cellGap <= lay.grid.w - lay.wellPad * 2, v.name .. ": the cells fit the well")
+		t.ok(lay.cellW * info.scale >= 48, v.name .. ": a pet block is a touch target (" .. lay.cellW * info.scale .. " px)")
+		t.ok(lay.grid.h >= lay.cellH, v.name .. ": at least one full row shows")
+	end
+	t.ok(PetsModel.panelLayout(900, 620, "desktop", 12, true).team ~= nil, "PC has the Team well")
+	t.eq(PetsModel.sideWidth(324, "phone"), 0)
+	t.ok(PetsModel.sideWidth(732, "phone") >= 236)
+end)
+
+t.test("Pets detail card: everything placed, nothing overlapping, Equip largest and Release smallest", function()
+	for _, v in DEVICES do
+		local w, h, sideW, sideH, info = petsFor(v)
+		local lay = PetsModel.panelLayout(w, h, info.form, 8, sideW > 0)
+		local dw, dh = if sideW > 0 then sideW else lay.detail.w, if sideW > 0 then sideH else lay.detail.h
+		local cardH = dh - PetsModel.EDGE
+		local D = PetsModel.detailLayout(dw, cardH, info.minTouch, 6)
+		local parts: { [string]: any } = { art = D.art, name = D.name, level = D.level, xp = D.xp, equip = D.equip, levelUp = D.levelUp, release = D.release }
+		for i, r in D.stats do
+			parts["stat" .. i] = r
+		end
+		local names = {}
+		for name, r in parts do
+			t.ok(inside(r, dw, cardH), v.name .. ": " .. name .. " inside the card")
+			table.insert(names, name)
+		end
+		for i = 1, #names do
+			for j = i + 1, #names do
+				local a, b = names[i], names[j]
+				-- the rarity tag sits on the art by design; everything else must be clear of everything else
+				t.ok(not overlap(parts[a], parts[b]), v.name .. ": " .. a .. " over " .. b)
+			end
+		end
+		-- the block edge under each button stays inside the card too
+		t.ok(D.equip.y + D.equip.h + 6 <= D.levelUp.y, v.name .. ": Equip and its edge clear the second row")
+		t.ok(D.levelUp.y + D.levelUp.h + 6 <= cardH, v.name .. ": the second row and its edge fit")
+		for _, b in { D.equip, D.levelUp, D.release } do
+			t.ok(b.h * info.scale >= 39.5, v.name .. ": a button is tall enough to tap")
+		end
+		t.ok(D.release.w * info.scale >= 47.5, v.name .. ": Release is still a touch target")
+		t.ok(D.art.w >= 44 and D.art.h >= 44, v.name .. ": the creature is still shown (" .. D.art.h .. ")")
+		local area = function(r: any): number
+			return r.w * r.h
+		end
+		t.ok(area(D.equip) > area(D.levelUp) and area(D.levelUp) > area(D.release), v.name .. ": Equip > Level up > Release")
+	end
+	local tall = PetsModel.detailLayout(400, 620, 48, 6)
+	t.ok(tall.tall and tall.statRows and #tall.stats == 3, "PC: the art block on top and three stat rows")
+	local compact = PetsModel.detailLayout(250, 270, 64, 6)
+	t.ok(not compact.tall, "phone: the compact card")
+end)
+
+t.test("Quest card: tile, title, bar and reward chip never collide; Claim takes the bar's place", function()
+	for _, v in DEVICES do
+		local w, _, info = bodyFor(v)
+		local r = QuestModel.cardRects(w - 8, info.form, info.minTouch)
+		for name, rect in { tile = r.tile, title = r.title, bar = r.bar, reward = r.reward } :: any do
+			t.ok(inside(rect, w - 8, r.h), v.name .. ": " .. name .. " inside the card")
+		end
+		t.ok(not overlap(r.tile, r.title) and not overlap(r.tile, r.bar), v.name)
+		t.ok(not overlap(r.reward, r.title) and not overlap(r.reward, r.bar), v.name .. ": the reward chip is clear")
+		t.ok(not overlap(r.title, r.bar), v.name)
+		t.ok(r.bar.h * info.scale >= 35.5, v.name .. ": the Claim button that replaces the bar is tappable")
+		t.ok(r.h <= 140, v.name .. ": three quests fit a screen (" .. r.h .. ")")
+	end
+end)
+
+t.test("Quests tabs: Today always; Rush and Weekly locked until their features open", function()
+	local tabs = QuestModel.tabs(function(feature: string): boolean
+		return feature == "WeeklyQuests"
+	end)
+	t.eq(#tabs, 3)
+	t.eq(tabs[1].id, "today"); t.eq(tabs[1].locked, false)
+	t.eq(tabs[2].feature, "RushQuests"); t.eq(tabs[2].locked, false)
+	t.eq(tabs[3].feature, "WeeklyQuests"); t.eq(tabs[3].locked, true)
+end)
+
+t.test("Daily: seven tiles in one row, no scrolling, on every device", function()
+	for _, v in DEVICES do
+		local w, h, info = bodyFor(v)
+		local room = h - 80
+		local tiles, rowH = PanelModels.dailyRow(w, room, PanelModels.DAILY7_GAP)
+		t.eq(#tiles, 7, v.name)
+		for i, tile in tiles do
+			t.eq(tile.day, i)
+			t.eq(tile.y, 0, v.name .. ": one row")
+			t.ok(tile.x >= 0 and tile.x + tile.w <= w + 0.5, v.name .. ": day " .. i .. " on the panel")
+			if i > 1 then
+				t.ok(tile.x >= tiles[i - 1].x + tiles[i - 1].w + PanelModels.DAILY7_GAP - 0.5, v.name .. ": tiles apart")
+			end
+			t.ok(tile.h <= math.max(72, tile.w * 1.4) + 0.5, v.name .. ": not a sliver")
+		end
+		t.ok(rowH >= 72, v.name)
+		if info.form ~= "phone" or v.w > v.h then
+			t.ok(tiles[1].w * info.scale >= 48, v.name .. ": a tile is a touch target")
+		end
+	end
+end)
+
 return t.finish()

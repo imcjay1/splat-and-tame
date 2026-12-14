@@ -20,10 +20,11 @@ local FuseCeremony = require(script.Parent.FuseCeremony)
 local FuseTab = {}
 
 local C = Theme.colours :: any
+local T7 = require(script.Parent.Parent.Theme7)
 
 local function lockedCard(content: Instance, api: any, order: number): GuiObject
 	local face = Kit.card(content, 150, nil, order)
-	local ic = Ui.icon("lock", 44, C.white, face)
+	local ic = Ui.icon("lock", 44, T7.colours.inkSoft, face)
 	ic.AnchorPoint = Vector2.new(0.5, 0)
 	ic.Position = UDim2.new(0.5, 0, 0, 14)
 	ic.ZIndex = 6
@@ -35,37 +36,26 @@ local function lockedCard(content: Instance, api: any, order: number): GuiObject
 end
 
 local function picker(content: Instance, api: any, cards: { PetsModel.Card }, state: any, deps: any, selected: string?, order: number, onPick: (string) -> ()): GuiObject
-	local tileW, tileH = 84, 104
-	local row = Kit.row(content, tileH + 8, order)
+	-- the same rarity blocks as the Pets grid (PetCard.build), in one sideways row with the fuse meter on each
+	local tileW, tileH = 92, 102
+	local row = Kit.row(content, tileH + 26, order)
 	local scroll = Ui.make("ScrollingFrame", {
 		Name = "Picker", BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.fromScale(1, 1), ScrollingDirection = Enum.ScrollingDirection.X,
-		CanvasSize = UDim2.fromOffset(#cards * (tileW + 8), 0), ScrollBarThickness = 4, ElasticBehavior = Enum.ElasticBehavior.Always,
+		CanvasSize = UDim2.fromOffset(#cards * (tileW + 14) + 16, 0), ScrollBarThickness = 4, ElasticBehavior = Enum.ElasticBehavior.Always,
 		AutomaticCanvasSize = Enum.AutomaticSize.None,
 	}, row)
 	for i, c in cards do
-		local sel = c.uid == selected
-		local rc = PetCard.rarityColour(c.rarity)
-		local holder = Ui.make("Frame", { Name = "Pick_" .. c.uid, BackgroundTransparency = 1, Size = UDim2.fromOffset(tileW, tileH), Position = UDim2.fromOffset((i - 1) * (tileW + 8) + 2, 4) }, scroll)
-		local f = Ui.frame({ Name = "Face", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(if sel then C.cardTop else C.panelLight) }, holder)
-		Ui.corner(f, Theme.radius.normal)
-		Ui.stroke(f, if sel then Theme.stroke.thick else Theme.stroke.thin, if sel then C.white else rc).ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-		PetIcon.draw(f, api, c.creatureId, { Size = UDim2.fromOffset(52, 52), Position = UDim2.new(0.5, 0, 0, 6), AnchorPoint = Vector2.new(0.5, 0), ZIndex = 4 })
-		PetCard.stars(f, c.star, 9, UDim2.new(0.5, 0, 0, 58), Vector2.new(0.5, 0), 5)
 		local p = FuseModel.primary(c, state, deps)
-		if p and p.need > 0 then
-			local bar = Ui.progress(f, { height = 10, variant = if p.haveOwn >= p.need then "gold" else "pink", ratio = math.clamp(p.haveOwn / p.need, 0, 1), stroke = 0 })
-			bar.frame.Position = UDim2.new(0, 6, 1, -30)
-			bar.frame.Size = UDim2.new(1, -12, 0, 10)
-			bar.frame.ZIndex = 5
-		end
-		Kit.fit(f, PetsModel.short(c.power), Kit.type("micro"), PetCard.GOLD, Enum.TextXAlignment.Center, UDim2.new(1, -6, 0, 16), UDim2.new(0, 3, 1, -18)).ZIndex = 5
-		PetCard.badge(f, c.look, c.variant, 7, UDim2.fromOffset(2, 2))
-		local hit = Ui.make("TextButton", { Name = "Hit", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), ZIndex = 10 }, f)
-		Motion.press(hit, { face = holder })
-		hit.Activated:Connect(function()
-			api.audio.play("uiClick", 0.5)
-			onPick(c.uid)
-		end)
+		local cell = PetCard.build(scroll, api, c, {
+			width = tileW, height = tileH, order = i, selected = c.uid == selected, ready = false,
+			meterHave = if p then p.haveOwn else nil, meterNeed = if p then p.need else nil, audio = api.audio,
+			onTap = function()
+				onPick(c.uid)
+			end,
+		})
+		cell.Name = "Pick_" .. c.uid
+		cell.Size = UDim2.fromOffset(tileW, tileH)
+		cell.Position = UDim2.fromOffset((i - 1) * (tileW + 14) + 10, 14)
 	end
 	return row
 end
@@ -127,7 +117,7 @@ local function actionCard(content: Instance, api: any, card: PetsModel.Card, a: 
 			Enum.TextXAlignment.Center, UDim2.fromScale(1, 1), UDim2.new())
 		t.ZIndex = 9
 		local price = Kit.fit(face, PetsCopy.render(PetsCopy.fuse.needCoins, { coins = PetsModel.short(a.coins) }), Kit.type("micro"),
-			if a.enoughCoins then PetCard.GOLD else Theme.grad.bad.top, Enum.TextXAlignment.Left, UDim2.fromOffset(tw, 16), UDim2.fromOffset(56, 74))
+			if a.enoughCoins then PetCard.GOLD else T7.accent.red.onLight, Enum.TextXAlignment.Left, UDim2.fromOffset(tw, 16), UDim2.fromOffset(56, 74))
 		price.ZIndex = 6
 	end
 	local btn = Kit.action(face, api, PetsCopy.detail.fuse, a.ready, function()

@@ -146,8 +146,12 @@ export type Bands = {
 	closeX: number, closeY: number, iconX: number, iconY: number, titleX: number, titleW: number,
 	tabsX: number, tabsY: number, tabsW: number, tabsH: number,
 	contentX: number, contentY: number, contentW: number, contentH: number,
+	side: { x: number, y: number, w: number, h: number }?,
 }
-function Kit7.bands(s: Shell, hasTabs: boolean, rail: boolean?): Bands
+-- sideW: a panel may keep a column at the right for a card that never scrolls (the Pets detail card). The column
+-- runs from the top of the tab row to the bottom of the body, so it gets the tab row's height as well; the tabs
+-- and the content keep to the left of it.
+function Kit7.bands(s: Shell, hasTabs: boolean, rail: boolean?, sideW: number?): Bands
 	local useRail = rail == true and s.rail > 0 and hasTabs
 	local closeX = s.w - s.closeInset - s.close
 	local closeY = math.floor((s.header - s.close) / 2)
@@ -157,14 +161,22 @@ function Kit7.bands(s: Shell, hasTabs: boolean, rail: boolean?): Bands
 	local left = s.padding + (if useRail then s.rail + s.gap else 0)
 	local tabsH = if hasTabs and not useRail then s.tabs else 0
 	local contentY = bodyTop + (if tabsH > 0 then tabsH + s.gap else 0)
+	local right = s.w - s.padding
+	local side: { x: number, y: number, w: number, h: number }? = nil
+	if sideW and sideW > 0 then
+		local sw = math.min(sideW, math.floor((right - left) * 0.5))
+		side = { x = right - sw, y = bodyTop, w = sw, h = s.h - bodyTop - s.padding }
+		right = right - sw - s.gap
+	end
 	return {
 		closeX = closeX, closeY = closeY,
 		iconX = iconX, iconY = math.floor((s.header - s.icon) / 2) - 3, -- the icon breaks out of the top of the slab
 		titleX = titleX, titleW = math.max(40, closeX - 8 - titleX),
 		tabsX = if useRail then s.padding else left, tabsY = bodyTop,
-		tabsW = if useRail then s.rail else s.w - left - s.padding,
+		tabsW = if useRail then s.rail else right - left,
 		tabsH = if useRail then s.h - bodyTop - s.padding else tabsH,
-		contentX = left, contentY = contentY, contentW = s.w - left - s.padding, contentH = s.h - contentY - s.padding,
+		contentX = left, contentY = contentY, contentW = right - left, contentH = s.h - contentY - s.padding,
+		side = side,
 	}
 end
 
