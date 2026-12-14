@@ -119,6 +119,7 @@ Notify.init({
 Present.setBlockedProbe(Panels.isOpen)
 Present.onBusyChanged(function(busy: boolean)
 	Toasts.setPaused(busy, "present")
+	Hud.setCentreBusy(busy) -- pass 7: only the coin plate stays while a centre moment plays
 end)
 -- Roblox's PlayerList covered the top-right HUD column; our compact list opens on Tab under the stage strip.
 Leaderboard.init(root)
@@ -167,7 +168,9 @@ local function applyLayout()
 	Panels.applyLayout(info)
 	Notify.applyLayout(info, rects)
 	Leaderboard.applyLayout(function(rowCount: number)
-		return LeaderboardModel.place(info.viewW, info.viewH, info.margin.right, info.margin.bottom, rects.strip, rowCount)
+		-- pass 7: the list opens in rects.board (under the stage strip, and under the utility row on phones)
+		local anchor = { x = rects.board.x, y = rects.board.y - 8, w = rects.board.w, h = 0 }
+		return LeaderboardModel.place(info.viewW, info.viewH, info.margin.right, info.margin.bottom, anchor, rowCount)
 	end, Notify.setSideClear)
 	Offers.applyLayout(info, rects.side)
 end
@@ -177,6 +180,10 @@ require(script.Parent.HudSlots).onChanged(applyLayout)
 applyLayout()
 
 ------------------------------------------------------------------------ buttons and goal
+-- pass 7: the touch Players tile opens our compact player list (keyboards use Tab)
+Hud.onButton("players", function()
+	Leaderboard.toggle()
+end)
 for _, id in { "index", "daily", "shop", "pets", "rebirth", "settings" } do
 	Hud.onButton(id, function()
 		Panels.open(id)
