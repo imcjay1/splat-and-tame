@@ -190,7 +190,7 @@ export type HudSizes7 = {
 	xpW: number, xpH: number, tipW: number, tipH: number, trackerW: number, gap: number,
 }
 Layout.HUD7 = {
-	phone = { coinW = 206, coinH = 42, objW = 300, objH = 38, stageW = 232, stageH = 46, chipH = 24, rail = 54, railGap = 6,
+	phone = { coinW = 206, coinH = 42, objW = 300, objH = 38, stageW = 232, stageH = 46, chipH = 24, rail = 56, railGap = 6,
 		util = 44, utilGap = 6, toastW = 300, toastH = 44, xpW = 280, xpH = 32, tipW = 320, tipH = 44, trackerW = 0, gap = 4 },
 	tablet = { coinW = 280, coinH = 58, objW = 330, objH = 56, stageW = 300, stageH = 58, chipH = 30, rail = 68, railGap = 8,
 		util = 52, utilGap = 6, toastW = 420, toastH = 48, xpW = 320, xpH = 34, tipW = 360, tipH = 48, trackerW = 250, gap = 6 },
@@ -226,7 +226,7 @@ function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean?, ut
 	local players = o.players == true and touch
 	local keep = Layout.keepOuts(info, touch)
 	local box = Layout.centreBox(info)
-	local rail = math.max(z.rail, math.ceil(48 / info.scale))
+	local rail = math.max(z.rail, math.ceil(56 / info.scale)) -- used in play: 56 screen px (brand book 5)
 	local util = math.max(z.util, math.ceil(48 / info.scale))
 	local gap = z.gap
 
@@ -335,7 +335,8 @@ function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean?, ut
 	-- leaderboard: hangs under the stage strip (phones: under the utility row)
 	local boardTop = math.max(strip.y + strip.h, if info.landscape and info.form == "phone" then utility.y + utility.h else 0) + 8
 	local board: Rect = { x = W - m.right - math.min(300, W - m.left - m.right), y = boardTop, w = math.min(300, W - m.left - m.right), h = math.max(0, H - m.bottom - boardTop) }
-	local zero = { x = strip.x, y = strip.y + strip.h, w = 0, h = 0 }
+	-- retired chips: zero size on the right margin line, where a point can never sit inside another rect
+	local zero = { x = W - m.right, y = m.top, w = 0, h = 0 }
 
 	return {
 		coins = coins, pill = coins, income = income, goal = goal, objective = goal, quest = quest, flock = zero, pen = zero,
