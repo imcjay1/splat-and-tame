@@ -39,7 +39,8 @@ end)
 
 t.test("margins respect notch insets and a floor", function()
 	local m = L.margins({ top = 0, left = 0, bottom = 0, right = 0 }, 1)
-	t.eq(m.top, 8)
+	t.eq(m.top, L.TOP_CLEAR) -- pass 7: a visible gap under the Roblox top bar buttons
+	t.eq(m.left, 8)
 	local n = L.margins({ top = 47, left = 0, bottom = 34, right = 0 }, 1)
 	t.eq(n.top, 51)
 	t.eq(n.bottom, 38)

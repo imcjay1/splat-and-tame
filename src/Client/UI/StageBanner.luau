@@ -13,6 +13,7 @@ local Deps = require(script.Parent.Deps)
 local FxScreen = require(script.Parent.FxScreen)
 local HudFrame = require(script.Parent.HudFrame)
 local Layout = require(script.Parent.Layout)
+local Present = require(script.Parent.Present)
 local Motion = require(script.Parent.Motion)
 local RewardAdapter = require(script.Parent.RewardAdapter)
 local Theme = require(script.Parent.Theme)
@@ -69,17 +70,34 @@ local function rewardLines(stage: any): { string }
 	return RewardAdapter.rewardLines(stage.id)
 end
 
-local function dismiss(holder: Frame, centreY: number, up: number)
-	Motion.tween(holder, 0.25, "exit", { Position = UDim2.new(0.5, 0, 0, centreY - up) }):onDone(function()
-		Motion.cancelAll(holder)
-		holder:Destroy()
-		if current == holder then
-			current = nil
+-- `done` tells the presentation queue the card has left; it runs once however the card goes.
+local currentDone: (() -> ())? = nil
+local function gone(holder: Frame)
+	Motion.cancelAll(holder)
+	holder:Destroy()
+	if current == holder then
+		current = nil
+		local d = currentDone
+		currentDone = nil
+		if d then
+			d()
 		end
-	end)
+	end
 end
 
-local function build(stage: any, first: boolean)
+local function dismiss(holder: Frame, centreY: number, up: number)
+	local finished = false
+	local function finish()
+		if not finished then
+			finished = true
+			gone(holder)
+		end
+	end
+	Motion.tween(holder, 0.25, "exit", { Position = UDim2.new(0.5, 0, 0, centreY - up) }):onDone(finish)
+	task.delay(0.5, finish) -- the queue must move on even if the motion is cancelled
+end
+
+local function build(stage: any, first: boolean, done: (() -> ())?)
 	local g, r = ensure()
 	local vw, vh, _, info = viewport()
 	local island = Config.IslandById[stage.island]
@@ -149,7 +167,8 @@ local function build(stage: any, first: boolean)
 
 	Motion.tween(holder, 0.4, "back", { Position = UDim2.new(0.5, 0, 0, centreY) })
 	Motion.pop(mHolder, { delay = 0.15, peak = 1.3 })
-	local hold = if first then 3.6 else 2.2
+	currentDone = done
+	local hold = Present.readSeconds(if first then 3.6 else 2.2) -- never less than the queue's read time
 	if first then
 		Audio.play("stageBanner", 0.9)
 		task.delay(0.55, function()
@@ -180,15 +199,25 @@ local function build(stage: any, first: boolean)
 	end)
 end
 
--- Shows after any reveal or cinematic has finished (up to 20 s), so it never covers one.
-local function whenClear(fn: () -> ())
-	task.spawn(function()
-		local t0 = os.clock()
-		while busyProbe and busyProbe() and os.clock() - t0 < 20 do
-			task.wait(0.25)
-		end
-		fn()
-	end)
+-- Pass 7: the stage card takes its turn in the one presentation queue (Present), so it never shares the centre with
+-- an unlock card, an onboarding card, a level-up or a reveal. The first-entry card goes ahead of ordinary cards (its
+-- reward pill is on the card itself); a plain "entering" banner is low priority and is dropped if its turn has not
+-- come within a few seconds, because by then the player has moved on.
+local function present(stage: any, first: boolean)
+	Present.enqueue({
+		id = "stage:" .. tostring(stage.id),
+		priority = if first then Present.priority.high else Present.priority.low,
+		ttl = if first then nil else 4,
+		show = function(done: () -> ())
+			build(stage, first, done)
+		end,
+		hide = function()
+			local h = current
+			if h then
+				gone(h)
+			end
+		end,
+	})
 end
 
 -- Server Notify "StageFirstEntry" { stageId }: the big one.
@@ -199,9 +228,7 @@ function StageBanner.firstEntry(stageId: string)
 	end
 	firstAt[stageId] = os.clock()
 	lastShownId, lastShownAt = stageId, os.clock()
-	whenClear(function()
-		build(stage, true)
-	end)
+	present(stage, true)
 end
 
 -- CurrentStage changed: a normal banner, unless the first-entry notify is about to (or did) cover it.
@@ -221,9 +248,7 @@ local function entered(stageId: string)
 			return
 		end
 		lastShownId, lastShownAt = stageId, os.clock()
-		whenClear(function()
-			build(stage, false)
-		end)
+		present(stage, false)
 	end)
 end
 

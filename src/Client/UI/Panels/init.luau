@@ -23,6 +23,7 @@ local PanelModels = require(script.Parent.PanelModels)
 local Theme = require(script.Parent.Theme)
 local Toasts = require(script.Parent.Toasts)
 local Kit = require(script.Kit)
+local Cursor = require(script.Parent.Cursor)
 local Motion = require(script.Parent.Motion)
 local Ui: any = require(script.Parent.UiKit)
 
@@ -337,6 +338,7 @@ function Panels.close(instant: boolean?)
 	overlay:ClearAllChildren()
 	local token = closeToken
 	BlasterLink.unlock(LOCK)
+	Cursor.release("panel")
 	Audio.play("uiClose", 0.6)
 	Motion.cancelAll(content)
 	if instant == true then
@@ -404,6 +406,7 @@ function Panels.open(name: string, args: any?)
 		setHeader(top, bottom, false)
 		rootFrame.Visible = true
 		BlasterLink.lock(LOCK)
+		Cursor.hold("panel") -- PC: the pointer is free and visible while a panel is open
 		Audio.play("uiOpen", 0.6)
 		content.CanvasPosition = Vector2.zero
 		Kit.clear(content)

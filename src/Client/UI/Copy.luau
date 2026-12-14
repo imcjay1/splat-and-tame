@@ -508,6 +508,7 @@ Copy.locks = {
 	unlockedPlain = "New feature unlocked",
 	kinds = { Level = "level {n}", Rebirth = "rebirth {n}", Tames = "{n} {n|tame|tames}", Stage = "stage {n}", Pets = "{n} {n|pet|pets}" },
 }
+Copy.leaderboard = { players = "Players", stage = "Stage", rebirths = "Rebirths" }
 Copy.notify = {
 	ok = "OK",
 	collect = "Collect",

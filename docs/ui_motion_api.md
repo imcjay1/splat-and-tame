@@ -87,3 +87,17 @@ Player-facing text goes in `Copy.luau` (`Copy.locks`, `Copy.notify`, `Copy.toast
 - every later catch: `Toasts.showCollect`, one small row "<Pet name> collected", tinted by rarity, merging repeats.
 
 If the design pass adds a `variant` field (Shiny, Gold) to `TameResult`, send `isNewVariant` with it; `CollectRule` already reads both. Thresholds are in `CollectRule.config`.
+
+## 5. Presentation queue and cursor (pass 7)
+
+Nothing in the centre of the screen may overlap anything else. Everything centre-screen goes through `Present` (`src/Client/UI/Present.luau`; rules in `PresentQueue.luau`): one item at a time, highest priority first, at least 2.5 s of read time unless the player dismisses it, a short gap, then the next.
+
+- `Notify.popup`, `Notify.levelUp` and `Notify.offlineEarnings` already go through it. Use them for cards and you need nothing else.
+- Anything custom: `Present.enqueue({ id, priority?, ttl?, show = function(done) ... end, hide? })`. Call `done()` when it has left the screen. `ttl` drops an item that would be stale by its turn.
+- A reveal with its own timeline: `Present.hold(name)` (yields until the centre is free) then `Present.release(name)`.
+- While the centre is busy the top toasts and side notices wait, then show merged. `Present.isBusy()` and `Present.onBusyChanged(fn)` are there if you need them.
+- Nothing new starts while a panel is open.
+
+Modal UI must free the pointer on PC: `Cursor.hold("name")` when it opens and `Cursor.release("name")` when it closes (`Panels`, Notify cards and the Goals panel already do). It turns the blaster and its crosshair off and keeps the mouse unlocked and visible.
+
+Roblox's PlayerList is switched off; `Leaderboard` shows a compact list on Tab under the stage strip.

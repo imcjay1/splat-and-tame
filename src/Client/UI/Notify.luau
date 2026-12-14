@@ -15,6 +15,8 @@ local Copy = require(script.Parent.Copy)
 local Format = require(script.Parent.Format)
 local Motion = require(script.Parent.Motion)
 local NotifyStack = require(script.Parent.NotifyStack)
+local Present = require(script.Parent.Present)
+local Cursor = require(script.Parent.Cursor)
 local Theme = require(script.Parent.Theme)
 local TierStyle = require(script.Parent.TierStyle)
 local Toasts = require(script.Parent.Toasts)
@@ -50,7 +52,9 @@ local rootFrame: Frame
 local uiScale: UIScale
 local backdrop: TextButton
 local sideColumn: Frame
-local card: { holder: GuiObject, face: GuiObject, closing: boolean, panel: boolean, seenOpen: boolean, openedAt: number, spec: PopupSpec }? = nil
+local card: { holder: GuiObject, face: GuiObject, closing: boolean, panel: boolean, seenOpen: boolean, openedAt: number, spec: PopupSpec, done: () -> () }? = nil
+local pendingDone: (() -> ())? = nil -- the Present `done` for the card being built
+local sideHeld: { SideSpec } = {}
 local sideViews: { [number]: { holder: GuiObject, face: GuiObject, label: TextLabel } } = {}
 local viewW, viewH = 800, 450
 
@@ -101,10 +105,11 @@ local function closeCard(instant: boolean?)
 		end
 		c.holder:Destroy()
 		backdrop.Visible = false
-		NotifyStack.closePopup(stack, os.clock())
+		Cursor.release("popup")
 		if c.spec.onClose then
 			task.spawn(c.spec.onClose)
 		end
+		c.done() -- the centre is free: the presentation queue moves on
 	end
 	if instant then
 		Motion.closeInstant(c.face, { backdrop = backdrop, blur = false })
@@ -214,8 +219,9 @@ local function buildCard(spec: PopupSpec)
 	y += btnH + pad
 	holder.Size = UDim2.fromOffset(w, y)
 
-	card = { holder = holder, face = face, closing = false, panel = false, seenOpen = true, openedAt = os.clock(), spec = spec }
+	card = { holder = holder, face = face, closing = false, panel = false, seenOpen = true, openedAt = os.clock(), spec = spec, done = pendingDone or function() end }
 	backdrop.Visible = true
+	Cursor.hold("popup") -- PC: the pointer is free and visible while a card is up
 	Audio.play(spec.sound or "uiOpen", 0.7)
 	Motion.open(face, { backdrop = backdrop, blur = false }) -- dim only: a popup is lighter than a panel
 	fadeShadows(holder, true, 0.2)
@@ -238,7 +244,8 @@ local function buildCard(spec: PopupSpec)
 		end)
 	end
 	if spec.autoClose then
-		task.delay(spec.autoClose, function()
+		-- never less than the queue's read time, however short the caller asked for
+		task.delay(Present.readSeconds(spec.autoClose), function()
 			if card and card.face == face then
 				closeCard()
 			end
@@ -249,45 +256,63 @@ local function buildCard(spec: PopupSpec)
 	end
 end
 
-local function openPopup(p: NotifyStack.Popup)
-	local spec: PopupSpec = p.spec
+local function openPopup(spec: PopupSpec, done: () -> ())
 	local h = hooks
 	if spec.panel then
 		if not h then
-			NotifyStack.closePopup(stack, os.clock())
+			done()
 			return
 		end
 		-- a panel-backed popup (the offline panel): the panel is the card; it counts as showing until it closes
-		card = { holder = rootFrame, face = rootFrame, closing = false, panel = true, seenOpen = false, openedAt = os.clock(), spec = spec }
+		card = { holder = rootFrame, face = rootFrame, closing = false, panel = true, seenOpen = false, openedAt = os.clock(), spec = spec, done = done }
 		h.openPanel(spec.panel, spec.panelArgs)
 		if spec.onShow then
 			task.spawn(spec.onShow)
 		end
 		return
 	end
+	pendingDone = done
 	local ok, err = pcall(buildCard, spec)
+	pendingDone = nil
 	if not ok then
 		warn("Notify: popup '" .. tostring(spec.id) .. "' failed: " .. tostring(err))
 		card = nil
 		backdrop.Visible = false
-		NotifyStack.closePopup(stack, os.clock())
+		Cursor.release("popup")
+		done()
 	end
 end
 
 -- Queues a centre popup. Returns "queued", "updated" (same id was waiting: content replaced) or "showing".
 function Notify.popup(spec: PopupSpec): string
-	return NotifyStack.pushPopup(stack, spec.id, spec.priority, spec)
+	-- Pass 7: every centre card goes through the one presentation queue (Present), with stage cards, island
+	-- ribbons and tame reveals, so no two things are ever in the centre together.
+	return Present.enqueue({
+		id = spec.id, priority = spec.priority,
+		show = function(done: () -> ())
+			openPopup(spec, done)
+		end,
+		hide = function()
+			local c = card
+			if c and c.spec == spec and not c.panel then
+				closeCard(true)
+			end
+		end,
+	})
 end
 
 function Notify.cancelPopup(id: string)
-	if not NotifyStack.cancelPopup(stack, id) and card and card.spec.id == id and not card.panel then
-		closeCard()
+	local c = card
+	if c and c.spec.id == id and not c.panel then
+		closeCard() -- on screen: it leaves with its close motion, then the queue moves on
+	else
+		Present.cancel(id)
 	end
 end
 
--- Popups waiting or showing.
+-- Centre items waiting or showing (cards, stage cards, ribbons).
 function Notify.pending(): number
-	return NotifyStack.pending(stack)
+	return Present.pending()
 end
 
 ------------------------------------------------------------------------ side notices
@@ -316,6 +341,20 @@ end
 -- every NotifyStack.config.sideInterval seconds. Never takes taps.
 function Notify.side(spec: SideSpec)
 	if not sideColumn then
+		return
+	end
+	if Present.isBusy() then
+		-- a centre card or a reveal is up: wait (the newest wording per key, a few at most)
+		for i, held in sideHeld do
+			if held.key == spec.key then
+				sideHeld[i] = spec
+				return
+			end
+		end
+		table.insert(sideHeld, spec)
+		while #sideHeld > NotifyStack.config.sideMax do
+			table.remove(sideHeld, 1)
+		end
 		return
 	end
 	local tone = spec.tone or "info"
@@ -408,18 +447,41 @@ function Notify.levelUp(opts: { level: number, name: string?, big: boolean?, row
 end
 
 ------------------------------------------------------------------------ wiring
-function Notify.applyLayout(info: any)
+-- Something else has taken part of the right edge (the player list while it is open): side notices go under it.
+local sideClear: { x: number, y: number, w: number, h: number }? = nil
+local sideBaseY = 0
+function Notify.setSideClear(rect: { x: number, y: number, w: number, h: number }?)
+	sideClear = rect
+	if sideColumn then
+		local y = sideBaseY
+		if rect and rect.y + rect.h + 8 > y then
+			y = rect.y + rect.h + 8
+		end
+		sideColumn.Position = UDim2.fromOffset(sideColumn.Position.X.Offset, y)
+	end
+end
+
+function Notify.applyLayout(info: any, hud: any?)
 	if not gui then
 		return
 	end
 	uiScale.Scale = Ui.scale()
 	rootFrame.Size = UDim2.fromScale(1 / uiScale.Scale, 1 / uiScale.Scale)
 	viewW, viewH = info.viewW, info.viewH
-	local m = info.margin
-	local w = if info.form == "phone" then 190 else 230
-	local cfg = NotifyStack.config
-	sideColumn.Size = UDim2.fromOffset(w, cfg.sideMax * (cfg.sideRowH + cfg.sideGap))
-	sideColumn.Position = UDim2.fromOffset(viewW - m.right - w, math.floor(viewH * 0.36))
+	-- clear of the stage strip, the chips above it and the toast column on every device (NotifyStack.sideRect)
+	local avoid: { any } = {}
+	if hud then
+		for _, key in { "strip", "pen", "flock", "toasts" } do
+			if hud[key] then
+				table.insert(avoid, hud[key])
+			end
+		end
+	end
+	local r = NotifyStack.sideRect(viewW, viewH, info.margin.right, info.form == "phone", avoid)
+	sideColumn.Size = UDim2.fromOffset(r.w, r.h)
+	sideBaseY = r.y
+	sideColumn.Position = UDim2.fromOffset(r.x, r.y)
+	Notify.setSideClear(sideClear)
 end
 
 function Notify.init(h: Hooks)
@@ -442,23 +504,27 @@ function Notify.init(h: Hooks)
 			local now = os.clock()
 			local c = card
 			if c and c.panel and not c.closing then
-				-- the panel has been seen open and is now closed (or never opened: a cinematic closed it at once)
+				-- the panel has been seen open and is now closed (or never opened: something closed it at once)
 				local open = h.isPanelOpen()
 				if open then
 					c.seenOpen = true
 				elseif c.seenOpen or now - c.openedAt > 0.5 then
 					card = nil
-					NotifyStack.closePopup(stack, now)
 					if c.spec.onClose then
 						task.spawn(c.spec.onClose)
 					end
+					c.done()
 				end
-			elseif c and not c.panel and not c.closing and h.isBusy() and not h.isPanelOpen() then
-				closeCard(true) -- a big reveal started under it: step aside at once (it is not re-queued)
 			end
-			local okNext, nextP = pcall(NotifyStack.nextPopup, stack, now, card ~= nil or h.isBusy() or h.isPanelOpen())
-			if okNext and nextP then
-				openPopup(nextP :: NotifyStack.Popup)
+			-- side notices never sit beside a centre card or a reveal: they wait, then show
+			local busy = Present.isBusy()
+			sideColumn.Visible = not busy
+			if not busy and #sideHeld > 0 then
+				local list = sideHeld
+				sideHeld = {}
+				for _, sp in list do
+					Notify.side(sp)
+				end
 			end
 			local gone = NotifyStack.updateSide(stack, now)
 			for _, it in gone do
