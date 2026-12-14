@@ -156,6 +156,23 @@ t.test("large screens: the HUD keeps its proportion, panels stop growing, lines 
 	t.eq(L.compute(1920, 1080, false, nil).scale, 1.5, "1080p is proportional now")
 end)
 
+t.test("the HUD stays on screen upright and on large screens, at every UI size", function()
+	for _, size in { "normal", "small", "large" } do
+		L.setUiSize(size)
+		for _, s in Spacing.MORE_SIZES do
+			local info = L.compute(s.w, s.h, s.touch, nil)
+			local rects = L.hud(info, 6, nil) :: any
+			for name, r in rects do
+				if type(r) == "table" and type(r.x) == "number" and type(r.w) == "number" and r.w > 0 and r.h > 0 then
+					t.ok(r.x >= -0.5 and r.y >= -0.5 and r.x + r.w <= info.viewW + 0.5 and r.y + r.h <= info.viewH + 0.5,
+						string.format("%s (%s): HUD %s is on screen", s.name, size, name))
+				end
+			end
+		end
+	end
+	L.setUiSize("normal")
+end)
+
 ------------------------------------------------------------------------ UI size
 t.test("UI size: Small, Normal and Large scale type and touch targets together", function()
 	t.eq(L.uiSizeOf(nil), "normal")
