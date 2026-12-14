@@ -10,7 +10,6 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -32,6 +31,11 @@ local TameMoment = {}
 local FB = Config.Combat.feedback
 local SND = Config.Combat.feelSounds
 local MAX_GLOWS = 3
+
+-- Live spins and the stamp are advanced by TameMoment.step, called from BlasterController's frame (no handler of
+-- its own: tests/perf_budget counts them).
+type Spin = { model: Model, glow: Highlight?, t0: number, rank: number, colour: number }
+local spins: { Spin } = {}
 
 local glowPool: { Highlight } = {}
 local glowLive = 0
@@ -101,32 +105,39 @@ function TameMoment.play(model: Model, rarityId: string?)
 		glow.Adornee = model
 		glow.Parent = model
 	end
-	local t0 = os.clock()
-	local conn: RBXScriptConnection? = nil
-	conn = RunService.RenderStepped:Connect(function()
-		local t = os.clock() - t0
-		if glow then
-			glow.FillTransparency = 1 - 0.75 * JuiceMath.spinGlow(t, FB.tameSpinSeconds)
+	table.insert(spins, { model = model, glow = glow, t0 = os.clock(), rank = rank, colour = colour })
+end
+
+local function finishSpin(sp: Spin)
+	local model = sp.model
+	local at = (if model.Parent then centreOf(model) else nil) or lastTamed.pos
+	if at then
+		local n = JuiceMath.burstCount(sp.rank, FB, FxSettings.low())
+		local big = JuiceMath.bigTame(sp.rank, FB)
+		Effects.emit({
+			pos = at, colour = rgb(sp.colour), puff = n, splat = math.floor(n / 3), drops = math.floor(n / 2),
+			spark = if big then math.floor(n / 2) else nil, sparkColour = if big then Color3.new(1, 0.95, 0.7) else nil,
+		})
+		Sfx.cue(if big then SND.tameBurstBig else SND.tameBurst, at)
+	end
+	local glow = sp.glow
+	if glow then
+		task.delay(0.12, giveGlow, glow)
+	end
+end
+
+local function stepSpins(now: number)
+	for i = #spins, 1, -1 do
+		local sp = spins[i]
+		local t = now - sp.t0
+		if sp.glow then
+			sp.glow.FillTransparency = 1 - 0.75 * JuiceMath.spinGlow(t, FB.tameSpinSeconds)
 		end
-		if t >= FB.tameSpinSeconds or not model.Parent then
-			if conn then
-				conn:Disconnect()
-			end
-			local at = (if model.Parent then centreOf(model) else nil) or lastTamed.pos
-			if at then
-				local n = JuiceMath.burstCount(rank, FB, FxSettings.low())
-				local big = JuiceMath.bigTame(rank, FB)
-				Effects.emit({
-					pos = at, colour = rgb(colour), puff = n, splat = math.floor(n / 3), drops = math.floor(n / 2),
-					spark = if big then math.floor(n / 2) else nil, sparkColour = if big then Color3.new(1, 0.95, 0.7) else nil,
-				})
-				Sfx.cue(if big then SND.tameBurstBig else SND.tameBurst, at)
-			end
-			if glow then
-				task.delay(0.12, giveGlow, glow)
-			end
+		if t >= FB.tameSpinSeconds or not sp.model.Parent then
+			table.remove(spins, i)
+			finishSpin(sp)
 		end
-	end)
+	end
 end
 
 -------------------------------------------------------------------------------- NEW SPECIES stamp
@@ -134,7 +145,7 @@ local stampGui: BillboardGui? = nil
 local stampScale: UIScale? = nil
 local stampFrame: Frame? = nil
 local stampLabel: TextLabel? = nil
-local stampConn: RBXScriptConnection? = nil
+local stampT0 = -1 -- os.clock when the stamp went up, -1 none
 local stampAnchor: Part? = nil
 
 local function buildStamp()
@@ -220,31 +231,43 @@ function TameMoment.newSpecies()
 	anchor.Parent = Workspace
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 	Sfx.cue(SND.newSpecies, pos)
-	if stampConn then
-		stampConn:Disconnect()
+	stampT0 = os.clock()
+end
+
+local function stepStamp(now: number)
+	if stampT0 < 0 then
+		return
 	end
-	local t0 = os.clock()
+	local gui, scale, frame, label, anchor = stampGui, stampScale, stampFrame, stampLabel, stampAnchor
+	if not gui or not scale or not frame or not label or not anchor then
+		stampT0 = -1
+		return
+	end
+	local t = now - stampT0
 	local life = FB.newSpeciesSeconds
-	local still = FxSettings.reduced()
-	stampConn = RunService.RenderStepped:Connect(function()
-		local t = os.clock() - t0
-		scale.Scale = if still then 1 else JuiceMath.stampScale(t)
-		local a = JuiceMath.stampFade(t, life)
-		frame.BackgroundTransparency = a
-		label.TextTransparency = a
-		local s = frame:FindFirstChildOfClass("UIStroke")
-		if s then
-			s.Transparency = a
-		end
-		if t >= life then
-			if stampConn then
-				stampConn:Disconnect()
-				stampConn = nil
-			end
-			gui.Parent = nil
-			anchor.Parent = nil
-		end
-	end)
+	scale.Scale = if FxSettings.reduced() then 1 else JuiceMath.stampScale(t)
+	local a = JuiceMath.stampFade(t, life)
+	frame.BackgroundTransparency = a
+	label.TextTransparency = a
+	local st = frame:FindFirstChildOfClass("UIStroke")
+	if st then
+		st.Transparency = a
+	end
+	if t >= life then
+		stampT0 = -1
+		gui.Parent = nil
+		anchor.Parent = nil
+	end
+end
+
+-- Every frame, from BlasterController.
+function TameMoment.step()
+	if #spins == 0 and stampT0 < 0 then
+		return
+	end
+	local now = os.clock()
+	stepSpins(now)
+	stepStamp(now)
 end
 
 return TameMoment

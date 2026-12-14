@@ -6,7 +6,6 @@
 -- for 0.2 s. Off with reduced motion; paused while a cinematic owns the camera (CameraType Scriptable).
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Combat = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("Combat")) :: any
@@ -18,7 +17,6 @@ local CritFov = {}
 local FB = Combat.feedback
 local startedAt = -1
 local applied = 0
-local started = false
 
 function CritFov.punch()
 	if FxSettings.reduced() then
@@ -27,7 +25,9 @@ function CritFov.punch()
 	startedAt = os.clock()
 end
 
-local function step()
+-- Every frame, from BlasterController. The offset is
+-- additive (the camera scripts never reset FieldOfView). No frame handler of its own (tests/perf_budget).
+function CritFov.step()
 	local cam = Workspace.CurrentCamera
 	if not cam or cam.CameraType == Enum.CameraType.Scriptable then
 		return -- the cinematic owns the FOV; our offset stays recorded and comes off afterwards
@@ -45,12 +45,5 @@ local function step()
 	end
 end
 
-function CritFov.start()
-	if started then
-		return
-	end
-	started = true
-	RunService:BindToRenderStep("SplatCritFov", Enum.RenderPriority.Camera.Value + 2, step)
-end
 
 return CritFov

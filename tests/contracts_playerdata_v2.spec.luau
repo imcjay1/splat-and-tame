@@ -74,7 +74,10 @@ t.test("v1 -> v2 keeps coins, creatures, pens and everything else", function()
 	deepEq(m.upgrades, before.upgrades, "upgrades")
 	deepEq(m.islands, before.islands, "islands")
 	deepEq(m.index, before.index, "index")
-	deepEq(m.stats, before.stats, "stats")
+	for k, v in before.stats do -- pass 9 adds bestCombo beside them (additive, no version bump)
+		t.eq(m.stats[k], v, "stats." .. k)
+	end
+	t.eq(m.stats.bestCombo, 0, "an old save gains bestCombo")
 	deepEq(m.receipts, before.receipts, "receipts")
 	for k, v in before.settings do -- v4 adds alwaysSprint and autoRun beside them
 		t.eq(m.settings[k], v, "settings." .. k)

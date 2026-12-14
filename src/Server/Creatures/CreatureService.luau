@@ -37,6 +37,7 @@ local BlasterRig = require(script.Parent.BlasterRig)
 local PenDisplay = require(script.Parent.PenDisplay)
 local VoxelKitAdapter = require(script.Parent.VoxelKitAdapter)
 local MotionLogic = require(script.Parent.MotionLogic)
+local UpdateLod = require(script.Parent.UpdateLod)
 local PathLogic = require(script.Parent.PathLogic)
 local AutoTagLogic = require(script.Parent.AutoTagLogic)
 local Placement = require(script.Parent.Placement)
@@ -62,6 +63,8 @@ local WORLD_SERVICE_RETRY = 5 -- seconds between looks for WorldService until it
 
 -------------------------------------------------------------------------------- tuning
 local UPDATE_BUCKETS = 3 -- each creature moves every 3rd frame (about 20 Hz at 60 fps)
+-- pass 9 perf: creatures no player is near move less often (Config.Perf.creatureLod, UpdateLod); nil = old behaviour
+local CREATURE_LOD = Config.Perf and Config.Perf.creatureLod or nil
 local GROUND_RAY_EVERY = 0.35 -- seconds between ground checks per creature
 local MAX_ORIGIN_OFFSET = Combat.validation.maxOriginOffset -- studs from the character root (contract, 12)
 local VALID = Combat.validation
@@ -2131,11 +2134,25 @@ local function onHeartbeat(_dt: number)
 	end
 
 	local i = (frame % UPDATE_BUCKETS) + 1
+	local round = frame // UPDATE_BUCKETS
 	while i <= #liveList do
 		local c = liveList[i]
 		i += UPDATE_BUCKETS
 		if not c.tamed then
-			updateCreature(c, now)
+			local due = true
+			if CREATURE_LOD then
+				-- flock sweeps and painted creatures stay at full rate; the rest slow down away from every player
+				local pinned = c.path ~= nil or next(c.painters) ~= nil
+				local d = UpdateLod.nearestSq(c.st.x, c.st.z, playerPos)
+				local cc = c :: any
+				if cc.lodSlot == nil then
+					cc.lodSlot = rng:NextInteger(0, 63)
+				end
+				due = UpdateLod.due(round, UpdateLod.divisor(d, CREATURE_LOD, pinned), cc.lodSlot)
+			end
+			if due then
+				updateCreature(c, now)
+			end
 		end
 	end
 

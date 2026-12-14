@@ -32,8 +32,44 @@ local REF: { [string]: { number } } = {
 local CLAMP: { [string]: { number } } = {
 	phone = { 0.7, 1.3 },
 	tablet = { 0.85, 1.25 },
-	desktop = { 0.8, 1.4 },
+	-- 1.8 (it was 1.4): on 1440p, 4K and ultrawide the HUD stayed 1.4 times its 720p size while the screen was 2 to
+	-- 3 times as big, so it shrank to a corner. It now keeps its proportion up to 1.8; past that (4K) it stops
+	-- growing, so text never balloons. Panels are capped in design px as well (Kit7.shell, Theme7.panelMax).
+	desktop = { 0.8, 1.8 },
 }
+
+-- The player's "UI size" (Settings; PlayerData settings.uiSmall / uiLarge): a factor on every UIScale, so the type
+-- scale and the touch targets grow or shrink together. Module state, 1 by default (tests never set it).
+Layout.UI_SIZES = { small = 0.9, normal = 1, large = 1.15 }
+local userScale = 1
+function Layout.uiSizeOf(settings: any): string
+	if type(settings) == "table" then
+		if settings.uiLarge == true then
+			return "large"
+		elseif settings.uiSmall == true then
+			return "small"
+		end
+	end
+	return "normal"
+end
+
+function Layout.setUiSize(name: string?): boolean
+	local f = (Layout.UI_SIZES :: any)[name or "normal"] or 1
+	local changed = f ~= userScale
+	userScale = f
+	return changed
+end
+
+function Layout.userScale(): number
+	return userScale
+end
+
+-- The scale after the player's UI size: never so small that a touch target drops under 44 screen px's worth of
+-- design room on a phone, never so large that a phone panel cannot fit (the clamp's own bounds, widened a little).
+function Layout.applyUserScale(scale: number, form: string, factor: number): number
+	local c = CLAMP[form]
+	return math.clamp(scale * factor, c[1] * 0.9, c[2] * 1.15)
+end
 
 function Layout.classify(w: number, h: number, touch: boolean): string
 	if not touch then
@@ -47,7 +83,11 @@ function Layout.scaleFor(w: number, h: number, touch: boolean): (string, number)
 	local ref = REF[form .. (if w >= h then "_landscape" else "_portrait")]
 	local raw = math.min(w / ref[1], h / ref[2])
 	local c = CLAMP[form]
-	return form, math.clamp(raw, c[1], c[2])
+	local scale = math.clamp(raw, c[1], c[2])
+	if userScale ~= 1 then
+		scale = Layout.applyUserScale(scale, form, userScale)
+	end
+	return form, scale
 end
 
 function Layout.minTouch(scale: number): number

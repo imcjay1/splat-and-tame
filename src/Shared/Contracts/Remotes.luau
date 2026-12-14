@@ -168,6 +168,34 @@ local Remotes: { [string]: RemoteSpec } = {
 		returns = "{ questId: string, coins: number, bonus: { kind: string, minutes: number?, amount: number? }?, claimedToday: integer, remaining: integer }",
 		notes = "12 Dec quests. Claims a finished quest in PlayerData.quests.active: pays coins (a fraction of the next gate, Logic/Quests) plus the occasional LuckBoost or PetXp bonus, then draws the slot's replacement while the daily claim cap (Config.Quests.dailyClaimCap) allows. Codes: Invalid (unknown quest id), NotReady (not finished yet), AlreadyClaimed (already paid; the id is gone).",
 	},
+	-- pass 9: long-term goals and social (owner: Social)
+	ClaimAchievement = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "achievementId", type = "string" } },
+		limit = { perSecond = 3, burst = 6 },
+		owner = "Social",
+		returns = "{ achievementId: string, coins: number, xp: number, points: integer, luckMinutes: number, title: string? }",
+		notes = "Pass 9. Pays a finished achievement (Config.Achievements; the server re-checks the metric on the saved profile). Coins are a share of the next gate by tier. Codes: Invalid (unknown id), MaxLevel (already claimed), Locked (not finished), NotReady (profile loading).",
+	},
+	EquipTitle = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "titleId", type = "string" } },
+		limit = { perSecond = 2, burst = 4 },
+		owner = "Social",
+		returns = "{ title: string }",
+		notes = "Pass 9. Wears a title the player owns (the title of a claimed achievement), or \"\" for none. The server sets the Title player attribute and redraws the nameplate. Codes: Invalid, Locked (not owned), NotReady.",
+	},
+	GetProfile = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "userId", type = "number" } },
+		limit = { perSecond = 2, burst = 4 },
+		owner = "Social",
+		returns = "{ userId: number, name: string, title: string, rebirths: integer, level: integer, indexPercent: integer, species: integer, tames: integer, claimed: integer, pets: { { creatureId, rarity, finish, petLevel, star } } }",
+		notes = "Pass 9 profile card. Only for a player in this server (never a DataStore read); never coins or purchases. Codes: Invalid (not in this server), NotReady (their profile is loading).",
+	},
 	RequestSnapshot = {
 		kind = "Function",
 		dir = "C2S",
@@ -183,7 +211,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		args = { { name = "key", type = "string" }, { name = "value", type = "boolean" } },
 		limit = { perSecond = 2, burst = 4 },
 		owner = "Economy",
-		notes = "Keys: lowEffects, music, sfx, skipCinematics, reducedMotion, alwaysSprint, autoRun (v4, 14 Dec movement: the sprint toggle, and whether the player uses auto-run, which highlights its tile; a join never starts a run). The value must be a boolean (Net checks it); unknown keys are ignored.",
+		notes = "Keys: lowEffects, music, sfx, skipCinematics, reducedMotion, uiSmall, uiLarge (pass 9, additive: the UI size option; both off is Normal and the server never leaves both on), alwaysSprint, autoRun (v4, 14 Dec movement: the sprint toggle, and whether the player uses auto-run, which highlights its tile; a join never starts a run). The value must be a boolean (Net checks it); unknown keys are ignored.",
 	},
 	TutorialStep = {
 		kind = "Event",
@@ -199,7 +227,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		args = { { name = "name", type = "string" }, { name = "value", type = "string?" } },
 		limit = { perSecond = 2, burst = 5 },
 		owner = "Analytics",
-		notes = "UI-only analytics (OfferShown, OfferClicked, CinematicShown, CinematicSkipped, IndexOpened, ShopOpened). Server whitelists names flagged clientReported in Analytics.Custom. value format: '<number>|<field1>|<field2>|<field3>' = the event's numeric value then its fields in Analytics.Custom order, e.g. '7.0|Mythic' or '9.5|DoubleCoins|PenFull'. Server parses with Analytics.parseClientValue and drops anything malformed.",
+		notes = "UI-only analytics (OfferShown, OfferClicked, CinematicShown, CinematicSkipped, IndexOpened, ShopOpened, UiSizeChanged). Server whitelists names flagged clientReported in Analytics.Custom. value format: '<number>|<field1>|<field2>|<field3>' = the event's numeric value then its fields in Analytics.Custom order, e.g. '7.0|Mythic' or '9.5|DoubleCoins|PenFull'. Server parses with Analytics.parseClientValue and drops anything malformed.",
 	},
 
 	---------------------------------------------------------------- pass 4, client -> server (docs/pass4_design.md)
@@ -461,6 +489,13 @@ local Remotes: { [string]: RemoteSpec } = {
 		args = { { name = "def", type = "string" }, { name = "target", type = "number" }, { name = "seconds", type = "integer" }, { name = "offerEndsAt", type = "number" }, { name = "coins", type = "number" } },
 		owner = "Retention",
 		notes = "A rush quest is on offer until offerEndsAt (os.time()). RushQuest('Accept') starts it; progress then arrives in StatePatch (rush).",
+	},
+	AchievementDone = {
+		kind = "Event",
+		dir = "S2C",
+		args = { { name = "achievementId", type = "string" } },
+		owner = "Social",
+		notes = "Pass 9. An achievement has just been completed (its reward is waiting in the Achievements panel). Sent once per achievement, ever. The client shows one toast through ToastQueue.",
 	},
 	TreeState = {
 		kind = "Event",

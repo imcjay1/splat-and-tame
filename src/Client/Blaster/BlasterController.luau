@@ -653,6 +653,9 @@ local function updateReticle()
 end
 
 local function onRender(dt: number)
+	-- pass 9 feel, also while menus hold the blaster: the crit FOV punch and the tame spins and stamp
+	CritFov.step()
+	TameMoment.step()
 	if not enabled then
 		updateReticle()
 		return
@@ -849,7 +852,6 @@ function BlasterController.start()
 	HealthRing.start()
 	CameraBounce.start()
 	ComboMeter.start()
-	CritFov.start()
 	CombatLink.start(onShotResult, onPetShot)
 
 	UserInputService.InputBegan:Connect(onInputBegan)
