@@ -140,7 +140,16 @@ end
 -- The ONE next action for a gate that only lacks coins, with its ETA (retention9 3.8): "Need 12.4K more: about 3 min
 -- of income", plus an alternative route when one is offered (Stage Stamps: "or catch 2 species here for a stamp").
 -- copy: { needMore, orAlt } with {need}, {eta}, {base}, {alt}. `short` is the formatted shortfall.
-function PromptModel.coinsAction(short: string, eta: string, alt: string?, copy: any): string
+function PromptModel.coinsAction(short: string, eta: string?, alt: string?, copy: any): string
+	if eta == nil then
+		-- no income yet: the stamp route is the action, else the copy's never line
+		if alt and alt ~= "" then
+			local out = string.gsub(copy.needAlt, "{need}", short)
+			out = string.gsub(out, "{alt}", alt)
+			return out
+		end
+		return copy.time.never
+	end
 	local base = string.gsub(copy.needMore, "{need}", short)
 	base = string.gsub(base, "{eta}", eta)
 	if alt and alt ~= "" then
@@ -149,6 +158,14 @@ function PromptModel.coinsAction(short: string, eta: string, alt: string?, copy:
 		return out
 	end
 	return base
+end
+
+-- A sentence used as the second half of another ("Catch 2 more..." -> "catch 2 more..."), or nil.
+function PromptModel.lowerFirst(text: string?): string?
+	if type(text) ~= "string" or text == "" then
+		return nil
+	end
+	return string.lower(string.sub(text, 1, 1)) .. string.sub(text, 2)
 end
 
 -- The full approach card shows once per gate per session (retention9 3.8); after that the gate gets the ordinary

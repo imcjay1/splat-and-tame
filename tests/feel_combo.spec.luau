@@ -21,10 +21,16 @@ t.test("combo: tames inside the window climb to x10 and stop there; a late tame 
 		now += 1
 		ComboLogic.onTame(st, now, CFG)
 	end
-	t.eq(st.count, CFG.maxStep, "capped")
-	t.eq(st.best, CFG.maxStep)
+	t.eq(st.count, 23, "the count goes on past maxStep (the Combo25 and Combo50 achievements)")
+	t.eq(ComboLogic.bonus(23, 10, CFG), ComboLogic.bonus(CFG.maxStep, 10, CFG), "but the bonus stopped growing at maxStep")
+	t.eq(st.best, 23)
 	t.eq(ComboLogic.onTame(st, now + CFG.windowSeconds + 0.01, CFG), 1, "a break starts a new combo")
-	t.eq(st.best, CFG.maxStep, "the peak is remembered")
+	t.eq(st.best, 23, "the peak is remembered")
+	local capped = ComboLogic.new()
+	for i = 1, 1200 do
+		ComboLogic.onTame(capped, i, CFG)
+	end
+	t.eq(capped.count, CFG.chainCap, "a safety cap")
 	t.ok(ComboLogic.expired(st, now + CFG.windowSeconds * 3, CFG))
 	-- a clock that runs backwards (a server hiccup) never extends a combo
 	local st2 = ComboLogic.new()
@@ -65,7 +71,8 @@ end)
 
 t.test("combo: blaster sources only; analytics steps once per combo", function()
 	t.ok(ComboLogic.counts("Tag", CFG) and ComboLogic.counts("Flock", CFG) and ComboLogic.counts("Alpha", CFG))
-	t.ok(not ComboLogic.counts("Egg", CFG) and not ComboLogic.counts(nil, CFG) and not ComboLogic.counts("Lure", CFG))
+	t.ok(ComboLogic.counts("Lure", CFG) and ComboLogic.counts("Pity", CFG), "Lure and Pity tames count (coordinator, pass 9)")
+	t.ok(not ComboLogic.counts("Egg", CFG) and not ComboLogic.counts(nil, CFG))
 	local st = ComboLogic.new()
 	local hits = {}
 	for i = 1, 12 do
@@ -76,6 +83,14 @@ t.test("combo: blaster sources only; analytics steps once per combo", function()
 		end
 	end
 	t.eq(table.concat(hits, ","), "3,5,10")
+	for i = 13, 60 do
+		ComboLogic.onTame(st, i, CFG)
+		local m = ComboLogic.milestone(st, CFG)
+		if m then
+			table.insert(hits, m)
+		end
+	end
+	t.eq(table.concat(hits, ","), "3,5,10,25,50")
 	ComboLogic.onTame(st, 500, CFG)
 	ComboLogic.onTame(st, 501, CFG)
 	ComboLogic.onTame(st, 502, CFG)

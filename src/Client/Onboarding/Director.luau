@@ -474,6 +474,22 @@ local function render(prev: Cur)
 		Net.send("OnboardingEvent", "PopupClosed")
 	else
 		startGuidance(view, my)
+		if not view.card and step.done == "PopupClosed" and not view.waiting then
+			-- R1 Quiet first minute: a chip that used to be a card (AwayEarnings, GoalChip). Its line stays up for
+			-- Model.chipReadSeconds of uncovered time, then the step closes as the card's button did.
+			task.spawn(function()
+				local read = 0
+				while token == my and read < Model.chipReadSeconds do
+					task.wait(0.25)
+					if not (Present.isBusy() or panelOpen()) then
+						read += 0.25
+					end
+				end
+				if token == my then
+					Net.send("OnboardingEvent", "PopupClosed")
+				end
+			end)
+		end
 	end
 end
 

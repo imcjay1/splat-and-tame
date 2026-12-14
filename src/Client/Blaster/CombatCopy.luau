@@ -8,6 +8,7 @@ return {
 	dodged = Copy.combat.dodged,
 	crit = Copy.combat.crit,
 	newSpecies = Copy.combat.newSpecies,
+	teamTame = Copy.combat.teamTame,
 	comboStep = Copy.combat.comboStep,
 	comboLabel = Copy.combat.comboLabel,
 	comboCoins = Copy.combat.comboCoins,

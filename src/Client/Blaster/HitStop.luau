@@ -1,15 +1,21 @@
 --!strict
 -- Crit hit-stop (pass 9): for 30 to 50 ms after a crit the struck creature freezes, its displayed pose
 -- (PoseSmoother) and its hit wobble (CreatureHit) both hold, then carry on. Client-only and cosmetic; the server's
--- creature never stops. A weak-keyed table, so a removed model costs nothing.
+-- creature never stops. Off with reduced motion. A weak-keyed table, so a removed model costs nothing.
 
+local FxSettings = require(script.Parent.FxSettings)
 local JuiceMath = require(script.Parent.JuiceMath)
 
 local HitStop = {}
 
 local holds: { [Instance]: number } = setmetatable({}, { __mode = "k" }) :: any
 
+-- No hold at all with reduced motion (FxSettings.reduced, which follows UI Motion.isReduced).
 function HitStop.hold(model: Instance, seconds: number)
+	if FxSettings.reduced() then
+		holds[model] = nil
+		return
+	end
 	holds[model] = os.clock() + JuiceMath.hitStopSeconds(seconds)
 end
 

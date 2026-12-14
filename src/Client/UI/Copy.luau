@@ -84,7 +84,7 @@ Copy.toasts = {
 	QuestClaimed = { text = "Quest reward: {coins} coins", tone = "good", seconds = 3 },
 	QuestsRefreshed = { text = "New daily quests are ready", tone = "info", seconds = 3 },
 	-- pass 9 Team Tame (Notify TeamTame { creatureId, names, assist }): NotifyPrep joins names with Copy.teamTame
-	TeamTame = { text = "Team tame with {names}!", tone = "good", seconds = 3 },
+	TeamTame = { text = "Team tame! {creature} with {names}", tone = "good", seconds = 3 }, -- the only toast on a team tame (no Collected toast)
 	TeamTameAssist = { text = "Team tame! {creature} is yours too, with {names}", tone = "good", seconds = 3.5 },
 }
 
@@ -259,6 +259,7 @@ Copy.promptUi = {
 	rate = "Your pen earns {rate}/s",
 	needMore = "Need {need} more: {eta} of income",
 	orAlt = "{base}, or {alt}",
+	needAlt = "Need {need} more: {alt}",
 	gateAction = "Open gate",
 	ready = "You can open it now",
 	hint = {
@@ -273,6 +274,7 @@ Copy.promptUi = {
 
 Copy.cinematic = {
 	newEntry = "NEW",
+	guaranteed = "Guaranteed!", -- R3: the stamp on a pity Legendary's reveal
 	penFull = "Pen full, released for coins",
 	income = "+{rate}/s",
 	odds = "{odds}",
@@ -337,6 +339,13 @@ Copy.panels = {
 	settingsUiLarge = "Large",
 	settingsMusic = "Music",
 	settingsSfx = "Sound effects",
+	-- pass 9 audio: the volume rows (Settings) and their stepper buttons
+	volumeMusic = "Music volume",
+	volumeSfx = "Effects volume",
+	volumeUi = "Menu sounds",
+	volumeAmbient = "World sounds",
+	volumeDown = "-",
+	volumeUp = "+",
 	settingsSkip = "Skip tame cinematics",
 	settingsOn = "On",
 	settingsOff = "Off",
@@ -602,6 +611,7 @@ Copy.combat = {
 	crit = "Crit",
 	-- pass 9 game feel (src/Client/Blaster)
 	newSpecies = "New species", -- the stamp over a creature tamed for the first time (micro caps)
+	teamTame = "Team tame!", -- the stamp on a team tame (pass 9 Team Tame), finisher and helpers
 	comboStep = "x{n}", -- the combo meter's big number
 	comboLabel = "Combo",
 	comboCoins = "+{coins}", -- the coin bonus under the meter

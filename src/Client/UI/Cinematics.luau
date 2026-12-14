@@ -426,6 +426,24 @@ local function setCard(result: any, rarity: any, plan: any, preset: Celebration.
 		gl.TextSize = ui.title.label.TextSize
 		gl.TextTransparency = 1
 	end
+	-- R3: a pity Legendary (or a forced Mythic) carries the gold "Guaranteed!" stamp on the card's corner; it slams in
+	-- with the tier word (tierPop)
+	local stamp = ui.cardHolder:FindFirstChild("Guaranteed")
+	if result.guaranteed == true then
+		if not stamp then
+			local holder, face = Ui.surface({
+				Name = "Guaranteed", Size = UDim2.fromOffset(176, 40), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 12, 0, 4),
+				fill = "gold", radius = Theme7.radius.chip, elevation = 1, stroke = Theme7.outline.normal, ZIndex = 40,
+			}, ui.cardHolder)
+			holder.Rotation = -6
+			Ui.text({ Name = "Label", text = Copy.cinematic.guaranteed, font = "hero", size = 24, colour = Theme7.colours.ink, outline = false,
+				Size = UDim2.new(1, -12, 1, -4), Position = UDim2.fromOffset(6, 2), fit = true, ZIndex = 41 }, face)
+			stamp = holder
+		end
+		(stamp :: GuiObject).Visible = true
+	elseif stamp then
+		(stamp :: GuiObject).Visible = false
+	end
 	local isAlpha = result.source == "Alpha"
 	ui.name.Text = if def then def.displayName else result.creatureId
 	if isAlpha then
@@ -544,7 +562,7 @@ local function runOne(item: CinematicQueue.Item)
 
 	setCard(result, rarity, plan, preset)
 	g.Enabled = true
-	Events.client:emit(Events.Names.CinematicStarted, { rarity = result.rarity })
+	Events.client:emit(Events.Names.CinematicStarted, { rarity = result.rarity, plan = plan.id, phases = plan.phases }) -- plan and phases: audio lands the tame jingle on the reveal
 
 	local camera = Workspace.CurrentCamera
 	local prevType, prevFov, prevCf = camera.CameraType, camera.FieldOfView, camera.CFrame
@@ -791,6 +809,13 @@ local function runOne(item: CinematicQueue.Item)
 			end
 		elseif k == "tierPop" then
 			Motion.pop(ui.tierWord.plate, { peak = 1.3 })
+			local g = ui.cardHolder:FindFirstChild("Guaranteed")
+			if g and g:IsA("GuiObject") and g.Visible then
+				-- the stamp slams from 1.4 (A8 claimed stamp)
+				local sc = Motion.scaleOf(g)
+				sc.Scale = 1.4
+				Motion.tween(sc, Motion.dur.fast, "decel", { Scale = 1 }) -- no card shake: the timeline owns its position
+			end
 		elseif k == "odds" and e.arg and ui.odds.Visible then
 			Motion.countTo(ui.odds, 1, e.arg, if plan.id == "Secret" then 0.8 else 0.6, Format.odds)
 		end

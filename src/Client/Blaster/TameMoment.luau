@@ -4,7 +4,8 @@
 --   * at the end of the spin it pops into a paint burst sized by rarity (JuiceMath.burstCount); Rare and up add a
 --     spark shower and a bigger stinger;
 --   * a creature tamed for the first time gets a NEW SPECIES stamp (gold Paintbox block on a BillboardGui) that
---     slams in over it, holds and fades (Config.Combat.feedback.newSpeciesSeconds).
+--     slams in over it, holds and fades (Config.Combat.feedback.newSpeciesSeconds); a team tame gets a TEAM TAME
+--     stamp (teal) with a puff in each member's paint colour. Stamps queue one behind the other.
 -- Client-local and cosmetic. Reduced motion skips the spin and the slam (the glow, burst and stamp still show);
 -- low effects halves the burst.
 
@@ -140,12 +141,20 @@ local function stepSpins(now: number)
 	end
 end
 
--------------------------------------------------------------------------------- NEW SPECIES stamp
+-------------------------------------------------------------------------------- stamps: NEW SPECIES and TEAM TAME
+-- One stamp at a time (a BillboardGui, built once): a Paintbox block set at an angle that slams in, holds and fades.
+-- NEW SPECIES is gold; TEAM TAME (pass 9 Team Tame) is teal and also bursts a puff in every team member's paint
+-- colour. A second stamp queues behind the first (at most 2 waiting).
+type Stamp = { text: string, ramp: string, sound: any, team: { number }? }
+local queue: { Stamp } = {}
+local MAX_QUEUE = 2
+
 local stampGui: BillboardGui? = nil
 local stampScale: UIScale? = nil
 local stampFrame: Frame? = nil
 local stampLabel: TextLabel? = nil
-local stampT0 = -1 -- os.clock when the stamp went up, -1 none
+local stampGrad: UIGradient? = nil
+local stampT0 = -1 -- os.clock when the shown stamp went up, -1 none
 local stampAnchor: Part? = nil
 
 local function buildStamp()
@@ -153,7 +162,7 @@ local function buildStamp()
 		return
 	end
 	local anchor = Instance.new("Part")
-	anchor.Name = "NewSpeciesAnchor"
+	anchor.Name = "TameStampAnchor"
 	anchor.Anchored = true
 	anchor.CanCollide = false
 	anchor.CanQuery = false
@@ -162,7 +171,7 @@ local function buildStamp()
 	anchor.Size = Vector3.one * 0.2
 	stampAnchor = anchor
 	local gui = Instance.new("BillboardGui")
-	gui.Name = "NewSpeciesStamp"
+	gui.Name = "TameStamp"
 	gui.AlwaysOnTop = true
 	gui.LightInfluence = 0
 	gui.Size = UDim2.fromOffset(220, 64)
@@ -173,8 +182,7 @@ local function buildStamp()
 	frame.Position = UDim2.fromScale(0.5, 0.5)
 	frame.Size = UDim2.fromOffset(190, 46)
 	frame.Rotation = -6 -- a stamp, set at an angle like the brand's corner tags
-	local gold = Theme7.ramp("gold")
-	frame.BackgroundColor3 = rgb(gold.base)
+	frame.BackgroundColor3 = Color3.new(1, 1, 1)
 	frame.BorderSizePixel = 0
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, Theme7.radius.button)
@@ -185,14 +193,12 @@ local function buildStamp()
 	stroke.Parent = frame
 	local grad = Instance.new("UIGradient")
 	grad.Rotation = 90
-	grad.Color = ColorSequence.new(rgb(gold.top), rgb(gold.bottom))
 	grad.Parent = frame
 	local scale = Instance.new("UIScale")
 	scale.Parent = frame
 	local label = Instance.new("TextLabel")
 	label.BackgroundTransparency = 1
 	label.Size = UDim2.fromScale(1, 1)
-	label.Text = string.upper(CombatCopy.newSpecies)
 	label.TextColor3 = rgb(Theme7.colours.ink)
 	label.TextScaled = true
 	label.FontFace = Blocks7.font(Theme7.typeFont("micro")) -- the brand's caption face (upper case)
@@ -204,34 +210,81 @@ local function buildStamp()
 	pad.Parent = label
 	label.Parent = frame
 	frame.Parent = gui
-	stampGui, stampScale, stampFrame, stampLabel = gui, scale, frame, label
+	stampGui, stampScale, stampFrame, stampLabel, stampGrad = gui, scale, frame, label, grad
 end
 
--- A creature tamed for the first time (TameResult.isNewToIndex): the stamp over the creature just tamed (or over
--- the player when it is gone or this was not a blaster tame).
-function TameMoment.newSpecies()
-	buildStamp()
-	local gui, scale, frame, label, anchor = stampGui, stampScale, stampFrame, stampLabel, stampAnchor
-	if not gui or not scale or not frame or not label or not anchor then
-		return
-	end
-	local pos: Vector3? = nil
+-- Over the creature just tamed (within 2 s), else over the local player.
+local function stampPos(): Vector3?
 	if os.clock() - lastTamed.at < 2 then
-		pos = (if lastTamed.model and lastTamed.model.Parent then topOf(lastTamed.model) else nil) or lastTamed.pos
+		local p = (if lastTamed.model and lastTamed.model.Parent then topOf(lastTamed.model) else nil) or lastTamed.pos
+		if p then
+			return p
+		end
 	end
+	local char = Players.LocalPlayer.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	return if root and root:IsA("BasePart") then root.Position + Vector3.new(0, 5, 0) else nil
+end
+
+local function showStamp(st: Stamp): boolean
+	buildStamp()
+	local gui, frame, label, anchor, grad = stampGui, stampFrame, stampLabel, stampAnchor, stampGrad
+	if not gui or not frame or not label or not anchor or not grad then
+		return false
+	end
+	local pos = stampPos()
 	if not pos then
-		local char = Players.LocalPlayer.Character
-		local root = char and char:FindFirstChild("HumanoidRootPart")
-		pos = if root and root:IsA("BasePart") then root.Position + Vector3.new(0, 5, 0) else nil
+		return false
 	end
-	if not pos then
-		return
-	end
+	local ramp = Theme7.ramp(st.ramp)
+	grad.Color = ColorSequence.new(rgb(ramp.top), rgb(ramp.bottom))
+	label.Text = string.upper(st.text)
+	-- brand rule: white on colour carries an ink stroke; ink on a light face does not
+	local white = ramp.label == "white"
+	label.TextColor3 = rgb(if white then Theme7.colours.white else Theme7.colours.ink)
+	label.TextStrokeColor3 = rgb(Theme7.colours.ink)
+	label.TextStrokeTransparency = if white then 0 else 1
 	anchor.Position = pos
 	anchor.Parent = Workspace
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
-	Sfx.cue(SND.newSpecies, pos)
+	Sfx.cue(st.sound, pos)
+	if st.team then
+		-- one puff in each team member's paint colour (World.PlayerAttributes.PaintColour)
+		for _, id in st.team do
+			local p = Players:GetPlayerByUserId(id)
+			local c = p and p:GetAttribute("PaintColour")
+			if type(c) == "number" then
+				Effects.emit({ pos = pos, colour = rgb(c), puff = if FxSettings.low() then 5 else 10, splat = 2 })
+			end
+		end
+	end
 	stampT0 = os.clock()
+	return true
+end
+
+local function enqueue(st: Stamp)
+	if #queue >= MAX_QUEUE then
+		return
+	end
+	table.insert(queue, st)
+	if stampT0 < 0 then
+		local first = table.remove(queue, 1)
+		if first then
+			showStamp(first)
+		end
+	end
+end
+
+-- A creature tamed for the first time (TameResult.isNewToIndex).
+function TameMoment.newSpecies()
+	enqueue({ text = CombatCopy.newSpecies, ramp = "gold", sound = SND.newSpecies })
+end
+
+-- A team tame (TameResult.teamUserIds): the TEAM TAME stamp and a puff in every member's colour (this player too).
+function TameMoment.teamTame(teamUserIds: { number })
+	local team = table.clone(teamUserIds)
+	table.insert(team, Players.LocalPlayer.UserId)
+	enqueue({ text = CombatCopy.teamTame, ramp = "teal", sound = SND.teamTame, team = team })
 end
 
 local function stepStamp(now: number)
@@ -249,6 +302,9 @@ local function stepStamp(now: number)
 	local a = JuiceMath.stampFade(t, life)
 	frame.BackgroundTransparency = a
 	label.TextTransparency = a
+	if label.TextStrokeTransparency < 1 then
+		label.TextStrokeTransparency = a
+	end
 	local st = frame:FindFirstChildOfClass("UIStroke")
 	if st then
 		st.Transparency = a
@@ -257,6 +313,10 @@ local function stepStamp(now: number)
 		stampT0 = -1
 		gui.Parent = nil
 		anchor.Parent = nil
+		local nextStamp = table.remove(queue, 1)
+		if nextStamp then
+			showStamp(nextStamp)
+		end
 	end
 end
 

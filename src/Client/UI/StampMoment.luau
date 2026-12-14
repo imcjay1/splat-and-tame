@@ -228,8 +228,7 @@ local function build(params: any, done: () -> ())
 			if closing or not holder.Parent then
 				return
 			end
-			Audio.play("impact", 0.55)
-			Audio.play("splatPop", 0.5)
+			Audio.play("stampThud", 0.75) -- pass 9 audio: the stamp's own thud (Config.Sounds)
 			Motion.shake(holder, { amplitude = 4 })
 			if not Motion.isReduced() then
 				local at = well.AbsolutePosition + well.AbsoluteSize / 2
@@ -283,6 +282,10 @@ function StampMoment.play(params: any)
 				end
 			end,
 			onDropped = function()
+				Toasts.show("StageStamp", { stage = stage.displayName })
+			end,
+			-- R1 first-session budget: in a first session's first ten minutes the stamp is its toast
+			downgrade = function()
 				Toasts.show("StageStamp", { stage = stage.displayName })
 			end,
 		})

@@ -234,7 +234,7 @@ local function spinTab(content: Instance, api: any): { GuiObject }
 			local now = S.segmentAt(spinner.Rotation, n)
 			if now ~= lastSeg then
 				lastSeg = now
-				api.audio.play("uiClick", 0.35, 0.03) -- a tick per slice, slowing with the wheel
+				api.audio.play("spinTick", 0.35, 0.03) -- a tick per slice, slowing with the wheel (pass 9 audio: its own key)
 			end
 		end)
 		statusLabel.Text = SC.spinning
@@ -257,7 +257,7 @@ local function spinTab(content: Instance, api: any): { GuiObject }
 				Motion.pop(tile, { peak = 1.3 })
 				Motion.confetti(Kit.centre(tile), 24, { Theme7.accent.gold.top, Theme7.accent.violet.top, P.white })
 			end
-			api.audio.play("coinBurst", 0.8)
+			api.audio.play("spinWin", 0.8) -- pass 9 audio: the wheel's win (Config.Sounds)
 			local what = GiftsPanel.what(data)
 			if what ~= "" then
 				api.toasts.showText("spinWon", Copy.render(SC.won, { what = what }), "good", 4)
