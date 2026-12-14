@@ -1,0 +1,394 @@
+{
+ "note": "Our own generated art (Runway, 14 Dec 2026), 512 x 512 RGBA, palette-quantised. Asset ids are filled by the orchestrator after upload.",
+ "style": "chunky voxel-pixel 3D toy, soft bevels, matte clay plastic, top-left light, dark outline, three-quarter view; sheet A (HUD) is the style reference for every later sheet",
+ "runway": {
+  "model": "nano-banana-3",
+  "generations": 6,
+  "sheets": {
+   "A": "HUD and system, 4x4, 2K",
+   "B": "stats and branches, 4x4, 2K",
+   "C": "skill nodes 1, 4x4, 2K",
+   "D": "skill nodes 2, 4x4, 2K",
+   "E": "shop art, 3x3, 2K",
+   "F": "replacements (quick trigger, rapid fire) plus skill point and alert, 2x2, 1K"
+  }
+ },
+ "icons": {
+  "alert": {
+   "file": "alert.png",
+   "assetId": ""
+  },
+  "branch_blaster": {
+   "file": "branch_blaster.png",
+   "assetId": ""
+  },
+  "branch_companion": {
+   "file": "branch_companion.png",
+   "assetId": ""
+  },
+  "branch_fortune": {
+   "file": "branch_fortune.png",
+   "assetId": ""
+  },
+  "branch_taming": {
+   "file": "branch_taming.png",
+   "assetId": ""
+  },
+  "check": {
+   "file": "check.png",
+   "assetId": ""
+  },
+  "chest": {
+   "file": "chest.png",
+   "assetId": ""
+  },
+  "clock": {
+   "file": "clock.png",
+   "assetId": ""
+  },
+  "close": {
+   "file": "close.png",
+   "assetId": ""
+  },
+  "coin": {
+   "file": "coin.png",
+   "assetId": ""
+  },
+  "daily": {
+   "file": "daily.png",
+   "assetId": ""
+  },
+  "egg": {
+   "file": "egg.png",
+   "assetId": ""
+  },
+  "goals": {
+   "file": "goals.png",
+   "assetId": ""
+  },
+  "index": {
+   "file": "index.png",
+   "assetId": ""
+  },
+  "island": {
+   "file": "island.png",
+   "assetId": ""
+  },
+  "lock": {
+   "file": "lock.png",
+   "assetId": ""
+  },
+  "map": {
+   "file": "map.png",
+   "assetId": ""
+  },
+  "node_alphahunter": {
+   "file": "node_alphahunter.png",
+   "assetId": ""
+  },
+  "node_alphapack": {
+   "file": "node_alphapack.png",
+   "assetId": ""
+  },
+  "node_bigsplat": {
+   "file": "node_bigsplat.png",
+   "assetId": ""
+  },
+  "node_coinsense": {
+   "file": "node_coinsense.png",
+   "assetId": ""
+  },
+  "node_deeppockets": {
+   "file": "node_deeppockets.png",
+   "assetId": ""
+  },
+  "node_fetch": {
+   "file": "node_fetch.png",
+   "assetId": ""
+  },
+  "node_firmgrip": {
+   "file": "node_firmgrip.png",
+   "assetId": ""
+  },
+  "node_forgemaster": {
+   "file": "node_forgemaster.png",
+   "assetId": ""
+  },
+  "node_frenzy": {
+   "file": "node_frenzy.png",
+   "assetId": ""
+  },
+  "node_glint": {
+   "file": "node_glint.png",
+   "assetId": ""
+  },
+  "node_goldentouch": {
+   "file": "node_goldentouch.png",
+   "assetId": ""
+  },
+  "node_heavypaint": {
+   "file": "node_heavypaint.png",
+   "assetId": ""
+  },
+  "node_longbarrel": {
+   "file": "node_longbarrel.png",
+   "assetId": ""
+  },
+  "node_longnap": {
+   "file": "node_longnap.png",
+   "assetId": ""
+  },
+  "node_luckystreak": {
+   "file": "node_luckystreak.png",
+   "assetId": ""
+  },
+  "node_mastertamer": {
+   "file": "node_mastertamer.png",
+   "assetId": ""
+  },
+  "node_nightshift": {
+   "file": "node_nightshift.png",
+   "assetId": ""
+  },
+  "node_overcharge": {
+   "file": "node_overcharge.png",
+   "assetId": ""
+  },
+  "node_packbond": {
+   "file": "node_packbond.png",
+   "assetId": ""
+  },
+  "node_patience": {
+   "file": "node_patience.png",
+   "assetId": ""
+  },
+  "node_quicktrigger": {
+   "file": "node_quicktrigger.png",
+   "assetId": ""
+  },
+  "node_rapidfire": {
+   "file": "node_rapidfire.png",
+   "assetId": ""
+  },
+  "node_scholar": {
+   "file": "node_scholar.png",
+   "assetId": ""
+  },
+  "node_splash": {
+   "file": "node_splash.png",
+   "assetId": ""
+  },
+  "node_splatcrit": {
+   "file": "node_splatcrit.png",
+   "assetId": ""
+  },
+  "node_stickypaint": {
+   "file": "node_stickypaint.png",
+   "assetId": ""
+  },
+  "node_thickpaint": {
+   "file": "node_thickpaint.png",
+   "assetId": ""
+  },
+  "node_thrifty": {
+   "file": "node_thrifty.png",
+   "assetId": ""
+  },
+  "node_tracker": {
+   "file": "node_tracker.png",
+   "assetId": ""
+  },
+  "node_trainer": {
+   "file": "node_trainer.png",
+   "assetId": ""
+  },
+  "node_treasurenose": {
+   "file": "node_treasurenose.png",
+   "assetId": ""
+  },
+  "node_whistle": {
+   "file": "node_whistle.png",
+   "assetId": ""
+  },
+  "pen": {
+   "file": "pen.png",
+   "assetId": ""
+  },
+  "pets": {
+   "file": "pets.png",
+   "assetId": ""
+  },
+  "quests": {
+   "file": "quests.png",
+   "assetId": ""
+  },
+  "rebirth": {
+   "file": "rebirth.png",
+   "assetId": ""
+  },
+  "settings": {
+   "file": "settings.png",
+   "assetId": ""
+  },
+  "shop": {
+   "file": "shop.png",
+   "assetId": ""
+  },
+  "shop_autotag": {
+   "file": "shop_autotag.png",
+   "assetId": ""
+  },
+  "shop_biggerpen": {
+   "file": "shop_biggerpen.png",
+   "assetId": ""
+  },
+  "shop_doublecoins": {
+   "file": "shop_doublecoins.png",
+   "assetId": ""
+  },
+  "shop_egg": {
+   "file": "shop_egg.png",
+   "assetId": ""
+  },
+  "shop_luckboost": {
+   "file": "shop_luckboost.png",
+   "assetId": ""
+  },
+  "shop_luckylure": {
+   "file": "shop_luckylure.png",
+   "assetId": ""
+  },
+  "shop_petslots": {
+   "file": "shop_petslots.png",
+   "assetId": ""
+  },
+  "shop_vip": {
+   "file": "shop_vip.png",
+   "assetId": ""
+  },
+  "skillpoint": {
+   "file": "skillpoint.png",
+   "assetId": ""
+  },
+  "skills": {
+   "file": "skills.png",
+   "assetId": ""
+  },
+  "star": {
+   "file": "star.png",
+   "assetId": ""
+  },
+  "stat_coins": {
+   "file": "stat_coins.png",
+   "assetId": ""
+  },
+  "stat_crit": {
+   "file": "stat_crit.png",
+   "assetId": ""
+  },
+  "stat_firerate": {
+   "file": "stat_firerate.png",
+   "assetId": ""
+  },
+  "stat_luck": {
+   "file": "stat_luck.png",
+   "assetId": ""
+  },
+  "stat_paint": {
+   "file": "stat_paint.png",
+   "assetId": ""
+  },
+  "stat_petpower": {
+   "file": "stat_petpower.png",
+   "assetId": ""
+  },
+  "stat_range": {
+   "file": "stat_range.png",
+   "assetId": ""
+  },
+  "stat_speed": {
+   "file": "stat_speed.png",
+   "assetId": ""
+  },
+  "stat_xp": {
+   "file": "stat_xp.png",
+   "assetId": ""
+  }
+ },
+ "hud": {
+  "quests": "quests",
+  "goals": "goals",
+  "pets": "pets",
+  "skills": "skills",
+  "index": "index",
+  "map": "map",
+  "daily": "daily",
+  "shop": "shop",
+  "settings": "settings",
+  "rebirth": "rebirth"
+ },
+ "stat": {
+  "PaintDamage": "stat_paint",
+  "FireRate": "stat_firerate",
+  "Range": "stat_range",
+  "CritChance": "stat_crit",
+  "Luck": "stat_luck",
+  "Coins": "stat_coins",
+  "Speed": "stat_speed",
+  "PetPower": "stat_petpower",
+  "Xp": "stat_xp"
+ },
+ "branch": {
+  "Blaster": "branch_blaster",
+  "Taming": "branch_taming",
+  "Fortune": "branch_fortune",
+  "Companion": "branch_companion"
+ },
+ "node": {
+  "HeavyPaint": "node_heavypaint",
+  "QuickTrigger": "node_quicktrigger",
+  "LongBarrel": "node_longbarrel",
+  "SplatCrit": "node_splatcrit",
+  "ThickPaint": "node_thickpaint",
+  "BigSplat": "node_bigsplat",
+  "Splash": "node_splash",
+  "RapidFire": "node_rapidfire",
+  "Overcharge": "node_overcharge",
+  "FirmGrip": "node_firmgrip",
+  "Lasso": "branch_taming",
+  "StickyPaint": "node_stickypaint",
+  "QuickStudy": "stat_xp",
+  "AlphaHunter": "node_alphahunter",
+  "Tracker": "node_tracker",
+  "Patience": "node_patience",
+  "Scholar": "node_scholar",
+  "MasterTamer": "node_mastertamer",
+  "CoinSense": "node_coinsense",
+  "LuckyStreak": "node_luckystreak",
+  "NightShift": "node_nightshift",
+  "DeepPockets": "node_deeppockets",
+  "LongNap": "node_longnap",
+  "Glint": "node_glint",
+  "TreasureNose": "node_treasurenose",
+  "Fortune": "stat_luck",
+  "GoldenTouch": "node_goldentouch",
+  "PackBond": "node_packbond",
+  "Fetch": "node_fetch",
+  "Trainer": "node_trainer",
+  "Frenzy": "node_frenzy",
+  "Thrifty": "node_thrifty",
+  "Whistle": "node_whistle",
+  "Forgemaster": "node_forgemaster",
+  "PackHunter": "stat_petpower",
+  "AlphaPack": "node_alphapack"
+ },
+ "product": {
+  "DoubleCoins": "shop_doublecoins",
+  "AutoTag": "shop_autotag",
+  "BiggerPen": "shop_biggerpen",
+  "VIP": "shop_vip",
+  "PetSlots": "shop_petslots",
+  "LuckyLure": "shop_luckylure",
+  "LuckBoost30": "shop_luckboost"
+ }
+}
