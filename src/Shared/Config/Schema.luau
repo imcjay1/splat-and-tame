@@ -42,6 +42,7 @@ export type Config = {
 	Onboarding: any?,
 	Rebalance: any?,
 	Movement: any?, -- 14 Dec movement (absent in configs built before it)
+	Sessions: any?, -- pass 9 session retention (absent in configs built before it)
 	Boosts: any?, -- pass 9 retention boosts (absent in configs built before it)
 	Codes: { any }?, -- pass 9 codes (validated with Boosts)
 	Perf: any?, -- pass 9 performance budgets (absent in configs built before it)
@@ -396,6 +397,99 @@ function Schema.validatePass4(c: Config, err: (string, ...any) -> ())
 			end
 		end
 		lastGate = g
+	end
+end
+
+-- Sessions (pass 9): playtime gifts rise in time, the wheel never has an empty slice, events have sane effects.
+local SESSION_PODS = { CurrentIsland = true, Shiny = true, GoldChance = true }
+local function validReward(r: any, where: string, err: (string, ...any) -> ())
+	if type(r) ~= "table" then
+		err("%s: reward missing", where)
+		return
+	end
+	local any = false
+	if r.gateFraction ~= nil then
+		any = true
+		if type(r.gateFraction) ~= "number" or r.gateFraction <= 0 or r.gateFraction > 1 then
+			err("%s: gateFraction 0..1", where)
+		end
+	end
+	for _, k in { "luckMinutes", "points", "spins" } do
+		if r[k] ~= nil then
+			any = true
+			if type(r[k]) ~= "number" or r[k] <= 0 or r[k] ~= math.floor(r[k]) then
+				err("%s: %s must be a whole number > 0", where, k)
+			end
+		end
+	end
+	if r.pod ~= nil then
+		any = true
+		if not SESSION_PODS[r.pod] then
+			err("%s: pod %s unknown", where, tostring(r.pod))
+		end
+	end
+	if not any then
+		err("%s: the reward gives nothing", where)
+	end
+end
+
+function Schema.validateSessions(s: any, products: { any }, err: (string, ...any) -> ())
+	local last, ids = 0, {}
+	if type(s.gifts) ~= "table" or #s.gifts < 6 or #s.gifts > 12 then
+		err("Sessions.gifts: 6 to 12 gifts")
+	end
+	for i, g in s.gifts or {} do
+		if ids[g.id] then
+			err("Sessions.gifts: duplicate %s", tostring(g.id))
+		end
+		ids[g.id] = true
+		if type(g.minute) ~= "number" or g.minute <= last then
+			err("Sessions.gifts[%d]: minutes must rise", i)
+		end
+		last = g.minute or last
+		validReward(g.reward, "Sessions.gifts." .. tostring(g.id), err)
+	end
+	if last > 40 then
+		err("Sessions.gifts: the ladder stops by about 30 minutes (design review 3.2), last at %s", tostring(last))
+	end
+	local spin = s.spin
+	if type(spin) ~= "table" or type(spin.segments) ~= "table" or #spin.segments < 4 then
+		err("Sessions.spin: at least 4 segments")
+	else
+		for _, seg in spin.segments do
+			if type(seg.weight) ~= "number" or seg.weight <= 0 then
+				err("Sessions.spin.%s: weight > 0 (kid-safe: no empty slice)", tostring(seg.id))
+			end
+			validReward(seg.reward, "Sessions.spin." .. tostring(seg.id), err)
+		end
+		-- design review 3.2: the spin is free only; nothing in Products may sell spins
+		for _, p in products do
+			if string.find(string.lower(p.id), "spin", 1, true) then
+				err("Products.%s: spins are never sold (Sessions.spin is free only)", tostring(p.id))
+			end
+		end
+	end
+	local defs = {}
+	for _, d in (s.events and s.events.defs) or {} do
+		defs[d.id] = true
+		if not (d.luck >= 1 and d.luck <= 3 and d.coins >= 1 and d.coins <= 3 and d.minutes >= 1 and d.minutes <= 30) then
+			err("Sessions.events.%s: luck and coins 1..3, minutes 1..30", tostring(d.id))
+		end
+	end
+	for _, g in (s.events and s.events.global) or {} do
+		if not defs[g.id] or g.startMinute < 0 or g.startMinute > 59 or g.everyHours < 1 then
+			err("Sessions.events.global: %s badly scheduled", tostring(g.id))
+		end
+	end
+	local mini = s.events and s.events.mini
+	if type(mini) ~= "table" or mini.minGapMinutes <= 0 or mini.maxGapMinutes < mini.minGapMinutes then
+		err("Sessions.events.mini: gaps")
+	else
+		for _, id in mini.ids do
+			if not defs[id] then
+				err("Sessions.events.mini: unknown %s", tostring(id))
+			end
+		end
 	end
 end
 
@@ -1561,6 +1655,11 @@ function Schema.validate(c: Config): { string }
 	-- Pass 4 (absent in configs built before it)
 	if c.Combat ~= nil or c.Rebalance ~= nil or c.StatTree ~= nil then
 		Schema.validatePass4(c, err)
+	end
+
+	-- Sessions (pass 9, absent in configs built before it)
+	if c.Sessions ~= nil then
+		Schema.validateSessions(c.Sessions, c.Products, err)
 	end
 
 	-- Pass 9 game feel: Combat.combo and the feel numbers (absent in configs built before it)

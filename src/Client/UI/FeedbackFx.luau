@@ -124,11 +124,25 @@ local function islandColours(stageId: string): { number }
 	return out
 end
 
+-- Pass 9: the world gate sequence (Fx/FxGate: shatter, lit path, confetti) owns the visuals when it runs; this
+-- keeps only the sounds then. Required lazily, so UI never loads the FX layer at start.
+local function fxGateRunning(): boolean
+	local client = script.Parent.Parent
+	local fx = client:FindFirstChild("Fx")
+	local mod = fx and fx:FindFirstChild("FxGate")
+	if not mod or not mod:IsA("ModuleScript") then
+		return false
+	end
+	local ok, m = pcall(require, mod)
+	return ok and type(m) == "table" and type(m.isRunning) == "function" and m.isRunning() == true
+end
+
 -- Called from World's barrier hook: the barrier part is about to swell and fade over `secs`.
 function FeedbackFx.barrierOpening(barrier: Part, stageId: string, secs: number)
+	-- the gate sounds stay here (the audio agent's hook); FxGate's GateFxBeat events mark the visual beats
 	Audio.play("gateFanfare", 0.9)
 	Audio.play("splatPop", 0.8)
-	if lowEffects() then
+	if lowEffects() or fxGateRunning() then
 		return
 	end
 	local cf = barrier.CFrame

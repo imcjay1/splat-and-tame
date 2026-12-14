@@ -89,6 +89,15 @@ Analytics.Custom = {
 	PenFull = { value = "minutesPlayed", fields = { "capacity" }, clientReported = false },
 	StageUnlocked = { value = "stageOrder", fields = { "stageId", "minutesPlayed" }, clientReported = false,
 		notes = "Every stage unlock. minutesPlayed = stats.playSeconds / 60, rounded to 0.1, compared with Stage.reachMinutes to re-tune pacing." },
+	-- pass 9 session retention (Retention)
+	GiftClaimed = { value = "sessionMinutes", fields = { "giftId", "rewardKind" }, clientReported = false,
+		notes = "A playtime gift paid itself when it came due (one per gift). value = minutes into the session." },
+	SpinUsed = { value = "spinsTotal", fields = { "kind", "segmentId" }, clientReported = false,
+		notes = "One wheel spin. kind: Free | Extra. value = the player's lifetime spins." },
+	ServerEventSeen = { value = "minutesLeft", fields = { "eventId", "source" }, clientReported = false,
+		notes = "A player was in the server when an event started (source: Global | Mini), or joined during one." },
+	SessionIntroShown = { value = "one", fields = { "feature" }, clientReported = true,
+		notes = "The first-time intro of a pass 9 feature (Gifts | Spin | Events) was shown." },
 	ComboReached = { value = "combo", fields = { "rarity", "source" }, clientReported = false,
 		notes = "Pass 9. A tame combo first reaching one of Config.Combat.combo.analyticsSteps (3, 5, 10, 25, 50) within one combo; rarity and source of the tame that reached it." },
 	-- pass 9 retention boosts (docs/retention9.md R2, R4, R6, R8)
