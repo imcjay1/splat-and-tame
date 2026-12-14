@@ -36,6 +36,8 @@ local Config = {
 	-- pass 9 retention boosts: friends together, group perk, favourite prompt, welcome-back boost, codes
 	Boosts = require(script.Boosts),
 	Codes = require(script.Codes),
+	-- pass 9 performance budgets (docs/perf9.md): patch batching, creature update rate by distance
+	Perf = require(script.Perf),
 }
 
 -- Lookups by id (built once)

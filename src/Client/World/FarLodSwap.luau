@@ -63,12 +63,32 @@ local function pathFrom(isl: Instance, d: Instance): { string }
 	return if x == isl then names else {}
 end
 
-local function setDetail(isl: Instance, modifier: number)
-	for _, d in isl:GetDescendants() do
-		if d:IsA("BasePart") and FarLodLogic.hidesDetail(pathFrom(isl, d)) then
-			d.LocalTransparencyModifier = modifier
+-- Walks only the detail subtrees (FarLodLogic.subtreeRule): Shell.Rim and Shell.Underside, the Persistent outside
+-- that stays drawn, are never visited, and no per-part name path is built, so the swap does not hitch.
+local function setSubtree(inst: Instance, names: { string }, modifier: number)
+	local rule = FarLodLogic.subtreeRule(names)
+	if rule == "keep" then
+		return
+	elseif rule == "hide" then
+		if inst:IsA("BasePart") then
+			inst.LocalTransparencyModifier = modifier
 		end
+		for _, d in inst:GetDescendants() do
+			if d:IsA("BasePart") then
+				d.LocalTransparencyModifier = modifier
+			end
+		end
+		return
 	end
+	for _, child in inst:GetChildren() do
+		local sub = table.clone(names)
+		table.insert(sub, child.Name)
+		setSubtree(child, sub, modifier)
+	end
+end
+
+local function setDetail(isl: Instance, modifier: number)
+	setSubtree(isl, {}, modifier)
 end
 
 local function hideDetail(st: State, isl: Instance)

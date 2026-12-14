@@ -65,6 +65,27 @@ function FarLodLogic.hidesDetail(names: { string }): boolean
 	return true
 end
 
+-- The same rule for a whole subtree, so a swap walks only the detail (pass 9 perf: the old walk built the name path
+-- of every descendant of the island, tens of thousands of instances, in one frame). names: the path from the island
+-- Model down to an instance. "hide": every part at or under it is detail; "keep": none is; "split": decide per child.
+function FarLodLogic.subtreeRule(names: { string }): string
+	local top = names[1]
+	if top == nil then
+		return "split"
+	end
+	if not FarLodLogic.DETAIL[top] then
+		return "keep"
+	end
+	local keep = FarLodLogic.KEEP[top]
+	if keep then
+		if names[2] == nil then
+			return "split"
+		end
+		return if keep[names[2]] then "keep" else "hide"
+	end
+	return "hide"
+end
+
 -- What to draw for one island. farShown: the far mesh is shown (FarLodLogic.nextShown). landmarkStreamed: the
 -- island's Landmark Model has parts on this client. Exactly one of each pair draws: far mesh or detail, and
 -- LandmarkFar or Landmark (World.IslandParts.LandmarkFar: hidden while the Landmark is streamed in).
