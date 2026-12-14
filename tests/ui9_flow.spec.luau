@@ -115,6 +115,97 @@ t.test("a first ten minutes replay shows at most 4 cards, none before the first 
 	t.eq(table.concat(waited, ","), "boosts:favourite,onboard_ready", "the favourite prompt and the end banner wait for minute ten")
 end)
 
+-- The same replay built from the retuned pacing (econ pass 9: gates 2 to 5 inside the first ten minutes): every gate
+-- moment at its Stage.reachMinutes, every feature those gates and levels open (as a card when it lands outside a gate's
+-- window, the worst case), a level-up every 90 s, a stamp every stage, the four onboarding cards at their target minutes,
+-- and the favourite prompt after the first gate. The 4-card cap must hold, and nothing modal before the first tame.
+t.test("R1 with the retuned gate times: still at most 4 cards in the first ten minutes", function()
+	local Stages = require("../src/Shared/Config/Stages")
+	local Unlocks = require("../src/Shared/Config/Unlocks")
+	local events: { { at: number, id: string, toast: boolean } } = {}
+	local function add(at: number, id: string, toast: boolean)
+		table.insert(events, { at = at, id = id, toast = toast })
+	end
+	local window = FS.config.windowSeconds
+	for _, st in Stages do
+		local at = st.reachMinutes * 60
+		if at > 0 and at < window then
+			add(at, "gate:" .. st.id, false)
+			for _, f in Unlocks do
+				if f.lock == "Stage" and f.stage == st.order then
+					add(at + 30, "unlock_" .. f.id, true) -- worst case: outside the gate's collection window
+				end
+			end
+			add(at + 45, "stamp:" .. st.id, true)
+		end
+	end
+	for _, f in Unlocks do
+		if f.lock == "Level" and f.level then
+			add(60 + f.level * 90, "unlock_" .. f.id, true)
+		end
+	end
+	for lvl = 2, 7 do
+		add(lvl * 90, "levelUp", true)
+	end
+	for _, s in Onboarding.steps do
+		if s.popup then
+			add(s.targetMinute * 60, "onboard_" .. s.id, false)
+		end
+	end
+	add(Stages[2].reachMinutes * 60 + 20, "boosts:favourite", false)
+	add(570, "onboard_ready", false)
+	table.sort(events, function(x, y)
+		return x.at < y.at
+	end)
+	local firstTame = 18
+	local st = FS.new(true, 0)
+	local cards, beforeTame, held = 0, 0, {}
+	local pending: { { at: number, id: string, toast: boolean } } = {}
+	local function try(e: any, now: number): boolean
+		local class = FS.classify(e.id)
+		local v = FS.decide(st, class, now, e.toast)
+		if v == "show" then
+			if class ~= "exempt" then
+				FS.shown(st, now)
+				cards += 1
+				if now < firstTame then
+					beforeTame += 1
+				end
+			end
+			return true
+		elseif v == "downgrade" then
+			return true
+		end
+		return false
+	end
+	-- a second-by-second run: waiting items are asked again, as FirstSession does
+	local i = 1
+	for now = 0, window - 1 do
+		if now >= firstTame then
+			st.tamed = true
+		end
+		while events[i] and events[i].at <= now do
+			table.insert(pending, events[i])
+			i += 1
+		end
+		local keep = {}
+		for _, e in pending do
+			if not try(e, now) then
+				table.insert(keep, e)
+			end
+		end
+		pending = keep
+	end
+	for _, e in pending do
+		table.insert(held, e.id)
+	end
+	t.eq(beforeTame, 0, "nothing modal before the first tame")
+	t.ok(cards <= FS.config.maxCards, "cards in the first ten minutes: " .. cards)
+	t.eq(cards, 4, "the four onboarding cards still show")
+	t.ok(#events >= 20, "the replay raised " .. #events .. " pop-ups")
+	t.eq(table.concat(held, ","), "boosts:favourite,onboard_ready", "only these wait for minute ten")
+end)
+
 t.test("the budget is wired: Present asks it, every optional card has its toast form", function()
 	local present = fs.readFile("src/Client/UI/Present.luau")
 	t.ok(string.find(present, "function Present.setBudget", 1, true) ~= nil and string.find(present, "pcall(budget :: any, item, push)", 1, true) ~= nil)
