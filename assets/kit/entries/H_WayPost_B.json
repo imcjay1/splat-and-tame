@@ -1,0 +1,184 @@
+{
+  "name": "H_WayPost_B",
+  "kitId": "H_WayPost_B",
+  "def": "tools/voxel/defs/hub/H_WayPost.py",
+  "variant": "B",
+  "group": "hub",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 344,
+  "tags": [
+    "hub",
+    "sign",
+    "decor"
+  ],
+  "solid": false,
+  "island": "hub",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    26,
+    23,
+    4
+  ],
+  "span": 26,
+  "footprintStuds": [
+    13.0,
+    11.5,
+    2.0
+  ],
+  "meshSizeStuds": [
+    7.5,
+    11.5,
+    2.0
+  ],
+  "pivotOffset": [
+    -2.25,
+    -5.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 108,
+  "budget": 400,
+  "overBudget": false,
+  "voxelCount": 248,
+  "roles": [
+    "accent2",
+    "cloth2",
+    "stone",
+    "stone.light",
+    "trim",
+    "wood",
+    "wood.dark",
+    "wood.shade"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_WayPost_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 108,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        7.5,
+        11.5,
+        2.0
+      ],
+      "centre": [
+        2.25,
+        5.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "s": [
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        10.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        6.5,
+        0.0
+      ],
+      "s": [
+        5.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        3.0,
+        8.5,
+        0.0
+      ],
+      "s": [
+        5.0,
+        1.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "cc40647cc8d11203",
+  "glbHash": "2dd681974e7425e7",
+  "textureHash": {
+    "hub": "0a2afc547701a57a"
+  },
+  "spec": {},
+  "sockets": {
+    "boardUpper": {
+      "sizeStuds": [
+        5.5,
+        1.5
+      ],
+      "centreStuds": [
+        2.75,
+        8.75,
+        0
+      ],
+      "depthStuds": 1.0,
+      "note": "points +X"
+    },
+    "boardLower": {
+      "sizeStuds": [
+        5.5,
+        1.5
+      ],
+      "centreStuds": [
+        -2.75,
+        6.25,
+        0
+      ],
+      "depthStuds": 1.0,
+      "note": "A: points -X; B: centre x +2.75, points +X"
+    }
+  },
+  "files": {
+    "glb": "assets/kit/meshes/H_WayPost_B.glb",
+    "texture:hub": "assets/kit/textures/H_WayPost_B__hub.png",
+    "preview:hub": "assets/kit/previews/H_WayPost_B__hub.png"
+  },
+  "timings": {
+    "build": 0.29,
+    "mesh": 0.078,
+    "bake": 0.072,
+    "render": 1.223
+  }
+}

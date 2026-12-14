@@ -1,0 +1,227 @@
+{
+  "name": "H_Lantern_A",
+  "kitId": "H_Lantern_A",
+  "def": "tools/voxel/defs/hub/H_Lantern.py",
+  "variant": "A",
+  "group": "hub",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 148,
+  "tags": [
+    "hub",
+    "decor",
+    "light"
+  ],
+  "solid": false,
+  "island": "hub",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    6,
+    20,
+    6
+  ],
+  "span": 20,
+  "footprintStuds": [
+    3.0,
+    10.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    10.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 92,
+  "budget": 260,
+  "overBudget": false,
+  "voxelCount": 236,
+  "roles": [
+    "accent2",
+    "cloth2",
+    "cloth2.light",
+    "stone",
+    "stone.light",
+    "wood.dark"
+  ],
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_Lantern_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 92,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.0,
+        10.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "s": [
+        3.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        5.5,
+        0.0
+      ],
+      "s": [
+        1.0,
+        9.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        8.0,
+        1.0
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        8.0,
+        0.0
+      ],
+      "s": [
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        8.5,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -1.0,
+        8.5,
+        1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        8.5,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        8.5,
+        1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "c48deaed1efe2d67",
+  "glbHash": "7da69cb9a7986521",
+  "textureHash": {
+    "hub": "ef5d8909bd085e4a"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/H_Lantern_A.glb",
+    "texture:hub": "assets/kit/textures/H_Lantern_A__hub.png",
+    "preview:hub": "assets/kit/previews/H_Lantern_A__hub.png"
+  },
+  "timings": {
+    "build": 0.089,
+    "mesh": 0.018,
+    "bake": 0.018,
+    "render": 0.355
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "name": "H_Pond_A",
+  "kitId": "H_Pond_A",
+  "def": "tools/voxel/defs/hub/H_Pond.py",
+  "variant": "A",
+  "group": "hub",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 932,
+  "tags": [
+    "hub",
+    "decor",
+    "water"
+  ],
+  "solid": false,
+  "island": "hub",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    4,
+    24
+  ],
+  "span": 24,
+  "footprintStuds": [
+    12.0,
+    2.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    2.0,
+    12.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 694,
+  "budget": 720,
+  "overBudget": false,
+  "voxelCount": 534,
+  "roles": [
+    "bark",
+    "flower_a",
+    "grass",
+    "leaf",
+    "leaf.dark",
+    "stone",
+    "stone.light",
+    "water"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_Pond_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 596,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        12.0,
+        2.0,
+        12.0
+      ],
+      "centre": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "H_Pond_A_Water",
+      "material": "Glass",
+      "textured": false,
+      "tris": 98,
+      "transparency": 0.35,
+      "role": "water",
+      "size": [
+        10.0,
+        0.5,
+        10.0
+      ],
+      "centre": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "colour": {
+        "hub": "#5FBDEB"
+      }
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        -0.5,
+        0.5,
+        -1.5
+      ],
+      "s": [
+        11.0,
+        1.0,
+        3.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        0.5,
+        1.5
+      ],
+      "s": [
+        11.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        -0.5,
+        0.5,
+        -3.5
+      ],
+      "s": [
+        9.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "s": [
+        11.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        3.0
+      ],
+      "s": [
+        10.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        4.5
+      ],
+      "s": [
+        8.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.0,
+        0.5,
+        -4.5
+      ],
+      "s": [
+        6.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        0.5,
+        0.5,
+        -5.5
+      ],
+      "s": [
+        3.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        1.0,
+        0.5,
+        5.5
+      ],
+      "s": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "c": [
+        5.5,
+        0.5,
+        -1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        2.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "09ee584c5a0c39f1",
+  "glbHash": "c4326d5a17b3cf94",
+  "textureHash": {
+    "hub": "5c1a3105a6db6fd4"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/H_Pond_A.glb",
+    "texture:hub": "assets/kit/textures/H_Pond_A__hub.png",
+    "preview:hub": "assets/kit/previews/H_Pond_A__hub.png"
+  },
+  "timings": {
+    "build": 0.04,
+    "mesh": 0.008,
+    "bake": 0.035,
+    "render": 0.374
+  }
+}
