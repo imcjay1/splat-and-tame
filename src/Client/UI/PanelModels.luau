@@ -545,6 +545,14 @@ function PanelModels.indexTabs(groups: { IndexGroup }, raresLabel: string): { In
 end
 
 -- 104 x 124 cells (phone 92 x 112); icon 84 (phone 74); name strip 24.
+-- The Index grid across a body `w` wide (QA ui7 round 3, m7: centred fixed cells left the grid about 45 px in from
+-- the tab row). Cells start at the left edge, level with the tabs, and widen to share the whole row.
+function PanelModels.indexGrid(w: number, form: string): { cols: number, cellW: number, pad: number }
+	local m = PanelModels.indexCell(form)
+	local cols = math.max(1, math.floor((w + m.pad) / (m.w + m.pad)))
+	return { cols = cols, cellW = math.floor((w - (cols - 1) * m.pad) / cols), pad = m.pad }
+end
+
 function PanelModels.indexCell(form: string): { w: number, h: number, icon: number, strip: number, pad: number }
 	if form == "phone" then
 		return { w = 92, h = 112, icon = 74, strip = 24, pad = 10 }

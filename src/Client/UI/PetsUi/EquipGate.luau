@@ -18,7 +18,9 @@ function EquipGate.verdict(open: number, used: number, equipped: boolean, nextSt
 		return { enabled = false, reason = text, kind = "noSlots" }
 	end
 	if used >= open then
-		return { enabled = false, reason = (string.gsub(copy.slotsFull, "{n}", tostring(open))), kind = "full" }
+		-- one slot reads as one slot (QA ui7c m5: "All 1 pet slots")
+		local text = if open == 1 and copy.slotsFullOne then copy.slotsFullOne else (string.gsub(copy.slotsFull, "{n}", tostring(open)))
+		return { enabled = false, reason = text, kind = "full" }
 	end
 	return { enabled = true }
 end

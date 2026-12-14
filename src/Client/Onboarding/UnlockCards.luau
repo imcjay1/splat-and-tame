@@ -60,6 +60,23 @@ function UnlockCards.shownByGate(featureId: string): boolean
 	return false
 end
 
+-- One announcement per unlock (QA ui7c M4): every feature a card, a gate beat or an onboarding intro card has
+-- announced this session. Locks asks before its own "<feature> unlocked" toast.
+local announcedSet: { [string]: boolean } = {}
+function UnlockCards.markAnnounced(featureId: string)
+	announcedSet[featureId] = true
+end
+
+function UnlockCards.announced(featureId: string): boolean
+	return announcedSet[featureId] == true or UnlockCards.shownByGate(featureId)
+end
+
+-- The feature's player-facing name (its card or beat title), for anyone that announces it.
+function UnlockCards.nameOf(featureId: string): string?
+	local c = Model.beatCopy(Copy, featureId)
+	return if c then c.title else nil
+end
+
 local function gateBusy(): boolean
 	local cur = Present.current()
 	return cur ~= nil and string.sub(cur, 1, 5) == "gate:"

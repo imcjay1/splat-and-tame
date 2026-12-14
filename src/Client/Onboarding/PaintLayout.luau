@@ -146,6 +146,31 @@ function PaintLayout.callout(view: View, target: Rect, w: number, h: number, kee
 		{ rect = { x = math.clamp(cx - w / 2, L.gap, view.w - L.gap - w), y = target.y + target.h + L.tail + L.gap, w = w, h = h }, tail = "up" },
 		{ rect = { x = math.clamp(cx - w / 2, L.gap, view.w - L.gap - w), y = target.y - L.tail - L.gap - h, w = w, h = h }, tail = "down" },
 	}
+	-- then the same four sides of the whole cluster of HUD rects round the target (the rail's 2 x 3 tiles): beside the
+	-- button there may be another tile (QA ui7c B1, the bubble lay on Index and took its taps), beside the cluster not
+	local cl: Rect = { x = target.x, y = target.y, w = target.w, h = target.h }
+	local near = 16
+	local grew = true
+	local guard = 0
+	while grew and guard < 64 do
+		grew = false
+		guard += 1
+		for _, a in avoid or {} do
+			local inside = a.x >= cl.x and a.y >= cl.y and a.x + a.w <= cl.x + cl.w and a.y + a.h <= cl.y + cl.h
+			if not inside and a.x < cl.x + cl.w + near and cl.x - near < a.x + a.w and a.y < cl.y + cl.h + near and cl.y - near < a.y + a.h then
+				local x0, y0 = math.min(cl.x, a.x), math.min(cl.y, a.y)
+				local x1, y1 = math.max(cl.x + cl.w, a.x + a.w), math.max(cl.y + cl.h, a.y + a.h)
+				cl = { x = x0, y = y0, w = x1 - x0, h = y1 - y0 }
+				grew = true
+			end
+		end
+	end
+	if cl.w > target.w or cl.h > target.h then
+		table.insert(options, { rect = { x = cl.x + cl.w + L.tail + L.gap, y = top, w = w, h = h }, tail = "left" })
+		table.insert(options, { rect = { x = math.clamp(cx - w / 2, L.gap, view.w - L.gap - w), y = cl.y + cl.h + L.tail + L.gap, w = w, h = h }, tail = "up" })
+		table.insert(options, { rect = { x = cl.x - L.tail - L.gap - w, y = top, w = w, h = h }, tail = "right" })
+		table.insert(options, { rect = { x = math.clamp(cx - w / 2, L.gap, view.w - L.gap - w), y = cl.y - L.tail - L.gap - h, w = w, h = h }, tail = "down" })
+	end
 	-- the first option that fits; when none does, the one covering the least of the HUD and the keep-outs
 	local function cost(r: Rect): number
 		local c = 0
@@ -266,6 +291,15 @@ PaintLayout.featureLooks = {
 } :: { [string]: { accent: string, icon: string, hud: string? } }
 for id, look in PaintLayout.unlockCards do
 	PaintLayout.featureLooks[id] = look
+end
+
+-- Where a gate's prompt hangs, as a y offset from the barrier's centre: about 4 studs above its base (never above
+-- its centre on a short barrier). At the gate the player's eye is about 5 studs up, so the card sits a little below
+-- the middle of the screen instead of at its top edge (QA ui7c B2).
+PaintLayout.PROMPT_HEIGHT = 4
+function PaintLayout.promptLift(barrierHeight: number): number
+	local h = math.max(barrierHeight, 0)
+	return math.min(PaintLayout.PROMPT_HEIGHT, h / 2) - h / 2
 end
 
 -- Text colour on a ramp face: "ink" (no stroke) or "white" (with the ink stroke Theme7.strokeFor gives).

@@ -270,20 +270,26 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 	Kit.action(face, api, if card.equipped then PetsCopy.detail.unequip else PetsCopy.detail.equip, true, function()
 		if not gate.enabled then
 			api.audio.play("denied", 0.5)
-			-- inside the panel, never a toast over it (QA ui7b N8): Panels.notice from the kit, a toast only without it
+			-- said right above the Equip button, inside the card: never a toast over the panel (QA ui7b N8) and never a
+			-- notice over the Level up / Release row (QA ui7c m5)
 			local reason = gate.reason or PetsCopy.codes.NoSlot
-			local shown = false
-			local panelsMod = script.Parent.Parent:FindFirstChild("Panels")
-			if panelsMod then
-				local ok, Panels = pcall(require, panelsMod)
-				if ok and type(Panels) == "table" and type((Panels :: any).notice) == "function" then
-					local okN, res = pcall((Panels :: any).notice, reason, "info")
-					shown = okN and res == true
+			local old = face:FindFirstChild("EquipReason")
+			if old then
+				old:Destroy()
+			end
+			local line = Ui.text({
+				Name = "EquipReason", text = reason, type = "label", ink = "soft", fit = true, minSize = 11,
+				AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromOffset(L.equip.x, L.equip.y - 4),
+				Size = UDim2.fromOffset(L.equip.w, 22), ZIndex = 9,
+			}, face)
+			Motion.pop(line, { peak = 1.08 })
+			task.delay(3, function()
+				if line.Parent then
+					Motion.tween(line, 0.25, "exit", { TextTransparency = 1 }):onDone(function()
+						line:Destroy()
+					end)
 				end
-			end
-			if not shown then
-				api.toasts.showText("PetEquip", reason, "info", 2.5)
-			end
+			end)
 			return
 		end
 		local res = PetsNet.equip(api, card.uid, not card.equipped)

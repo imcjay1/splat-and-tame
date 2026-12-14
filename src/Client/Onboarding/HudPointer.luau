@@ -20,6 +20,26 @@ local ARROW = 46
 type View = { ring: Frame, ping: Frame, pingStroke: UIStroke, arrowHolder: Frame, bob: Frame, side: string?, loops: { any } }
 
 local view: View? = nil
+-- While a centre moment owns the screen (a gate card, a level-up, a reveal) the HUD hides, and so does the pointer
+-- (QA ui7c M3); it comes back with the HUD.
+local centreBusy = false
+do
+	local mod = UI:FindFirstChild("Present")
+	if mod and mod:IsA("ModuleScript") then
+		local ok, Present = pcall(require, mod)
+		if ok and type(Present) == "table" then
+			if type((Present :: any).isBusy) == "function" then
+				local okB, b = pcall((Present :: any).isBusy)
+				centreBusy = okB and b == true
+			end
+			if type((Present :: any).onBusyChanged) == "function" then
+				(Present :: any).onBusyChanged(function(busy: boolean)
+					centreBusy = busy
+				end)
+			end
+		end
+	end
+end
 local getRect: (() -> Targets.Rect?)? = nil
 local token = 0
 
@@ -103,7 +123,7 @@ function HudPointer.show(rectFn: () -> Targets.Rect?)
 	local shown = false
 	task.spawn(function()
 		while token == my do
-			local r = getRect and getRect() or nil
+			local r = if centreBusy then nil elseif getRect then getRect() else nil
 			if r then
 				place(v, r)
 				if not shown then

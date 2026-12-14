@@ -363,6 +363,10 @@ Net.onEvent("Notify", function(key: string, params: any)
 		return
 	end
 	if action.kind == "toast" then
+		-- QA ui7c M4: a gate card that just opened already showed its pet slot tile; no second announcement
+		if (action.key == "PetSlotGained" or action.key == "PetSlotGainedOne") and StageBanner.anyRecentGate(12) then
+			return
+		end
 		Toasts.show(action.key :: string, action.params)
 	elseif action.kind == "panel" then
 		-- through the popup queue: it waits for a cinematic or an open panel instead of landing on top of it
@@ -476,9 +480,19 @@ local OWN_COINS: { [string]: boolean } = { shop = true, eggs = true }
 
 -- Where the HUD's coin plate goes while panel `cur` is open: phones, into the header slab; PC and tablet, its own
 -- place but lifted above the panel scrim so it stays at full brightness (QA ui7b N16); nil for a panel with its own.
+-- Whether the HUD's coin plate is off screen while panel `cur` is open: a panel with its own coin plate (every form,
+-- QA ui7c M7: the PC Shop still showed two), or on a phone one whose header carries another plate (Skills, QA N10).
+local function plateHiddenFor(cur: string?): boolean
+	if cur == nil then
+		return false
+	end
+	local info = currentInfo
+	return OWN_COINS[cur] == true or (info ~= nil and info.form == "phone" and not Panels.wantsCoinPlate())
+end
+
 local function panelPlateSpot(cur: string?): { x: number, y: number, scale: number }?
 	local info = currentInfo
-	if not info or (cur and OWN_COINS[cur]) then
+	if not info or plateHiddenFor(cur) then
 		return nil
 	end
 	if info.form == "phone" then
@@ -499,17 +513,14 @@ task.spawn(function()
 			Toasts.setPanelOpen(open)
 			Hud.setCoinsOnly("panel", open) -- QA ui7 B6: behind a panel only the coin plate stays
 			Hud.setPlateSpot(if open then panelPlateSpot(cur) else nil) -- phones: the plate rides in the panel header
-			Hud.setPlateHidden(open and cur ~= nil and OWN_COINS[cur] == true) -- after the move: it fades, never cancelled
 		end
-		-- per panel (QA N10): Skills puts the skill point plate in its header, so on a phone the coin plate, which
-		-- would sit on top of it, is taken away for as long as that panel is open
-		local info = currentInfo
-		Hud.setPlateHidden(open and info ~= nil and info.form == "phone" and not Panels.wantsCoinPlate())
 		-- one panel replaced by another (a popup-sized one has a different header): re-seat the plate
 		if open and cur ~= platePanel then
 			Hud.setPlateSpot(panelPlateSpot(cur))
-			Hud.setPlateHidden(cur ~= nil and OWN_COINS[cur] == true)
 		end
+		-- one rule, every tick (an earlier second call un-hid the plate on PC a quarter second after it hid): after
+		-- the move, so its fade is never cancelled
+		Hud.setPlateHidden(open and plateHiddenFor(cur))
 		platePanel = cur
 		if not open then
 			while #deferred > 0 do

@@ -77,6 +77,15 @@ local function ensure(): Bubble
 	return b :: Bubble
 end
 
+-- Ink text never has a stroke (brand 2.3): strip any outline left on the line.
+local function clearStrokes(label: TextLabel)
+	for _, c in label:GetChildren() do
+		if c:IsA("UIStroke") then
+			c:Destroy()
+		end
+	end
+end
+
 local function setIcon(b: Bubble, key: string)
 	if b.icon then
 		b.icon:Destroy()
@@ -239,6 +248,8 @@ function Coach.set(text: string?, icon: string?)
 		return
 	end
 	b.label.Text = text
+	b.label.TextColor3 = Paint.rgb(C.ink)
+	clearStrokes(b.label)
 	setIcon(b, currentIcon)
 	show(b)
 	follow()
@@ -294,7 +305,9 @@ function Coach.done()
 	Motion.cancelAll(b.holder)
 	b.label.Text = Copy.stepDone
 	b.label.TextColor3 = Paint.rgb(C.white)
-	local st = Paint.make("UIStroke", { Thickness = T.strokeFor(Paint.size("bodyL")), Color = Paint.rgb(C.ink), ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual, Name = "DoneStroke" }, b.label)
+	-- white "Nice!" on green carries the ink stroke; ONE stroke, reused, and always removed when the line goes back to
+	-- ink (QA ui7c B1: a second done during the flash left the stroke on the ink line, which read as a solid blob)
+	local st = b.label:FindFirstChild("DoneStroke") or Paint.make("UIStroke", { Thickness = T.strokeFor(Paint.size("bodyL")), Color = Paint.rgb(C.ink), ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual, Name = "DoneStroke" }, b.label)
 	Paint.recolour(b.block, "green")
 	setIcon(b, "check")
 	b.holder.Visible = true
@@ -308,7 +321,8 @@ function Coach.done()
 		if busy > 0 then
 			return
 		end
-		st:Destroy()
+		local _ = st
+		clearStrokes(b.label)
 		b.label.TextColor3 = Paint.rgb(C.ink)
 		Paint.recolour(b.block, "card")
 		local nextText = current

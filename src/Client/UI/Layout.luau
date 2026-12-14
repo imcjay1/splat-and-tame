@@ -177,7 +177,7 @@ end
 
 -- The quest chip's reserved height under the goal card (12 Dec). Phones keep a one-line pill (the list opens as a
 -- popover when tapped); tablets and desktop have room for the header and the three quests below it.
-Layout.QUEST_ROW_H = 28
+Layout.QUEST_ROW_H = 36 -- QA ui7c M1: room for a row's text on two lines ("Tame 5 creatures on Puffmeadow")
 Layout.QUEST_HEADER_H = 36
 Layout.QUEST_PHONE_H = 40
 function Layout.questHeight(info: Info): number
@@ -241,6 +241,10 @@ end
 -- the utility fan (Daily, Goals, Rebirth, Settings, Players) under the stage pill, one at a time; toasts and tips
 -- take the objective's row. Nothing standing goes in the thumbstick zone (bottom-left 40 % of the height), the jump
 -- and fire zone (bottom 45 %, right 30 %) or the centre box (x 25 to 75 %, y 22 to 85 %; the XP bar may).
+-- The 3D coin overlaps the coin plate's left end: it is 1.25 x the plate's height, centred 0.25 of its size in from
+-- the edge, so it reaches this share of the plate's height past the plate (Hud.applyLayout draws it so).
+Layout.COIN_OVERHANG = 0.375
+
 Layout.COMPACT = {
 	touch = 44, gap = 4, -- tiles and their gaps
 	coinW = 132, coinH = 30,
@@ -287,7 +291,7 @@ function Layout.hudCompact(info: Info, buttonCount: number, opts: { quest: boole
 	-- and the plate, and folds towards it
 	local gw = math.min(W * K.objFrac, p(K.objMax))
 	local goal: Rect, goalTab: Rect, toasts: Rect
-	local underY = coins.y + coins.h + p(3)
+	local underY = coins.y + coins.h * 1.125 + p(3) -- the coin hangs a little below the plate too
 	local railR = side.x + side.w + 8
 	if underY + T <= zones.centre.y then
 		local gx = math.max((W - gw) / 2, railR)
@@ -297,7 +301,8 @@ function Layout.hudCompact(info: Info, buttonCount: number, opts: { quest: boole
 		local tw = math.min(p(K.toastW), W * K.toastFrac)
 		toasts = { x = (W - tw) / 2, y = goal.y, w = tw, h = T }
 	else
-		local right = coins.x - p(6)
+		-- QA ui7c M6: the open pill ran 17 pt under the coin plate's coin; it ends short of the coin now
+		local right = coins.x - coins.h * Layout.COIN_OVERHANG - p(4)
 		gw = math.max(T, math.min(gw, right - railR))
 		goal = { x = right - gw, y = m.top, w = gw, h = T }
 		goalTab = { x = right - T, y = goal.y, w = T, h = T }

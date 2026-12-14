@@ -410,6 +410,51 @@ t.test("detail card values: 0% before the first rank, the next rank, and the val
 	t.eq(M.valueText("percent", tip.nodeMax), "+15%")
 end)
 
+t.test("detail card stat names show whole on phone, tablet and PC: one line, or two broken between words", function()
+	local cfg = M.statRow7Config
+	-- QA round 3: on the phone card "Paint damage" was clipped to "Paint"
+	for _, s in { { 844, 390, true }, { 1180, 820, true }, { 1280, 720, false } } do
+		local w, h, form = shell7(s[1], s[2], s[3])
+		local scr = M.screen7(T7, w, h, form, 4)
+		local colW = scr.detail.w - 2 * T7.pick(T7.component.card.padding, form)
+		local nowSize, nextSize = T7.type("label", form), T7.type("bodyL", form)
+		for _, n in Tree.nodes do
+			local sc = Copy.stats[n.stat]
+			local where = s[1] .. " x " .. s[2] .. " " .. n.id .. " (" .. sc.label .. ")"
+			-- the widest pair of values this node ever shows: the rank before last to the last
+			local from = M.nowText(sc.kind, n.perRank * math.max(0, n.maxRank - 1), "On", "Off")
+			local to = M.valueText(sc.kind, n.perRank * n.maxRank, "On", "Off")
+			local row = M.statRow7(sc.label, from, to, colW, nowSize, nextSize)
+			local valuesW = row.valuesW
+			t.ok(row.nowSize >= 12 and row.nextSize >= 14 and row.nextSize >= row.nowSize, where .. ": values stay readable")
+			t.ok(valuesW <= colW * 0.6 + 1 and valuesW >= #to * row.nextSize * 0.5, where .. ": values width " .. valuesW)
+			local boxW = colW - valuesW - 4
+			local fit = row.label
+			t.ok(fit.fits, where .. ": fits " .. boxW .. " px")
+			t.ok(fit.size >= cfg.minSize and fit.size <= nowSize, where .. ": size " .. fit.size)
+			t.ok(#fit.lines >= 1 and #fit.lines <= 2, where)
+			t.eq(table.concat(fit.lines, " "), sc.label, where .. ": every word kept, in order")
+			for _, line in fit.lines do
+				t.ok(#line * fit.size * cfg.glyph <= boxW, where .. ": line '" .. line .. "' inside the box")
+			end
+			t.ok(fit.height >= #fit.lines * fit.size * cfg.line - 1, where .. ": row is tall enough for its lines")
+			-- a phone card (213 px inside) still holds the tile, two lines of description, the row, the chip and the button
+			if form == "phone" then
+				local statH = math.max(24, fit.height + 2)
+				local tile = math.max(36, 44 - (statH - 24))
+				local used = 10 + tile + 4 + 24 + 2 + 4 + statH + 6 + 28 + 6 + 48 + 10
+				t.ok(used <= scr.detail.h - T7.component.card.edge, where .. ": card content " .. used .. " of " .. (scr.detail.h - T7.component.card.edge))
+			end
+		end
+	end
+	local one = M.statLabel7("Paint damage", 109, 14)
+	t.eq(#one.lines, 1); t.eq(one.lines[1], "Paint damage"); t.eq(one.size, 14)
+	local two = M.statLabel7("Damage to Rare and above", 100, 14)
+	t.eq(#two.lines, 2); t.eq(two.lines[1], "Damage to"); t.eq(two.lines[2], "Rare and above"); t.ok(two.size <= cfg.twoLineMax); t.ok(two.fits)
+	local word = M.statLabel7("Supercalifragilistic", 40, 14)
+	t.eq(#word.lines, 1); t.eq(word.size, cfg.minSize); t.ok(not word.fits)
+end)
+
 t.test("every node, branch and the point token has an uploaded pass 7 icon, matching the manifest", function()
 	local manifest = serde.decode("json", fs.readFile("assets/ui7/icons/manifest.json"))
 	for _, n in Tree.nodes do

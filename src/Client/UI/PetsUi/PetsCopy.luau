@@ -71,6 +71,7 @@ PetsCopy.detail = {
 	noSlotsYet = "Your first pet slot opens at {stage}",
 	noSlotsNone = "No pet slots yet",
 	slotsFull = "All {n} pet slots are in use. Unequip a pet first",
+	slotsFullOne = "Your pet slot is in use. Unequip your pet first",
 }
 
 PetsCopy.sort = {
