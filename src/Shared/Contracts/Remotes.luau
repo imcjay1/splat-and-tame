@@ -299,6 +299,14 @@ local Remotes: { [string]: RemoteSpec } = {
 		owner = "Retention",
 		notes = "The client showed the unlock moment for a Config.Unlocks feature. The server sets PlayerData.unlockSeen only if the feature really is unlocked.",
 	},
+	SetSprint = {
+		kind = "Event",
+		dir = "C2S",
+		args = { { name = "on", type = "boolean" } },
+		limit = { perSecond = 5, burst = 10 }, -- the client sends only on change, at most every Movement.sendInterval (0.25 s)
+		owner = "World",
+		notes = "14 Dec movement: the player wants to sprint (hold LeftShift, an L3 click, the touch sprint toggle or Always sprint). The server alone writes Humanoid.WalkSpeed = Config.Movement base x (1 + Speed pet buff, capped) x sprintMultiplier while sprinting, clamped to min/max (src/Server/World/WalkSpeed). No stamina. Auto-run is client only (it moves the character with the player's own WalkSpeed).",
+	},
 
 	---------------------------------------------------------------- server -> client
 	StatePatch = {
