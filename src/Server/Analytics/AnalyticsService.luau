@@ -454,6 +454,23 @@ local function subscribe()
 		end
 	end)
 
+	-- pass 9 Team Tame: the finisher's TeamTame, one AssistTame per helper, one AssistDenied per turned-down player
+	bus(N.TeamTame, function(p)
+		local rarity, source = tostring(p.rarity), tostring(p.source)
+		if #p.helpers > 0 then
+			AnalyticsService.custom(p.finisher, "TeamTame", #p.helpers + 1, { rarity, source })
+		end
+		for _, h in p.helpers do
+			AnalyticsService.custom(h.player, "AssistTame", math.floor(h.share * 100 + 0.5), { rarity, source })
+		end
+		for _, d in p.denied do
+			local player = playerFromUserId(d.userId)
+			if player then
+				AnalyticsService.custom(player, "AssistDenied", math.floor(d.share * 100 + 0.5), { tostring(d.reason), rarity })
+			end
+		end
+	end)
+
 	bus(N.PurchaseGranted, function(p)
 		AnalyticsService.custom(p.player, "PurchaseCompleted", p.robux, { tostring(p.productId), tostring(p.kind) })
 	end)

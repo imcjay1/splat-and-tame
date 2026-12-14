@@ -16,6 +16,7 @@ local Music = require(UI.Music)
 local Banners = require(UI.Banners)
 local ClientState = require(UI.ClientState)
 local Cinematics = require(UI.Cinematics)
+local Hatch = require(UI.Hatch)
 local CollectRule = require(UI.CollectRule)
 local Notify = require(UI.Notify)
 local Present = require(UI.Present)
@@ -104,8 +105,12 @@ Toasts.init(root)
 Banners.init(root)
 Offers.init(root)
 Panels.init(root, {
-	playTame = function(r: any)
-		Cinematics.play(r, true) -- a purchase the player just made, already approved
+	-- pass 9: a pod the player just bought plays the egg hatch (the rolls are already the server's)
+	playTame = function(r: any, ctx: any?)
+		Hatch.play(r, ctx)
+	end,
+	autoHatch = function(eggId: string, art: string?)
+		Hatch.startAuto(eggId, art)
 	end,
 	coinBurst = function(n: number)
 		Hud.coinBurst(n)
@@ -116,7 +121,9 @@ Panels.init(root, {
 Notify.init({
 	openPanel = Panels.open,
 	isPanelOpen = Panels.isOpen,
-	isBusy = Cinematics.isPlaying,
+	isBusy = function(): boolean
+		return Cinematics.isPlaying() or Hatch.isPlaying() -- pass 9: the egg hatch owns the centre too
+	end,
 	coinsTarget = Hud.coinsTarget,
 })
 -- Pass 7: one presentation queue owns the centre of the screen (stage cards, every Notify card, island ribbons, the
@@ -149,12 +156,16 @@ task.spawn(function()
 end)
 Interact.init(Panels.open)
 StageBanner.init()
-StageBanner.setBusyProbe(Cinematics.isPlaying)
+StageBanner.setBusyProbe(function(): boolean
+	return Cinematics.isPlaying() or Hatch.isPlaying()
+end)
 StageBanner.setCoinHooks(Hud.coinsTarget, function(n: number)
 	Hud.coinBurst(n)
 end)
 AlphaPlates.init()
-Banners.setCinematicProbe(Cinematics.isPlaying)
+Banners.setCinematicProbe(function(): boolean
+	return Cinematics.isPlaying() or Hatch.isPlaying()
+end)
 -- polish 8: the Golden Flock is a normal toast (tone "flock": the flock icon), so it waits for panels like the rest
 Banners.setFlockToast(function(text: string, seconds: number)
 	Toasts.showText("flock", text, "flock", seconds)
@@ -197,6 +208,17 @@ local function applyLayout()
 	Offers.applyLayout(info, rects.side)
 end
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(applyLayout)
+-- Pass 9: the player's "UI size" (Settings: Small, Normal, Large) is a factor on every UIScale (Layout.setUiSize),
+-- so type and touch targets change together. A change lays the HUD and any open panel out again.
+local function applyUiSize()
+	local s = ClientState.get()
+	if Layout.setUiSize(Layout.uiSizeOf(if s then s.settings else nil)) then
+		applyLayout()
+		Panels.applyLayout()
+	end
+end
+ClientState.onChanged("settings", applyUiSize)
+task.defer(applyUiSize)
 UserInputService:GetPropertyChangedSignal("TouchEnabled"):Connect(applyLayout)
 require(script.Parent.HudSlots).onChanged(applyLayout)
 applyLayout()
@@ -235,7 +257,7 @@ end)
 Panels.setHudHitTest(Hud.sideRects) -- a side-button tap while a panel is open switches to that panel
 Guide.init()
 ChestHint.init()
-PadNav.init(Panels, Hud.sideGroup)
+PadNav.init(Panels, Hud.sideGroup, Hud.utilityGroup)
 DevChecks.run()
 
 local World = Deps.World
@@ -573,6 +595,23 @@ Net.onEvent("FlockState", function(phase: string, phaseEndsAt: number, nextFlock
 		lastFlockPhase = phase
 	end
 end)
+
+-- Pass 9 egg hatch: Auto open reads the pod shop and the coins, and goes back to the pod shelf when it stops.
+Hatch.init({
+	slots = function(): { any }
+		return Panels.eggShopSlots()
+	end,
+	coins = function(): number
+		local st = ClientState.get()
+		return if st then st.coins or 0 else 0
+	end,
+	openShop = function()
+		Panels.open("eggs")
+	end,
+	toast = function(text: string, tone: string)
+		Toasts.showText("hatch", text, tone, 3)
+	end,
+})
 
 Net.onEvent("EggShopState", function(slots: any, restockAt: number)
 	Panels.setEggShop(slots, restockAt)

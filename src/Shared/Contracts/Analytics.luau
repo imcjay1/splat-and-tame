@@ -76,6 +76,8 @@ Analytics.Custom = {
 	LevelUp = { value = "level", fields = {}, clientReported = false },
 	IndexOpened = { value = "entries", fields = {}, clientReported = true },
 	ShopOpened = { value = "minutesPlayed", fields = { "source" }, clientReported = true },
+	UiSizeChanged = { value = "factor", fields = { "size" }, clientReported = true,
+		notes = "pass 9 devices: the Settings UI size option. factor = 90, 100 or 115 (percent); size = small, normal or large." },
 	SessionEnd = { value = "minutes", fields = { "tames", "funnelStep", "bucket" }, clientReported = false,
 		notes = "bucket = the session length bucket label (12 Dec), see SessionBucket." },
 	SessionBucket = { value = "bucketMinutes", fields = { "bucket" }, clientReported = false,
@@ -96,8 +98,33 @@ Analytics.Custom = {
 		notes = "Pass 9. The stamp book opened from the Index. value = stamps owned; source = header (the Stamps button) or card (the stage stamp card)." },
 	PityMeterSeen = { value = "left", fields = { "island" }, clientReported = true,
 		notes = "Pass 9. Once per session, the first time the Legendary pity meter shows (Index header). value = tames left to the Legendary." },
+	-- Pass 9 (long-term goals and social)
+	AchievementDone = { value = "minutesPlayed", fields = { "achievementId", "tier" }, clientReported = false },
+	AchievementClaimed = { value = "coins", fields = { "achievementId", "tier" }, clientReported = false },
+	TitleEquipped = { value = "rebirths", fields = { "titleId" }, clientReported = false },
+	ProfileViewed = { value = "minutesPlayed", fields = { "source" }, clientReported = true,
+		notes = "source = prompt (walked up to a player), list (player list) or board (hub leaderboard)." },
+	AchievementsOpened = { value = "ready", fields = { "source" }, clientReported = true },
 	GateStuck = { value = "coinsShortFraction", fields = { "stageId" }, clientReported = false,
 		notes = "Logged when the GateStuck offer condition fires (Economy.offers.gateStuck), whether or not the offer is shown. value = 1 - coins / gate coins." },
+	-- pass 9 Team Tame (R7), from the Events TeamTame bus event
+	TeamTame = { value = "teamSize", fields = { "rarity", "source" }, clientReported = false,
+		notes = "Logged for the finisher of a tame that also gave at least one assist. teamSize = finisher + helpers." },
+	AssistTame = { value = "sharePercent", fields = { "rarity", "source" }, clientReported = false,
+		notes = "Logged for each helper who got an assist tame. sharePercent = their share of the paint at the tame, 0..100." },
+	AssistDenied = { value = "sharePercent", fields = { "reason", "rarity" }, clientReported = false,
+		notes = "A player had at least Combat.assist.share of the paint but did not qualify. reason: Hits | Paint | Idle | Away | Cap. For tuning the anti-AFK rules." },
+	-- Pass 9 egg hatch (client-reported through ClientEvent)
+	HatchShown = { value = "seconds", fields = { "rarity", "mode", "count" }, clientReported = true,
+		notes = "One per hatch presentation. rarity = the best result; mode = one, three, all, auto, nest; count = pods opened; seconds = time on screen." },
+	HatchSkipped = { value = "secondsWatched", fields = { "rarity", "mode" }, clientReported = true,
+		notes = "The player tapped through a hatch before it ended." },
+	AutoOpenStopped = { value = "hatches", fields = { "reason" }, clientReported = true,
+		notes = "Auto open ended. reason = Rare (Legendary or better), NewSpecies, Coins, Stock, PenFull, Player, Error; hatches = pods opened in the run." },
+	PodOddsOpened = { value = "bestRank", fields = { "eggId" }, clientReported = true,
+		notes = "The pod's drop table was opened from the shelf. bestRank = rank of the best rarity it can give." },
+	EquipBestUsed = { value = "changed", fields = { "source" }, clientReported = true,
+		notes = "Equip best on the Pets team strip. changed = 1 when the team changed, else 0." },
 }
 
 -- Progression: island reached (index = island order), stage reached (index = Stage.order, logged on

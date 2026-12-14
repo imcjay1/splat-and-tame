@@ -24,6 +24,12 @@ function ClientEvents.shopOpened(minutes: number, source: string): string
 	return string.format("%d|%s", math.floor(minutes), clean(source))
 end
 
+-- pass 9: the Settings UI size option ("90|small", "100|normal", "115|large")
+function ClientEvents.uiSizeChanged(size: string): string
+	local factor = if size == "small" then 90 elseif size == "large" then 115 else 100
+	return string.format("%d|%s", factor, clean(size))
+end
+
 function ClientEvents.indexOpened(entries: number): string
 	return string.format("%d", math.floor(entries))
 end
@@ -36,6 +42,27 @@ end
 -- pass 9: the Legendary meter first showed this session (value = tames left; island = where it counts)
 function ClientEvents.pityMeterSeen(left: number, island: string): string
 	return string.format("%d|%s", math.floor(left), clean(island))
+end
+
+-- Pass 9 egg hatch
+function ClientEvents.hatchShown(seconds: number, rarity: string, mode: string, count: number): string
+	return string.format("%.1f|%s|%s|%d", seconds, clean(rarity), clean(mode), math.floor(count))
+end
+
+function ClientEvents.hatchSkipped(seconds: number, rarity: string, mode: string): string
+	return string.format("%.1f|%s|%s", seconds, clean(rarity), clean(mode))
+end
+
+function ClientEvents.autoOpenStopped(hatches: number, reason: string): string
+	return string.format("%d|%s", math.floor(hatches), clean(reason))
+end
+
+function ClientEvents.podOddsOpened(bestRank: number, eggId: string): string
+	return string.format("%d|%s", math.floor(bestRank), clean(eggId))
+end
+
+function ClientEvents.equipBestUsed(changed: boolean, source: string): string
+	return string.format("%d|%s", if changed then 1 else 0, clean(source))
 end
 
 return ClientEvents

@@ -21,12 +21,20 @@
 --   chestOpen     { pos?, coins? }
 --   offlineShower { coins }
 --   unlockBeam    { target? | pos? }                          sky beam onto what unlocked, ring, sparkles
+--   (pass 9)
+--   coinFloat     { pos | part | model, coins, scale? }       a "+n" that rises and fades; grows with the value
+--   incomeTick    { model | part | pos, coins? }              pen income tick: coin hop, sparkles, small "+n"
+--   rareFlare     { model | pos, rarity }                     the rare spawn flare (beam up, ring, sparkles)
+--   gateOpen      { barrier: BasePart, stageId }              the whole gate sequence (normally from World/Gates)
 --   (aliases from the design doc: fuseBurst = fuse, levelUpBurst = levelUp, petAttack = petShot)
 -- Also: Fx.petShot(fromPos, target, rarity), Fx.applyVariant(model, "Shiny" | "Gold" | "Aurora" | "Stormglass"),
 -- Fx.clearVariant(model), Fx.petTrail(model, rarity), Fx.setStars(model, n), Fx.guideBeam(target) ->
 -- { setTarget, destroy }, Fx.styleGuideBeam(beam), Fx.stats().
 -- Vfx.play(name, target, opts) (src/Client/Vfx/Vfx.luau) is the same call with the target split out.
 -- Most effects also start by themselves from server events (see Fx.start), so callers rarely need these.
+-- Pass 9 also runs by itself: waterfall mist (FxWaterfalls), under-island clouds (FxClouds), rare spawn flares,
+-- the RareSpawnSeen and GateFxBeat client events and the rare edge glint (FxRareSpawn), and the gate opening
+-- (FxGate, from World/Gates.onBarrierOpening). Every count is per quality tier (FxQuality, Config.Fx.quality).
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -37,6 +45,11 @@ local FxAura = require(script.Parent.FxAura)
 local FxPets = require(script.Parent.FxPets)
 local FxRewards = require(script.Parent.FxRewards)
 local FxAmbient = require(script.Parent.FxAmbient)
+local FxCoinFloat = require(script.Parent.FxCoinFloat)
+local FxRareSpawn = require(script.Parent.FxRareSpawn)
+local FxGate = require(script.Parent.FxGate)
+local FxWaterfalls = require(script.Parent.FxWaterfalls)
+local FxClouds = require(script.Parent.FxClouds)
 
 local Fx = {}
 
@@ -62,6 +75,16 @@ local handlers: { [string]: (any) -> () } = {
 	chestFound = FxRewards.chestFound,
 	offlineShower = FxRewards.offlineShower,
 	unlockBeam = FxRewards.unlockBeam,
+	coinFloat = function(o: any)
+		FxCoinFloat.float(o.pos or o.part or o.model, o.coins, o.scale)
+	end,
+	incomeTick = FxCoinFloat.incomeTick,
+	rareFlare = FxRareSpawn.flare,
+	gateOpen = function(o: any)
+		if typeof(o.barrier) == "Instance" and o.barrier:IsA("BasePart") and type(o.stageId) == "string" then
+			FxGate.onBarrierOpening(o.barrier, o.stageId, 1)
+		end
+	end,
 	-- names used in docs/pass4_design.md (row vfx4)
 	fuseBurst = FxPets.fuse,
 	levelUpBurst = FxRewards.levelUp,
@@ -158,7 +181,15 @@ end
 
 -- Live particles, cap and pool use, for DevChecks.
 function Fx.stats(): { [string]: number }
-	return FxKit.stats()
+	local s = FxKit.stats()
+	s.falls = FxWaterfalls.count()
+	s.floats = FxCoinFloat.count()
+	return s
+end
+
+-- The effect tier this device draws at ("phone" | "tablet" | "desktop"), after the graphics-quality step-down.
+function Fx.tier(): string
+	return FxKit.form()
 end
 
 ---------------------------------------------------------------- server hooks
@@ -177,7 +208,13 @@ local function onNotify(Net: any)
 	Net.onEvent("Notify", function(key: any, params: any)
 		local p = if type(params) == "table" then params else {}
 		if key == "StageUnlocked" then
-			Fx.play("stageGate", { stageId = p.stageId })
+			-- the barrier's own sequence (FxGate) is the gate moment; the older burst only stands in when no
+			-- barrier opened here (gate streamed out)
+			if type(p.stageId) == "string" then
+				FxGate.noteUnlocked(p.stageId, function(stageId: string)
+					Fx.play("stageGate", { stageId = stageId })
+				end)
+			end
 		elseif key == "ChestFound" then
 			Fx.play("chestFound", { stageId = p.stageId, coins = p.coins })
 		elseif key == "PetLevelUp" or key == "PetUpgraded" then
@@ -217,6 +254,10 @@ function Fx.start()
 	task.spawn(FxAura.start)
 	task.spawn(FxPets.start)
 	task.spawn(FxAmbient.start)
+	task.spawn(FxWaterfalls.start)
+	task.spawn(FxClouds.start)
+	task.spawn(FxRareSpawn.start)
+	task.spawn(FxGate.start)
 
 	Net.onEvent("TameResult", FxTame.noteResult)
 	onNotify(Net)
