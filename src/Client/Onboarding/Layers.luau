@@ -31,6 +31,10 @@ function Layers.coach(): Frame
 	end
 	local gui = screen("SplatOnboardingCoach", 19)
 	local root = Ui.make("Frame", { Name = "Root", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Active = false }, gui)
+	-- never takes a tap: a HUD tile under the bubble must still work (QA ui7c B1)
+	pcall(function()
+		(root :: any).Interactable = false
+	end)
 	coachScale = Ui.make("UIScale", { Scale = 1 }, root)
 	coachRoot = root
 	Layers.applyScale()
@@ -56,6 +60,9 @@ function Layers.pointer(): Frame
 	end
 	local gui = screen("SplatOnboardingPointer", 21)
 	local root = Ui.make("Frame", { Name = "Root", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Active = false }, gui)
+	pcall(function()
+		(root :: any).Interactable = false
+	end)
 	pointerRoot = root
 	return root
 end

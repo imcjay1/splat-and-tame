@@ -745,7 +745,9 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	body = Ui.make("Frame", { Name = "Body", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false, ZIndex = 3 }, contentGroup)
 	staticList = Ui.make("Frame", { Name = "Static", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false, ZIndex = 3 }, contentGroup)
 	Ui.make("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, staticList)
-	Ui.make("UIPadding", { PaddingRight = UDim.new(0, 8), PaddingTop = UDim.new(0, 4) }, staticList)
+	-- 6 px each side: a full-width button's outline and edge draw outside its face, and the content group clips
+	-- (QA ui7 round 3, m6: Collect's left outline was cut flat by about 2 px on phones)
+	Ui.make("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 6), PaddingTop = UDim.new(0, 4) }, staticList)
 	sideFrame = Ui.make("Frame", { Name = "Side", BackgroundTransparency = 1, Visible = false, ZIndex = 3 }, face)
 	Ui.make("UIPadding", { PaddingBottom = UDim.new(0, 20), PaddingRight = UDim.new(0, 8), PaddingTop = UDim.new(0, 4) }, content)
 
@@ -852,6 +854,7 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	-- re-render an open panel when something it watches changes (debounced to one render per 0.25 s)
 	started = true
 	Toasts.setInlineSink(Panels.notice)
+	Ui.watchScrollers(Players.LocalPlayer:WaitForChild("PlayerGui")) -- the scroll-bar rule, for every scroller
 	for name, mod in modules do
 		watchModule(name, mod)
 	end

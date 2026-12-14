@@ -107,6 +107,48 @@ function ShopModel.islandIcon(islandId: string?, icons: any?): string
 	return "island"
 end
 
+-- QA ui7 m4 (round 3): the pod shop rolls slots 1-3 from the unlocked islands' pods, so with one island open all three
+-- are the same pod (Logic/EggShop.build), which drew three identical "Meadow Pod" cards. One card per pod instead: the
+-- stock of its slots summed, bought from the first slot that still has stock (the server buys by slot), "best" if
+-- any of them is. Order of first appearance is kept. Each card is then a different pod with its own art and name.
+function ShopModel.mergePods(rows: { any }): { any }
+	local out: { any } = {}
+	local byId: { [string]: { any } } = {}
+	local order: { string } = {}
+	for _, r in rows do
+		local id = r.eggId or ("slot" .. tostring(r.slot))
+		if byId[id] == nil then
+			byId[id] = {}
+			table.insert(order, id)
+		end
+		table.insert(byId[id], r)
+	end
+	for _, id in order do
+		local group = byId[id]
+		local rep = group[1]
+		for _, r in group do
+			if (r.stock or 0) > 0 then
+				rep = r
+				break
+			end
+		end
+		local merged = table.clone(rep)
+		local stock, best = 0, false
+		local slots: { number } = {}
+		for _, r in group do
+			stock += math.max(0, r.stock or 0)
+			best = best or r.best == true
+			table.insert(slots, r.slot)
+		end
+		merged.stock = stock
+		merged.soldOut = stock <= 0
+		merged.best = best
+		merged.slots = slots
+		table.insert(out, merged)
+	end
+	return out
+end
+
 -- Eggs rows from PanelModels.podRows output (the pod shop's own maths: price, stock, lock and value).
 function ShopModel.eggs(pods: { any }, icons: any?): { Row }
 	local out: { Row } = {}

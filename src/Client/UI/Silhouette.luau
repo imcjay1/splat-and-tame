@@ -43,7 +43,10 @@ end
 export type Props = { Size: UDim2, Position: UDim2?, AnchorPoint: Vector2?, ZIndex: number?, transparency: number? }
 
 function Silhouette.draw(parent: Instance, icons: { [string]: string }?, def: any, p: Props): GuiObject?
-	local tint = rgb(INK)
+	-- QA ui7 round 3, m7: an ink tint at 0.15 transparency let the creature's colours and the tile show through. A
+	-- tint multiplies, so only black gives one flat shape whatever the art underneath: black, fully opaque.
+	local tint = Color3.new(0, 0, 0)
+	local _ = rgb(INK)
 	local icon = CreatureIcon.iconFor(icons, def and def.id, false)
 	if icon then
 		local img = Instance.new("ImageLabel")
@@ -51,7 +54,7 @@ function Silhouette.draw(parent: Instance, icons: { [string]: string }?, def: an
 		img.BackgroundTransparency = 1
 		img.Image = icon.image
 		img.ImageColor3 = tint
-		img.ImageTransparency = p.transparency or 0.15
+		img.ImageTransparency = p.transparency or 0
 		img.ScaleType = Enum.ScaleType.Fit
 		img.Size = p.Size
 		img.Position = p.Position or UDim2.new()
@@ -76,7 +79,7 @@ function Silhouette.draw(parent: Instance, icons: { [string]: string }?, def: an
 	vp.Ambient = Color3.new(1, 1, 1)
 	vp.LightColor = Color3.new(1, 1, 1)
 	vp.ImageColor3 = tint
-	vp.ImageTransparency = p.transparency or 0.15
+	vp.ImageTransparency = p.transparency or 0
 	local model = tpl:Clone()
 	model.Parent = vp
 	local ok, cf, size = pcall(function()

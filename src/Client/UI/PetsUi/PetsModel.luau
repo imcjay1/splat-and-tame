@@ -372,6 +372,8 @@ end
 -- beside the tabs) and the body is the grid well, with the Team well above it on tablet and PC (phones show
 -- equipped pets first in the grid instead). Without it the grid sits over the detail card. Rects are design px
 -- inside the body, which is w by h.
+PetsModel.TEAM_COMPACT_H = 52 -- the phone Team strip: small slots and the count, no boost line
+PetsModel.TEAM_COMPACT_MIN_BODY = 160
 PetsModel.TEAM_MIN_BODY = 300 -- the Team well shows (tablet and PC) when the body is at least this tall
 PetsModel.GRID_SCROLL_PAD = 16 -- see panelLayout: scroller padding 8 + 12, less the 4 it is widened by
 
@@ -394,6 +396,12 @@ function PetsModel.panelLayout(w: number, h: number, form: string?, gapIn: numbe
 			local th = math.floor(math.clamp(h * 0.26, 92, 150))
 			team = { x = 0, y = 0, w = w, h = th }
 			top = th + gap
+		end
+		-- QA ui7 round 3, m9: phones had no Team well at all. A compact strip (TEAM_COMPACT_H) when the body can
+		-- spare it and still show a full row of pets.
+		if phone and h >= PetsModel.TEAM_COMPACT_MIN_BODY then
+			team = { x = 0, y = 0, w = w, h = PetsModel.TEAM_COMPACT_H }
+			top = PetsModel.TEAM_COMPACT_H + gap
 		end
 		grid = { x = 0, y = top, w = w, h = h - top }
 	end

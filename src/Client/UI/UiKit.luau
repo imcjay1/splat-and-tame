@@ -115,9 +115,13 @@ end
 ------------------------------------------------------------------------ basics
 -- Kit rule (QA ui7 round 2, N24: thin scroll tracks on wells whose content fits): a scroller shows its bar only when
 -- there is something to scroll to. Every ScrollingFrame made with Ui.make follows it; the bar's own thickness is
--- remembered and put back when the content outgrows the frame. Kit7.needsScrollBar is the test (2 px of slack,
+-- remembered and put back when the content outgrows the frame. Kit7.needsScrollBar is the test (16 px of slack,
 -- because layouts round: a 227.4 px canvas in a 225.6 px frame is not a scroll).
 function Ui.autoScrollBar(scroller: ScrollingFrame)
+	if scroller:GetAttribute("AutoBar") == true then
+		return -- already following the rule (Ui.make and the PlayerGui watcher can both see the same scroller)
+	end
+	scroller:SetAttribute("AutoBar", true)
 	local thickness: number? = nil
 	local applying = false
 	local function apply()
@@ -136,6 +140,27 @@ function Ui.autoScrollBar(scroller: ScrollingFrame)
 	scroller:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(apply)
 	scroller:GetPropertyChangedSignal("AbsoluteSize"):Connect(apply)
 	task.defer(apply)
+end
+
+-- The same rule for scrollers that were not made with Ui.make (QA ui7 round 3, m3: the Shop shelf builds its own with
+-- Instance.new, so its track still showed). Called once by the panel host: every ScrollingFrame under the player's
+-- gui, now or later, follows Ui.autoScrollBar.
+local watchingScrollers = false
+function Ui.watchScrollers(root: Instance)
+	if watchingScrollers then
+		return
+	end
+	watchingScrollers = true
+	for _, d in root:GetDescendants() do
+		if d:IsA("ScrollingFrame") then
+			Ui.autoScrollBar(d)
+		end
+	end
+	root.DescendantAdded:Connect(function(d: Instance)
+		if d:IsA("ScrollingFrame") then
+			Ui.autoScrollBar(d)
+		end
+	end)
 end
 
 function Ui.make(className: string, props: { [string]: any }?, parent: Instance?): any

@@ -323,13 +323,17 @@ return {
 		-- Owner's Studio capture: the creature grid, which is what the panel is for, sat below three cards with only
 		-- its top edge showing. The grid is first now (two full rows on a PC), then the island's progress card, then
 		-- the rewards row.
-		table.insert(items, setCard(content, api, g, 2))
-		table.insert(items, rewardsCard(content, api, g, 3))
-		local metrics = PanelModels.indexCell(api.form)
-		local grid = Ui.make("Frame", { Name = "Grid", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 1 }, content)
+		-- Rares (QA ui7 round 3, m7): that tab has no island progress to show and a long grid, so its rewards row sat
+		-- below the fold. There the rewards row leads and the grid follows.
+		local rares = g.id == "Special"
+		table.insert(items, setCard(content, api, g, if rares then 3 else 2))
+		table.insert(items, rewardsCard(content, api, g, if rares then 1 else 3))
+		local metrics = table.clone(PanelModels.indexCell(api.form))
+		metrics.w = PanelModels.indexGrid(api.contentW - 4, api.form).cellW -- left-aligned and filling the row
+		local grid = Ui.make("Frame", { Name = "Grid", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = if rares then 2 else 1 }, content)
 		Ui.make("UIGridLayout", {
 			CellSize = UDim2.fromOffset(metrics.w, metrics.h), CellPadding = UDim2.fromOffset(metrics.pad, metrics.pad),
-			SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center,
+			SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Left,
 		}, grid)
 		local fresh = PanelModels.newlyFound(seen, g, loadedAt)
 		for i, e in g.entries do

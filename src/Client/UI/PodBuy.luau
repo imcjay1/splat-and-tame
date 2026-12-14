@@ -11,6 +11,7 @@ local Copy = require(script.Parent.Copy)
 local Format = require(script.Parent.Format)
 local PadNavModel = require(script.Parent.PadNavModel)
 local PanelModels = require(script.Parent.PanelModels)
+local ShopModel = require(script.Parent.ShopModel)
 local Deps = require(script.Parent.Deps)
 local Theme7 = require(script.Parent.Theme7)
 
@@ -27,12 +28,13 @@ function PodBuy.copy(): PanelModels.PodCopy
 	}
 end
 
--- The pod rows for the current shop state (the same maths the Eggs panel always used).
+-- The pod rows for the current shop state (the same maths the Eggs panel always used), one per pod: slots that rolled
+-- the same pod share a card (ShopModel.mergePods, QA ui7 m4).
 function PodBuy.rows(api: any): { PanelModels.PodRow }
 	local shop = api.eggShop()
 	local cfg = api.config
-	return PanelModels.podRows(shop.slots, cfg.EggById, cfg.IslandById, cfg.Stages, (api.state() :: any).highestStage or 1, api.coins(),
-		Deps.EggValue, PodBuy.copy(), { rate = Format.rate, render = Copy.render })
+	return ShopModel.mergePods(PanelModels.podRows(shop.slots, cfg.EggById, cfg.IslandById, cfg.Stages, (api.state() :: any).highestStage or 1, api.coins(),
+		Deps.EggValue, PodBuy.copy(), { rate = Format.rate, render = Copy.render }))
 end
 
 local function buyNow(api: any, slot: number)
