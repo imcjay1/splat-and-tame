@@ -1,0 +1,190 @@
+--!strict
+-- Paintbox kit rules (UI pass 7): which Theme7 colours a variant key means, what colour its label is, and how big the
+-- panel window and its header are on each device. Pure: tables in, tables out, so Lune tests it. UiKit draws from
+-- this; screens never call it for colours, they pass a variant key to Ui.button / Ui.surface / Ui.chip.
+--
+-- `T` is Theme7, passed in because pure modules require nothing (tests and UiKit hand it over once via Kit7.use).
+
+local Kit7 = {}
+
+local T: any = nil
+function Kit7.use(theme7: any)
+	T = theme7
+end
+
+-- Every variant key the code base passed before pass 7, mapped to the Paintbox key that replaces it. New code uses
+-- the Paintbox keys directly: green blue pink gold orange red violet teal grey paper plate card well,
+-- "feature:<id>", "island:<Id>", "rarity:<Id>".
+Kit7.LEGACY = {
+	button = "blue", good = "green", gold = "gold", coin = "gold", bad = "red", warn = "orange", flock = "orange",
+	buttonAlt = "teal", pink = "pink", neutral = "grey", disabled = "grey", white = "card",
+	surface = "paper", panel = "paper", card = "card", sunk = "well", paperWell = "well", coinsPill = "plate",
+	-- the roles of brand book 4.4, so a button can say what it is for
+	primary = "green", secondary = "blue", premium = "gold", danger = "red", quiet = "paper", locked = "grey",
+} :: { [string]: string }
+
+-- top and bottom: the face gradient. edge: the block edge under the face. flat: the single-colour stand-in.
+-- label: text colour on the face. stroked: white text carries the ink outline; ink text never does.
+export type Fill = { key: string, flat: number, top: number, bottom: number, edge: number, label: number, stroked: boolean, animated: string? }
+
+local function fromRamp(key: string, r: any): Fill
+	local ink = r.label == "ink"
+	return { key = key, flat = r.base, top = r.top, bottom = r.bottom, edge = r.edge, label = if ink then T.colours.ink else T.colours.white, stroked = not ink }
+end
+
+local function darken(hex: number, k: number): number
+	return T.lerpHex(hex, 0x000000, k)
+end
+
+-- The fill for a variant key, or nil when the key is not one (the caller then treats it as a raw colour).
+function Kit7.fill(keyIn: string): Fill?
+	local c = T.colours
+	local key = Kit7.LEGACY[keyIn] or keyIn
+	if key == "card" then
+		return { key = key, flat = c.card, top = c.card, bottom = c.card, edge = c.cardEdge, label = c.ink, stroked = false }
+	elseif key == "well" then
+		return { key = key, flat = c.paperWell, top = c.paperWell, bottom = c.paperWell, edge = c.paperEdge, label = c.ink, stroked = false }
+	end
+	local ramp = T.accent[key]
+	if ramp then
+		return fromRamp(key, ramp)
+	end
+	local kind, id = string.match(key, "^(%a+):([%w_]+)$")
+	if kind == "rarity" or kind == "rarityDeep" then
+		local r = T.rarity[id]
+		if not r then
+			return nil
+		end
+		local ink = r.chipLabel == "ink"
+		return { key = "rarity:" .. id, flat = r.base, top = r.top, bottom = r.bottom, edge = r.edge, label = if ink then c.ink else c.white, stroked = not ink, animated = r.animated }
+	elseif kind == "feature" then
+		local f = fromRamp(key, T.featureRamp(id))
+		return f
+	elseif kind == "island" then
+		local isl = T.island[id]
+		if not isl then
+			return nil
+		end
+		local ink = isl.label == "ink"
+		return { key = key, flat = isl.primary, top = isl.top, bottom = isl.primary, edge = isl.deep, label = if ink then c.ink else c.white, stroked = not ink }
+	end
+	return nil
+end
+
+-- A raw 0xRRGGBB fill (old callers): a flat face with an edge a shade darker, and the label that reads on it.
+function Kit7.flatFill(hex: number): Fill
+	local light = T.luminance(hex) > 0.42
+	return { key = "", flat = hex, top = hex, bottom = hex, edge = darken(hex, 0.35), label = if light then T.colours.ink else T.colours.white, stroked = not light }
+end
+
+-- Whether text of this colour takes the ink outline: ink and other dark text never, light text always.
+function Kit7.textStroked(colour: number): boolean
+	return T.luminance(colour) > 0.18
+end
+
+-- Block measures by the old elevation number (0 flat, 1 chip, 2 button or card, 3 panel): edge height under the
+-- face, how far the face travels when pressed, the ink outline, and whether the flat shadow goes under it.
+export type Block = { edge: number, press: number, outline: number, shadow: boolean }
+function Kit7.block(elevation: number?): Block
+	local e = math.clamp(math.floor(elevation or 0), 0, 3)
+	if e == 0 then
+		return { edge = 0, press = 0, outline = T.outline.normal, shadow = false }
+	elseif e == 1 then
+		return { edge = T.edge.chip, press = T.pressDepth.chip, outline = T.outline.thin, shadow = false }
+	elseif e == 2 then
+		return { edge = T.edge.button, press = T.pressDepth.button, outline = T.outline.normal, shadow = false }
+	end
+	return { edge = T.edge.panel, press = 0, outline = T.outline.panel, shadow = true }
+end
+
+------------------------------------------------------------------------ panel shell
+export type Shell = {
+	x: number, y: number, w: number, h: number, -- the window, design px
+	anchor: string, -- "top" (phones: under Roblox's top bar row) or "centre"
+	header: number, icon: number, close: number, closeInset: number,
+	padding: number, gap: number, tabs: number,
+	rail: number, -- width of the phone tab rail when a panel asks for one, else 0
+}
+
+-- The panel window for a screen of viewW by viewH design px. `scale` is the Layout UIScale (screen px per design
+-- px); `topInset` is the engine's own inset above our gui in design px (0 when the gui already starts under it).
+-- Phones: 90 percent wide, 82 percent tall, starting right under the top bar row so the close button can never sit
+-- on Roblox's buttons. Tablet and PC: centred.
+function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, margins: { top: number, bottom: number }?): Shell
+	local p = T.component.panel
+	local w, h = T.panelSize(form, viewW, viewH)
+	local m = margins or { top = 0, bottom = 0 }
+	local x = math.floor((viewW - w) / 2)
+	local y: number
+	local anchor: string
+	if form == "phone" then
+		anchor = "top"
+		y = m.top
+		-- never off the bottom: give height back before overlapping the bottom margin
+		local maxH = viewH - m.top - m.bottom
+		if h > maxH then
+			h = math.floor(maxH / T.grid) * T.grid
+		end
+	else
+		anchor = "centre"
+		y = math.max(m.top, math.floor((viewH - h) / 2))
+	end
+	local s = math.max(scale or 1, 0.01)
+	local close = math.max(T.pick(p.close.size, form), math.ceil(T.touch.min / s))
+	local header = math.max(T.pick(p.header.height, form), close + p.close.inset)
+	return {
+		x = x, y = y, w = w, h = h, anchor = anchor,
+		header = header, icon = T.pick(p.header.iconSize, form), close = close, closeInset = p.close.inset,
+		padding = T.pick(p.padding, form), gap = T.pick(p.gap, form), tabs = T.pick(p.tabs.height, form),
+		rail = if form == "phone" then T.touchSize(s, "min") + 8 else 0,
+	}
+end
+
+-- Where the pieces sit inside the window (design px, relative to the window's top-left). `hasTabs`: a tab row under
+-- the header. `rail`: the phone tab rail down the left edge instead of a row.
+export type Bands = {
+	closeX: number, closeY: number, iconX: number, iconY: number, titleX: number, titleW: number,
+	tabsX: number, tabsY: number, tabsW: number, tabsH: number,
+	contentX: number, contentY: number, contentW: number, contentH: number,
+}
+function Kit7.bands(s: Shell, hasTabs: boolean, rail: boolean?): Bands
+	local useRail = rail == true and s.rail > 0 and hasTabs
+	local closeX = s.w - s.closeInset - s.close
+	local closeY = math.floor((s.header - s.close) / 2)
+	local iconX = s.padding
+	local titleX = iconX + s.icon + 8
+	local bodyTop = s.header + 4 + s.padding -- the 4 px ink line under the header slab
+	local left = s.padding + (if useRail then s.rail + s.gap else 0)
+	local tabsH = if hasTabs and not useRail then s.tabs else 0
+	local contentY = bodyTop + (if tabsH > 0 then tabsH + s.gap else 0)
+	return {
+		closeX = closeX, closeY = closeY,
+		iconX = iconX, iconY = math.floor((s.header - s.icon) / 2) - 3, -- the icon breaks out of the top of the slab
+		titleX = titleX, titleW = math.max(40, closeX - 8 - titleX),
+		tabsX = if useRail then s.padding else left, tabsY = bodyTop,
+		tabsW = if useRail then s.rail else s.w - left - s.padding,
+		tabsH = if useRail then s.h - bodyTop - s.padding else tabsH,
+		contentX = left, contentY = contentY, contentW = s.w - left - s.padding, contentH = s.h - contentY - s.padding,
+	}
+end
+
+-- Tab rows: natural width, left-aligned, never stretched (brand book 4.3). Returns x and width per tab and whether
+-- they fit; when they do not, every tab is narrowed evenly to fit.
+function Kit7.tabRow(labelWidths: { number }, available: number, gap: number, padX: number, iconW: number): { { x: number, w: number } }
+	local out: { { x: number, w: number } } = {}
+	local total = 0
+	for _, lw in labelWidths do
+		total += lw + padX * 2 + iconW
+	end
+	total += gap * math.max(0, #labelWidths - 1)
+	local k = if total > available and total > 0 then available / total else 1
+	local x = 0
+	for i, lw in labelWidths do
+		local w = math.floor((lw + padX * 2 + iconW) * k)
+		out[i] = { x = math.floor(x), w = w }
+		x += w + gap * k
+	end
+	return out
+end
+
+return Kit7

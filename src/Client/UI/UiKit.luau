@@ -14,13 +14,23 @@ local TapModel = require(script.Parent.TapModel)
 local Curves = require(script.Parent.MotionCurves)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
+local Theme7 = require(script.Parent.Theme7)
+local Kit7 = require(script.Parent.Kit7)
 local CreatureIcon = require(script.Parent.CreatureIcon)
 local IconShapes = require(script.Parent.IconShapes)
 local ShinePlacement = require(script.Parent.ShinePlacement)
 
 local Ui = {}
 
+-- UI pass 7 ("Paintbox", docs/ui_brand.md): every helper here now draws the block from Theme7 through Kit7:
+-- an ink outline, a face gradient with a bevel, and a hard block edge under it. The function names and arguments are
+-- the ones screens already call, and the old variant keys still work (Kit7.LEGACY), so a screen that has not been
+-- moved over yet picks up the new look without edits. `Theme` is read only for the legacy tokens old screens pass.
+Kit7.use(Theme7)
+Ui.theme = Theme7
+
 local C = Theme.colours
+local P = Theme7.colours
 
 -- Set by UI.client on every layout pass: the type scale and the touch minimum depend on the device.
 Ui.info = nil :: any
@@ -62,7 +72,8 @@ function Ui.fontFace(token: string): Font
 	if cached then
 		return cached
 	end
-	local def = (Theme.fontFaces :: any)[token] or Theme.fontFaces.body
+	-- Paintbox faces first (hero, display, bodyBold, body); "heavy" was the old name for the bold body face
+	local def = (Theme7.fontFaces :: any)[if token == "heavy" then "bodyBold" else token] or (Theme.fontFaces :: any)[token] or Theme7.fontFaces.body
 	local ok, f = pcall(function()
 		return Font.new(def.family, (Enum.FontWeight :: any)[def.weight])
 	end)
@@ -105,8 +116,8 @@ end
 -- Outline. On a TextLabel this strokes the glyphs, on a Frame the border.
 function Ui.stroke(parent: Instance, thickness: number?, hex: number?, transparency: number?): any
 	return Ui.make("UIStroke", {
-		Thickness = thickness or Theme.stroke.normal,
-		Color = Ui.rgb(hex or C.ink),
+		Thickness = thickness or Theme7.outline.normal,
+		Color = Ui.rgb(hex or P.ink),
 		Transparency = transparency or 0,
 		LineJoinMode = Enum.LineJoinMode.Round,
 	}, parent)
@@ -192,16 +203,18 @@ end
 
 -- Theme.grad key or "rarity:<id>" (Mythic spins, Secret sweeps; both stay still in reduced motion).
 function Ui.gradientFor(parent: Instance, key: string): any
-	local id = rarityIdOf(key)
-	local r = if id then (Theme.rarity :: any)[id] else nil
-	if r and r.animated == "mythic" then
-		local g = Ui.make("UIGradient", { Name = "Gradient", Color = colourSeq(Theme.recipes.mythic.stops), Rotation = 0 }, parent)
-		Motion.loop(g, Theme.recipes.mythic.spinSeconds, "linear", { Rotation = 360 }, false)
+	local fill = Kit7.fill(key)
+	if fill and fill.animated == "mythic" then
+		local g = Ui.make("UIGradient", { Name = "Gradient", Color = colourSeq(Theme7.recipes.mythic.stops), Rotation = 0 }, parent)
+		Motion.loop(g, Theme7.recipes.mythic.spinSeconds, "linear", { Rotation = 360 }, false)
 		return g
-	elseif r and r.animated == "aurora" then
-		local g = Ui.make("UIGradient", { Name = "Gradient", Color = colourSeq(Theme.recipes.aurora.stops), Rotation = 0, Offset = Vector2.new(-1, 0) }, parent)
-		Motion.loop(g, Theme.recipes.aurora.sweepSeconds, "sine", { Offset = Vector2.new(1, 0) }, true)
+	elseif fill and fill.animated == "aurora" then
+		local g = Ui.make("UIGradient", { Name = "Gradient", Color = colourSeq(Theme7.recipes.aurora.stops), Rotation = 0, Offset = Vector2.new(-1, 0) }, parent)
+		Motion.loop(g, Theme7.recipes.aurora.sweepSeconds, "sine", { Offset = Vector2.new(1, 0) }, true)
 		return g
+	end
+	if fill then
+		return Ui.gradient(parent, fill.top, fill.bottom, 90)
 	end
 	local pair = Theme.gradFor(key)
 	if pair then
@@ -225,20 +238,25 @@ function Ui.textGradient(label: TextLabel, key: string): any
 	return g
 end
 
--- Inner highlight on an e1 to e3 face. Sits under the label: callers give text a higher ZIndex.
+-- The bevel: a white highlight just inside the top of a face (Theme7.bevel). Sits under the label: callers give
+-- text a higher ZIndex. Kept under the old name "Gloss" because other modules look it up.
 function Ui.gloss(face: GuiObject, radius: number): Frame
+	local bv = Theme7.bevel
 	local g = Ui.make("Frame", {
 		Name = "Gloss",
-		Position = UDim2.fromOffset(Theme.gloss.inset, Theme.gloss.inset),
-		Size = UDim2.new(1, -Theme.gloss.inset * 2, Theme.gloss.heightScale, 0),
+		Position = UDim2.fromOffset(bv.inset, bv.inset),
+		Size = UDim2.new(1, -bv.inset * 2, bv.height, 0),
 		BackgroundColor3 = Color3.new(1, 1, 1),
 		BackgroundTransparency = 0,
 		BorderSizePixel = 0,
 		Active = false,
 		ZIndex = 1,
 	}, face)
-	Ui.corner(g, math.max(0, math.min(radius, 999) - Theme.gloss.inset))
-	Ui.make("UIGradient", { Rotation = 90, Transparency = numberSeq(Theme.gloss.transparency) }, g)
+	Ui.corner(g, math.max(0, math.min(radius, 999) - bv.inset))
+	-- solid at the top edge, gone by the bottom of the band: a hard-ish highlight, not a glassy sheen
+	Ui.make("UIGradient", { Rotation = 90, Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, bv.transparency), NumberSequenceKeypoint.new(0.6, 0.86), NumberSequenceKeypoint.new(1, 1),
+	}) }, g)
 	return g
 end
 
@@ -609,10 +627,14 @@ end
 -- TextScaled is off unless props.scaled, and then gets a size constraint (but it wraps: use fit for single lines).
 function Ui.text(props: { [string]: any }, parent: Instance?): any
 	local token: string? = props.type
-	local size: number = props.size or (if token then Theme.type(token, Ui.form(), Ui.scale()) else 22)
+	local seven = token ~= nil and Theme7.typeScale[token] ~= nil
+	local size: number = props.size or (if seven then Theme7.type(token :: string, Ui.form(), Ui.scale()) elseif token then Theme.type(token, Ui.form(), Ui.scale()) else 22)
 	size = math.max(size, Theme.readableFloor(Ui.scale()))
-	local colour: number = props.colour or C.text
-	local fontToken: string = props.font or (if token then Theme.typeFont(token) else "display")
+	-- Paintbox text is one of two things: ink on paper (props.ink = true, "soft" or "faint"; never outlined) or
+	-- white on colour with the ink outline (the default, and what a light `colour` gets).
+	local inkTone: any = props.ink
+	local colour: number = props.colour or (if inkTone == "soft" then P.inkSoft elseif inkTone == "faint" then P.inkFaint elseif inkTone then P.ink else P.white)
+	local fontToken: string = props.font or (if seven then Theme7.typeFont(token :: string) elseif token then Theme.typeFont(token) else "display")
 	local label: any = Ui.make("TextLabel", {
 		BackgroundTransparency = 1,
 		FontFace = Ui.fontFace(fontToken),
@@ -637,17 +659,18 @@ function Ui.text(props: { [string]: any }, parent: Instance?): any
 		Ui.make("UITextSizeConstraint", { MaxTextSize = size, MinTextSize = math.min(size, Theme.readableFloor(Ui.scale())) }, label)
 	end
 	-- an ink outline on dark glyphs blots them into a smear, so dark text never gets one
-	local thickness: number = props.strokeThickness or Theme.textStroke(size, colour)
-	if props.outline ~= false and thickness > 0 and colour ~= C.inkText then
-		Ui.stroke(label, thickness, C.ink)
+	local thickness: number = props.strokeThickness or Theme7.strokeFor(size)
+	if props.outline ~= false and thickness > 0 and Kit7.textStroked(colour) then
+		Ui.stroke(label, thickness, P.ink)
 	end
 	return label
 end
 
 ------------------------------------------------------------------------ surfaces
-type Fill = { flat: number, top: number?, bottom: number?, shadow: number, key: string? }
+-- shadow is the block edge colour (the old name: other code reads fill.shadow). label and stroked: the text on it.
+type Fill = { flat: number, top: number?, bottom: number?, shadow: number, key: string?, label: number, stroked: boolean }
 
--- Flat accent hexes that belong to a gradient token, so legacy flat-colour callers get the new look.
+-- Flat accent hexes old callers pass instead of a key, so they get the Paintbox ramp too.
 local FLAT_KEYS = { "button", "good", "gold", "bad", "buttonAlt", "pink", "neutral", "disabled", "warn", "flock" }
 local flatToKey: { [number]: string } = {}
 for _, k in FLAT_KEYS do
@@ -665,23 +688,26 @@ local function resolveFill(fill: any): Fill
 		fill = flatToKey[fill]
 	end
 	if type(fill) == "string" then
-		local g = Theme.gradFor(fill)
-		if g then
-			return { flat = Theme.flatFor(fill), top = g.top, bottom = g.bottom, shadow = g.shadow, key = fill }
+		local f = Kit7.fill(fill)
+		if f then
+			return { flat = f.flat, top = f.top, bottom = f.bottom, shadow = f.edge, key = fill, label = f.label, stroked = f.stroked }
 		end
-		fill = (C :: any)[fill] or C.panel
+		fill = (P :: any)[fill] or (C :: any)[fill] or P.paper
 	end
-	local flat: number = fill
-	return { flat = flat, top = nil, bottom = nil, shadow = Theme.darken(flat, 0.45), key = nil }
+	local f = Kit7.flatFill(fill)
+	return { flat = f.flat, top = nil, bottom = nil, shadow = f.edge, key = nil, label = f.label, stroked = f.stroked }
 end
 Ui.resolveFill = resolveFill
 
 -- Holder -> Shadow + Face. `faceClass` is Frame, CanvasGroup or TextButton. Returns holder, face.
 local function buildSurface(props: { [string]: any }, faceClass: string, parent: Instance?): (any, any)
 	local elev: number = props.elevation or 0
-	local e = Theme.elevation[elev] or Theme.elevation[0]
-	local radius: number = props.radius or Theme.radius.normal
+	-- e.shadowY and e.press keep their old names: the block edge height and the press travel (Kit7.block)
+	local blk = Kit7.block(elev)
+	local e = { shadowY = if props.edge ~= nil then props.edge else blk.edge, press = if props.press ~= nil then props.press else blk.press }
+	local radius: number = props.radius or Theme7.radius.button
 	local fill = resolveFill(props.fill)
+	local strokeThickness: number = if props.stroke ~= nil then props.stroke else blk.outline
 	local holder = Ui.make("Frame", {
 		Name = props.Name or "Surface",
 		BackgroundTransparency = 1,
@@ -695,31 +721,25 @@ local function buildSurface(props: { [string]: any }, faceClass: string, parent:
 	}, parent)
 	holder:SetAttribute("UiHolder", true)
 
-	local softReal = false
-	if e.soft then
-		local entry = Assets.get("shadow_soft_9s")
-		if entry and Assets.isReal(entry.id) then
-			softReal = true
-			local s = Theme.SOFT_SHADOW
-			local sl: any = entry.slice or { 48, 48, 80, 80 }
-			Ui.make("ImageLabel", {
-				Name = "SoftShadow", BackgroundTransparency = 1, Image = entry.id, ImageColor3 = Color3.new(0, 0, 0),
-				ImageTransparency = s.transparency, ScaleType = Enum.ScaleType.Slice,
-				SliceCenter = Rect.new(sl[1], sl[2], sl[3], sl[4]),
-				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, s.offsetY),
-				Size = UDim2.new(1, s.grow * 2, 1, s.grow * 2), ZIndex = 0, Active = false,
-			}, holder)
-		end
-	end
-	-- With the soft shadow image in place the solid offset block is not drawn: its hard lower edge showed through the
-	-- soft fade (QA 11 Dec retest 2, e3 window). The frame still exists, fully transparent, because Banners, Kit.holder
-	-- and setVariant look it up by name. Without the image it stays as the visible fallback.
-	if e.shadowY > 0 then
-		local sh = Ui.make("Frame", {
-			Name = "Shadow", BorderSizePixel = 0, BackgroundColor3 = Ui.rgb(fill.shadow), BackgroundTransparency = if softReal then 1 else 0,
-			Size = UDim2.fromScale(1, 1), Position = UDim2.fromOffset(0, e.shadowY), ZIndex = 1, Active = false,
+	-- Panels and popups only: a flat ink shadow straight down, no blur (brand book 4.1).
+	if blk.shadow and props.flatShadow ~= false then
+		local fs = Ui.make("Frame", {
+			Name = "FlatShadow", BorderSizePixel = 0, BackgroundColor3 = Ui.rgb(P.shadow), BackgroundTransparency = Theme7.shadow.transparency,
+			Size = UDim2.new(1, 0, 1, e.shadowY), Position = UDim2.fromOffset(0, Theme7.shadow.offsetY), ZIndex = 0, Active = false,
 		}, holder)
-		Ui.corner(sh, radius)
+		Ui.corner(fs, radius)
+	end
+	-- The block: one frame in the edge colour, as tall as the face plus the edge, carrying the ONE ink outline. The
+	-- face sits on top of it and has no outline of its own, so the outline runs round face and edge together and
+	-- pressing slides the face down into the edge. It keeps the old name "Shadow" (Banners, Kit.holder, setVariant
+	-- and the toast rows look it up).
+	local block = Ui.make("Frame", {
+		Name = "Shadow", BorderSizePixel = 0, BackgroundColor3 = Ui.rgb(fill.shadow),
+		Size = UDim2.new(1, 0, 1, e.shadowY), Position = UDim2.fromOffset(0, 0), ZIndex = 1, Active = false,
+	}, holder)
+	Ui.corner(block, radius)
+	if strokeThickness > 0 then
+		borderStroke(block, strokeThickness, P.ink)
 	end
 
 	local face: any = Ui.make(faceClass, {
@@ -744,12 +764,8 @@ local function buildSurface(props: { [string]: any }, faceClass: string, parent:
 	if fill.key then
 		Ui.gradientFor(gradHost, fill.key).Name = "FaceGradient"
 	end
-	local strokeThickness: number = props.stroke or (if elev >= 3 then Theme.stroke.heavy elseif elev == 2 then Theme.stroke.thick elseif elev == 1 then Theme.stroke.normal else 0)
-	if strokeThickness > 0 then
-		borderStroke(face, strokeThickness)
-	end
 	local wantGloss = if props.gloss == nil then elev >= 1 else props.gloss
-	if wantGloss and fill.key ~= "sunk" then
+	if wantGloss and fill.key ~= "sunk" and fill.key ~= "well" and fill.key ~= "paperWell" then
 		Ui.gloss(face, radius)
 	end
 	face:SetAttribute("UiFace", true)
@@ -778,11 +794,10 @@ function Ui.setVariant(face: GuiObject, key: string, fade: number?)
 		end
 		local label = face:FindFirstChild("Label")
 		if label and label:IsA("TextLabel") then
-			local col = Theme.textOn(fill.flat)
-			label.TextColor3 = Ui.rgb(col)
+			label.TextColor3 = Ui.rgb(fill.label)
 			local st = label:FindFirstChildOfClass("UIStroke")
 			if st then
-				st.Enabled = col ~= C.inkText
+				st.Enabled = fill.stroked
 			end
 		end
 		face:SetAttribute("Variant", key)
@@ -825,16 +840,16 @@ function Ui.button(props: { [string]: any }, parent: Instance?): any
 	local holder, face = buildSurface({
 		Name = props.Name or "Button", Size = UDim2.fromOffset(w, h), Position = props.Position, AnchorPoint = props.AnchorPoint,
 		ZIndex = props.ZIndex, LayoutOrder = props.LayoutOrder, Visible = props.Visible,
-		radius = props.radius or Theme.radius.normal, elevation = props.elevation or 2, fill = fillSpec,
-		stroke = props.stroke or Theme.stroke.thick,
+		radius = props.radius or Theme7.radius.button, elevation = props.elevation or 2, fill = fillSpec,
+		stroke = props.stroke or Theme7.outline.normal,
 	}, "TextButton", parent)
 	face.AutoButtonColor = false
 	face.Text = ""
 	face.Active = true
 
-	local textColour = Theme.textOn(fill.flat)
+	local textColour = fill.label
 	local labelText: string = props.label or props.text or ""
-	local textSize: number = props.size or Theme.type("heading", Ui.form(), Ui.scale())
+	local textSize: number = props.size or Theme7.type("button", Ui.form(), Ui.scale())
 	local iconKey: string? = props.icon
 	local iconSize: number = props.iconSize or 34
 	local label: any
@@ -919,8 +934,8 @@ function Ui.setButtonText(face: GuiObject, text: string)
 end
 
 -- 52 px (never below the touch minimum) red close button with an X built from two rotated Frames.
-function Ui.closeButton(parent: Instance, onClick: () -> ()): TextButton
-	local size = math.max(52, Ui.minTouch())
+function Ui.closeButton(parent: Instance, onClick: () -> (), sizeIn: number?): TextButton
+	local size = sizeIn or math.max(Theme7.pick(Theme7.component.panel.close.size, Ui.form()), Ui.minTouch())
 	-- Closes on Activated or on its own press-and-release, whichever comes first, once (TapModel, QA pass 4 B4).
 	local tap = TapModel.new()
 	local function fire()
@@ -930,7 +945,8 @@ function Ui.closeButton(parent: Instance, onClick: () -> ()): TextButton
 		end
 	end
 	local face = Ui.button({
-		Name = "Close", variant = "bad", width = size, height = size, minSize = size, radius = 16, elevation = 2,
+		Name = "Close", variant = Theme7.component.panel.close.variant, width = size, height = size - Theme7.edge.button, minSize = 1,
+		radius = Theme7.radius.button, elevation = 2,
 		onClick = function()
 			if TapModel.activated(tap, os.clock()) then
 				fire()
@@ -938,14 +954,21 @@ function Ui.closeButton(parent: Instance, onClick: () -> ()): TextButton
 		end,
 		sound = false, -- the host plays uiClose itself (a backdrop tap closes too), so no second click
 	}, parent)
-	for _, rot in { 45, -45 } do
-		local bar = Ui.make("Frame", {
-			Name = "X", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-			Size = UDim2.fromScale(0.6, 0.12), Rotation = rot, BackgroundColor3 = Color3.new(1, 1, 1),
-			BorderSizePixel = 0, ZIndex = 6, Active = false,
-		}, face)
-		Ui.corner(bar, Theme.radius.xs)
-		Ui.stroke(bar, 2, C.ink)
+	if Assets.has("close") and (Assets.get("close") :: any).colour then
+		local ic = Ui.icon("close", math.floor(size * 0.62), nil, face)
+		ic.AnchorPoint = Vector2.new(0.5, 0.5)
+		ic.Position = UDim2.fromScale(0.5, 0.5)
+		ic.ZIndex = 6
+	else
+		for _, rot in { 45, -45 } do
+			local bar = Ui.make("Frame", {
+				Name = "X", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+				Size = UDim2.fromScale(0.6, 0.14), Rotation = rot, BackgroundColor3 = Color3.new(1, 1, 1),
+				BorderSizePixel = 0, ZIndex = 6, Active = false,
+			}, face)
+			Ui.corner(bar, 4)
+			Ui.stroke(bar, Theme7.outline.thin, P.ink)
+		end
 	end
 	local function isPress(input: InputObject): boolean
 		return input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch
@@ -974,8 +997,8 @@ function Ui.chip(props: { [string]: any }, parent: Instance?): (any, any)
 	local variant: any = props.variant or "surface"
 	local holder, face = buildSurface({
 		Name = props.Name or "Chip", Size = UDim2.fromOffset(w, h), Position = props.Position, AnchorPoint = props.AnchorPoint,
-		ZIndex = props.ZIndex, LayoutOrder = props.LayoutOrder, radius = 999, elevation = 1, fill = variant,
-		stroke = props.stroke or Theme.stroke.normal,
+		ZIndex = props.ZIndex, LayoutOrder = props.LayoutOrder, radius = props.radius or Theme7.radius.chip, elevation = 1, fill = variant,
+		stroke = props.stroke or Theme7.outline.thin,
 	}, "Frame", parent)
 	local fill = resolveFill(variant)
 	local pad: number = props.pad or 10
@@ -990,7 +1013,7 @@ function Ui.chip(props: { [string]: any }, parent: Instance?): (any, any)
 	end
 	local label = Ui.text({
 		Name = "Label", text = props.text or "", font = "heavy", size = props.size or Theme.type("label", Ui.form(), Ui.scale()),
-		colour = props.colour or Theme.textOn(fill.flat), Size = UDim2.new(1, -(textX + pad), 1, 0), Position = UDim2.fromOffset(textX, 0),
+		colour = props.colour or fill.label, Size = UDim2.new(1, -(textX + pad), 1, 0), Position = UDim2.fromOffset(textX, 0),
 		align = if props.icon then Enum.TextXAlignment.Left else Enum.TextXAlignment.Center, fit = true, ZIndex = 5,
 	}, face)
 	return holder, label
@@ -1008,9 +1031,10 @@ export type Progress = {
 -- Pill bar on a `sunk` track. props: ratio, variant (gradient key, default good), height (14), stripes, segments, stroke.
 function Ui.progress(parent: Instance, props: { [string]: any }): Progress
 	local height: number = props.height or 14
-	local track = Ui.make("Frame", { Name = "Progress", Size = UDim2.new(1, 0, 0, height), BackgroundColor3 = Ui.rgb(C.sunk), BorderSizePixel = 0 }, parent)
+	-- paperWell track on paper; an ink track on HUD plates (props.onPlate)
+	local track = Ui.make("Frame", { Name = "Progress", Size = UDim2.new(1, 0, 0, height), BackgroundColor3 = Ui.rgb(if props.onPlate then P.plateEdge else P.paperWell), BorderSizePixel = 0 }, parent)
 	Ui.pill(track)
-	local strokeT: number = props.stroke or (if height >= 16 then Theme.stroke.thick elseif height >= 12 then Theme.stroke.normal else 0)
+	local strokeT: number = props.stroke or (if height >= 12 then Theme7.outline.normal else Theme7.outline.thin)
 	if strokeT > 0 then
 		borderStroke(track, strokeT)
 	end
@@ -1114,8 +1138,8 @@ function Ui.badge(parent: GuiObject, count: number?): BadgeApi
 		BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, Visible = false, ZIndex = 8,
 	}, parent)
 	Ui.pill(dot)
-	Ui.gradientFor(dot, "bad")
-	borderStroke(dot, 2)
+	Ui.gradientFor(dot, "red")
+	borderStroke(dot, Theme7.component.badge.outline, P.ink)
 	Ui.text({ Name = "Count", text = "", font = "heavy", type = "micro", Size = UDim2.fromScale(1, 1), Visible = false, ZIndex = 9 }, dot)
 	local current = count
 	local api: any = { frame = dot }
@@ -1147,14 +1171,14 @@ export type ToggleApi = { frame: TextButton, set: (on: boolean, animate: boolean
 
 function Ui.toggle(parent: Instance, props: { on: boolean, onChange: (boolean) -> () }): ToggleApi
 	local track = Ui.make("TextButton", {
-		Name = "Toggle", Size = UDim2.fromOffset(64, 34), BackgroundColor3 = Ui.rgb(C.sunk), BorderSizePixel = 0,
+		Name = "Toggle", Size = UDim2.fromOffset(64, 34), BackgroundColor3 = Ui.rgb(Theme7.accent.grey.base), BorderSizePixel = 0,
 		AutoButtonColor = false, Text = "",
 	}, parent)
 	Ui.pill(track)
-	borderStroke(track, Theme.stroke.thin)
+	borderStroke(track, Theme7.outline.normal, P.ink)
 	local onLayer = Ui.make("Frame", { Name = "On", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, Active = false }, track)
 	Ui.pill(onLayer)
-	Ui.gradientFor(onLayer, "good")
+	Ui.gradientFor(onLayer, "green")
 	local knob = Ui.make("Frame", {
 		Name = "Knob", Size = UDim2.fromOffset(28, 28), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, 17, 0.5, 0),
 		BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, ZIndex = 3, Active = false,
@@ -1189,63 +1213,292 @@ function Ui.toggle(parent: Instance, props: { on: boolean, onChange: (boolean) -
 	return { frame = track, set = apply }
 end
 
-export type TabsApi = { frame: Frame, select: (i: number, animate: boolean?) -> () }
+export type TabsApi = { frame: Frame, select: (i: number, animate: boolean?) -> (), right: Frame? }
+export type TabSpec = string | { label: string, icon: string? }
 
--- Segmented pills in a `sunk` track. A single white face slides to the chosen tab.
-function Ui.tabs(parent: Instance, labels: { string }, onSelect: (number) -> ()): TabsApi
+-- Paintbox tabs (brand book 4.3). A row of blocks at their natural width, left-aligned: the active tab is raised in
+-- `opts.accent` (a variant key, default blue) with its label in the ramp's label colour; idle tabs are flat wells with
+-- soft ink labels and sit lower by the edge height. `labels` rows are a string or { label, icon }.
+-- opts.rail = true: a vertical rail of icon tiles (phones with four or more tabs); labels are then not drawn.
+-- The returned `right` frame is the free end of the row, for context chips (a count, a sort).
+function Ui.tabs(parent: Instance, labels: { TabSpec }, onSelect: (number) -> (), opts: { accent: string?, rail: boolean?, height: number? }?): TabsApi
+	local o = opts or {}
 	local n = math.max(#labels, 1)
-	local h = Ui.minTouch()
-	local track = Ui.make("Frame", { Name = "Tabs", Size = UDim2.new(1, 0, 0, h), BackgroundColor3 = Ui.rgb(C.sunk), BorderSizePixel = 0 }, parent)
-	Ui.pill(track)
-	Ui.make("UIPadding", { PaddingLeft = UDim.new(0, 4), PaddingRight = UDim.new(0, 4), PaddingTop = UDim.new(0, 4), PaddingBottom = UDim.new(0, 4) }, track)
-	local active = Ui.make("Frame", {
-		Name = "Active", Size = UDim2.fromScale(1 / n, 1), Position = UDim2.fromScale(0, 0), BackgroundColor3 = Color3.new(1, 1, 1),
-		BorderSizePixel = 0, ZIndex = 2, Active = false,
-	}, track)
-	Ui.pill(active)
-	borderStroke(active, Theme.stroke.thin)
-	local labelsOut: { TextLabel } = {}
+	local accent: string = o.accent or "blue"
+	local edge = Theme7.edge.card
+	local rail = o.rail == true
+	local track = Ui.make("Frame", { Name = "Tabs", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0 }, parent)
+	local size = Theme7.type("label", Ui.form(), Ui.scale()) + 2
+	local padX, gap = Theme7.component.chip.padX + 2, Theme7.component.panel.tabs.gap
+	local available = if parent:IsA("GuiObject") then (parent :: GuiObject).Size.X.Offset else 0
+	local rowH = o.height or (if parent:IsA("GuiObject") and (parent :: GuiObject).Size.Y.Offset > 0 then (parent :: GuiObject).Size.Y.Offset else Theme7.pick(Theme7.component.panel.tabs.height, Ui.form()))
+	local faceH = rowH - edge
+	local iconSize = math.max(18, math.min(30, faceH - 10))
+	local widths: { number } = {}
+	local specs: { { label: string, icon: string? } } = {}
+	for i, l in labels do
+		local spec = if type(l) == "table" then l else { label = l :: string }
+		specs[i] = spec :: any
+		widths[i] = math.ceil(#specs[i].label * size * Theme.glyphWidth.bodyBold)
+	end
+	local cells: { { x: number, w: number } }
+	if rail then
+		cells = {}
+		local side = if available > 0 then available else rowH
+		for i = 1, n do
+			cells[i] = { x = 0, w = side }
+		end
+	else
+		local withIcon = false
+		for _, sp in specs do
+			withIcon = withIcon or sp.icon ~= nil
+		end
+		cells = Kit7.tabRow(widths, if available > 0 then available else 9999, gap, padX, if withIcon then iconSize + 6 else 0)
+	end
+	local tabs: { { holder: GuiObject, face: GuiObject, block: GuiObject?, rest: UDim2 } } = {}
 	local selected = 1
 	local function select(i: number, animate: boolean?)
 		selected = math.clamp(i, 1, n)
-		local pos = UDim2.fromScale((selected - 1) / n, 0)
-		if animate then
-			Motion.tween(active, 0.2, "decel", { Position = pos })
-		else
-			Motion.cancelAll(active)
-			active.Position = pos
-		end
-		for k, l in labelsOut do
-			local col = Ui.rgb(if k == selected then C.inkText else C.muted)
+		for k, t in tabs do
+			local on = k == selected
+			Ui.setVariant(t.face, if on then accent else "well")
+			local label = t.face:FindFirstChild("Label")
+			if label and label:IsA("TextLabel") and not on then
+				label.TextColor3 = Ui.rgb(P.inkSoft)
+			end
+			-- raised when active, flat and lower when idle: the block edge shows only under the active tab
+			local pos = if on then t.rest else UDim2.new(t.rest.X.Scale, t.rest.X.Offset, t.rest.Y.Scale, t.rest.Y.Offset + edge)
+			if t.block then
+				t.block.Size = UDim2.new(1, 0, 1, if on then edge else 0)
+			end
 			if animate then
-				Motion.tween(l, 0.15, "standard", { TextColor3 = col })
+				Motion.tween(t.holder, 0.16, "back", { Position = pos })
 			else
-				l.TextColor3 = col
+				Motion.cancelAll(t.holder)
+				t.holder.Position = pos
 			end
 		end
 	end
-	for i, text in labels do
-		local btn = Ui.make("TextButton", {
-			Name = "Tab" .. i, Size = UDim2.fromScale(1 / n, 1), Position = UDim2.fromScale((i - 1) / n, 0),
-			BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 3,
-		}, track)
+	local lastRight = 0
+	for i, sp in specs do
+		local c = cells[i]
+		local side = c.w
+		local rest = if rail then UDim2.fromOffset(0, (i - 1) * (side + gap)) else UDim2.fromOffset(c.x, 0)
+		local holder, face = buildSurface({
+			Name = "Tab" .. i, Size = UDim2.fromOffset(c.w, if rail then side - edge else faceH), Position = rest,
+			radius = Theme7.radius.button, elevation = 2, edge = edge, fill = "well", stroke = Theme7.outline.normal, ZIndex = 3,
+		}, "TextButton", track)
+		face.AutoButtonColor = false
+		face.Text = ""
+		local x = padX
+		if sp.icon then
+			local ic = Ui.icon(sp.icon, if rail then math.floor(side * 0.62) else iconSize, nil, face)
+			ic.AnchorPoint = if rail then Vector2.new(0.5, 0.5) else Vector2.new(0, 0.5)
+			ic.Position = if rail then UDim2.fromScale(0.5, 0.5) else UDim2.new(0, padX - 2, 0.5, 0)
+			ic.ZIndex = 5
+			x = padX + iconSize + 4
+		end
 		local l = Ui.text({
-			Name = "Label", text = text, font = "heavy", size = Theme.type("label", Ui.form(), Ui.scale()) + 2, colour = C.muted,
-			Size = UDim2.new(1, -8, 1, -4), Position = UDim2.fromOffset(4, 2), fit = true, outline = false, ZIndex = 4,
-		}, btn)
-		table.insert(labelsOut, l)
-		btn.Activated:Connect(function()
+			Name = "Label", text = sp.label, font = "display", size = size, colour = P.inkSoft, align = Enum.TextXAlignment.Center,
+			Size = UDim2.new(1, -(x + padX - 4), 1, 0), Position = UDim2.fromOffset(x, 0), fit = true, ZIndex = 5,
+		}, face)
+		-- the label carries a stroke that setVariant switches on for a white label and off for an ink one
+		if not l:FindFirstChildOfClass("UIStroke") then
+			Ui.stroke(l, Theme7.strokeFor(size), P.ink).Enabled = false
+		end
+		l.Visible = not rail or sp.icon == nil
+		Motion.press(face, { face = face, sound = "" })
+		face.Activated:Connect(function()
 			if selected ~= i then
 				select(i, true)
 				onSelect(i)
 			end
 		end)
+		local block = holder:FindFirstChild("Shadow")
+		tabs[i] = { holder = holder, face = face, block = if block and block:IsA("GuiObject") then block else nil, rest = rest }
+		lastRight = c.x + c.w
+	end
+	local right: Frame? = nil
+	if not rail then
+		right = Ui.make("Frame", { Name = "Right", BackgroundTransparency = 1, Position = UDim2.fromOffset(lastRight + gap, 0), Size = UDim2.new(1, -(lastRight + gap), 1, 0), ZIndex = 3 }, track)
 	end
 	select(1, false)
-	return { frame = track, select = select }
+	return { frame = track, select = select, right = right }
 end
 
------------------------------------------------------------------------- prompts and anchors (unchanged)
+------------------------------------------------------------------------ Paintbox pieces (UI pass 7)
+-- A sunk well: paperWell, 3 px ink outline, no edge, a soft shade inside its top. For the one scrolling area of a
+-- panel, empty slots and bar tracks. Returns holder, face (content goes in the face).
+function Ui.well(props: { [string]: any }, parent: Instance?): (any, any)
+	local w = Theme7.component.well
+	local p = table.clone(props)
+	p.fill = "well"
+	p.elevation = 0
+	p.radius = p.radius or w.radius
+	p.stroke = if p.stroke ~= nil then p.stroke else w.outline
+	p.gloss = false
+	local holder, face = buildSurface(p, if props.canvas then "CanvasGroup" else "Frame", parent)
+	local shade = Ui.make("Frame", {
+		Name = "Shade", Size = UDim2.new(1, 0, 0, 10), BackgroundColor3 = Ui.rgb(P.ink), BorderSizePixel = 0, ZIndex = 1, Active = false,
+	}, face)
+	Ui.corner(shade, p.radius)
+	Ui.make("UIGradient", { Rotation = 90, Transparency = NumberSequence.new(0.86, 1) }, shade)
+	return holder, face
+end
+
+-- The HUD surface: an ink plate (white text goes on it). Returns holder, face.
+function Ui.plate(props: { [string]: any }, parent: Instance?): (any, any)
+	local hp = Theme7.component.hudPlate
+	local p = table.clone(props)
+	p.fill = "plate"
+	p.elevation = 2
+	p.edge = if p.edge ~= nil then p.edge else hp.edge
+	p.radius = p.radius or hp.radius
+	p.stroke = if p.stroke ~= nil then p.stroke else hp.outline
+	return buildSurface(p, if props.canvas then "CanvasGroup" else "Frame", parent)
+end
+
+-- A corner ribbon on a card (MOST POPULAR, BEST VALUE, NEW): rotated, in `variant` (default red), top-left.
+function Ui.tag(parent: Instance, text: string, variant: string?): Frame
+	local t = Theme7.component.tag
+	local size = Theme7.type(t.labelToken, Ui.form(), Ui.scale())
+	local w = math.ceil(#text * size * Theme.glyphWidth.bodyBold) + 20
+	local holder, face = buildSurface({
+		Name = "Tag", Size = UDim2.fromOffset(w, t.height), Position = UDim2.fromOffset(-6, -8), radius = Theme7.radius.chip,
+		elevation = 1, fill = variant or "red", stroke = t.outline, ZIndex = 9,
+	}, "Frame", parent)
+	holder.Rotation = t.rotate
+	local fill = resolveFill(variant or "red")
+	Ui.text({ Name = "Label", text = string.upper(text), font = "bodyBold", size = size, colour = fill.label, Size = UDim2.fromScale(1, 1), fit = true, ZIndex = 10 }, face)
+	holder.Active = false
+	return holder
+end
+
+-- The rays behind a pet or a shop item: the ui7 burst tile, or six soft bars until it is uploaded.
+function Ui.burst(parent: Instance): Frame
+	local holder = Ui.make("Frame", {
+		Name = "Burst", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromScale(1.5, 1.5), ZIndex = 1, Active = false, ClipsDescendants = false,
+	}, parent)
+	Ui.make("UIAspectRatioConstraint", { AspectRatio = 1 }, holder)
+	local entry = Assets.get("ui7_burst")
+	if entry and Assets.isReal(entry.id) then
+		Ui.make("ImageLabel", { Name = "Rays", BackgroundTransparency = 1, Image = entry.id, ImageTransparency = 0.55, Size = UDim2.fromScale(1, 1), Active = false }, holder)
+	else
+		for i = 0, 5 do
+			local bar = Ui.make("Frame", {
+				Name = "Ray", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 0.12),
+				Rotation = i * 30, BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.72, BorderSizePixel = 0, Active = false,
+			}, holder)
+			Ui.make("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.5, 0), NumberSequenceKeypoint.new(1, 1) }) }, bar)
+		end
+	end
+	return holder
+end
+
+-- The Robux glyph before a real-money price, in ink (it sits on a gold button).
+function Ui.robux(parent: Instance, size: number): GuiObject
+	local ic = Ui.icon("robux", size, P.ink, parent)
+	ic.Name = "Robux"
+	return ic
+end
+
+-- A locked tile: the feature's own icon, muted, with a padlock on the corner. `face` is the tile's face.
+-- Returns { icon, lock }.
+function Ui.lockTile(face: GuiObject, iconKey: string): { icon: GuiObject, lock: GuiObject }
+	local side = math.max(24, math.min(face.Size.X.Offset, face.Size.Y.Offset))
+	if side <= 24 and face.Parent and face.Parent:IsA("GuiObject") then
+		local hs = (face.Parent :: GuiObject).Size
+		side = math.max(24, math.min(hs.X.Offset, hs.Y.Offset))
+	end
+	local icon = Ui.icon(iconKey, math.floor(side * 0.62), Theme7.accent.grey.edge, face)
+	icon.Name = "LockedIcon"
+	icon.AnchorPoint = Vector2.new(0.5, 0.5)
+	icon.Position = UDim2.fromScale(0.5, 0.48)
+	icon.ZIndex = 4
+	if icon:IsA("ImageLabel") then
+		icon.ImageTransparency = 0.45
+		icon.ImageColor3 = Ui.rgb(Theme7.accent.grey.top) -- full-colour art is washed towards grey
+	end
+	local lock = Ui.icon("lock", math.max(16, math.floor(side * 0.36)), P.white, face)
+	lock.Name = "Padlock"
+	lock.AnchorPoint = Vector2.new(1, 1)
+	lock.Position = UDim2.new(1, -2, 1, -2)
+	lock.ZIndex = 6
+	return { icon = icon, lock = lock }
+end
+
+-- A panel or popup header slab in a feature's colour: rounded top corners, a 4 px ink line and the voxel teeth along
+-- its lower edge, the feature's 3D icon breaking out of the top, and the title. `parent` is the window face; the
+-- slab fills its width. Returns { frame, right, title }: `right` holds a context plate (points, coins) and ends
+-- where the close button starts.
+-- opts: height, iconSize, closeSpace (px kept free at the right for the close button), variant (overrides the
+-- feature's ramp, e.g. "island:Candy").
+function Ui.header(parent: Instance, featureId: string, title: string, iconKey: string?, opts: { height: number?, iconSize: number?, closeSpace: number?, variant: string?, padding: number? }?): { frame: Frame, right: Frame, title: TextLabel, icon: GuiObject? }
+	local o = opts or {}
+	local form = Ui.form()
+	local pc = Theme7.component.panel
+	local h = o.height or Theme7.pick(pc.header.height, form)
+	local fill = resolveFill(o.variant or ("feature:" .. featureId))
+	local top, bottom = fill.top or fill.flat, fill.bottom or fill.flat
+	local frame = Ui.make("Frame", { Name = "Header", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, h + 4), ZIndex = 2 }, parent)
+	local band = Ui.make("Frame", { Name = "Band", Size = UDim2.new(1, 0, 0, h), BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, Active = false }, frame)
+	Ui.corner(band, pc.radius - 2)
+	Ui.gradient(band, top, bottom, 90)
+	-- only the top corners are round: a square filler covers the lower half, continuing the same gradient
+	local half = math.floor(h / 2)
+	local filler = Ui.make("Frame", { Name = "Filler", Position = UDim2.fromOffset(0, half), Size = UDim2.new(1, 0, 0, h - half), BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, Active = false }, frame)
+	Ui.gradient(filler, Theme7.lerpHex(top, bottom, half / h), bottom, 90)
+	local bevel = Ui.make("Frame", { Name = "Bevel", Position = UDim2.fromOffset(8, 4), Size = UDim2.new(1, -16, 0, math.floor(h * 0.3)), BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, Active = false }, frame)
+	Ui.corner(bevel, pc.radius - 6)
+	Ui.make("UIGradient", { Rotation = 90, Transparency = NumberSequence.new(0.6, 1) }, bevel)
+	-- voxel teeth: square notches in the edge colour along the bottom of the slab
+	local teeth = Theme7.recipes.headerTeeth
+	local entry = Assets.get("ui7_teeth")
+	if entry and Assets.isReal(entry.id) then
+		Ui.make("ImageLabel", {
+			Name = "Teeth", BackgroundTransparency = 1, Image = entry.id, ImageColor3 = Ui.rgb(fill.shadow), ImageTransparency = 0.45,
+			ScaleType = Enum.ScaleType.Tile, TileSize = UDim2.fromOffset(teeth.tile * 2, teeth.height),
+			Position = UDim2.new(0, 0, 0, h - teeth.height), Size = UDim2.new(1, 0, 0, teeth.height), Active = false,
+		}, frame)
+	else
+		local row = Ui.make("Frame", { Name = "Teeth", BackgroundTransparency = 1, ClipsDescendants = true, Position = UDim2.new(0, 0, 0, h - teeth.height), Size = UDim2.new(1, 0, 0, teeth.height), Active = false }, frame)
+		for i = 0, 39 do
+			Ui.make("Frame", {
+				Name = "Tooth", Position = UDim2.fromOffset(i * teeth.tile * 2, 0), Size = UDim2.fromOffset(teeth.tile, teeth.height),
+				BackgroundColor3 = Ui.rgb(fill.shadow), BackgroundTransparency = 0.45, BorderSizePixel = 0, Active = false,
+			}, row)
+		end
+	end
+	Ui.make("Frame", { Name = "Line", Position = UDim2.fromOffset(0, h), Size = UDim2.new(1, 0, 0, 4), BackgroundColor3 = Ui.rgb(P.ink), BorderSizePixel = 0, Active = false }, frame)
+	local pad = o.padding or Theme7.pick(pc.padding, form)
+	local iconSize = o.iconSize or Theme7.pick(pc.header.iconSize, form)
+	local icon: GuiObject? = nil
+	local x = pad
+	if iconKey then
+		local ic = Ui.icon(iconKey, iconSize, fill.label, frame)
+		ic.Position = UDim2.fromOffset(pad, math.floor((h - iconSize) / 2) - 3)
+		ic.ZIndex = 4
+		icon = ic
+		x = pad + iconSize + 8
+	end
+	local closeSpace = o.closeSpace or 0
+	local label = Ui.text({
+		Name = "Title", text = title, type = pc.header.titleToken, colour = fill.label, align = Enum.TextXAlignment.Left,
+		Position = UDim2.fromOffset(x, 0), Size = UDim2.new(0.5, -x, 0, h), ZIndex = 4,
+	}, frame)
+	Ui.fitLine(label, 14, Theme7.type(pc.header.titleToken, form, Ui.scale()), "display")
+	local right = Ui.make("Frame", {
+		Name = "Right", BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -(closeSpace + 8), 0, 0),
+		Size = UDim2.new(0.5, -(closeSpace + 8), 0, h), ZIndex = 4,
+	}, frame)
+	Ui.make("UIListLayout", {
+		FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Right,
+		VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder,
+	}, right)
+	return { frame = frame, right = right, title = label, icon = icon }
+end
+
 -- Client-side ProximityPrompt (touch-friendly: short hold, no line of sight needed).
 function Ui.prompt(parent: Instance, props: { action: string, object: string?, distance: number?, hold: number? }): any
 	return Ui.make("ProximityPrompt", {
