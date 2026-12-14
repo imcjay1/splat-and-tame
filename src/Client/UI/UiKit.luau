@@ -847,6 +847,11 @@ local function buildSurface(props: { [string]: any }, faceClass: string, parent:
 		Ui.gloss(face, radius)
 	end
 	face:SetAttribute("UiFace", true)
+	-- ui8 HUD PC 1: record the fill the face was built with, so a lock (Locks.luau) can put it back on unlock. Without
+	-- it every rail tile that started locked stayed grey after it opened.
+	if type(props.fill) == "string" then
+		face:SetAttribute("Variant", props.fill)
+	end
 	face:SetAttribute("RestPosition", UDim2.fromScale(0.5, 0.5))
 	face:SetAttribute("PressDepth", e.press)
 	return holder, face

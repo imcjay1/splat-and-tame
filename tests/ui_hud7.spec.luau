@@ -59,7 +59,9 @@ for _, v in SIZES do
 			t.ok(ra.w > 0 and ra.h > 0, name .. ": " .. a .. " has a size")
 			t.ok(L.inside(ra, info.viewW, info.viewH, info.margin), name .. ": " .. a .. " off screen")
 			-- the XP bar may cross the centre box on a phone (the brief's phone rule, 14 Dec)
-			t.ok((a == "xp" and info.form == "phone") or not L.overlaps(ra, hud.centre), name .. ": " .. a .. " in the centre box")
+			-- the XP bar may cross the centre box on a phone (the brief's phone rule, 14 Dec) and in portrait (the game is
+			-- landscape-only: ScreenOrientation stays LandscapeSensor)
+			t.ok((a == "xp" and (info.form == "phone" or not info.landscape)) or not L.overlaps(ra, hud.centre), name .. ": " .. a .. " in the centre box")
 			for _, k in hud.keepOuts do
 				t.ok(not L.overlaps(ra, k), name .. ": " .. a .. " in a touch keep-out")
 			end
@@ -133,7 +135,7 @@ t.test("hud7: PC rail is 2 x 3 under the quest tracker; utility bottom-right; no
 	t.eq(hud.sideRows, 3)
 	t.ok(hud.rail.y >= hud.quest.y + hud.quest.h, "rail under the tracker")
 	t.eq(hud.players.w, 0)
-	t.ok(hud.utility.x + hud.utility.w >= info.viewW - info.margin.right - 1e-9, "utility right-aligned")
+	t.ok(hud.utility.x + hud.utility.w >= info.viewW - L.hudMargins(info).right - 1e-9, "utility right-aligned")
 	t.ok(hud.utility.y > info.viewH * 0.8, "utility at the bottom")
 end)
 
