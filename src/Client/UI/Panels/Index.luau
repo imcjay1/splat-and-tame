@@ -75,8 +75,8 @@ local function chipFrame(parent: Instance, name: string, r: { x: number, y: numb
 	return f
 end
 
-local function autoText(parent: Instance, text: string, font: string, size: number, colour: number, order: number): TextLabel
-	local l = Ui.text({ text = text, font = font, size = size, colour = colour, outline = false, ZIndex = 7 }, parent)
+local function autoText(parent: Instance, text: string, font: string, size: number, colour: number, order: number, keepCase: boolean?): TextLabel
+	local l = Ui.text({ text = text, font = font, size = size, colour = colour, outline = false, keepCase = keepCase, ZIndex = 7 }, parent)
 	l.Size = UDim2.new(0, 0, 1, 0)
 	l.AutomaticSize = Enum.AutomaticSize.X
 	l.LayoutOrder = order
@@ -109,7 +109,7 @@ local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, o
 		local ic = Ui.icon(part.icon, math.floor(r.next.h * 0.7), nil, chip)
 		ic.LayoutOrder = 2
 		ic.ZIndex = 7
-		autoText(chip, part.text, "hero", valueSize, ink, 3)
+		autoText(chip, part.text, "hero", valueSize, ink, 3, part.icon == "stat_luck")
 	else
 		local chip = chipFrame(card, "NextReward", r.next, T7.colours.paperWell)
 		autoText(chip, Copy.panels.indexMilestoneAll, "bodyBold", Kit.type("label"), T7.accent.green.onLight, 1)

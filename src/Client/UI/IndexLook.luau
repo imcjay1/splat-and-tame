@@ -75,7 +75,8 @@ local function pick(t: { number }, form: string?): number
 	return t[if form == "tablet" then 2 elseif form == "desktop" then 3 else 1]
 end
 
-IndexLook.HEADER = { h = { 76, 88, 92 }, pad = { 12, 14, 14 }, name = { 26, 28, 30 }, bar = { 20, 22, 24 }, chip = { 40, 44, 48 } }
+-- One band, 64 px on tablet and PC: with it the PC body (340 px at 1280 x 720) still shows two full rows of cells.
+IndexLook.HEADER = { h = { 76, 64, 64 }, pad = { 12, 14, 14 }, name = { 26, 24, 24 }, bar = { 20, 20, 20 }, chip = { 40, 40, 40 } }
 IndexLook.BAR_MAX = 280
 IndexLook.MAX_SHARE = 0.45
 

@@ -59,8 +59,9 @@ end
 
 -- A number in the value face (hero font), ink on paper or white with the stroke on a colour face. Sized to its text
 -- (AutomaticSize) inside a horizontal list.
-local function valueText(parent: Instance, text: string, size: number, colour: number, order: number): TextLabel
-	local l = Ui.text({ Name = "Value", text = text, font = "hero", size = size, colour = colour, outline = colour ~= P.ink, ZIndex = 8 }, parent)
+local function valueText(parent: Instance, text: string, size: number, colour: number, order: number, keepCase: boolean?): TextLabel
+	-- keepCase: "15m" of luck must not read as "15M" (millions) once the hero face upper-cases it
+	local l = Ui.text({ Name = "Value", text = text, font = "hero", size = size, colour = colour, outline = colour ~= P.ink, keepCase = keepCase, ZIndex = 8 }, parent)
 	l.Size = UDim2.new(0, 0, 1, 0)
 	l.AutomaticSize = Enum.AutomaticSize.X
 	l.LayoutOrder = order
@@ -82,7 +83,7 @@ local function parts(row: Frame, list: { QuestModel.RewardPart }, iconSize: numb
 		local ic = Ui.icon(part.icon, if i == 1 then iconSize else math.floor(iconSize * 0.8), nil, row)
 		ic.LayoutOrder = from + i * 2
 		ic.ZIndex = 8
-		valueText(row, part.text, if i == 1 then size else math.floor(size * 0.8), colour, from + i * 2 + 1)
+		valueText(row, part.text, if i == 1 then size else math.floor(size * 0.8), colour, from + i * 2 + 1, part.icon == "stat_luck")
 	end
 end
 
