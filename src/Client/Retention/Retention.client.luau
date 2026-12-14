@@ -423,9 +423,14 @@ onGoalTap = function(g: any)
 end
 
 ------------------------------------------------------------------------ away earnings notifier
-local function awayHours(s: any): number
-	local _, streakHours = R.streakBonus(Ret, s.daily and s.daily.streak or 0)
-	return math.min(Ret.offline.maxCapHours, Ret.offline.capHours + streakHours)
+-- display9: the hours the pen earns while away, summed the way Data pays them (Logic/AwayRules: tree, streak and
+-- the late fall past Candy_10), as "2" or "2.5" for the "{hours}h" lines.
+local LogicFolder = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Logic")
+local AwayRules = require(LogicFolder:WaitForChild("AwayRules")) :: any
+local AWAY_L = { Design4 = require(LogicFolder:WaitForChild("Design4")), Daily = require(LogicFolder:WaitForChild("Daily")) }
+local function awayHours(s: any): string
+	local h = AwayRules.rules(AWAY_L, Config, s, os.time()).capSeconds / 3600
+	return if math.abs(h - math.round(h)) < 0.01 then tostring(math.round(h)) else string.format("%.1f", h)
 end
 
 local lastIncome: number? = nil

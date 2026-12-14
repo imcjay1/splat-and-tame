@@ -9,7 +9,12 @@ local Retention = {
 	-- and OfflineHours, the streak adds streakCapHours. Hard ceilings: maxRate, maxCapHours.
 	--   coins = income per second x min(seconds away, cap) x rate
 	offline = {
-		rate = 0.40,
+		rate = 0.30, -- pass 9: was 0.40; a welcome-back claim of 2 h x 40% opened four cheap gates in one minute
+		-- pass 9 length: past Candy_10 the base rate falls in a straight line to lateRate at lateToStage (the tree
+		-- and the ceilings still apply on top). Design4.offlineCoins(..., highestStage).
+		lateRate = 0.20,
+		lateFromStage = 30,
+		lateToStage = 40,
 		capHours = 2,
 		maxRate = 0.60,
 		maxCapHours = 12,
@@ -63,7 +68,7 @@ local Retention = {
 	-- skill point (PlayerData.bonusPoints). Stamps a save already qualifies for are claimed on load (points only).
 	stamps = {
 		maxRarity = "Epic",
-		gateFraction = 0.05,
+		gateFraction = 0.015, -- pass 9 economy: was 0.05; 5 to 8 stamps a session early (Config.EconBudget StageStamp)
 		xp = 60,
 		pointEvery = 5,
 	},
@@ -72,7 +77,7 @@ local Retention = {
 	--   target = tames at the player's stage; reward = gateFraction x next gate + Progression.rushXp.
 	-- Weekly: resets Monday 00:00 UTC; 5 objectives; all 5 pays the chest.
 	rush = {
-		everyMinutes = 20,
+		everyMinutes = 12, -- pass 9: was 20; a rush offer is a beat in the quiet middle of a stage
 		offerSeconds = 45,
 		seconds = 300,
 		pool = {

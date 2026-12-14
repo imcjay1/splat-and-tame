@@ -33,6 +33,7 @@ export type Ctx = {
 	hasUnopenedChest: boolean, canEquip: boolean, hasIncome: boolean, canVisit: boolean,
 	hasNewSpecies: boolean, hasLevelablePet: boolean, hasAlpha: boolean,
 	rng: () -> number,
+	coinShare: number?, -- pass 9: share of the tier's coins paid at this stage (EconBudget.sessionShare); 1 when nil
 }
 
 local Quests = {}
@@ -143,7 +144,7 @@ function Quests.draw(cfg: any, ctx: Ctx, active: { Quest }, drawn: { [string]: n
 	-- over from the quest that held the slot, and `fresh` re-asserts it for any caller that builds one by hand.
 	local quest: Quest = {
 		id = "", def = chosen.id, kind = chosen.kind, tier = chosen.tier, target = Quests.targetFor(chosen, ctx), progress = 0,
-		fraction = tier.fraction, coins = Quests.rewardFor(tier.fraction, ctx.nextGate, cfg.minCoins),
+		fraction = tier.fraction, coins = Quests.rewardFor(tier.fraction * math.clamp(ctx.coinShare or 1, 0, 1), ctx.nextGate, cfg.minCoins),
 		island = if chosen.scope == "island" then ctx.island else nil, bonus = nil,
 	}
 	if ctx.rng() < cfg.bonusChance then
@@ -283,6 +284,17 @@ function Quests.rewardCoins(q: Quest, nextGate: number, minCoins: number): numbe
 		return math.max(minCoins, math.floor(locked))
 	end
 	return Quests.rewardFor(q.fraction, nextGate, minCoins)
+end
+
+-- display9: what a claim pays and the chip shows: the locked reward, then the tree's Treasure Nose (RewardCoins,
+-- the player's tree stat; 0 without it). QuestFlow claims with it and QuestModel shows it.
+function Quests.paidCoins(q: Quest, nextGate: number, minCoins: number, rewardBonus: number?): number
+	local coins = Quests.rewardCoins(q, nextGate, minCoins)
+	local b = rewardBonus or 0
+	if type(b) ~= "number" or b ~= b or b <= 0 or b == math.huge then
+		return coins
+	end
+	return math.floor(coins * (1 + b))
 end
 
 -- Locks an old quest (saved before rewards were stored). Priced at the current gate, but when the draw-time gate is

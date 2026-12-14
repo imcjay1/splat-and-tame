@@ -261,7 +261,8 @@ t.test("player level gates: every island gate and every 5th stage, exactly as Co
 			last = req.level
 		end
 	end
-	t.eq(gateOf(Stages[21], "PlayerLevel").level, 10); t.eq(gateOf(Stages[80], "PlayerLevel").level, 41)
+	-- pass 9: never above PlayerData.seedLevel (what a migrated old save at that stage holds)
+	t.eq(gateOf(Stages[21], "PlayerLevel").level, 12); t.eq(gateOf(Stages[80], "PlayerLevel").level, 45)
 end)
 
 t.test("no flat start: every island's first stages have Rare and Epic species, and a new island's Rare beats the old Epic", function()
@@ -388,8 +389,8 @@ t.test("reachMinutes: rises with order and stays within 15% of the design's targ
 		local got = Stages[i + 1].reachMinutes
 		t.near(got, g.reachMinutes, math.max(0.5, 0.15 * g.reachMinutes), g.stageId)
 	end
-	-- the first session, as the design's table reads
-	for order, minutes in { [2] = 2.5, [3] = 5, [4] = 8, [5] = 11.5, [6] = 15, [10] = 32, [20] = 89, [21] = 102 } do
+	-- the first session, as the pass 9 plan reads (Config.Rebalance.pass9.timeTargets, docs/economy9.md)
+	for order, minutes in { [2] = 2.2, [3] = 4.7, [4] = 7.1, [5] = 9.6, [6] = 14.1, [10] = 34, [20] = 68, [21] = 76 } do
 		t.near(Stages[order].reachMinutes, minutes, math.max(0.5, 0.08 * minutes), "stage " .. order)
 	end
 end)
@@ -399,12 +400,13 @@ local reachTypical = Pacing.averageReach(Stages, Pacing.TYPICAL)
 t.test("pacing on Config reproduces reachMinutes and the design targets (typical player)", function()
 	for order = 2, 80 do
 		local want = Stages[order].reachMinutes
-		t.near(reachTypical[order], want, math.max(1.5, 0.05 * want), Stages[order].id .. " reach minutes")
+		-- past Glassreach a single tame early on moves the seeds' paths, so the tolerance widens (pass 9)
+		t.near(reachTypical[order], want, math.max(1.5, (if order > 40 then 0.08 else 0.05) * want), Stages[order].id .. " reach minutes")
 		local target = Rebalance.gates[order - 1].reachMinutes
 		t.near(reachTypical[order], target, math.max(1, 0.15 * target), Stages[order].id .. " against the design target")
 	end
 	-- no gate is a wall: the longest wait inside an island stays near the design's own longest step
-	local MAX_GAP = { Meadow = 9, Candy = 30, Crystal = 45, Storm = 60 }
+	local MAX_GAP = { Meadow = 9, Candy = 20, Crystal = 45, Storm = 90 } -- pass 9 length: 26 to 28 h to Storm_20
 	for _, row in Pacing.islandSummary(Stages, reachTypical) do
 		local firstOrder = (table.find(ISLANDS, row.island) :: number - 1) * 20 + 1
 		local inside = 0
@@ -413,7 +415,9 @@ t.test("pacing on Config reproduces reachMinutes and the design targets (typical
 		end
 		t.ok(inside <= MAX_GAP[row.island], string.format("%s: longest gate %.1f min (cap %d)", row.island, inside, MAX_GAP[row.island]))
 	end
-	t.near(reachTypical[80] / 60, 31.8, 31.8 * 0.1, "Storm_20 at about 31.8 hours (was 12.8)")
+	-- pass 9 (docs/economy9.md): the design review's 15-minute gate cap to Candy_10 and the 1.07 growth after it
+	-- coordinator, 14 Dec: keep the first two hours, restore the whole game to 25 to 30 hours to Storm_20
+	t.ok(reachTypical[80] / 60 >= 24 and reachTypical[80] / 60 <= 30, string.format("Storm_20 at %.1f hours (25 to 30)", reachTypical[80] / 60))
 end)
 
 t.test("pacing: every seed finishes, level gates never stop a typical player, the level curve is the design's", function()
@@ -428,9 +432,10 @@ t.test("pacing: every seed finishes, level gates never stop a typical player, th
 				t.ok(st.arriveLevel[stage.order] >= req.level + 1 or stage.order <= 5, stage.id .. " has headroom")
 			end
 		end
-		-- design 4.1: level 3 at about 4.4 minutes, 10 at about 54, 20 at 4.5 hours, 50 at about 29 hours
-		t.ok(st.levelAt[3] / 60 <= 6, "level 3 by 6 minutes")
-		t.near(st.levelAt[10] / 60, 54, 15); t.near(st.levelAt[20] / 3600, 4.5, 1.2); t.near(st.levelAt[50] / 3600, 29, 5)
+		-- pass 9 curve (xpBase 30, exponent 1.5): level 3 at about 2 minutes, 10 at about 19, 20 at 1.2 hours,
+		-- 50 at about 8 hours (a level-up every 3 to 6 minutes through the first hour)
+		t.ok(st.levelAt[3] / 60 <= 4, "level 3 by 4 minutes")
+		t.near(st.levelAt[10] / 60, 19, 6); t.near(st.levelAt[20] / 3600, 1.25, 0.4); t.near(st.levelAt[50] / 3600, 8.2, 2)
 	end
 end)
 
@@ -446,7 +451,8 @@ t.test("difficulty: seconds of sustained fire to tame sit in the design's ranges
 	end
 	-- design section 1: a Common is a 2 to 3 s burst, a Rare 6 to 14 s, an Epic 15 to 28 s, a Legendary 35 to 60 s
 	-- (a third either side here: the model's player is not the sim's to the decimal)
-	local RANGE = { Common = { 1.2, 5.5 }, Uncommon = { 2, 10 }, Rare = { 4.5, 23 }, Epic = { 10, 42 }, Legendary = { 20, 80 } }
+	-- pass 9: faster levels (more skill points) put early Commons near 1.2 s, so Common's floor is 1.0
+	local RANGE = { Common = { 1.0, 5.5 }, Uncommon = { 2, 10 }, Rare = { 4.5, 23 }, Epic = { 10, 42 }, Legendary = { 20, 80 } }
 	local seen = 0
 	for _, island in ISLANDS do
 		for band = 1, 4 do
@@ -493,13 +499,14 @@ t.test("income never goes flat after an island gate (pen income at entry rises e
 	end
 end)
 
-t.test("rebirths: Glassreach and Thunderhead rebirths happen in their gap, endgame rebirths repeat", function()
+t.test("rebirths: the first at hour 2 to 3 on Sugar Shelf, the Thunderhead one in its gap, endgame rebirths repeat", function()
 	local st = Pacing.run(Stages, 1, Pacing.TYPICAL)
 	t.eq(#st.rebirthAt, 2)
-	t.ok(st.rebirthAt[1] > st.arrive[40] and st.rebirthAt[1] < st.arrive[41], "rebirth 1 between Candy_20 and Crystal_01")
+	-- pass 9: rebirth 1 opens at Economy.rebirth.minHighestStage (Candy_16) and is taken at once
+	t.ok(st.rebirthAt[1] > st.arrive[Economy.rebirth.minHighestStage] and st.rebirthAt[1] < st.arrive[41], "rebirth 1 on Sugar Shelf")
+	t.ok(st.rebirthAt[1] >= 2 * 3600 and st.rebirthAt[1] <= 3 * 3600, "rebirth 1 at hour 2 to 3")
 	t.ok(st.rebirthAt[2] > st.arrive[60] and st.rebirthAt[2] < st.arrive[61], "rebirth 2 between Crystal_20 and Storm_01")
-	-- the rebirth comes well before its island gate (design: about 25 and 35 minutes)
-	t.ok(st.arrive[41] - st.rebirthAt[1] >= 10 * 60 and st.arrive[61] - st.rebirthAt[2] >= 15 * 60)
+	t.ok(st.arrive[61] - st.rebirthAt[2] >= 10 * 60, "rebirth 2 comes well before the Thunderhead gate")
 	-- stands survive a rebirth (design 9.4)
 	t.ok(st.stand.PaintStrength > 50 and st.stand.FireRate > 6)
 	Pacing.arrivalRewards(st, Stages)

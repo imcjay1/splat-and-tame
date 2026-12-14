@@ -158,6 +158,7 @@ RetentionCopy.sessions = {
 	spinNext = "Next free spin in {time}",
 	chances = "Chances",
 	chanceRow = "{pct}%",
+	sliceCoins = "{name}: {coins}",
 	won = "You won {what}",
 	-- the playtime tab
 	giftAt = "{minute} min",

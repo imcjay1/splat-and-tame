@@ -45,7 +45,8 @@ end
 
 -- state: ClientState (quests, highestStage). logic: Shared/Logic/Quests. cfg: Config.Quests. nextGate: the player's
 -- Progress.nextGateCoins at their highest stage. now: os.time().
-function QuestModel.view(state: any, logic: any, cfg: any, nextGate: number, now: number): View
+-- rewardBonus: the tree's RewardCoins stat (display9: the chip shows what the claim pays, Logic/Quests.paidCoins).
+function QuestModel.view(state: any, logic: any, cfg: any, nextGate: number, now: number, rewardBonus: number?): View
 	local q = if state ~= nil then state.quests else nil
 	local secondsLeft = logic.secondsToRotation(now)
 	local h, m = logic.hm(secondsLeft)
@@ -64,7 +65,8 @@ function QuestModel.view(state: any, logic: any, cfg: any, nextGate: number, now
 			params = { n = quest.target, island = quest.island },
 			progress = QuestModel.shownProgress(quest.kind, quest.progress, quest.target), target = quest.target,
 			ratio = math.clamp(quest.progress / math.max(quest.target, 1), 0, 1), done = done,
-			coins = logic.rewardCoins(quest, nextGate, cfg.minCoins), bonus = quest.bonus,
+			coins = if logic.paidCoins then logic.paidCoins(quest, nextGate, cfg.minCoins, rewardBonus) else logic.rewardCoins(quest, nextGate, cfg.minCoins),
+			bonus = quest.bonus,
 			expired = not done and logic.isExpired(quest, nextGate, cfg),
 		}
 		table.insert(view.rows, row)

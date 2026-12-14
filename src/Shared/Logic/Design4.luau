@@ -270,9 +270,20 @@ function Design4.streakTier(retention: any, streak: number): any?
 end
 
 -- Returns coins, the seconds counted, the cap in seconds and the rate used.
-function Design4.offlineCoins(retention: any, incomePerSecond: number, secondsAway: number, treeRate: number, treeHours: number, streakHours: number): (number, number, number, number)
+-- Base offline rate at this highest stage: Retention.offline.rate, falling in a straight line to lateRate between
+-- lateFromStage and lateToStage (pass 9 length). Without those fields, or without a stage, the plain rate.
+function Design4.offlineBaseRate(retention: any, highestStage: number?): number
 	local o = retention.offline
-	local rate = math.min(o.maxRate, o.rate + math.max(0, num(treeRate, 0)))
+	if highestStage == nil or o.lateRate == nil or o.lateFromStage == nil or o.lateToStage == nil then
+		return o.rate
+	end
+	local t = math.clamp((num(highestStage, 1) - o.lateFromStage) / math.max(1, o.lateToStage - o.lateFromStage), 0, 1)
+	return o.rate + (o.lateRate - o.rate) * t
+end
+
+function Design4.offlineCoins(retention: any, incomePerSecond: number, secondsAway: number, treeRate: number, treeHours: number, streakHours: number, highestStage: number?): (number, number, number, number)
+	local o = retention.offline
+	local rate = math.min(o.maxRate, Design4.offlineBaseRate(retention, highestStage) + math.max(0, num(treeRate, 0)))
 	local capSeconds = math.min(o.maxCapHours, o.capHours + math.max(0, num(treeHours, 0)) + math.max(0, num(streakHours, 0))) * 3600
 	local seconds = math.clamp(num(secondsAway, 0), 0, capSeconds)
 	return math.floor(math.max(0, num(incomePerSecond, 0)) * seconds * rate), seconds, capSeconds, rate

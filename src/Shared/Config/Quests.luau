@@ -4,7 +4,8 @@
 -- keyed by `def` id, so nothing here is text.
 --
 -- Every player holds `slots` quests at a time. A claimed quest is replaced straight away until the player has
--- claimed `dailyClaimCap` that UTC day (slots x 3 = 9), which keeps the trivial ones from being farmed and gives
+-- claimed `dailyClaimCap` that UTC day (30: pass 9 sized it and the targets so quests last a 60-minute first sitting),
+-- which keeps the trivial ones from being farmed and gives
 -- the "all done, new quests in Hh Mm" state its meaning. At 00:00 UTC the set rotates: quests still in progress
 -- are replaced, finished ones stay until claimed.
 --
@@ -29,8 +30,8 @@
 --   repeatable  may be drawn up to `repeatCap` times a UTC day (others once)
 local Quests = {
 	slots = 3,
-	dailyClaimCap = 9,
-	repeatCap = 3,
+	dailyClaimCap = 30, -- pass 9: was 9, which a new player cleared in the first 10 minutes of the first sitting
+	repeatCap = 6, -- pass 9: was 3; with 24 claims a day the repeatable easy ones must not run out first
 	minCoins = 25, -- a reward never pays less than this
 	bonusChance = 0.25,
 	luckBonusMinutes = 5,
@@ -47,17 +48,17 @@ local Quests = {
 	-- refunds or quest payouts (which would let one quest feed another).
 	earnReasons = { PenIncome = true, Flock = true },
 	pool = {
-		{ id = "TameHere", kind = "Tame", tier = "easy", weight = 30, repeatable = true, scope = "island", group = "tamecount", target = { min = 5, max = 14 } },
-		{ id = "TameMore", kind = "Tame", tier = "medium", weight = 10, repeatable = true, scope = "island", group = "tamecount", minStage = 4, target = { min = 14, max = 32 } },
-		{ id = "TameRare", kind = "Tame", tier = "medium", weight = 16, minRank = 3, group = "tamerank", target = { min = 1, max = 3 } },
+		{ id = "TameHere", kind = "Tame", tier = "easy", weight = 30, repeatable = true, scope = "island", group = "tamecount", target = { min = 20, max = 25 } },
+		{ id = "TameMore", kind = "Tame", tier = "medium", weight = 10, repeatable = true, scope = "island", group = "tamecount", minStage = 4, target = { min = 45, max = 50 } },
+		{ id = "TameRare", kind = "Tame", tier = "medium", weight = 16, minRank = 3, group = "tamerank", target = { min = 2, max = 4 } },
 		{ id = "TameEpic", kind = "Tame", tier = "hard", weight = 8, minRank = 4, group = "tamerank", minStage = 6, target = { min = 1, max = 2 } },
 		{ id = "NewSpecies", kind = "Tame", tier = "medium", weight = 14, newOnly = true, needs = "species", target = { min = 1, max = 2 } },
 		{ id = "OpenChest", kind = "Chest", tier = "easy", weight = 14, needs = "chest", target = { min = 1, max = 1 } },
 		{ id = "EquipPet", kind = "EquipPet", tier = "easy", weight = 24, needs = "equip", target = { min = 1, max = 1 } },
-		{ id = "EarnCoins", kind = "EarnCoins", tier = "medium", weight = 20, repeatable = true, needs = "income", group = "coins", coinsFraction = 0.30 },
-		{ id = "EarnBig", kind = "EarnCoins", tier = "hard", weight = 6, repeatable = true, needs = "income", group = "coins", minStage = 3, coinsFraction = 0.80 },
+		{ id = "EarnCoins", kind = "EarnCoins", tier = "medium", weight = 20, repeatable = true, needs = "income", group = "coins", coinsFraction = 0.50 },
+		{ id = "EarnBig", kind = "EarnCoins", tier = "hard", weight = 6, repeatable = true, needs = "income", group = "coins", minStage = 3, coinsFraction = 1.0 },
 		{ id = "VisitStage", kind = "VisitStage", tier = "medium", weight = 14, needs = "visit", target = { min = 1, max = 1 } },
-		{ id = "LevelPet", kind = "PetLevel", tier = "medium", weight = 14, needs = "levelable", target = { min = 1, max = 3 } },
+		{ id = "LevelPet", kind = "PetLevel", tier = "medium", weight = 14, needs = "levelable", target = { min = 2, max = 4 } },
 		{ id = "TameAlpha", kind = "Alpha", tier = "hard", weight = 10, needs = "alpha", target = { min = 1, max = 1 } },
 		{ id = "JoinFlock", kind = "Tame", tier = "medium", weight = 8, flockOnly = true, target = { min = 2, max = 5 } },
 	},

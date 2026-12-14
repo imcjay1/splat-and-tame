@@ -160,6 +160,46 @@ function PromptModel.coinsAction(short: string, eta: string?, alt: string?, copy
 	return base
 end
 
+-- Long waits (pass 9 econ retune: a Storm gate can be "about 6.5 h of income"): past LONG_ETA the card does not lead with
+-- the time. It leads with the best faster route, in this order, and the time follows small ("or about 6 h of income"):
+--   1. a stamp still to earn on this stage, 2. a claimable or nearly done quest or achievement, 3. an upgrade that raises
+--   income (Pen Space while the pen is full, an unspent skill point), 4. a rebirth that would get there sooner.
+-- routes: { stamp, task, upgrade, rebirth } as ready sentences (nil when that route is not open). Returns the lead line
+-- and the small line (nil when the time leads, as it does under LONG_ETA or with no faster route).
+PromptModel.LONG_ETA = 30 * 60
+PromptModel.ROUTE_ORDER = { "stamp", "task", "upgrade", "rebirth" }
+function PromptModel.gateNext(short: string, seconds: number?, routes: { [string]: string? }, copy: any): (string, string?)
+	local eta = if seconds == nil then nil else PromptModel.affordText(seconds, copy.time)
+	if seconds ~= nil and seconds <= PromptModel.LONG_ETA then
+		return PromptModel.coinsAction(short, eta, PromptModel.lowerFirst(routes.stamp), copy), nil
+	end
+	for _, key in PromptModel.ROUTE_ORDER do
+		local r = routes[key]
+		if type(r) == "string" and r ~= "" then
+			local small = if eta then (string.gsub(copy.orTime, "{eta}", eta)) else nil
+			return r, small
+		end
+	end
+	return PromptModel.coinsAction(short, eta, nil, copy), nil
+end
+
+-- Would a rebirth now get the player to `cost` sooner? Rebirth keeps the stages but spends the coins, and multiplies
+-- income by nextMult / mult. True when cost at the new rate beats what is left at the old one.
+function PromptModel.rebirthShortens(coins: number, cost: number, rate: number, mult: number, nextMult: number): boolean
+	if rate <= 0 or mult <= 0 or nextMult <= mult then
+		return false
+	end
+	local now = math.max(0, cost - coins) / rate
+	local after = cost / (rate * nextMult / mult)
+	return after < now
+end
+
+-- "x2" for a multiplier ratio (one decimal when it is not whole).
+function PromptModel.multText(ratio: number): string
+	local r = math.floor(ratio * 10 + 0.5) / 10
+	return if r == math.floor(r) then string.format("%d", r) else string.format("%.1f", r)
+end
+
 -- A sentence used as the second half of another ("Catch 2 more..." -> "catch 2 more..."), or nil.
 function PromptModel.lowerFirst(text: string?): string?
 	if type(text) ~= "string" or text == "" then

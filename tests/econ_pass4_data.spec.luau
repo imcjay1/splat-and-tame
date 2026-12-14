@@ -19,9 +19,10 @@ end
 
 t.test("addPlayerXp: banks XP, levels up, queues XpGained and LevelUp, emits events", function()
 	local s, ctx = newSession(), ctxAt(NOW)
-	local r = E.addPlayerXp(s, ctx, 59, "Tame")
-	t.eq(r.amount, 59); t.eq(r.level, 1); t.eq(r.levelsGained, 0)
-	t.eq(s.data.xp, 59); t.eq(#s.queue.levelUps, 0)
+	local first = Design4.xpToNext(P, 1) -- 30 since pass 9
+	local r = E.addPlayerXp(s, ctx, first - 1, "Tame")
+	t.eq(r.amount, first - 1); t.eq(r.level, 1); t.eq(r.levelsGained, 0)
+	t.eq(s.data.xp, first - 1); t.eq(#s.queue.levelUps, 0)
 	r = E.addPlayerXp(s, ctx, 1, "Tame")
 	t.eq(r.level, 2); t.eq(r.levelsGained, 1); t.eq(s.data.level, 2); t.eq(s.data.xp, 0)
 	t.eq(#s.queue.levelUps, 1); t.eq(s.queue.levelUps[1].level, 2); t.eq(s.queue.levelUps[1].points, 1)

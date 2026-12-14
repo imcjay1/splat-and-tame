@@ -28,7 +28,7 @@ local Unlocks: { Feature } = {
 	{ id = "WeeklyQuests", stage = 10, lock = "Stage", surface = "quest panel Weekly tab" },
 	{ id = "MakeShiny", stage = 12, lock = "Stage", surface = "Fuse tab Make Shiny" },
 	{ id = "MakeGold", stage = 21, lock = "Stage", surface = "Fuse tab Make Gold" },
-	{ id = "Rebirth", stage = 40, lock = "Stage", surface = "rebirth stand" },
+	{ id = "Rebirth", stage = 36, lock = "Stage", surface = "rebirth stand" },
 }
 
 return Unlocks

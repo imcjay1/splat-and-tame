@@ -93,7 +93,12 @@ t.test("progression sanity: Crystal gate, pen space and rebirth costs are in sen
 	-- pass 4: stands cost real money (Range 50 x 2.6^n), but the first levels stay inside the first gates
 	t.ok(rangeTo4 < 700, "range 4 costs " .. rangeTo4)
 	t.ok(rangeTo4 < Config.StageById.Meadow_03.gate[1].amount, "three Range levels cost less than Mushroom Hollow's gate")
-	t.ok(C.rebirthCost(Config.Economy, 0) >= 2e8, "rebirth is after Candy_20")
+	-- pass 9: rebirth 1 opens on Sugar Shelf (about hour 2.5) and costs about 10 minutes of income there, under
+	-- the gate it opens beside
+	local opens = Config.Stages[Config.Economy.rebirth.minHighestStage]
+	t.ok(opens.island == "Candy", "rebirth opens on Sugar Shelf")
+	t.ok(C.rebirthCost(Config.Economy, 0) < Config.Stages[opens.order + 1].gate[1].amount, "rebirth 1 costs less than the next gate")
+	t.ok(C.rebirthCost(Config.Economy, 0) >= Config.Stages[opens.order - 5].gate[1].amount, "and is no impulse buy")
 end)
 
 return t.finish()

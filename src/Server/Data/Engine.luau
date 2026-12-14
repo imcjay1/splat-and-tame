@@ -1816,13 +1816,14 @@ function Engine.create(deps: Deps)
 		if d.lastOnlineAt > 0 then
 			local away = math.max(0, ctx.now - d.lastOnlineAt)
 			if pass4 then
-				-- Retention.offline: 40% for 2 hours; Night Shift adds rate, Long Nap and the streak add hours
-				-- (ceilings 60% and 12 hours). Stays shorter than Economy.offlineMinSeconds earn nothing.
+				-- Retention.offline: 30% for 2 hours (falling to lateRate past Candy_10, pass 9); Night Shift adds rate,
+				-- Long Nap and the streak add hours (ceilings 60% and 12 hours). Stays shorter than
+				-- Economy.offlineMinSeconds earn nothing.
 				local tier = E.streakTier(s, ctx.now)
 				local coins, seconds, capSeconds = 0, 0, 0
 				if away >= Config.Economy.offlineMinSeconds then
 					coins, seconds, capSeconds = D4.offlineCoins(Retention, E.incomePerSecond(s, ctx.now), away,
-						tree(s, "OfflineRate"), tree(s, "OfflineHours"), if tier then tier.offlineCapHours else 0)
+						tree(s, "OfflineRate"), tree(s, "OfflineHours"), if tier then tier.offlineCapHours else 0, d.highestStage)
 				end
 				if coins > 0 then
 					d.offline.pendingCoins += coins
@@ -1844,7 +1845,8 @@ function Engine.create(deps: Deps)
 			return { rate = Config.Economy.offlineRate, capSeconds = Config.Economy.offlineCapSeconds }
 		end
 		local tier = E.streakTier(s, now)
-		local _, _, capSeconds, rate = D4.offlineCoins(Retention, 0, 0, tree(s, "OfflineRate"), tree(s, "OfflineHours"), if tier then tier.offlineCapHours else 0)
+		local _, _, capSeconds, rate = D4.offlineCoins(Retention, 0, 0, tree(s, "OfflineRate"), tree(s, "OfflineHours"),
+			if tier then tier.offlineCapHours else 0, s.data.highestStage)
 		return { rate = rate, capSeconds = capSeconds }
 	end
 

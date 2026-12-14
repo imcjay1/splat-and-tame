@@ -39,6 +39,8 @@ local Config = {
 	PlotDecor = require(script.PlotDecor),
 	-- pass 9 session retention: playtime gifts, the daily spin, server events (src/Server/Retention/SessionService)
 	Sessions = require(script.Sessions),
+	-- pass 9 reward budget: what new reward sources may pay (Logic/EconBudget, docs/economy9.md)
+	EconBudget = require(script.EconBudget),
 	-- pass 9 retention boosts: friends together, group perk, favourite prompt, welcome-back boost, codes
 	Boosts = require(script.Boosts),
 	Codes = require(script.Codes),

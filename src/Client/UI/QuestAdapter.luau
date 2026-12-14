@@ -7,6 +7,7 @@ local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
 local QuestModel = require(script.Parent.QuestModel)
+local Design4 = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("Design4")) :: any
 
 local QuestAdapter = {}
 
@@ -15,7 +16,10 @@ local Config = Deps.Config
 function QuestAdapter.view(): QuestModel.View
 	local state = ClientState.get()
 	local gate = Deps.Progress.nextGateCoins(Config.Stages, if state then state.highestStage or 1 else 1, Config.Economy)
-	return QuestModel.view(state, Deps.Quests, Config.Quests, gate, os.time())
+	-- display9: the tree's Treasure Nose is part of what a claim pays, so the chip includes it
+	local ranks = if state and type(state.tree) == "table" and type(state.tree.ranks) == "table" then state.tree.ranks else {}
+	local bonus = if Config.StatTree then Design4.treeStats(Config.StatTree, ranks).RewardCoins else 0
+	return QuestModel.view(state, Deps.Quests, Config.Quests, gate, os.time(), bonus)
 end
 
 function QuestAdapter.islandName(id: string): string?
