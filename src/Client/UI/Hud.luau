@@ -447,10 +447,7 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 
 	-- the stat tree's XP bar (StatTree/XpBar mounted into this block): clear of the thumbstick and the fire zone
 	if els.xpBlock then
-		setBlock(els.xpBlock, HudModel.xpRect({
-			viewW = info.viewW, viewH = info.viewH, margin = info.margin, touch = info.form ~= "desktop",
-			side = rects.side, fireX = rects.fireZone.x, coins = rects.coins,
-		}))
+		setBlock(els.xpBlock, rects.xp) -- pass 7: bottom centre (portrait: under the objective), tested clear of every keep-out
 	end
 
 	-- pass 7: the main rail (grid, captions) and the utility row (icon-only; a column in portrait). The touch Players
