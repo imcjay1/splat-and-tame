@@ -142,4 +142,26 @@ t.test("locked bubble progress: have / need per kind, never full while locked", 
 	t.eq(LM.progress(nil, have), nil)
 end)
 
+t.test("with a panel open, the coin plate never sits under the panel (Cameron, 14 Dec), at every test size", function()
+	local Kit7 = require("../src/Client/UI/Kit7")
+	Kit7.use(Theme7) -- pure module: it takes the tokens from its caller
+	local TOP = 58 -- Roblox's top bar row, screen px
+	for _, v in SIZES do
+		local name, w, h, touch = v[1], v[2], v[3], v[4]
+		-- the HUD gui starts under the top bar; the panel gui is the whole screen with the inset as its margin
+		local hinfo = L.compute(w, h - TOP, touch, nil)
+		local hud = L.hud(hinfo, 6, { quest = true, utility = 4, players = touch })
+		local s = hinfo.scale
+		local plate = { x = hud.coins.x * s, y = TOP + hud.coins.y * s, w = hud.coins.w * s, h = hud.coins.h * s }
+		local pinfo = L.compute(w, h, touch, { top = TOP, left = 0, bottom = 0, right = 0 })
+		local clear = L.coinPlateBottomPx(hud, s, TOP, 6)
+		local shell = Kit7.shell(pinfo.form, pinfo.viewW, pinfo.viewH, pinfo.scale, pinfo.margin, clear / pinfo.scale)
+		local ps = pinfo.scale
+		local panel = { x = shell.x * ps, y = shell.y * ps, w = shell.w * ps, h = shell.h * ps }
+		t.ok(not L.overlaps(plate, panel), name .. ": the coin plate is under the panel")
+		t.ok(panel.y + panel.h <= h + 1e-6, name .. ": the panel runs off the bottom")
+		t.ok(shell.h > 0, name .. ": the panel kept a height")
+	end
+end)
+
 return t.finish()

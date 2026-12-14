@@ -6,6 +6,7 @@
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
+local GuiService = game:GetService("GuiService")
 
 local UI = script.Parent
 
@@ -165,6 +166,14 @@ local function applyLayout()
 	Hud.applyLayout(info, rects)
 	Toasts.applyLayout(rects.toasts, rects.toastRows)
 	Banners.applyLayout(info)
+	-- the coin plate stays while a panel is open, so the panel's top clears it (Cameron, 14 Dec)
+	Panels.setTopClear(function(): number?
+		local okI, tl = pcall(function()
+			return GuiService:GetGuiInset()
+		end)
+		local inset = if okI and tl then (tl :: Vector2).Y else 0
+		return Layout.coinPlateBottomPx(rects, info.scale, inset, 6)
+	end)
 	Panels.applyLayout(info)
 	Notify.applyLayout(info, rects)
 	Leaderboard.applyLayout(function(rowCount: number)

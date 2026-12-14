@@ -497,6 +497,12 @@ end
 
 -- The host reads its own view size: the panels gui ignores the GUI inset (the backdrop dims the whole screen), so
 -- the HUD's Info is only a trigger. The window still sits inside the safe area, using the real insets as margins.
+-- UI.client hands over the coin plate's bottom edge in screen px (the panel's top stays below it).
+local topClear: (() -> number?)? = nil
+function Panels.setTopClear(fn: () -> number?)
+	topClear = fn
+end
+
 function Panels.applyLayout(_hudInfo: Layout.Info?)
 	local size = gui.AbsoluteSize
 	if size.X < 10 or size.Y < 10 then
@@ -513,7 +519,9 @@ function Panels.applyLayout(_hudInfo: Layout.Info?)
 	layoutInfo = info
 	rootScale.Scale = info.scale
 	rootFrame.Size = UDim2.fromScale(1 / info.scale, 1 / info.scale)
-	shell = Kit7.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+	-- the coin plate stays on screen while a panel is open: the shell's top clears it (screen px -> design px)
+	local clearPx = topClear and topClear() or nil
+	shell = Kit7.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, if clearPx then clearPx / info.scale else nil)
 	winW, winH = shell.w, shell.h
 	local hasTabs = tabsApi ~= nil
 	window.Size = UDim2.fromOffset(winW + 2 * PAD, winH + 2 * PAD)

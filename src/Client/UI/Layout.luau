@@ -363,6 +363,12 @@ function Layout.blockBounds(r: Rect, pad: number, W: number, H: number): (Rect, 
 	return { x = r.x - pl, y = r.y - pt, w = r.w + pl + pr, h = r.h + pt + pb }, pl, pt
 end
 
+-- Where the coin plate ends on screen (px from the top of the screen): the HUD gui sits under Roblox's top bar
+-- (insetTopPx), its rects are design px at hudScale. A panel's top stays below this plus `gapPx`.
+function Layout.coinPlateBottomPx(h: Hud, hudScale: number, insetTopPx: number, gapPx: number): number
+	return insetTopPx + (h.coins.y + h.coins.h) * hudScale + gapPx
+end
+
 -- Cell (column, row) of tile i in a grid of `cols` columns, row-first. Pure.
 function Layout.gridCell(i: number, cols: number): (number, number)
 	local c = math.max(1, cols)
