@@ -445,7 +445,7 @@ end
 ------------------------------------------------------------------------ art tiles
 -- A colour tile with a soft burst of rays behind the art (brand book 10). A CanvasGroup clips the rotated rays to
 -- the tile's rounded top. Uses the ui7_burst image once uploaded; until then, 12 drawn rays.
-function Blocks7.artTile(parent: Instance, rampKey: string, p: { Size: UDim2, Position: UDim2?, ZIndex: number?, radius: number?, rays: boolean? }): CanvasGroup
+function Blocks7.artTile(parent: Instance, rampKey: string, p: { Size: UDim2, Position: UDim2?, ZIndex: number?, radius: number?, rays: boolean?, top: number?, bottom: number? }): CanvasGroup
 	local ramp = T.ramp(rampKey)
 	local g = Instance.new("CanvasGroup")
 	g.Name = "ArtTile"
@@ -455,7 +455,7 @@ function Blocks7.artTile(parent: Instance, rampKey: string, p: { Size: UDim2, Po
 	g.BorderSizePixel = 0
 	g.ZIndex = p.ZIndex or 3
 	corner(g, p.radius or T.radius.card)
-	gradient(g, ramp.top, ramp.bottom)
+	gradient(g, p.top or ramp.top, p.bottom or ramp.bottom)
 	if p.rays ~= false then
 		local burstId = Icons7.get("tiles", "burst")
 		if burstId ~= "" then
