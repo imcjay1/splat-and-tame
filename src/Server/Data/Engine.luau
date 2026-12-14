@@ -665,7 +665,8 @@ function Engine.create(deps: Deps)
 			-- ceiling, and the Shiny and Gold odds of that island.
 			local island, index = stage.island, stage.index
 			local rank = Config.RarityById[rarity].rank
-			if rank < 6 and input.source ~= "Alpha" then
+			-- Team Tame assists (pass 9, R7) never roll the upgrade: the finisher keeps the Mythic or Secret chance
+			if rank < 6 and input.source ~= "Alpha" and input.assist ~= true then
 				local every = L.Rolls.pityThreshold(Config.Rarities, Tables, island, index, "Mythic")
 				local force = every > 0 and (d.pity.sinceMythic or 0) + 1 >= every
 				local upgrade = L.Rolls.rollTameUpgradeAt(Config.Rarities, Tables, island, index, luck, ctx.rng, force)
@@ -813,6 +814,7 @@ function Engine.create(deps: Deps)
 			penFull = res.penFull,
 			incomePerSecond = if res.added then contribution(s, owned, now) else 0,
 			source = input.source,
+			assist = if input.assist == true then true else nil, -- Team Tame helper (pass 9)
 		}
 
 		indexRewards(s, ctx, owned.rarity, isNew)

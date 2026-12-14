@@ -68,6 +68,27 @@ Combat.hp = {
 	dropsPerHp = 10, -- damage numbers read as paint drops: damage 1 shows "10"
 }
 
+-------------------------------------------------------------------------------- team tame (pass 9, R7)
+-- Assist credit (src/Server/Creatures/AssistLogic): the finishing hit still tames, and every other player whose
+-- share of the paint on the creature is at least `share` also gets the creature (their own finish roll at their
+-- own luck, no Mythic or Secret upgrade roll). A player's own paint fades once they stop painting it, and only
+-- active painting counts towards qualifying, so an idle or AFK player cannot qualify with one stray shot.
+Combat.assist = {
+	enabled = true,
+	share = 0.25, -- share of the paint on the creature (0..1) a helper needs
+	minPaint = 0.1, -- and at least this much of the full bar painted themselves
+	minHits = 3, -- active hits on this creature (blaster or splash while active; pets never count as hits)
+	recentSeconds = 8, -- last active hit on this creature no longer ago than this at the tame
+	activeSeconds = 15, -- a hit is active when the player fired by hand within 1.5 s, or moved within this
+	graceSeconds = 3, -- a helper's own paint holds this long after their last hit...
+	halfLifeSeconds = 4, -- ...then halves every this many seconds until they paint again
+	rangeStuds = 150, -- helper's character within this of the creature when it is tamed
+	maxPlayers = 3, -- helpers per tame (with share 0.25 at most 3 can qualify anyway)
+	maxPlayersRare = 7, -- Rare and above, and Golden Flock members: everyone who qualifies
+	rareMinRank = 3, -- Rare
+	flockCoinScale = 1, -- share of the flock tame coin bonus a helper gets (1 = same as the finisher)
+}
+
 -------------------------------------------------------------------------------- evasion
 -- Tier = byRarity + islandBonus + (alphaBonus on an Alpha), capped at maxTier; a speciesTier entry
 -- replaces the rarity part. The reserved first tame is always tier 0. Flock members use flockTier.

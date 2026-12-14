@@ -50,6 +50,7 @@ local CombatMath = require(script.Parent.CombatMath)
 local EvasionLogic = require(script.Parent.EvasionLogic)
 local CombatService = require(script.Parent.CombatService)
 local CombatNet = require(script.Parent.CombatNet)
+local AssistLogic = require(script.Parent.AssistLogic)
 local Combat = require(Shared:WaitForChild("Config"):WaitForChild("Combat")) :: any
 
 local A = World.CreatureAttributes
@@ -76,6 +77,7 @@ local HISTORY_CAP = math.max(2, math.ceil(VALID.maxRewindSeconds * VALID.history
 local HISTORY_EVERY = 1 / VALID.historyHz
 local EV = Combat.evasion
 local HP = Combat.hp
+local ASSIST: AssistLogic.Cfg = Combat.assist
 local RESERVED_SPEED_MUL = 0.5 -- first-tame Common is slow
 local LURE_LIFETIME = 120
 local PITY_LIFETIME = 180
@@ -173,6 +175,7 @@ type Live = {
 	slowUntil: number, -- Flee Slow (stat tree): movement x slowFactor until then
 	slowFactor: number,
 	paintHold: number, -- Paint Hold of the last player to hit it (slower fade)
+	contrib: AssistLogic.Ledger, -- Team Tame (pass 9): each player's fading paint, for assist credit
 }
 
 type Flight = { model: Model, root: BasePart, pivotToRoot: CFrame, rot: CFrame, p0: Vector3, p1: Vector3, p2: Vector3, t0: number, dur: number }
@@ -678,6 +681,7 @@ local function spawnCreature(o: SpawnOpts): Live?
 		slowUntil = -math.huge,
 		slowFactor = 1,
 		paintHold = 0,
+		contrib = AssistLogic.new(),
 	}
 	CollectionService:AddTag(model, World.Tags.LiveCreature)
 	addLive(live)
@@ -1434,15 +1438,8 @@ local function swapToRolled(live: Live, plan: TameLogic.Plan, rarityDef: any): b
 	return true
 end
 
-local function tame(player: Player, live: Live)
-	live.tamed = true
-	local data = DataService.get(player)
-	if not data then
-		live.tamed = false
-		return
-	end
-	local luck = DataService.getLuck(player)
-	local deps: TameLogic.Deps = {
+local function tameDeps(): TameLogic.Deps
+	return {
 		rarities = Config.Rarities,
 		creatures = Config.Creatures,
 		finishes = Config.Finishes,
@@ -1451,6 +1448,131 @@ local function tame(player: Player, live: Live)
 		rollFinish = Rolls.rollFinish,
 		oddsOneIn = Rolls.oddsOneIn,
 	}
+end
+
+local function tameSource(live: Live): string
+	return if live.isFlock then "Flock" elseif live.source == "FirstTame" then "Tag" else live.source
+end
+
+-- Team Tame (pass 9, R7): every other player who did a real share of the paint (AssistLogic.qualify) gets the
+-- species that was shot: their own finish roll at their own luck, and no Mythic or Secret upgrade roll (the
+-- finisher keeps that). Alphas and reserved creatures never give assists. Each assist is a real tame (pen, Index,
+-- quests, XP), with the source of the creature itself, so flock quests count it. Returns the granted helpers.
+type Assist = { player: Player, result: { [string]: any }, share: number }
+local assistReach: (Player, Live) -> boolean -- set in the shots section, once aimPoint and canTag exist
+local function grantAssists(finisher: Player, live: Live): { Assist }
+	local out: { Assist } = {}
+	if not ASSIST.enabled or live.alpha or live.reservedFor ~= 0 or next(live.contrib) == nil then
+		return out
+	end
+	local now = os.clock()
+	local rank = (Config.RarityById[live.speciesRarity] or { rank = 1 }).rank
+	local yes, no = AssistLogic.qualify(live.contrib, finisher.UserId, now, ASSIST, AssistLogic.cap(ASSIST, rank, live.isFlock), function(userId: number): boolean
+		local p = Players:GetPlayerByUserId(userId)
+		return p ~= nil and isAlive(p) and assistReach(p, live)
+	end)
+	local source = tameSource(live)
+	for _, v in yes do
+		local p = Players:GetPlayerByUserId(v.userId)
+		if p and DataService.get(p) then
+			local luck = DataService.getLuck(p)
+			local okPlan, plan = pcall(TameLogic.resolve, tameDeps(), {
+				speciesId = live.def.id,
+				speciesRarity = live.speciesRarity,
+				available = live.available,
+				luck = luck,
+				finishLuckMultiplier = if live.isFlock then FLOCK.finishLuckMultiplier else 1,
+				rng = rand,
+				noUpgrade = true,
+			})
+			if okPlan then
+				local okGrant, result = pcall(DataService.grantTame, p, {
+					creatureId = plan.creatureId,
+					rarity = plan.rarity,
+					finish = plan.finish,
+					islandId = live.islandId,
+					stageOrder = SpawnLogic.tameStageOrder(live.stageOrder, highestStageOf(p)),
+					source = source,
+					oddsOneIn = plan.oddsOneIn,
+					luck = luck,
+					assist = true, -- Economy skips the Mythic and Secret upgrade roll
+				})
+				if okGrant and type(result) == "table" then
+					result.assist = true
+					table.insert(out, { player = p, result = result, share = v.share })
+					if live.isFlock then
+						flockTamed[p.UserId] = (flockTamed[p.UserId] or 0) + 1
+						local bonus = math.floor((result.incomePerSecond or 0) * FLOCK.tameRewardIncomeSeconds * ASSIST.flockCoinScale)
+						if bonus > 0 then
+							DataService.addCoins(p, bonus, Events.CoinReason.Flock)
+						end
+					end
+				else
+					warn("CreatureService: assist grantTame failed: " .. tostring(result))
+				end
+			end
+		end
+	end
+	local denied: { any } = {}
+	for _, v in no do
+		table.insert(denied, { userId = v.userId, share = v.share, reason = v.reason })
+	end
+	if #out > 0 or #denied > 0 then
+		local helpers: { any } = {}
+		for _, a in out do
+			table.insert(helpers, { player = a.player, share = a.share, creatureId = a.result.creatureId, rarity = a.result.rarity })
+		end
+		Events.server:emit(Events.Names.TeamTame, {
+			finisher = finisher, uid = live.uid, creatureId = live.def.id, rarity = live.speciesRarity,
+			source = source, isFlock = live.isFlock, helpers = helpers, denied = denied,
+		})
+	end
+	return out
+end
+
+-- Tell everyone on a team tame who they tamed it with: TameResult.teamUserIds (the others' UserIds) for the
+-- reveal, and one Notify "TeamTame" toast with the others' display names (the UI joins them with its own words).
+local function sendTeam(finisher: Player, finisherResult: { [string]: any }, assists: { Assist })
+	local members: { { player: Player, result: { [string]: any } } } = { { player = finisher, result = finisherResult } }
+	for _, a in assists do
+		table.insert(members, { player = a.player, result = a.result })
+	end
+	for _, m in members do
+		local ids: { number } = {}
+		local names: { string } = {}
+		for _, o in members do
+			if o.player ~= m.player then
+				table.insert(ids, o.player.UserId)
+				table.insert(names, o.player.DisplayName)
+			end
+		end
+		m.result.teamUserIds = ids
+		if m.player ~= finisher then
+			Net.fire("TameResult", m.player, m.result)
+		end
+		Net.fire("Notify", m.player, "TeamTame", {
+			creatureId = m.result.creatureId, rarity = m.result.rarity, names = names, assist = m.player ~= finisher,
+		})
+	end
+end
+
+local function teamNames(assists: { Assist }): { { userId: number, displayName: string } }
+	local out = {}
+	for _, a in assists do
+		table.insert(out, { userId = a.player.UserId, displayName = a.player.DisplayName })
+	end
+	return out
+end
+
+local function tame(player: Player, live: Live)
+	live.tamed = true
+	local data = DataService.get(player)
+	if not data then
+		live.tamed = false
+		return
+	end
+	local luck = DataService.getLuck(player)
+	local deps = tameDeps()
 	local ok, planOrErr = pcall(TameLogic.resolve, deps, {
 		speciesId = live.def.id,
 		speciesRarity = live.speciesRarity,
@@ -1472,7 +1594,7 @@ local function tame(player: Player, live: Live)
 		return Rolls.oddsOneIn(Config.Rarities, rarity, live.available, luck)
 	end)
 	forcedRare[player.UserId] = nil
-	local source = if live.isFlock then "Flock" elseif live.source == "FirstTame" then "Tag" else live.source
+	local source = tameSource(live)
 	local ok2, result = pcall(DataService.grantTame, player, {
 		creatureId = plan.creatureId,
 		rarity = plan.rarity,
@@ -1492,6 +1614,10 @@ local function tame(player: Player, live: Live)
 		return
 	end
 
+	local assists = grantAssists(player, live)
+	if #assists > 0 then
+		sendTeam(player, result, assists) -- before the finisher's TameResult, which then carries teamUserIds
+	end
 	Net.fire("TameResult", player, result)
 	-- Everything below follows Economy's result (it may have rolled a Mythic or Secret, a Shiny or Gold, or
 	-- clamped the creature to the band ceiling), never the spawn plan.
@@ -1513,6 +1639,7 @@ local function tame(player: Player, live: Live)
 			rarity = rolled.rarity,
 			finish = rolled.finish,
 			oddsOneIn = rolled.oddsOneIn,
+			helpers = if #assists > 0 then teamNames(assists) else nil,
 		})
 		if rolled.rarity == "Secret" then
 			Net.fireAll("Announcement", Events.Announcements.SkyTakeover, {
@@ -1632,8 +1759,19 @@ local function canTag(player: Player, live: Live, cache: { [string]: boolean }?)
 	return DataService.isIslandUnlocked(player, live.islandId)
 end
 
+-- Team Tame: a helper must still be near the creature and allowed to tag it when it is tamed.
+assistReach = function(player: Player, live: Live): boolean
+	local root = rootOf(player)
+	return root ~= nil and (root.Position - aimPoint(live)).Magnitude <= ASSIST.rangeStuds and canTag(player, live)
+end
+
 -------------------------------------------------------------------------------- damage pipeline
 local petNextAt: { [Player]: number } = {}
+-- Team Tame activity (os.clock): the last hand-fired shot (FireShot remote, never Auto Tag) and the last time an
+-- Auto Tag owner's character moved. An Auto Tag shot counts as active only within Combat.assist.activeSeconds of
+-- moving, so a player idling with Auto Tag on never qualifies for assists.
+local manualShotAt: { [number]: number } = {}
+local movedAt: { [number]: number } = {}
 
 -- Warn stage-mates on higher islands (Combat.evasion.flockAlertRadius): they turn wary and scatter.
 local function flockAlert(live: Live, tx: number, tz: number)
@@ -1679,6 +1817,9 @@ local function damageCreature(player: Player, live: Live, damage: number, crit: 
 	local paint, added, done = CombatMath.applyDamage(live.paint, damage, live.maxHp)
 	local first = next(live.painters) == nil
 	live.painters[player.UserId] = (live.painters[player.UserId] or 0) + added
+	-- Team Tame: pets and splash add paint, but only a blaster hit by an active player is a hit (AssistLogic)
+	local active = kind == "blaster" and AssistLogic.isActive(now, manualShotAt[player.UserId], movedAt[player.UserId], Combat.blaster.maxTravelSeconds, ASSIST)
+	AssistLogic.add(live.contrib, player.UserId, added, now, active, ASSIST)
 	live.paint = paint
 	live.lastHitAt = now
 	live.model:SetAttribute(A.Paint, paint)
@@ -1708,7 +1849,7 @@ local function damageCreature(player: Player, live: Live, damage: number, crit: 
 		kind = kind, damage = damage, crit = crit, paint = paint, tamed = done,
 	})
 	if done then
-		tame(player, live) -- the player who lands the finishing hit gets the tame
+		tame(player, live) -- the finishing hit tames; helpers with a real share get it too (grantAssists)
 	end
 	return drops, paint, done
 end
@@ -1943,10 +2084,12 @@ local function decayPaint(now: number, dt: number)
 				for userId, amount in l.painters do
 					l.painters[userId] = amount * k
 				end
+				AssistLogic.scale(l.contrib, k)
 				l.paint = p
 				if p <= 0.001 then
 					l.paint = 0
 					table.clear(l.painters)
+					table.clear(l.contrib)
 					l.model:SetAttribute(A.PaintedBy, 0)
 				end
 				l.model:SetAttribute(A.Paint, l.paint)
@@ -2521,7 +2664,11 @@ local function autoTagLoop()
 						s = AutoTagLogic.newStill(now, pos.X, pos.Y, pos.Z)
 						stillStates[p] = s
 					end
-					local still = AutoTagLogic.step(s, now, pos.X, pos.Y, pos.Z, hum.MoveDirection.Magnitude > 0.01)
+					local moving = hum.MoveDirection.Magnitude > 0.01
+					if moving then
+						movedAt[p.UserId] = now
+					end
+					local still = AutoTagLogic.step(s, now, pos.X, pos.Y, pos.Z, moving)
 					local st = shooters[p]
 					local ready = st == nil or now >= st.tat - COOLDOWN_TOLERANCE
 					if still and ready and AutoTagLogic.intervalReady(lastAutoShot[p], now) then
@@ -2588,6 +2735,8 @@ local function onPlayerRemoving(player: Player)
 	shooters[player] = nil
 	petNextAt[player] = nil
 	playerPos[player.UserId] = nil
+	manualShotAt[player.UserId] = nil
+	movedAt[player.UserId] = nil
 	PenDisplay.clear(player)
 	local list = table.clone(liveList)
 	for _, l in list do
@@ -2643,7 +2792,10 @@ function CreatureService.start()
 	BlasterRig.start()
 	CombatNet.start()
 	CombatService._bind(applyDamageImpl)
-	Net.onEvent("FireShot", onFireShot)
+	Net.onEvent("FireShot", function(player: Player, origin: Vector3, direction: Vector3, targetUid: string?, clientTime: number)
+		manualShotAt[player.UserId] = os.clock() -- a shot from the client is the player's own (Team Tame activity)
+		onFireShot(player, origin, direction, targetUid, clientTime)
+	end)
 	Events.server:on(Events.Names.LureRequested, function(payload)
 		local p = payload.player
 		if AutoTagLogic.lureAction(rootOf(p) ~= nil, false, true) == "spawn" then

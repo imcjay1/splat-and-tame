@@ -98,7 +98,7 @@ Services.DataService = {
 	"setBonusSource(player: Player, name: string, coins: number, luck: number) -- pass 9: a standing bonus from another server service (transient, never saved). coins adds into the income bonus bracket, luck multiplies in as (1 + sum of luck). Names in use: 'Friends' (Social/FriendsService), 'Group' (Social/GroupService). 0, 0 removes it.",
 	"getUpgradeValue(player: Player, upgradeId: UpgradeId) -> number",
 	"isIslandUnlocked(player: Player, islandId: IslandId) -> boolean",
-	"grantTame(player: Player, input: { uid: CreatureUid?, creatureId: CreatureId, rarity: RarityId, finish: FinishId, islandId: IslandId, stageOrder: number?, source: string, oddsOneIn: number, luck: number }) -> TameResult",
+	"grantTame(player: Player, input: { uid: CreatureUid?, creatureId: CreatureId, rarity: RarityId, finish: FinishId, islandId: IslandId, stageOrder: number?, source: string, oddsOneIn: number, luck: number, assist: boolean? }) -> TameResult",
 	"   -- stageOrder (v2): Stage.order of the stage it was tamed on (the creature's StageId attribute). nil = the player's highestStage minus Economy.stage.hubEggStageOffset, min 1 (hub eggs)",
 	"   -- adds to pen (penFullPolicy), index, pity, stats; fires StatePatch; emits Events CreatureTamed; returns the full TameResult",
 	"   -- caller (Creatures) then sends TameResult to the client and Announcement if Legendary+",
