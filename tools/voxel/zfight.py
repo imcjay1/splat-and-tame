@@ -699,14 +699,73 @@ def island_far_issues(island: str, index: dict | None = None) -> list[dict]:
     return _far_cache[island]
 
 
+def piece_overlay_conflicts(kids=None) -> dict[str, int]:
+    """Overlay parts against base parts inside one piece (the pairs `conflicts` skips because faces of one piece never
+    count against each other): a translucent (Glass water) or Neon (glow) part whose face lies in the plane of a
+    same-facing face of an opaque part of the same piece, overlapping by more than MIN_AREA. Roblox spawns each part of
+    a piece at the same CFrame, so the part pairs look coincident in Studio, but only these faces can z-fight.
+    {KitId: pairs}; empty when every overlay face is clear of its base (the case for the whole kit on 14 Dec 2026)."""
+    out: dict[str, int] = {}
+    mesh_dir = os.path.join(kit.REPO, "assets", "kit", "meshes")
+    names = kids if kids is not None else sorted(f[:-4] for f in os.listdir(mesh_dir) if f.endswith(".glb"))
+    for kid in names:
+        path = os.path.join(mesh_dir, kid + ".glb")
+        if not os.path.exists(path):
+            continue
+        ms = glb.read(path)["meshes"]
+        if len(ms) < 2:
+            continue
+        R = [_mesh_rects(m) for m in ms]
+        over = [bool(m["neon"] or m["colour"][3] < 1) for m in ms]
+        n = 0
+        for i in (i for i, o in enumerate(over) if o):
+            for j in (j for j, o in enumerate(over) if not o):
+                for a, s1, p1, u0, v0, u1, v1 in R[i]:
+                    for b, s2, p2, x0, y0, x1, y1 in R[j]:
+                        if a == b and s1 == s2 and abs(p1 - p2) < TOL and min(u1, x1) - max(u0, x0) > MIN_AREA \
+                                and min(v1, y1) - max(v0, y0) > MIN_AREA:
+                            n += 1
+        if n:
+            out[kid] = n
+    return out
+
+
+def _mesh_rects(m: dict) -> list[tuple]:
+    tri = m["positions"][m["indices"].reshape(-1, 3)]
+    n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    ln = np.linalg.norm(n, axis=1)
+    ok = ln > 1e-9
+    tri, n = tri[ok], n[ok] / ln[ok, None]
+    ax = np.abs(n).argmax(1)
+    out = []
+    for a in range(3):
+        sel = ax == a
+        if not sel.any():
+            continue
+        t = tri[sel]
+        sg = np.sign(n[sel, a])
+        o = [i for i in range(3) if i != a]
+        pl = np.round(t[:, :, a].mean(1), 4)
+        for row in zip(sg, pl, t[:, :, o[0]].min(1), t[:, :, o[1]].min(1), t[:, :, o[0]].max(1), t[:, :, o[1]].max(1)):
+            out.append((a,) + tuple(float(v) for v in row))
+    return out
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("islands", nargs="*", help="islands (and Hub); default every island and the hub")
+    ap.add_argument("--overlays", action="store_true", help="audit water/glow overlay parts against the base parts of the same piece")
     ap.add_argument("--list", type=int, default=0, help="print the first N conflicts in full")
     ap.add_argument("--json", default=None, help="write every conflict to this file")
     ap.add_argument("--fix", action="store_true", help="settle the conflicts in the layout files (see fix_scene)")
     a = ap.parse_args()
+    if a.overlays:
+        bad = piece_overlay_conflicts()
+        print(f"overlay/base coplanar same-facing pairs inside pieces: {sum(bad.values())} in {len(bad)} kit pieces")
+        for k, v in sorted(bad.items(), key=lambda kv: -kv[1])[:20]:
+            print(f"  {k}: {v}")
+        return
     names = a.islands or (layoutfmt.islands() + ["Hub"])
     index = kit.all_entries(include_examples=True)
     if a.fix:

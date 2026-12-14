@@ -1,0 +1,119 @@
+{
+  "name": "H_GardenBed_A",
+  "kitId": "H_GardenBed_A",
+  "def": "tools/voxel/defs/hub/H_GardenBed.py",
+  "variant": "A",
+  "group": "hub",
+  "category": "terrain",
+  "example": false,
+  "tier": "T",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 448,
+  "tags": [
+    "hub",
+    "walkable",
+    "terrain"
+  ],
+  "solid": false,
+  "island": "hub",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    16,
+    3,
+    48
+  ],
+  "span": 48,
+  "footprintStuds": [
+    16.0,
+    3.0,
+    48.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    3.0,
+    48.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.5,
+    -0.0
+  ],
+  "groundY": 3.0,
+  "closedSides": [],
+  "tris": 124,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 2020,
+  "roles": [
+    "flower_a",
+    "flower_b",
+    "grass",
+    "soil",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_GardenBed_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 124,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        3.0,
+        48.0
+      ],
+      "centre": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "s": [
+        16.0,
+        3.0,
+        48.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "5d7d66669c5e6fbd",
+  "glbHash": "d2faf70e69747bf6",
+  "textureHash": {
+    "hub": "b89cd314406d3338"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/H_GardenBed_A.glb",
+    "texture:hub": "assets/kit/textures/H_GardenBed_A__hub.png",
+    "preview:hub": "assets/kit/previews/H_GardenBed_A__hub.png"
+  },
+  "timings": {
+    "build": 0.09,
+    "mesh": 0.458,
+    "bake": 0.059,
+    "render": 1.632
+  }
+}

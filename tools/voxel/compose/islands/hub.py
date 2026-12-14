@@ -180,14 +180,20 @@ class Hub:
     def gardens(self):
         """Hedges and flower beds in the gaps between the plots: hedge, hedge, planter and tree from the rim
         toward the lane in the three free north-south gaps; planters and trees either side of the Puff Bridge lane."""
+        # (hub6, review pass 6 item 7) each garden stands on a raised bed (H_GardenBed_A, top 3 over the lawn, a
+        # 1-stud stone kerb round it): height changes beyond the plaza
+        GB = 3
         for gx, sz in ((-48, -1), (48, 1), (-48, 1)):
+            self.add("H_GardenBed_A", gx, 0, sz * 103, 0, cls="ground", note="raised garden bed")
+            self.slab([gx, 0.5, sz * 103], [16, 1, 48], "ground", "garden bed kerb")
+            self.slab([gx, 1.5, sz * 103], [14, 3, 46], "ground", "garden bed")
             for k, az in (("N_Hedge_Wall_8_A", 120), ("N_Hedge_Wall_8_A", 112), ("D_Planter_B", 99),
-                          ("N_Tree_Puff_S_A", 85)):
+                          ("N_Tree_Puff_S_A", 87)):
                 pal = {"N_Hedge_Wall_8_A": "Meadow", "D_Planter_B": "Meadow_A"}.get(k)
-                pc = self.add(k, gx, 0, sz * az, 90 if k != "N_Tree_Puff_S_A" else 90 * (az % 4), cls="M",
+                pc = self.add(k, gx, GB, sz * az, 90 if k != "N_Tree_Puff_S_A" else 90 * (az % 4), cls="M",
                               **({"palette": pal} if pal else {}))
                 if k == "N_Tree_Puff_S_A":
-                    self.slab([gx, 4, sz * az], [2, 8, 2], "prop", "garden tree trunk")
+                    self.slab([gx, GB + 4, sz * az], [2, 8, 2], "prop", "garden tree trunk")
                 else:
                     self.box_for(pc, 0.9, "garden " + k)
         # (hub4) the Puff Bridge lane's planters and trees went to pay for the Skill Shrine and Fusion Forge
@@ -274,7 +280,9 @@ class Hub:
         plan = {"N": [(-128, 32, None), (-96, 96, "head96"), (0, 64, None), (64, 64, None)],
                 "S": [(-128, 32, None), (-96, 96, "head96"), (0, 32, "buttress"), (32, 64, "headland"), (96, 32, None)],
                 "W": [(-128, 64, None), (-64, 96, "head96"), (32, 32, "buttress"), (64, 64, None)],
-                "E": [(-128, 32, None), (-96, 64, "headland"), (-32, 96, "head96"), (64, 64, None)]}
+                # (hub6) the east had a plain 64 + 32 at its south end that read as a long straight: three lobes now
+                "E": [(-128, 32, None), (-96, 64, "headland"), (-32, 32, "buttress"), (0, 96, "head96"),
+                      (96, 32, None)]}
         ext = dict(ext, head96="T_Rock_Headland_96_H{h}_{v}")
         plain_n = [0]
 
@@ -307,6 +315,14 @@ class Hub:
                     else:
                         p = bp - out * (X.BACK - (X.BACK + X.JUT) / 2)
                         put(ext["cliff"].format(w=w, h=H, v=v), p[0], top - H, p[1], yaw, "bluff")
+                        # (hub6) a rocky rim on the plain stretches too: rocks straddling the lip (none near the bridge)
+                        for t, rk in ((-w / 4, "N_Rock_L_B"), (w / 4, "N_Rock_M_C")) if w >= 64 else ((0, "N_Rock_M_A"),):
+                            q = out * 146 + along * (a2 + w / 2 + t)
+                            if e == "N" and 16 < q[0] < 80:
+                                continue
+                            self.shell.append({"kit": rk, "p": [round(q[0]), -3.5, round(q[1])],
+                                               "yaw": int(abs(q[0] + q[1])) % 4 * 90, "solid": False, "role": "bluff",
+                                               "palette": "Meadow"})
             for a in (-128, -64, 0, 64):
                 lv = "CA"[(a // 64) % 2]                            # lips C and A (456, 484; B is 536)
                 lips = [(a, 64)] if not (e == "N" and a == 0) else [(0, 32), (32, 8), (56, 8)]
