@@ -25,6 +25,8 @@ local PanelModels = require(script.Parent.PanelModels)
 local PenRest = require(script.Parent.PenRest)
 local RewardAdapter = require(script.Parent.RewardAdapter)
 local BuffChip = require(script.Parent.BuffChip)
+local BoostChip = require(script.Parent.BoostChip)
+local BoostModel = require(script.Parent.BoostModel)
 local QuestChip = require(script.Parent.QuestChip)
 local BuffModel = require(script.Parent.BuffModel)
 local Sounds = require(script.Parent.Sounds)
@@ -817,6 +819,23 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	els.buffBlock.group.Visible = buffRect ~= nil
 	els.buffBlock.off = buffRect == nil
 	BuffChip.applyLayout(buffRect)
+
+	-- pass 9 boosts (BoostChip): a chip beside the coin plate on tablets and PCs; on a compact phone a tile in the free
+	-- cell of the "more" fan (it opens and closes with the fan, so the standing phone HUD is unchanged)
+	if els.boostBlock then
+		local boostRect = BoostModel.place(rects, info, Layout, BoostChip.MAX_W)
+		if boostRect then
+			setBlock(els.boostBlock, boostRect)
+		end
+		els.boostBlock.group.Visible = boostRect ~= nil
+		els.boostBlock.off = boostRect == nil
+		local m = Layout.hudMargins(info)
+		local alignRight = boostRect ~= nil and (boostRect.x < rects.coins.x or boostRect.x + boostRect.w >= info.viewW - m.right - 1)
+		local o = Hud.layoutOpts()
+		local cell = if rects.compact then BoostModel.fanCell(rects, o.utility + (if o.players then 1 else 0)) else nil
+		BoostChip.applyLayout(if boostRect then { x = 0, y = 0, w = boostRect.w, h = boostRect.h } else nil, alignRight,
+			if cell then els.utilBlock.inner else nil, cell)
+	end
 
 	-- the stat tree's XP bar (StatTree/XpBar mounted into this block): clear of the thumbstick and the fire zone
 	if els.xpBlock then
@@ -2071,6 +2090,14 @@ function Hud.init(root: Instance)
 				end
 			end
 			task.wait(0.5)
+		end
+	end)
+	local boostBlk = newBlock("Boosts", root, 12, 3)
+	els.boostBlock = boostBlk
+	BoostChip.build(boostBlk.inner, function()
+		local h = buttonHandlers.settings
+		if h then
+			h()
 		end
 	end)
 	local buffBlk = newBlock("Buffs", root, 12, 3)

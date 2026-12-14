@@ -978,6 +978,15 @@ function DataService.setPetBuffs(player: Player, buffs: { [string]: number })
 	end
 end
 
+-- Pass 9: a standing bonus from another service (transient, never saved); 0, 0 removes it. See Contracts/Services.
+function DataService.setBonusSource(player: Player, name: string, coins: number, luck: number)
+	if loadedSession(player) then
+		DataService.act(player, function(sess)
+			E.setBonusSource(sess, name, coins, luck)
+		end)
+	end
+end
+
 function DataService.getPetBuffs(player: Player): { [string]: number }
 	local s = loadedSession(player)
 	return if s then E.getPetBuffs(s) else { Paint = 0, Coins = 0, Luck = 0, Speed = 0, Reach = 0 }

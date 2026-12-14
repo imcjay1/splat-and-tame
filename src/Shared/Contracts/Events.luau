@@ -31,7 +31,7 @@ Events.Names = {
 	FlockStarted = "FlockStarted", -- Creatures. { endsAt, count }
 	FlockEnded = "FlockEnded", -- Creatures. { tamedBy: { [userId]: number } }
 	PurchaseGranted = "PurchaseGranted", -- Commerce.  { player, productId, robux, kind: "Pass" | "Product" }
-	BoostStarted = "BoostStarted", -- Economy/Commerce. { player, boost: "Luck" | "DoubleCoins" | "Invite", untilTime }
+	BoostStarted = "BoostStarted", -- Economy/Commerce. { player, boost: "Luck" | "DoubleCoins" | "Invite" | "Comeback" (pass 9), untilTime }
 	LureRequested = "LureRequested", -- Commerce.  { player } -> Creatures spawns a Rare+ creature near them
 	StageUnlocked = "StageUnlocked", -- Economy.  { player, stageId, order, cost }
 	StageEntered = "StageEntered", -- World.    { player, stageId, first: boolean }
@@ -100,6 +100,7 @@ Events.CoinReason = {
 	Rush = "Rush", -- source (pass 4); never counts toward an earn-coins quest
 	Gift = "Gift", -- source (pass 9: playtime gifts); never counts toward an earn-coins quest
 	Spin = "Spin", -- source (pass 9: the daily spin wheel); never counts toward an earn-coins quest
+	Code = "Code", -- source (pass 9: a redeemed code); never counts toward an earn-coins quest
 }
 
 -- Announcement kinds for the Announcement remote: data shape per kind.

@@ -35,6 +35,9 @@ local Config = {
 	Movement = require(script.Movement),
 	-- pass 9 session retention: playtime gifts, the daily spin, server events (src/Server/Retention/SessionService)
 	Sessions = require(script.Sessions),
+	-- pass 9 retention boosts: friends together, group perk, favourite prompt, welcome-back boost, codes
+	Boosts = require(script.Boosts),
+	Codes = require(script.Codes),
 	-- 14 Dec pass 9: achievements, titles and the hub leaderboards (src/Server/Social, Logic/Achievements)
 	Achievements = require(script.Achievements),
 	-- pass 9 performance budgets (docs/perf9.md): patch batching, creature update rate by distance
