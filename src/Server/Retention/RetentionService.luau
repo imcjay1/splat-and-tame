@@ -17,6 +17,7 @@ local Design4 = require(Shared:WaitForChild("Logic"):WaitForChild("Design4")) ::
 local R = require(Shared:WaitForChild("Logic"):WaitForChild("Retention4")) :: any
 
 local DataBridge = require(script.Parent.DataBridge)
+local ComebackService = require(script.Parent.ComebackService)
 local UnlockService = require(script.Parent.UnlockService)
 
 local RetentionService = {}
@@ -334,13 +335,14 @@ end
 ------------------------------------------------------------------------ welcome back
 -- Sent once on join when the stay was long enough: what the pen earned (already in offline.pendingCoins; the
 -- existing ClaimOfflineEarnings pays it), how long they were away, the cap and whether it cut the stay short.
-local function sendOfflineSummary(player: Player, data: any)
+-- Returns true when the card was sent (pass 9: the welcome-back boost row rides on it, else it gets a toast).
+local function sendOfflineSummary(player: Player, data: any): boolean
 	if not UnlockService.isUnlocked(player, "OfflineEarnings") then
-		return
+		return false
 	end
 	local o = data.offline
 	if type(o) ~= "table" or (o.pendingCoins or 0) <= 0 or (o.pendingSeconds or 0) < Ret.offline.welcomeBackMinSeconds then
-		return
+		return false
 	end
 	local away = if (data.lastOnlineAt or 0) > 0 then math.max(o.pendingSeconds, os.time() - data.lastOnlineAt) else o.pendingSeconds
 	local _, streakHours = R.streakBonus(Ret, data.daily and data.daily.streak or 0)
@@ -352,13 +354,18 @@ local function sendOfflineSummary(player: Player, data: any)
 		rate = Config.Economy.offlineRate or rate
 	end
 	Net.fire("OfflineSummary", player, o.pendingCoins, away, capSeconds, rate, away > capSeconds + 1)
+	return true
 end
 
--- Studio test hook (DevCommands "offline"): the welcome-back card for the profile as it stands.
+-- Studio test hook (DevCommands "offline"): the welcome-back card for the profile as it stands. Pass 9: "offline
+-- 259200" (3 days) also runs the welcome-back boost check, so R6 can be tried without waiting two days.
 function RetentionService.devOfflineSummary(player: Player)
 	local d = DataBridge.view(player)
 	if d then
-		sendOfflineSummary(player, d)
+		local comeback = ComebackService.grant(player, d.lastOnlineAt)
+		if not sendOfflineSummary(player, d) and comeback then
+			Net.fire("Notify", player, "ComebackBoost", { minutes = Config.Boosts.comeback.doubleMinutes })
+		end
 	end
 end
 
@@ -370,6 +377,8 @@ function RetentionService.start()
 	Net.onInvoke("ClaimWeekly", claimWeekly)
 
 	local function onLoaded(player: Player, data: any)
+		-- the save's lastOnlineAt from before this session (the first save of the session rewrites it)
+		local lastOnlineAt = data.lastOnlineAt
 		-- a rush never survives a session (its clock is play time); the next one comes everyMinutes into this one
 		DataBridge.mutate(player, { "rush" }, function(d: any)
 			if type(d.rush) == "table" then
@@ -378,7 +387,12 @@ function RetentionService.start()
 			return nil
 		end)
 		weeklyTouch(player, nil)
-		sendOfflineSummary(player, data)
+		-- pass 9 welcome-back boost: granted before the card so the card shows its row (one card, not two)
+		local comeback = ComebackService.grant(player, lastOnlineAt)
+		local card = sendOfflineSummary(player, data)
+		if comeback and not card then
+			Net.fire("Notify", player, "ComebackBoost", { minutes = Config.Boosts.comeback.doubleMinutes })
+		end
 	end
 	Events.server:on(N.PlayerDataLoaded, function(p: any)
 		onLoaded(p.player, p.data)

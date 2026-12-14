@@ -13,9 +13,25 @@ local PanelModels = require(script.Parent.Parent.PanelModels)
 local Theme7 = require(script.Parent.Parent.Theme7)
 local Kit = require(script.Parent.Kit)
 local Motion = require(script.Parent.Parent.Motion)
+local BoostCopy = require(script.Parent.Parent.BoostCopy)
+local ClientState = require(script.Parent.Parent.ClientState)
 
 local T = Theme7
 local P = Copy.ui7panels :: any
+
+-- Pass 9 (docs/retention9.md R6): the welcome-back boost rides on this card (one card, not two) while it is fresh:
+-- granted in the last 15 minutes and still running. The server grants it before it sends the card.
+local function comebackMinutes(state: any): number?
+	if type(state) ~= "table" or type(state.boosts) ~= "table" or type(state.bonuses) ~= "table" then
+		return nil
+	end
+	local now = workspace:GetServerTimeNow()
+	local untilT, at = state.boosts.comebackUntil or 0, state.bonuses.comebackAt or 0
+	if untilT <= now or at <= 0 or now - at > 15 * 60 then
+		return nil
+	end
+	return math.max(1, math.ceil((untilT - at) / 60))
+end
 
 local function capHours(api: any): string
 	local cfg = api.config.Retention
@@ -63,10 +79,10 @@ return {
 	popup = true, -- a compact centred card, not a full panel (QA ui7 M9)
 	-- the card is as tall as its rows, art tile included (the host caps it to the screen)
 	popupBody = function(form: string): number
-		return OfflineModel.want(T, form)
+		return OfflineModel.want(T, form, comebackMinutes(ClientState.get()) ~= nil)
 	end,
 	noScroll = true, -- its rows are budgeted to the body (OfflineModel.layout), so nothing scrolls
-	watch = { "offline" },
+	watch = { "offline", "bonuses" },
 	render = function(content: Instance, api: any, _args: any)
 		local form: string = api.form
 		local m = PanelModels.offline(api.state(), api.config.Economy.offlineMinSeconds)
@@ -74,7 +90,8 @@ return {
 			-- the welcome-back card (Client/Retention) already paid these coins: never show an empty card
 			task.defer(api.close)
 		end
-		local rows = OfflineModel.layout(T, form, api.contentH or 300)
+		local boostMinutes = comebackMinutes(api.state())
+		local rows = OfflineModel.layout(T, form, api.contentH or 300, boostMinutes ~= nil)
 		local items: { GuiObject } = {}
 		if rows.scene > 0 then
 			table.insert(items, scene(content, rows.scene))
@@ -129,6 +146,14 @@ return {
 		Blocks7.chip(chips, { text = Copy.render(P.away, { away = Format.away(m.seconds) }), ramp = "teal", icon = "clock", form = form, LayoutOrder = 1 })
 		Blocks7.chip(chips, { text = Copy.render(P.earnsFor, { hours = capHours(api) }), ramp = "paper", form = form, LayoutOrder = 2 })
 		table.insert(items, chips)
+
+		-- pass 9: the welcome-back boost row (double coins and a free pod), under the chips
+		if boostMinutes and rows.boost > 0 then
+			local boostRow = Kit.row(content, rows.boost, 4)
+			Blocks7.chip(boostRow, { text = Copy.render(BoostCopy.comebackRow, { minutes = boostMinutes }), ramp = "gold", icon = "shop_doublecoins", form = form,
+				AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0) })
+			table.insert(items, boostRow)
+		end
 
 		local btnRow = Kit.row(content, rows.button, 5)
 		local claimed = false

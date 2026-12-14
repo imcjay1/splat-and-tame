@@ -42,6 +42,8 @@ export type Config = {
 	Onboarding: any?,
 	Rebalance: any?,
 	Movement: any?, -- 14 Dec movement (absent in configs built before it)
+	Boosts: any?, -- pass 9 retention boosts (absent in configs built before it)
+	Codes: { any }?, -- pass 9 codes (validated with Boosts)
 	Perf: any?, -- pass 9 performance budgets (absent in configs built before it)
 }
 
@@ -438,6 +440,88 @@ function Schema.validateMovement(m: any, petSpeedCap: number?, err: (string, ...
 		err("Movement.touchButton: tilePt >= minPt >= 48 (Theme7.touch.min)")
 	elseif type(b.jumpGapPt) ~= "number" or b.jumpGapPt < 8 then
 		err("Movement.touchButton.jumpGapPt: at least 8")
+	end
+end
+
+-- Pass 9 retention boosts (Config/Boosts) and codes (Config/Codes). eggIds: the pod egg ids that exist.
+function Schema.validateBoosts(b: any, codes: any, eggIds: { [string]: boolean }, err: (string, ...any) -> ())
+	local function frac(name: string, v: any, max: number)
+		if type(v) ~= "number" or v ~= v or v < 0 or v > max then
+			err("Boosts.%s: a number from 0 to %s", name, tostring(max))
+		end
+	end
+	local function count(name: string, v: any)
+		if type(v) ~= "number" or v ~= v or v < 1 or v ~= math.floor(v) then
+			err("Boosts.%s: a whole number >= 1", name)
+		end
+	end
+	local function pod(name: string, v: any)
+		if v ~= "CurrentIsland" and not eggIds[v] then
+			err("Boosts.%s: %s is not an egg id or CurrentIsland", name, tostring(v))
+		end
+	end
+	local f, g, fav, cb, cd = b.friends, b.group, b.favourite, b.comeback, b.codes
+	if type(f) ~= "table" or type(g) ~= "table" or type(fav) ~= "table" or type(cb) ~= "table" or type(cd) ~= "table" then
+		err("Boosts: friends, group, favourite, comeback and codes are all required")
+		return
+	end
+	frac("friends.coinsPerFriend", f.coinsPerFriend, 1)
+	frac("friends.luckPerFriend", f.luckPerFriend, 1)
+	count("friends.maxFriends", f.maxFriends)
+	count("friends.retrySeconds", f.retrySeconds)
+	if type(g.groupId) ~= "number" or g.groupId < 0 or g.groupId ~= math.floor(g.groupId) then
+		err("Boosts.group.groupId: a whole number, 0 = perk off")
+	end
+	frac("group.luck", g.luck, 1)
+	pod("group.pod", g.pod)
+	count("group.checkCooldownSeconds", g.checkCooldownSeconds)
+	count("favourite.afterStage", fav.afterStage)
+	frac("favourite.delaySeconds", fav.delaySeconds, 120)
+	count("comeback.minDaysAway", cb.minDaysAway)
+	count("comeback.doubleMinutes", cb.doubleMinutes)
+	count("comeback.cooldownDays", cb.cooldownDays)
+	pod("comeback.pod", cb.pod)
+	for _, k in { "maxLength", "maxFailures", "failWindowSeconds", "lockSeconds" } do
+		count("codes." .. k, cd[k])
+	end
+	if type(codes) ~= "table" then
+		err("Codes: missing")
+		return
+	end
+	local seen: { [string]: boolean } = {}
+	for i, c in codes do
+		local code = c.code
+		if type(code) ~= "string" or not string.match(code, "^[A-Z0-9]+$") or #code > (cd.maxLength or 20) then
+			err("Codes[%d]: code must be upper-case letters and digits, at most maxLength", i)
+		elseif seen[code] then
+			err("Codes: %s is listed twice", code)
+		else
+			seen[code] = true
+		end
+		local r = c.reward
+		if type(r) ~= "table" then
+			err("Codes[%d]: reward missing", i)
+		elseif r.kind == "Coins" then
+			if type(r.gateFraction) ~= "number" or r.gateFraction <= 0 or r.gateFraction > 2 then
+				err("Codes[%d]: Coins needs gateFraction in (0, 2]", i)
+			end
+		elseif r.kind == "LuckBoost" then
+			if type(r.minutes) ~= "number" or r.minutes <= 0 or r.minutes > 120 then
+				err("Codes[%d]: LuckBoost needs minutes in (0, 120]", i)
+			end
+		elseif r.kind == "Egg" then
+			if r.pod ~= "CurrentIsland" and not eggIds[r.pod] then
+				err("Codes[%d]: Egg needs pod = an egg id or CurrentIsland", i)
+			end
+		else
+			err("Codes[%d]: reward kind must be Coins, LuckBoost or Egg", i)
+		end
+		if c.expiresAt ~= nil and (type(c.expiresAt) ~= "number" or c.expiresAt < 1.7e9) then
+			err("Codes[%d]: expiresAt must be an os.time() number", i)
+		end
+		if c.minStage ~= nil and (type(c.minStage) ~= "number" or c.minStage < 1) then
+			err("Codes[%d]: minStage must be a stage order >= 1", i)
+		end
 	end
 end
 
@@ -1428,6 +1512,15 @@ function Schema.validate(c: Config): { string }
 	-- Perf (absent in configs built before it)
 	if c.Perf ~= nil then
 		Schema.validatePerf(c.Perf, err)
+	end
+
+	-- Pass 9 boosts and codes (absent in configs built before them)
+	if c.Boosts ~= nil then
+		local eggIds: { [string]: boolean } = {}
+		for _, e in (c.Eggs and c.Eggs.Eggs) or {} do
+			eggIds[e.id] = true
+		end
+		Schema.validateBoosts(c.Boosts, c.Codes, eggIds, err)
 	end
 
 	return errors
