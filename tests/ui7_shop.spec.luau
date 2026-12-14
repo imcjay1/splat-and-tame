@@ -230,4 +230,48 @@ t.test("QA ui7 m5 / m4: every pod and egg has its own art; every island tab has 
 	t.ok(string.find(fs.readFile("src/Client/UI/Panels/StageEgg.luau"), "ShopModel.eggArt(egg.id", 1, true) ~= nil, "stage egg art")
 end)
 
+t.test("QA ui7 m4 (round 3): slots that rolled the same pod share one card", function()
+	local rows = {
+		{ slot = 1, eggId = "MeadowPod", stock = 0, price = 150, best = false, soldOut = true },
+		{ slot = 2, eggId = "MeadowPod", stock = 3, price = 150, best = true, soldOut = false },
+		{ slot = 3, eggId = "MeadowPod", stock = 2, price = 150, best = false, soldOut = false },
+		{ slot = 4, eggId = "PrismPod", stock = 1, price = 750, best = false, soldOut = false },
+	}
+	local m = ShopModel.mergePods(rows)
+	t.eq(#m, 2, "one Meadow Pod card and the Prism Pod")
+	t.eq(m[1].eggId, "MeadowPod")
+	t.eq(m[1].stock, 5, "stock summed")
+	t.eq(m[1].slot, 2, "bought from the first slot with stock")
+	t.ok(m[1].best and not m[1].soldOut)
+	t.eq(#m[1].slots, 3)
+	t.eq(m[2].slot, 4)
+	t.eq(rows[1].stock, 0, "input untouched")
+	local empty = ShopModel.mergePods({ { slot = 1, eggId = "CandyPod", stock = 0 }, { slot = 2, eggId = "CandyPod", stock = 0 } })
+	t.ok(#empty == 1 and empty[1].soldOut and empty[1].slot == 1, "all sold out: one sold-out card")
+	-- the merged cards are distinct pods with distinct art and names
+	local cards = ShopModel.eggs(m, Icons7)
+	t.ok(cards[1].art ~= cards[2].art, "distinct art")
+	t.ok(string.find(fs.readFile("src/Client/UI/PodBuy.luau"), "ShopModel.mergePods(PanelModels.podRows(", 1, true) ~= nil, "every pod shelf merges")
+end)
+
+t.test("QA ui7 m8 (round 3): big perk icons, labelled keep/reset icons, no empty band", function()
+	local PanelModels = require("../src/Client/UI/PanelModels") :: any
+	local Fit = require("../src/Client/UI/RebirthFit")
+	for _, avail in { 230, 300, 420, 560, 760 } do
+		local f = Fit.fit(PanelModels.rebirthLayout(avail, 48, true), avail, 48, 10, 6, true)
+		t.ok(f.decision <= avail, "decision fits " .. avail)
+		t.ok(f.lists >= Fit.LISTS_MIN, "captioned lists at " .. avail)
+		t.ok(f.tier == "full" or f.tier == "compact", "no caption-less tier")
+		if f.total < avail then
+			t.ok(f.chip == Fit.TILE_MAX and f.lists == Fit.LISTS_MAX and f.hero == Fit.HERO_MAX, "spare height is used at " .. avail)
+		end
+	end
+	local pc = Fit.fit(PanelModels.rebirthLayout(560, 48, true), 560, 48, 10, 6, true)
+	t.ok(pc.chip >= 100, "PC tiles grow (" .. pc.chip .. ")")
+	t.ok(pc.total >= 560 * 0.95, "no empty band at the bottom (" .. pc.total .. " of 560)")
+	local src = fs.readFile("src/Client/UI/Panels/Rebirth.luau")
+	t.ok(string.find(src, "w * 0.4", 1, true) ~= nil, "perk icon about 40 percent of a wide tile")
+	t.ok(string.find(src, "tight", 1, true) == nil, "no caption-less keep/reset row")
+end)
+
 return t.finish()
