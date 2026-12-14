@@ -35,6 +35,7 @@ local Config: any = {
 	StatTree = require("../../src/Shared/Config/StatTree"),
 	Retention = require("../../src/Shared/Config/Retention"),
 	Unlocks = require("../../src/Shared/Config/Unlocks"),
+	EconBudget = require("../../src/Shared/Config/EconBudget"),
 }
 Config.RarityById = byId(Config.Rarities)
 Config.FinishById = byId(Config.Finishes)

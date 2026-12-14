@@ -33,6 +33,8 @@ local Config = {
 	Rebalance = require(script.Rebalance),
 	-- 14 Dec movement: walk speed, sprint, auto-run (src/Server/World/WalkSpeed, src/Client/Movement)
 	Movement = require(script.Movement),
+	-- pass 9 reward budget: what new reward sources may pay (Logic/EconBudget, docs/economy9.md)
+	EconBudget = require(script.EconBudget),
 }
 
 -- Lookups by id (built once)

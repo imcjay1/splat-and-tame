@@ -14,7 +14,7 @@ local Economy = {
 	-- Offline. Pass 4: the rate and the cap are Config.Retention.offline (40% for 2 hours, raised by the tree's
 	-- Night Shift and Long Nap and by the daily streak, ceilings 60% and 12 hours; Logic/Design4.offlineCoins).
 	-- offlineRate and offlineCapSeconds mirror its base values for readers that only show the starting numbers.
-	offlineRate = 0.4, -- = Retention.offline.rate
+	offlineRate = 0.3, -- = Retention.offline.rate
 	offlineCapSeconds = 2 * 3600, -- = Retention.offline.capHours
 	offlineMinSeconds = 120, -- below this nothing is shown
 	offlineAutoClaimSeconds = 60,
@@ -31,9 +31,9 @@ local Economy = {
 		baseCost = 2e8,
 		costGrowth = 6, -- legacy: cost = baseCost * costGrowth ^ rebirths when costSchedule is nil
 		multiplierPerRebirth = 0.5, -- legacy: income multiplier = 1 + rebirths * this when multiplierGrowth is nil
-		minHighestStage = 40, -- rebirth is offered once PlayerData.highestStage >= this
+		minHighestStage = 36, -- rebirth is offered once PlayerData.highestStage >= this (pass 9: Candy_16, hour 2.5)
 		multiplierGrowth = 2, -- income multiplier = multiplierGrowth ^ rebirths
-		costSchedule = { 1e10, 5.5e12, 1.4e15 }, -- cost of rebirth 1, 2, 3 (tuned by tests/lib/pacing_tune.luau: the rebirth lands 25 and 35 minutes before its island gate)
+		costSchedule = { 1.9e+08, 2.9e+11, 2e+15 }, -- cost of rebirth 1, 2, 3 (tuned by tests/lib/pacing_tune.luau: the rebirth lands 25 and 35 minutes before its island gate)
 		endgameGrowth = 2.2, -- rebirth 4+ costs the previous x this (income doubles each time, so each takes a little longer)
 		defaultPerk = "Income",
 		-- Upgrades a rebirth keeps (tester, 12 Dec: Pen Space reset left 26 creatures in an 18-slot pen). The
