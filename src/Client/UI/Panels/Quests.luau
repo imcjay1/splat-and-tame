@@ -44,7 +44,8 @@ local function buildCard(content: Instance, api: any, row: any, order: number): 
 	-- icon tile: the feature colour, the quest's icon on it
 	local _, tile = Ui.surface({
 		Name = "Tile", Position = UDim2.fromOffset(r.tile.x, r.tile.y), Size = UDim2.fromOffset(r.tile.w, r.tile.h - T7.edge.chip),
-		fill = if dim then "grey" elseif row.done then "green" else "feature:quests", radius = T7.radius.button, elevation = 1, ZIndex = 5,
+		-- done: the green tick on a pale well (on a green tile the ui7 tick, itself green, read as a flat blob)
+		fill = if dim then "grey" elseif row.done then "well" else "feature:quests", radius = T7.radius.button, elevation = 1, ZIndex = 5,
 	}, card)
 	local ic = Ui.icon(if row.done then "check" else (row.icon or "quests"), math.floor(r.tile.w * 0.66), P.white, tile)
 	ic.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -66,7 +67,8 @@ local function buildCard(content: Instance, api: any, row: any, order: number): 
 			claimRow(api, row, btn)
 		end, {
 			variant = "green", width = r.bar.w, height = r.bar.h - T7.edge.button, Position = UDim2.fromOffset(r.bar.x, r.bar.y),
-			breathe = true, size = Kit.type("button"), ZIndex = 7,
+			-- no breathe here: a wide button scaling up and down swelled into the reward chip beside it
+			size = Kit.type("button"), ZIndex = 7,
 		})
 	else
 		local barH = math.min(r.bar.h, T7.pick(T7.component.progress.height, api.form))
@@ -146,7 +148,7 @@ return {
 	tabs = function(_api: any): { any }
 		local out: { any } = {}
 		for _, tab in tabsNow() do
-			table.insert(out, { label = (Copy.ui7.questTabs :: any)[tab.id], icon = if tab.locked then "lock" else (if tab.id == "today" then "quests" elseif tab.id == "rush" then "clock" else "star") })
+			table.insert(out, { label = (Copy.ui7.questTabs :: any)[tab.id], locked = tab.locked == true, icon = if tab.id == "today" then "quests" elseif tab.id == "rush" then "clock" else "star" })
 		end
 		return out
 	end,
@@ -164,7 +166,12 @@ return {
 		local view = QuestAdapter.view()
 		local items: { GuiObject } = {}
 		-- the day's claim count sits at the free end of the tab row
-		if api.tabsRight and not api.tabsRight:FindFirstChild("Claimed") then
+		-- rebuilt on every render: it was made once and kept, so it read "0/9 claimed" all session (QA ui7 M3)
+		local oldChip = if api.tabsRight then api.tabsRight:FindFirstChild("Claimed") else nil
+		if oldChip then
+			oldChip:Destroy()
+		end
+		if api.tabsRight then
 			local chip = Ui.chip({
 				text = Copy.render(Copy.quests.claimedChip, { done = view.claimedToday, cap = view.cap }), variant = "paper",
 				width = 120, height = T7.pick(T7.component.chip.height, api.form), AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromScale(1, 0),

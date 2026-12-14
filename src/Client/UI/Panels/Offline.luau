@@ -42,6 +42,8 @@ return {
 	feature = "offline",
 	icon = "clock",
 	noClose = true,
+	popup = true, -- a compact centred card, not a full panel (QA ui7 M9)
+	noScroll = true, -- its rows are budgeted to the body (PanelModels.offlineBudget), so nothing scrolls
 	watch = { "offline" },
 	render = function(content: Instance, api: any, _args: any)
 		local form = api.form
@@ -55,14 +57,16 @@ return {
 		local chipH = T.pick(T.component.chip.height, form)
 		local amountH = T.type("hero", form) + 12
 		local bodyH = T.type("bodyL", form) + 8
-		local fixed = bodyH + amountH + chipH + 6 + btnH + 10 * 4 + 14
-		local sceneH = math.clamp(H - fixed, 72, 200)
+		local sceneH, showBody = PanelModels.offlineBudget(H, bodyH, amountH, chipH + 4, btnH + 4 + T.edge.button)
 		local items: { GuiObject } = {}
-		table.insert(items, scene(content, api, sceneH))
-
-		local body = Kit.row(content, bodyH, 2)
-		Blocks7.text(body, { text = P.welcomeBody, token = "bodyL", form = form, colour = T.colours.inkSoft, ZIndex = 4, fit = true })
-		table.insert(items, body)
+		if sceneH > 0 then
+			table.insert(items, scene(content, api, sceneH))
+		end
+		if showBody then
+			local body = Kit.row(content, bodyH, 2)
+			Blocks7.text(body, { text = P.welcomeBody, token = "bodyL", form = form, colour = T.colours.inkSoft, ZIndex = 4, fit = true })
+			table.insert(items, body)
+		end
 
 		local amountRow = Kit.row(content, amountH, 3)
 		local row = Instance.new("Frame")

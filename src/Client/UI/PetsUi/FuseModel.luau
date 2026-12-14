@@ -139,4 +139,13 @@ function FuseModel.speciesNeed(cards: { any }, state: any, deps: any, creatureId
 	return have, if p then p.need else nil
 end
 
+-- LayoutOrder of the Fuse tab's rows (QA ui7 M5: the main button above the fold). Tablet and PC: the chosen pet,
+-- its actions, then the picker. Phone: the first action, the chosen pet, the other actions, then the picker.
+function FuseModel.rowOrder(form: string?): { head: number, firstAction: number, restActions: number, pickTitle: number, picker: number }
+	if form == nil or form == "phone" then
+		return { firstAction = 1, head = 2, restActions = 2, pickTitle = 20, picker = 21 }
+	end
+	return { head = 1, firstAction = 2, restActions = 1, pickTitle = 20, picker = 21 }
+end
+
 return FuseModel

@@ -235,6 +235,50 @@ function PanelModels.offline(state: any, minSeconds: number)
 	return { show = o.pendingCoins > 0 and o.pendingSeconds >= minSeconds, coins = o.pendingCoins, seconds = o.pendingSeconds }
 end
 
+-- Index rewards row (owner's Studio capture: milestones were plain lines of text). One row of reward chips: the
+-- island's chests first, then the milestones. Each chip is an icon, a label, a small bar and a count or a tick.
+function PanelModels.rewardIcon(kind: string?): string
+	return if kind == "Coins" then "coin" elseif kind == "LuckBoost" then "stat_luck" elseif kind == "PetXp" then "stat_xp"
+		elseif kind == "Egg" then "egg" elseif kind == "Chest" then "chest" else "star"
+end
+
+-- Chip rects for `n` chips across `w` px: up to `perRow` a row (2 on a narrow body), wrapping. Returns the rects
+-- and the height they take.
+function PanelModels.rewardChips(w: number, n: number, form: string?): ({ { x: number, y: number, w: number, h: number } }, number)
+	local gap = 8
+	local perRow = if w < 520 then 2 else 4
+	local cols = math.max(1, math.min(n, perRow))
+	local cw = math.floor((w - (cols - 1) * gap) / cols)
+	local ch = if form == "phone" then 52 else 56
+	local out = {}
+	for i = 1, n do
+		local col, row = (i - 1) % cols, math.floor((i - 1) / cols)
+		out[i] = { x = col * (cw + gap), y = row * (ch + gap), w = cw, h = ch }
+	end
+	local rows = math.ceil(n / cols)
+	return out, if n > 0 then rows * ch + (rows - 1) * gap else 0
+end
+
+-- Welcome back is a compact card with no scroll (QA ui7 M9): its rows are budgeted to the body height `h`. The
+-- amount, the chips and Collect always show; the "kept earning" line shows when there is room for it; the pen
+-- scene takes what is left and is dropped when that is under 56 px. `gap` is the list gap, `pad` the list's own
+-- top and bottom padding. Returns the scene height (0 = none), whether the line shows, and the height used.
+function PanelModels.offlineBudget(h: number, bodyH: number, amountH: number, chipRowH: number, btnRowH: number, gap: number?, pad: number?): (number, boolean, number)
+	local g = gap or 10
+	local need = amountH + chipRowH + btnRowH + g * 2 + (pad or 14)
+	local showBody = h - need >= bodyH + g
+	if showBody then
+		need += bodyH + g
+	end
+	local sceneH = math.floor(math.min(h - need - g, 180))
+	if sceneH < 56 then
+		sceneH = 0
+	else
+		need += sceneH + g
+	end
+	return sceneH, showBody, need
+end
+
 ------------------------------------------------------------------------ shop
 export type ShopRow = {
 	id: string, name: string, kind: string, price: number, buyable: boolean, owned: boolean, robloxId: number, blurb: string,
