@@ -165,15 +165,24 @@ local function progressBar(parent: Instance, api: any, v: any, coins: number, h:
 end
 
 -- Now (paper block) and after rebirth (teal block): a now-to-next pair, brand book 5 (Rebirth is teal).
-local function heroCard(parent: Instance, x: number, w: number, h: number, title: string, value: string, after: boolean, api: any): GuiObject
+-- `bonus` (after card only): the picked perk's gain from this rebirth as a chip at the foot ("+25% income"), when the card
+-- is tall enough; it lives inside the hero, so it never moves the hold button.
+local function heroCard(parent: Instance, x: number, w: number, h: number, title: string, value: string, after: boolean, api: any,
+	bonus: { text: string, icon: string }?): GuiObject
 	local holder, face = Blocks7.block(parent, {
 		ramp = if after then "teal" else "paper", radius = T.radius.card, outline = T.outline.thick, edge = T.edge.card,
 		Size = UDim2.fromOffset(w, h), Position = UDim2.fromOffset(x, 0), ZIndex = 3, Name = if after then "After" else "Now",
 	})
 	Blocks7.text(face, { text = title, token = "label", form = api.form, colour = if after then T.colours.white else INK_SOFT, onColour = after,
 		Size = UDim2.new(1, -12, 0, 20), Position = UDim2.fromOffset(6, 8), ZIndex = 6, fit = true })
+	local chipH = T.pick(T.component.chip.height, api.form)
+	local withBonus = bonus ~= nil and h >= 104
 	Blocks7.text(face, { text = value, token = "hero", form = api.form, colour = if after then T.accent.gold.top else INK, onColour = after,
-		Size = UDim2.new(1, -12, 1, -36), Position = UDim2.fromOffset(6, 30), ZIndex = 6, fit = true })
+		Size = UDim2.new(1, -12, 1, if withBonus then -(36 + chipH + 8) else -36), Position = UDim2.fromOffset(6, 30), ZIndex = 6, fit = true })
+	if withBonus and bonus then
+		Blocks7.chip(face, { text = bonus.text, icon = bonus.icon, ramp = "paper", form = api.form,
+			Position = UDim2.new(0.5, 0, 1, -(chipH + 10)), AnchorPoint = Vector2.new(0.5, 0), ZIndex = 7, Name = "Bonus" })
+	end
 	return holder
 end
 
@@ -246,7 +255,14 @@ return {
 		local gapW = 44
 		local cw = math.floor((W - gapW) / 2)
 		local now = heroCard(heroRow, 0, cw, r.hero, Copy.panels.rebirthNowLabel, Copy.render(Copy.panels.rebirthTimes, { value = Format.value(v.multiplier) }), false, api)
-		local after = heroCard(heroRow, cw + gapW, cw, r.hero, Copy.panels.rebirthAfterLabel, Copy.render(Copy.panels.rebirthTimes, { value = Format.value(v.nextMultiplier) }), true, api)
+		-- the next-rebirth bonus preview: what the picked perk gains from this rebirth
+		local bonus: { text: string, icon: string }? = nil
+		for _, p in perkRows do
+			if p.id == chosen and not p.maxed then
+				bonus = { text = perkEffect(p, p.perLevel), icon = PERK_ICON[p.id] or "rebirth" }
+			end
+		end
+		local after = heroCard(heroRow, cw + gapW, cw, r.hero, Copy.panels.rebirthAfterLabel, Copy.render(Copy.panels.rebirthTimes, { value = Format.value(v.nextMultiplier) }), true, api, bonus)
 		-- rays sit on the card face inside a clipping frame, so they never spill past the card or the panel (QA 10 Dec issue 13)
 		local afterFace = after:FindFirstChild("Face") or after
 		local rayClip = Ui.make("Frame", { Name = "RayClip", BackgroundTransparency = 1, ClipsDescendants = true, Size = UDim2.fromScale(1, 1), ZIndex = 3, Active = false }, afterFace)

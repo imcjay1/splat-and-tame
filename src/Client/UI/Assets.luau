@@ -167,12 +167,13 @@ Assets.UI7_KEYS = {
 	"node_longbarrel", "node_longnap", "node_luckystreak", "node_mastertamer", "node_nightshift", "node_overcharge",
 	"node_packbond", "node_patience", "node_quicktrigger", "node_rapidfire", "node_scholar", "node_splash",
 	"node_splatcrit", "node_stickypaint", "node_thickpaint", "node_thrifty", "node_tracker", "node_trainer",
-	"node_treasurenose", "node_whistle", "pen", "pen_full", "pet_level", "pets", "plus", "pod_candy", "pod_crystal",
-	"pod_meadow", "pod_prism", "pod_storm", "quests", "rare", "rebirth", "robux", "rush", "settings", "shiny", "shop",
-	"shop_autotag", "shop_biggerpen", "shop_doublecoins", "shop_egg", "shop_luckboost", "shop_luckylure",
-	"shop_petslots", "shop_vip", "skillpoint", "skills", "skip", "sound", "sparkle", "star", "stat_coins", "stat_crit",
-	"stat_firerate", "stat_luck", "stat_paint", "stat_petpower", "stat_range", "stat_speed", "stat_xp", "streak",
-	"tame", "unlock", "upgrade", "warning", "weekly",
+	"node_treasurenose", "node_whistle", "pen", "pen_full", "pet_level", "pets", "plus", "pod_candy",
+	"pod_candy_locked", "pod_crystal", "pod_crystal_locked", "pod_meadow", "pod_prism", "pod_storm",
+	"pod_storm_locked", "quests", "rare", "rebirth", "robux", "rush", "settings", "shiny", "shop", "shop_autotag",
+	"shop_biggerpen", "shop_doublecoins", "shop_egg", "shop_luckboost", "shop_luckylure", "shop_petslots", "shop_vip",
+	"skillpoint", "skills", "skip", "sound", "sparkle", "star", "stat_coins", "stat_crit", "stat_firerate",
+	"stat_luck", "stat_paint", "stat_petpower", "stat_range", "stat_speed", "stat_xp", "streak", "tame", "unlock",
+	"upgrade", "warning", "weekly",
 }
 Assets.UI7_TILES = { ui7_teeth = "header_teeth", ui7_dots = "dot_grid", ui7_burst = "burst" } -- key -> file in assets/ui7/tiles
 

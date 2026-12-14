@@ -46,6 +46,7 @@ export type Row = {
 	stock: number?,
 	island: string?, -- an egg's pool island (its stage chip)
 	islandId: string?, -- an egg's pool island id: its tile wears that island's colours, so pods are told apart (QA ui7 m5)
+	promise: string?, -- a locked pod of an island not open yet: "Opens at Sugar Shelf" (grey card, padlock, faded art)
 }
 
 -- The art to draw: the ui7 art once its id is in Assets, else the old uploaded art, else the egg / star icon (which
@@ -149,16 +150,50 @@ function ShopModel.mergePods(rows: { any }): { any }
 	return out
 end
 
+-- The hub pods of islands the player has not opened yet, as locked pod rows for the end of the shelf (locked is a
+-- promise: one open pod no longer sits alone, and the next islands show what is coming). eggs: Config.Eggs (the rare
+-- pod is skipped); islandById: Config.IslandById; isOpen(islandId): the island's _01 stage is unlocked (the server's
+-- rule); opens(islandName): the worded promise. Sorted by island order; a pod already on the shelf is skipped.
+function ShopModel.lockedPods(eggs: { any }, islandById: { [string]: any }, isOpen: (string) -> boolean, shown: { [string]: boolean },
+	opens: (string) -> string): { any }
+	local out: { any } = {}
+	for _, e in eggs do
+		if e.minRarity == nil and not shown[e.id] and not isOpen(e.island) then
+			local isl = islandById[e.island]
+			local name = if isl then isl.displayName else e.island
+			table.insert(out, {
+				slot = 0, eggId = e.id, name = e.displayName, poolIsland = e.island, islandName = name, price = e.price, stock = 0,
+				soldOut = false, canAfford = false, locked = true, best = false, confirm = {}, promise = opens(name),
+				order = if isl then isl.order else 99,
+			})
+		end
+	end
+	table.sort(out, function(a, b)
+		return a.order < b.order
+	end)
+	return out
+end
+
+-- A locked pod's art: its low-saturation version (manifest "eggLocked"), else its own art.
+function ShopModel.eggLockedArt(eggId: string?, icons: any?): string
+	local own = ShopModel.eggArt(eggId, icons)
+	if icons and eggId then
+		return icons.key("eggLocked", eggId, own)
+	end
+	return own
+end
+
 -- Eggs rows from PanelModels.podRows output (the pod shop's own maths: price, stock, lock and value).
 function ShopModel.eggs(pods: { any }, icons: any?): { Row }
 	local out: { Row } = {}
 	for _, p in pods do
-		local state = if p.locked then "locked" elseif p.soldOut then "soldOut" elseif not p.canAfford then "poor" else "buy"
+		local state = if p.locked or p.promise then "locked" elseif p.soldOut then "soldOut" elseif not p.canAfford then "poor" else "buy"
 		table.insert(out, {
-			id = p.eggId or ("slot" .. tostring(p.slot)), kind = "Egg", name = p.name, blurb = p.valueText or p.islandName or "",
+			id = p.eggId or ("slot" .. tostring(p.slot)), kind = "Egg", name = p.name, blurb = p.promise or p.valueText or p.islandName or "",
 			price = p.price, currency = "Coins", robloxId = 0, slot = p.slot, state = state,
-			ribbon = if p.best then "best" else nil, tile = ShopModel.EGG_TILE, art = ShopModel.eggArt(p.eggId, icons), stock = p.stock, island = p.islandName,
-			islandId = p.poolIsland,
+			ribbon = if p.best and not p.promise then "best" else nil, tile = if p.promise then "grey" else ShopModel.EGG_TILE,
+			art = if p.promise then ShopModel.eggLockedArt(p.eggId, icons) else ShopModel.eggArt(p.eggId, icons), stock = p.stock,
+			island = p.islandName, islandId = if p.promise then nil else p.poolIsland, promise = p.promise,
 		})
 	end
 	return out

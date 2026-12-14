@@ -274,4 +274,52 @@ t.test("QA ui7 m8 (round 3): big perk icons, labelled keep/reset icons, no empty
 	t.ok(string.find(src, "tight", 1, true) == nil, "no caption-less keep/reset row")
 end)
 
+t.test("QA follow-up: pods of islands not open yet are grey promise cards with faded art", function()
+	local Eggs = require("../src/Shared/Config/Eggs") :: any
+	local Islands = require("../src/Shared/Config/Islands") :: any
+	local byId: { [string]: any } = {}
+	for _, i in Islands do
+		byId[i.id] = i
+	end
+	local open = { Meadow = true }
+	local locked = ShopModel.lockedPods(Eggs.Eggs, byId, function(id: string): boolean
+		return open[id] == true
+	end, { MeadowPod = true, PrismPod = true }, function(name: string): string
+		return "Opens at " .. name
+	end)
+	t.eq(#locked, 3, "Candy, Crystal and Storm pods")
+	t.eq(locked[1].eggId, "CandyPod", "island order")
+	t.eq(locked[3].eggId, "StormPod")
+	t.eq(locked[1].promise, "Opens at Sugar Shelf")
+	for _, r in locked do
+		t.ok(r.eggId ~= "PrismPod", "never the rare pod")
+	end
+	local cards = ShopModel.eggs(locked, Icons7)
+	for _, c in cards do
+		t.eq(c.state, "locked")
+		t.eq(c.tile, "grey", "grey is locked only")
+		t.ok(c.ribbon == nil, "no ribbon on a promise")
+		t.ok(string.find(c.art, "_locked$") ~= nil, c.id .. " faded art")
+		t.ok(string.find(Icons7.get(c.art), "^rbxassetid://%d+$") ~= nil, c.art .. " uploaded")
+		t.eq(c.blurb, c.promise)
+	end
+	open.Candy = true
+	local later = ShopModel.lockedPods(Eggs.Eggs, byId, function(id: string): boolean
+		return open[id] == true
+	end, { MeadowPod = true }, function(n: string): string
+		return n
+	end)
+	t.eq(#later, 2, "an open island's pod is never a promise, even if the shop did not roll it")
+	local pb = fs.readFile("src/Client/UI/PodBuy.luau")
+	t.ok(string.find(pb, 'islandId .. "_01"', 1, true) ~= nil, "open = the island's _01 stage, as on the server")
+	local shelf = fs.readFile("src/Client/UI/ShopShelf.luau")
+	t.ok(string.find(shelf, 'Blocks7.icon("lock"', 1, true) ~= nil, "corner padlock")
+end)
+
+t.test("QA follow-up: the next-rebirth bonus preview sits inside the hero", function()
+	local src = fs.readFile("src/Client/UI/Panels/Rebirth.luau")
+	t.ok(string.find(src, "perkEffect(p, p.perLevel)", 1, true) ~= nil, "the picked perk's gain")
+	t.ok(string.find(src, 'Name = "Bonus"', 1, true) ~= nil and string.find(src, "h >= 104", 1, true) ~= nil, "a chip, only in a tall hero")
+end)
+
 return t.finish()

@@ -13,9 +13,10 @@ out.append("Icons7.ids = " + tbl(m["icons"], lambda v: v.get("assetId", "")))
 # Lookup sections: name -> icon key. hud/stat/branch/node/product (pass 1); quest (quest kind or def id), questTab,
 # toast (Notify tone or toast kind), milestone (Retention track), trait (pet trait), goal (HUD goal id), setting
 # (Settings row), feature (unlock card feature id, "default"), look (Fuse action or pet look: Star/Shiny/Gold),
-# egg (hub pod or stage egg id: its own art per island and tier), island (island id: its own tab icon).
+# egg (hub pod or stage egg id: its own art per island and tier), island (island id: its own tab icon),
+# eggLocked (hub pod id: its art at low saturation, for a locked card on the pod shelf).
 SECTIONS = ["hud", "stat", "branch", "node", "product", "quest", "questTab", "toast", "milestone", "trait", "goal",
-            "setting", "feature", "look", "egg", "island"]
+            "setting", "feature", "look", "egg", "island", "eggLocked"]
 out.append("Icons7.SECTIONS = { " + ", ".join(f'"{s}"' for s in SECTIONS) + " }")
 for sec in SECTIONS:
     out.append(f"Icons7.{sec} = " + tbl(m[sec], lambda v: v))

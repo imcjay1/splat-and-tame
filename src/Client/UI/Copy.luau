@@ -663,6 +663,7 @@ Copy.ui7shop = {
 	soon = "Coming soon",
 	soldOut = "Sold out",
 	locked = "Locked",
+	opensAt = "Opens at {island}", -- a locked pod of an island not open yet (the shelf's promise cards)
 	mostPopular = "MOST POPULAR",
 	bestValue = "BEST VALUE",
 	bestForYou = "BEST FOR YOU",
