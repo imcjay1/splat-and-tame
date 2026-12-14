@@ -113,11 +113,11 @@ t.test("every literal icon key in src/Client/UI is an Assets key", function()
 			elseif string.match(name, "%.luau$") then
 				local src = fs.readFile(path)
 				for key in string.gmatch(src, 'icon = "([%w_]+)"') do
-					-- pass 7: a ui7 voxel icon key (Shared/Ui/Icons7) is a real key too
-					t.ok(Assets.images[key] ~= nil or Icons7.ids[key] ~= nil, path .. ": unknown icon key " .. key)
+					-- pass 7: a ui7 voxel icon key (Assets.ui7, ids from Shared/Ui/Icons7) is a real key too
+					t.ok(Assets.images[key] ~= nil or Assets.ui7[key] ~= nil or Icons7.ids[key] ~= nil, path .. ": unknown icon key " .. key)
 				end
 				for key in string.gmatch(src, 'Ui%.icon%("([%w_]+)"') do
-					t.ok(Assets.images[key] ~= nil, path .. ": unknown icon key " .. key)
+					t.ok(Assets.images[key] ~= nil or Assets.ui7[key] ~= nil or Icons7.ids[key] ~= nil, path .. ": unknown icon key " .. key)
 				end
 			end
 		end

@@ -636,6 +636,22 @@ function PanelModels.textUnits(text: string): number
 	return math.max(sum, 0.5)
 end
 
+-- UI pass 7: the seven day tiles in ONE row, scroll-free on every device (brand book: Daily). Tiles share the
+-- width evenly, are never taller than 1.4 times their width, and the row is centred in the space it is given.
+-- Today's tile is the same size as the rest; it reads as raised through its colour and block edge, not by growing.
+PanelModels.DAILY7_GAP = 8
+function PanelModels.dailyRow(innerW: number, maxH: number, gapIn: number?): ({ DailyTile }, number)
+	local gap = gapIn or PanelModels.DAILY7_GAP
+	local w = math.floor((innerW - 6 * gap) / 7)
+	local h = math.floor(math.max(72, math.min(maxH, w * 1.4)))
+	local x0 = math.floor((innerW - (7 * w + 6 * gap)) / 2)
+	local tiles: { DailyTile } = {}
+	for day = 1, 7 do
+		tiles[day] = { day = day, x = x0 + (day - 1) * (w + gap), y = 0, w = w, h = h }
+	end
+	return tiles, h
+end
+
 function PanelModels.dailyAmountFit(text: string, boxW: number, maxSize: number, minSize: number): { size: number, lines: { string } }
 	local avail = math.max(boxW - 2, 1)
 	local function sizeFor(s: string): number

@@ -1239,7 +1239,7 @@ function Ui.toggle(parent: Instance, props: { on: boolean, onChange: (boolean) -
 end
 
 export type TabsApi = { frame: Frame, select: (i: number, animate: boolean?) -> (), right: Frame? }
-export type TabSpec = string | { label: string, icon: string? }
+export type TabSpec = string | { label: string, icon: string?, accent: string? } -- accent: this tab's own colour when active
 
 -- Paintbox tabs (brand book 4.3). A row of blocks at their natural width, left-aligned: the active tab is raised in
 -- `opts.accent` (a variant key, default blue) with its label in the ramp's label colour; idle tabs are flat wells with
@@ -1286,7 +1286,7 @@ function Ui.tabs(parent: Instance, labels: { TabSpec }, onSelect: (number) -> ()
 		selected = math.clamp(i, 1, n)
 		for k, t in tabs do
 			local on = k == selected
-			Ui.setVariant(t.face, if on then accent else "well")
+			Ui.setVariant(t.face, if on then ((specs[k] :: any).accent or accent) else "well")
 			local label = t.face:FindFirstChild("Label")
 			if label and label:IsA("TextLabel") and not on then
 				label.TextColor3 = Ui.rgb(P.inkSoft)

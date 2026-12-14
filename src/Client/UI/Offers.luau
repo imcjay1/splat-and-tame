@@ -19,6 +19,8 @@ local Theme7 = require(script.Parent.Theme7)
 local Offers = {}
 
 local T = Theme7
+local Present = require(script.Parent.Present)
+local Cursor = require(script.Parent.Cursor)
 local artHost: Frame
 local priceLabel: TextLabel? = nil
 local startedAt = os.clock()
@@ -37,23 +39,34 @@ local function minutesPlayed(): number
 	return (os.clock() - startedAt) / 60
 end
 
+-- UI pass 7: an offer is a centre moment like any other, so it takes its turn in the presentation queue (Present)
+-- at LOW priority: it never shows over a card, a reveal or an open panel, and it waits behind everything else.
+local presentDone: (() -> ())? = nil
+
 local function hide()
-	if not card.Visible then
-		current = nil
-		return
+	local done = presentDone
+	presentDone = nil
+	if card.Visible then
+		Motion.cancelAll(card)
+		Motion.cancelAll(timerFill)
+		card.Visible = false
+		Cursor.release("offer")
 	end
 	current = nil
-	Motion.cancelAll(card)
-	Motion.cancelAll(timerFill)
-	card.Visible = false
+	if done then
+		done() -- the centre is free: the queue moves on
+	end
 end
 
 function Offers.applyLayout(info: any, sideRect: { x: number, w: number })
-	-- bottom-left, to the right of the side buttons so it never covers them
-	card.Position = UDim2.fromOffset(sideRect.x + sideRect.w + 8, info.viewH - info.margin.bottom - 8)
-	card.Size = UDim2.fromOffset(math.min(340, info.viewW * 0.45), 150 + math.max(0, info.minTouch - 44))
+	-- centre of the screen: it is shown through Present, alone (it used to sit bottom-left beside the HUD buttons)
+	local _ = sideRect
+	card.AnchorPoint = Vector2.new(0.5, 0.5)
+	card.Position = UDim2.fromOffset(math.floor(info.viewW / 2), math.floor(info.viewH / 2))
+	card.Size = UDim2.fromOffset(math.min(360, info.viewW * 0.6), 150 + math.max(0, info.minTouch - 44))
 end
 
+local present: (any, string, string) -> ()
 function Offers.show(offerId: string, reason: string)
 	local product = Deps.Config.ProductById[offerId]
 	if not product or product.robloxId <= 0 then
@@ -68,6 +81,21 @@ function Offers.show(offerId: string, reason: string)
 	if (not full and reason ~= "GateStuck") or minutesPlayed() < Deps.Config.Economy.offers.minMinutesPlayed then
 		return
 	end
+	-- a stale offer is worthless: if its turn has not come within a minute it is dropped
+	Present.enqueue({
+		id = "offer:" .. offerId, priority = Present.priority.low, ttl = 60, maxSeconds = OFFER_SECS + 5,
+		show = function(done: () -> ())
+			presentDone = done
+			present(product, offerId, reason)
+		end,
+		hide = function()
+			presentDone = nil
+			hide()
+		end,
+	})
+end
+
+present = function(product: any, offerId: string, reason: string)
 	current = product
 	kickerLabel.Text = (Copy.offerKickers :: any)[reason] or Copy.panels.offerTitle
 	titleLabel.Text = product.displayName
@@ -80,6 +108,7 @@ function Offers.show(offerId: string, reason: string)
 	Blocks7.artTile(artHost, ShopModel.TILE[product.id] or "gold", { Size = UDim2.fromScale(1, 1), ZIndex = 7 })
 	Blocks7.art(artHost, ShopModel.artKey(product.id, Blocks7.hasIcon), 76, { Position = UDim2.new(0.5, 0, 1, 2), ZIndex = 8 })
 	card.Visible = true
+	Cursor.hold("offer") -- PC: the pointer is free while the card and its buttons are up
 	Motion.pop(card, { peak = 1.06 })
 	Motion.shine(face, { once = true })
 	-- countdown bar drains over the offer's lifetime so the player sees it will leave
