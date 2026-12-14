@@ -29,6 +29,31 @@ local Ui = {}
 Kit7.use(Theme7)
 Ui.theme = Theme7
 
+-- The uploaded ui7 icon ids live in ReplicatedStorage.Shared.Ui.Icons7 (generated from the manifest). Assets is pure
+-- data, so the ids are poured into its ui7 table here, once, before anything draws an icon.
+do
+	local ok, Icons7 = pcall(function()
+		local shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+		return require(shared:WaitForChild("Ui"):WaitForChild("Icons7")) :: any
+	end)
+	if ok and type(Icons7) == "table" then
+		for key in Assets.ui7 do
+			local id = if type(Icons7.ids) == "table" then Icons7.ids[key] else nil
+			if type(id) == "string" then
+				Assets.setUi7(key, id)
+			end
+		end
+		for key, file in Assets.UI7_TILES do
+			local okT, id = pcall(Icons7.get, "tiles", file)
+			if okT and type(id) == "string" then
+				Assets.setUi7(key, id)
+			end
+		end
+	else
+		warn("UiKit: Icons7 not found; ui7 icons fall back to the old glyphs")
+	end
+end
+
 local C = Theme.colours
 local P = Theme7.colours
 

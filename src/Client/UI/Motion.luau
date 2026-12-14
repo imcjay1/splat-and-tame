@@ -762,7 +762,9 @@ local function setBlur(owner: any, on: boolean, dur: number, ease: Ease): any
 	return Motion.tween(blurEffect(), dur, ease, { Size = want })
 end
 
-function Motion.open(frame: GuiObject, opts: { backdrop: GuiObject?, blur: boolean? }?): Handle
+-- opts.from: where the frame starts, as an offset in px from its resting place (a panel growing out of the button
+-- that opened it); default 24 px below.
+function Motion.open(frame: GuiObject, opts: { backdrop: GuiObject?, blur: boolean?, from: Vector2? }?): Handle
 	local o = opts or {}
 	local hs: { any } = {}
 	local reduced = Motion.isReduced()
@@ -776,7 +778,8 @@ function Motion.open(frame: GuiObject, opts: { backdrop: GuiObject?, blur: boole
 		local sc = uiScaleOf(frame)
 		local base = frame.Position
 		sc.Scale = 0.85
-		frame.Position = offsetPos(base, 0, 24)
+		local from = o.from or Vector2.new(0, 24)
+		frame.Position = offsetPos(base, from.X, from.Y)
 		table.insert(hs, Motion.spring(sc, "Scale", 1, "panel"))
 		table.insert(hs, Motion.tween(frame, 0.32, "decel", { Position = base }))
 		if canvas then
