@@ -685,4 +685,9 @@ Copy.ui7panels = {
 	eggOdds = "Odds",
 }
 
+-- ui7: skills (brief 3)
+Copy.ui7skills = {
+	levelReward = "Level {level} reward",
+}
+
 return Copy

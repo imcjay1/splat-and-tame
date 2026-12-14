@@ -477,6 +477,10 @@ task.spawn(function()
 			Hud.setCoinsOnly("panel", open) -- QA ui7 B6: behind a panel only the coin plate stays
 			Hud.setPlateSpot(if open then phonePlateSpot() else nil) -- phones: the plate rides in the panel header
 		end
+		-- per panel (QA N10): Skills puts the skill point plate in its header, so on a phone the coin plate, which
+		-- would sit on top of it, is taken away for as long as that panel is open
+		local info = currentInfo
+		Hud.setPlateHidden(open and info ~= nil and info.form == "phone" and not Panels.wantsCoinPlate())
 		-- one panel replaced by another (a popup-sized one has a different header): re-seat the plate
 		local cur = if open then Panels.current() else nil
 		if open and cur ~= platePanel then
