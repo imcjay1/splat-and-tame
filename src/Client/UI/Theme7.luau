@@ -154,6 +154,17 @@ Theme7.textStroke = { small = 2, medium = 3, large = 4, hero = 5 }
 ------------------------------------------------------------------------ shape
 Theme7.grid = 4 -- every size, gap and inset is a multiple of 4 design px
 Theme7.space = { xs = 4, s = 8, m = 12, l = 16, xl = 24, xxl = 32 }
+-- HUD spacing (owner, 15 Dec: "UI elements should not be touching"): an 8 pt grid. A gap is measured between what is
+-- DRAWN, not between layout rects: a HUD plate or tile draws its ink outline and its block edge outside its rect
+-- (hudBleed), which is how rects 8 px apart came to touch on screen. Layout mirrors these (it requires nothing).
+Theme7.spacing = {
+	grid = 8,
+	hudGap = { phone = 8, tablet = 12, desktop = 12 }, -- pt between any two separate HUD elements
+	tileGap = 8, -- pt between the tiles of the rail and of the utility row or fan
+	panelGap = 12, -- pt between the coin plate and an open panel window
+	hudBleed = { top = 3, side = 3, bottom = 9 }, -- design px drawn outside a HUD rect: outline 3, block edge 6
+	panelBleed = 5, -- design px the panel window's outline draws outside the window
+}
 Theme7.radius = { chip = 8, button = 14, card = 16, panel = 24, pill = 999 }
 Theme7.outline = { thin = 2, normal = 3, thick = 4, panel = 5 } -- UIStroke thickness in ink
 Theme7.edge = { chip = 3, button = 6, card = 5, panel = 8, hud = 5 } -- block edge height (the "voxel side")

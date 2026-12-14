@@ -58,7 +58,8 @@ for _, v in SIZES do
 			local ra = rects[a]
 			t.ok(ra.w > 0 and ra.h > 0, name .. ": " .. a .. " has a size")
 			t.ok(L.inside(ra, info.viewW, info.viewH, info.margin), name .. ": " .. a .. " off screen")
-			t.ok(not L.overlaps(ra, hud.centre), name .. ": " .. a .. " in the centre box")
+			-- the XP bar may cross the centre box on a phone (the brief's phone rule, 14 Dec)
+			t.ok((a == "xp" and info.form == "phone") or not L.overlaps(ra, hud.centre), name .. ": " .. a .. " in the centre box")
 			for _, k in hud.keepOuts do
 				t.ok(not L.overlaps(ra, k), name .. ": " .. a .. " in a touch keep-out")
 			end

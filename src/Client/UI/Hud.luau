@@ -689,10 +689,16 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 		StageStrip.applyLayout(info, span, st.h, {
 			card = { x = st.x - x0, y = 0, w = st.w, h = st.h },
 			chip = { x = gc.x - x0, y = gc.y - y0, w = gc.w, h = gc.h },
+			compact = true,
 		})
 	else
-		setBlock(els.stripBlock, rects.strip)
-		StageStrip.applyLayout(info, rects.strip, rects.stage.h)
+		-- the plate and the gate chip at Layout's rects, the spacing token apart (owner, 15 Dec)
+		local sr, st, gc = rects.strip, rects.stage, rects.gateChip
+		setBlock(els.stripBlock, sr)
+		StageStrip.applyLayout(info, sr, st.h, {
+			card = { x = st.x - sr.x, y = st.y - sr.y, w = st.w, h = st.h },
+			chip = { x = gc.x - sr.x, y = gc.y - sr.y, w = gc.w, h = gc.h },
+		})
 	end
 	-- Belt and braces for QA round 3 issue 2: measure the real card and pull it back inside the gui's safe area.
 	local stripGui = if rects.compact then nil else els.stripBlock.group:FindFirstAncestorOfClass("ScreenGui")
@@ -763,7 +769,7 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 			mainI += 1
 			holder.Parent = els.sideBlock.inner
 			local col, row = Layout.gridCell(mainI, rects.sideCols)
-			centre(holder, col * (rects.sideSize + rects.sideGap), row * (rects.sideSize + rects.sideGap), rects.sideSize, rects.sideSize)
+			centre(holder, col * (rects.sideSize + rects.sideGap), row * (rects.sideSize + rects.sideGapV), rects.sideSize, rects.sideSize)
 			fitTile(sl.button, rects.sideSize, not rects.compact) -- compact phones: icon-only tiles
 		elseif sl.id == "players" and rects.players.w > 0 and (rects.players.x < ux or rects.players.y < uy or rects.players.x >= ux + rects.utility.w) then
 			-- phone landscape: beside the stage plate, outside the utility block
@@ -773,11 +779,11 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 		else
 			utilI += 1
 			holder.Parent = els.utilBlock.inner
-			local step = rects.utilSize + rects.utilGap
-			local dx, dy = if rects.utilDir == "column" then 0 else (utilI - 1) * step, if rects.utilDir == "column" then (utilI - 1) * step else 0
+			local step, stepV = rects.utilSize + rects.utilGap, rects.utilSize + rects.utilGapV
+			local dx, dy = if rects.utilDir == "column" then 0 else (utilI - 1) * step, if rects.utilDir == "column" then (utilI - 1) * stepV else 0
 			if rects.utilDir == "grid" then
 				local col, row = Layout.gridCell(utilI, rects.utilCols)
-				dx, dy = col * step, row * step
+				dx, dy = col * step, row * stepV
 			end
 			centre(holder, dx, dy, rects.utilSize, rects.utilSize)
 			fitTile(sl.button, rects.utilSize, false)
