@@ -89,6 +89,17 @@ Analytics.Custom = {
 		notes = "Every stage unlock. minutesPlayed = stats.playSeconds / 60, rounded to 0.1, compared with Stage.reachMinutes to re-tune pacing." },
 	GateStuck = { value = "coinsShortFraction", fields = { "stageId" }, clientReported = false,
 		notes = "Logged when the GateStuck offer condition fires (Economy.offers.gateStuck), whether or not the offer is shown. value = 1 - coins / gate coins." },
+	-- Pass 9 egg hatch (client-reported through ClientEvent)
+	HatchShown = { value = "seconds", fields = { "rarity", "mode", "count" }, clientReported = true,
+		notes = "One per hatch presentation. rarity = the best result; mode = one, three, all, auto, nest; count = pods opened; seconds = time on screen." },
+	HatchSkipped = { value = "secondsWatched", fields = { "rarity", "mode" }, clientReported = true,
+		notes = "The player tapped through a hatch before it ended." },
+	AutoOpenStopped = { value = "hatches", fields = { "reason" }, clientReported = true,
+		notes = "Auto open ended. reason = Rare (Legendary or better), NewSpecies, Coins, Stock, PenFull, Player, Error; hatches = pods opened in the run." },
+	PodOddsOpened = { value = "bestRank", fields = { "eggId" }, clientReported = true,
+		notes = "The pod's drop table was opened from the shelf. bestRank = rank of the best rarity it can give." },
+	EquipBestUsed = { value = "changed", fields = { "source" }, clientReported = true,
+		notes = "Equip best on the Pets team strip. changed = 1 when the team changed, else 0." },
 }
 
 -- Progression: island reached (index = island order), stage reached (index = Stage.order, logged on

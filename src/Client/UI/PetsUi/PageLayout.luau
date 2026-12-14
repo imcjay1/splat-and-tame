@@ -51,30 +51,48 @@ end
 ------------------------------------------------------------------------ team strip
 export type Strip = {
 	rect: Rect, label: Rect, slots: { Rect }, boost: Rect, chips: { Rect }, -- chips: Sort, Show (phones only)
+	best: Rect, -- pass 9: Equip best (a button with its words on tablet and PC; a 44 pt crown on phones, in the label's place)
 	slotSize: number,
 }
 
 -- slotCount: open slots plus the one locked slot shown. phone: the compact sizes. A phone's slots are touch targets
 -- of at least MIN_SLOT_PHONE (44 pt): the boost line gives up its room first when they would be smaller.
 PageLayout.MIN_SLOT_PHONE = 44
+PageLayout.BEST_W = 150
 function PageLayout.strip(w: number, h: number, slotCount: number, phone: boolean): Strip
 	local pad = if phone then 8 else PageLayout.PAD
-	local labelW = if phone then 44 else 96
-	local boostW = if phone then 112 else 160
 	local right = w - pad
-	local boost = r(right - boostW, 8, boostW, h - 16)
-	local label = r(pad, 8, labelW, h - 16)
-	local x0 = label.x + labelW + TEXT_GAP
+	local label: Rect
+	local best: Rect
+	local x0: number
+	local boostW = if phone then 112 else 160
+	local boostRight: number
+	if phone then
+		-- the crown button takes the label's place: the slots say the team already
+		local b = PageLayout.MIN_SLOT_PHONE
+		best = r(pad, (h - b) / 2, b, b)
+		label = r(pad, 8, 0, h - 16)
+		x0 = best.x + b + 16 -- 8 drawn: the button's 3 pt outline and a slot's 5 pt frame
+		boostRight = right
+	else
+		local bh = math.min(h - 16, 48)
+		best = r(right - PageLayout.BEST_W, (h - bh) / 2, PageLayout.BEST_W, bh)
+		label = r(pad, 8, 96, h - 16)
+		x0 = label.x + 96 + TEXT_GAP
+		boostRight = best.x - TEXT_GAP
+	end
+	local boost = r(boostRight - boostW, 8, boostW, h - 16)
 	local n = math.max(1, slotCount)
 	local function sizeFor(room: number): number
 		return math.floor(math.min(h - 20, (room - (n - 1) * TILE_GAP) / n))
 	end
 	local minSlot = if phone then PageLayout.MIN_SLOT_PHONE else 28
-	local size = sizeFor(boost.x - TEXT_GAP - x0)
+	-- the last slot (a 5 pt framed tile) keeps TILE_GAP from the boost text or the Equip best button
+	local size = sizeFor(boost.x - TILE_GAP - x0)
 	if size < minSlot then
 		-- the slots matter more than the boost line (the detail card says each pet's boost)
-		boost = r(right, 8, 0, h - 16)
-		size = sizeFor(right - x0)
+		boost = r(boostRight, 8, 0, h - 16)
+		size = sizeFor(if phone then right - x0 else best.x - TILE_GAP - x0)
 	end
 	size = math.max(16, size)
 	local slots: { Rect } = {}
@@ -82,7 +100,7 @@ function PageLayout.strip(w: number, h: number, slotCount: number, phone: boolea
 	for i = 1, n do
 		slots[i] = r(x0 + (i - 1) * (size + TILE_GAP), sy, size, size)
 	end
-	return { rect = r(0, 0, w, h), label = label, slots = slots, boost = boost, chips = {}, slotSize = size }
+	return { rect = r(0, 0, w, h), label = label, slots = slots, boost = boost, best = best, chips = {}, slotSize = size }
 end
 
 ------------------------------------------------------------------------ grid
@@ -487,7 +505,10 @@ function PageLayout.tree(p: Page, buttonEdge: number?, cardEdge: number?, pets: 
 	local bEdge = buttonEdge or 6
 	local cEdge = cardEdge or 5
 	local s = p.strip
-	local stripKids: { Node } = { node("TeamLabel", "text", s.label) }
+	local stripKids: { Node } = { node("EquipBest", "button", s.best) }
+	if s.label.w > 0 then
+		table.insert(stripKids, node("TeamLabel", "text", s.label))
+	end
 	if s.boost.w > 0 then
 		table.insert(stripKids, node("Boost", "text", s.boost))
 	end

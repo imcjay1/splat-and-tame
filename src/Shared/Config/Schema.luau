@@ -24,7 +24,7 @@ export type Config = {
 	Creatures: { any },
 	Islands: { any },
 	Upgrades: { any },
-	Eggs: { Eggs: { any }, Shop: any, StageEggs: { any }, StageShop: any },
+	Eggs: { Eggs: { any }, Shop: any, StageEggs: { any }, StageShop: any, Hatch: any? },
 	Economy: any,
 	Products: { any },
 	Stages: { any },
@@ -653,6 +653,12 @@ function Schema.validate(c: Config): { string }
 		if not (e.price > 0 and e.luckBonus >= 1) then
 			err("Eggs.%s: price > 0 and luckBonus >= 1", e.id)
 		end
+	end
+	local hatch = c.Eggs.Hatch
+	if hatch ~= nil and not (type(hatch.multiCount) == "number" and type(hatch.maxPerBuy) == "number" and hatch.multiCount >= 1
+		and hatch.maxPerBuy >= hatch.multiCount and hatch.maxPerBuy <= 20 and hatch.multiCount == math.floor(hatch.multiCount)
+		and hatch.maxPerBuy == math.floor(hatch.maxPerBuy)) then
+		err("Eggs.Hatch: whole numbers, 1 <= multiCount <= maxPerBuy <= 20")
 	end
 	if #c.Eggs.Shop.stockPerSlot ~= c.Eggs.Shop.slots then
 		err("Eggs.Shop: stockPerSlot length must equal slots")

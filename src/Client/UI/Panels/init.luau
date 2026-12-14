@@ -80,7 +80,8 @@ local winW, winH = 540, 440
 local openName: string? = nil
 local openArgs: any = nil
 local eggShop = { slots = {} :: any, restockAt = 0 }
-local playTame: (any) -> () = function() end
+local playTame: (any, any?) -> () = function() end
+local autoHatch: (string, string?) -> () = function() end
 local coinBurst: (number) -> () = function() end
 local coinsTargetHook: (() -> GuiObject?)? = nil
 local dirty = false
@@ -640,6 +641,11 @@ function Panels.setEggShop(slots: any, restockAt: number)
 	end
 end
 
+-- The pod shop's slots as the server last sent them (pass 9: Auto open picks its next pod from these).
+function Panels.eggShopSlots(): { any }
+	return if type(eggShop.slots) == "table" then eggShop.slots else {}
+end
+
 -- The host reads its own view size: the panels gui ignores the GUI inset (the backdrop dims the whole screen), so
 -- the HUD's Info is only a trigger. The window still sits inside the safe area, using the real insets as margins.
 -- UI.client hands over the coin plate's bottom edge in screen px (the panel's top stays below it).
@@ -698,8 +704,11 @@ local function applySettingsToMotion()
 	Motion.setLowEffects(s.lowEffects == true)
 end
 
-function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst: (number) -> (), coinsTarget: (() -> GuiObject?)? })
+function Panels.init(_root: Instance, hooks: { playTame: (any, any?) -> (), autoHatch: ((string, string?) -> ())?, coinBurst: (number) -> (), coinsTarget: (() -> GuiObject?)? })
 	playTame, coinBurst = hooks.playTame, hooks.coinBurst
+	if hooks.autoHatch then
+		autoHatch = hooks.autoHatch
+	end
 	coinsTargetHook = hooks.coinsTarget
 
 	gui = Ui.make("ScreenGui", {
@@ -836,8 +845,12 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 		pauseRender = Panels.pauseRender,
 		resumeRender = Panels.resumeRender,
 		coinsTarget = Panels.coinsTarget,
-		playTame = function(r: any)
-			playTame(r)
+		-- pass 9: the egg hatch. r is one TameResult or a list (BuyEggs); ctx { mode, eggId, art }
+		playTame = function(r: any, ctx: any?)
+			playTame(r, ctx)
+		end,
+		autoHatch = function(eggId: string, art: string?)
+			autoHatch(eggId, art)
 		end,
 		coinBurst = function(n: number)
 			coinBurst(n)
