@@ -50,6 +50,13 @@ STRUCT_ROLE = {"bluff", "underside", "massif", "islet", "stairs"}
 SKIP_KIT = ("T_Waterfall_", "K_")          # falls and clouds are see-through art, not walls
 GRID = 4.0                                 # cluster cell, studs
 BOXES: list = []                           # per piece (R, p, local min, local max), filled by gather()
+SOFT = np.zeros(0, bool)                   # per piece: loose dressing (N_ rocks and trees an islet or rim carries)
+CLOSED = np.zeros((0, 6), bool)            # per piece: which sides its mesh leaves out (SIDE_NAMES order)
+SIDE_NAMES = ("+x", "-x", "+y", "-y", "+z", "-z")
+HANG = np.zeros(0, bool)                   # per piece: the island's hanging underside (role underside: bodies,
+                                           # bellies, masses, roots); sky between two of them is the silhouette
+SOFT_KIT = ("N_",)                         # drawn (they hide what is behind them) but never a slit's flank: sky
+                                           # between two boulders, or a tree and a rock, is the look, not a gap
 SKY = 1.0e5
 
 
@@ -83,8 +90,9 @@ def gather(items, structural_only=True):
     [(R, p, local min, local max)]."""
     index = scene.piece_index()
     T, N, P, table = [], [], [], []
-    global BOXES
+    global BOXES, SOFT, CLOSED, HANG
     BOXES = []
+    closed_rows, hang_rows = [], []
     for L, o in items:
         for pc in L["pieces"]:
             if structural_only and not structural(pc):
@@ -99,8 +107,11 @@ def gather(items, structural_only=True):
             p = np.array(pc["p"], float) + o      # p already carries any zfight nudge
             pid = len(table)
             table.append((L["stageId"], pc["kit"], [round(float(v), 2) for v in p]))
+            hang_rows.append(pc.get("role") == "underside")
             pos = np.concatenate([mm["positions"] for mm in g["meshes"]])
             BOXES.append((R, p, pos.min(0), pos.max(0)))
+            cs = set(meta.get("closedSides") or [])
+            closed_rows.append([s in cs for s in SIDE_NAMES])
             for mm in g["meshes"]:
                 if mm["name"].endswith("_Water"):
                     continue
@@ -108,6 +119,9 @@ def gather(items, structural_only=True):
                 T.append(mm["positions"][tri] @ R.T + p)
                 N.append(mm["normals"][tri[:, 0]] @ R.T)
                 P.append(np.full(len(tri), pid, np.int32))
+    SOFT = np.array([k.startswith(SOFT_KIT) for _, k, _ in table], bool)
+    CLOSED = np.array(closed_rows, bool).reshape(-1, 6)
+    HANG = np.array(hang_rows, bool)
     return np.concatenate(T), np.concatenate(N), np.concatenate(P), table
 
 
@@ -230,7 +244,10 @@ def clip_near(rel, depth, near):
     return np.array(out), np.array(src, int)
 
 
-def raster_ids(tris, eye, f, right, up, foc, W, H, near=0.5, far=700.0, front=None):
+def raster_ids(tris, eye, f, right, up, foc, W, H, near=0.5, far=4000.0, front=None):
+    # far is past the whole island from any viewpoint: with a far plane inside it (it was 700) a big back face that
+    # starts in range was kept while the piece that covers it, just past the plane, was dropped, and far ring views
+    # reported holes that are not there (pass 7)
     lib = clib.load("idbuf")
     if lib is None:
         raise SystemExit("holecheck needs gcc (voxkit/csrc/idbuf.c)")
@@ -257,7 +274,9 @@ def raster_ids(tris, eye, f, right, up, foc, W, H, near=0.5, far=700.0, front=No
     sy = H / 2 - foc * (rel @ up) / depth
     on = ~(((sx < 0).all(1)) | ((sx > W).all(1)) | ((sy < 0).all(1)) | ((sy > H).all(1)))
     sel, sx, sy, depth = sel[on], sx[on], sy[on], depth[on]
-    xy = np.ascontiguousarray(np.stack([sx, sy], -1), dtype=np.float32)
+    if not len(sel):  # nothing in view (a view out past the hub's edge): all sky
+        return np.full((H, W), -1, np.int32), np.full((H, W), SKY)
+    xy =np.ascontiguousarray(np.stack([sx, sy], -1), dtype=np.float32)
     iz = np.ascontiguousarray(1.0 / depth, dtype=np.float32)
     out = np.full((H, W), -1, np.int32)
     izb = np.zeros((H, W), np.float32)
@@ -318,6 +337,11 @@ def slits(D, P, foc, max_w, min_depth, K=24):
         # two different pieces either side (a notch in one piece's own outline is drawn on purpose), and behind the
         # band the sky or a third piece
         other = (pl != pr) & ((d >= SKY) | ((q != pl) & (q != pr)))
+        if len(SOFT):
+            other &= ~SOFT[np.clip(pl, 0, None)] | (pl < 0)
+            other &= ~SOFT[np.clip(pr, 0, None)] | (pr < 0)
+        if len(HANG):   # between two hanging underside masses: the island's silhouette from below, not a gap
+            other &= ~(HANG[np.clip(pl, 0, None)] & HANG[np.clip(pr, 0, None)] & (pl >= 0) & (pr >= 0))
         m = ok & same & other & (width <= max_w) & (width >= 0.3)
         hit[ys[m], xs[m]] = True
         flank[ys[m], xs[m]] = np.minimum(flank[ys[m], xs[m]], near[m])
@@ -347,6 +371,55 @@ def masks(tris, nrm, pid, eye, target, fov, W, H, a):
     P = np.where(tidf >= 0, pid[np.clip(tidf, 0, None)], -1)
     m, flank = slits(Df, P, foc, a.slit_max, a.slit_depth)
     return foc, dirs, tid, Df, hole, m, flank, D
+
+
+def opening_sides(pids, eye, dirs, depth) -> dict:
+    """{(piece, side, 16-stud stretch): pixels}: the opening each hole ray came in by. Along a hole ray there is no
+    face at all before the back face it hits, so every closed side (a side the piece's mesh leaves out) it crosses on
+    the way is open on that ray; the first one is where it went into the island, often a different piece from the one
+    whose back face it hits (a ray in by one tile's open side runs on under the next tiles). Rays that cross no closed
+    side fall back to entry_sides (where the ray went into the hit piece's box)."""
+    out: dict = {}
+    n = len(BOXES)
+    if not n or not len(pids):
+        return out
+    Rs = np.stack([b[0] for b in BOXES])
+    Ps = np.stack([b[1] for b in BOXES])
+    LO = np.stack([b[2] for b in BOXES])
+    HI = np.stack([b[3] for b in BOXES])
+    o = np.einsum("nji,nj->ni", Rs, eye[None] - Ps)
+    rest = []
+    for c0 in range(0, len(pids), 128):
+        d = dirs[c0:c0 + 128]
+        dl = np.einsum("nji,mj->mni", Rs, d)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            t1 = (LO[None] - o[None]) / dl
+            t2 = (HI[None] - o[None]) / dl
+        tmin = np.where(np.isnan(t1) | np.isnan(t2), -np.inf, np.minimum(t1, t2))
+        tmax = np.where(np.isnan(t1) | np.isnan(t2), np.inf, np.maximum(t1, t2))
+        tn, tf = tmin.max(2), tmax.min(2)
+        ax = tmin.argmax(2)
+        dax = np.take_along_axis(dl, ax[..., None], 2)[..., 0]
+        sidx = 2 * ax + (dax >= 0)
+        closed = CLOSED[np.arange(n)[None, :], sidx]
+        ok = closed & (tn <= tf) & (tn > 0.05) & (tn < depth[c0:c0 + 128, None] - 0.05)
+        tk = np.where(ok, tn, np.inf)
+        j = tk.argmin(1)
+        for i in range(len(d)):
+            q = int(j[i])
+            if not np.isfinite(tk[i, q]):
+                rest.append(c0 + i)
+                continue
+            a = int(ax[i, q])
+            ev = o[q] + dl[i, q] * tk[i, q]
+            al = 2 if a == 0 else 0
+            k = int(np.floor((ev[al] - LO[q][al]) / 16.0))
+            key = (q, SIDE_NAMES[int(sidx[i, q])], k)
+            out[key] = out.get(key, 0) + 1
+    if rest:
+        for key, v in entry_sides(pids[rest], eye, dirs[rest]).items():
+            out[key] = out.get(key, 0) + v
+    return out
 
 
 def entry_sides(pids, eye, dirs) -> dict:
@@ -398,7 +471,8 @@ def analyse_view(tris, nrm, pid, eye, target, fov, W, H, a):
             ring = ndimage.binary_dilation(lab == k, iterations=2) & ~back & (tid >= 0)
             around = np.unique(pid[tid[ring]]) if ring.any() else np.array([], int)
             found.append(("backface", pts, len(ys), area, pieces.tolist(), around.tolist(), (xs.mean(), ys.mean())))
-            found.append(("entry", entry_sides(pid[tid[ys, xs]], eye, dirs[ys, xs]), len(ys), area, [], [], None))
+            found.append(("entry", opening_sides(pid[tid[ys, xs]], eye, dirs[ys, xs], D[ys, xs]), len(ys), area, [],
+                          [], None))
     if m.any():
         lab, n = ndimage.label(m)
         for k in range(1, n + 1):
@@ -478,6 +552,9 @@ def run_island(island, a, log=print):
     tris, nrm, pid, table = gather(items)
     cells, edges, ctr, radius, lo, hi = island_frame(island, spec, tris)
     V = viewpoints(island, spec, cells, edges, ctr, radius, lo, hi, fast=a.fast, tris=tris, nrm=nrm)
+    deck = bridge_deck(island)   # after the views: the deck is not part of the island's outline
+    if deck is not None:
+        tris, nrm, pid = add_box(tris, nrm, pid, table, deck[0], deck[1], "PuffBridgeDeck")
     log(f"{island}: {len(tris)} structural triangles, {len(table)} pieces, {len(V)} views")
     W, H = a.size
     C = Clusters()
@@ -509,6 +586,121 @@ def run_island(island, a, log=print):
         log(f"  {island}#{n}: {'+'.join(h['kinds'])} at {h['centre']} ({len(h['views'])} views, {h['area']} studs2, "
             f"best {max(h['views'].values())} px) {', '.join(h['pieceNames'] or h['aroundNames'][:6])}")
     return holes, items, (tris, nrm, pid), sides, table
+
+
+def sides_json(sides: dict, table: list) -> list:
+    """[{stage, kit, p, box: [lo, hi], side, k, px}] for every see-through piece side (entry_sides over all views)."""
+    out = []
+    for (q, side, k), n in sorted(sides.items()):
+        R, p, lo, hi = BOXES[q]
+        out.append({"stage": table[q][0], "kit": table[q][1], "p": table[q][2], "side": side, "k": k, "px": n,
+                    "box": [[round(float(v), 3) for v in lo], [round(float(v), 3) for v in hi]]})
+    return out
+
+
+PLAYER_EYE = 5.0      # studs over a walkable top: a player's camera
+PLAYER_REACH = 180.0  # how far round a hole walkable tops are sampled
+PLAYER_SAMPLES = 40
+
+
+def bridge_eyes(island: str) -> list:
+    """Island-local eye points along the Puff Bridge deck (the hub's puffBridge, from hub to Meadow_01's landing)."""
+    if island not in ("Meadow", "Hub"):
+        return []
+    H = json.load(open(os.path.join(kit.REPO, "assets", "world", "layouts", "Hub", "hub.json")))
+    b = (H.get("functional") or {}).get("puffBridge")
+    if not b:
+        return []
+    a, z = np.asarray(b["from"], float), np.asarray(b["to"], float)
+    pts = [a + (z - a) * t for t in np.linspace(0, 1, 7)]
+    if island == "Meadow":   # hub world -> Meadow island-local: the deck's far end is Meadow_01's landing
+        L = json.load(open(os.path.join(kit.REPO, "assets", "world", "layouts", "Meadow", "Meadow_01.json")))
+        land = np.array([2 * 128 + 64, 0, 4 * 128 + 64], float) + np.asarray(L["functional"]["bridgeLanding"]["p"], float)
+        pts = [p - z + land for p in pts]
+    return [p + [0, PLAYER_EYE, 0] for p in pts]
+
+
+def bridge_deck(island: str):
+    """(lo, hi) of the Puff Bridge deck slab in the island's (or the hub's) frame: BuildStages builds it from the hub's
+    functional.puffBridge (flat deck, top y 0, `width` wide), so it is in no layout; without it the path end at the
+    hub mouth and the Meadow landing showed the sky the deck covers in game."""
+    if island not in ("Meadow", "Hub"):
+        return None
+    H = json.load(open(os.path.join(kit.REPO, "assets", "world", "layouts", "Hub", "hub.json")))
+    b = (H.get("functional") or {}).get("puffBridge")
+    if not b:
+        return None
+    a, z = np.asarray(b["from"], float), np.asarray(b["to"], float)
+    if island == "Meadow":
+        L = json.load(open(os.path.join(kit.REPO, "assets", "world", "layouts", "Meadow", "Meadow_01.json")))
+        land = np.array([2 * 128 + 64, 0, 4 * 128 + 64], float) + np.asarray(L["functional"]["bridgeLanding"]["p"], float)
+        a, z = a - z + land, land
+    w = float(b.get("width", 20)) / 2
+    lo, hi = np.minimum(a, z), np.maximum(a, z)
+    side = np.array([w, 0, 0]) if abs(z[2] - a[2]) >= abs(z[0] - a[0]) else np.array([0, 0, w])
+    return lo - side - [0, 2.0, 0], hi + side
+
+
+def add_box(tris, nrm, pid, table, lo, hi, name):
+    """Append an axis box (12 triangles, outward normals) as one more scene piece."""
+    global BOXES, SOFT, CLOSED, HANG
+    x0, y0, z0 = lo
+    x1, y1, z1 = hi
+    v = np.array([[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1],
+                  [x0, y1, z1]])
+    quads = [((0, 3, 2, 1), (0, 0, -1)), ((4, 5, 6, 7), (0, 0, 1)), ((0, 4, 7, 3), (-1, 0, 0)),
+             ((1, 2, 6, 5), (1, 0, 0)), ((3, 7, 6, 2), (0, 1, 0)), ((0, 1, 5, 4), (0, -1, 0))]
+    T, N = [], []
+    for (a, b, c, d), n in quads:
+        T += [v[[a, b, c]], v[[a, c, d]]]
+        N += [n, n]
+    q = len(table)
+    table.append(("bridge", name, [round(float(x), 2) for x in (lo + hi) / 2]))
+    BOXES.append((np.eye(3), np.zeros(3), np.asarray(lo, float), np.asarray(hi, float)))
+    SOFT = np.append(SOFT, True)     # it hides what is behind it, but sky beside a bridge leaving the rim is no slit
+    HANG = np.append(HANG, False)
+    CLOSED = np.vstack([CLOSED, np.zeros((1, 6), bool)])
+    return (np.concatenate([tris, np.array(T, float)]), np.concatenate([nrm, np.array(N, float)]),
+            np.concatenate([pid, np.full(12, q, np.int32)]))
+
+
+def player_check(island, holes, sc, table, a, log=print) -> None:
+    """Mark each hole h["player"] True when a player could see it: from an eye PLAYER_EYE over the top of a walkable
+    piece within PLAYER_REACH (up to PLAYER_SAMPLES of them, nearest first, spread), or on the Puff Bridge deck, a narrow
+    view aimed at the hole shows hole or slit pixels at its centre. h["playerEye"]: the first such eye."""
+    index = scene.piece_index()
+    tops = []
+    for q, (stage, kid, p) in enumerate(table):
+        m = index.get(kid) or {}
+        if "walkable" in (m.get("tags") or []):
+            R, P, lo, hi = BOXES[q]
+            for u in ((0, 0), (0.3, 0.3), (-0.3, -0.3), (0.3, -0.3), (-0.3, 0.3)):
+                c = R @ np.array([(lo[0] + hi[0]) / 2 + u[0] * (hi[0] - lo[0]), hi[1],
+                                  (lo[2] + hi[2]) / 2 + u[1] * (hi[2] - lo[2])]) + P
+                tops.append(c + [0, PLAYER_EYE, 0])
+    tops = np.array(tops) if tops else np.zeros((0, 3))
+    extra = bridge_eyes(island)
+    W = H = 160
+    n_vis = 0
+    for h in holes:
+        c = np.asarray(h["centre"], float)
+        d = np.linalg.norm((tops - c)[:, [0, 2]], axis=1) if len(tops) else np.zeros(0)
+        idx = np.argsort(d)
+        idx = idx[(d[idx] > 6) & (d[idx] < PLAYER_REACH)]
+        if len(idx) > PLAYER_SAMPLES:
+            idx = idx[np.linspace(0, len(idx) - 1, PLAYER_SAMPLES).astype(int)]
+        eyes = [tops[i] for i in idx] + list(extra)
+        h["player"], h["playerEye"] = False, None
+        for eye in eyes:
+            r = masks(*sc, np.asarray(eye, float), c, 20.0, W, H, a)
+            if r is None:
+                continue
+            m = r[4] | r[5]
+            if m[H // 2 - 10:H // 2 + 10, W // 2 - 10:W // 2 + 10].sum() >= 5:
+                h["player"], h["playerEye"] = True, [round(float(v), 1) for v in eye]
+                n_vis += 1
+                break
+    log(f"{island}: {n_vis} of {len(holes)} holes visible from a player's eye (walkable tops, bridge deck)")
 
 
 def shot(items, sc, hole, path, a, size=(960, 540)):
@@ -548,15 +740,32 @@ def parser():
                     help="a missing face counts when what shows through it is this much further away, studs")
     ap.add_argument("--json", default=None)
     ap.add_argument("--shots", default=None, help="folder for one image per hole")
+    ap.add_argument("--sides", default=None, help="write the see-through piece sides (compose/seal.py input) as JSON")
+    ap.add_argument("--player", action="store_true",
+                    help="test each hole from player-height eyes on walkable tops and the bridge deck")
+    ap.add_argument("--baseline", default=None,
+                    help="accepted residual holes (JSON from --write-baseline): only holes not in it fail the run")
+    ap.add_argument("--write-baseline", default=None, help="write this run's holes as the accepted residuals")
     return ap
 
 
 def main():
     a = parser().parse_args()
-    total, report = 0, {}
+    total, report, side_report = 0, {}, {}
+    accepted = json.load(open(a.baseline)) if a.baseline else {}
+    new_total = 0
     for isl in a.islands:
-        holes, items, sc, _sides, _table = run_island(isl, a)
+        holes, items, sc, sides, table = run_island(isl, a)
         total += len(holes)
+        if a.player or a.baseline:
+            player_check(isl, holes, sc, table, a)
+        if a.baseline:
+            new = [h for h in holes if not _accepted(h, accepted.get(isl) or [])]
+            for h in new:
+                print(f"  NEW {isl}: {'+'.join(h['kinds'])} at {h['centre']} ({h['area']} studs2)")
+            new_total += len(new)
+        if a.sides:
+            side_report[isl] = sides_json(sides, table)
         report[isl] = [{k: v for k, v in h.items() if k not in ("pieces", "around", "best")} |
                        {"bestView": [h["best"][1][0], list(map(float, h["best"][1][1])), list(map(float, h["best"][1][2]))]}
                        for h in holes]
@@ -567,8 +776,32 @@ def main():
     if a.json:
         with open(a.json, "w") as fh:
             json.dump(report, fh, indent=1)
+    if a.sides:
+        with open(a.sides, "w") as fh:
+            json.dump(side_report, fh, indent=0)
+    if a.write_baseline:
+        with open(a.write_baseline, "w") as fh:
+            json.dump({isl: [{"centre": h["centre"], "kinds": h["kinds"], "area": h["area"], "player": h.get("player"),
+                              "pieces": h.get("pieceNames") or h.get("aroundNames")[:6]} for h in hs]
+                       for isl, hs in report.items()}, fh, indent=1)
     print(f"holecheck: {total} holes in {', '.join(a.islands)}")
+    if a.baseline:
+        print(f"holecheck: {new_total} not in the accepted residuals ({a.baseline})")
+        sys.exit(1 if new_total else 0)
     sys.exit(1 if total else 0)
+
+
+def _accepted(h: dict, acc: list) -> bool:
+    """A hole matches an accepted residual: same kind of hole within 8 studs, no more than 1.5 x its area + 4, and not
+    visible from a player's eye (player_check) unless the residual carries an acceptVisible reason."""
+    c = np.asarray(h["centre"], float)
+    for r in acc:
+        if h.get("player") and not r.get("acceptVisible"):
+            continue
+        if np.abs(c - np.asarray(r["centre"], float)).max() <= 8 and h["area"] <= 1.5 * r["area"] + 4 and \
+                ("backface" in h["kinds"]) <= ("backface" in r["kinds"]):
+            return True
+    return False
 
 
 if __name__ == "__main__":

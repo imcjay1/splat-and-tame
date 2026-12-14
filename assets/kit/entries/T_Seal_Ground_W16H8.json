@@ -1,0 +1,125 @@
+{
+  "name": "T_Seal_Ground_W16H8",
+  "kitId": "T_Seal_Ground_W16H8",
+  "def": "tools/voxel/defs/terrain/T_Seal_Ground.py",
+  "variant": "W16H8",
+  "group": "terrain",
+  "category": "trim",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 20,
+  "tags": [
+    "terrain",
+    "ground",
+    "seal"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm",
+    "candy_b",
+    "candy_db",
+    "candy_e",
+    "candy_eb",
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb",
+    "meadow_b",
+    "meadow_c",
+    "meadow_d",
+    "meadow_db",
+    "meadow_e",
+    "meadow_eb",
+    "storm_bb",
+    "storm_cb",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    16,
+    8,
+    2
+  ],
+  "span": 16,
+  "footprintStuds": [
+    16.0,
+    8.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    8.0,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 20,
+  "budget": 160,
+  "overBudget": false,
+  "voxelCount": 256,
+  "roles": [
+    "grass",
+    "soil"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Seal_Ground_W16H8",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 20,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        8.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "cbb215c5e42cd268",
+  "glbHash": "f60aa38294727c62",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Seal_Ground_W16H8.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.025,
+    "render": 0.0
+  }
+}

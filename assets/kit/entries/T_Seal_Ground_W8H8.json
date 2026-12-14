@@ -1,0 +1,114 @@
+{
+  "name": "T_Seal_Ground_W8H8",
+  "kitId": "T_Seal_Ground_W8H8",
+  "def": "tools/voxel/defs/terrain/T_Seal_Ground.py",
+  "variant": "W8H8",
+  "group": "terrain",
+  "category": "trim",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 20,
+  "tags": [
+    "terrain",
+    "ground",
+    "seal"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm",
+    "candy_b",
+    "candy_eb",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_cb",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb",
+    "meadow_c",
+    "meadow_d",
+    "meadow_e",
+    "storm_cb",
+    "storm_db"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    8,
+    8,
+    2
+  ],
+  "span": 8,
+  "footprintStuds": [
+    8.0,
+    8.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    8.0,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 20,
+  "budget": 160,
+  "overBudget": false,
+  "voxelCount": 128,
+  "roles": [
+    "grass",
+    "soil"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Seal_Ground_W8H8",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 20,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        8.0,
+        8.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "6927613e3daeadd2",
+  "glbHash": "7fcd9d994b349732",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Seal_Ground_W8H8.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

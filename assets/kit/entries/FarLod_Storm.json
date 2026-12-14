@@ -41,9 +41,9 @@
  ],
  "groundY": null,
  "closedSides": [],
- "tris": 20702,
+ "tris": 19610,
  "budget": 20000,
- "overBudget": true,
+ "overBudget": false,
  "voxelCount": 0,
  "roles": [],
  "atlas": {
@@ -58,7 +58,7 @@
    "name": "FarLod_Storm",
    "material": "SmoothPlastic",
    "textured": true,
-   "tris": 20702,
+   "tris": 19610,
    "transparency": 0,
    "role": null,
    "size": [
@@ -132,9 +132,9 @@
   "glb": "assets/kit/meshes/FarLod_Storm.glb",
   "texture:storm_c": "assets/kit/textures/FarLod_Storm__storm_c.png"
  },
- "glbHash": "39b0095d1f19ee5c",
- "geometryHash": "eb7526d7257ae875",
+ "glbHash": "03c2e3fb3e8fc887",
+ "geometryHash": "c6fe6460df43dcb0",
  "textureHash": {
-  "storm_c": "f9d149f34797dac3"
+  "storm_c": "3cf2471d69abadd4"
  }
 }

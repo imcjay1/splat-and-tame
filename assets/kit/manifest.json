@@ -57307,11 +57307,11 @@
       "solid": false,
       "island": "Candy",
       "texture": "unique",
-      "modelAssetId": "107407320516391",
-      "meshId": "106164301595048",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": {
-        "candy_a": "92873507105077"
+        "candy_a": null
       },
       "variants": [
         "candy_a"
@@ -57338,7 +57338,7 @@
         -320.125
       ],
       "groundY": null,
-      "tris": 19706,
+      "tris": 19718,
       "parts": [
         {
           "name": "FarLod_Candy",
@@ -57357,7 +57357,7 @@
             72.675,
             320.125
           ],
-          "meshId": "106164301595048"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -57374,11 +57374,11 @@
       "solid": false,
       "island": "Crystal",
       "texture": "unique",
-      "modelAssetId": "107407320516391",
-      "meshId": "88570771109143",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": {
-        "crystal_b": "70991794765604"
+        "crystal_b": null
       },
       "variants": [
         "crystal_b"
@@ -57405,7 +57405,7 @@
         -320.125
       ],
       "groundY": null,
-      "tris": 19862,
+      "tris": 19742,
       "parts": [
         {
           "name": "FarLod_Crystal",
@@ -57424,7 +57424,7 @@
             75.85,
             320.125
           ],
-          "meshId": "88570771109143"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -57441,11 +57441,11 @@
       "solid": false,
       "island": "Meadow",
       "texture": "unique",
-      "modelAssetId": "107407320516391",
-      "meshId": "78156590141727",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": {
-        "meadow_a": "137589033894029"
+        "meadow_a": null
       },
       "variants": [
         "meadow_a"
@@ -57472,7 +57472,7 @@
         -320.125
       ],
       "groundY": null,
-      "tris": 19376,
+      "tris": 19448,
       "parts": [
         {
           "name": "FarLod_Meadow",
@@ -57491,7 +57491,7 @@
             78.35,
             320.125
           ],
-          "meshId": "78156590141727"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -57508,11 +57508,11 @@
       "solid": false,
       "island": "Storm",
       "texture": "unique",
-      "modelAssetId": "107407320516391",
-      "meshId": "124283539517142",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": {
-        "storm_c": "119127480814406"
+        "storm_c": null
       },
       "variants": [
         "storm_c"
@@ -57539,7 +57539,7 @@
         -320.125
       ],
       "groundY": null,
-      "tris": 20702,
+      "tris": 19610,
       "parts": [
         {
           "name": "FarLod_Storm",
@@ -57558,7 +57558,7 @@
             74.85,
             320.125
           ],
-          "meshId": "124283539517142"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -152342,97 +152342,6 @@
       "sockets": null,
       "glb": "assets/kit/meshes/T_Ground_Flat_H.glb"
     },
-    "T_Ground_Skirt_16": {
-      "category": "trim",
-      "group": "terrain",
-      "tier": "S",
-      "tags": [
-        "terrain",
-        "ground",
-        "skirt"
-      ],
-      "solid": false,
-      "island": "any",
-      "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
-      "stale": false,
-      "textures": {
-        "meadow": null,
-        "candy": null,
-        "crystal": null,
-        "storm": null,
-        "candy_a": null,
-        "candy_b": null,
-        "candy_bb": null,
-        "candy_c": null,
-        "candy_cb": null,
-        "candy_db": null,
-        "candy_e": null,
-        "candy_eb": null
-      },
-      "variants": [
-        "meadow",
-        "candy",
-        "crystal",
-        "storm",
-        "candy_a",
-        "candy_b",
-        "candy_bb",
-        "candy_c",
-        "candy_cb",
-        "candy_db",
-        "candy_e",
-        "candy_eb"
-      ],
-      "voxelSize": 0.5,
-      "voxels": [
-        32,
-        8,
-        2
-      ],
-      "sizeStuds": [
-        16.0,
-        4.0,
-        1.0
-      ],
-      "footprintStuds": [
-        16.0,
-        4.0,
-        1.0
-      ],
-      "pivotOffset": [
-        -0.0,
-        -2.0,
-        -0.0
-      ],
-      "groundY": null,
-      "tris": 10,
-      "parts": [
-        {
-          "name": "T_Ground_Skirt_16",
-          "material": "SmoothPlastic",
-          "textured": true,
-          "role": null,
-          "transparency": 0.0,
-          "colour": null,
-          "size": [
-            16.0,
-            4.0,
-            1.0
-          ],
-          "centre": [
-            0.0,
-            2.0,
-            0.0
-          ],
-          "meshId": null
-        }
-      ],
-      "collision": [],
-      "sockets": null,
-      "glb": "assets/kit/meshes/T_Ground_Skirt_16.glb"
-    },
     "T_Islet_Step_M_A": {
       "category": "rock",
       "group": "terrain",
@@ -169559,6 +169468,7 @@
         "crystal",
         "storm",
         "crystal_b",
+        "crystal_bb",
         "meadow_a"
       ],
       "voxelSize": 1.0,
@@ -193887,6 +193797,3365 @@
       "collision": [],
       "sockets": null,
       "glb": "assets/kit/meshes/T_Rock_UnderRim_64_H96_U6.glb"
+    },
+    "T_Seal_Ground_W16H1": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb",
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_c",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        1,
+        2
+      ],
+      "sizeStuds": [
+        16.0,
+        1.0,
+        2.0
+      ],
+      "footprintStuds": [
+        16.0,
+        1.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 12,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W16H1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            1.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W16H1.glb"
+    },
+    "T_Seal_Ground_W16H2": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_eb",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_db",
+        "meadow_ab",
+        "meadow_c",
+        "storm_a",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        2,
+        2
+      ],
+      "sizeStuds": [
+        16.0,
+        2.0,
+        2.0
+      ],
+      "footprintStuds": [
+        16.0,
+        2.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 20,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W16H2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            2.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W16H2.glb"
+    },
+    "T_Seal_Ground_W16H5": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_db",
+        "candy_e",
+        "candy_eb",
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb",
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        5,
+        2
+      ],
+      "sizeStuds": [
+        16.0,
+        5.0,
+        2.0
+      ],
+      "footprintStuds": [
+        16.0,
+        5.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 20,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W16H5",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            5.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            2.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W16H5.glb"
+    },
+    "T_Seal_Ground_W16H8": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_b",
+        "candy_db",
+        "candy_e",
+        "candy_eb",
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb",
+        "meadow_b",
+        "meadow_c",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "meadow_eb",
+        "storm_bb",
+        "storm_cb",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        8,
+        2
+      ],
+      "sizeStuds": [
+        16.0,
+        8.0,
+        2.0
+      ],
+      "footprintStuds": [
+        16.0,
+        8.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 20,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W16H8",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            8.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W16H8.glb"
+    },
+    "T_Seal_Ground_W32H1": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb",
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_cb",
+        "meadow_db",
+        "meadow_e",
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        32,
+        1,
+        2
+      ],
+      "sizeStuds": [
+        32.0,
+        1.0,
+        2.0
+      ],
+      "footprintStuds": [
+        32.0,
+        1.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 20,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W32H1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            32.0,
+            1.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W32H1.glb"
+    },
+    "T_Seal_Ground_W32H2": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_bb",
+        "crystal_e",
+        "meadow_eb",
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        32,
+        2,
+        2
+      ],
+      "sizeStuds": [
+        32.0,
+        2.0,
+        2.0
+      ],
+      "footprintStuds": [
+        32.0,
+        2.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 32,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W32H2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            32.0,
+            2.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W32H2.glb"
+    },
+    "T_Seal_Ground_W32H5": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_db",
+        "candy_e",
+        "candy_eb",
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_c",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        32,
+        5,
+        2
+      ],
+      "sizeStuds": [
+        32.0,
+        5.0,
+        2.0
+      ],
+      "footprintStuds": [
+        32.0,
+        5.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 32,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W32H5",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            32.0,
+            5.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            2.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W32H5.glb"
+    },
+    "T_Seal_Ground_W32H8": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_c",
+        "candy_db",
+        "candy_e",
+        "candy_eb",
+        "crystal_a",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb",
+        "meadow_b",
+        "meadow_d",
+        "meadow_db",
+        "storm_b",
+        "storm_c",
+        "storm_cb",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        32,
+        8,
+        2
+      ],
+      "sizeStuds": [
+        32.0,
+        8.0,
+        2.0
+      ],
+      "footprintStuds": [
+        32.0,
+        8.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 32,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W32H8",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            32.0,
+            8.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W32H8.glb"
+    },
+    "T_Seal_Ground_W4H1": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_a",
+        "candy_b",
+        "candy_c",
+        "candy_cb",
+        "candy_db",
+        "candy_e",
+        "candy_eb",
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb",
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_c",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        4,
+        1,
+        2
+      ],
+      "sizeStuds": [
+        4.0,
+        1.0,
+        2.0
+      ],
+      "footprintStuds": [
+        4.0,
+        1.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 12,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W4H1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            1.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W4H1.glb"
+    },
+    "T_Seal_Ground_W4H2": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_bb",
+        "candy_eb",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_e",
+        "crystal_eb",
+        "meadow_eb",
+        "storm_d"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        4,
+        2,
+        2
+      ],
+      "sizeStuds": [
+        4.0,
+        2.0,
+        2.0
+      ],
+      "footprintStuds": [
+        4.0,
+        2.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 20,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W4H2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            2.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W4H2.glb"
+    },
+    "T_Seal_Ground_W4H5": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_b",
+        "candy_bb",
+        "candy_e",
+        "candy_eb",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb",
+        "meadow_ab",
+        "meadow_eb",
+        "storm_ab",
+        "storm_b",
+        "storm_d",
+        "storm_db"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        4,
+        5,
+        2
+      ],
+      "sizeStuds": [
+        4.0,
+        5.0,
+        2.0
+      ],
+      "footprintStuds": [
+        4.0,
+        5.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 20,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W4H5",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            5.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            2.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W4H5.glb"
+    },
+    "T_Seal_Ground_W4H8": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_bb",
+        "candy_cb",
+        "candy_db",
+        "candy_e",
+        "candy_eb",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "storm_b",
+        "storm_cb",
+        "storm_db",
+        "storm_e"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        4,
+        8,
+        2
+      ],
+      "sizeStuds": [
+        4.0,
+        8.0,
+        2.0
+      ],
+      "footprintStuds": [
+        4.0,
+        8.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 20,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W4H8",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            8.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W4H8.glb"
+    },
+    "T_Seal_Ground_W64H1": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "crystal_b",
+        "crystal_c",
+        "crystal_db",
+        "crystal_eb",
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
+        "meadow_c",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_e",
+        "storm_a",
+        "storm_c",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        1,
+        2
+      ],
+      "sizeStuds": [
+        64.0,
+        1.0,
+        2.0
+      ],
+      "footprintStuds": [
+        64.0,
+        1.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 36,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W64H1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            1.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W64H1.glb"
+    },
+    "T_Seal_Ground_W64H2": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_eb",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        2,
+        2
+      ],
+      "sizeStuds": [
+        64.0,
+        2.0,
+        2.0
+      ],
+      "footprintStuds": [
+        64.0,
+        2.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 56,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W64H2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            2.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W64H2.glb"
+    },
+    "T_Seal_Ground_W64H5": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_a",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_db",
+        "candy_e",
+        "crystal_cb",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb",
+        "meadow_ab",
+        "storm_ab",
+        "storm_bb",
+        "storm_cb",
+        "storm_db",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        5,
+        2
+      ],
+      "sizeStuds": [
+        64.0,
+        5.0,
+        2.0
+      ],
+      "footprintStuds": [
+        64.0,
+        5.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 56,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W64H5",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            5.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            2.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W64H5.glb"
+    },
+    "T_Seal_Ground_W64H8": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "meadow_c",
+        "storm_e"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        8,
+        2
+      ],
+      "sizeStuds": [
+        64.0,
+        8.0,
+        2.0
+      ],
+      "footprintStuds": [
+        64.0,
+        8.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 56,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W64H8",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            8.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W64H8.glb"
+    },
+    "T_Seal_Ground_W8H1": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_d",
+        "candy_db",
+        "candy_e",
+        "candy_eb",
+        "crystal_a",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb",
+        "meadow_a",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_bb",
+        "meadow_c",
+        "meadow_cb",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "meadow_eb",
+        "storm_a",
+        "storm_ab",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        1,
+        2
+      ],
+      "sizeStuds": [
+        8.0,
+        1.0,
+        2.0
+      ],
+      "footprintStuds": [
+        8.0,
+        1.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 12,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W8H1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            1.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W8H1.glb"
+    },
+    "T_Seal_Ground_W8H2": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb",
+        "meadow_a",
+        "meadow_ab",
+        "storm_a",
+        "storm_b",
+        "storm_bb",
+        "storm_c",
+        "storm_cb",
+        "storm_db",
+        "storm_e",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        2,
+        2
+      ],
+      "sizeStuds": [
+        8.0,
+        2.0,
+        2.0
+      ],
+      "footprintStuds": [
+        8.0,
+        2.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 20,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W8H2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            2.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W8H2.glb"
+    },
+    "T_Seal_Ground_W8H5": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_e",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_e",
+        "meadow_ab",
+        "storm_ab",
+        "storm_b",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        5,
+        2
+      ],
+      "sizeStuds": [
+        8.0,
+        5.0,
+        2.0
+      ],
+      "footprintStuds": [
+        8.0,
+        5.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 20,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W8H5",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            5.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            2.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W8H5.glb"
+    },
+    "T_Seal_Ground_W8H8": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "ground",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_b",
+        "candy_eb",
+        "crystal_ab",
+        "crystal_b",
+        "crystal_cb",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb",
+        "meadow_c",
+        "meadow_d",
+        "meadow_e",
+        "storm_cb",
+        "storm_db"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        8,
+        2
+      ],
+      "sizeStuds": [
+        8.0,
+        8.0,
+        2.0
+      ],
+      "footprintStuds": [
+        8.0,
+        8.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 20,
+      "parts": [
+        {
+          "name": "T_Seal_Ground_W8H8",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            8.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Ground_W8H8.glb"
+    },
+    "T_Seal_Rock_W16H16L": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_a",
+        "crystal_b",
+        "meadow_a",
+        "storm_a",
+        "storm_c"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        16,
+        2
+      ],
+      "sizeStuds": [
+        16.0,
+        16.0,
+        2.0
+      ],
+      "footprintStuds": [
+        16.0,
+        16.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 20,
+      "parts": [
+        {
+          "name": "T_Seal_Rock_W16H16L",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            16.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Rock_W16H16L.glb"
+    },
+    "T_Seal_Rock_W16H16T": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_cb",
+        "crystal_e",
+        "storm_cb",
+        "storm_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        16,
+        2
+      ],
+      "sizeStuds": [
+        16.0,
+        16.0,
+        2.0
+      ],
+      "footprintStuds": [
+        16.0,
+        16.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 60,
+      "parts": [
+        {
+          "name": "T_Seal_Rock_W16H16T",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            16.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Rock_W16H16T.glb"
+    },
+    "T_Seal_Rock_W16H32L": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        32,
+        2
+      ],
+      "sizeStuds": [
+        16.0,
+        32.0,
+        2.0
+      ],
+      "footprintStuds": [
+        16.0,
+        32.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 36,
+      "parts": [
+        {
+          "name": "T_Seal_Rock_W16H32L",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            32.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Rock_W16H32L.glb"
+    },
+    "T_Seal_Rock_W16H32T": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_a",
+        "crystal_b",
+        "meadow_a",
+        "storm_a",
+        "storm_c",
+        "storm_d"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        32,
+        2
+      ],
+      "sizeStuds": [
+        16.0,
+        32.0,
+        2.0
+      ],
+      "footprintStuds": [
+        16.0,
+        32.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 98,
+      "parts": [
+        {
+          "name": "T_Seal_Rock_W16H32T",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            32.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Rock_W16H32T.glb"
+    },
+    "T_Seal_Rock_W16H8L": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_a",
+        "crystal_b",
+        "meadow_a",
+        "storm_c"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        8,
+        2
+      ],
+      "sizeStuds": [
+        16.0,
+        8.0,
+        2.0
+      ],
+      "footprintStuds": [
+        16.0,
+        8.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 20,
+      "parts": [
+        {
+          "name": "T_Seal_Rock_W16H8L",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            8.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Rock_W16H8L.glb"
+    },
+    "T_Seal_Rock_W16H8T": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "crystal_c",
+        "crystal_e",
+        "crystal_eb",
+        "storm_cb",
+        "storm_e"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        8,
+        2
+      ],
+      "sizeStuds": [
+        16.0,
+        8.0,
+        2.0
+      ],
+      "footprintStuds": [
+        16.0,
+        8.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 30,
+      "parts": [
+        {
+          "name": "T_Seal_Rock_W16H8T",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            8.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Rock_W16H8T.glb"
+    },
+    "T_Seal_Rock_W64H16L": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_a",
+        "meadow_a",
+        "storm_c"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        16,
+        2
+      ],
+      "sizeStuds": [
+        64.0,
+        16.0,
+        2.0
+      ],
+      "footprintStuds": [
+        64.0,
+        16.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 56,
+      "parts": [
+        {
+          "name": "T_Seal_Rock_W64H16L",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            16.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Rock_W64H16L.glb"
+    },
+    "T_Seal_Rock_W64H16T": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        16,
+        2
+      ],
+      "sizeStuds": [
+        64.0,
+        16.0,
+        2.0
+      ],
+      "footprintStuds": [
+        64.0,
+        16.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 218,
+      "parts": [
+        {
+          "name": "T_Seal_Rock_W64H16T",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            16.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Rock_W64H16T.glb"
+    },
+    "T_Seal_Rock_W64H32L": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        32,
+        2
+      ],
+      "sizeStuds": [
+        64.0,
+        32.0,
+        2.0
+      ],
+      "footprintStuds": [
+        64.0,
+        32.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 96,
+      "parts": [
+        {
+          "name": "T_Seal_Rock_W64H32L",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            32.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Rock_W64H32L.glb"
+    },
+    "T_Seal_Rock_W64H32T": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_a",
+        "crystal_b",
+        "meadow_a",
+        "storm_c"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        32,
+        2
+      ],
+      "sizeStuds": [
+        64.0,
+        32.0,
+        2.0
+      ],
+      "footprintStuds": [
+        64.0,
+        32.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 272,
+      "parts": [
+        {
+          "name": "T_Seal_Rock_W64H32T",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            32.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Rock_W64H32T.glb"
+    },
+    "T_Seal_Rock_W64H8L": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_a",
+        "crystal_b",
+        "meadow_a",
+        "storm_c"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        8,
+        2
+      ],
+      "sizeStuds": [
+        64.0,
+        8.0,
+        2.0
+      ],
+      "footprintStuds": [
+        64.0,
+        8.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 56,
+      "parts": [
+        {
+          "name": "T_Seal_Rock_W64H8L",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            8.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Rock_W64H8L.glb"
+    },
+    "T_Seal_Rock_W64H8T": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "crystal_e",
+        "crystal_eb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        64,
+        8,
+        2
+      ],
+      "sizeStuds": [
+        64.0,
+        8.0,
+        2.0
+      ],
+      "footprintStuds": [
+        64.0,
+        8.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 170,
+      "parts": [
+        {
+          "name": "T_Seal_Rock_W64H8T",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            64.0,
+            8.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Rock_W64H8T.glb"
+    },
+    "T_Seal_Rock_W8H16L": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "meadow_a",
+        "storm_c"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        16,
+        2
+      ],
+      "sizeStuds": [
+        8.0,
+        16.0,
+        2.0
+      ],
+      "footprintStuds": [
+        8.0,
+        16.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 20,
+      "parts": [
+        {
+          "name": "T_Seal_Rock_W8H16L",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            16.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Rock_W8H16L.glb"
+    },
+    "T_Seal_Rock_W8H16T": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_c",
+        "candy_cb"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        16,
+        2
+      ],
+      "sizeStuds": [
+        8.0,
+        16.0,
+        2.0
+      ],
+      "footprintStuds": [
+        8.0,
+        16.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 60,
+      "parts": [
+        {
+          "name": "T_Seal_Rock_W8H16T",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            16.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Rock_W8H16T.glb"
+    },
+    "T_Seal_Rock_W8H32L": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        32,
+        2
+      ],
+      "sizeStuds": [
+        8.0,
+        32.0,
+        2.0
+      ],
+      "footprintStuds": [
+        8.0,
+        32.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 36,
+      "parts": [
+        {
+          "name": "T_Seal_Rock_W8H32L",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            32.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Rock_W8H32L.glb"
+    },
+    "T_Seal_Rock_W8H32T": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        32,
+        2
+      ],
+      "sizeStuds": [
+        8.0,
+        32.0,
+        2.0
+      ],
+      "footprintStuds": [
+        8.0,
+        32.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -16.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 78,
+      "parts": [
+        {
+          "name": "T_Seal_Rock_W8H32T",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            32.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Rock_W8H32T.glb"
+    },
+    "T_Seal_Rock_W8H8L": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_a",
+        "candy_c",
+        "crystal_b",
+        "meadow_a",
+        "storm_c"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        8,
+        2
+      ],
+      "sizeStuds": [
+        8.0,
+        8.0,
+        2.0
+      ],
+      "footprintStuds": [
+        8.0,
+        8.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 20,
+      "parts": [
+        {
+          "name": "T_Seal_Rock_W8H8L",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            8.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Rock_W8H8L.glb"
+    },
+    "T_Seal_Rock_W8H8T": {
+      "category": "cliff",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "cliff",
+        "exterior",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        8,
+        2
+      ],
+      "sizeStuds": [
+        8.0,
+        8.0,
+        2.0
+      ],
+      "footprintStuds": [
+        8.0,
+        8.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 52,
+      "parts": [
+        {
+          "name": "T_Seal_Rock_W8H8T",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            8.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Rock_W8H8T.glb"
+    },
+    "T_Seal_Terrace_H12": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "terrace",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_c",
+        "candy_db",
+        "candy_eb",
+        "crystal_a",
+        "crystal_e",
+        "meadow_d"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        2,
+        12,
+        12
+      ],
+      "sizeStuds": [
+        2.0,
+        12.0,
+        12.0
+      ],
+      "footprintStuds": [
+        2.0,
+        12.0,
+        12.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -6.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 130,
+      "parts": [
+        {
+          "name": "T_Seal_Terrace_H12",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.0,
+            12.0,
+            12.0
+          ],
+          "centre": [
+            0.0,
+            6.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Terrace_H12.glb"
+    },
+    "T_Seal_Terrace_H4": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "terrace",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_a",
+        "candy_ab",
+        "candy_b",
+        "candy_bb",
+        "candy_db",
+        "candy_e",
+        "crystal_ab",
+        "crystal_e",
+        "meadow_a",
+        "meadow_ab",
+        "meadow_d",
+        "storm_ab",
+        "storm_b",
+        "storm_c",
+        "storm_cb",
+        "storm_d",
+        "storm_db",
+        "storm_e"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        2,
+        4,
+        4
+      ],
+      "sizeStuds": [
+        2.0,
+        4.0,
+        4.0
+      ],
+      "footprintStuds": [
+        2.0,
+        4.0,
+        4.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 56,
+      "parts": [
+        {
+          "name": "T_Seal_Terrace_H4",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.0,
+            4.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Terrace_H4.glb"
+    },
+    "T_Seal_Terrace_H8": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "terrace",
+        "seal"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_a",
+        "candy_b",
+        "candy_cb",
+        "candy_db",
+        "crystal_b",
+        "crystal_bb",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_db",
+        "crystal_e",
+        "crystal_eb",
+        "meadow_ab",
+        "meadow_b",
+        "meadow_d",
+        "meadow_db",
+        "meadow_e",
+        "storm_b",
+        "storm_e"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        2,
+        8,
+        8
+      ],
+      "sizeStuds": [
+        2.0,
+        8.0,
+        8.0
+      ],
+      "footprintStuds": [
+        2.0,
+        8.0,
+        8.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 74,
+      "parts": [
+        {
+          "name": "T_Seal_Terrace_H8",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.0,
+            8.0,
+            8.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Terrace_H8.glb"
     },
     "T_Slope_1in2_A": {
       "category": "tile",

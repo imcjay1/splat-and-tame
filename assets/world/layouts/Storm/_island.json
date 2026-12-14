@@ -2791,7 +2791,7 @@
   {
    "kit": "St_BasaltCrown_24_C",
    "p": [
-    305.95,
+    306.05,
     49.5,
     502.95
    ],
@@ -2800,7 +2800,7 @@
    "class": "massif_chip",
    "role": "massif",
    "nudge": [
-    -0.05,
+    0.05,
     0.0,
     -0.05
    ]
@@ -3707,7 +3707,7 @@
   {
    "kit": "St_BasaltCrown_16_A",
    "p": [
-    137.0,
+    136.95,
     88.5,
     145.95
    ],
@@ -3716,7 +3716,7 @@
    "class": "massif_chip",
    "role": "massif",
    "nudge": [
-    0.0,
+    -0.05,
     0.0,
     -0.05
    ]
@@ -3760,7 +3760,7 @@
    "p": [
     179.95,
     88.95,
-    139.05
+    139.1
    ],
    "yaw": 0,
    "solid": false,
@@ -3769,7 +3769,7 @@
    "nudge": [
     -0.05,
     -0.05,
-    0.05
+    0.1
    ]
   },
   {
@@ -4054,7 +4054,7 @@
    "p": [
     177.9,
     90.9,
-    131.1
+    131.05
    ],
    "yaw": 90,
    "solid": false,
@@ -4064,7 +4064,7 @@
    "nudge": [
     -0.1,
     -0.1,
-    0.1
+    0.05
    ]
   },
   {
@@ -4088,7 +4088,7 @@
   {
    "kit": "N_Boulder_XL_A",
    "p": [
-    132.95,
+    133.1,
     92.9,
     133.1
    ],
@@ -4098,7 +4098,7 @@
    "palette": "Storm",
    "role": "massif",
    "nudge": [
-    -0.05,
+    0.1,
     -0.1,
     0.1
    ]
@@ -4191,6 +4191,11811 @@
     -0.05,
     -0.05,
     -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    237.0,
+    9.0,
+    545.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    27.9,
+    19.95,
+    255.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    -0.1,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    28.0,
+    20.0,
+    385.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    46.0,
+    30.0,
+    129.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    594.0,
+    55.0,
+    127.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    557.0,
+    74.0,
+    607.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    573.0,
+    70.0,
+    591.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    383.0,
+    75.0,
+    558.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    469.0,
+    90.0,
+    433.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    466.0,
+    90.0,
+    513.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    513.0,
+    90.0,
+    428.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    513.0,
+    90.0,
+    466.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    468.0,
+    110.0,
+    127.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    469.0,
+    110.0,
+    225.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    482.0,
+    118.0,
+    127.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    479.0,
+    118.0,
+    173.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    513.0,
+    118.0,
+    174.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    513.0,
+    110.0,
+    220.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    159.0,
+    9.0,
+    541.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    163.0,
+    9.0,
+    545.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    241.0,
+    9.0,
+    541.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    257.0,
+    5.0,
+    558.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    79.0,
+    15.0,
+    413.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    83.0,
+    15.0,
+    417.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    95.0,
+    20.0,
+    317.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    99.0,
+    20.0,
+    321.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    49.0,
+    30.0,
+    83.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    45.0,
+    30.0,
+    79.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    302.0,
+    32.0,
+    113.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    338.0,
+    32.0,
+    113.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    609.0,
+    61.0,
+    482.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    610.1,
+    61.05,
+    481.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.1,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    607.0,
+    65.05,
+    483.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    611.0,
+    65.1,
+    479.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.0,
+    0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    510.95,
+    73.95,
+    610.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    561.0,
+    74.0,
+    611.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    577.0,
+    70.0,
+    595.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    446.0,
+    75.0,
+    511.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    445.0,
+    75.0,
+    561.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    449.0,
+    75.0,
+    557.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    383.0,
+    90.0,
+    466.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    433.0,
+    90.0,
+    467.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    429.0,
+    90.0,
+    463.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    430.0,
+    90.0,
+    513.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    463.0,
+    90.0,
+    427.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    463.0,
+    90.0,
+    467.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    467.0,
+    90.0,
+    463.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    463.0,
+    110.0,
+    219.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    483.0,
+    118.0,
+    177.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    344.0,
+    -1.0,
+    561.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A"
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    397.0,
+    10.0,
+    632.1
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A",
+   "nudge": [
+    0.0,
+    0.0,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H16L",
+   "p": [
+    397.0,
+    -6.0,
+    632.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    158.95,
+    7.95,
+    528.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W64H5",
+   "p": [
+    192.0,
+    7.95,
+    545.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    232.0,
+    7.95,
+    545.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    257.05,
+    4.0,
+    528.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.05,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    257.1,
+    3.95,
+    552.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.1,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    257.0,
+    4.0,
+    564.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    256.95,
+    4.05,
+    600.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    257.0,
+    4.0,
+    624.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    257.0,
+    4.0,
+    636.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H2",
+   "p": [
+    129.0,
+    8.5,
+    552.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H2",
+   "p": [
+    129.0,
+    8.5,
+    564.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H2",
+   "p": [
+    129.0,
+    8.5,
+    623.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    129.0,
+    9.55,
+    572.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    129.0,
+    9.0,
+    528.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    129.0,
+    9.0,
+    540.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    129.0,
+    9.0,
+    592.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    129.0,
+    9.05,
+    604.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    121.0,
+    9.5,
+    578.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H2",
+   "p": [
+    16.05,
+    13.5,
+    513.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    40.05,
+    14.0,
+    513.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    52.05,
+    14.0,
+    513.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    88.05,
+    14.0,
+    513.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    112.0,
+    14.05,
+    513.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    124.05,
+    14.0,
+    513.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    96.0,
+    13.95,
+    417.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    120.0,
+    14.0,
+    417.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    79.0,
+    14.0,
+    396.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H5",
+   "p": [
+    79.05,
+    13.95,
+    408.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H5",
+   "p": [
+    79.05,
+    13.95,
+    414.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    64.0,
+    14.5,
+    505.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    16.1,
+    22.9,
+    255.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.1,
+    -0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H8",
+   "p": [
+    33.0,
+    20.0,
+    276.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    33.05,
+    22.9,
+    300.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.05,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H5",
+   "p": [
+    33.05,
+    22.9,
+    312.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.05,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H8",
+   "p": [
+    33.0,
+    20.0,
+    318.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H8",
+   "p": [
+    33.0,
+    20.0,
+    368.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H5",
+   "p": [
+    33.05,
+    23.0,
+    257.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H8",
+   "p": [
+    33.0,
+    20.5,
+    336.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H8",
+   "p": [
+    15.95,
+    20.05,
+    385.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    95.0,
+    19.0,
+    276.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    94.95,
+    18.95,
+    300.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H5",
+   "p": [
+    95.05,
+    18.95,
+    312.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H5",
+   "p": [
+    95.05,
+    18.95,
+    318.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H2",
+   "p": [
+    111.95,
+    18.5,
+    385.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    40.05,
+    19.0,
+    385.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    52.05,
+    19.0,
+    385.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    88.0,
+    19.0,
+    385.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H2",
+   "p": [
+    76.1,
+    17.95,
+    385.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.1,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    64.0,
+    19.5,
+    377.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H2",
+   "p": [
+    40.1,
+    23.5,
+    257.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.1,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H2",
+   "p": [
+    52.05,
+    23.55,
+    257.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H2",
+   "p": [
+    104.05,
+    23.5,
+    256.9
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.05,
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H2",
+   "p": [
+    115.95,
+    23.55,
+    257.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    60.0,
+    24.6,
+    257.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.0,
+    0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    56.0,
+    20.5,
+    223.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    80.0,
+    20.0,
+    223.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H2",
+   "p": [
+    80.05,
+    23.0,
+    257.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H2",
+   "p": [
+    92.0,
+    22.95,
+    256.9
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.0,
+    -0.05,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    94.95,
+    20.5,
+    175.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    -0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    94.95,
+    20.05,
+    207.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    -0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W64H5",
+   "p": [
+    48.95,
+    19.95,
+    191.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    -0.05,
+    -0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    64.05,
+    20.05,
+    161.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    66.0,
+    24.5,
+    249.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    16.05,
+    28.95,
+    128.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.05,
+    -0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    39.95,
+    28.9,
+    129.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    -0.05,
+    -0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    52.05,
+    29.0,
+    129.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    88.05,
+    29.05,
+    128.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    112.05,
+    29.0,
+    129.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    124.05,
+    29.0,
+    129.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.05,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H8",
+   "p": [
+    32.0,
+    22.0,
+    81.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    32.05,
+    28.9,
+    79.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.05,
+    -0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    49.05,
+    28.95,
+    96.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    49.05,
+    29.0,
+    120.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    64.0,
+    29.5,
+    121.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H2",
+   "p": [
+    127.0,
+    33.5,
+    16.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H2",
+   "p": [
+    127.0,
+    33.5,
+    40.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H2",
+   "p": [
+    127.0,
+    33.5,
+    52.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    127.0,
+    34.55,
+    60.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    127.0,
+    34.0,
+    88.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    127.0,
+    34.05,
+    112.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    127.0,
+    34.0,
+    124.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    255.05,
+    39.05,
+    16.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    254.95,
+    39.0,
+    112.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    255.0,
+    39.5,
+    64.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H2",
+   "p": [
+    255.0,
+    38.5,
+    40.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H2",
+   "p": [
+    255.0,
+    38.45,
+    52.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H2",
+   "p": [
+    255.0,
+    38.5,
+    80.1
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.0,
+    0.0,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H2",
+   "p": [
+    255.1,
+    38.55,
+    92.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.1,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    289.0,
+    35.5,
+    80.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    289.0,
+    35.0,
+    104.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    350.95,
+    35.0,
+    80.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    351.0,
+    35.0,
+    104.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    295.95,
+    35.1,
+    110.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    -0.05,
+    0.1,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    343.95,
+    35.1,
+    110.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    -0.05,
+    0.1,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H8",
+   "p": [
+    320.0,
+    32.05,
+    111.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.0,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    383.0,
+    44.5,
+    68.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H2",
+   "p": [
+    383.0,
+    43.5,
+    80.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H2",
+   "p": [
+    383.05,
+    43.55,
+    92.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    383.05,
+    44.05,
+    16.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    383.0,
+    44.0,
+    40.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    383.0,
+    44.0,
+    52.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    382.95,
+    44.0,
+    111.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    -0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H8",
+   "p": [
+    399.0,
+    45.0,
+    32.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H8",
+   "p": [
+    416.0,
+    45.0,
+    49.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H8",
+   "p": [
+    456.0,
+    45.05,
+    49.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    440.0,
+    47.95,
+    49.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8T",
+   "p": [
+    441.05,
+    43.95,
+    40.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    391.0,
+    44.5,
+    62.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    511.05,
+    49.05,
+    16.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    511.0,
+    49.0,
+    40.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    511.0,
+    49.0,
+    52.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    511.05,
+    49.05,
+    88.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    511.0,
+    49.0,
+    112.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    510.95,
+    49.0,
+    124.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    519.0,
+    49.5,
+    64.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    572.0,
+    54.5,
+    127.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H2",
+   "p": [
+    552.05,
+    53.5,
+    127.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H2",
+   "p": [
+    564.05,
+    53.45,
+    127.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    528.0,
+    54.0,
+    127.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    588.05,
+    54.0,
+    127.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    608.05,
+    53.95,
+    127.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    631.95,
+    54.0,
+    127.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8T",
+   "p": [
+    499.0,
+    101.0,
+    152.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8T",
+   "p": [
+    499.0,
+    101.0,
+    168.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8T",
+   "p": [
+    499.0,
+    101.0,
+    200.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8T",
+   "p": [
+    499.0,
+    101.0,
+    216.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    536.0,
+    59.0,
+    255.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    559.95,
+    59.05,
+    255.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    600.0,
+    59.0,
+    255.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    624.0,
+    59.0,
+    255.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    634.0,
+    59.0,
+    255.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    499.0,
+    59.05,
+    343.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    0.0,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    499.0,
+    59.0,
+    376.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    576.0,
+    59.5,
+    263.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    528.0,
+    64.0,
+    382.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    600.0,
+    64.05,
+    383.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.0,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    624.0,
+    64.0,
+    383.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    636.05,
+    64.0,
+    383.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W64H5",
+   "p": [
+    545.0,
+    60.0,
+    448.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    572.0,
+    64.5,
+    383.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H2",
+   "p": [
+    552.05,
+    63.5,
+    383.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H2",
+   "p": [
+    564.05,
+    63.45,
+    383.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    560.05,
+    60.5,
+    417.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.05,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    607.0,
+    60.0,
+    432.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    606.95,
+    60.5,
+    464.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    591.95,
+    60.05,
+    417.1
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    591.9,
+    60.0,
+    478.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    -0.1,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    606.95,
+    64.0,
+    488.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H5",
+   "p": [
+    607.0,
+    64.05,
+    500.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    615.95,
+    63.9,
+    479.1
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    -0.05,
+    -0.1,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    578.0,
+    64.5,
+    391.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    528.05,
+    69.0,
+    510.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    552.05,
+    69.0,
+    511.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    564.05,
+    69.0,
+    511.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    600.0,
+    69.05,
+    511.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    0.0,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    624.0,
+    69.0,
+    511.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    636.0,
+    69.1,
+    510.9
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    0.0,
+    0.1,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H2",
+   "p": [
+    511.0,
+    76.0,
+    638.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    510.9,
+    72.9,
+    616.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    -0.1,
+    -0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H5",
+   "p": [
+    510.95,
+    73.0,
+    627.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    -0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H5",
+   "p": [
+    511.05,
+    72.95,
+    634.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    528.0,
+    72.95,
+    607.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    552.0,
+    72.9,
+    607.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    536.0,
+    69.0,
+    591.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    560.0,
+    69.0,
+    591.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H5",
+   "p": [
+    572.0,
+    68.9,
+    591.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    576.0,
+    69.5,
+    519.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    383.0,
+    74.0,
+    528.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    383.05,
+    73.95,
+    551.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.05,
+    -0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    383.0,
+    74.0,
+    576.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    383.0,
+    74.0,
+    600.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H2",
+   "p": [
+    383.0,
+    73.5,
+    616.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    449.0,
+    73.95,
+    536.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    513.0,
+    74.0,
+    528.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    513.0,
+    74.0,
+    552.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    513.0,
+    74.0,
+    564.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H2",
+   "p": [
+    513.0,
+    73.5,
+    592.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H2",
+   "p": [
+    513.05,
+    73.55,
+    603.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    513.0,
+    74.5,
+    580.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H8",
+   "p": [
+    398.0,
+    67.0,
+    559.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    388.0,
+    74.0,
+    559.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    394.0,
+    74.0,
+    559.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H2",
+   "p": [
+    383.0,
+    88.5,
+    432.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    400.0,
+    89.0,
+    513.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    423.95,
+    88.95,
+    513.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    472.05,
+    88.95,
+    513.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    383.05,
+    88.95,
+    480.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    383.0,
+    89.0,
+    504.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    513.0,
+    89.5,
+    496.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    496.0,
+    89.5,
+    513.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    383.1,
+    89.05,
+    400.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.1,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    383.05,
+    89.05,
+    456.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    400.0,
+    89.1,
+    462.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.0,
+    0.1,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    424.0,
+    88.9,
+    463.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    480.0,
+    88.9,
+    463.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    504.0,
+    89.0,
+    463.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    433.05,
+    88.95,
+    480.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    433.05,
+    89.0,
+    504.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H8",
+   "p": [
+    430.9,
+    82.0,
+    480.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    -0.1,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    436.0,
+    89.0,
+    513.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    460.0,
+    89.0,
+    513.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    465.0,
+    89.0,
+    504.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    465.0,
+    89.0,
+    510.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H8",
+   "p": [
+    465.0,
+    82.0,
+    498.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    463.1,
+    92.9,
+    400.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.1,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    463.05,
+    92.95,
+    424.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    480.0,
+    92.95,
+    433.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H8",
+   "p": [
+    504.0,
+    90.0,
+    433.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    463.05,
+    88.95,
+    480.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    462.95,
+    89.0,
+    504.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H8",
+   "p": [
+    513.0,
+    90.0,
+    400.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H8",
+   "p": [
+    513.05,
+    90.05,
+    423.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H8",
+   "p": [
+    498.0,
+    82.0,
+    430.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    504.0,
+    89.0,
+    430.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    510.0,
+    89.0,
+    430.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    513.0,
+    89.0,
+    448.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H8",
+   "p": [
+    498.0,
+    82.0,
+    465.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    504.0,
+    89.0,
+    465.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    510.0,
+    89.0,
+    465.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    513.05,
+    88.95,
+    472.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W64H5",
+   "p": [
+    416.95,
+    94.95,
+    320.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W64H5",
+   "p": [
+    448.05,
+    95.05,
+    288.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H2",
+   "p": [
+    513.0,
+    98.5,
+    272.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H2",
+   "p": [
+    512.95,
+    98.5,
+    368.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W64H1",
+   "p": [
+    513.05,
+    99.0,
+    320.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W64H5",
+   "p": [
+    478.95,
+    95.1,
+    320.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    -0.05,
+    0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H2",
+   "p": [
+    495.9,
+    98.5,
+    384.9
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    -0.1,
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    400.0,
+    99.0,
+    385.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    424.0,
+    99.0,
+    385.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    436.0,
+    99.0,
+    385.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    464.0,
+    99.0,
+    385.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    476.0,
+    99.0,
+    385.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W64H5",
+   "p": [
+    448.0,
+    95.05,
+    350.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.0,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    448.0,
+    99.5,
+    377.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    400.0,
+    109.0,
+    257.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    488.0,
+    109.0,
+    257.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    500.0,
+    109.0,
+    257.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W64H1",
+   "p": [
+    416.0,
+    109.0,
+    127.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    456.0,
+    109.0,
+    127.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H2",
+   "p": [
+    424.05,
+    108.5,
+    257.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H2",
+   "p": [
+    436.05,
+    108.5,
+    256.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H2",
+   "p": [
+    464.05,
+    108.5,
+    257.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H2",
+   "p": [
+    476.0,
+    108.55,
+    257.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.0,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    448.0,
+    109.55,
+    257.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H8",
+   "p": [
+    513.0,
+    114.0,
+    144.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H8",
+   "p": [
+    513.05,
+    113.95,
+    167.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    -0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    479.05,
+    116.95,
+    144.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    479.05,
+    116.95,
+    168.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H8",
+   "p": [
+    496.05,
+    113.95,
+    127.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H8",
+   "p": [
+    513.05,
+    110.5,
+    207.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H8",
+   "p": [
+    496.0,
+    110.5,
+    225.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    513.0,
+    109.0,
+    240.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H2",
+   "p": [
+    508.05,
+    107.95,
+    256.9
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    -0.05,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W64H8",
+   "p": [
+    462.95,
+    110.05,
+    160.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H8",
+   "p": [
+    463.05,
+    110.1,
+    207.9
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    0.1,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H8",
+   "p": [
+    471.95,
+    110.05,
+    127.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    472.0,
+    112.95,
+    225.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    496.0,
+    116.95,
+    177.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H8",
+   "p": [
+    513.0,
+    110.0,
+    184.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H8",
+   "p": [
+    504.0,
+    110.0,
+    175.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8T",
+   "p": [
+    504.0,
+    109.95,
+    215.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H2",
+   "p": [
+    255.0,
+    123.5,
+    144.1
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.0,
+    0.0,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W64H2",
+   "p": [
+    255.0,
+    123.5,
+    256.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W64H2",
+   "p": [
+    255.0,
+    123.5,
+    352.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W64H1",
+   "p": [
+    255.05,
+    124.05,
+    192.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    255.05,
+    124.05,
+    304.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H2",
+   "p": [
+    272.1,
+    123.5,
+    384.9
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.1,
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    304.0,
+    124.0,
+    127.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    368.0,
+    124.0,
+    127.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W64H1",
+   "p": [
+    288.0,
+    124.5,
+    223.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    368.05,
+    124.55,
+    223.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W64H1",
+   "p": [
+    320.0,
+    124.0,
+    385.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    368.0,
+    124.0,
+    385.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    385.0,
+    124.0,
+    144.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    385.0,
+    124.0,
+    208.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    385.0,
+    124.0,
+    220.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W64H1",
+   "p": [
+    385.0,
+    124.0,
+    288.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    385.0,
+    124.0,
+    368.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    385.0,
+    124.5,
+    188.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H2",
+   "p": [
+    385.0,
+    123.5,
+    168.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H2",
+   "p": [
+    384.95,
+    123.45,
+    180.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H2",
+   "p": [
+    385.05,
+    123.5,
+    239.9
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.05,
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H2",
+   "p": [
+    384.95,
+    123.5,
+    336.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H8",
+   "p": [
+    351.0,
+    116.9,
+    208.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    127.1,
+    8.0,
+    407.9
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    0.1,
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    127.0,
+    0.0,
+    408.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)"
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    127.05,
+    8.0,
+    424.1
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    0.05,
+    0.0,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    127.0,
+    0.0,
+    424.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)"
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    127.1,
+    7.95,
+    440.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    0.1,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    127.0,
+    0.0,
+    440.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)"
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    168.1,
+    8.0,
+    512.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    0.1,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    168.1,
+    0.0,
+    512.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    0.1,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    183.95,
+    7.95,
+    513.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    184.0,
+    0.05,
+    513.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    215.95,
+    8.0,
+    512.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    -0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    215.95,
+    0.0,
+    512.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    -0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    232.05,
+    8.0,
+    512.9
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    0.05,
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    232.05,
+    0.0,
+    512.9
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    0.05,
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    255.1,
+    38.0,
+    408.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    0.1,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    255.0,
+    30.0,
+    408.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)"
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    255.1,
+    38.0,
+    424.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    0.1,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    255.0,
+    30.0,
+    424.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)"
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    255.0,
+    37.95,
+    439.9
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    0.0,
+    -0.05,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    254.95,
+    30.0,
+    440.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    255.05,
+    38.0,
+    472.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    255.0,
+    30.0,
+    472.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)"
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    255.05,
+    38.0,
+    488.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    255.0,
+    30.0,
+    488.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)"
+  },
+  {
+   "kit": "T_Seal_Rock_W64H32T",
+   "p": [
+    303.95,
+    38.05,
+    512.9
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    -0.05,
+    0.05,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W64H8L",
+   "p": [
+    303.95,
+    30.0,
+    513.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    343.95,
+    38.0,
+    512.9
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    -0.05,
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    344.0,
+    30.0,
+    512.9
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    151.95,
+    58.0,
+    385.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    151.95,
+    50.0,
+    385.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    183.95,
+    57.9,
+    385.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    -0.05,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    184.0,
+    50.0,
+    384.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    215.95,
+    57.95,
+    384.9
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    -0.05,
+    -0.05,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    215.95,
+    50.0,
+    385.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    168.0,
+    77.95,
+    257.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    168.0,
+    70.0,
+    256.9
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H32T",
+   "p": [
+    215.95,
+    77.95,
+    256.9
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    -0.05,
+    -0.05,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    215.95,
+    70.0,
+    256.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "nudge": [
+    -0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    272.0,
+    -0.5,
+    607.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    284.0,
+    -0.5,
+    607.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    289.0,
+    -0.5,
+    616.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    289.0,
+    -0.5,
+    628.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    289.0,
+    -0.5,
+    634.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    208.0,
+    4.55,
+    606.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.0,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    191.0,
+    4.5,
+    616.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    191.0,
+    4.5,
+    628.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    191.0,
+    4.5,
+    634.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    225.0,
+    4.5,
+    616.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    225.0,
+    4.5,
+    628.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    225.0,
+    4.5,
+    634.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W64H5",
+   "p": [
+    168.0,
+    3.95,
+    561.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    215.95,
+    3.9,
+    561.1
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    -0.05,
+    -0.1,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    240.0,
+    4.0,
+    561.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H5",
+   "p": [
+    252.0,
+    4.0,
+    561.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    241.0,
+    8.0,
+    528.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H5",
+   "p": [
+    241.05,
+    7.95,
+    540.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    62.95,
+    9.55,
+    616.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    63.0,
+    9.5,
+    628.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    63.0,
+    9.5,
+    634.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A"
+  },
+  {
+   "kit": "T_Seal_Ground_W64H1",
+   "p": [
+    96.0,
+    9.5,
+    606.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    94.95,
+    9.55,
+    552.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    95.0,
+    9.5,
+    564.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    95.0,
+    9.5,
+    570.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    124.05,
+    9.55,
+    577.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A",
+   "nudge": [
+    0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    112.0,
+    9.5,
+    543.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_A"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    33.0,
+    14.5,
+    396.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    33.0,
+    14.5,
+    408.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    33.0,
+    14.5,
+    414.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    33.0,
+    14.5,
+    496.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    12.0,
+    14.55,
+    417.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    24.0,
+    14.5,
+    417.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    30.0,
+    14.5,
+    416.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    12.0,
+    14.55,
+    478.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.0,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    24.0,
+    14.5,
+    479.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    30.0,
+    14.5,
+    479.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    30.95,
+    14.55,
+    432.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    40.05,
+    14.55,
+    414.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    52.0,
+    14.5,
+    415.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    58.0,
+    14.5,
+    415.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    40.0,
+    14.5,
+    449.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    52.0,
+    14.5,
+    449.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    58.0,
+    14.5,
+    449.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    104.0,
+    14.5,
+    481.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    116.0,
+    14.5,
+    481.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    111.95,
+    14.5,
+    446.9
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    -0.05,
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    94.95,
+    14.55,
+    464.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Ab",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    12.0,
+    27.5,
+    353.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    24.0,
+    27.5,
+    353.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    29.95,
+    27.55,
+    353.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    12.0,
+    27.5,
+    319.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    24.0,
+    27.5,
+    319.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    30.0,
+    27.5,
+    318.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    104.0,
+    18.95,
+    321.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H5",
+   "p": [
+    116.0,
+    19.0,
+    321.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    104.0,
+    19.5,
+    351.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    116.0,
+    19.5,
+    351.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    95.0,
+    19.5,
+    368.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    65.0,
+    24.5,
+    228.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    65.05,
+    24.55,
+    234.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    65.05,
+    24.55,
+    252.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    31.0,
+    24.5,
+    248.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    30.95,
+    24.55,
+    253.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    -0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    40.0,
+    24.5,
+    223.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    45.95,
+    24.55,
+    223.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    104.05,
+    24.5,
+    222.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    116.0,
+    24.55,
+    223.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    62.95,
+    20.55,
+    207.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    -0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    79.9,
+    20.55,
+    190.9
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    -0.1,
+    0.05,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    104.05,
+    24.5,
+    193.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    116.0,
+    24.55,
+    193.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    112.0,
+    24.5,
+    158.9
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    94.95,
+    24.5,
+    240.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H8",
+   "p": [
+    129.0,
+    17.0,
+    152.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    8.0,
+    33.5,
+    97.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    14.0,
+    33.5,
+    97.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    17.0,
+    33.5,
+    88.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_B",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    161.05,
+    34.55,
+    20.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    161.0,
+    34.5,
+    44.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    161.0,
+    34.5,
+    56.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    132.0,
+    34.5,
+    65.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    176.0,
+    34.5,
+    97.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    193.0,
+    34.5,
+    76.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    193.0,
+    34.5,
+    88.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    193.0,
+    34.5,
+    94.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    159.0,
+    34.5,
+    76.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    159.0,
+    34.5,
+    88.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    159.0,
+    34.5,
+    94.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    208.0,
+    34.55,
+    33.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    225.0,
+    34.5,
+    12.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    225.05,
+    34.5,
+    24.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    225.05,
+    34.5,
+    30.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    191.0,
+    34.5,
+    12.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    190.95,
+    34.5,
+    24.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    190.95,
+    34.5,
+    30.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Bb",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    289.05,
+    39.55,
+    48.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    272.0,
+    39.55,
+    31.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.0,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    336.0,
+    39.55,
+    31.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    360.0,
+    39.5,
+    30.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    372.0,
+    39.5,
+    31.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    378.0,
+    39.5,
+    31.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    272.0,
+    39.55,
+    97.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.0,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    321.0,
+    39.5,
+    12.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    321.0,
+    39.5,
+    24.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    321.05,
+    39.6,
+    29.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.05,
+    0.1,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    287.0,
+    39.5,
+    12.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    287.0,
+    39.5,
+    24.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    286.95,
+    39.6,
+    29.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    -0.05,
+    0.1,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    304.1,
+    39.6,
+    33.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.1,
+    0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    304.05,
+    35.0,
+    65.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.05,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    318.95,
+    39.55,
+    48.1
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    328.0,
+    35.5,
+    65.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H5",
+   "p": [
+    340.0,
+    35.5,
+    65.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    305.05,
+    30.95,
+    95.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.05,
+    -0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    320.1,
+    31.05,
+    81.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.1,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    334.95,
+    31.1,
+    96.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    -0.05,
+    0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    417.0,
+    44.5,
+    76.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    417.0,
+    44.5,
+    88.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    417.0,
+    44.55,
+    94.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    400.0,
+    44.55,
+    97.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.0,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    387.95,
+    44.55,
+    62.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    -0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    432.05,
+    44.6,
+    94.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.05,
+    0.1,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    488.0,
+    44.5,
+    95.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    500.0,
+    44.5,
+    95.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    506.0,
+    44.5,
+    95.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    414.95,
+    44.6,
+    104.1
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    -0.05,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    415.0,
+    44.5,
+    116.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    447.05,
+    44.55,
+    76.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    447.0,
+    44.5,
+    88.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    446.95,
+    44.55,
+    93.9
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    -0.05,
+    0.05,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    481.0,
+    44.5,
+    76.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    481.0,
+    44.5,
+    88.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    481.05,
+    44.55,
+    93.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    479.05,
+    44.5,
+    20.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    479.05,
+    44.5,
+    44.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    479.0,
+    44.5,
+    56.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H8",
+   "p": [
+    401.0,
+    37.0,
+    20.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H8",
+   "p": [
+    401.0,
+    37.0,
+    46.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H8",
+   "p": [
+    402.05,
+    37.05,
+    46.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H8",
+   "p": [
+    432.0,
+    37.0,
+    47.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H8",
+   "p": [
+    462.0,
+    37.0,
+    47.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    464.95,
+    47.95,
+    32.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H8",
+   "p": [
+    463.0,
+    37.0,
+    20.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H8",
+   "p": [
+    462.95,
+    37.05,
+    45.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    -0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    560.0,
+    49.5,
+    30.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W64H1",
+   "p": [
+    543.05,
+    49.55,
+    64.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C",
+   "nudge": [
+    0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    577.0,
+    49.5,
+    40.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    577.0,
+    49.5,
+    52.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    577.0,
+    49.5,
+    58.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    552.0,
+    49.5,
+    97.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    564.0,
+    49.5,
+    97.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    570.0,
+    49.5,
+    97.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_C"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    536.05,
+    54.5,
+    191.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    560.0,
+    54.55,
+    191.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    570.0,
+    54.5,
+    191.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    528.0,
+    54.6,
+    225.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.0,
+    0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    540.0,
+    54.5,
+    225.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    552.0,
+    54.5,
+    161.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    564.0,
+    54.5,
+    161.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    570.0,
+    54.5,
+    161.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    543.0,
+    54.5,
+    144.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    542.95,
+    54.55,
+    232.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    543.0,
+    54.5,
+    244.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    577.0,
+    54.5,
+    132.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    607.05,
+    58.55,
+    239.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    616.0,
+    58.5,
+    223.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    628.0,
+    58.5,
+    223.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    634.0,
+    58.5,
+    223.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W64H5",
+   "p": [
+    590.95,
+    54.0,
+    160.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    590.95,
+    53.95,
+    208.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb",
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    591.0,
+    54.0,
+    232.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H5",
+   "p": [
+    591.0,
+    54.0,
+    244.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    543.0,
+    59.5,
+    304.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    552.0,
+    59.5,
+    286.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    563.95,
+    59.55,
+    286.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    -0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    570.0,
+    59.5,
+    287.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    552.0,
+    59.5,
+    321.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    564.0,
+    59.5,
+    321.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    570.0,
+    59.5,
+    321.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    616.05,
+    59.5,
+    319.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    628.0,
+    59.55,
+    319.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    634.0,
+    59.5,
+    319.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    616.0,
+    59.6,
+    353.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    0.0,
+    0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    627.95,
+    59.5,
+    353.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    -0.05,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    634.0,
+    59.5,
+    353.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    606.95,
+    59.6,
+    335.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    -0.05,
+    0.1,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    542.95,
+    64.55,
+    400.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    543.0,
+    64.5,
+    488.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    543.0,
+    64.5,
+    500.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    577.05,
+    64.55,
+    387.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    577.0,
+    64.55,
+    411.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.0,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    552.05,
+    60.5,
+    449.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    564.0,
+    60.55,
+    449.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    570.0,
+    60.5,
+    449.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    552.05,
+    60.5,
+    478.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H5",
+   "p": [
+    564.0,
+    60.55,
+    479.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H5",
+   "p": [
+    570.0,
+    60.5,
+    479.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    575.0,
+    60.5,
+    476.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    616.05,
+    64.5,
+    447.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    628.0,
+    64.55,
+    447.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    634.0,
+    64.5,
+    447.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    527.0,
+    69.5,
+    584.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    527.0,
+    69.55,
+    589.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    0.0,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    545.0,
+    69.5,
+    584.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    545.0,
+    69.55,
+    589.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    0.0,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    561.05,
+    72.95,
+    616.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H5",
+   "p": [
+    577.05,
+    68.95,
+    608.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    577.1,
+    69.0,
+    631.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_D",
+   "nudge": [
+    0.1,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    400.0,
+    74.55,
+    607.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    464.0,
+    74.5,
+    607.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    417.05,
+    74.55,
+    616.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    417.05,
+    74.55,
+    628.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    417.0,
+    74.5,
+    634.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H8",
+   "p": [
+    443.95,
+    70.95,
+    511.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    424.0,
+    74.5,
+    574.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    436.0,
+    74.5,
+    575.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    442.0,
+    74.5,
+    575.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    508.0,
+    74.5,
+    575.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    432.1,
+    74.6,
+    609.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.1,
+    0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    496.0,
+    74.5,
+    609.1
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.0,
+    0.0,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    449.0,
+    74.5,
+    588.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    449.0,
+    74.5,
+    600.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    449.05,
+    74.55,
+    605.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    414.95,
+    74.6,
+    591.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    -0.05,
+    0.1,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H8",
+   "p": [
+    452.0,
+    67.0,
+    511.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    481.0,
+    74.5,
+    552.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    481.0,
+    74.5,
+    564.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    481.0,
+    74.5,
+    570.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    481.05,
+    74.55,
+    616.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    481.0,
+    74.5,
+    628.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    481.0,
+    74.5,
+    634.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    460.0,
+    74.5,
+    543.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    472.0,
+    74.5,
+    543.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    478.0,
+    74.5,
+    543.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    446.95,
+    74.55,
+    616.1
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    447.0,
+    74.5,
+    628.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    447.0,
+    74.5,
+    634.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    479.0,
+    74.5,
+    588.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    479.0,
+    74.5,
+    600.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    478.95,
+    74.55,
+    605.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    -0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W64H5",
+   "p": [
+    416.0,
+    73.95,
+    561.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H5",
+   "p": [
+    449.05,
+    73.95,
+    552.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Db",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    400.0,
+    89.5,
+    414.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    400.0,
+    89.5,
+    449.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    417.0,
+    89.5,
+    432.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    496.0,
+    93.5,
+    479.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    479.05,
+    93.5,
+    496.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H8",
+   "p": [
+    448.0,
+    82.0,
+    383.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H8",
+   "p": [
+    448.0,
+    92.0,
+    255.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    460.0,
+    95.5,
+    319.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    472.05,
+    95.5,
+    319.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.05,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    477.9,
+    95.55,
+    319.1
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    -0.1,
+    0.05,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    447.0,
+    95.55,
+    347.9
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.0,
+    0.05,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    496.05,
+    99.5,
+    288.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    479.0,
+    99.5,
+    272.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    479.05,
+    99.55,
+    283.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    478.95,
+    99.55,
+    368.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    496.05,
+    99.5,
+    351.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H8",
+   "p": [
+    383.0,
+    102.5,
+    192.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    417.0,
+    109.55,
+    168.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    417.0,
+    109.5,
+    180.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    417.0,
+    109.5,
+    186.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    400.0,
+    109.55,
+    159.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    412.0,
+    109.5,
+    159.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    400.0,
+    109.5,
+    225.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    412.0,
+    109.55,
+    225.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    414.95,
+    109.6,
+    240.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    -0.05,
+    0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    481.0,
+    109.5,
+    240.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    456.0,
+    109.5,
+    223.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    461.95,
+    109.55,
+    222.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    -0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    478.95,
+    117.5,
+    207.9
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    -0.05,
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    496.0,
+    117.5,
+    191.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    272.0,
+    124.5,
+    160.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    336.0,
+    124.5,
+    161.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H2",
+   "p": [
+    272.05,
+    123.5,
+    127.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.05,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H2",
+   "p": [
+    336.05,
+    123.5,
+    127.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.05,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    289.0,
+    124.5,
+    144.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    289.05,
+    124.55,
+    368.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.05,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    272.0,
+    124.5,
+    289.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    296.0,
+    124.5,
+    289.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    308.0,
+    124.5,
+    289.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W64H1",
+   "p": [
+    288.0,
+    124.5,
+    319.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    368.0,
+    124.55,
+    319.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.0,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    321.05,
+    124.55,
+    176.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    321.0,
+    124.55,
+    264.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    321.0,
+    124.55,
+    276.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    321.0,
+    124.5,
+    282.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    286.95,
+    124.55,
+    176.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    304.0,
+    124.5,
+    193.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    368.0,
+    124.55,
+    193.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    304.05,
+    124.55,
+    158.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    368.0,
+    124.5,
+    159.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W64H1",
+   "p": [
+    320.1,
+    124.6,
+    352.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.1,
+    0.1,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    368.0,
+    124.5,
+    353.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    318.95,
+    124.6,
+    143.9
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    -0.05,
+    0.1,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    319.0,
+    124.5,
+    300.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    319.0,
+    124.5,
+    312.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    318.95,
+    124.55,
+    317.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    -0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    353.05,
+    124.55,
+    143.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    353.05,
+    124.6,
+    303.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.05,
+    0.1,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    353.1,
+    124.6,
+    207.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.1,
+    0.1,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    318.95,
+    124.55,
+    207.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    -0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    336.1,
+    124.6,
+    190.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.1,
+    0.1,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W64H1",
+   "p": [
+    352.05,
+    124.6,
+    257.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    0.05,
+    0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W16H1",
+   "p": [
+    336.0,
+    124.5,
+    287.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    348.0,
+    124.5,
+    287.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W32H1",
+   "p": [
+    350.95,
+    124.55,
+    176.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H16T",
+   "p": [
+    472.0,
+    93.0,
+    141.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Cb"
+  },
+  {
+   "kit": "T_Seal_Rock_W16H16T",
+   "p": [
+    464.0,
+    93.0,
+    243.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_Eb"
+  },
+  {
+   "kit": "T_Seal_Ground_W64H8",
+   "p": [
+    465.05,
+    102.0,
+    172.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H8",
+   "p": [
+    465.1,
+    102.05,
+    206.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.1,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W8H1",
+   "p": [
+    465.05,
+    109.0,
+    132.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Ground_W4H1",
+   "p": [
+    465.05,
+    109.0,
+    138.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Storm_E",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W64H8L",
+   "p": [
+    509.0,
+    105.0,
+    136.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    501.0,
+    104.0,
+    176.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true
+  },
+  {
+   "kit": "T_Seal_Rock_W16H16L",
+   "p": [
+    210.1,
+    23.0,
+    511.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true,
+   "nudge": [
+    0.1,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W8H16L",
+   "p": [
+    207.0,
+    76.0,
+    382.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true
+  },
+  {
+   "kit": "T_Seal_Rock_W16H16L",
+   "p": [
+    177.0,
+    76.0,
+    382.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    28.0,
+    -44.0,
+    636.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true
+  },
+  {
+   "kit": "T_Seal_Rock_W16H16L",
+   "p": [
+    195.95,
+    72.0,
+    387.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true,
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    640.1,
+    59.0,
+    471.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true,
+   "nudge": [
+    0.1,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    504.95,
+    104.0,
+    125.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true,
+   "nudge": [
+    -0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W8H8L",
+   "p": [
+    467.0,
+    43.0,
+    -7.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true
+  },
+  {
+   "kit": "T_Seal_Rock_W8H8L",
+   "p": [
+    467.05,
+    44.0,
+    -6.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true,
+   "nudge": [
+    0.05,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W64H8L",
+   "p": [
+    505.05,
+    80.0,
+    409.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true,
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W64H16L",
+   "p": [
+    511.05,
+    92.0,
+    200.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true,
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    463.0,
+    101.0,
+    159.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    524.0,
+    112.0,
+    135.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    477.0,
+    105.05,
+    128.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true,
+   "nudge": [
+    0.0,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    500.0,
+    108.0,
+    126.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true
+  },
+  {
+   "kit": "T_Seal_Rock_W8H8L",
+   "p": [
+    486.0,
+    104.0,
+    127.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true
+  },
+  {
+   "kit": "T_Seal_Rock_W64H8L",
+   "p": [
+    21.0,
+    11.1,
+    382.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true,
+   "nudge": [
+    0.0,
+    0.1,
+    0.0
    ]
   }
  ],

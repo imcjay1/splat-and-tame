@@ -1250,12 +1250,17 @@
    "kit": "X_CrownFloor_A",
    "p": [
     0.0,
-    -4.0,
+    -3.95,
     0.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "ground"
+   "class": "ground",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "L_GlassCrown_Base",
@@ -1380,13 +1385,18 @@
   {
    "kit": "T_Path_Straight_B",
    "p": [
-    48.0,
-    0.0,
+    47.95,
+    0.05,
     16.0
    ],
    "yaw": 0,
    "solid": false,
-   "class": "path"
+   "class": "path",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Path_Straight_B",
@@ -1447,12 +1457,17 @@
    "kit": "T_Path_Straight_B",
    "p": [
     16.0,
-    0.0,
+    0.05,
     80.0
    ],
    "yaw": 90,
    "solid": false,
-   "class": "path"
+   "class": "path",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Path_Corner_B",
@@ -1643,13 +1658,18 @@
   {
    "kit": "X_Crystal_L_A",
    "p": [
-    40.0,
-    0.0,
-    174.0
+    39.95,
+    0.05,
+    174.05
    ],
    "yaw": 180,
    "solid": true,
-   "class": "XL"
+   "class": "XL",
+   "nudge": [
+    -0.05,
+    0.05,
+    0.05
+   ]
   },
   {
    "kit": "X_Crystal_L_B",
@@ -1709,13 +1729,18 @@
   {
    "kit": "X_CrystalLamp_B",
    "p": [
-    -12.0,
+    -11.95,
     0.0,
-    152.0
+    152.05
    ],
    "yaw": 0,
    "solid": false,
-   "class": "L"
+   "class": "L",
+   "nudge": [
+    0.05,
+    0.0,
+    0.05
+   ]
   },
   {
    "kit": "X_CrystalLamp_B",
@@ -1821,33 +1846,48 @@
    "p": [
     56.0,
     0.0,
-    -63.0
+    -62.95
    ],
    "yaw": 0,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
   },
   {
    "kit": "T_Rim_Parapet_16_C",
    "p": [
     56.0,
     0.0,
-    191.0
+    190.95
    ],
    "yaw": 180,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
   },
   {
    "kit": "T_Rim_Parapet_16_A",
    "p": [
-    -63.0,
-    0.0,
+    -62.95,
+    0.05,
     -56.0
    ],
    "yaw": 90,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.05,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Rim_Parapet_16_A",
@@ -2084,23 +2124,33 @@
    "kit": "T_Rim_Parapet_16_A",
    "p": [
     -63.0,
-    0.0,
+    0.05,
     184.0
    ],
    "yaw": 90,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Rim_Parapet_16_C",
    "p": [
     63.0,
-    0.0,
+    0.05,
     184.0
    ],
    "yaw": 270,
    "solid": false,
-   "class": "border"
+   "class": "border",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "X_Crystal_S_A",
@@ -2138,13 +2188,18 @@
   {
    "kit": "X_Crystal_S_B",
    "p": [
-    -41.0,
+    -40.95,
     0.0,
     -30.0
    ],
    "yaw": 0,
    "solid": true,
-   "class": "L"
+   "class": "L",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
   },
   {
    "kit": "X_Crystal_S_A",

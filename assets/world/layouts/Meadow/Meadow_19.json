@@ -793,13 +793,18 @@
    "kit": "T_Rock_Cliff_32_H16_B",
    "p": [
     -66.0,
-    -2.0,
+    -2.05,
     -48.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "border",
-   "palette": "Meadow_A"
+   "palette": "Meadow_A",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Rock_Lip_32_B",

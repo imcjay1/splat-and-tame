@@ -1,0 +1,127 @@
+{
+  "name": "T_Seal_Ground_W16H1",
+  "kitId": "T_Seal_Ground_W16H1",
+  "def": "tools/voxel/defs/terrain/T_Seal_Ground.py",
+  "variant": "W16H1",
+  "group": "terrain",
+  "category": "trim",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 12,
+  "tags": [
+    "terrain",
+    "ground",
+    "seal"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm",
+    "crystal_a",
+    "crystal_ab",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb",
+    "meadow_a",
+    "meadow_ab",
+    "meadow_b",
+    "meadow_c",
+    "meadow_d",
+    "meadow_db",
+    "meadow_e",
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e",
+    "storm_eb"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    16,
+    1,
+    2
+  ],
+  "span": 16,
+  "footprintStuds": [
+    16.0,
+    1.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    1.0,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 12,
+  "budget": 160,
+  "overBudget": false,
+  "voxelCount": 32,
+  "roles": [
+    "grass"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Seal_Ground_W16H1",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 12,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        1.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "0c7dfe244d1df12d",
+  "glbHash": "fd6f1f95f1303d5c",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Seal_Ground_W16H1.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.0,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

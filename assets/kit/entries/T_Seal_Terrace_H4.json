@@ -1,0 +1,122 @@
+{
+  "name": "T_Seal_Terrace_H4",
+  "kitId": "T_Seal_Terrace_H4",
+  "def": "tools/voxel/defs/terrain/T_Seal_Terrace.py",
+  "variant": "H4",
+  "group": "terrain",
+  "category": "trim",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 56,
+  "tags": [
+    "terrain",
+    "terrace",
+    "seal"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm",
+    "candy_a",
+    "candy_ab",
+    "candy_b",
+    "candy_bb",
+    "candy_db",
+    "candy_e",
+    "crystal_ab",
+    "crystal_e",
+    "meadow_a",
+    "meadow_ab",
+    "meadow_d",
+    "storm_ab",
+    "storm_b",
+    "storm_c",
+    "storm_cb",
+    "storm_d",
+    "storm_db",
+    "storm_e"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    2,
+    4,
+    4
+  ],
+  "span": 4,
+  "footprintStuds": [
+    2.0,
+    4.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    2.0,
+    4.0,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 56,
+  "budget": 200,
+  "overBudget": false,
+  "voxelCount": 28,
+  "roles": [
+    "grass",
+    "grass.light",
+    "rock",
+    "soil",
+    "stone"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Seal_Terrace_H4",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 56,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.0,
+        4.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "c1bc424d67cee237",
+  "glbHash": "dae64ff03a6b9f01",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Seal_Terrace_H4.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.0,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

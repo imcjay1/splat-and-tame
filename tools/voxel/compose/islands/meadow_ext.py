@@ -15,7 +15,7 @@ interior exactly as it is on disk and swaps only what the exterior owns:
   lips take the palette of the stage cell they belong to (the lip matches that stage's grass) while every rock piece
   (rim and wall cliffs, corners, step caps, lobes, core, extras) stays in the island palette Meadow_A, and the Puff
   Bridge gets a clear 16-stud opening in the lip;
-- open tile sides a player can see through get skirts (compose/seal.py, pass 7);
+- open piece sides a player could see through get seals (compose/seal.py, pass 7; they live in _island.json);
 - z-fighting is settled island-wide (zfight.fix_island), then every stage is validated.
 
 Idempotent: run it again after a kit or recipe change.
@@ -1075,7 +1075,7 @@ def main():
         build_shell(mod, spec, getattr(mod, "ISLAND_EXTRA", None))
     finally:
         shell_mod.Shell.write = orig
-    # (pass 7, holes7) skirts on the tile sides holecheck sees through, before z-fighting is settled
+    # (pass 7, holes7) seals on the open piece sides, before z-fighting is settled
     from compose import seal
     seal.seal(spec.island, fast=True)
     zfight.fix_island(spec.island)
