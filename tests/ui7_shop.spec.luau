@@ -129,4 +129,41 @@ t.test("brief 4 screens read Theme7 only and keep their plumbing", function()
 	end
 end)
 
+t.test("QA ui7 M3: price digits fit the gold button on every form", function()
+	for _, form in { "phone", "tablet", "desktop" } do
+		local btnH = math.max(Theme7.pick(Theme7.component.shopCard.priceHeight, form), 48)
+		local faceH = btnH - Theme7.component.button.edge
+		local size = ShopModel.labelSize(Theme7.type("hero", form), faceH)
+		t.ok(size <= faceH * 0.6, form .. ": digits shorter than the face (" .. size .. " in " .. faceH .. ")")
+		t.ok(size >= 20, form .. ": still a big number")
+		-- the narrowest card on the form still holds glyph + 3 digits at that size (the runtime also scales down)
+		local w = ShopModel.layout(form, if form == "phone" then 720 else 1280, 400, 5, btnH).cardW - 2 * 12 - 16
+		t.ok(ShopModel.priceWidth("399", size) <= w, form .. ": 399 fits in " .. w)
+	end
+	t.eq(ShopModel.labelSize(40, 0), 40, "unknown face height keeps the token")
+	t.eq(ShopModel.labelSize(40, 10), 12, "never under the floor")
+end)
+
+t.test("QA ui7 M6: the rebirth hold button is above the fold", function()
+	local PanelModels = require("../src/Client/UI/PanelModels") :: any
+	local Fit = require("../src/Client/UI/RebirthFit")
+	for _, avail in { 230, 260, 300, 360, 500 } do
+		for _, perks in { true, false } do
+			local base = PanelModels.rebirthLayout(avail, 48, perks)
+			local f = Fit.fit(base, avail, 48, 10, 6, perks)
+			t.ok(f.decision <= avail, string.format("decision %d fits %d (perks %s)", f.decision, avail, tostring(perks)))
+			t.ok(f.button >= 48 + 6, "button keeps its touch size")
+			if perks and f.perkInfo then
+				t.ok(Fit.perkLineY(f, 6) >= f.chip + 6, "perk line under the buttons and their edge")
+				t.ok(Fit.perkLineY(f, 6) + 20 <= f.perks, "perk line inside its row")
+			end
+		end
+	end
+	local big = Fit.fit(PanelModels.rebirthLayout(500, 48, true), 500, 48, 10, 6, true)
+	t.ok(big.perkInfo and big.cost > 0, "room to spare keeps the perk line and the cost")
+	local src = fs.readFile("src/Client/UI/Panels/Rebirth.luau")
+	-- decision rows come first (hero 1, perks 2, cost 3, bar 4, button 5), reading rows after
+	t.ok(string.find(src, "Kit.row(content, r.button, 5)", 1, true) ~= nil and string.find(src, "Kit.row(content, r.lists, 6)", 1, true) ~= nil)
+end)
+
 return t.finish()

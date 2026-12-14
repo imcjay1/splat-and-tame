@@ -11,6 +11,7 @@ local Motion = require(script.Parent.Parent.Motion)
 local Ui: any = require(script.Parent.Parent.UiKit)
 local Blocks7 = require(script.Parent.Parent.Blocks7)
 local Theme7 = require(script.Parent.Parent.Theme7)
+local RebirthFit = require(script.Parent.Parent.RebirthFit)
 -- Required lazily: Celebrations pulls in the HUD, which pulls in the panels.
 local function celebrations(): any
 	return require(script.Parent.Parent.Celebrations)
@@ -36,7 +37,7 @@ end
 
 -- The perk picker: one chip per perk (gold when it is the one the next rebirth levels, disabled when maxed) and a
 -- line under them for the picked perk: its level and what the next level adds.
-local function perkRow(content: Instance, api: any, rows: { PanelModels.PerkRow }, chosen: string?, r: PanelModels.RebirthLayout, order: number): GuiObject
+local function perkRow(content: Instance, api: any, rows: { PanelModels.PerkRow }, chosen: string?, r: RebirthFit.Fit, order: number): GuiObject
 	local row = Kit.row(content, r.perks, order)
 	if #rows == 0 then
 		return row
@@ -44,7 +45,7 @@ local function perkRow(content: Instance, api: any, rows: { PanelModels.PerkRow 
 	local W = api.contentW
 	local gap = 6
 	local cw = math.floor((W - gap * (#rows - 1)) / #rows)
-	local chipH = r.perks - 26
+	local chipH = r.chip
 	for i, p in rows do
 		local on = p.id == chosen
 		Kit.action(row, api, (Copy.panels :: any).rebirthPerkNames[p.id] or p.id, not p.maxed, function()
@@ -67,7 +68,12 @@ local function perkRow(content: Instance, api: any, rows: { PanelModels.PerkRow 
 	else
 		info = Copy.panels.rebirthAllMaxed
 	end
-	Blocks7.text(row, { text = info, token = "label", form = api.form, colour = INK_SOFT, Size = UDim2.new(1, 0, 0, 20), Position = UDim2.fromOffset(0, chipH + 4), fit = true })
+	-- under the buttons' faces AND their block edge (QA ui7 M6: it overlapped the buttons); dropped when there is no room
+	if not r.perkInfo then
+		return row
+	end
+	Blocks7.text(row, { text = info, token = "label", form = api.form, colour = INK_SOFT, Size = UDim2.new(1, 0, 0, 20),
+		Position = UDim2.fromOffset(0, RebirthFit.perkLineY(r, T.component.button.edge)), fit = true })
 	return row
 end
 
@@ -114,7 +120,12 @@ return {
 		local v = PanelModels.rebirth(state, api.config.Economy, api.rebirthCosts)
 		local perkRows = PanelModels.rebirthPerks(state, api.config.Economy)
 		local chosen = PanelModels.chosenPerk(perkRows, picked, api.config.Economy.rebirth.defaultPerk)
-		local r = PanelModels.rebirthLayout(api.contentH - 8, api.minTouch, #perkRows > 0)
+		-- the decision (before/after, perk, cost, the hold button) always fits above the fold; keep/reset reads below
+		-- it (QA ui7 M6: the button was clipped under the fold on phones)
+		local listGap = 10 -- the panel content list's padding
+		local avail = (api.contentH or 300) - 14
+		local base = PanelModels.rebirthLayout(avail, api.minTouch, #perkRows > 0)
+		local r = RebirthFit.fit(base, avail, api.minTouch, listGap, T.component.button.edge, #perkRows > 0)
 		local W = api.contentW
 		local items: { GuiObject } = {}
 
@@ -152,13 +163,13 @@ return {
 		table.insert(items, heroRow)
 
 		if r.count > 0 then
-			local count = Kit.row(content, r.count, 2)
+			local count = Kit.row(content, r.count, 7)
 			Blocks7.text(count, { text = Copy.render(Copy.panels.rebirthCount, { count = v.count }), token = "body", form = api.form, colour = INK_SOFT, fit = true })
 			table.insert(items, count)
 		end
 
 		-- what you keep and what resets
-		local lists = Kit.row(content, r.lists, 3)
+		local lists = Kit.row(content, r.lists, 6)
 		if r.tier == "tight" then
 			Blocks7.text(lists, { text = TIGHT, token = "body", form = api.form, colour = INK_SOFT, wrap = true })
 		else
@@ -170,38 +181,41 @@ return {
 
 		-- perk picker: which perk this rebirth levels
 		if r.perks > 0 then
-			table.insert(items, perkRow(content, api, perkRows, chosen, r, 4))
+			table.insert(items, perkRow(content, api, perkRows, chosen, r, 2))
 		end
 
 		-- cost row: coin icon plus the cost, green when affordable and red when not
-		local costRow = Kit.row(content, r.cost, 5)
-		local inner = Ui.make("Frame", { Name = "Inner", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(0, r.cost), AutomaticSize = Enum.AutomaticSize.X }, costRow)
-		Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6), VerticalAlignment = Enum.VerticalAlignment.Center, HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }, inner)
-		local coin = Blocks7.icon("coin", math.min(28, r.cost - 2), inner)
-		coin.LayoutOrder = 1
-		local ct = Blocks7.text(inner, { text = Copy.render(Copy.panels.rebirthCost, { cost = Format.coins(v.cost) }), size = math.min(T.type("heading", api.form), r.cost - 2),
-			token = "heading", colour = if v.canAfford then T.accent.green.onLight else T.accent.red.onLight, Size = UDim2.fromOffset(0, r.cost) })
-		ct.AutomaticSize = Enum.AutomaticSize.X
-		ct.LayoutOrder = 2
-		table.insert(items, costRow)
+		if r.cost > 0 then
+			local costRow = Kit.row(content, r.cost, 3)
+			local inner = Ui.make("Frame", { Name = "Inner", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(0, r.cost), AutomaticSize = Enum.AutomaticSize.X }, costRow)
+			Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6), VerticalAlignment = Enum.VerticalAlignment.Center, HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }, inner)
+			local coin = Blocks7.icon("coin", math.min(28, r.cost - 2), inner)
+			coin.LayoutOrder = 1
+			local ct = Blocks7.text(inner, { text = Copy.render(Copy.panels.rebirthCost, { cost = Format.coins(v.cost) }), size = math.min(T.type("heading", api.form), r.cost - 2),
+				token = "heading", colour = if v.canAfford then T.accent.green.onLight else T.accent.red.onLight, Size = UDim2.fromOffset(0, r.cost) })
+			ct.AutomaticSize = Enum.AutomaticSize.X
+			ct.LayoutOrder = 2
+			table.insert(items, costRow)
+		end
 
-		local barRow = Kit.row(content, r.bar + 4, 6)
-		Kit.bar(barRow, v.ratio, if v.canAfford then "good" else "gold", r.bar)
+		local barRow = Kit.row(content, r.bar, 4)
+		Kit.bar(barRow, v.ratio, if v.canAfford then "good" else "gold", r.bar - 4)
 		table.insert(items, barRow)
 
 		-- confirm
-		local btnRow = Kit.row(content, r.button + 6, 7)
+		local btnRow = Kit.row(content, r.button, 5)
+		local btnH = r.button - T.component.button.edge - 4
 		local bw = math.min(320, W)
 		if not v.canAfford then
 			Kit.action(btnRow, api, Copy.render(Copy.panels.rebirthNeed, { coins = Format.coins(PanelModels.rebirthNeed(v.cost, state.coins or 0)) }), false, function() end, {
-				width = bw, height = r.button, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), size = Kit.type("heading"),
+				width = bw, height = btnH, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), size = Kit.type("heading"),
 			})
 		else
 			local btn = Kit.action(btnRow, api, Copy.panels.rebirthHold, true, function() end, {
-				variant = "gold", width = bw, height = r.button, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0),
+				variant = "gold", width = bw, height = btnH, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0),
 				size = Kit.type("heading"), breathe = true, quiet = true,
 				-- the glow ring stays inside the 10 px list gap above the button, so it never lies over the progress bar
-				glowScale = PanelModels.ringScale(r.button, 10, 6, 1.06),
+				glowScale = PanelModels.ringScale(btnH, 10, 6, 1.06),
 			})
 			-- white fill that sweeps left to right while held; drains in 0.2 s on an early release
 			local overlay = Ui.frame({ Name = "HoldFill", Size = UDim2.fromScale(0, 1), BackgroundColor3 = Ui.rgb(T.colours.white), BackgroundTransparency = 0.45, ZIndex = 12, Active = false }, btn)

@@ -88,10 +88,11 @@ local function card(strip: Instance, api: any, row: ShopModel.Row, l: ShopModel.
 	})
 	-- the art tile, square-footed: a strip of the tile's bottom colour hides its lower rounded corners
 	local ramp = T.ramp(row.tile)
-	Blocks7.artTile(face, row.tile, { Size = UDim2.new(1, 0, 0, l.artH), ZIndex = 3 })
+	local isl = if row.islandId then T.island[row.islandId] else nil
+	Blocks7.artTile(face, row.tile, { Size = UDim2.new(1, 0, 0, l.artH), ZIndex = 3, top = if isl then isl.top else nil, bottom = if isl then isl.primary else nil })
 	local foot = Instance.new("Frame")
 	foot.Name = "TileFoot"
-	foot.BackgroundColor3 = Blocks7.rgb(ramp.bottom)
+	foot.BackgroundColor3 = Blocks7.rgb(if isl then isl.primary else ramp.bottom)
 	foot.BorderSizePixel = 0
 	foot.Position = UDim2.fromOffset(0, l.artH - T.radius.card)
 	foot.Size = UDim2.new(1, 0, 0, T.radius.card)
@@ -113,8 +114,10 @@ local function card(strip: Instance, api: any, row: ShopModel.Row, l: ShopModel.
 	end
 	Blocks7.text(face, { text = row.name, token = "heading", form = form, Size = UDim2.new(1, -16, 0, l.nameH), Position = UDim2.fromOffset(8, l.nameY), ZIndex = 5, fit = true })
 	if l.blurbH > 0 and row.blurb ~= "" then
-		Blocks7.text(face, { text = row.blurb, token = "body", form = form, colour = T.colours.inkSoft, wrap = l.blurbLines > 1, fit = true,
+		local blurb = Blocks7.text(face, { text = row.blurb, token = "body", form = form, colour = T.colours.inkSoft, wrap = l.blurbLines > 1, fit = true,
 			yAlign = Enum.TextYAlignment.Top, Size = UDim2.new(1, -16, 0, l.blurbH), Position = UDim2.fromOffset(8, l.blurbY), ZIndex = 5 })
+		-- a line too long for its box ends in "..." instead of running into the price button (QA ui7 M3, Lucky Lure)
+		blurb.TextTruncate = Enum.TextTruncate.AtEnd
 	end
 	priceControl(face, api, row, l, pod, o)
 	if row.ribbon then
