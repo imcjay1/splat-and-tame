@@ -1,41 +1,23 @@
 --!strict
--- The stat tree screen's rules and geometry (pass 4). Pure: no requires and no Roblox globals, so Lune loads it by
--- path. Shared/Logic/Design4 is passed in as `D` wherever the contract maths is needed.
+-- The stat tree screen's rules and geometry (pass 4 rules, pass 7 "Paintbox" layout). Pure: no requires and no
+-- Roblox globals, so Lune loads it by path. Shared/Logic/Design4 is passed in as `D` and UI/Theme7 as `T7` wherever
+-- the contract maths or the brand tokens are needed.
 --
--- The screen is a node graph per branch: 6 rows, up to 3 columns, edges from each required node to the node that
--- needs it. All positions are in canvas design px; the view pans and zooms the canvas inside a clipped viewport.
+-- Pass 7 (docs/ui_brand.md section 9): a branch reads left to right. Config `row` 1 to 6 is the tier (a column) and
+-- `col` 1 to 3 is the lane (a row), so all nine nodes are on the board at once: nothing pans and nothing zooms.
+-- Everything here is in design px inside the panel's content area.
 
 local TreeModel = {}
 
------------------------------------------------------------------------- geometry
-TreeModel.geo = {
-	col = 108, -- centre to centre across
-	row = 116, -- centre to centre down
-	node = 72, -- touch target of a normal node
-	cap = 92, -- capstones are bigger
-	padX = 58,
-	padTop = 54,
-	padBottom = 70,
-	edge = 10, -- connector thickness
-}
-TreeModel.zoom = { min = 0.55, max = 1.6, wheel = 0.12 }
-TreeModel.DRAG_SLOP = 8 -- screen px a touch may wander and still count as a tap
-
 export type Node = { id: string, branch: string, row: number, col: number, maxRank: number, cost: number, stat: string, perRank: number, requires: { string }, level: number, stage: number }
-export type Edge = { from: string, to: string, x1: number, y1: number, x2: number, y2: number, length: number, angle: number }
+export type Edge = { from: string, to: string }
+export type Rect = { x: number, y: number, w: number, h: number }
+
+TreeModel.TIERS = 6
+TreeModel.LANES = 3
 
 function TreeModel.isCapstone(node: Node): boolean
 	return node.maxRank == 1 and node.cost >= 5
-end
-
-function TreeModel.nodeSize(node: Node): number
-	return if TreeModel.isCapstone(node) then TreeModel.geo.cap else TreeModel.geo.node
-end
-
--- Centre of a node on the canvas.
-function TreeModel.nodePos(node: Node): (number, number)
-	local g = TreeModel.geo
-	return g.padX + (node.col - 1) * g.col, g.padTop + (node.row - 1) * g.row
 end
 
 function TreeModel.branchNodes(tree: any, branch: string): { Node }
@@ -54,40 +36,245 @@ function TreeModel.branchNodes(tree: any, branch: string): { Node }
 	return out
 end
 
-function TreeModel.canvasSize(tree: any, branch: string): (number, number)
-	local g = TreeModel.geo
-	local rows, cols = 1, 1
-	for _, n in tree.nodes do
-		if n.branch == branch then
-			rows = math.max(rows, n.row)
-			cols = math.max(cols, n.col)
-		end
+------------------------------------------------------------------------ layout of the screen (pass 7)
+local function pick(value: any, form: string): number
+	if type(value) == "table" then
+		return value[if form == "tablet" then 2 elseif form == "desktop" then 3 else 1]
 	end
-	return g.padX * 2 + (cols - 1) * g.col, g.padTop + (rows - 1) * g.row + g.padBottom
+	return value
 end
 
--- One edge per requirement, drawn from the required node down to the node that needs it.
-function TreeModel.edges(tree: any, branch: string): { Edge }
-	local byId: { [string]: Node } = {}
-	for _, n in tree.nodes do
-		byId[n.id] = n
+-- mode: "rail" (phone landscape: branch tiles down the left edge, board, detail card on the right),
+-- "row" (tablet and PC: branch tabs above the board, detail card on the right with Reset under it) or
+-- "stack" (a narrow portrait window: tabs, board, then the detail card as a sheet along the bottom).
+export type Screen7 = {
+	mode: string,
+	gap: number,
+	tabs: { Rect }, -- one per branch, in Config.StatTree.branches order
+	reset: Rect,
+	board: Rect,
+	detail: Rect,
+}
+TreeModel.screen7Config = {
+	railW = 62, railGap = 4, railTile = 48, resetH = 40, -- brand book: a 62 px rail of 48 px or taller tiles
+	detail = { phone = { 168, 206 }, wide = { 200, 256 } }, -- the card gives way before the board does
+	stackBelow = 520, -- narrower than this and the card cannot sit beside the board
+	stackTabs = 52, stackDetail = { 150, 190 },
+}
+
+function TreeModel.screen7(T7: any, w: number, h: number, form: string, branchCount: number): Screen7
+	local cfg = TreeModel.screen7Config
+	local node: number = pick(T7.component.treeNode.size, form)
+	local n = math.max(1, branchCount)
+	local tabs: { Rect } = {}
+	if w < cfg.stackBelow then
+		local gap = T7.space.s
+		local resetW = cfg.railTile
+		local tw = math.floor((w - resetW - n * gap) / n)
+		for i = 1, n do
+			tabs[i] = { x = (i - 1) * (tw + gap), y = 0, w = tw, h = cfg.stackTabs }
+		end
+		local detailH = math.clamp(math.floor(h * 0.36), cfg.stackDetail[1], cfg.stackDetail[2])
+		local top = cfg.stackTabs + gap
+		return {
+			mode = "stack", gap = gap, tabs = tabs,
+			reset = { x = w - resetW, y = 0, w = resetW, h = cfg.stackTabs },
+			board = { x = 0, y = top, w = w, h = math.max(120, h - top - gap - detailH) },
+			detail = { x = 0, y = h - detailH, w = w, h = detailH },
+		}
+	elseif form == "phone" then
+		local gap = T7.space.s
+		-- four full touch tiles fill the rail; Reset is a small button in the board's lower left corner, a cell no
+		-- branch uses (tier 1 holds one skill, in the middle lane)
+		local tileH = math.floor((h - (n - 1) * cfg.railGap) / n)
+		for i = 1, n do
+			tabs[i] = { x = 0, y = (i - 1) * (tileH + cfg.railGap), w = cfg.railW, h = tileH }
+		end
+		local boardMin = TreeModel.TIERS * (node + 8) + 16
+		local detailW = math.clamp(w - cfg.railW - 2 * gap - boardMin, cfg.detail.phone[1], cfg.detail.phone[2])
+		local boardX, boardW = cfg.railW + gap, w - cfg.railW - 2 * gap - detailW
+		local resetW = math.floor(math.min(60, boardW / TreeModel.TIERS - 12))
+		return {
+			mode = "rail", gap = gap, tabs = tabs,
+			reset = { x = boardX + 6, y = h - cfg.resetH - 6, w = resetW, h = cfg.resetH },
+			board = { x = boardX, y = 0, w = boardW, h = h },
+			detail = { x = w - detailW, y = 0, w = detailW, h = h },
+		}
 	end
-	local out: { Edge } = {}
+	local gap = T7.space.m
+	local tabsH: number = pick(T7.component.panel.tabs.height, form)
+	local btnH: number = pick(T7.component.button.height.medium, form)
+	local boardMin = TreeModel.TIERS * (node + 12) + 24
+	local detailW = math.clamp(w - gap - boardMin, cfg.detail.wide[1], cfg.detail.wide[2])
+	local boardW = w - gap - detailW
+	local tabGap = T7.component.panel.tabs.gap
+	local tw = math.floor((boardW - (n - 1) * tabGap) / n)
+	for i = 1, n do
+		tabs[i] = { x = (i - 1) * (tw + tabGap), y = 0, w = tw, h = tabsH }
+	end
+	return {
+		mode = "row", gap = gap, tabs = tabs,
+		reset = { x = w - detailW, y = h - btnH, w = detailW, h = btnH },
+		board = { x = 0, y = tabsH + gap, w = boardW, h = h - tabsH - gap },
+		detail = { x = w - detailW, y = 0, w = detailW, h = h - btnH - gap },
+	}
+end
+
+------------------------------------------------------------------------ the board: tiers across, lanes down
+-- x and y are the centre of the node's block on the board; size is its square (face plus block edge).
+export type Place = { x: number, y: number, size: number, tier: number, lane: number, capstone: boolean }
+export type Board7 = {
+	w: number, h: number,
+	ruler: number, -- height of the tier ruler along the top
+	padX: number,
+	pitch: number, -- tier to tier, centre to centre
+	lanePitch: number,
+	under: number, -- room kept under every node for its rank pips or the lower half of its lock chip
+	chipH: number,
+	node: number, cap: number,
+	cell: { w: number, h: number }, -- the tap area around a node: never smaller than the node itself
+	connector: { width: number, outline: number },
+	pip: { size: number, gap: number },
+	columns: { number }, -- centre x of each tier
+	nodes: { [string]: Place },
+}
+
+function TreeModel.board7(T7: any, tree: any, branch: string, w: number, h: number, form: string): Board7
+	local tn = T7.component.treeNode
+	local phone = form == "phone"
+	local ruler = if phone then 16 else 24
+	local padX = if phone then 8 else 12
+	local chipH = if phone then 18 elseif form == "tablet" then 22 else 24
+	-- under a block: its rank pips, or the lock chip, which sits half over the block's lower edge (as in the mock)
+	local under = math.max(tn.pips.size + 8, chipH / 2 + 4)
+	local bottomPad = if phone then 2 else 8
+	local areaH = math.max(60, h - ruler - bottomPad)
+	local lanePitch = areaH / TreeModel.LANES
+	local pitch = (w - 2 * padX) / TreeModel.TIERS
+	local node = math.floor(math.min(pick(tn.size, form), pitch - 8, lanePitch - under - 2))
+	node = math.max(24, node)
+	-- the capstone may spill out of its own column (its only neighbour in the lane is the tier 5 node) but never
+	-- off the board and never into that neighbour
+	local cap = math.floor(math.min(pick(tn.capstone, form), 2 * pitch - node - 16, pitch + 2 * padX - 4, areaH - under - 24))
+	cap = math.max(node, cap)
+	local columns: { number } = {}
+	for tier = 1, TreeModel.TIERS do
+		columns[tier] = math.floor(padX + (tier - 0.5) * pitch + 0.5)
+	end
+	local places: { [string]: Place } = {}
+	for _, n in tree.nodes do
+		if n.branch == branch then
+			local capstone = TreeModel.isCapstone(n)
+			local tier = math.clamp(n.row, 1, TreeModel.TIERS)
+			local lane = math.clamp(n.col, 1, TreeModel.LANES)
+			places[n.id] = {
+				x = columns[tier], y = math.floor(ruler + (lane - 0.5) * lanePitch - under / 2 + 0.5),
+				size = if capstone then cap else node, tier = tier, lane = lane, capstone = capstone,
+			}
+		end
+	end
+	local thin = phone or node < 56
+	return {
+		w = w, h = h, ruler = ruler, padX = padX, pitch = pitch, lanePitch = lanePitch, under = under, chipH = chipH,
+		node = node, cap = cap,
+		cell = { w = math.floor(pitch), h = math.floor(lanePitch) },
+		connector = { width = if thin then 6 else tn.connector.width, outline = if thin then 2 else tn.connector.outline },
+		pip = { size = tn.pips.size, gap = tn.pips.gap },
+		columns = columns, nodes = places,
+	}
+end
+
+-- One connector per requirement, as a right-angled polyline from the required node's centre to the centre of the
+-- node that needs it (the blocks are drawn over the ends). Never diagonal: the world is voxels.
+--   same lane                  straight across
+--   the next tier, other lane  across to halfway, along the gap between the columns, across again
+--   two tiers on, other lane   along its own lane, then straight up or down into the node (how lane 1 and lane 3
+--                              reach the capstone: from above or below, never through the tier 5 node)
+export type Connector = { from: string, to: string, points: { { number } }, length: number }
+function TreeModel.connectors7(tree: any, branch: string, board: Board7): { Connector }
+	local out: { Connector } = {}
 	for _, n in TreeModel.branchNodes(tree, branch) do
+		local b = board.nodes[n.id]
 		for _, req in n.requires do
-			local r = byId[req]
-			if r then
-				local x1, y1 = TreeModel.nodePos(r)
-				local x2, y2 = TreeModel.nodePos(n)
-				local dx, dy = x2 - x1, y2 - y1
-				table.insert(out, {
-					from = r.id, to = n.id, x1 = x1, y1 = y1, x2 = x2, y2 = y2,
-					length = math.sqrt(dx * dx + dy * dy), angle = math.deg(math.atan2(dy, dx)),
-				})
+			local a = board.nodes[req]
+			if a and b then
+				local points: { { number } }
+				if a.y == b.y then
+					points = { { a.x, a.y }, { b.x, b.y } }
+				elseif math.abs(b.tier - a.tier) >= 2 then
+					points = { { a.x, a.y }, { b.x, a.y }, { b.x, b.y } }
+				else
+					local mx = math.floor((a.x + b.x) / 2 + 0.5)
+					points = { { a.x, a.y }, { mx, a.y }, { mx, b.y }, { b.x, b.y } }
+				end
+				local length = 0
+				for i = 2, #points do
+					length += math.abs(points[i][1] - points[i - 1][1]) + math.abs(points[i][2] - points[i - 1][2])
+				end
+				table.insert(out, { from = req, to = n.id, points = points, length = length })
 			end
 		end
 	end
 	return out
+end
+
+-- When each leg of a polyline starts and how long it takes when the whole line is painted in `seconds` at a steady
+-- pace: the fill runs from the required node to the node just bought, one leg after another.
+function TreeModel.legTimes(points: { { number } }, seconds: number): { { delay: number, dur: number } }
+	local lens: { number } = {}
+	local total = 0
+	for i = 2, #points do
+		local l = math.abs(points[i][1] - points[i - 1][1]) + math.abs(points[i][2] - points[i - 1][2])
+		lens[i - 1] = l
+		total += l
+	end
+	local out: { { delay: number, dur: number } } = {}
+	local at = 0
+	for i, l in lens do
+		local dur = if total > 0 then seconds * l / total else 0
+		out[i] = { delay = at, dur = dur }
+		at += dur
+	end
+	return out
+end
+
+-- The short gate under a locked node. Stage gates (capstones) win over level gates; a node whose only missing
+-- piece is the skill before it names that skill's tier. nil when nothing is missing but points.
+export type Gate = { kind: string, value: number } -- kind: "Stage" | "Level" | "Tier" | "Feature"
+function TreeModel.gate(tree: any, node: Node, ranks: { [string]: number }, level: number, highestStage: number, featureOpen: boolean, unlockLevel: number?): Gate?
+	if not featureOpen then
+		return { kind = "Feature", value = unlockLevel or 0 }
+	elseif node.stage > 0 and highestStage < node.stage then
+		return { kind = "Stage", value = node.stage }
+	elseif node.level > 0 and level < node.level then
+		return { kind = "Level", value = node.level }
+	end
+	for _, req in node.requires do
+		local r = ranks[req]
+		if type(r) ~= "number" or r < 1 then
+			for _, other in tree.nodes do
+				if other.id == req then
+					return { kind = "Tier", value = other.row }
+				end
+			end
+		end
+	end
+	return nil
+end
+
+-- How a node is drawn (brand book section 9): "maxed" | "owned" | "available" (can buy now) | "ready" (everything
+-- met but the points) | "locked".
+function TreeModel.look(v: any): string
+	if v.state == "maxed" then
+		return "maxed"
+	elseif v.rank > 0 then
+		return "owned"
+	elseif v.canBuy then
+		return "available"
+	elseif v.state == "noPoints" then
+		return "ready"
+	end
+	return "locked"
 end
 
 ------------------------------------------------------------------------ node states
@@ -231,6 +418,7 @@ export type Tip = {
 	nodeNext: number?, -- at the next rank; nil when maxed
 	totalNow: number, -- the whole tree's total for the stat
 	totalNext: number?,
+	nodeMax: number, -- what this node gives at its top rank
 }
 function TreeModel.tip(tree: any, ranks: { [string]: number }, node: Node): Tip
 	local total = 0
@@ -247,47 +435,16 @@ function TreeModel.tip(tree: any, ranks: { [string]: number }, node: Node): Tip
 		nodeNext = if maxed then nil else node.perRank * (rank + 1),
 		totalNow = total,
 		totalNext = if maxed then nil else total + node.perRank,
+		nodeMax = node.perRank * node.maxRank,
 	}
 end
 
------------------------------------------------------------------------- pan and zoom
--- The zoom a branch opens at: the whole width in view, never tiny and never blown up.
-function TreeModel.fitZoom(viewW: number, canvasW: number): number
-	local z = TreeModel.zoom
-	return math.clamp(viewW / math.max(1, canvasW), math.max(z.min, 0.7), 1.15)
-end
-
--- Keeps the canvas on screen: centred on an axis where it is smaller than the view, else no gap at either end
--- (plus `slack` px of give so a drag has something to push against).
-function TreeModel.clampPan(panX: number, panY: number, zoom: number, viewW: number, viewH: number, canvasW: number, canvasH: number, slack: number?): (number, number)
-	local s = slack or 0
-	local function axis(p: number, view: number, size: number): number
-		if size <= view then
-			return (view - size) / 2
-		end
-		return math.clamp(p, view - size - s, s)
+-- A stat's value with no gain yet reads "0%", not "+0%" (the detail card's "now" column).
+function TreeModel.nowText(kind: string, value: number, onText: string?, offText: string?): string
+	if kind ~= "flag" and value == 0 then
+		return if kind == "hours" then "0h" else "0%"
 	end
-	return axis(panX, viewW, canvasW * zoom), axis(panY, viewH, canvasH * zoom)
-end
-
--- Zoom about a point of the viewport (a pinch midpoint, the mouse): that point of the canvas stays under it.
-function TreeModel.zoomAt(panX: number, panY: number, zoom: number, newZoom: number, focusX: number, focusY: number): (number, number, number)
-	local z = TreeModel.zoom
-	local nz = math.clamp(newZoom, z.min, z.max)
-	local k = nz / math.max(zoom, 1e-6)
-	return focusX - (focusX - panX) * k, focusY - (focusY - panY) * k, nz
-end
-
--- Pan that puts a canvas point at the middle of the view (clamp it afterwards).
-function TreeModel.centreOn(x: number, y: number, zoom: number, viewW: number, viewH: number): (number, number)
-	return viewW / 2 - x * zoom, viewH / 2 - y * zoom
-end
-
--- Where a flick ends: the release velocity (px per second) carried for a short glide.
-function TreeModel.glide(panX: number, panY: number, vx: number, vy: number): (number, number)
-	local k = 0.22
-	local cap = 900
-	return panX + math.clamp(vx, -cap, cap) * k, panY + math.clamp(vy, -cap, cap) * k
+	return TreeModel.valueText(kind, value, onText, offText)
 end
 
 ------------------------------------------------------------------------ respec
@@ -307,33 +464,6 @@ function TreeModel.respec(tree: any, respecs: number, lastRespecAt: number, now:
 		return { cost = cost, readyIn = 0, can = false, reason = "Coins" }
 	end
 	return { cost = cost, readyIn = 0, can = true, reason = nil }
-end
-
------------------------------------------------------------------------- layout of the screen
-export type Screen = {
-	side: boolean, -- detail card beside the graph (wide windows) or as a sheet over its lower edge (narrow)
-	stripH: number,
-	graph: { x: number, y: number, w: number, h: number },
-	detail: { x: number, y: number, w: number, h: number },
-}
-function TreeModel.screen(w: number, h: number, minTouch: number): Screen
-	local stripH = math.max(44, math.min(56, minTouch))
-	local top = stripH + 8
-	local bodyH = math.max(120, h - top)
-	if w >= 500 then
-		local detailW = math.clamp(math.floor(w * 0.42), 220, 280)
-		return {
-			side = true, stripH = stripH,
-			graph = { x = 0, y = top, w = w - detailW - 10, h = bodyH },
-			detail = { x = w - detailW, y = top, w = detailW, h = bodyH },
-		}
-	end
-	local sheetH = math.clamp(math.floor(bodyH * 0.44), 150, 190)
-	return {
-		side = false, stripH = stripH,
-		graph = { x = 0, y = top, w = w, h = bodyH },
-		detail = { x = 6, y = top + bodyH - sheetH - 6, w = w - 12, h = sheetH },
-	}
 end
 
 return TreeModel

@@ -1,47 +1,48 @@
 --!strict
--- The stat tree screen (pass 4, Roblox runtime). One branch at a time, drawn as a node graph on a canvas the player
--- drags and pinches inside a clipped viewport. Connector lines fill and glow as the node above them is learned, a
--- learned node pops and throws sparks, the point counter ticks down with a punch, and the detail card shows what
--- the next rank gives before it is bought. The Skills panel (UI/Panels/Skills) mounts this into the panel host,
--- which supplies the four branch tabs and the connected swap between them.
+-- The skill tree screen (pass 7 "Paintbox", Roblox runtime; docs/ui_brand.md section 9, mock ui7_mock_skills_*).
+-- One branch at a time on a paper workbench that reads left to right: six tiers across, three lanes down, all nine
+-- nodes on screen at once. Nothing drags and nothing zooms. Chunky voxel-icon nodes carry rank pips or a lock chip
+-- that names the gate; right-angled connectors fill with the branch colour as skills are bought; the detail card
+-- shows what the next rank gives, what it costs and one big green Upgrade button. Buying pops the node, runs paint
+-- down the connector, throws sparks, punches the points plate in the header and plays the upgrade sound.
 --
--- All motion goes through UI/Motion. Rules and geometry are TreeModel (Lune-tested); words are TreeCopy.
-
-local GuiService = game:GetService("GuiService")
-local UserInputService = game:GetService("UserInputService")
+-- The Skills panel (UI/Panels/Skills) mounts this into the panel host's content area; the branch tabs, the points
+-- plate and Reset are drawn here. All motion goes through UI/Motion. Rules and geometry are TreeModel (Lune-tested),
+-- words are TreeCopy, colours and sizes are UI/Theme7 through TreeDraw.
 
 local UI = script.Parent.Parent:WaitForChild("UI")
 local Audio = require(UI:WaitForChild("Audio"))
 local ClientState = require(UI:WaitForChild("ClientState"))
 local Format = require(UI:WaitForChild("Format"))
 local Motion = require(UI:WaitForChild("Motion"))
-local Theme = require(UI:WaitForChild("Theme"))
+local Theme7 = require(UI:WaitForChild("Theme7"))
 local Ui: any = require(UI:WaitForChild("UiKit"))
-local Kit = require(UI:WaitForChild("Panels"):WaitForChild("Kit"))
 
+local Draw = require(script.Parent.TreeDraw)
 local TreeController = require(script.Parent.TreeController)
 local TreeCopy = require(script.Parent.TreeCopy)
 local TreeModel = require(script.Parent.TreeModel)
 
 local TreeView = {}
 
-local C = Theme.colours :: any
+local T7: any = Theme7
+local C = T7.colours
 local D: any = TreeController.Design4
 local TREE: any = TreeController.tree
 local T = TreeCopy.ui
+local rgb = Draw.rgb
 
--- Branch accents: a UiKit gradient key each, so nodes, connectors and the Learn button share one colour.
-local BRANCH_VARIANT: { [string]: string } = { Blaster = "bad", Taming = "good", Fortune = "warn", Companion = "buttonAlt" }
+-- Which branch was open and which node was picked in each, kept between renders (a layout change rebuilds the screen).
+local memory: { branch: string?, picked: { [string]: string } } = { branch = nil, picked = {} }
 
--- Which branch was open and which node was picked, kept between renders (a layout change rebuilds the screen).
-local memory: { [string]: string } = {}
-
-local function variantOf(branch: string): string
-	return BRANCH_VARIANT[branch] or "button"
+local function branchRamp(branch: string): any
+	local b = T7.branch[branch]
+	return T7.ramp(if b then b.accent else "blue")
 end
 
-local function pointsText(n: number): string
-	return tostring(math.floor(n + 0.5))
+-- Text on a ramp's face: white with the ink stroke, or plain ink on the light ramps (gold).
+local function onColour(ramp: any): boolean
+	return ramp.label ~= "ink"
 end
 
 local function statCopy(stat: string): { label: string, kind: string }
@@ -52,231 +53,600 @@ local function value(stat: string, v: number): string
 	return TreeModel.valueText(statCopy(stat).kind, v, T.on, T.off)
 end
 
+local function nowValue(stat: string, v: number): string
+	return TreeModel.nowText(statCopy(stat).kind, v, T.on, T.off)
+end
+
 local function nodeCopy(id: string): { name: string, line: string, icon: string }
 	return TreeCopy.nodes[id] or { name = id, line = "", icon = "star" }
 end
 
--- Why a node cannot be learned, as one line.
-local function lockLine(node: TreeModel.Node, v: TreeModel.View, ctx: TreeController.Ctx): string?
-	if v.reason == "Soon" then
-		return T.soonLine
-	elseif v.reason == "Feature" then
-		return TreeCopy.render(TreeCopy.locks.Feature, { what = ctx.unlockLevel })
-	elseif v.reason == "Requires" then
-		if #v.needs >= 2 then
-			return TreeCopy.render(TreeCopy.locks.RequiresBoth, { what = nodeCopy(v.needs[1]).name, other = nodeCopy(v.needs[2]).name })
-		end
-		return TreeCopy.render(TreeCopy.locks.Requires, { what = nodeCopy(v.needs[1] or node.requires[1] or "").name })
-	elseif v.reason == "Level" then
-		return TreeCopy.render(TreeCopy.locks.Level, { what = node.level })
-	elseif v.reason == "Stage" then
-		return TreeCopy.render(TreeCopy.locks.Stage, { what = TreeController.stageName(node.stage) })
-	elseif v.reason == "Points" then
-		return if node.cost == 1 then TreeCopy.locks.PointsOne else TreeCopy.render(TreeCopy.locks.Points, { what = node.cost })
+local function gateText(gate: TreeModel.Gate): string
+	if gate.kind == "Stage" then
+		return TreeCopy.render(T.gateStage, { n = gate.value })
+	elseif gate.kind == "Tier" then
+		return TreeCopy.render(T.gateTier, { n = gate.value })
 	end
-	return nil
-end
-
--- The short requirement under a locked node on the graph: the island stage for capstones, the level otherwise.
-local function gateChip(node: TreeModel.Node, v: TreeModel.View, ctx: TreeController.Ctx): string?
-	if v.state == "maxed" or v.rank > 0 or v.state == "soon" then
-		return nil
-	end
-	if node.stage > 0 and ctx.highestStage < node.stage then
-		return TreeController.stageName(node.stage)
-	elseif node.level > 0 and ctx.level < node.level then
-		return TreeCopy.ui.level .. " " .. tostring(node.level)
-	end
-	return nil
+	return TreeCopy.render(T.gateLevel, { n = gate.value })
 end
 
 type NodeUi = {
-	node: TreeModel.Node, face: any, holder: any, icon: any, label: any, size: number, key: string, breathe: any,
-	chip: any, ribbon: any, ring: any, x: number, y: number,
+	node: TreeModel.Node, place: TreeModel.Place, holder: any, face: Frame, icon: any, art: boolean, ring: Frame, plus: Frame,
+	star: any, crown: any, pips: { Frame }, pipRow: Frame?, chip: Frame?, chipText: string?, key: string, breathe: any,
 }
-type EdgeUi = { edge: TreeModel.Edge, fill: Frame, glow: Frame, pulse: Frame?, pulseLoop: any, lit: boolean, live: boolean }
+type ConnUi = { conn: TreeModel.Connector, fills: { Frame }, live: boolean }
 
-function TreeView.mount(content: Instance, api: any)
-	local branch: string = TREE.branches[math.clamp(api.tab or 1, 1, #TREE.branches)]
-	local accent = variantOf(branch)
-	local grad = Kit.grad(accent)
+function TreeView.mount(content: Instance, api: any, args: any?)
+	local form: string = api.form or "desktop"
+	Draw.setForm(form)
+	local phone = form == "phone"
 	local W: number = api.contentW
-	local H: number = math.max(200, api.contentH - 16)
-	local scr = TreeModel.screen(W, H, api.minTouch)
-	local nodes = TreeModel.branchNodes(TREE, branch)
-	local edges = TreeModel.edges(TREE, branch)
-	local canvasW, canvasH = TreeModel.canvasSize(TREE, branch)
+	local H: number = math.max(200, api.contentH - 14) -- the host's list padding (4 above, 10 below): the screen never scrolls
+	local branches: { string } = TREE.branches
+	local scr = TreeModel.screen7(T7, W, H, form, #branches)
+	local small = scr.mode ~= "row" -- rail and stack: icon tiles for branches, a small Reset tile
+
+	local branch: string = memory.branch or branches[1]
+	if api.firstRender and type(args) == "table" and type(args.tab) == "number" and branches[args.tab] then
+		branch = branches[args.tab] -- opened on a named branch (the HUD, a goal, the shrine)
+	end
+	if not table.find(branches, branch) then
+		branch = branches[1]
+	end
+	memory.branch = branch
 
 	local holder: Frame = Ui.make("Frame", { Name = "SkillTree", BackgroundTransparency = 1, Size = UDim2.fromOffset(W, H), LayoutOrder = 1 }, content)
 
 	local ctx = TreeController.ctx()
 	local views = TreeModel.views(D, TREE, branch, ctx)
-	local selected: string? = memory[branch]
+	local nodes = TreeModel.branchNodes(TREE, branch)
+	local selected: string? = nil
 	local alive = true
 	local buying = false
 	local respecArmedAt = 0
 	local shownPoints = ctx.pointsLeft
-	local errorText: string? = nil
+	local entranceDone = false
 	local nodeUi: { [string]: NodeUi } = {}
-	local edgeUi: { EdgeUi } = {}
-	local conns: { RBXScriptConnection } = {}
+	local connUi: { ConnUi } = {}
 	local disconnects: { () -> () } = {}
+	local costChip: any = nil
+	local nowValueLabel: TextLabel? = nil
+	local buttonHolder: any = nil
 
-	---------------------------------------------------------------- top strip: points and reset
-	local strip = Ui.make("Frame", { Name = "Strip", BackgroundTransparency = 1, Size = UDim2.fromOffset(W, scr.stripH) }, holder)
-	local pillW = math.min(168, math.floor(W * 0.46))
-	local pillHolder, pill = Ui.surface({
-		Name = "Points", Size = UDim2.fromOffset(pillW, scr.stripH - 4), fill = "coinsPill", radius = Theme.radius.pill, elevation = 1,
-		stroke = Theme.stroke.normal,
-	}, strip)
-	local star = Ui.icon("star", 26, C.gold, pill)
-	star.AnchorPoint = Vector2.new(0, 0.5)
-	star.Position = UDim2.new(0, 12, 0.5, 0)
-	star.ZIndex = 5
-	local pointsLabel: TextLabel = Kit.fit(pill, pointsText(ctx.pointsLeft), Kit.type("title"), C.gold, Enum.TextXAlignment.Left, UDim2.new(0, 46, 1, -6), UDim2.fromOffset(44, 3))
-	pointsLabel.ZIndex = 5
-	local pointsWord = Kit.fit(pill, T.points, Kit.type("micro"), C.muted, Enum.TextXAlignment.Left, UDim2.new(1, -100, 1, -8), UDim2.fromOffset(92, 4))
-	pointsWord.ZIndex = 5
-	local spentLabel: TextLabel? = nil
-	if W >= 470 then
-		spentLabel = Kit.fit(strip, "", Kit.type("label"), C.muted, Enum.TextXAlignment.Center, UDim2.fromOffset(W - pillW - 190, scr.stripH), UDim2.fromOffset(pillW + 8, 0))
-	end
-	local respecSlot = Ui.make("Frame", { Name = "Respec", BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromScale(1, 0), Size = UDim2.fromOffset(math.min(170, W - pillW - 10), scr.stripH) }, strip)
+	local refresh: (boolean) -> ()
+	local renderDetail: () -> ()
+	local buy: (TreeModel.Node) -> ()
 
-	---------------------------------------------------------------- graph viewport and canvas
-	local _, viewport = Ui.surface({
-		Name = "Graph", Size = UDim2.fromOffset(scr.graph.w, scr.graph.h), Position = UDim2.fromOffset(scr.graph.x, scr.graph.y),
-		fill = "sunk", radius = Theme.radius.large, elevation = 0, stroke = Theme.stroke.normal, gloss = false,
-	}, holder)
-	viewport.ClipsDescendants = true
-	-- a soft wash of the branch colour from the top, so each tab has its own mood
-	local wash = Ui.make("Frame", { Name = "Wash", Size = UDim2.fromScale(1, 0.7), BackgroundColor3 = Ui.rgb(grad.bottom), BorderSizePixel = 0, ZIndex = 1, Active = false }, viewport)
-	Ui.corner(wash, Theme.radius.large)
-	Ui.make("UIGradient", { Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.78), NumberSequenceKeypoint.new(1, 1) }) }, wash)
-
-	local canvas: Frame = Ui.make("Frame", { Name = "Canvas", BackgroundTransparency = 1, Size = UDim2.fromOffset(canvasW, canvasH), ZIndex = 2 }, viewport)
-	local canvasScale: UIScale = Ui.make("UIScale", { Scale = 1 }, canvas)
-	local viewW, viewH = scr.graph.w, scr.graph.h
-	local zoom = TreeModel.fitZoom(viewW, canvasW)
-	local panX, panY = 0, 0
-
-	-- Only the pan's own tween is ever cancelled here: Motion.cancelAll(canvas) would also stop every node and
-	-- connector animation on it.
-	local panHandle: any = nil
-	local function applyPan(animate: boolean?)
-		local goal = UDim2.fromOffset(math.floor(panX + 0.5), math.floor(panY + 0.5))
-		if panHandle and not panHandle.done then
-			panHandle:cancel(false)
+	---------------------------------------------------------------- header: the skill point plate
+	-- The pass 7 shell keeps a slot at the right of the header, left of the close button, for one context plate.
+	local pointsHolder: any = nil
+	local pointsIcon: any = nil
+	local pointsLabel: TextLabel? = nil
+	local pointsWord: TextLabel? = nil
+	do
+		local slot: Instance? = api.headerRight
+		if slot and slot.Parent then
+			local old = slot:FindFirstChild("SkillPoints")
+			if old then
+				old:Destroy()
+			end
+			local headerH: number = if type(api.shell) == "table" and type(api.shell.header) == "number" then api.shell.header else Draw.pick(T7.component.panel.header.height)
+			local ph = math.min(headerH - 12, Draw.pick(T7.component.button.height.medium))
+			local pw = if phone then 124 else 150
+			local plate = T7.ramp("plate")
+			local h, f = Draw.block(slot, {
+				Name = "SkillPoints", Size = UDim2.fromOffset(pw, ph), ZIndex = 5,
+				ramp = { top = plate.top, bottom = plate.base, edge = plate.edge }, radius = T7.component.hudPlate.radius,
+				outline = T7.component.hudPlate.outline, edge = T7.edge.chip + 1, bevel = false,
+			})
+			pointsHolder = h
+			local iconSize = ph - 14
+			local ic = Draw.icon(f, Draw.id(TreeCopy.pointIcon.key), TreeCopy.pointIcon.fallback, iconSize, T7.accent.violet.top)
+			ic.AnchorPoint, ic.Position, ic.ZIndex = Vector2.new(0, 0.5), UDim2.new(0, 8, 0.5, 0), 3
+			pointsIcon = ic
+			pointsLabel = Draw.text(f, {
+				Name = "Count", text = tostring(ctx.pointsLeft), token = "title", onColour = true, align = Enum.TextXAlignment.Left, fit = 14,
+				Size = UDim2.new(0, 34, 1, 0), Position = UDim2.fromOffset(iconSize + 14, 0),
+			})
+			pointsWord = Draw.text(f, {
+				Name = "Word", text = "", token = "label", colour = C.paperWell, align = Enum.TextXAlignment.Left, fit = 11,
+				Size = UDim2.new(1, -(iconSize + 56), 1, 0), Position = UDim2.fromOffset(iconSize + 50, 1),
+			})
 		end
-		panHandle = nil
-		if animate then
-			panHandle = Motion.tween(canvas, 0.32, "decel", { Position = goal })
+	end
+
+	---------------------------------------------------------------- branch tabs (a row on PC, an icon rail on phones)
+	type TabUi = { id: string, holder: any, label: TextLabel, count: TextLabel?, dot: Frame }
+	local tabUi: { TabUi } = {}
+	local setBranch: (string) -> ()
+	for i, id in branches do
+		local r = scr.tabs[i]
+		local bc = TreeCopy.branches[id]
+		local name = if bc then bc.name else id
+		local edge = T7.edge.card
+		local h, f = Draw.block(holder, {
+			Name = "Tab_" .. id, Size = UDim2.fromOffset(r.w, r.h), Position = UDim2.fromOffset(r.x, r.y), ZIndex = 4,
+			ramp = Draw.wellRamp, radius = T7.radius.button, outline = T7.outline.normal, edge = edge, button = true,
+		})
+		local faceH = r.h - edge
+		local label: TextLabel
+		local count: TextLabel? = nil
+		if small then
+			local labelH = if faceH >= 40 then 12 else 0
+			local iconSize = math.floor(math.min(r.w - 16, faceH - labelH - 4))
+			local ic = Draw.icon(f, Draw.id("branch", id), TreeCopy.branchFallback[id] or "star", iconSize, C.inkSoft)
+			ic.AnchorPoint, ic.Position, ic.ZIndex = Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 2), 3
+			label = Draw.text(f, {
+				Name = "Name", text = name, size = Draw.size("micro"), font = "display", fit = 9, colour = C.inkSoft,
+				Size = UDim2.new(1, -6, 0, math.max(labelH, 1)), Position = UDim2.new(0, 3, 1, -labelH - 2),
+			})
+			label.Visible = labelH > 0
 		else
-			canvas.Position = goal
+			local iconSize = faceH - 12
+			local ic = Draw.icon(f, Draw.id("branch", id), TreeCopy.branchFallback[id] or "star", iconSize, C.inkSoft)
+			ic.AnchorPoint, ic.Position, ic.ZIndex = Vector2.new(0, 0.5), UDim2.new(0, 6, 0.5, 0), 3
+			local countW = 28
+			label = Draw.text(f, {
+				Name = "Name", text = name, token = "heading", fit = 11, colour = C.inkSoft, align = Enum.TextXAlignment.Left,
+				Size = UDim2.new(1, -(iconSize + countW + 22), 1, 0), Position = UDim2.fromOffset(iconSize + 10, 0),
+			})
+			local pill = Draw.well(f, {
+				Name = "Spent", fill = C.card, radius = T7.radius.chip, outline = T7.outline.thin, AnchorPoint = Vector2.new(1, 0.5),
+				Position = UDim2.new(1, -6, 0.5, 0), Size = UDim2.fromOffset(countW, math.min(faceH - 14, 26)), ZIndex = 3,
+			})
+			count = Draw.text(pill, { Name = "Count", text = "0", token = "label", font = "display", fit = 10 })
+		end
+		-- a green dot when something in the branch can be bought right now
+		local dot: Frame = Ui.make("Frame", {
+			Name = "Ready", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 4, 0, -4), Size = UDim2.fromOffset(14, 14),
+			BackgroundColor3 = rgb(T7.accent.green.base), BorderSizePixel = 0, ZIndex = 6, Visible = false, Active = false,
+		}, h)
+		Ui.make("UICorner", { CornerRadius = UDim.new(1, 0) }, dot)
+		Ui.make("UIStroke", { Thickness = T7.outline.thin, Color = rgb(C.ink) }, dot)
+		h.Activated:Connect(function()
+			if id ~= branch then
+				Audio.play("uiClick", 0.5)
+				setBranch(id)
+			end
+		end)
+		tabUi[i] = { id = id, holder = h, label = label, count = count, dot = dot }
+	end
+
+	local function paintTabs()
+		for _, tu in tabUi do
+			local on = tu.id == branch
+			local ramp = branchRamp(tu.id)
+			Draw.setRamp(tu.holder, if on then ramp else Draw.wellRamp)
+			Draw.setOnColour(tu.label, on and onColour(ramp), if on then C.ink else C.inkSoft)
+			local spent = TreeModel.branchSpent(TREE, tu.id, ctx.ranks)
+			if tu.count then
+				tu.count.Text = tostring(spent)
+			end
+			tu.dot.Visible = not on and TreeModel.buyable(TreeModel.views(D, TREE, tu.id, ctx)) > 0
 		end
 	end
-	local function setView(x: number, y: number, z: number, animate: boolean?, slack: number?)
-		zoom = z
-		canvasScale.Scale = z
-		panX, panY = TreeModel.clampPan(x, y, z, viewW, viewH, canvasW, canvasH, slack)
-		applyPan(animate)
+
+	---------------------------------------------------------------- the board (static parts)
+	local br = scr.board
+	local boardFrame = Draw.well(holder, { Name = "Board", Size = UDim2.fromOffset(br.w, br.h), Position = UDim2.fromOffset(br.x, br.y), ZIndex = 2 })
+	boardFrame.ClipsDescendants = true
+	local recipe = T7.recipes.treeBoard
+	local dotId = Draw.id("tiles", "dot_grid")
+	if dotId ~= "" then
+		Ui.make("ImageLabel", {
+			Name = "Dots", BackgroundTransparency = 1, Image = dotId, ScaleType = Enum.ScaleType.Tile, TileSize = UDim2.fromOffset(recipe.grid / 2, recipe.grid / 2),
+			Size = UDim2.fromScale(1, 1), ZIndex = 1, Active = false,
+		}, boardFrame)
 	end
-	-- the part of the viewport a node should sit in: above the sheet when the card overlays the graph
-	local function visibleH(): number
-		return if not scr.side and selected ~= nil then math.max(80, scr.graph.h - scr.detail.h - 12) else viewH
+	local wash: Frame = Ui.make("Frame", { Name = "Wash", Size = UDim2.fromScale(0.7, 1), BorderSizePixel = 0, ZIndex = 1, Active = false }, boardFrame)
+	Ui.make("UICorner", { CornerRadius = UDim.new(0, T7.component.well.radius) }, wash)
+	Ui.make("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1 - recipe.wash * 2), NumberSequenceKeypoint.new(1, 1) }) }, wash)
+	local board = TreeModel.board7(T7, TREE, branch, br.w, br.h, form)
+	-- the tier ruler along the top, with a quiet line between tiers
+	local tierLabels: { TextLabel } = {}
+	for tier = 1, TreeModel.TIERS do
+		local text = if tier == TreeModel.TIERS then T.capstone else TreeCopy.render(T.tier, { n = tier })
+		tierLabels[tier] = Draw.text(boardFrame, {
+			Name = "Tier" .. tier, text = text, token = "micro", fit = 9, colour = C.inkSoft, AnchorPoint = Vector2.new(0.5, 0),
+			Size = UDim2.fromOffset(math.floor(board.pitch) - 2, board.ruler - 2), Position = UDim2.fromOffset(board.columns[tier], 2), ZIndex = 2,
+		})
+		if tier > 1 then
+			Ui.make("Frame", {
+				Name = "TierLine", BorderSizePixel = 0, BackgroundColor3 = rgb(C.paperEdge), BackgroundTransparency = 0.35, Active = false,
+				Position = UDim2.fromOffset(math.floor(board.padX + (tier - 1) * board.pitch), board.ruler), Size = UDim2.new(0, 2, 1, -board.ruler - 4), ZIndex = 1,
+			}, boardFrame)
+		end
 	end
-	local function focusOn(node: TreeModel.Node, animate: boolean)
-		local x, y = TreeModel.nodePos(node)
-		local px, py = TreeModel.centreOn(x, y, zoom, viewW, visibleH())
-		setView(px, py, zoom, animate)
-	end
+	local boardLayer: Frame = Ui.make("Frame", { Name = "Layer", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 3 }, boardFrame)
+	local watermark: any = nil
+
+	---------------------------------------------------------------- detail card and reset (shells)
+	local dr = scr.detail
+	local detailHolder, detailFace = Draw.block(holder, {
+		Name = "Detail", Size = UDim2.fromOffset(dr.w, dr.h), Position = UDim2.fromOffset(dr.x, dr.y), ZIndex = 4,
+		ramp = Draw.cardRamp, radius = T7.component.card.radius, outline = T7.component.card.outline, edge = T7.component.card.edge, bevel = false,
+	})
+	local detailBody: Frame = Ui.make("Frame", { Name = "Body", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 2 }, detailFace)
+	local rr = scr.reset
+	local resetSlot: Frame = Ui.make("Frame", { Name = "Reset", BackgroundTransparency = 1, Size = UDim2.fromOffset(rr.w, rr.h), Position = UDim2.fromOffset(rr.x, rr.y), ZIndex = 4 }, holder)
 
 	---------------------------------------------------------------- connectors
-	local g = TreeModel.geo
-	for _, e in edges do
-		local track = Ui.make("Frame", {
-			Name = "Edge_" .. e.from .. "_" .. e.to, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset((e.x1 + e.x2) / 2, (e.y1 + e.y2) / 2),
-			Size = UDim2.fromOffset(e.length, g.edge), Rotation = e.angle, BackgroundColor3 = Ui.rgb(C.sunkDeep), BorderSizePixel = 0, ZIndex = 2, Active = false,
-		}, canvas)
-		Ui.pill(track)
-		Ui.stroke(track, 2, C.ink)
-		local glow = Ui.make("Frame", {
-			Name = "Glow", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0, 0.5), Size = UDim2.fromScale(0, 2.6),
-			BackgroundColor3 = Ui.rgb(grad.top), BackgroundTransparency = 0.78, BorderSizePixel = 0, ZIndex = 2, Visible = false, Active = false,
-		}, track)
-		Ui.pill(glow)
-		local fill = Ui.make("Frame", {
-			Name = "Fill", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0, 0.5), Size = UDim2.fromScale(0, 1),
-			BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, ZIndex = 3, Visible = false, Active = false,
-		}, track)
-		Ui.pill(fill)
-		Ui.gradient(fill, grad.top, grad.bottom, 0)
-		table.insert(edgeUi, { edge = e, fill = fill, glow = glow, pulse = nil, pulseLoop = nil, lit = false, live = false })
-	end
+	local unbought = T7.lerpHex(C.paperEdge, T7.accent.grey.base, 0.3) -- the brand book's quiet path colour
 
-	local function setEdge(eu: EdgeUi, lit: boolean, live: boolean, animate: boolean)
-		local changedLit = lit ~= eu.lit
-		eu.lit, eu.live = lit, live
-		if changedLit then
-			Motion.cancelAll(eu.fill)
-			Motion.cancelAll(eu.glow)
-			if lit then
-				eu.fill.Visible, eu.glow.Visible = true, true
-				if animate then
-					eu.fill.Size, eu.glow.Size = UDim2.fromScale(0, 1), UDim2.fromScale(0, 2.6)
-					Motion.tween(eu.fill, 0.42, "decel", { Size = UDim2.fromScale(1, 1) }, 0.1)
-					Motion.tween(eu.glow, 0.42, "decel", { Size = UDim2.fromScale(1, 2.6) }, 0.1)
-					-- a bright flare as the paint runs down the line, settling to the resting glow
-					eu.glow.BackgroundTransparency = 0.3
-					Motion.tween(eu.glow, 0.7, "standard", { BackgroundTransparency = 0.78 }, 0.4)
-				else
-					eu.fill.Size, eu.glow.Size = UDim2.fromScale(1, 1), UDim2.fromScale(1, 2.6)
-				end
+	local function setConnector(cu: ConnUi, live: boolean, animate: boolean)
+		if live == cu.live then
+			return
+		end
+		cu.live = live
+		local times = TreeModel.legTimes(cu.conn.points, 0.45)
+		for i, fill in cu.fills do
+			Motion.cancelAll(fill)
+			local horizontal = cu.conn.points[i][2] == cu.conn.points[i + 1][2]
+			local full = UDim2.fromScale(1, 1)
+			local empty = if horizontal then UDim2.fromScale(0, 1) else UDim2.fromScale(1, 0)
+			if not live then
+				fill.Visible = false
+			elseif animate and not Motion.isReduced() then
+				-- paint runs from the skill before to the one just bought, one leg after another
+				fill.Size = empty
+				fill.Visible = true
+				Motion.tween(fill, math.max(0.05, times[i].dur), "linear", { Size = full }, 0.08 + times[i].delay)
 			else
-				eu.fill.Visible, eu.glow.Visible = false, false
+				fill.Size = full
+				fill.Visible = true
 			end
 		end
-		-- a spark runs down a line that leads somewhere new: lit, but the node below has no rank yet
-		local wantPulse = lit and not live and Motion.effects().loops
-		if wantPulse and not eu.pulse then
-			local dot = Ui.make("Frame", {
-				Name = "Pulse", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0, 0.5), Size = UDim2.fromOffset(g.edge + 4, g.edge + 4),
-				BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.15, BorderSizePixel = 0, ZIndex = 4, Active = false,
-			}, eu.fill.Parent)
-			Ui.pill(dot)
-			eu.pulse = dot
-			eu.pulseLoop = Motion.loop(dot, 1.3, "sine", { Position = UDim2.fromScale(1, 0.5) }, false)
-		elseif not wantPulse and eu.pulse then
-			if eu.pulseLoop then
-				eu.pulseLoop:cancel(false)
+	end
+
+	local function buildConnectors(ramp: any)
+		local cw, co = board.connector.width, board.connector.outline
+		for _, conn in TreeModel.connectors7(TREE, branch, board) do
+			local fills: { Frame } = {}
+			for i = 1, #conn.points - 1 do
+				local a, b = conn.points[i], conn.points[i + 1]
+				local x0, x1 = math.min(a[1], b[1]) - cw / 2, math.max(a[1], b[1]) + cw / 2
+				local y0, y1 = math.min(a[2], b[2]) - cw / 2, math.max(a[2], b[2]) + cw / 2
+				-- ink first, on its own layer, so the legs of one path join without a line across the corner
+				Ui.make("Frame", {
+					Name = "PathInk", BorderSizePixel = 0, BackgroundColor3 = rgb(C.ink), Active = false, ZIndex = 1,
+					Position = UDim2.fromOffset(x0 - co, y0 - co), Size = UDim2.fromOffset(x1 - x0 + 2 * co, y1 - y0 + 2 * co),
+				}, boardLayer)
+				local track: Frame = Ui.make("Frame", {
+					Name = "Path", BorderSizePixel = 0, BackgroundColor3 = rgb(unbought), Active = false, ZIndex = 2,
+					Position = UDim2.fromOffset(x0, y0), Size = UDim2.fromOffset(x1 - x0, y1 - y0),
+				}, boardLayer)
+				local horizontal = a[2] == b[2]
+				local forward = if horizontal then b[1] >= a[1] else b[2] >= a[2]
+				local anchor = if forward then Vector2.zero elseif horizontal then Vector2.new(1, 0) else Vector2.new(0, 1)
+				local fill: Frame = Ui.make("Frame", {
+					Name = "Paint", BorderSizePixel = 0, BackgroundColor3 = rgb(ramp.base), Active = false, ZIndex = 1, Visible = false,
+					AnchorPoint = anchor, Position = UDim2.fromScale(anchor.X, anchor.Y), Size = UDim2.fromScale(1, 1), ClipsDescendants = true,
+				}, track)
+				Ui.make("Frame", {
+					Name = "Shine", BorderSizePixel = 0, BackgroundColor3 = rgb(ramp.top), Active = false, ZIndex = 2,
+					Position = UDim2.fromOffset(1, 1), Size = if horizontal then UDim2.new(1, -2, 0, 2) else UDim2.new(0, 2, 1, -2),
+				}, fill)
+				fills[i] = fill
 			end
-			eu.pulse:Destroy()
-			eu.pulse, eu.pulseLoop = nil, nil
+			local cu: ConnUi = { conn = conn, fills = fills, live = false }
+			local _, live = TreeModel.edgeState(ctx.ranks, conn)
+			setConnector(cu, live, false)
+			table.insert(connUi, cu)
+		end
+	end
+
+	---------------------------------------------------------------- nodes
+	local function startBreathe(nu: NodeUi, key: string)
+		if alive and nu.key == key and not nu.breathe and nu.holder.Parent then
+			nu.breathe = Motion.breathe(nu.holder, { peak = 1.06, period = 1.1 })
+		end
+	end
+
+	local function dressNode(nu: NodeUi, v: TreeModel.View, animate: boolean)
+		local look = TreeModel.look(v)
+		local gate = if look == "locked" then TreeModel.gate(TREE, nu.node, ctx.ranks, ctx.level, ctx.highestStage, ctx.featureOpen, ctx.unlockLevel) else nil
+		local chipText = if v.state == "soon" then T.soon elseif gate then gateText(gate) else nil
+		local key = look .. "|" .. tostring(v.rank) .. "|" .. tostring(chipText)
+		if key == nu.key then
+			return
+		end
+		local was = nu.key
+		nu.key = key
+		local ramp = branchRamp(branch)
+		local gold = T7.ramp("gold")
+		local face = if look == "maxed" then gold elseif look == "owned" then ramp elseif look == "locked" then T7.ramp("grey") else Draw.blankRamp
+		Draw.setRamp(nu.holder, face)
+		nu.ring.Visible = look == "available" or look == "ready"
+		nu.plus.Visible = look == "available"
+		if nu.star then
+			nu.star.Visible = look == "maxed"
+		end
+		Draw.dimIcon(nu.icon, nu.art, look == "locked", if look == "locked" then C.paperWell elseif look == "available" or look == "ready" then ramp.edge else C.white)
+		if nu.crown then
+			Ui.tintIcon(nu.crown, if look == "locked" then T7.accent.grey.edge else gold.base)
+		end
+		-- rank pips, or the lock chip in their place
+		if nu.pipRow then
+			nu.pipRow.Visible = chipText == nil
+			for i, pip in nu.pips do
+				local filled = i <= v.rank
+				pip.BackgroundColor3 = rgb(if not filled then C.card elseif look == "maxed" then gold.base else ramp.base)
+				if animate and filled and i == v.rank and was ~= "" then
+					Motion.punch(pip, 0.6)
+				end
+			end
+		end
+		if chipText ~= nu.chipText then
+			if nu.chip then
+				nu.chip:Destroy()
+				nu.chip = nil
+			end
+			nu.chipText = chipText
+			if chipText then
+				local p = nu.place
+				local textSize = Draw.size("micro")
+				local cw = math.min(math.max(board.cell.w - 2, p.size), math.floor(#chipText * textSize * 0.6) + board.chipH + 12)
+				local chip = Draw.well(boardLayer, {
+					Name = "Gate_" .. nu.node.id, fill = C.paper, radius = T7.radius.chip - 2, outline = T7.outline.thin, AnchorPoint = Vector2.new(0.5, 0),
+					Position = UDim2.fromOffset(p.x, p.y + p.size / 2 - math.floor(board.chipH / 2)), Size = UDim2.fromOffset(cw, board.chipH), ZIndex = 7,
+				})
+				local lock = Draw.icon(chip, Draw.id("lock"), "lock", board.chipH - 4, T7.accent.gold.onLight)
+				lock.AnchorPoint, lock.Position = Vector2.new(0, 0.5), UDim2.new(0, 3, 0.5, 0)
+				Draw.text(chip, {
+					text = chipText, size = textSize, font = "display", fit = 9, Size = UDim2.new(1, -(board.chipH + 4), 1, 0),
+					Position = UDim2.fromOffset(board.chipH, 0),
+				})
+				nu.chip = chip
+			end
+		end
+		-- what can be bought right now breathes; a pop or a hop drives the same scale, so it starts after them
+		if nu.breathe then
+			nu.breathe:cancel(false)
+			nu.breathe = nil
+			Motion.scaleOf(nu.holder).Scale = 1
+		end
+		if look == "available" then
+			local fresh = animate and was ~= "" and string.sub(was, 1, 9) ~= "available"
+			if fresh then
+				-- it has just become learnable: a hop, so the eye follows the paint down the line to it
+				task.delay(0.5, function()
+					if alive and nu.key == key and nu.holder.Parent then
+						Motion.punch(nu.holder, 0.18)
+						Audio.play("toast", 0.35)
+					end
+				end)
+				task.delay(0.9, function()
+					startBreathe(nu, key)
+				end)
+			elseif entranceDone then
+				startBreathe(nu, key)
+			end
+		end
+	end
+
+	-- the picked node's ring: blue, with a white gap between it and the block
+	local selRing: Frame? = nil
+	local function placeSelection(animate: boolean)
+		local nu = if selected then nodeUi[selected] else nil
+		local ring = selRing
+		if not ring or not ring.Parent then
+			ring = Ui.make("Frame", { Name = "Selected", AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = rgb(C.white), BorderSizePixel = 0, ZIndex = 4, Active = false }, boardLayer)
+			Ui.make("UICorner", { CornerRadius = UDim.new(0, T7.component.treeNode.radius + 4) }, ring)
+			Ui.make("UIStroke", { Thickness = T7.outline.thick, Color = rgb(T7.accent.blue.base) }, ring)
+			Ui.make("UIScale", { Name = "Scale", Scale = 1 }, ring)
+			selRing = ring
+		end
+		local r: Frame = ring :: Frame
+		if not nu then
+			r.Visible = false
+			return
+		end
+		r.Visible = true
+		r.Position = UDim2.fromOffset(nu.place.x, nu.place.y)
+		r.Size = UDim2.fromOffset(nu.place.size + 8, nu.place.size + 8)
+		local sc = r:FindFirstChild("Scale") :: UIScale
+		if animate and not Motion.isReduced() then
+			sc.Scale = 1.3
+			Motion.spring(sc, "Scale", 1, "bouncy")
+		else
+			sc.Scale = 1
+		end
+	end
+
+	local function select(id: string, animate: boolean)
+		selected = id
+		memory.picked[branch] = id
+		placeSelection(animate)
+		renderDetail()
+	end
+
+	local function buildNodes(ramp: any)
+		local tn = T7.component.treeNode
+		for _, n in nodes do
+			local p = board.nodes[n.id]
+			local nc = nodeCopy(n.id)
+			local edge = if p.size >= 60 then tn.edge else tn.edge - 1
+			local radius = math.min(tn.radius, math.floor(p.size * 0.3))
+			local h, f = Draw.block(boardLayer, {
+				Name = "Node_" .. n.id, Size = UDim2.fromOffset(p.size, p.size), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(p.x, p.y), ZIndex = 5,
+				ramp = T7.ramp("grey"), radius = radius, outline = if p.capstone then T7.outline.panel elseif p.size >= 60 then tn.outline else T7.outline.normal,
+				edge = edge, button = true,
+			})
+			local faceH = p.size - edge
+			local ring: Frame = Ui.make("Frame", {
+				Name = "Ring", BackgroundTransparency = 1, Position = UDim2.fromOffset(4, 4), Size = UDim2.new(1, -8, 1, -8), ZIndex = 2, Visible = false, Active = false,
+			}, f)
+			Ui.make("UICorner", { CornerRadius = UDim.new(0, math.max(2, radius - 4)) }, ring)
+			Ui.make("UIStroke", { Thickness = T7.outline.normal, Color = rgb(ramp.top) }, ring)
+			local icon, art = Draw.icon(f, Draw.id("node", n.id), nc.icon, math.floor(faceH * 0.8), C.white)
+			icon.AnchorPoint, icon.Position, icon.ZIndex = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), 3
+			-- the green "+" on a node that can be bought now
+			local plusSize = math.max(16, math.floor(p.size * 0.3))
+			local plus: Frame = Ui.make("Frame", {
+				Name = "Plus", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(1, -3, 0, 3), Size = UDim2.fromOffset(plusSize, plusSize),
+				BackgroundColor3 = rgb(T7.accent.green.base), BorderSizePixel = 0, ZIndex = 6, Visible = false, Active = false,
+			}, h)
+			Ui.make("UICorner", { CornerRadius = UDim.new(1, 0) }, plus)
+			Ui.make("UIStroke", { Thickness = T7.outline.thin, Color = rgb(C.ink) }, plus)
+			local bar = math.max(2, math.floor(plusSize * 0.16))
+			for _, size in { UDim2.new(0.56, 0, 0, bar), UDim2.new(0, bar, 0.56, 0) } do
+				Ui.make("Frame", { Name = "Bar", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = size, BackgroundColor3 = rgb(C.white), BorderSizePixel = 0, Active = false }, plus)
+			end
+			-- the gold star on a maxed node
+			local starSize = math.max(18, math.floor(p.size * 0.42))
+			local star = Draw.icon(h, Draw.id("star"), "star", starSize, T7.accent.gold.base)
+			star.AnchorPoint, star.Position, star.ZIndex, star.Visible = Vector2.new(0.5, 0.5), UDim2.new(1, -2, 0, 2), 6, false
+			local crown: any = nil
+			if p.capstone then
+				local crownSize = math.floor(p.size * 0.5)
+				crown = Ui.icon("crown", crownSize, T7.accent.gold.base, h)
+				crown.AnchorPoint, crown.Position, crown.ZIndex = Vector2.new(0.5, 1), UDim2.new(0.5, 0, 0, math.floor(crownSize * 0.28)), 6
+			end
+			-- rank pips under the block (a capstone has one rank and shows none)
+			local pips: { Frame } = {}
+			local pipRow: Frame? = nil
+			if n.maxRank > 1 then
+				local s, step = board.pip.size, board.pip.size + board.pip.gap + 2
+				local row: Frame = Ui.make("Frame", {
+					Name = "Pips_" .. n.id, BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Active = false, ZIndex = 6,
+					Position = UDim2.fromOffset(p.x, p.y + p.size / 2 + 5), Size = UDim2.fromOffset((n.maxRank - 1) * step + s, s),
+				}, boardLayer)
+				for i = 1, n.maxRank do
+					local pip: Frame = Ui.make("Frame", {
+						Name = "Pip", BorderSizePixel = 0, BackgroundColor3 = rgb(C.card), Position = UDim2.fromOffset((i - 1) * step, 0), Size = UDim2.fromOffset(s, s), Active = false,
+					}, row)
+					Ui.make("UICorner", { CornerRadius = UDim.new(0, 2) }, pip)
+					Ui.make("UIStroke", { Thickness = T7.outline.thin, Color = rgb(C.ink) }, pip)
+					pips[i] = pip
+				end
+				pipRow = row
+			end
+			-- a thumb-sized tap area around small nodes; the block itself sits above it and takes its own taps
+			local function tap()
+				if selected == n.id and views[n.id].canBuy then
+					buy(n) -- a second tap on the picked node buys it
+				else
+					Audio.play("uiClick", 0.5)
+					select(n.id, true)
+				end
+			end
+			local reach = math.max(p.size, math.min(board.cell.w, board.cell.h, Theme7.touchSize(1, "min")))
+			if reach > p.size then
+				local pad: TextButton = Ui.make("TextButton", {
+					Name = "Tap_" .. n.id, BackgroundTransparency = 1, Text = "", AutoButtonColor = false, AnchorPoint = Vector2.new(0.5, 0.5),
+					Position = UDim2.fromOffset(p.x, p.y), Size = UDim2.fromOffset(reach, reach), ZIndex = 4,
+				}, boardLayer)
+				pad.Activated:Connect(tap)
+			end
+			h.Activated:Connect(tap)
+			nodeUi[n.id] = {
+				node = n, place = p, holder = h, face = f, icon = icon, art = art, ring = ring, plus = plus, star = star, crown = crown,
+				pips = pips, pipRow = pipRow, chip = nil, chipText = nil, key = "", breathe = nil,
+			}
+		end
+	end
+
+	local function paintRuler()
+		local reached: { [number]: boolean } = {}
+		for _, n in nodes do
+			local v = views[n.id]
+			if v and (v.rank > 0 or v.canBuy) then
+				reached[n.row] = true
+			end
+		end
+		local ramp = branchRamp(branch)
+		for tier, label in tierLabels do
+			label.TextColor3 = rgb(if reached[tier] then ramp.onLight else C.inkFaint)
+		end
+	end
+
+	-- Everything on the board that belongs to one branch. `animate` pops the nodes in (first open, a tab change).
+	local function buildBranch(animate: boolean)
+		Motion.cancelAll(boardLayer)
+		boardLayer:ClearAllChildren()
+		selRing = nil
+		table.clear(nodeUi)
+		table.clear(connUi)
+		ctx = TreeController.ctx()
+		nodes = TreeModel.branchNodes(TREE, branch)
+		views = TreeModel.views(D, TREE, branch, ctx)
+		board = TreeModel.board7(T7, TREE, branch, br.w, br.h, form)
+		local ramp = branchRamp(branch)
+		wash.BackgroundColor3 = rgb(ramp.base)
+		if watermark then
+			watermark:Destroy()
+			watermark = nil
+		end
+		local markId = Draw.id("branch", branch)
+		if markId ~= "" then
+			-- the branch emblem, faint and tilted in the lower right of the workbench
+			local size = math.floor(br.h * 0.62)
+			watermark = Ui.make("ImageLabel", {
+				Name = "Emblem", BackgroundTransparency = 1, Image = markId, ImageTransparency = 0.9, ScaleType = Enum.ScaleType.Fit, Rotation = -12,
+				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.6, 0, 0.6, 0), Size = UDim2.fromOffset(size, size), ZIndex = 1, Active = false,
+			}, boardFrame)
+		end
+		buildConnectors(ramp)
+		buildNodes(ramp)
+		entranceDone = not animate
+		for _, n in nodes do
+			dressNode(nodeUi[n.id], views[n.id], false)
+		end
+		paintRuler()
+		local pick = memory.picked[branch]
+		if not pick or not nodeUi[pick] then
+			local focus = TreeModel.focusNode(nodes, views)
+			pick = if focus then focus.id else nodes[1].id
+		end
+		selected = pick
+		memory.picked[branch] = pick
+		placeSelection(false)
+		if animate then
+			local order: { GuiObject } = {}
+			for _, n in nodes do
+				table.insert(order, nodeUi[n.id].holder)
+			end
+			Motion.entrance(order, { step = 0.03, from = 0.5 })
+			local built = boardLayer
+			task.delay(0.7, function()
+				if not alive or entranceDone or not built.Parent then
+					return
+				end
+				entranceDone = true
+				for _, n in nodes do
+					local nu = nodeUi[n.id]
+					if nu and string.sub(nu.key, 1, 9) == "available" then
+						startBreathe(nu, nu.key)
+					end
+				end
+			end)
 		end
 	end
 
 	---------------------------------------------------------------- detail card
-	local detailHolder, detail = Ui.surface({
-		Name = "Detail", Size = UDim2.fromOffset(scr.detail.w, scr.detail.h), Position = UDim2.fromOffset(scr.detail.x, scr.detail.y),
-		fill = "card", radius = Theme.radius.large, elevation = 2, stroke = Theme.stroke.normal, ZIndex = 20,
-	}, holder)
-	-- taps on the card must not reach the graph under it
-	local sink = Ui.make("TextButton", { Name = "Sink", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 1 }, detail)
-	sink.Active = true
-	local detailBody: Frame = Ui.make("Frame", { Name = "Body", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 4 }, detail)
-	local detailShown = scr.side
-	detailHolder.Visible = scr.side
-	local nowValueLabel: TextLabel? = nil
+	local function lockLabel(n: TreeModel.Node, v: TreeModel.View): string
+		if v.state == "soon" then
+			return T.soon
+		end
+		local gate = TreeModel.gate(TREE, n, ctx.ranks, ctx.level, ctx.highestStage, ctx.featureOpen, ctx.unlockLevel)
+		if not gate then
+			return TreeCopy.locks.Requires
+		elseif gate.kind == "Stage" then
+			return TreeCopy.render(T.lockStage, { n = gate.value })
+		elseif gate.kind == "Level" then
+			return TreeCopy.render(T.lockLevel, { n = gate.value })
+		elseif gate.kind == "Feature" then
+			return TreeCopy.render(T.lockLevel, { n = gate.value })
+		elseif #v.needs >= 2 then
+			return TreeCopy.render(TreeCopy.locks.RequiresBoth, { what = nodeCopy(v.needs[1]).name, other = nodeCopy(v.needs[2]).name })
+		end
+		return TreeCopy.render(TreeCopy.locks.Requires, { what = nodeCopy(v.needs[1] or n.requires[1] or "").name })
+	end
 
-	local buy: (TreeModel.Node) -> ()
-	local select: (string?, boolean?) -> ()
-
-	local function renderDetail()
+	renderDetail = function()
 		Motion.cancelAll(detailBody)
 		detailBody:ClearAllChildren()
-		nowValueLabel = nil
-		local dw, dh = scr.detail.w, scr.detail.h
-		local pad = 12
+		costChip, nowValueLabel, buttonHolder = nil, nil, nil
 		local node: TreeModel.Node? = nil
 		for _, n in nodes do
 			if n.id == selected then
@@ -284,330 +654,203 @@ function TreeView.mount(content: Instance, api: any)
 			end
 		end
 		if not node then
-			-- nothing picked: the branch, what it is for and how to move around
-			local bc = TreeCopy.branches[branch]
-			local spent, total = TreeModel.branchSpent(TREE, branch, ctx.ranks)
-			Kit.fit(detailBody, bc.name, Kit.type("heading"), grad.top, Enum.TextXAlignment.Left, UDim2.new(1, -2 * pad, 0, 28), UDim2.fromOffset(pad, pad))
-			local line = Kit.label(detailBody, bc.line, Kit.type("body"), C.text, Enum.TextXAlignment.Left, true)
-			line.Size, line.Position, line.TextYAlignment = UDim2.new(1, -2 * pad, 0, 44), UDim2.fromOffset(pad, pad + 32), Enum.TextYAlignment.Top
-			local barRow = Ui.make("Frame", { BackgroundTransparency = 1, Position = UDim2.fromOffset(pad, pad + 84), Size = UDim2.new(1, -2 * pad, 0, 16) }, detailBody)
-			Kit.bar(barRow, if total > 0 then spent / total else 0, accent, 14)
-			Kit.fit(detailBody, TreeCopy.render(T.spent, { spent = spent, branch = bc.name }), Kit.type("micro"), C.muted, Enum.TextXAlignment.Left, UDim2.new(1, -2 * pad, 0, 16), UDim2.fromOffset(pad, pad + 104))
-			local hint = Kit.label(detailBody, T.pick .. ". " .. T.pickLine, Kit.type("micro"), C.faint, Enum.TextXAlignment.Left, true)
-			hint.Size, hint.Position, hint.TextYAlignment = UDim2.new(1, -2 * pad, 0, 46), UDim2.new(0, pad, 1, -pad - 46), Enum.TextYAlignment.Bottom
 			return
 		end
 		local n: TreeModel.Node = node
 		local v = views[n.id]
 		local nc = nodeCopy(n.id)
 		local tip = TreeModel.tip(TREE, ctx.ranks, n)
-		local compact = dh < 200
-		local y = pad - 2
-
-		-- header: icon, name, rank
-		local chipSize = if compact then 34 else 40
-		local _, chipFace = Ui.surface({ Name = "Icon", Size = UDim2.fromOffset(chipSize, chipSize), Position = UDim2.fromOffset(pad, y), fill = if v.state == "locked" or v.state == "soon" then "disabled" else accent, radius = chipSize / 2, elevation = 1, stroke = Theme.stroke.thin }, detailBody)
-		local ic = Ui.icon(nc.icon, math.floor(chipSize * 0.6), C.white, chipFace)
-		ic.AnchorPoint, ic.Position, ic.ZIndex = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), 5
-		local nameW = dw - pad * 2 - chipSize - 8
-		Kit.fit(detailBody, nc.name, Kit.type("heading"), C.white, Enum.TextXAlignment.Left, UDim2.fromOffset(nameW, 24), UDim2.fromOffset(pad + chipSize + 8, y - 2))
-		local rankText = if v.state == "soon" then T.soon elseif v.state == "maxed" then T.maxed .. "  " .. TreeCopy.render(T.rankShort, { rank = v.rank, max = v.maxRank }) else TreeCopy.render(T.rank, { rank = v.rank, max = v.maxRank })
-		if v.capstone then
-			rankText = T.capstone .. "  " .. rankText
-		end
-		Kit.fit(detailBody, rankText, Kit.type("micro"), if v.state == "maxed" then C.gold elseif v.state == "soon" then C.warn else grad.top, Enum.TextXAlignment.Left, UDim2.fromOffset(nameW, 16), UDim2.fromOffset(pad + chipSize + 8, y + 22))
-		y += chipSize + 6
-
-		-- what it does
-		local lineH = if compact then 30 else 40
-		local line = Kit.label(detailBody, nc.line, Kit.type(if compact then "micro" else "body"), C.muted, Enum.TextXAlignment.Left, true)
-		line.Size, line.Position, line.TextYAlignment = UDim2.new(1, -2 * pad, 0, lineH), UDim2.fromOffset(pad, y), Enum.TextYAlignment.Top
-		y += lineH + 4
-
-		-- before and after: this skill now, and at the next rank
 		local sc = statCopy(n.stat)
-		local rowH = if compact then 30 else 36
-		local _, well = Ui.surface({ Name = "Values", Size = UDim2.fromOffset(dw - 2 * pad, rowH), Position = UDim2.fromOffset(pad, y), fill = "sunk", radius = Theme.radius.small, elevation = 0, stroke = Theme.stroke.thin, gloss = false }, detailBody)
-		Kit.fit(well, sc.label, Kit.type("micro"), C.muted, Enum.TextXAlignment.Left, UDim2.new(0.5, -8, 1, 0), UDim2.fromOffset(8, 0)).ZIndex = 4
-		local half = (dw - 2 * pad) / 2
-		if tip.nodeNext ~= nil then
-			local nowL = Kit.fit(well, value(n.stat, tip.nodeNow), Kit.type("label"), C.text, Enum.TextXAlignment.Right, UDim2.fromOffset(half * 0.42, rowH), UDim2.fromOffset(half, 0))
-			nowL.ZIndex = 4
-			nowValueLabel = nowL
-			local arrow = Ui.icon("arrowRight", 16, grad.top, well)
-			arrow.AnchorPoint, arrow.Position, arrow.ZIndex = Vector2.new(0.5, 0.5), UDim2.new(0, half + half * 0.42 + 12, 0.5, 0), 4
-			local nextL = Kit.fit(well, value(n.stat, tip.nodeNext), Kit.type("bodyL"), Kit.grad("good").top, Enum.TextXAlignment.Right, UDim2.fromOffset(half * 0.58 - 30, rowH), UDim2.fromOffset(half + half * 0.42 + 22, 0))
-			nextL.ZIndex = 4
-		else
-			local nowL = Kit.fit(well, value(n.stat, tip.nodeNow), Kit.type("bodyL"), C.gold, Enum.TextXAlignment.Right, UDim2.fromOffset(half - 8, rowH), UDim2.fromOffset(half, 0))
-			nowL.ZIndex = 4
-			nowValueLabel = nowL
-		end
-		y += rowH + 3
-		if sc.kind ~= "flag" then
-			local totalText = T.total .. ": " .. value(n.stat, tip.totalNow)
-			if tip.totalNext ~= nil then
-				totalText ..= "  >  " .. value(n.stat, tip.totalNext)
-			end
-			Kit.fit(detailBody, totalText, Kit.type("micro"), C.faint, Enum.TextXAlignment.Left, UDim2.new(1, -2 * pad, 0, 14), UDim2.fromOffset(pad, y))
-		end
+		local ramp = branchRamp(branch)
+		local look = TreeModel.look(v)
+		local dw, dh = dr.w, dr.h - T7.component.card.edge
+		local pad: number = Draw.pick(T7.component.card.padding)
+		-- a sheet along the bottom (portrait) splits in two: what it is on the left, what it gives and costs on the right
+		local sheet = scr.mode == "stack"
+		local colW = if sheet then math.floor((dw - 3 * pad) / 2) else dw - 2 * pad
+		local x2 = if sheet then pad * 2 + colW else pad
+		local y = pad
+		-- a phone's card is short: everything tightens a little so the cost chip never meets the button
+		local tight = not sheet and dh < 236
 
-		-- the action, pinned to the bottom of the card
-		local btnH = math.max(api.minTouch, 44)
-		local note = errorText or lockLine(n, v, ctx)
-		local btnY = dh - pad - btnH
-		if v.state == "maxed" then
-			local done = Kit.fit(detailBody, T.maxed, Kit.type("heading"), C.gold, Enum.TextXAlignment.Center, UDim2.new(1, -2 * pad, 0, btnH), UDim2.fromOffset(pad, btnY))
-			done.ZIndex = 5
-			return
-		end
-		local noteW = if scr.side then dw - 2 * pad else math.floor((dw - 2 * pad) * 0.5)
-		local btnW = if scr.side then dw - 2 * pad else dw - 2 * pad - noteW - 8
-		if note then
-			local nl = Kit.label(detailBody, note, Kit.type("micro"), if errorText then C.bad else C.warn, if scr.side then Enum.TextXAlignment.Center else Enum.TextXAlignment.Left, true)
-			nl.TextYAlignment = if scr.side then Enum.TextYAlignment.Bottom else Enum.TextYAlignment.Center
-			if scr.side then
-				nl.Size, nl.Position = UDim2.fromOffset(noteW, 30), UDim2.fromOffset(pad, btnY - 34)
-			else
-				nl.Size, nl.Position = UDim2.fromOffset(noteW, btnH), UDim2.fromOffset(pad, btnY)
-			end
-		else
-			btnW = dw - 2 * pad
-		end
-		local text = if v.state == "soon" then T.soon elseif buying then T.buying else TreeCopy.render(if n.cost == 1 then T.buyCost else T.buyCostMany, { cost = n.cost })
-		Kit.action(detailBody, api, text, v.canBuy and not buying, function()
-			buy(n)
-		end, {
-			variant = "good", width = btnW, height = btnH, Position = UDim2.fromOffset(dw - pad - btnW, btnY), ZIndex = 6,
-			breathe = v.canBuy and not buying, quiet = true, size = Kit.type("label") + 2,
+		-- the icon tile, the name and the rank
+		local tile = if tight then 44 elseif phone or sheet then 48 else 64
+		local tileRamp = if look == "maxed" then T7.ramp("gold") elseif look == "locked" then T7.ramp("grey") else ramp
+		local _, tileFace = Draw.block(detailBody, {
+			Name = "Icon", Size = UDim2.fromOffset(tile, tile), Position = UDim2.fromOffset(pad, y), ramp = tileRamp,
+			radius = T7.radius.button, outline = T7.outline.normal, edge = T7.edge.chip + 1,
 		})
-	end
+		local ic, art = Draw.icon(tileFace, Draw.id("node", n.id), nc.icon, math.floor(tile * 0.74), C.white)
+		ic.AnchorPoint, ic.Position, ic.ZIndex = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), 3
+		Draw.dimIcon(ic, art, look == "locked", if look == "locked" then C.paperWell else C.white)
+		local nameX = pad + tile + 8
+		local nameW = colW - tile - 8
+		local nameH = math.floor(tile * 0.52)
+		Draw.text(detailBody, {
+			Name = "Name", text = nc.name, token = "heading", fit = 12, align = Enum.TextXAlignment.Left,
+			Size = UDim2.fromOffset(nameW, nameH), Position = UDim2.fromOffset(nameX, y + 2),
+		})
+		local rankText = if v.state == "soon" then T.soon else TreeCopy.render(T.rankOf, { rank = v.rank, max = v.maxRank })
+		Draw.text(detailBody, {
+			Name = "Rank", text = rankText, token = "micro", fit = 10, align = Enum.TextXAlignment.Left,
+			colour = if look == "maxed" then T7.accent.gold.onLight elseif look == "locked" then C.inkFaint else ramp.onLight,
+			Size = UDim2.fromOffset(nameW, tile - nameH - 6), Position = UDim2.fromOffset(nameX, y + nameH + 2),
+		})
+		y += tile + (if tight then 4 else 6)
 
-	local function showDetail(show: boolean)
-		if scr.side or show == detailShown then
-			return
+		-- the button is pinned to the foot of the card; the rows above it share what is left
+		local btnH: number = if tight then Theme7.touchSize(1, "min") else Draw.pick(T7.component.button.height.large)
+		local btnY = dh - pad - btnH
+		local rowH = if tight then 24 elseif phone or sheet then 26 else 32
+		local afterLine = if tight then 2 else 4
+		local afterRows = if tight then 6 else 8
+		local afterChip = if tight then 6 else 10
+		local chipH: number = Draw.pick(T7.component.chip.height)
+		local maxed = look == "maxed"
+		local room = if sheet then btnY - pad - 2 * rowH - chipH - 22 else btnY - y - 40 - 2 * rowH - chipH - 22
+		local showMax = not maxed and n.maxRank > 1 and sc.kind ~= "flag" and room >= 0
+		local rows = 1 + (if showMax then 1 else 0)
+		local lower = rows * rowH + 4 + afterRows + (if maxed then 0 else chipH + afterChip)
+		local lineH = if sheet then math.max(24, dh - pad - y) else math.max(24, btnY - y - lower - afterLine)
+		Draw.text(detailBody, {
+			Name = "Line", text = nc.line, token = "body", scaled = 11, colour = C.inkSoft, align = Enum.TextXAlignment.Left, alignY = Enum.TextYAlignment.Top,
+			Size = UDim2.fromOffset(colW, lineH), Position = UDim2.fromOffset(pad, y),
+		})
+		local y2 = if sheet then pad else y + lineH + afterLine
+
+		local function rule(at: number)
+			Ui.make("Frame", { Name = "Rule", BorderSizePixel = 0, BackgroundColor3 = rgb(C.paperEdge), Position = UDim2.fromOffset(x2, at), Size = UDim2.fromOffset(colW, 2), Active = false, ZIndex = 2 }, detailBody)
 		end
-		detailShown = show
-		-- a slide measures from where the card is, so it always starts from rest
-		Motion.cancelAll(detailHolder)
-		detailHolder.Position = UDim2.fromOffset(scr.detail.x, scr.detail.y)
-		if show then
-			detailHolder.Visible = true
-			Motion.slideIn(detailHolder, "bottom", { distance = 40 })
+		-- "Crit chance   0% -> +3%": what this skill gives now and at the next rank (green)
+		local function valueRow(at: number, label: string, from: string?, to: string, toColour: number): TextLabel
+			local valuesW = math.floor(colW * 0.56)
+			local long = #label > 14
+			Draw.text(detailBody, {
+				Name = "Stat", text = label, size = Draw.size(if long then "micro" else "label"), font = "bodyBold", colour = C.inkSoft, wrapped = true,
+				align = Enum.TextXAlignment.Left, Size = UDim2.fromOffset(colW - valuesW - 2, rowH), Position = UDim2.fromOffset(x2, at),
+			})
+			local box: Frame = Ui.make("Frame", { Name = "Values", BackgroundTransparency = 1, Position = UDim2.fromOffset(x2 + colW - valuesW, at), Size = UDim2.fromOffset(valuesW, rowH), ZIndex = 2 }, detailBody)
+			Ui.make("UIListLayout", {
+				FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Right, VerticalAlignment = Enum.VerticalAlignment.Center,
+				Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder,
+			}, box)
+			if from then
+				local fl = Draw.text(box, { Name = "Now", text = from, token = "label", colour = C.inkSoft, Size = UDim2.new(0, 0, 1, 0) })
+				fl.AutomaticSize, fl.LayoutOrder = Enum.AutomaticSize.X, 1
+			end
+			local arrow = Ui.icon("arrowRight", 12, C.inkFaint, box)
+			arrow.LayoutOrder = 2
+			local tl = Draw.text(box, { Name = "Next", text = to, token = "bodyL", colour = toColour, Size = UDim2.new(0, 0, 1, 0) })
+			tl.AutomaticSize, tl.LayoutOrder = Enum.AutomaticSize.X, 3
+			return tl
+		end
+		rule(y2)
+		y2 += 4
+		local green = T7.accent.green.onLight
+		if tip.nodeNext ~= nil then
+			nowValueLabel = valueRow(y2, sc.label, nowValue(n.stat, tip.nodeNow), value(n.stat, tip.nodeNext), green)
 		else
-			Motion.slideOut(detailHolder, "bottom", function()
-				if not detailShown then
-					detailHolder.Visible = false
-				end
-			end, { distance = 40 })
+			nowValueLabel = valueRow(y2, sc.label, nil, value(n.stat, tip.nodeNow), T7.accent.gold.onLight)
 		end
-	end
-
-	---------------------------------------------------------------- nodes
-	local entranceDone = not api.firstRender -- nodes pop in on the first render; glows wait for that
-	local function visualKey(v: TreeModel.View, chip: string?): string
-		return v.state .. "|" .. tostring(v.rank) .. "|" .. tostring(v.reason) .. "|" .. tostring(chip)
-	end
-
-	local function nodeVariant(v: TreeModel.View): string
-		if v.state == "locked" or v.state == "soon" then
-			return "disabled"
-		elseif v.state == "noPoints" then
-			return "card"
+		y2 += rowH
+		if showMax then
+			valueRow(y2, T.atMax, nil, value(n.stat, tip.nodeMax), green)
+			y2 += rowH
 		end
-		return accent
-	end
+		rule(y2 + 1)
+		y2 += afterRows
 
-	local function dressNode(nu: NodeUi, v: TreeModel.View, animate: boolean)
-		local chipText = gateChip(nu.node, v, ctx)
-		local key = visualKey(v, chipText)
-		if key == nu.key then
+		-- the cost, as a violet chip with the skill point token
+		if not maxed then
+			Draw.text(detailBody, {
+				Name = "CostWord", text = T.cost, token = "label", colour = C.inkSoft, align = Enum.TextXAlignment.Left,
+				Size = UDim2.fromOffset(math.floor(colW * 0.3), chipH), Position = UDim2.fromOffset(x2, y2),
+			})
+			local costText = if n.cost == 1 then T.costOne else TreeCopy.render(T.costMany, { cost = n.cost })
+			local chipW = math.min(math.floor(colW * 0.68), #costText * 8 + chipH + 14)
+			local violet = T7.ramp(T7.role.skill)
+			local ch, cf = Draw.block(detailBody, {
+				Name = "Cost", Size = UDim2.fromOffset(chipW, chipH), AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromOffset(x2 + colW, y2),
+				ramp = violet, radius = T7.component.chip.radius, outline = T7.component.chip.outline, edge = T7.component.chip.edge, bevel = false,
+			})
+			local token = Draw.icon(cf, Draw.id(TreeCopy.pointIcon.key), TreeCopy.pointIcon.fallback, chipH - 9, C.white)
+			token.AnchorPoint, token.Position, token.ZIndex = Vector2.new(0, 0.5), UDim2.new(0, 5, 0.5, 0), 3
+			Draw.text(cf, {
+				text = costText, token = "label", font = "display", onColour = true, fit = 10,
+				Size = UDim2.new(1, -(chipH + 4), 1, 0), Position = UDim2.fromOffset(chipH - 2, 0),
+			})
+			costChip = ch
+		end
+
+		-- the one action
+		local btnX, btnW = x2, colW
+		if maxed then
+			local done = Draw.well(detailBody, { Name = "Maxed", radius = T7.radius.button, outline = 0, Size = UDim2.fromOffset(btnW, btnH - 8), Position = UDim2.fromOffset(btnX, btnY + 4), ZIndex = 2 })
+			Draw.text(done, { text = T.maxed, token = "button", colour = T7.accent.gold.onLight })
 			return
 		end
-		local was = nu.key
-		nu.key = key
-		Ui.setVariant(nu.face, nodeVariant(v), if animate then 0.18 else nil)
-		local dim = v.state == "locked" or v.state == "soon"
-		if nu.icon then
-			if nu.icon:IsA("ImageLabel") then
-				nu.icon.ImageTransparency = if dim then 0.45 else 0
-			end
-			Ui.tintIcon(nu.icon, if dim then C.faint else C.white)
+		local locked = look == "locked"
+		local variant = T7.component.button.variants[if locked then "locked" else "primary"]
+		local bh, bf = Draw.block(detailBody, {
+			Name = "Upgrade", Size = UDim2.fromOffset(btnW, btnH), Position = UDim2.fromOffset(btnX, btnY), ramp = T7.ramp(variant.accent),
+			radius = T7.component.button.radius, outline = T7.component.button.outline, edge = T7.component.button.edge, button = true, ZIndex = 3,
+		})
+		buttonHolder = bh
+		if locked then
+			local lockSize = math.floor((btnH - T7.component.button.edge) * 0.5)
+			local lk = Draw.icon(bf, Draw.id("lock"), "lock", lockSize, C.white)
+			lk.AnchorPoint, lk.Position, lk.ZIndex = Vector2.new(0, 0.5), UDim2.new(0, 10, 0.5, 0), 3
+			Draw.text(bf, {
+				text = lockLabel(n, v), token = "button", onColour = true, fit = 11,
+				Size = UDim2.new(1, -(lockSize + 24), 1, 0), Position = UDim2.fromOffset(lockSize + 16, 0),
+			})
+		else
+			Draw.text(bf, { text = if buying then T.upgrading else T.upgrade, token = "heading", onColour = true, fit = 12, Size = UDim2.new(1, -16, 1, 0), Position = UDim2.fromOffset(8, 0) })
 		end
-		nu.label.Text = if v.state == "soon" then "" elseif v.state == "maxed" then (if v.capstone then "" else "MAX") elseif v.capstone then "" else TreeCopy.render(T.rankShort, { rank = v.rank, max = v.maxRank })
-		-- Ui.setVariant recolours the label when its cross-fade lands, so the colour is set now and again after it
-		local labelColour = Ui.rgb(if v.state == "maxed" then C.gold elseif dim then C.faint else C.white)
-		nu.label.TextColor3 = labelColour
-		if animate then
-			task.delay(0.24, function()
-				if alive and nu.key == key then
-					nu.label.TextColor3 = labelColour
-				end
-			end)
-		end
-		-- gold rim on a maxed node, a quiet ink rim otherwise
-		local rim = nu.ring
-		rim.Visible = v.state == "maxed"
-		-- breathing glow on what can be learned right now
-		if nu.breathe then
-			nu.breathe:cancel(false)
-			nu.breathe = nil
-			Motion.scaleOf(nu.holder).Scale = 1
-		end
-		-- (a pop or a hop drives the same scale, so the glow starts once those have finished)
-		local fresh = animate and v.canBuy and v.rank == 0 and was ~= "" and string.sub(was, 1, 9) ~= "available"
-		local function startBreathe()
-			if alive and nu.key == key and not nu.breathe and v.canBuy and v.rank == 0 then
-				nu.breathe = Motion.breathe(nu.holder, { peak = 1.05, period = 1.1, glow = grad.top, glowScale = 1.5 })
-			end
-		end
-		if entranceDone and not fresh then
-			startBreathe()
-		elseif entranceDone then
-			task.delay(0.8, startBreathe)
-		end
-		-- requirement chip under a locked node (the island stage for a capstone)
-		if nu.chip then
-			nu.chip:Destroy()
-			nu.chip = nil
-		end
-		if chipText then
-			local cw = math.max(64, math.min(g.col - 6, #chipText * 7 + 30))
-			local chipHolder, chipFace = Ui.surface({
-				Name = "Gate", Size = UDim2.fromOffset(cw, 22), AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(nu.x, nu.y + nu.size / 2 + 5),
-				fill = "sunk", radius = 11, elevation = 0, stroke = Theme.stroke.thin, gloss = false, ZIndex = 6,
-			}, canvas)
-			local lk = Ui.icon("lock", 13, C.warn, chipFace)
-			lk.AnchorPoint, lk.Position, lk.ZIndex = Vector2.new(0, 0.5), UDim2.new(0, 6, 0.5, 0), 7
-			Kit.fit(chipFace, chipText, 12, C.warn, Enum.TextXAlignment.Center, UDim2.new(1, -26, 1, 0), UDim2.fromOffset(22, 0)).ZIndex = 7
-			nu.chip = chipHolder
-		end
-		-- "Coming soon" ribbon across a node that cannot be learned yet
-		if nu.ribbon then
-			nu.ribbon:Destroy()
-			nu.ribbon = nil
-		end
-		if v.state == "soon" then
-			local rh, rf = Ui.surface({
-				Name = "Soon", Size = UDim2.fromOffset(nu.size + 14, 20), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(nu.x, nu.y + nu.size * 0.26),
-				fill = "warn", radius = 6, elevation = 0, stroke = Theme.stroke.thin, gloss = false, ZIndex = 7,
-			}, canvas)
-			rh.Rotation = -6
-			Kit.fit(rf, T.soon, 11, C.inkText, Enum.TextXAlignment.Center, UDim2.new(1, -6, 1, 0), UDim2.fromOffset(3, 0)).ZIndex = 8
-			nu.ribbon = rh
-		end
-		-- a node that has just become learnable hops, so the eye follows the line down to it
-		if fresh then
-			task.delay(0.45, function()
-				if alive and nu.key == key then
-					Motion.punch(nu.holder, 0.18)
-					Audio.play("toast", 0.35)
-				end
-			end)
-		end
-	end
-
-	local dragMoved = false
-	local nodeTapAt = 0
-
-	for _, n in nodes do
-		local size = TreeModel.nodeSize(n)
-		local x, y = TreeModel.nodePos(n)
-		local nc = nodeCopy(n.id)
-		local cap = TreeModel.isCapstone(n)
-		-- A node is a plain surface with a clear hit button over it, NOT Ui.button: that helper forwards any Size
-		-- written to its face on to the holder, and a press squash (scale 1.06 x 0.943) could land on the holder and
-		-- blow the node up to the size of the canvas (QA pass 4, B2). Here nothing can write the holder's Size.
-		local nodeHolder, face = Ui.surface({
-			Name = "Node_" .. n.id, Size = UDim2.fromOffset(size, size), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y),
-			fill = "disabled", radius = if cap then Theme.radius.large else size / 2, elevation = 2, stroke = Theme.stroke.thick, ZIndex = 5,
-		}, canvas)
-		local icon = Ui.icon(nc.icon, math.floor(size * (if cap then 0.5 else 0.42)), C.white, face)
-		icon.AnchorPoint = Vector2.new(0.5, 0.5)
-		icon.Position = if cap then UDim2.fromScale(0.5, 0.5) else UDim2.fromScale(0.5, 0.4)
-		icon.ZIndex = 5
-		local label = Ui.text({
-			Name = "Label", text = "", font = "heavy", size = 13, Size = UDim2.new(1, -8, 0.3, 0), Position = UDim2.fromScale(0.5, 0.8),
-			AnchorPoint = Vector2.new(0.5, 0.5), fit = true, ZIndex = 5,
-		}, face)
-		local hit: TextButton = Ui.make("TextButton", { Name = "Hit", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 9 }, face)
-		Motion.press(hit, { face = face, sound = "" })
-		hit.Activated:Connect(function()
-			if dragMoved then
-				return -- that was a drag that happened to end on a node
-			end
-			nodeTapAt = os.clock()
-			-- the canvas may slide the node out from under the finger before the release reaches it, which would
-			-- leave the press squash held: one small squash of our own always ends back at rest
-			Motion.squash(face, 0.04)
-			if selected == n.id and views[n.id].canBuy then
-				buy(n) -- a second tap on the picked node learns it
-			else
-				Audio.play("uiClick", 0.5)
-				select(n.id, true)
-			end
+		bh.Activated:Connect(function()
+			buy(n)
 		end)
-		-- gold rim for a maxed node
-		local ring = Ui.make("Frame", { Name = "MaxRing", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, 8, 1, 8), BackgroundTransparency = 1, ZIndex = 1, Visible = false, Active = false }, nodeHolder)
-		Ui.corner(ring, if cap then Theme.radius.large + 4 else (size + 8) / 2)
-		Ui.make("UIStroke", { Thickness = 3, Color = Ui.rgb(C.gold) }, ring)
-		nodeUi[n.id] = { node = n, face = face, holder = nodeHolder, icon = icon, label = label, size = size, key = "", breathe = nil, chip = nil, ribbon = nil, ring = ring, x = x, y = y }
 	end
 
-	-- the picked node's white selection ring, one frame moved between nodes
-	local selRing: Frame = Ui.make("Frame", { Name = "Selected", AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1, ZIndex = 4, Visible = false, Active = false }, canvas)
-	local selCorner = Ui.corner(selRing, 999)
-	Ui.make("UIStroke", { Thickness = 4, Color = Color3.new(1, 1, 1) }, selRing)
-	local selScale: UIScale = Ui.make("UIScale", { Scale = 1 }, selRing)
-
-	local function placeSelection(animate: boolean)
-		local nu = if selected then nodeUi[selected] else nil
-		if not nu then
-			selRing.Visible = false
-			return
-		end
-		selRing.Visible = true
-		selRing.Position = UDim2.fromOffset(nu.x, nu.y)
-		selRing.Size = UDim2.fromOffset(nu.size + 18, nu.size + 18)
-		selCorner.CornerRadius = if TreeModel.isCapstone(nu.node) then UDim.new(0, Theme.radius.large + 9) else UDim.new(0.5, 0)
-		if animate then
-			selScale.Scale = 1.35
-			Motion.spring(selScale, "Scale", 1, "bouncy")
-		else
-			selScale.Scale = 1
-		end
-	end
-
-	select = function(id: string?, animate: boolean?)
-		selected = id
-		memory[branch] = id :: any
-		errorText = nil
-		placeSelection(animate == true)
-		showDetail(id ~= nil)
-		renderDetail()
-		if id and animate and not scr.side then
-			focusOn(nodeUi[id].node, true)
-		end
-	end
-
-	---------------------------------------------------------------- respec button
-	local function renderRespec()
-		Motion.cancelAll(respecSlot)
-		respecSlot:ClearAllChildren()
+	---------------------------------------------------------------- reset skills
+	local function renderReset()
+		Motion.cancelAll(resetSlot)
+		resetSlot:ClearAllChildren()
 		local r = TreeModel.respec(TREE, ctx.respecs, ctx.lastRespecAt, ClientState.serverNow(), TreeController.nextGateCoins(), ctx.pointsSpent, ctx.coins)
 		local armed = os.clock() - respecArmedAt < 3
 		local text: string
 		if armed then
-			text = T.respecHold
+			text = if small then T.respecSure else T.respecHold
 		elseif r.reason == "Wait" then
-			text = TreeCopy.render(T.respecWait, { time = Format.clock(r.readyIn) })
+			text = if small then TreeCopy.render(T.respecWaitShort, { time = Format.clock(r.readyIn) }) else TreeCopy.render(T.respecWait, { time = Format.clock(r.readyIn) })
+		elseif small then
+			text = T.respecShort
 		elseif r.cost <= 0 then
 			text = T.respecFree
 		else
 			text = TreeCopy.render(T.respecCost, { coins = Format.coins(r.cost) })
 		end
-		Kit.action(respecSlot, api, text, r.can, function()
-			if os.clock() - respecArmedAt < 3 then
+		local variant = T7.component.button.variants[if armed then "danger" else "quiet"]
+		local h, f = Draw.block(resetSlot, {
+			Name = "Button", Size = UDim2.fromScale(1, 1), ramp = T7.ramp(variant.accent), radius = T7.radius.button,
+			outline = T7.outline.normal, edge = if small then T7.edge.chip + 1 else T7.edge.card, button = true,
+		})
+		local label = Draw.text(f, {
+			text = text, token = if small then "micro" else "label", font = "display", onColour = armed, fit = 9,
+			colour = if armed then nil else C.ink, Size = UDim2.new(1, -8, 1, 0), Position = UDim2.fromOffset(4, 0),
+		})
+		if not r.can and not armed then
+			label.TextTransparency = 0.45 -- nothing to reset, on cooldown, or short of coins
+		end
+		h.Activated:Connect(function()
+			if not r.can then
+				Audio.play("denied", 0.5)
+				Motion.shake(h, { flash = false })
+				local why = if r.reason == "Coins" then TreeCopy.errors.NotEnoughCoins elseif r.reason == "Nothing" then T.respecNothing else nil
+				if why then
+					Motion.floatText(Draw.centre(h) - Vector2.new(0, 18), why, T7.accent.red.base, { size = 16 })
+				end
+			elseif os.clock() - respecArmedAt < 3 then
 				respecArmedAt = 0
 				task.spawn(function()
 					local before = TreeController.ctx().pointsLeft
@@ -615,93 +858,117 @@ function TreeView.mount(content: Instance, api: any)
 					if not alive then
 						return
 					end
-					if res.ok then
+					if type(res) == "table" and res.ok then
 						Audio.play("chestOpen", 0.6)
-						local at = Kit.centre(pillHolder)
-						Motion.confetti(at, 18, { C.gold, grad.top, C.white })
-						Motion.floatText(at + Vector2.new(0, 30), TreeCopy.render(T.respecDone, { points = (res.data and res.data.pointsLeft or before) }), C.gold, { size = 18, down = true })
+						local at = if pointsHolder then Draw.centre(pointsHolder) else Draw.centre(h)
+						local ramp = branchRamp(branch)
+						Motion.confetti(at, 18, { T7.accent.violet.base, ramp.base, C.white })
+						Motion.floatText(at + Vector2.new(0, 30), TreeCopy.render(T.respecDone, { points = (res.data and res.data.pointsLeft or before) }), T7.accent.violet.top, { size = 18, down = true })
 					else
 						Audio.play("denied", 0.5)
-						Motion.shake(respecSlot)
-						errorText = TreeCopy.errors[res.code] or TreeCopy.errors.Invalid
-						renderDetail()
+						Motion.shake(h, { flash = false })
+						local code = if type(res) == "table" then res.code else "Busy"
+						Motion.floatText(Draw.centre(h) - Vector2.new(0, 18), TreeCopy.errors[code] or TreeCopy.errors.Invalid, T7.accent.red.base, { size = 16 })
+						renderReset()
 					end
 				end)
 			else
-				-- first tap arms it: resetting a build should never be one stray tap
+				-- the first tap arms it: resetting a build should never be one stray tap
 				respecArmedAt = os.clock()
 				Audio.play("uiClick", 0.5)
-				renderRespec()
+				renderReset()
 				task.delay(3.05, function()
-					if alive and respecSlot.Parent then
-						renderRespec()
+					if alive and resetSlot.Parent then
+						renderReset()
 					end
 				end)
 			end
-		end, {
-			variant = if armed then "bad" else "neutral", width = math.max(110, respecSlot.Size.X.Offset),
-			height = scr.stripH - 4, AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromScale(1, 0), size = Kit.type("micro") + 1, quiet = true,
-		})
+		end)
 	end
 
 	---------------------------------------------------------------- refresh on any change
-	local function refresh(animate: boolean)
+	local function paintPoints(animate: boolean)
+		local label, word = pointsLabel, pointsWord
+		if not label then
+			return
+		end
+		if ctx.pointsLeft ~= shownPoints and animate then
+			local from = shownPoints
+			Motion.countTo(label, from, ctx.pointsLeft, 0.28, function(n: number): string
+				return tostring(math.floor(n + 0.5))
+			end)
+			if pointsHolder then
+				Motion.punch(pointsHolder, if ctx.pointsLeft > from then 0.2 else 0.14)
+			end
+			if pointsIcon then
+				Motion.punch(pointsIcon, 0.3)
+			end
+		else
+			label.Text = tostring(ctx.pointsLeft)
+		end
+		shownPoints = ctx.pointsLeft
+		if word then
+			word.Text = if ctx.pointsLeft == 1 then T.pointsOne else T.pointsMany
+		end
+	end
+
+	refresh = function(animate: boolean)
 		ctx = TreeController.ctx()
 		views = TreeModel.views(D, TREE, branch, ctx)
 		for _, n in nodes do
-			dressNode(nodeUi[n.id], views[n.id], animate)
-		end
-		for _, eu in edgeUi do
-			local lit, live = TreeModel.edgeState(ctx.ranks, eu.edge)
-			setEdge(eu, lit, live, animate)
-		end
-		if ctx.pointsLeft ~= shownPoints then
-			local from = shownPoints
-			shownPoints = ctx.pointsLeft
-			if animate then
-				Motion.countTo(pointsLabel, from, ctx.pointsLeft, 0.28, pointsText)
-				Motion.punch(pillHolder, if ctx.pointsLeft > from then 0.2 else 0.12)
-				Motion.punch(star, 0.3)
-			else
-				pointsLabel.Text = pointsText(ctx.pointsLeft)
+			local nu = nodeUi[n.id]
+			if nu then
+				dressNode(nu, views[n.id], animate)
 			end
 		end
-		pointsLabel.TextColor3 = Ui.rgb(if ctx.pointsLeft > 0 then C.gold else C.faint)
-		if spentLabel then
-			local spent = TreeModel.branchSpent(TREE, branch, ctx.ranks)
-			spentLabel.Text = if ctx.pointsTotal <= 0 then T.noPoints else TreeCopy.render(T.spent, { spent = spent, branch = TreeCopy.branches[branch].name })
+		for _, cu in connUi do
+			local _, live = TreeModel.edgeState(ctx.ranks, cu.conn)
+			setConnector(cu, live, animate)
 		end
+		paintRuler()
+		paintTabs()
+		paintPoints(animate)
 		renderDetail()
-		renderRespec()
+		renderReset()
 	end
 
-	---------------------------------------------------------------- learning a skill
-	local function sparks(nu: NodeUi, big: boolean)
-		local fx = Motion.effects()
-		local count = math.floor((if big then 16 else 10) * math.clamp(fx.particles, 0, 1) + 0.5)
+	setBranch = function(id: string)
+		branch = id
+		memory.branch = id
+		buildBranch(true)
+		paintTabs()
+		renderDetail()
+		renderReset()
+	end
+
+	---------------------------------------------------------------- buying a rank
+	local function sparks(nu: NodeUi, big: boolean, ramp: any)
 		if Motion.isReduced() then
-			count = 0
+			return
 		end
-		-- a ring that bursts out of the node
-		local ring = Ui.make("Frame", { Name = "Burst", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(nu.x, nu.y), Size = UDim2.fromOffset(nu.size, nu.size), BackgroundTransparency = 1, ZIndex = 9, Active = false }, canvas)
-		Ui.corner(ring, 999)
-		local st = Ui.make("UIStroke", { Thickness = 5, Color = Ui.rgb(grad.top), Transparency = 0.1 }, ring)
-		Motion.tween(ring, 0.45, "decel", { Size = UDim2.fromOffset(nu.size * 2.1, nu.size * 2.1) })
+		local p = nu.place
+		local count = math.floor((if big then 16 else 10) * math.clamp(Motion.effects().particles, 0, 1) + 0.5)
+		-- a square ring bursts out of the block
+		local ring: Frame = Ui.make("Frame", { Name = "Burst", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(p.x, p.y), Size = UDim2.fromOffset(p.size, p.size), BackgroundTransparency = 1, ZIndex = 9, Active = false }, boardLayer)
+		Ui.make("UICorner", { CornerRadius = UDim.new(0, T7.component.treeNode.radius) }, ring)
+		local st: UIStroke = Ui.make("UIStroke", { Thickness = 5, Color = rgb(ramp.top), Transparency = 0.1 }, ring)
+		Motion.tween(ring, 0.45, "decel", { Size = UDim2.fromOffset(p.size * 2, p.size * 2) })
 		Motion.tween(st, 0.45, "standard", { Transparency = 1 }):onDone(function()
 			ring:Destroy()
 		end)
-		local palette = { grad.top, 0xFFFFFF, C.gold }
+		-- voxel sparks: little squares of paint thrown outwards
+		local palette = { ramp.top, C.white, T7.accent.gold.base, ramp.base }
 		for i = 1, count do
 			local a = (i / count) * math.pi * 2 + math.random() * 0.5
-			local r = nu.size * (0.75 + math.random() * 0.65)
-			local s = 7 + math.random(0, 5)
-			local dot = Ui.make("Frame", {
-				Name = "Spark", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(nu.x, nu.y), Size = UDim2.fromOffset(s, s), Rotation = 45,
-				BackgroundColor3 = Ui.rgb(palette[(i % #palette) + 1]), BorderSizePixel = 0, ZIndex = 10, Active = false,
-			}, canvas)
-			Ui.corner(dot, 2)
+			local reach = p.size * (0.8 + math.random() * 0.7)
+			local s = 6 + math.random(0, 5)
+			local dot: Frame = Ui.make("Frame", {
+				Name = "Spark", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(p.x, p.y), Size = UDim2.fromOffset(s, s),
+				BackgroundColor3 = rgb(palette[(i % #palette) + 1]), BorderSizePixel = 0, ZIndex = 10, Active = false,
+			}, boardLayer)
+			Ui.make("UIStroke", { Thickness = 1, Color = rgb(C.ink) }, dot)
 			Motion.tween(dot, 0.5 + math.random() * 0.2, "decel", {
-				Position = UDim2.fromOffset(nu.x + math.cos(a) * r, nu.y + math.sin(a) * r), Size = UDim2.fromOffset(2, 2), BackgroundTransparency = 1, Rotation = 225,
+				Position = UDim2.fromOffset(p.x + math.cos(a) * reach, p.y + math.sin(a) * reach), Size = UDim2.fromOffset(2, 2), BackgroundTransparency = 1, Rotation = 90,
 			}):onDone(function()
 				dot:Destroy()
 			end)
@@ -710,32 +977,66 @@ function TreeView.mount(content: Instance, api: any)
 
 	local function celebrate(n: TreeModel.Node, rank: number)
 		local nu = nodeUi[n.id]
+		if not nu then
+			return
+		end
+		local ramp = branchRamp(branch)
 		local maxed = rank >= n.maxRank
 		local cap = TreeModel.isCapstone(n)
 		Audio.play("upgradeBuy", 0.75)
-		-- the pop: the node kicks outward on a bouncy spring
-		local sc = Motion.scaleOf(nu.holder)
-		sc.Scale = 0.82
-		Motion.spring(sc, "Scale", 1, "bouncy", 7)
-		sparks(nu, maxed or cap)
-		local at = nu.face.AbsolutePosition + Vector2.new(nu.face.AbsoluteSize.X / 2, -8)
-		Motion.floatText(at, value(n.stat, n.perRank) .. " " .. statCopy(n.stat).label, grad.top, { size = 18 })
+		-- the pop: the block is knocked small and springs back past full size
+		if not Motion.isReduced() then
+			local sc = Motion.scaleOf(nu.holder)
+			sc.Scale = 0.8
+			Motion.spring(sc, "Scale", 1, "bouncy", 7)
+		end
+		sparks(nu, maxed or cap, ramp)
+		local at = nu.holder.AbsolutePosition + Vector2.new(nu.holder.AbsoluteSize.X / 2, -8)
+		Motion.floatText(at, value(n.stat, n.perRank) .. " " .. statCopy(n.stat).label, ramp.top, { size = 18 })
 		if maxed or cap then
 			Audio.play("goalDone", 0.6)
-			Motion.confetti(nu.face.AbsolutePosition + nu.face.AbsoluteSize / 2, if cap then 36 else 20, { grad.top, C.gold, C.white })
+			Motion.confetti(Draw.centre(nu.holder), if cap then 36 else 20, { ramp.base, T7.accent.gold.base, C.white })
 			Motion.shine(nu.face, { once = true })
 			if cap then
-				Motion.flash(grad.top, 0.22, 0.4)
+				Motion.flash(ramp.top, 0.22, 0.4)
 			end
 		end
-		local nl = nowValueLabel
-		if nl then
-			task.delay(0.05, function()
-				local fresh = nowValueLabel
-				if alive and fresh and fresh.Parent then
-					Motion.punch(fresh, 0.25)
+		task.delay(0.05, function()
+			local fresh = nowValueLabel
+			if alive and fresh and fresh.Parent then
+				Motion.punch(fresh, 0.25)
+			end
+		end)
+	end
+
+	-- Could not buy: say why where the player is looking. Short of points shakes the cost chip and flashes it red.
+	local function refuse(n: TreeModel.Node, v: TreeModel.View, serverCode: string?)
+		Audio.play("denied", 0.5)
+		local nu = nodeUi[n.id]
+		local chip = costChip
+		local short = serverCode == "NotEnoughPoints" or (serverCode == nil and v.reason == "Points")
+		if short and chip and chip.Parent then
+			Draw.setRamp(chip, T7.ramp(T7.role.danger))
+			Motion.shake(chip, { flash = false }) -- the chip itself turns red
+			task.delay(0.5, function()
+				if alive and chip.Parent then
+					Draw.setRamp(chip, T7.ramp(T7.role.skill))
 				end
 			end)
+		elseif nu then
+			Motion.shake(nu.holder, { flash = false })
+		end
+		local text: string
+		if serverCode then
+			text = TreeCopy.errors[serverCode] or TreeCopy.errors.Invalid
+		elseif short then
+			text = if n.cost == 1 then TreeCopy.locks.PointsOne else TreeCopy.render(TreeCopy.locks.Points, { what = n.cost })
+		else
+			text = lockLabel(n, v)
+		end
+		local from = buttonHolder
+		if from and from.Parent then
+			Motion.floatText(Draw.centre(from) - Vector2.new(0, from.AbsoluteSize.Y / 2 + 10), text, T7.accent.red.base, { size = 16 })
 		end
 	end
 
@@ -745,12 +1046,11 @@ function TreeView.mount(content: Instance, api: any)
 		end
 		local v = views[n.id]
 		if not v.canBuy then
-			Audio.play("denied", 0.5)
-			Motion.shake(nodeUi[n.id].holder)
+			refuse(n, v, nil)
 			return
 		end
 		buying = true
-		errorText = nil
+		renderDetail()
 		task.spawn(function()
 			local res = TreeController.buy(n.id)
 			buying = false
@@ -761,202 +1061,23 @@ function TreeView.mount(content: Instance, api: any)
 				refresh(true)
 				celebrate(n, if type(res.data) == "table" and type(res.data.rank) == "number" then res.data.rank else v.rank + 1)
 			else
-				Audio.play("denied", 0.5)
-				Motion.shake(nodeUi[n.id].holder, { flash = true })
-				errorText = TreeCopy.errors[if type(res) == "table" then res.code else "Busy"] or TreeCopy.errors.Invalid
 				renderDetail()
+				refuse(n, v, if type(res) == "table" and type(res.code) == "string" then res.code else "Busy")
 			end
 		end)
 	end
-
-	---------------------------------------------------------------- drag, pinch and wheel
-	-- Input arrives in screen px; the panel is drawn at its own scale, so deltas are divided by it.
-	local function hostScale(): number
-		return math.max(0.01, viewport.AbsoluteSize.X / math.max(1, scr.graph.w))
-	end
-	local function inside(obj: GuiObject, p: Vector3): boolean
-		local inset = GuiService:GetGuiInset()
-		local a, s = obj.AbsolutePosition, obj.AbsoluteSize
-		for _, dy in { 0, inset.Y } do
-			local x, y = p.X, p.Y + dy
-			if x >= a.X and x <= a.X + s.X and y >= a.Y and y <= a.Y + s.Y then
-				return true
-			end
-		end
-		return false
-	end
-	local function local2(p: Vector3): (number, number)
-		local a = viewport.AbsolutePosition
-		local k = hostScale()
-		return (p.X - a.X) / k, (p.Y + GuiService:GetGuiInset().Y - a.Y) / k
-	end
-
-	type Touch = { input: InputObject, last: Vector3, start: Vector3 }
-	local touches: { Touch } = {}
-	local pinchDist = 0
-	local velX, velY, lastMove = 0, 0, 0
-
-	local function findTouch(input: InputObject): number?
-		for i, t in touches do
-			if t.input == input then
-				return i
-			end
-		end
-		return nil
-	end
-
-	table.insert(conns, UserInputService.InputBegan:Connect(function(input: InputObject)
-		local kind = input.UserInputType
-		if kind ~= Enum.UserInputType.Touch and kind ~= Enum.UserInputType.MouseButton1 then
-			return
-		end
-		if not viewport.Parent or not inside(viewport, input.Position) then
-			return
-		end
-		if not scr.side and detailShown and inside(detail, input.Position) then
-			return -- the sheet is on top of the graph there
-		end
-		if #touches == 0 then
-			dragMoved = false
-			velX, velY = 0, 0
-		end
-		if #touches < 2 then
-			table.insert(touches, { input = input, last = input.Position, start = input.Position })
-			if panHandle and not panHandle.done then
-				panHandle:cancel(false) -- a finger down stops a glide where it is
-				local p = canvas.Position
-				panX, panY = p.X.Offset, p.Y.Offset
-			end
-			if #touches == 2 then
-				pinchDist = (touches[1].last - touches[2].last).Magnitude
-				dragMoved = true
-			end
-		end
-	end))
-
-	table.insert(conns, UserInputService.InputChanged:Connect(function(input: InputObject)
-		local kind = input.UserInputType
-		if kind == Enum.UserInputType.MouseWheel then
-			if viewport.Parent and inside(viewport, input.Position) then
-				local fx, fy = local2(input.Position)
-				local nx, ny, nz = TreeModel.zoomAt(panX, panY, zoom, zoom * (1 + TreeModel.zoom.wheel * math.sign(input.Position.Z)), fx, fy)
-				setView(nx, ny, nz, false)
-			end
-			return
-		end
-		-- a mouse drag reports movement on a separate input object
-		local idx = findTouch(input)
-		if not idx and kind == Enum.UserInputType.MouseMovement and #touches == 1 and touches[1].input.UserInputType == Enum.UserInputType.MouseButton1 then
-			idx = 1
-		end
-		if not idx then
-			return
-		end
-		local t = touches[idx]
-		local pos = input.Position
-		local k = hostScale()
-		if #touches == 1 then
-			local dx, dy = (pos.X - t.last.X) / k, (pos.Y - t.last.Y) / k
-			if not dragMoved and (Vector2.new(pos.X - t.start.X, pos.Y - t.start.Y)).Magnitude > TreeModel.DRAG_SLOP then
-				dragMoved = true
-			end
-			if dragMoved then
-				local now = os.clock()
-				local dt = math.max(1 / 240, now - lastMove)
-				lastMove = now
-				velX, velY = velX * 0.5 + (dx / dt) * 0.5, velY * 0.5 + (dy / dt) * 0.5
-				setView(panX + dx, panY + dy, zoom, false, 40)
-			end
-		elseif #touches == 2 then
-			t.last = pos
-			local a, b = touches[1].last, touches[2].last
-			local dist = (a - b).Magnitude
-			if pinchDist > 1 and dist > 1 then
-				local mid = (a + b) / 2
-				local fx, fy = local2(mid)
-				local nx, ny, nz = TreeModel.zoomAt(panX, panY, zoom, zoom * dist / pinchDist, fx, fy)
-				setView(nx, ny, nz, false, 40)
-			end
-			pinchDist = dist
-			return
-		end
-		t.last = pos
-	end))
-
-	table.insert(conns, UserInputService.InputEnded:Connect(function(input: InputObject)
-		local idx = findTouch(input)
-		if not idx and input.UserInputType == Enum.UserInputType.MouseButton1 then
-			-- a mouse release is not always the object the press was
-			for i, t in touches do
-				if t.input.UserInputType == Enum.UserInputType.MouseButton1 then
-					idx = i
-				end
-			end
-		end
-		if not idx then
-			return
-		end
-		local was = #touches
-		table.remove(touches, idx)
-		if was == 2 then
-			-- one finger left: carry on as a drag from where it is
-			touches[1].start = touches[1].last
-			return
-		end
-		if dragMoved then
-			local stale = os.clock() - lastMove > 0.08
-			local gx, gy = TreeModel.glide(panX, panY, if stale then 0 else velX, if stale then 0 else velY)
-			setView(gx, gy, zoom, true)
-		elseif not scr.side and selected ~= nil then
-			-- a tap on empty canvas puts the sheet away
-			task.delay(0.06, function()
-				if alive and os.clock() - nodeTapAt > 0.2 then
-					select(nil, true)
-				end
-			end)
-		end
-	end))
 
 	---------------------------------------------------------------- first paint
-	refresh(false)
-	if selected and not nodeUi[selected] then
-		selected = nil
-	end
-	placeSelection(false)
-	if not scr.side then
-		detailShown = selected ~= nil
-		detailHolder.Visible = detailShown
-	end
-	local focus = if selected then nodeUi[selected].node else TreeModel.focusNode(nodes, views)
-	if focus then
-		focusOn(focus, false)
-	else
-		setView(0, 0, zoom, false)
-	end
+	buildBranch(api.firstRender == true)
+	paintTabs()
+	paintPoints(false)
+	renderDetail()
+	renderReset()
 	if api.firstRender then
-		local order: { GuiObject } = {}
-		for _, n in nodes do
-			table.insert(order, nodeUi[n.id].holder)
+		if pointsHolder then
+			Motion.popIn(pointsHolder, { delay = 0.05 })
 		end
-		Motion.entrance(order, { step = 0.03, from = 0.5 })
-		task.delay(0.75, function()
-			if not alive then
-				return
-			end
-			entranceDone = true
-			for _, n in nodes do
-				local nu = nodeUi[n.id]
-				local v = views[n.id]
-				if v.canBuy and v.rank == 0 and not nu.breathe then
-					nu.breathe = Motion.breathe(nu.holder, { peak = 1.05, period = 1.1, glow = grad.top, glowScale = 1.5 })
-				end
-			end
-		end)
-		-- the canvas drifts up into place while the nodes pop in
-		local rest = canvas.Position
-		canvas.Position = rest + UDim2.fromOffset(0, 26)
-		Motion.tween(canvas, 0.4, "decel", { Position = rest })
-		Motion.popIn(pillHolder, { delay = 0.05 })
+		Motion.popIn(detailHolder, { delay = 0.08, from = 0.9 })
 	end
 
 	table.insert(disconnects, TreeController.onChanged(function()
@@ -966,11 +1087,12 @@ function TreeView.mount(content: Instance, api: any)
 	end))
 	holder.Destroying:Once(function()
 		alive = false
-		for _, c in conns do
-			c:Disconnect()
-		end
 		for _, d in disconnects do
 			d()
+		end
+		if pointsHolder then
+			Motion.cancelAll(pointsHolder)
+			pointsHolder:Destroy()
 		end
 	end)
 end

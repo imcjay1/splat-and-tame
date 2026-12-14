@@ -85,6 +85,11 @@ TreeCopy.nodes = {
 	AlphaPack = { name = "Alpha Pack", line = "Capstone. A huge jump in every pet boost.", icon = "crown" },
 } :: { [string]: { name: string, line: string, icon: string } }
 
+-- Pass 7 icons come from Shared/Ui/Icons7 (the uploaded voxel set: Icons7.node, Icons7.branch). These are the old
+-- atlas glyphs drawn instead if an id is ever missing; a node's own fallback is its `icon` above.
+TreeCopy.branchFallback = { Blaster = "blaster", Taming = "rebirth", Fortune = "coin", Companion = "heart" } :: { [string]: string }
+TreeCopy.pointIcon = { key = "skillpoint", fallback = "star" }
+
 TreeCopy.ui = {
 	points = "Skill points",
 	pointsShort = "pts",
@@ -105,11 +110,10 @@ TreeCopy.ui = {
 	off = "Off",
 	total = "Total from skills",
 	pick = "Tap a skill to see what it does",
-	pickLine = "Drag to move around. Pinch or scroll to zoom.",
 	capstone = "Capstone",
 	respec = "Reset",
-	respecFree = "Reset skills  (free)",
-	respecCost = "Reset skills  ({coins})",
+	respecFree = "Reset skills (free)",
+	respecCost = "Reset skills ({coins})",
 	respecHold = "Tap again to reset",
 	respecWait = "Reset again in {time}",
 	respecNothing = "Nothing to reset yet",
@@ -120,6 +124,25 @@ TreeCopy.ui = {
 	levelUp = "Level {level}",
 	xpGain = "+{amount} XP",
 	maxLevel = "Max level",
+	-- pass 7 (Paintbox): the left-to-right board and its detail card
+	upgrade = "Upgrade",
+	upgrading = "Upgrading...",
+	rankOf = "Rank {rank} of {max}",
+	atMax = "At max rank",
+	cost = "Cost",
+	costOne = "1 skill point",
+	costMany = "{cost} skill points",
+	pointsOne = "point",
+	pointsMany = "points",
+	tier = "Tier {n}",
+	gateLevel = "Lv {n}",
+	gateStage = "Stage {n}",
+	gateTier = "Tier {n}",
+	lockLevel = "Level {n}",
+	lockStage = "Stage {n}",
+	respecShort = "Reset",
+	respecSure = "Sure?",
+	respecWaitShort = "{time}",
 }
 
 -- Why a skill cannot be learned yet. {what} is filled by the view.
