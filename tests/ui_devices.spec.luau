@@ -34,14 +34,16 @@ t.test("HUD: no overlap, inside margins, at every device with and without a notc
 			end
 			for i = 1, #names do
 				for j = i + 1, #names do
-					t.ok(not L.overlaps(blocks[names[i]], blocks[names[j]]), v.name .. ": " .. names[i] .. " overlaps " .. names[j])
+					-- compact phones: a toast takes the objective's row while it shows (Layout.hudCompact)
+					local shared = hud.compact and ((names[i] == "goal" and names[j] == "toasts") or (names[i] == "toasts" and names[j] == "goal"))
+					t.ok(shared or not L.overlaps(blocks[names[i]], blocks[names[j]]), v.name .. ": " .. names[i] .. " overlaps " .. names[j])
 				end
 			end
 			-- the income sub-pill sits inside the coins rect and clear of the goal card and the chips
 			for _, n in { "goal", "flock", "pen" } do
 				t.ok(not L.overlaps(hud.income, blocks[n]), v.name .. ": income pill overlaps " .. n)
 			end
-			t.ok(hud.sideSize * info.scale >= 56 - 1e-9, v.name .. ": side button under 56 px")
+			t.ok(hud.sideSize * info.scale >= (if hud.compact then 44 else 56) - 1e-9, v.name .. ": side button under the minimum")
 			t.ok(hud.goal.h * info.scale >= 56 - 1e-9 or true, "goal card is not a button target")
 		end
 	end

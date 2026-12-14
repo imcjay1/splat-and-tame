@@ -1,0 +1,188 @@
+--!strict
+-- Compact phone HUD (owner, 14 Dec: "The UI on phone takes up way too much of the screen and visibility of the actual
+-- map"). At the brief's sizes, and at the real HUD frames under Roblox's top bar:
+--   the standing HUD covers 15 % of the view or less;
+--   nothing but the XP bar enters the centre box (x 25 to 75 %, y 22 to 85 %);
+--   nothing enters the thumbstick zone (bottom-left 40 % of the height) or the jump and fire zone (bottom 45 %,
+--   right 30 %);
+--   every touch target is at least 44 pt;
+--   everything sits inside the safe area.
+local t = require("./lib/t")
+local L = require("../src/Client/UI/Layout")
+
+-- the brief's sizes, then the HUD frames the game really gets on those phones (under the 58 pt top bar; the iPhone 14
+-- frame is also inside its notch insets, QA ui7b measured 749 x 388 for the viewport)
+local BRIEF = {
+	{ "iPhone 14 landscape 844x390", 844, 390 },
+	{ "iPhone 14 Plus landscape 932x430", 932, 430 },
+	{ "iPhone SE landscape 667x375", 667, 375 },
+}
+local FRAMES = {
+	{ "iPhone 14 HUD frame 750x330", 750, 330 },
+	{ "iPhone 14 under the top bar 844x332", 844, 332 },
+	{ "iPhone 14 Plus HUD frame 838x372", 838, 372 },
+}
+local OPTS = { quest = true, utility = 4, players = true }
+local TOUCH_PT = 44
+
+-- Area of the union of rects (coordinate compression; the rects are few).
+local function unionArea(rs: { any }): number
+	local xs, ys = {}, {}
+	for _, r in rs do
+		if r.w > 0 and r.h > 0 then
+			table.insert(xs, r.x)
+			table.insert(xs, r.x + r.w)
+			table.insert(ys, r.y)
+			table.insert(ys, r.y + r.h)
+		end
+	end
+	table.sort(xs)
+	table.sort(ys)
+	local a = 0
+	for i = 1, #xs - 1 do
+		for j = 1, #ys - 1 do
+			local cx, cy = (xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2
+			for _, r in rs do
+				if cx > r.x and cx < r.x + r.w and cy > r.y and cy < r.y + r.h then
+					a += (xs[i + 1] - xs[i]) * (ys[j + 1] - ys[j])
+					break
+				end
+			end
+		end
+	end
+	return a
+end
+
+local function standing(hud: any): { [string]: any }
+	-- the objective counts open (its widest state); it folds to its tab after a few seconds
+	return { rail = hud.rail, coins = hud.coins, objective = hud.goal, stage = hud.stage, more = hud.more, xp = hud.xp }
+end
+
+local function onTap(hud: any): { [string]: any }
+	return { gateDetail = hud.gateChip, fan = hud.utility, players = hud.players, toasts = hud.toasts, tip = hud.tip, objectiveTab = hud.goalTab }
+end
+
+local function check(name: string, w: number, h: number, centreChecks: boolean)
+	local info = L.compute(w, h, true, nil)
+	t.ok(info.compact == true, name .. ": compact")
+	local hud = L.hud(info, 6, OPTS)
+	t.ok(hud.compact, name .. ": compact layout")
+	local z = L.phoneZones(info)
+	local W, H = info.viewW, info.viewH
+
+	-- coverage
+	local list = {}
+	for _, r in standing(hud) do
+		table.insert(list, r)
+	end
+	local share = unionArea(list) / (W * H)
+	t.ok(share <= 0.15 + 1e-9, string.format("%s: standing HUD covers %.1f %% of the view", name, share * 100))
+
+	local all: { [string]: any } = {}
+	for n, r in standing(hud) do
+		all[n] = r
+	end
+	for n, r in onTap(hud) do
+		all[n] = r
+	end
+	for n, r in all do
+		-- safe area
+		t.ok(L.inside(r, W, H, info.margin), name .. ": " .. n .. " outside the safe area")
+		-- touch zones
+		t.ok(not L.overlaps(r, z.stick), name .. ": " .. n .. " in the thumbstick zone")
+		t.ok(not L.overlaps(r, z.jump), name .. ": " .. n .. " in the jump and fire zone")
+		-- centre box: the XP bar may (and the crosshair, which is not HUD)
+		if n ~= "xp" and centreChecks then
+			t.ok(not L.overlaps(r, z.centre), name .. ": " .. n .. " in the centre box")
+		end
+	end
+
+	-- standing pieces never overlap each other
+	local names = {}
+	for n in standing(hud) do
+		table.insert(names, n)
+	end
+	table.sort(names)
+	for i, a in names do
+		for j = i + 1, #names do
+			t.ok(not L.overlaps(all[a], all[names[j]]), name .. ": " .. a .. " overlaps " .. names[j])
+		end
+	end
+	-- the two drop-downs under the stage pill clear the standing pieces
+	for _, d in { "gateDetail", "fan" } do
+		for _, n in names do
+			t.ok(not L.overlaps(all[d], all[n]), name .. ": " .. d .. " over " .. n)
+		end
+	end
+
+	-- every touch target is at least 44 pt (rail tiles, fan tiles, more, stage pill, objective pill and its tab)
+	local s = info.scale
+	t.ok(hud.sideSize * s >= TOUCH_PT - 1e-9, name .. ": rail tile")
+	t.ok(hud.utilSize * s >= TOUCH_PT - 1e-9, name .. ": fan tile")
+	for n, r in { more = hud.more, stage = hud.stage, objective = hud.goal, objectiveTab = hud.goalTab, players = hud.players } :: any do
+		t.ok(math.min(r.w, r.h) * s >= TOUCH_PT - 1e-9, name .. ": " .. n .. " under 44 pt")
+	end
+
+	-- the shape the brief asks for
+	t.eq(hud.sideCols, 2)
+	t.ok(hud.sideCols * hud.sideRows >= 6, name .. ": the rail holds six")
+	t.ok(hud.rail.x <= info.margin.left + 1e-9 and hud.rail.y <= info.margin.top + 1e-9, name .. ": rail top-left")
+	t.ok(hud.goal.w <= W * 0.4 + 1e-9, name .. ": objective at most 40 % of the width")
+	t.ok(math.abs(hud.coins.h * s - 30) <= 2, name .. ": coin plate about 30 pt tall")
+	t.ok(hud.xp.h * s <= 24, name .. ": thin XP bar")
+	t.near(hud.xp.x + hud.xp.w / 2, W / 2, 1e-6)
+	t.ok(hud.utility.w * hud.utility.h > 0 and hud.utilCols * hud.utilRows >= 5, name .. ": fan holds Daily, Goals, Rebirth, Settings, Players")
+	-- the Players tile sits in the fan
+	t.ok(hud.players.x >= hud.utility.x - 1e-9 and hud.players.y >= hud.utility.y - 1e-9
+		and hud.players.x + hud.players.w <= hud.utility.x + hud.utility.w + 1e-9
+		and hud.players.y + hud.players.h <= hud.utility.y + hud.utility.h + 1e-9, name .. ": Players in the fan")
+	-- the XP widget is drawn at half size: 22 pt badge
+	t.near(hud.xpScale * s, 0.5, 1e-9)
+	return share
+end
+
+for _, v in BRIEF do
+	t.test("compact phone HUD at " .. v[1], function()
+		check(v[1], v[2], v[3], true)
+	end)
+end
+for _, v in FRAMES do
+	t.test("compact phone HUD in the real frame " .. v[1], function()
+		check(v[1], v[2], v[3], true)
+	end)
+end
+
+t.test("compact only for landscape phones up to a 450 px short side; tablets and PC unchanged", function()
+	t.ok(L.compute(844, 390, true, nil).compact == true)
+	t.ok(L.compute(1000, 500, true, nil).compact == false) -- a big phone keeps the pass 7 layout
+	t.ok(L.compute(1180, 820, true, nil).compact == false)
+	t.ok(L.compute(1280, 720, false, nil).compact == false)
+	t.ok(L.compute(390, 844, true, nil).compact == false) -- portrait (the game is landscape) keeps the pass 7 layout
+	local hud = L.hud(L.compute(1180, 820, true, nil), 6, OPTS)
+	t.ok(not hud.compact and hud.more.w == 0 and hud.xpScale == 1)
+end)
+
+t.test("compact objective: under the coin plate where it fits above the centre box, beside it otherwise", function()
+	local tall = L.hud(L.compute(932, 430, true, nil), 6, OPTS)
+	t.ok(tall.goal.y >= tall.coins.y + tall.coins.h, "932x430: under the plate")
+	local frame = L.hud(L.compute(750, 330, true, nil), 6, OPTS)
+	t.ok(frame.goal.x + frame.goal.w <= frame.coins.x, "750x330: left of the plate")
+	t.ok(frame.goal.x >= frame.rail.x + frame.rail.w, "750x330: right of the rail")
+	-- the folded tab sits next to the plate there
+	t.ok(math.abs(frame.goalTab.x + frame.goalTab.w - (frame.goal.x + frame.goal.w)) < 1e-6)
+end)
+
+t.test("compact gate detail and fan drop under the stage pill, right-aligned", function()
+	for _, v in BRIEF do
+		local info = L.compute(v[2], v[3], true, nil)
+		local hud = L.hud(info, 6, OPTS)
+		local right = info.viewW - info.margin.right
+		t.near(hud.gateChip.x + hud.gateChip.w, right, 1e-6)
+		t.near(hud.utility.x + hud.utility.w, right, 1e-6)
+		t.ok(hud.gateChip.y >= hud.stage.y + hud.stage.h, v[1] .. ": detail under the pill")
+		t.ok(hud.utility.y >= hud.stage.y + hud.stage.h, v[1] .. ": fan under the pill")
+		t.ok(hud.more.x + hud.more.w <= hud.stage.x, v[1] .. ": more left of the stage pill")
+	end
+end)
+
+return t.finish()

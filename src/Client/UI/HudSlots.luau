@@ -241,6 +241,12 @@ function HudSlots.count(): number
 	return n
 end
 
+-- The badge count a slot shows right now (0 when none): the compact phone's "more" button sums its fan's.
+function HudSlots.badgeCount(id: string): number
+	local e = entries[id]
+	return if e then e.badgeN else 0
+end
+
 -- Whether a slot can be tapped right now (registered and not behind a lock).
 function HudSlots.isOpen(id: string): boolean
 	local e = entries[id]

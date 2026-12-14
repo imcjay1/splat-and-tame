@@ -470,25 +470,45 @@ local function phonePlateSpot(): { x: number, y: number, scale: number }?
 	return { x = spot.x, y = spot.y, scale = spot.scale }
 end
 
+-- Panels that draw their own coin plate in the header: the HUD's hides while they are open (QA ui7b N16: Shop
+-- showed coins twice).
+local OWN_COINS: { [string]: boolean } = { shop = true, eggs = true }
+
+-- Where the HUD's coin plate goes while panel `cur` is open: phones, into the header slab; PC and tablet, its own
+-- place but lifted above the panel scrim so it stays at full brightness (QA ui7b N16); nil for a panel with its own.
+local function panelPlateSpot(cur: string?): { x: number, y: number, scale: number }?
+	local info = currentInfo
+	if not info or (cur and OWN_COINS[cur]) then
+		return nil
+	end
+	if info.form == "phone" then
+		return phonePlateSpot()
+	end
+	local rects = Layout.hud(info, Hud.buttonCount(), Hud.layoutOpts())
+	return { x = rects.coins.x, y = rects.coins.y, scale = 1 }
+end
+
 task.spawn(function()
 	while true do
 		task.wait(0.25)
 		local open = Panels.isOpen()
+		local cur = if open then Panels.current() else nil
 		if open ~= toastsOverPanel then
 			toastsOverPanel = open
 			seatToasts()
 			Toasts.setPanelOpen(open)
 			Hud.setCoinsOnly("panel", open) -- QA ui7 B6: behind a panel only the coin plate stays
-			Hud.setPlateSpot(if open then phonePlateSpot() else nil) -- phones: the plate rides in the panel header
+			Hud.setPlateSpot(if open then panelPlateSpot(cur) else nil) -- phones: the plate rides in the panel header
+			Hud.setPlateHidden(open and cur ~= nil and OWN_COINS[cur] == true) -- after the move: it fades, never cancelled
 		end
 		-- per panel (QA N10): Skills puts the skill point plate in its header, so on a phone the coin plate, which
 		-- would sit on top of it, is taken away for as long as that panel is open
 		local info = currentInfo
 		Hud.setPlateHidden(open and info ~= nil and info.form == "phone" and not Panels.wantsCoinPlate())
 		-- one panel replaced by another (a popup-sized one has a different header): re-seat the plate
-		local cur = if open then Panels.current() else nil
 		if open and cur ~= platePanel then
-			Hud.setPlateSpot(phonePlateSpot())
+			Hud.setPlateSpot(panelPlateSpot(cur))
+			Hud.setPlateHidden(cur ~= nil and OWN_COINS[cur] == true)
 		end
 		platePanel = cur
 		if not open then

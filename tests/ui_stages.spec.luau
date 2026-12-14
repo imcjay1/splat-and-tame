@@ -173,7 +173,8 @@ t.test("stage strip fits and never overlaps other HUD blocks with six side butto
 		end
 		for i = 1, #names do
 			for j = i + 1, #names do
-				t.ok(not L.overlaps(blocks[names[i]], blocks[names[j]]), name .. ": " .. names[i] .. " overlaps " .. names[j])
+				local shared = hud.compact and ((names[i] == "goal" and names[j] == "toasts") or (names[i] == "toasts" and names[j] == "goal"))
+				t.ok(shared or not L.overlaps(blocks[names[i]], blocks[names[j]]), name .. ": " .. names[i] .. " overlaps " .. names[j])
 			end
 		end
 		t.ok(hud.strip.h >= 56 / info.scale * 0.5, name .. " strip tall enough to read")

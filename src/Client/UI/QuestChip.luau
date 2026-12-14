@@ -64,6 +64,9 @@ function QuestChip.applyLayout(info: any, r: { x: number, y: number, w: number, 
 	end
 	rect = if r and r.h > 0 then r else nil
 	phone = info.form == "phone"
+	-- QA ui7b N20: the quest icon is at least 20 pt on screen (it measured 18)
+	local is = math.max(22, math.ceil(21 / info.scale))
+	els.icon.Size = UDim2.fromOffset(is, is)
 	if rect then
 		els.holder.Size = UDim2.fromOffset(rect.w, rect.h)
 		els.holder.Position = UDim2.fromOffset(0, 0)
@@ -130,11 +133,14 @@ function QuestChip.refresh()
 			Size = UDim2.new(0, 64, 0, 16), Position = UDim2.new(1, -64, 0, 0), ZIndex = 6,
 		}, rowHolder)
 		rightLabel.Name = "Right"
+		-- QA ui7b N6: "Catch a new species..." was cut at one line. The row text may wrap to two lines and shrinks to fit
+		-- them (TextScaled under a size cap), never trailing dots.
 		local text = Ui.text({
-			text = QuestAdapter.text(row), type = "label", colour = if row.done then C.coin elseif row.expired then C.muted else C.white, align = Enum.TextXAlignment.Left, fit = true, minSize = 10,
-			Size = UDim2.new(1, -70, 0, 16), Position = UDim2.fromOffset(0, 0), ZIndex = 6,
+			text = QuestAdapter.text(row), type = "label", colour = if row.done then C.coin elseif row.expired then C.muted else C.white, align = Enum.TextXAlignment.Left,
+			wrapped = true, scaled = true, Size = UDim2.new(1, -70, 0, Layout.QUEST_ROW_H - 9), Position = UDim2.fromOffset(0, -1), ZIndex = 6,
 		}, rowHolder)
 		text.Name = "Text"
+		text.TextTruncate = Enum.TextTruncate.None
 		local bar = Ui.progress(rowHolder, { height = 6, variant = if row.done then "gold" else "good", ratio = if row.expired then 0 else row.ratio, stroke = 0 })
 		bar.frame.Position = UDim2.new(0, 0, 1, -7)
 		bar.frame.ZIndex = 6

@@ -63,7 +63,9 @@ t.test("HUD blocks fit inside the margins, never overlap each other or the fire 
 		local names = { "coins", "goal", "flock", "pen", "side", "toasts", "paint" }
 		for i = 1, #names do
 			for j = i + 1, #names do
-				t.ok(not L.overlaps(blocks[names[i]], blocks[names[j]]), v.name .. ": " .. names[i] .. " overlaps " .. names[j])
+				-- compact phones: a toast takes the objective's row while it shows (Layout.hudCompact)
+				local shared = hud.compact and ((names[i] == "goal" and names[j] == "toasts") or (names[i] == "toasts" and names[j] == "goal"))
+				t.ok(shared or not L.overlaps(blocks[names[i]], blocks[names[j]]), v.name .. ": " .. names[i] .. " overlaps " .. names[j])
 			end
 		end
 		if v.touch then
@@ -71,7 +73,8 @@ t.test("HUD blocks fit inside the margins, never overlap each other or the fire 
 				t.ok(not L.overlaps(blocks[name], hud.fireZone), v.name .. ": " .. name .. " in fire zone")
 			end
 		end
-		t.ok(hud.sideSize * info.scale >= 56 - 1e-9, v.name .. " side button size")
+		-- compact phones: 44 pt tiles (the owner's brief, 14 Dec); 56 elsewhere
+		t.ok(hud.sideSize * info.scale >= (if hud.compact then 44 else 56) - 1e-9, v.name .. " side button size")
 	end
 end)
 
@@ -99,7 +102,7 @@ t.test("side button rows and columns at PC, iPhone 14 and iPad", function()
 		-- pass 7 main rail: PC and tablet landscape 2 columns, phone landscape 3 x 2, portrait one column
 		{ "PC", 1280, 720, false, 3, 2 },
 		{ "iPhone 14 portrait", 390, 844, true, 5, 1 },
-		{ "iPhone 14 landscape", 844, 390, true, 2, 3 },
+		{ "iPhone 14 landscape", 844, 390, true, 3, 2 }, -- compact phone: two columns of 44 pt icon tiles
 		{ "iPad portrait", 820, 1180, true, 5, 1 },
 		{ "iPad landscape", 1180, 820, true, 3, 2 },
 	}
@@ -205,8 +208,12 @@ t.test("every side button is at least the touch minimum on screen", function()
 	for _, v in VIEWPORTS do
 		local info = L.compute(v.w, v.h, v.touch)
 		local hud = L.hud(info, 5)
-		t.ok(hud.sideSize * info.scale >= 56 - 1e-9, v.name)
-		t.ok(hud.sideSize >= info.minTouch, v.name)
+		if hud.compact then
+			t.ok(hud.sideSize * info.scale >= 44 - 1e-9, v.name) -- compact phones: 44 pt (owner's brief, 14 Dec)
+		else
+			t.ok(hud.sideSize * info.scale >= 56 - 1e-9, v.name)
+			t.ok(hud.sideSize >= info.minTouch, v.name)
+		end
 	end
 end)
 
