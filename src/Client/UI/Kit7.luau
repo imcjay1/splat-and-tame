@@ -319,6 +319,38 @@ function Kit7.stack(items: { { h: number, bleed: Bleed? } }, w: number, padding:
 	return out, y - (y0 or 0)
 end
 
+------------------------------------------------------------------------ pass 9: devices
+-- Width for a block of running text inside `w`: capped at Theme7.maxLine, and where to put it so it is centred.
+function Kit7.lineWidth(w: number): (number, number)
+	local lw = math.min(w, T.maxLine)
+	return lw, math.floor((w - lw) / 2)
+end
+
+-- Columns for a body: one column when it is portrait or narrow (stacked), two when there is room.
+function Kit7.columns(w: number, h: number, minCol: number?): number
+	local min = minCol or 300
+	return if h > w or w < min * 2 + 12 then 1 else 2
+end
+
+-- A segmented control (Small | Normal | Large): `n` equal segments across `w`, 8 px apart on drawn edges, each at
+-- least `minTouch` wide when the row has the room. Returns the segment rects (y 0, height h).
+function Kit7.segments(w: number, h: number, n: number): { Rect }
+	local seg = Kit7.bleed("tile")
+	local gap = Kit7.pad(Kit7.space("sibling"), seg, seg, "x")
+	local sw = math.floor((w - 2 * seg.side - (n - 1) * gap) / math.max(n, 1))
+	local out = {}
+	for i = 1, n do
+		out[i] = { x = seg.side + (i - 1) * (sw + gap), y = 0, w = sw, h = h }
+	end
+	return out
+end
+
+-- A7: icon sizes per context and form (design px).
+local ICON = { tab = { 26, 28, 32 }, chip = { 18, 20, 22 }, card = { 36, 42, 48 }, reward = { 44, 52, 60 }, header = { 40, 52, 60 } }
+function Kit7.iconSize(context: string, form: string?): number
+	return T.pick((ICON :: any)[context] or ICON.card, form or "phone")
+end
+
 -- Does a scroller with this canvas and this view (same units) need its bar? Layout rounding is not a scroll.
 -- QA ui7 round 3, m3: Skills on PC ran 9 px over its window and showed a bar for it. A bar earns its place only when
 -- there is a real amount to scroll to, so the slack is 16 px (the content still scrolls under that, without a bar).
@@ -348,6 +380,13 @@ Kit7.PHONE_LIFT = 4
 function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, margins: { top: number, bottom: number }?, clearTop: number?, popup: boolean?, popupBody: number?, large: boolean?): Shell
 	local p = T.component.panel
 	local w, h = T.panelSize(form, viewW, viewH, large == true and not popup)
+	-- large screens: the panel stops growing at Theme7.panelMax and stays centred (pass 9)
+	w = math.min(w, math.floor(T.panelMax.w / T.grid) * T.grid)
+	h = math.min(h, math.floor(T.panelMax.h / T.grid) * T.grid)
+	-- portrait (a phone or tablet held upright): the width is the scarce side, so the panel takes 94 percent of it
+	if viewH > viewW then
+		w = math.floor(viewW * 0.94 / T.grid) * T.grid
+	end
 	local m = margins or { top = 0, bottom = 0 }
 	local under = Kit7.shellUnder(form)
 	-- the edge and shadow are decoration, so they may sit in the bottom margin, but never off the screen
