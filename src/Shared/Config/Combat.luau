@@ -151,6 +151,9 @@ Combat.aim = {
 	tapMaxSeconds = 0.22,
 	tapMaxMovePx = 16,
 	fireButton = true, -- touch: a hold-to-fire button that shoots at the crosshair
+	-- Pass 9: phones (touch, short side under 600 px) get light magnetism and a larger pick radius than tablets.
+	-- Only the CLIENT's pick changes: the shot still aims at the picked creature, inside the server's 6 degree cone.
+	TouchPhone = { radiusFrac = 0.16, minRadiusPx = 52, magnet = 0.55, stickiness = 1.55 },
 }
 
 -------------------------------------------------------------------------------- server validation
@@ -184,6 +187,39 @@ Combat.feedback = {
 	ringSegments = 20,
 	ringShowSeconds = 2.5, -- a hit creature keeps its ring this long after the last hit
 	maxRings = 6,
+	-- Pass 9 game feel (feel/juice9)
+	maxNumbersPhone = 6, -- floaty numbers live at once on a phone (maxNumbers elsewhere; both halve in low effects)
+	hitStopSeconds = 0.04, -- crit hit-stop: the creature's pose and wobble hold this long (30 to 50 ms)
+	critFovPunch = 2.5, -- degrees the camera widens on a crit, eased back (none with reduced motion)
+	critFovSeconds = 0.2,
+	flinchDeg = 9, -- the creature tilts away from the shot this much at the wobble's peak (crit x1.6)
+	-- Paint splats build up as a creature's paint bar fills: per-creature splats = base + paint x perPaint[form]
+	stickersBase = 2,
+	stickersPerPaint = { phone = 4, tablet = 6, desktop = 8 },
+	stickerGrowth = 0.6, -- a splat on a nearly full creature is this much bigger than on a fresh one
+	-- Tame moment (client, in the world, before the bubble): spin and glow, then a paint burst sized by rarity
+	tameSpinSeconds = 0.45,
+	tameSpinTurns = 1.25,
+	tameBurstBase = 14, -- particles at Common; + tameBurstPerRank per rarity rank above Common
+	tameBurstPerRank = 10,
+	tameBigRank = 3, -- Rare and up: a shockwave ring and a sparkle shower on top
+	newSpeciesSeconds = 1.8, -- the NEW SPECIES stamp over a creature tamed for the first time
+}
+
+-------------------------------------------------------------------------------- combo (pass 9)
+-- Tames within windowSeconds of the last one build a combo (x2 .. x10). Every tame at step k >= 2 pays a coin
+-- bonus of the tamed creature's incomePerSecond x min(bonusIncomeSecondsPerStep x (k - 1), maxBonusIncomeSeconds),
+-- at least minBonusCoins, banked at once (a break never costs anything). Server-validated: Feel/ComboService keeps
+-- the clock and the count (ComboLogic) from the CreatureTamed bus event.
+-- TODO(economy, pass 9): move the bonus amounts to EconBudget once it lands on main; these are first numbers.
+Combat.combo = {
+	windowSeconds = 12,
+	maxStep = 10,
+	bonusIncomeSecondsPerStep = 1.5,
+	maxBonusIncomeSeconds = 12,
+	minBonusCoins = 1,
+	sources = { Tag = true, Flock = true, Alpha = true }, -- tames from the blaster; eggs and rewards never count
+	analyticsSteps = { 3, 5, 10 }, -- ComboReached is logged when a combo first reaches each of these
 }
 
 -- Sound keys come from UI.Sounds (the audio library); pitch multiplies the profile's own.
@@ -194,6 +230,19 @@ Combat.sounds = {
 	crit = { key = "splatPop", volume = 0.75, pitch = 1.45 },
 	tame = { key = "bubblePop", volume = 0.85, pitch = 0.8 },
 	dodge = { key = "fleePuff", volume = 0.65, pitch = 1.2 },
+}
+
+-- Pass 9: one SoundService key per game-feel moment, for the audio agent to fill in UI.Sounds.ids. Until a key
+-- has an asset, Sfx plays `fallback` (a sound that already exists) with this volume and pitch.
+Combat.feelSounds = {
+	critStop = { key = "critStop", fallback = "impact", volume = 0.45, pitch = 1.35 }, -- the crit hit-stop
+	tameSpin = { key = "tameSpin", fallback = "orbitWhoosh", volume = 0.55, pitch = 1.25 },
+	tameBurst = { key = "tameBurst", fallback = "splatPop", volume = 0.8, pitch = 0.9 },
+	tameBurstBig = { key = "tameBurstBig", fallback = "flashStinger", volume = 0.75, pitch = 1 }, -- Rare and up
+	newSpecies = { key = "newSpeciesStamp", fallback = "goalDone", volume = 0.8, pitch = 1 },
+	comboStep = { key = "comboStep", fallback = "coinTick", volume = 0.7, pitch = 1 }, -- pitch climbs per step
+	comboCoins = { key = "comboCoins", fallback = "coinBurst", volume = 0.55, pitch = 1.1 },
+	comboBreak = { key = "comboBreak", fallback = "uiClose", volume = 0.35, pitch = 0.9 }, -- soft, never a fail sound
 }
 
 -------------------------------------------------------------------------------- pets

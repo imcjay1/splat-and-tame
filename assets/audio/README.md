@@ -82,6 +82,14 @@ Sound keys for Splat and Tame. `sounds.json` maps each key to `rbxassetid://<id>
 | bedStorm | 9125443744 | Clouds Swirl Swirling Steamy Rumble Churning (SFX) | ProSoundEffects | 36 s | Churning cloud rumble under the rain: Thunderhead. |
 | waterfallLoop | 9120552418 | Waterfall Small 1 (SFX) | ProSoundEffects | 27 s | Small, distant, airy waterfall for the 3D emitters (toffee falls at 0.8x). |
 | musicHub | 9038622067 | Lakefront Days (Ukulele Version) | APMOfficial | 138 s | Calm hub track (moved here from Ambient/AmbientAudio.extraIds). |
+| reward | 9116422179 | Magic Transformation 15 (SFX) | ProSoundEffects | 1.6 s | Cartoon shimmer for a redeemed code. |
+| achievementDone | 9043507891 | Clock Tower (sting) | APMOfficial | 5 s | "Playful clarinet and twinkly celeste sting": an achievement completes. |
+| teamTame | 9045808250 | High Five Happy (sting) (goalDone's asset) | APMOfficial | 3 s | 1.08x and quieter for the Team Tame toast. |
+| stampThud | 9119909107 | Table Hit Hand Smacks On Wood Table 10 (SFX) | ProSoundEffects | 0.8 s | Open-palm smack on wood at 0.9x: the Stage Stamp slam. |
+| gateHold | 9119816710 | Synth Power Up Multi Tone Wind Ups Rise 2 (riser's asset) | ProSoundEffects | 2.9 s | Sped up so it peaks as "Hold to open" completes; stopped if the hold is let go. |
+| giftOpen | 9116422213 | Magic Transformation 17 (SFX) | ProSoundEffects | 1.7 s | Reserved for retention9's gift. |
+| spinTick | 15675032796 | Roblox_UI_Small_Click (uiClick's asset) | Roblox | under 1 s | Reserved for retention9's spin ticks, 1.3x. |
+| spinWin, eventStart | (none) | fall back to jingleEpic / gateFanfare | | | Reserved for retention9. |
 | gateShatter | 9114592102 | Glass Breaks 11 (SFX) | ProSoundEffects | 2.2 s | Glass breaks with debris shards, 1.15x and trimmed: the gate barrier shattering. |
 | gatePath | 15675046931 | Roblox_UI_Sweep | Roblox | about 1 s | Sweep as the path opens. |
 | gateConfetti | 15675055424 | Roblox_UI_Cute_Pop (tameCommon's asset) | Roblox | about 1 s | 1.25x pop under the confetti. |

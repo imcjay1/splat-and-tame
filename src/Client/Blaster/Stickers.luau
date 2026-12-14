@@ -14,10 +14,23 @@ local Workspace = game:GetService("Workspace")
 local FxAssets = require(script.Parent.FxAssets)
 local FxSettings = require(script.Parent.FxSettings)
 local VfxMath = require(script.Parent.VfxMath)
+local JuiceMath = require(script.Parent.JuiceMath)
+
+local ReplicatedStorageS = game:GetService("ReplicatedStorage")
+local FB = (require(ReplicatedStorageS:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("Combat")) :: any).feedback
+
+-- Pass 9: splats build up as the paint bar fills (JuiceMath.stickersFor: 2 on a fresh creature up to 6 on a phone,
+-- 10 on PC), grow with it, and stay while the creature still carries paint.
+local function paintOf(model: Model?): number
+	if not model then
+		return 0
+	end
+	return JuiceMath.clamp01(model:GetAttribute("Paint"))
+end
 
 local Stickers = {}
 
-local MAX_PER_CREATURE = 6
+local MAX_PER_CREATURE = 10 -- pass 9: hard ceiling; the live cap follows paint and device (JuiceMath.stickersFor)
 local THICK = 0.05
 
 type Sticker = {
@@ -172,22 +185,24 @@ function Stickers.onCreature(hitPart: BasePart, pos: Vector3, normal: Vector3, c
 		end
 		lastHit[model] = os.clock()
 		local list = byModel[model]
-		if list and #list >= MAX_PER_CREATURE then
+		local perCreature = math.min(MAX_PER_CREATURE, JuiceMath.stickersFor(paintOf(model), FxSettings.form(), FB))
+		while list and #list >= perCreature and #list > 0 do
 			local stamps: { number } = {}
 			for _, s in list do
 				table.insert(stamps, s.born)
 			end
 			local idx = VfxMath.oldest(stamps)
-			if idx then
-				remove(list[idx])
+			if not idx then
+				break
 			end
+			remove(list[idx])
 		end
 	end
 	local s = acquire()
 	s.kind = "creature"
 	s.model = model
 	s.host = hitPart
-	place(s, pos, normal, colour, VfxMath.stickerSize(rng01, scale), (rng01 * 7.13) % (math.pi * 2), rng01)
+	place(s, pos, normal, colour, VfxMath.stickerSize(rng01, scale) * JuiceMath.stickerScale(paintOf(model), FB.stickerGrowth), (rng01 * 7.13) % (math.pi * 2), rng01)
 	s.offset = hitPart.CFrame:ToObjectSpace(s.part.CFrame)
 	setSize(s, 0.4)
 	s.part.Parent = folder
@@ -241,7 +256,7 @@ local function step()
 			if not host or not host.Parent or (m ~= nil and not m.Parent) then
 				dead = true
 			else
-				local since = now - (if m then (lastHit[m] or s.born) else s.born)
+				local since = JuiceMath.stickerAge(now - (if m then (lastHit[m] or s.born) else s.born), paintOf(m))
 				local a = VfxMath.stickerFade(since)
 				setAlpha(s, a)
 				dead = a >= 1

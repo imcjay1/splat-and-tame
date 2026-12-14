@@ -122,10 +122,15 @@ function Sfx.loop(key: string, volume: number?, fadeIn: number?): any
 	return { stop = function() end, setVolume = function() end, isPlaying = function() return false end }
 end
 
--- A Config.Combat.sounds cue: { key, volume, pitch }.
-function Sfx.cue(cue: any, position: Vector3?)
+-- A Config.Combat.sounds (or .feelSounds) cue: { key, volume, pitch, fallback? }. Pass 9: until the audio agent
+-- gives `key` an asset in UI.Sounds.ids, the cue plays `fallback`. pitchMul scales the cue's pitch (combo climb).
+function Sfx.cue(cue: any, position: Vector3?, pitchMul: number?)
 	if type(cue) == "table" and type(cue.key) == "string" then
-		Sfx.play(cue.key, position, cue.volume, 0.05, cue.pitch)
+		local key = cue.key
+		if type(cue.fallback) == "string" and not idFor(key) then
+			key = cue.fallback
+		end
+		Sfx.play(key, position, cue.volume, 0.05, (cue.pitch or 1) * (pitchMul or 1))
 	end
 end
 

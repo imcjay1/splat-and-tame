@@ -101,6 +101,7 @@ Events.CoinReason = {
 	Respec = "Respec", -- sink (pass 4)
 	Milestone = "Milestone", -- source (pass 4: milestones, index set steps, weekly)
 	Rush = "Rush", -- source (pass 4); never counts toward an earn-coins quest
+	Combo = "Combo", -- source (pass 9): the tame combo bonus (Config.Combat.combo), paid by Feel/ComboService
 	Code = "Code", -- source (pass 9: a redeemed code); never counts toward an earn-coins quest
 }
 

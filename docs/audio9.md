@@ -38,7 +38,7 @@ Four SoundGroups under SoundService: `SplatMusic` (Music), `SplatSfx` (SFX), `Sp
 - Levels (new, PlayerData settings, additive, no version bump per the pass 9 rule): `settings.volMusic`, `volSfx`, `volUi`, `volAmbient`, 0 to 1 in quarters, default 1. Saved with the `SetVolume` remote.
 - Settings panel: four full-width tiles under the switch tiles (Music volume, Effects volume, Menu sounds, World sounds), each with a 44 pt "-" button, a four-block meter (lit blocks, unlit outlines) and a 44 pt "+" button. Narrow tiles (portrait phone) drop the icon tile. Layout: `src/Client/Audio/VolumeRows.luau`, walked by `tests/audio9_volume_rows.spec.luau` at every screen size. No first-time card: they are settings rows.
 
-## Key list (77)
+## Key list (85)
 
 | key | group | asset id | asset | creator | used for |
 | --- | --- | --- | --- | --- | --- |
@@ -54,7 +54,15 @@ Four SoundGroups under SoundService: `SplatMusic` (Music), `SplatSfx` (SFX), `Sp
 | flockTick | UI | 15675059323 | Roblox_UI_Bright_Click | Roblox | golden flock countdown |
 | upgradeBuy | UI | 9040476898 | Early Bird - Hit1 | APMOfficial | upgrades, stat nodes |
 | levelUpFanfare | SFX | 9039637427 | Full of Wonder (sting a), 6 s | APMOfficial | **new**: the player's level-up celebration (ducks 4 s) |
-| reward | SFX | (none) | falls back to goalDone | | **new**: a redeemed code (BoostRows already called `reward`, which was silent) |
+| reward | SFX | 9116422179 | Magic Transformation 15 (cartoon shimmer), 1.6 s | ProSoundEffects | **new**: a redeemed code (BoostRows already called `reward`, which was silent) |
+| achievementDone | SFX | 9043507891 | Clock Tower (sting), playful clarinet and celeste, 5 s | APMOfficial | **new**: achievement complete (ducks 3 s) |
+| teamTame | SFX | 9045808250 | High Five Happy (sting) (goalDone's asset) at 1.08x, quieter | APMOfficial | **new**: the Team Tame toast |
+| stampThud | SFX | 9119909107 | Table Hit Hand Smacks On Wood Table 10, 0.8 s, 0.9x | ProSoundEffects | **new**: the Stage Stamp slam (StampMoment, was impact + splatPop) |
+| gateHold | SFX | 9119816710 | Synth Power Up Rise 2 (riser's asset), sped to peak as the hold ends | ProSoundEffects | **new**: "Hold to open" charge; stops if let go |
+| giftOpen | SFX | 9116422213 | Magic Transformation 17 | ProSoundEffects | **reserved** for retention9's gift |
+| spinTick | UI | 15675032796 | Roblox_UI_Small_Click at 1.3x | Roblox | **reserved** for retention9's spin ticks |
+| spinWin | SFX | (none) | falls back to jingleEpic | | **reserved** for retention9's spin win |
+| eventStart | SFX | (none) | falls back to gateFanfare | | **reserved** for retention9's event start |
 | goalDone | SFX | 9045808250 | High Five Happy (sting) | APMOfficial | goals, claims |
 | coinBurst | SFX | 9113704271 | Candy Machine Coin Drops 7 | ProSoundEffects | coin rewards |
 | jingleNote | SFX | 9119802009 | Synth Chime Single Synth Tone 3 | ProSoundEffects | **new**: tame jingle notes |
@@ -121,6 +129,12 @@ All new ids (marked **new**) came from read-only `search_asset` Creator Store se
 | rare spawn | rareSpawn (3D; louder from Legendary) | World VFX's `RareSpawnSeen` (first sight, by Uid) within 180 studs; falls back to watching `LiveCreature` if that event is missing |
 | gate opening | gateShatter, gatePath, gateConfetti (+ the existing gateFanfare) | World VFX's `GateFxBeat` beats |
 | level-up fanfare | levelUpFanfare | Notify's staged player level-up popup |
+| achievement complete | achievementDone | `AchievementDone` remote |
+| Team Tame | teamTame | Notify `TeamTame` |
+| Stage Stamp | stampThud | UI/StampMoment's slam |
+| gate "Hold to open" | gateHold (stops on release) | ProximityPromptService hold began / ended, prompts with a hold |
+| redeemed code | reward | BoostRows (existing call) |
+| gift, spin, event start (retention9, not on main yet) | giftOpen, spinTick, spinWin, eventStart | reserved: call `SoundService.play(key)` or `Audio.play(key)` |
 | tab | uiTab | Panels tab select |
 | toggle | uiToggle | Settings switch tiles |
 | ambient beds | bed* | AmbientZone island (Home = hub), 2.5 s crossfade |

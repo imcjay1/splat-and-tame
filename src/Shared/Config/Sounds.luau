@@ -80,7 +80,17 @@ Sounds.keys = {
 	flockTick = { id = "rbxassetid://15675059323", group = "UI", volume = 0.5, pitchVar = 0.03, maxActive = 2 },
 	penIncomeTick = { id = "rbxassetid://15675059323", group = "UI", volume = 0.25, pitchVar = 0.03, volVar = 0.1, maxActive = 2 },
 	-- pass 9: a generic "you got something" (a redeemed code, BoostRows); plays goalDone's sting until it has its own
-	reward = { id = "", group = "SFX", volume = 0.7, maxActive = 1, cooldown = 0.3, fallback = "goalDone" },
+	reward = { id = "rbxassetid://9116422179", group = "SFX", volume = 0.7, trim = 0.85, maxActive = 1, cooldown = 0.3, fallback = "goalDone" },
+	-- pass 9 (coordinator list, 14 Dec): achievement complete, a Team Tame toast, the Stage Stamp thud, the gate card's
+	-- "Hold to open" charge (stops if the hold is let go), and keys reserved for retention9's gift, spin and event start
+	achievementDone = { id = "rbxassetid://9043507891", group = "SFX", volume = 0.75, trim = 0.85, maxActive = 1, cooldown = 1, duck = 3, fallback = "goalDone" },
+	teamTame = { id = "rbxassetid://9045808250", group = "SFX", volume = 0.5, trim = 0.8, pitch = 1.08, maxActive = 1, cooldown = 2, fallback = "goalDone" },
+	stampThud = { id = "rbxassetid://9119909107", group = "SFX", volume = 0.75, pitch = 0.9, pitchVar = 0.03, maxActive = 1, cooldown = 0.2, fallback = "impact" },
+	gateHold = { id = "rbxassetid://9119816710", group = "SFX", volume = 0.45, pitch = 1.8, trim = 0.85, maxActive = 1, cooldown = 0.2 },
+	giftOpen = { id = "rbxassetid://9116422213", group = "SFX", volume = 0.8, trim = 0.85, maxActive = 1, cooldown = 0.3, fallback = "chestOpen" },
+	spinTick = { id = "rbxassetid://15675032796", group = "UI", volume = 0.4, pitch = 1.3, pitchVar = 0.02, maxActive = 4, cooldown = 0.03 },
+	spinWin = { id = "", group = "SFX", volume = 0.85, maxActive = 1, duck = 3, fallback = "jingleEpic" },
+	eventStart = { id = "", group = "SFX", volume = 0.85, maxActive = 1, cooldown = 2, duck = 2, fallback = "gateFanfare" },
 	-- pass 9: the player's level-up celebration (Notify's staged LevelUp); ducks the music for its length
 	levelUpFanfare = { id = "rbxassetid://9039637427", group = "SFX", volume = 0.85, trim = 0.85, maxActive = 1, cooldown = 1, duck = 4, fallback = "goalDone" },
 

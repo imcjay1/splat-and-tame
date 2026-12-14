@@ -46,7 +46,7 @@ t.test("every asset is a Creator Store id or a built-in sound; every key has a g
 		t.ok(e.id == "" or L.isAssetId(e.id), key .. " id")
 		t.ok(cfg.groupInstance[e.group] ~= nil, key .. " group")
 	end
-	t.eq(n, 77)
+	t.eq(n, 85)
 	for _, g in cfg.groups do
 		t.ok(cfg.volumeSetting[g] ~= nil and cfg.switchSetting[g] ~= nil, g)
 	end

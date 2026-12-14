@@ -9,9 +9,13 @@
 --   rebirth                 the rebirths count going up (StatePatch)
 --   rare spawn              World VFX's RareSpawnSeen (first sight of a Rare+ wild creature; 3D, at the creature)
 --   gate opening beats      World VFX's GateFxBeat: shatter, path, confetti
+--   gate "Hold to open"     ProximityPromptService hold began / ended (a charge that stops if let go)
+--   achievement complete    AchievementDone
+--   Team Tame toast         Notify TeamTame
 -- Roblox runtime; the rules are SoundLogic.
 
 local CollectionService = game:GetService("CollectionService")
+local ProximityPromptService = game:GetService("ProximityPromptService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -66,6 +70,8 @@ function Moments.start()
 		local p = if type(params) == "table" then params else {}
 		if key == "PetFused" then
 			SoundService.play("fuseSuccess")
+		elseif key == "TeamTame" then
+			SoundService.play("teamTame")
 		elseif key == "ChestFound" then
 			-- the chest's own burst (chestOpen) plays first; the coins land on the player a moment later
 			local coins = if type(p.coins) == "number" then p.coins else 0
@@ -74,6 +80,35 @@ function Moments.start()
 				SoundService.play("coinPickup", { delay = 0.55 + (i - 1) * 0.07 })
 			end
 		end
+	end)
+
+	-- an achievement completes (Social shows the toast; this is its sting)
+	pcall(function()
+		Net.onEvent("AchievementDone", function(id: any)
+			if type(id) == "string" then
+				SoundService.play("achievementDone")
+			end
+		end)
+	end)
+
+	-- "Hold to open" (and any held prompt): a charge that rises while held and stops if the hold is let go
+	local charging: Sound? = nil
+	local function stopCharge()
+		if charging then
+			charging:Stop()
+			charging = nil
+		end
+	end
+	ProximityPromptService.PromptButtonHoldBegan:Connect(function(prompt: ProximityPrompt)
+		if prompt.HoldDuration > 0.05 then
+			stopCharge()
+			-- speed the charge so it peaks as the hold completes (the riser is about 2.9 s at 1x)
+			charging = SoundService.play("gateHold", { pitch = math.clamp(2.9 / 1.8 / math.max(prompt.HoldDuration, 0.2), 0.6, 2) })
+		end
+	end)
+	ProximityPromptService.PromptButtonHoldEnded:Connect(stopCharge)
+	ProximityPromptService.PromptTriggered:Connect(function()
+		charging = nil -- let it finish into the unlock
 	end)
 
 	-- your own pets' hits: an airy flick at the pet (other players' pets stay quiet: their owners hear them)
