@@ -24,7 +24,7 @@ local GOLD = T7.accent.gold.onLight
 local SHINY = 0x9AF0FF
 PetCard.GOLD, PetCard.SHINY = GOLD, SHINY
 
-local TRAIT_ICON = { Paint = "paint", Coins = "coin_outline", Luck = "luck", Speed = "lightning", Reach = "blaster" }
+local TRAIT_ICON = { Paint = "stat_paint", Coins = "stat_coins", Luck = "stat_luck", Speed = "stat_speed", Reach = "stat_range" }
 PetCard.TRAIT_ICON = TRAIT_ICON
 
 function PetCard.rarityColour(rarity: string): number
@@ -66,7 +66,7 @@ function PetCard.badge(parent: Instance, look: string?, variantName: string?, z:
 	end
 	local chip = Ui.chip({
 		text = variantName or look, variant = if look == "Gold" then "gold" else SHINY, colour = P.ink, width = 58, height = 20,
-		stroke = T7.outline.thin, icon = "sparkle", iconSize = 12, iconTint = P.ink,
+		stroke = T7.outline.thin, icon = if look == "Gold" then "golden" else "shiny", iconSize = 12, iconTint = P.ink,
 	}, parent)
 	chip.ZIndex = z or 8
 	if pos then

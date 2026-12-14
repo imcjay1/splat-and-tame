@@ -368,7 +368,7 @@ local function buildSide(root: Instance)
 	els.buttons = {}
 	local defs = table.clone(buttonDefs)
 	if wantsPlayersTile() then
-		table.insert(defs, { id = "players", label = Copy.ui7Hud.players, icon = "crown" })
+		table.insert(defs, { id = "players", label = Copy.ui7Hud.players, icon = "leaderboard" })
 	end
 	for _, def in defs do
 		local slot = HudSlots.register({
@@ -1141,6 +1141,12 @@ local function refreshPen()
 	els.penBar.set(v.ratio, true)
 	if els.penFull ~= v.full then
 		Ui.setVariant(els.penFace, if v.full then "bad" else "surface", 0.2)
+		-- the chip's icon turns into the overflowing pen while it is full
+		local penIcon = els.penFace:FindFirstChild("Icon", true)
+		local penArt = Assets.get(if v.full then "pen_full" else "pen")
+		if penIcon and penIcon:IsA("ImageLabel") and penArt and Assets.isReal(penArt.id) then
+			penIcon.Image = penArt.id
+		end
 		els.penBar.setVariant(if v.full then "bad" else "buttonAlt")
 		setPenPulse(v.full)
 		penShakeAt = os.clock()

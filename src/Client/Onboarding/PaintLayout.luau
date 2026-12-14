@@ -139,11 +139,11 @@ PaintLayout.unlockCards = {
 	DailyGift = { accent = "red", icon = "daily", hud = "daily" },
 	EggShop = { accent = "pink", icon = "egg", hud = nil },
 	TravelMap = { accent = "green", icon = "map", hud = "map" },
-	RushQuests = { accent = "orange", icon = "clock", hud = "quests" },
-	Fusion = { accent = "pink", icon = "star", hud = "pets" },
-	WeeklyQuests = { accent = "orange", icon = "quests", hud = "quests" },
-	MakeShiny = { accent = "pink", icon = "star", hud = "pets" },
-	MakeGold = { accent = "gold", icon = "star", hud = "pets" },
+	RushQuests = { accent = "orange", icon = "rush", hud = "quests" },
+	Fusion = { accent = "pink", icon = "fuse", hud = "pets" },
+	WeeklyQuests = { accent = "orange", icon = "weekly", hud = "quests" },
+	MakeShiny = { accent = "pink", icon = "shiny", hud = "pets" },
+	MakeGold = { accent = "gold", icon = "golden", hud = "pets" },
 	Rebirth = { accent = "teal", icon = "rebirth", hud = "rebirth" },
 } :: { [string]: { accent: string, icon: string, hud: string? } }
 

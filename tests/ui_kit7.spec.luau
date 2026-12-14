@@ -543,7 +543,8 @@ t.test("fix: quest kind icons and the warn toast are ui7 art", function()
 		t.ok(isUi7(PanelModels.rewardIcon(kind)), "reward icon for " .. kind)
 	end
 	local toasts = fs.readFile("src/Client/UI/Toasts.luau")
-	t.ok(string.find(toasts, 'warn = "alert"', 1, true) ~= nil and isUi7("alert"), "the warn toast uses the ui7 alert")
+	t.ok(string.find(toasts, 'warn = "warning"', 1, true) ~= nil and isUi7("warning"), "the warn toast uses the ui7 warning")
+	t.ok(string.find(toasts, 'info = "info"', 1, true) ~= nil and isUi7("info"), "the info toast uses the ui7 info badge")
 end)
 
 t.test("fix: Index shows two full rows of creatures on a PC, and rewards are a row of chips", function()

@@ -357,7 +357,7 @@ end
 function Notify.levelUp(opts: { level: number, name: string?, big: boolean?, rows: { { icon: string?, text: string } }?, id: string?, onClose: (() -> ())? })
 	if opts.big then
 		Notify.popup({
-			id = opts.id or "levelUp", priority = Notify.priority.normal, accent = "good", icon = "star", sound = "petLevelUp", confetti = 24,
+			id = opts.id or "levelUp", priority = Notify.priority.normal, accent = "good", icon = "level_up", sound = "petLevelUp", confetti = 24,
 			title = Copy.render(Copy.notify.levelUpTitle, { level = opts.level }),
 			body = if opts.name then Copy.render(Copy.notify.petLevelUp, { pet = opts.name, level = opts.level }) else Copy.render(Copy.notify.levelUpBody, { level = opts.level }),
 			rows = opts.rows, onClose = opts.onClose,
@@ -366,7 +366,7 @@ function Notify.levelUp(opts: { level: number, name: string?, big: boolean?, row
 	end
 	Audio.play("petLevelUp", 0.6)
 	Notify.side({
-		key = "LevelUp:" .. (opts.name or "player"), tone = "good", icon = "star",
+		key = "LevelUp:" .. (opts.name or "player"), tone = "good", icon = "level_up",
 		text = if opts.name then Copy.render(Copy.notify.petLevelUp, { pet = opts.name, level = opts.level }) else Copy.render(Copy.notify.levelUpBody, { level = opts.level }),
 	})
 end

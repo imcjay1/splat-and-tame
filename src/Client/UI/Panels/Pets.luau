@@ -200,7 +200,7 @@ local function passCard(content: Instance, api: any, order: number): GuiObject?
 	end
 	local h = math.max(76, api.minTouch + 20)
 	local card = Kit.card(content, h, nil, order)
-	local ic = Ui.icon("heart", 40, Theme.grad.pink.top, card)
+	local ic = Ui.icon("shop_petslots", 40, nil, card)
 	ic.AnchorPoint = Vector2.new(0, 0.5)
 	ic.Position = UDim2.new(0, 12, 0.5, 0)
 	ic.ZIndex = 5
@@ -435,7 +435,7 @@ return {
 	title = Copy.pets.title,
 	feature = "pets",
 	accent = "pink",
-	icon = "heart",
+	icon = "pets",
 	icon7 = "pets",
 	watch = { "pets", "pen", "passes", "petBuffs", "copies", "tree" },
 	-- the All pets tab lays out its own fixed body (grid well beside the detail card); Fuse and Eggs use the list

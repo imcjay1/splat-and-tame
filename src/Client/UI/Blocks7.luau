@@ -329,10 +329,11 @@ function Blocks7.button(parent: Instance, p: ButtonProps): (Frame, TextButton)
 	local token = p.token or "button"
 	local size = Blocks7.labelSize(T.type(token, p.form), faceH)
 	if p.robux then
-		-- Roblox's own Robux glyph (private-use U+E002, drawn by Builder Sans), in ink, on gold only
-		local g = Blocks7.text(row, { text = utf8.char(0xE002), token = "heading", size = math.floor(size * 0.9), colour = INK, Size = UDim2.fromOffset(size, size), ZIndex = z, Name = "Robux" })
-		g.FontFace = Blocks7.font("bodyBold")
+		-- the ui7 3D Robux token before a real-money price
+		local g = Blocks7.icon("robux", if faceH > 0 then math.min(math.floor(size * 1.15), math.floor(faceH * 0.74)) else math.floor(size * 1.15), row)
+		g.Name = "Robux"
 		g.LayoutOrder = 1
+		g.ZIndex = z
 	elseif p.coin or p.icon or locked then
 		local key = if p.coin then "coin" elseif locked then "lock" else p.icon :: string
 		local ic = Blocks7.icon(key, if faceH > 0 then math.min(math.floor(size * 1.15), math.floor(faceH * 0.74)) else math.floor(size * 1.15), row)

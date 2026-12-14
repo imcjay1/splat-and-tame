@@ -148,7 +148,7 @@ return {
 	tabs = function(_api: any): { any }
 		local out: { any } = {}
 		for _, tab in tabsNow() do
-			table.insert(out, { label = (Copy.ui7.questTabs :: any)[tab.id], locked = tab.locked == true, icon = if tab.id == "today" then "quests" elseif tab.id == "rush" then "clock" else "star" })
+			table.insert(out, { label = (Copy.ui7.questTabs :: any)[tab.id], locked = tab.locked == true, icon = if tab.id == "today" then "quests" elseif tab.id == "rush" then "rush" else "weekly" })
 		end
 		return out
 	end,
