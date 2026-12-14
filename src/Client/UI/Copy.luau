@@ -68,6 +68,10 @@ Copy.toasts = {
 	InviteFriendJoined = { text = "{friend} joined. Double coins started.", tone = "good", seconds = 4 },
 	InviteWelcome = { text = "{friend} invited you. Double coins started.", tone = "good", seconds = 4 },
 	InviteUnavailable = { text = "Invites are not available right now", tone = "info", seconds = 2.5 },
+	-- pass 9 retention boosts (Notify keys from Social and Retention; the rest of their text is BoostCopy)
+	FriendsBonusUp = { text = "{friend} is here. Friends bonus +{percent}% coins.", tone = "good", seconds = 4 },
+	GroupPerk = { text = "Thanks for joining the group: +{percent}% luck and a free pod", tone = "good", seconds = 4.5 },
+	ComebackBoost = { text = "Welcome back! Double coins for {minutes} minutes and a free pod", tone = "good", seconds = 5 },
 	PetNoSlot = { text = "No free pet slot", tone = "bad", seconds = 2.5 },
 	PetSlotLocked = { text = "Reach {stage} to open this slot", tone = "info", seconds = 3 },
 	PetSlotHint = { text = "Tap a creature below to equip it", tone = "info", seconds = 2.5 },

@@ -134,6 +134,9 @@ World.PlayerAttributes = {
 	-- pass 4
 	Level = "Level", -- integer, PlayerData.level (overhead tag, leaderboards)
 	TeamPower = "TeamPower", -- integer, summed power of the equipped pets
+	-- pass 9 retention boosts (Social sets them; the HUD boost chip reads them)
+	FriendsHere = "FriendsHere", -- integer, Roblox friends in this server counted for the Friends Together bonus (capped)
+	GroupMember = "GroupMember", -- boolean, in the Kaizen Games group (Config.Boosts.group.groupId; never set while it is 0)
 	-- pass 9
 	Title = "Title", -- string, Config.Achievements.titles id the player wears ("" = none); Social sets it, the nameplate and profile card read it
 }
