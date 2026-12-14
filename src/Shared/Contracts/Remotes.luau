@@ -372,12 +372,24 @@ local Remotes: { [string]: RemoteSpec } = {
 		owner = "Economy",
 		notes = "slots: {{eggId: string, stock: integer, price: number, poolIsland: IslandId?, incomeEach: number?}}. poolIsland (the island whose creatures the pod rolls; differs from the egg's own island on the rare slot) and incomeEach (expected coins per second of one creature from this pod with the player's current multipliers, Logic/EggValue) are additive and optional for old clients. Per player (stock is personal). restockAt is os.time() epoch seconds (the restock clock is global), not GetServerTimeNow.",
 	},
+	ComboState = {
+		kind = "Event",
+		dir = "S2C",
+		args = {
+			{ name = "combo", type = "integer" }, -- the tame combo after this tame: 1 = none yet, 2..Config.Combat.combo.maxStep
+			{ name = "coins", type = "number" }, -- the bonus this tame paid (0 below x2), already added as Combo coins
+			{ name = "banked", type = "number" }, -- coins banked in this combo so far (never lost when it breaks)
+			{ name = "window", type = "number" }, -- seconds the combo stays alive without another tame
+		},
+		owner = "Feel",
+		notes = "Pass 9: sent to the tamer after every blaster tame (sources in Config.Combat.combo.sources) by src/Server/Feel/ComboService, from the CreatureTamed bus event. The client draws the combo meter and, when the window runs out, the peak and the banked total (no loss feedback).",
+	},
 	Notify = {
 		kind = "Event",
 		dir = "S2C",
 		args = { { name = "key", type = "string" }, { name = "params", type = "table?" } },
 		owner = "any server role",
-		notes = "Toast. key is a string id in UI's copy table (e.g. PenFull, IslandUnlocked, OfflineEarnings). No raw text from the server. World spec keys (params): StageUnlocked { stageId }, StageFirstEntry { stageId }, ChestFound { stageId, coins }, PetSlotGained { slots } (slots = number the pass adds, not the new total), GateStuckOffer { stageId }, PetLevelUp { uid, level }, AlphaAppeared { stageId, creatureId }, IslandOpensSoon { islandId, opensAt }, IndexMilestone { milestone, species, reward: { kind, coins? | minutes? | amount? } }. Pass 4 keys: Collected { creatureId, rarity, finish, count, copies } (the small collect toast; count = merged tames), PetUpgraded { uid, level }, PetFused { uid, action, star }, StreakKept { streak, grace: boolean }, StreakTier { days }, MilestoneReady { milestoneId }, RushDone { def }, RushFailed { def }, WeeklyReady { objectiveId }, OfflineReminder { hours }, FeatureLocked { featureId } (a locked surface was used). 12 Dec quest keys: QuestComplete { questId, kind } (a quest just finished and is ready to claim), QuestsRefreshed { } (the daily set rotated at 00:00 UTC), QuestClaimed { coins, bonusKind? } (sent after a claim, so a claim from any surface shows one toast).",
+		notes = "Toast. key is a string id in UI's copy table (e.g. PenFull, IslandUnlocked, OfflineEarnings). No raw text from the server. World spec keys (params): StageUnlocked { stageId }, StageFirstEntry { stageId }, ChestFound { stageId, coins }, PetSlotGained { slots } (slots = number the pass adds, not the new total), GateStuckOffer { stageId }, PetLevelUp { uid, level }, AlphaAppeared { stageId, creatureId }, IslandOpensSoon { islandId, opensAt }, IndexMilestone { milestone, species, reward: { kind, coins? | minutes? | amount? } }. Pass 4 keys: Collected { creatureId, rarity, finish, count, copies } (the small collect toast; count = merged tames), PetUpgraded { uid, level }, PetFused { uid, action, star }, StreakKept { streak, grace: boolean }, StreakTier { days }, MilestoneReady { milestoneId }, RushDone { def }, RushFailed { def }, WeeklyReady { objectiveId }, OfflineReminder { hours }, FeatureLocked { featureId } (a locked surface was used). 12 Dec quest keys: QuestComplete { questId, kind } (a quest just finished and is ready to claim), QuestsRefreshed { } (the daily set rotated at 00:00 UTC), QuestClaimed { coins, bonusKind? } (sent after a claim, so a claim from any surface shows one toast). Pass 9: ComboIntro { window } (the first tame combo of a player's life, once, from Feel/ComboService).",
 	},
 	BounceLaunch = {
 		kind = "Event",
