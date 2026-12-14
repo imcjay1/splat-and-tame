@@ -73,6 +73,9 @@ Sound keys for Splat and Tame. `sounds.json` maps each key to `rbxassetid://<id>
 | bedStorm | 9125443744 | Clouds Swirl Swirling Steamy Rumble Churning (SFX) | ProSoundEffects | 36 s | Churning cloud rumble under the rain: Thunderhead. |
 | waterfallLoop | 9120552418 | Waterfall Small 1 (SFX) | ProSoundEffects | 27 s | Small, distant, airy waterfall for the 3D emitters (toffee falls at 0.8x). |
 | musicHub | 9038622067 | Lakefront Days (Ukulele Version) | APMOfficial | 138 s | Calm hub track (moved here from Ambient/AmbientAudio.extraIds). |
+| gateShatter | 9114592102 | Glass Breaks 11 (SFX) | ProSoundEffects | 2.2 s | Glass breaks with debris shards, 1.15x and trimmed: the gate barrier shattering. |
+| gatePath | 15675046931 | Roblox_UI_Sweep | Roblox | about 1 s | Sweep as the path opens. |
+| gateConfetti | 15675055424 | Roblox_UI_Cute_Pop (tameCommon's asset) | Roblox | about 1 s | 1.25x pop under the confetti. |
 
 ## To source
 - **bounceBoing** (still empty; falls back to bubbleLaunch): a cartoon spring boing under 1 s from Roblox, APMOfficial or ProSoundEffects. Nothing suitable found in search_asset. Suggestion from a creator not on the list, not used: RBLXEssentials "SS_rubberduck_variety_spring_02_b3f15606" (111237552536869, free, 1.3 s, too long and creator not accepted).

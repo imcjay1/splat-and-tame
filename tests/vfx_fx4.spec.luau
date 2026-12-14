@@ -17,8 +17,8 @@ end)
 
 t.test("budget: bursts are granted up to their priority's ceiling and expire", function()
 	local b = FxBudget.new(Cfg.budget, "desktop", false)
-	t.eq(b:request("ambient", 500, 1, 0), 105, "ambient stops at 35 percent of 300")
-	t.eq(b:request("reward", 500, 1, 0), 225 - 105, "reward fills to 75 percent")
+	t.eq(b:request("ambient", 500, 1, 0), 135, "ambient stops at 45 percent of 300 (pass 9)")
+	t.eq(b:request("reward", 500, 1, 0), 225 - 135, "reward fills to 75 percent")
 	t.eq(b:request("tame", 500, 1, 0), 270 - 225)
 	t.eq(b:request("cinematic", 500, 1, 0), 30)
 	t.eq(b:request("cinematic", 5, 1, 0), 0, "full")
@@ -28,11 +28,11 @@ t.test("budget: bursts are granted up to their priority's ceiling and expire", f
 end)
 
 t.test("budget: higher priority squeezes standing ambience, which recovers afterwards", function()
-	local b = FxBudget.new(Cfg.budget, "phone", false) -- cap 120, ambient ceiling 42
+	local b = FxBudget.new(Cfg.budget, "phone", false) -- cap 120, ambient ceiling 54
 	t.eq(b:setStanding("amb", "ambient", 40), 1)
 	t.eq(b:request("tame", 100, 2, 0), 100 - 0, "tame may use 108 minus standing at or above tame (none)")
 	t.ok(b:standingScale("amb") < 1, "ambient squeezed by the tame burst")
-	t.eq(b:standingScale("amb"), 0, "108 ceiling hit: ambient room 42 - 100 < 0")
+	t.eq(b:standingScale("amb"), 0, "108 ceiling hit: ambient room 54 - 100 < 0")
 	b:tick(2.5)
 	b:rebalance()
 	t.eq(b:standingScale("amb"), 1, "back to full once the burst dies")
@@ -43,7 +43,7 @@ t.test("budget: standing loads are served highest priority first", function()
 	b:setStanding("a", "ambient", 30)
 	b:setStanding("t", "tame", 100)
 	t.eq(b:standingScale("t"), 1)
-	t.eq(b:standingScale("a"), 0, "tame standing 100 leaves no room under ambient's 42 ceiling")
+	t.eq(b:standingScale("a"), 0, "tame standing 100 leaves no room under ambient's 54 ceiling")
 	b:release("t")
 	t.eq(b:standingScale("a"), 1)
 end)
@@ -54,7 +54,7 @@ t.test("budget: low effects scales bursts by half and ambience to a quarter", fu
 	b:setDevice("desktop", true)
 	t.eq(b:scaleFor("tame"), 0.5)
 	t.eq(b:scaleFor("ambient"), 0.25)
-	t.eq(b:request("ambient", 999, 1, 0), 52, "35 percent of 150")
+	t.eq(b:request("ambient", 999, 1, 0), 67, "45 percent of 150")
 end)
 
 t.test("budget: a zero or negative request books nothing", function()
@@ -133,13 +133,14 @@ t.test("profile scaling: counts shrink, look stays, light and shake go below hal
 	t.eq(FxRarity.profile(Cfg, "Nope").id, "Common", "unknown falls back")
 end)
 
-t.test("auras: ring and sparkles from Rare up, sky beam only for Mythic and Secret", function()
+t.test("auras: ring, sparkles and (pass 9) a sky beam from Rare up", function()
 	t.eq(FxRarity.aura(Cfg, "Common"), nil)
 	t.eq(FxRarity.aura(Cfg, "Uncommon"), nil)
 	for _, id in { "Rare", "Epic", "Legendary", "Mythic", "Secret" } do
 		local a = FxRarity.aura(Cfg, id)
 		t.ok(a and a.ring and a.sparkles > 0, id)
-		t.eq(a.beam, id == "Mythic" or id == "Secret", id .. " beam")
+		t.eq(a.beam, true, id .. " beam")
+		t.ok(a.beamScale > 0, id .. " beam scale")
 	end
 end)
 

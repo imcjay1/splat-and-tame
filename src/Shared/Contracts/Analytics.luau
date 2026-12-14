@@ -101,6 +101,13 @@ Analytics.Custom = {
 	AchievementsOpened = { value = "ready", fields = { "source" }, clientReported = true },
 	GateStuck = { value = "coinsShortFraction", fields = { "stageId" }, clientReported = false,
 		notes = "Logged when the GateStuck offer condition fires (Economy.offers.gateStuck), whether or not the offer is shown. value = 1 - coins / gate coins." },
+	-- pass 9 Team Tame (R7), from the Events TeamTame bus event
+	TeamTame = { value = "teamSize", fields = { "rarity", "source" }, clientReported = false,
+		notes = "Logged for the finisher of a tame that also gave at least one assist. teamSize = finisher + helpers." },
+	AssistTame = { value = "sharePercent", fields = { "rarity", "source" }, clientReported = false,
+		notes = "Logged for each helper who got an assist tame. sharePercent = their share of the paint at the tame, 0..100." },
+	AssistDenied = { value = "sharePercent", fields = { "reason", "rarity" }, clientReported = false,
+		notes = "A player had at least Combat.assist.share of the paint but did not qualify. reason: Hits | Paint | Idle | Away | Cap. For tuning the anti-AFK rules." },
 }
 
 -- Progression: island reached (index = island order), stage reached (index = Stage.order, logged on

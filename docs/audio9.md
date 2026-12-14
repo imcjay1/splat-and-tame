@@ -38,7 +38,7 @@ Four SoundGroups under SoundService: `SplatMusic` (Music), `SplatSfx` (SFX), `Sp
 - Levels (new, PlayerData settings, additive, no version bump per the pass 9 rule): `settings.volMusic`, `volSfx`, `volUi`, `volAmbient`, 0 to 1 in quarters, default 1. Saved with the `SetVolume` remote.
 - Settings panel: four full-width tiles under the switch tiles (Music volume, Effects volume, Menu sounds, World sounds), each with a 44 pt "-" button, a four-block meter (lit blocks, unlit outlines) and a 44 pt "+" button. Narrow tiles (portrait phone) drop the icon tile. Layout: `src/Client/Audio/VolumeRows.luau`, walked by `tests/audio9_volume_rows.spec.luau` at every screen size. No first-time card: they are settings rows.
 
-## Key list (62)
+## Key list (65)
 
 | key | group | asset id | asset | creator | used for |
 | --- | --- | --- | --- | --- | --- |
@@ -64,6 +64,9 @@ Four SoundGroups under SoundService: `SplatMusic` (Music), `SplatSfx` (SFX), `Sp
 | fuseSuccess | SFX | 9116426727 | Magic Transformation Oscillating Flutter 2, 3.2 s | ProSoundEffects | **new**: fuse success |
 | rebirthSwell | SFX | 9116426815 | Magic Transformation Oscillating Flutter 3, 4.2 s | ProSoundEffects | **new**: rebirth |
 | rareSpawn | SFX | 9116422765 | Magic Transformation 23, 1.5 s | ProSoundEffects | **new**: Rare+ creature appears near you (3D) |
+| gateShatter | SFX | 9114592102 | Glass Breaks 11 (debris shards), 2.2 s, played 1.15x at 0.7 trim | ProSoundEffects | **new**: gate barrier shatters (GateFxBeat shatter) |
+| gatePath | SFX | 15675046931 | Roblox_UI_Sweep | Roblox | **new**: gate path sweeps open (GateFxBeat path) |
+| gateConfetti | SFX | 15675055424 | Roblox_UI_Cute_Pop at 1.25x | Roblox | **new**: gate confetti (GateFxBeat confetti) |
 | petAttack | SFX | 15674975792 | Roblox_UI_Whoosh_03 | Roblox | **new**: your pet's hit lands (3D) |
 | coinPickup | SFX | 9126073064 | Synth Sparkle Tone ... Ding 3 (coinTick's asset at 1.2x) | ProSoundEffects | **new**: chest coins landing on you (climbs) |
 | blasterFire | SFX | 9119669618 | Suction Pop 6 | ProSoundEffects | blaster shot |
@@ -105,7 +108,8 @@ All new ids (marked **new**) came from read-only `search_asset` Creator Store se
 | coin pickup | coinPickup cascade (3 to 8, climbing) | Notify `ChestFound`, 0.55 s after the chest burst |
 | pet attack | petAttack (3D) | `PetShotFx` from your own pets |
 | rebirth | rebirthSwell (+ the existing flashStinger) | `rebirths` going up in ClientState |
-| rare spawn | rareSpawn (3D; louder from Legendary) | a `LiveCreature` of Rare or better within 180 studs (also when it streams into range) |
+| rare spawn | rareSpawn (3D; louder from Legendary) | World VFX's `RareSpawnSeen` (first sight, by Uid) within 180 studs; falls back to watching `LiveCreature` if that event is missing |
+| gate opening | gateShatter, gatePath, gateConfetti (+ the existing gateFanfare) | World VFX's `GateFxBeat` beats |
 | level-up fanfare | levelUpFanfare | Notify's staged player level-up popup |
 | tab | uiTab | Panels tab select |
 | toggle | uiToggle | Settings switch tiles |

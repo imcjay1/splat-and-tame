@@ -87,6 +87,35 @@ function Schema.validatePass4(c: Config, err: (string, ...any) -> ())
 	if combat.blaster.caps.fireRate > 12 then
 		err("Combat.blaster.caps.fireRate: above the FireShot rate limit")
 	end
+	-- pass 9 Team Tame (absent in configs built before it)
+	local assist = combat.assist
+	if assist ~= nil then
+		local function num(k: string, lo: number, hi: number)
+			local v = assist[k]
+			if type(v) ~= "number" or v ~= v or v < lo or v > hi then
+				err("Combat.assist.%s: must be a number from %s to %s", k, tostring(lo), tostring(hi))
+			end
+		end
+		if type(assist.enabled) ~= "boolean" then
+			err("Combat.assist.enabled: must be a boolean")
+		end
+		-- below 0.1 a single stray shot could qualify; above 0.5 two helpers could never both qualify
+		num("share", 0.1, 0.5)
+		num("minPaint", 0, 0.5)
+		num("minHits", 1, 50)
+		num("recentSeconds", 1, 60)
+		num("activeSeconds", 1, 120)
+		num("graceSeconds", 0, 30)
+		num("halfLifeSeconds", 0.5, 60)
+		num("rangeStuds", 20, 1000)
+		num("maxPlayers", 0, 7)
+		num("maxPlayersRare", 0, 7)
+		num("rareMinRank", 1, 7)
+		num("flockCoinScale", 0, 1)
+		if type(assist.maxPlayers) == "number" and type(assist.maxPlayersRare) == "number" and assist.maxPlayersRare < assist.maxPlayers then
+			err("Combat.assist.maxPlayersRare: must be at least maxPlayers")
+		end
+	end
 	local attack = pet.attack
 	local slots = c.Pets.slotsMax + c.Pets.passSlots
 	if not (attack.hitShare > 0 and attack.attackSeconds / (1 + attack.maxAttackSpeedBonus) / slots >= combat.pets.minIntervalPerOwner) then
@@ -1489,6 +1518,9 @@ function Schema.validateSounds(s: any, err: (string, ...any) -> ())
 	end
 	if type(s.rareSpawn) == "table" then
 		named("rareSpawn.key", s.rareSpawn.key)
+	end
+	for beat, k in s.gateBeats or {} do
+		named("gateBeats." .. beat, k)
 	end
 	for cin, list in s.cues or {} do
 		for _, cue in list do

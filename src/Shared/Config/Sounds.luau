@@ -132,6 +132,12 @@ Sounds.keys = {
 	-- no free boing under 1 s from an accepted creator turned up; the fallback keeps it audible
 	bounceBoing = { id = "", group = "SFX", volume = 0.9, pitchVar = 0.08, volVar = 0.1, trim = 0.8, maxActive = 2, fallback = "bubbleLaunch" },
 
+	-- pass 9: the gate-opening sequence's beats (World VFX's GateFxBeat): the barrier shatters, the path sweeps open,
+	-- the confetti pops. The gateFanfare (music) plays over them from the unlock itself.
+	gateShatter = { id = "rbxassetid://9114592102", group = "SFX", volume = 0.7, pitch = 1.15, pitchVar = 0.04, trim = 0.7, maxActive = 1, cooldown = 0.5 },
+	gatePath = { id = "rbxassetid://15675046931", group = "SFX", volume = 0.7, maxActive = 1, cooldown = 0.5 },
+	gateConfetti = { id = "rbxassetid://15675055424", group = "SFX", volume = 0.7, pitch = 1.25, pitchVar = 0.05, maxActive = 1, cooldown = 0.5 },
+
 	------------------------------------------------------------------ loops (beds)
 	rainLoop = { id = "rbxassetid://9112854469", group = "Ambient", trim = 0.25, loop = true },
 	flockSparkle = { id = "rbxassetid://9120750073", group = "SFX", trim = 0.2, loop = true },
@@ -200,8 +206,12 @@ Sounds.waterfall = {
 	refresh = 1, -- seconds between nearest-emitter picks
 }
 
--- Rare spawn cue (pass 9): a wild creature of `minRank` or better appearing within `radius` studs.
+-- Rare spawn cue (pass 9): a wild creature of `minRank` or better appearing within `radius` studs. World VFX's
+-- RareSpawnSeen event (first sight, by Uid) drives it; Moments only watches LiveCreature itself without that event.
 Sounds.rareSpawn = { key = "rareSpawn", minRank = 3, radius = 180, loudRank = 5, loudVolume = 1, volume = 0.7 }
+
+-- Gate-opening beats (World VFX's GateFxBeat beat name -> key).
+Sounds.gateBeats = { shatter = "gateShatter", path = "gatePath", confetti = "gateConfetti" } :: { [string]: string }
 
 -- Cinematic id -> ordered cue list { time in seconds, sound key, volume }. Times match CinematicTimeline.
 Sounds.cues = {

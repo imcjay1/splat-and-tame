@@ -7,7 +7,8 @@
 --   coin pickup             Notify ChestFound (the coins magnet in after the chest bursts)
 --   pet attack              PetShotFx from one of your own pets (3D, at the pet)
 --   rebirth                 the rebirths count going up (StatePatch)
---   rare spawn              a Rare or better wild creature appears nearby (3D, at the creature)
+--   rare spawn              World VFX's RareSpawnSeen (first sight of a Rare+ wild creature; 3D, at the creature)
+--   gate opening beats      World VFX's GateFxBeat: shatter, path, confetti
 -- Roblox runtime; the rules are SoundLogic.
 
 local CollectionService = game:GetService("CollectionService")
@@ -114,25 +115,52 @@ function Moments.start()
 		end)
 	end)
 
-	-- rare spawn: a Rare or better wild creature appearing near the player (also when it streams into range)
+	-- rare spawn: World VFX says when a Rare+ wild creature is first seen (RareSpawnSeen: flare, edge glint); the cue
+	-- sits on that so sight and sound agree. Without that event, watch LiveCreature directly.
 	local rs = cfg.rareSpawn
-	local tag = World.Tags and World.Tags.LiveCreature or "LiveCreature"
-	local rarityAttr = World.CreatureAttributes and World.CreatureAttributes.Rarity or "Rarity"
-	CollectionService:GetInstanceAddedSignal(tag):Connect(function(inst: Instance)
-		-- attributes can land a frame after the tag on a fresh replica
-		task.defer(function()
-			local rank = rankOf(Config, inst:GetAttribute(rarityAttr))
-			local pos = modelPos(inst)
+	local function rareCue(rank: number?, pos: Vector3?, dist: number?)
+		if not rank or not pos then
+			return
+		end
+		local d = dist
+		if d == nil then
 			local listener = SoundService.listenerPosition()
-			if not rank or not pos or not listener then
+			if not listener then
 				return
 			end
-			local vol = SoundLogic.rareSpawnVolume(rs, rank, (pos - listener).Magnitude)
-			if vol then
-				SoundService.play(rs.key, { position = pos, volume = vol })
+			d = (pos - listener).Magnitude
+		end
+		local vol = SoundLogic.rareSpawnVolume(rs, rank, d :: number)
+		if vol then
+			SoundService.play(rs.key, { position = pos, volume = vol })
+		end
+	end
+	if Events.Names.RareSpawnSeen then
+		Events.client:on(Events.Names.RareSpawnSeen, function(p: any)
+			if type(p) == "table" and typeof(p.position) == "Vector3" then
+				rareCue(rankOf(Config, p.rarity), p.position, if type(p.distance) == "number" then p.distance else nil)
 			end
 		end)
-	end)
+	else
+		local tag = World.Tags and World.Tags.LiveCreature or "LiveCreature"
+		local rarityAttr = World.CreatureAttributes and World.CreatureAttributes.Rarity or "Rarity"
+		CollectionService:GetInstanceAddedSignal(tag):Connect(function(inst: Instance)
+			-- attributes can land a frame after the tag on a fresh replica
+			task.defer(function()
+				rareCue(rankOf(Config, inst:GetAttribute(rarityAttr)), modelPos(inst), nil)
+			end)
+		end)
+	end
+
+	-- the gate-opening sequence: each VFX beat gets its sound (the fanfare plays from the unlock itself)
+	if Events.Names.GateFxBeat then
+		Events.client:on(Events.Names.GateFxBeat, function(p: any)
+			local key = if type(p) == "table" and type(p.beat) == "string" then cfg.gateBeats[p.beat] else nil
+			if key then
+				SoundService.play(key)
+			end
+		end)
+	end
 end
 
 return Moments
