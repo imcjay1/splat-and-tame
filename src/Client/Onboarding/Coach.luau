@@ -96,6 +96,59 @@ local function setIcon(b: Bubble, key: string)
 	b.icon = ic
 end
 
+-- QA ui8 (phone coverage 16.7 %, centre 4.6 %): on a compact phone the tip pill never rises into the centre box. It
+-- takes the HUD's tip lane (the XP bar's band, under the centre box) and the HUD puts the XP bar and the objective
+-- away while it shows. The coach layer has the HUD's frame and scale, so the HUD's design px are ours.
+local hudMod: any = nil
+local function hudApi(): any
+	if hudMod == nil then
+		local mod = UI:FindFirstChild("Hud")
+		local ok, H = false, nil
+		if mod and mod:IsA("ModuleScript") then
+			ok, H = pcall(require, mod :: any)
+		end
+		hudMod = if ok and type(H) == "table" then H else false
+	end
+	return if hudMod then hudMod else nil
+end
+
+local function compactLane(): any
+	local H = hudApi()
+	if not H or type(H.rects) ~= "function" then
+		return nil
+	end
+	local ok, r = pcall(H.rects)
+	if ok and type(r) == "table" and r.compact and r.tip and r.tip.w > 0 then
+		return r.tip
+	end
+	return nil
+end
+
+local inLane = false
+-- One line in the lane: the label shrinks to the lane's height instead of wrapping to a second line.
+local laneCap: UITextSizeConstraint? = nil
+local function setLaneText(b: Bubble, on: boolean)
+	local label = b.label
+	if on then
+		label.TextWrapped = false
+		label.TextScaled = true
+		if not laneCap then
+			local c = Instance.new("UITextSizeConstraint")
+			c.MinTextSize = 10
+			laneCap = c
+		end
+		local c = laneCap :: UITextSizeConstraint
+		c.MaxTextSize = math.max(10, math.floor(Paint.size("bodyL")))
+		c.Parent = label
+	else
+		label.TextScaled = false
+		label.TextWrapped = true
+		if laneCap then
+			laneCap.Parent = nil
+		end
+	end
+end
+
 -- The coach layer's view in design px, with the XP bar's top when we can see it.
 local function view(): PaintLayout.View
 	local size = Layers.coachSize()
@@ -156,6 +209,8 @@ end
 -- Places the bubble: beside the pointed-at button (with the tail), else in the tip lane. Every HUD button is
 -- avoided, read live (HudRects).
 local function place(b: Bubble)
+	inLane = false
+	setLaneText(b, false)
 	local text = b.label.Text
 	local v = view()
 	local scale = Paint.scale()
@@ -181,11 +236,24 @@ local function place(b: Bubble)
 		b.tail.Position = UDim2.fromOffset(tx, ty)
 		b.tail.Visible = true
 	else
-		local maxW = PaintLayout.look.tipMax[if v.form == "tablet" then 2 elseif v.form == "desktop" then 3 else 1]
-		local w, h = sizeFor(text, maxW)
-		local r = PaintLayout.tip(v, w, h, T.keepOut, scale, avoid)
-		b.holder.Position = UDim2.fromOffset(r.x, r.y)
-		b.holder.Size = UDim2.fromOffset(r.w, r.h)
+		local lane = compactLane()
+		if lane then
+			-- QA ui8: a compact phone's tip has its own lane under the centre box (Layout.hudCompact tip), one line
+			-- that shrinks to fit; the XP bar and the objective step aside while it shows (Hud.setTipShowing)
+			local need = textWidth(text) + 64
+			local w = math.min(lane.w, math.max(need, 160))
+			b.holder.Position = UDim2.fromOffset(lane.x + (lane.w - w) / 2, lane.y)
+			b.holder.Size = UDim2.fromOffset(w, lane.h)
+			setLaneText(b, true)
+			inLane = true
+		else
+			setLaneText(b, false)
+			local maxW = PaintLayout.look.tipMax[if v.form == "tablet" then 2 elseif v.form == "desktop" then 3 else 1]
+			local w, h = sizeFor(text, maxW)
+			local r = PaintLayout.tip(v, w, h, T.keepOut, scale, avoid)
+			b.holder.Position = UDim2.fromOffset(r.x, r.y)
+			b.holder.Size = UDim2.fromOffset(r.w, r.h)
+		end
 		b.tail.Visible = false
 	end
 end
@@ -385,5 +453,18 @@ function Coach.ready()
 		end,
 	})
 end
+
+-- Tell the HUD whether the tip holds its lane (it puts the XP bar and the objective away meanwhile, QA ui8).
+task.spawn(function()
+	while true do
+		task.wait(0.25)
+		local b = bubble
+		local on = b ~= nil and b.holder.Visible and inLane and not hidden
+		local H = hudApi()
+		if H and type(H.setTipShowing) == "function" then
+			pcall(H.setTipShowing, on)
+		end
+	end
+end)
 
 return Coach
