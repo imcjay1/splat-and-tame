@@ -17,6 +17,8 @@ local PetsModel = require(script.Parent.PetsModel)
 local HoldRepeat = require(script.Parent.HoldRepeat)
 local PetCard = require(script.Parent.PetCard)
 local PetsNet = require(script.Parent.PetsNet)
+local EquipGate = require(script.Parent.EquipGate)
+local PetView = require(script.Parent.Parent.PetView)
 
 local DetailCard = {}
 
@@ -127,7 +129,11 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		if upBtn then
 			local can = not live.atCap and live.xpReady and api.coins() >= live.upgradeCost
 			Ui.setButtonText(upBtn, if live.atCap then PetsCopy.detail.maxLevel else PetsCopy.ui7.levelUp .. "  " .. PetsModel.short(live.upgradeCost))
-			Ui.setVariant(upBtn, if can then "blue" else "grey")
+			-- grey is for locked only (brand 2.3, QA ui7b N14): an unlocked Level up keeps its action colour whether or not
+			-- it can be bought this second (the press says why when it cannot); at max level it goes quiet; while the
+			-- feature is locked, Locks draws the grey padlock state over it
+			local _ = can
+			Ui.setVariant(upBtn, if live.atCap then "paper" else "blue")
 		end
 	end
 
@@ -238,8 +244,48 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		end
 	end)
 
-	-- equip / unequip: the one primary (green) action of the screen
+	-- equip / unequip: the one primary (green) action of the screen, but only when a slot is free; otherwise the grey
+	-- locked block that says why on tap (EquipGate, QA ui7b N4)
+	local gate: EquipGate.Verdict = { enabled = true }
+	do
+		local ok, v = pcall(function(): EquipGate.Verdict
+			local state = api.state()
+			local cfg = api.config
+			local slots = PetView.slots(state, cfg.Pets, cfg.Stages)
+			local open = PetView.openSlots(slots)
+			local used = if state.pets and state.pets.equipped then #state.pets.equipped else 0
+			local nextStage: string? = nil
+			for _, sl in slots do
+				if sl.status == "locked" and sl.stage then
+					nextStage = sl.stage.displayName
+					break
+				end
+			end
+			return EquipGate.verdict(open, used, card.equipped, nextStage, PetsCopy.detail)
+		end)
+		if ok and v then
+			gate = v
+		end
+	end
 	Kit.action(face, api, if card.equipped then PetsCopy.detail.unequip else PetsCopy.detail.equip, true, function()
+		if not gate.enabled then
+			api.audio.play("denied", 0.5)
+			-- inside the panel, never a toast over it (QA ui7b N8): Panels.notice from the kit, a toast only without it
+			local reason = gate.reason or PetsCopy.codes.NoSlot
+			local shown = false
+			local panelsMod = script.Parent.Parent:FindFirstChild("Panels")
+			if panelsMod then
+				local ok, Panels = pcall(require, panelsMod)
+				if ok and type(Panels) == "table" and type((Panels :: any).notice) == "function" then
+					local okN, res = pcall((Panels :: any).notice, reason, "info")
+					shown = okN and res == true
+				end
+			end
+			if not shown then
+				api.toasts.showText("PetEquip", reason, "info", 2.5)
+			end
+			return
+		end
 		local res = PetsNet.equip(api, card.uid, not card.equipped)
 		if res.ok and not card.equipped then
 			local target = hooks.slotTarget()
@@ -249,7 +295,7 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 			end
 			api.audio.play("goalDone", 0.5)
 		end
-	end, { variant = if card.equipped then "paper" else "green", width = L.equip.w, height = L.equip.h, size = Kit.type("button"),
+	end, { variant = if card.equipped then "paper" elseif gate.enabled then "green" else "locked", icon = if gate.enabled then nil else "lock", width = L.equip.w, height = L.equip.h, size = Kit.type("button"),
 		Position = UDim2.fromOffset(L.equip.x, L.equip.y), ZIndex = 8 })
 
 	-- release: red and the smallest. It asks first: a confirm card slides over the three buttons, with Keep (the

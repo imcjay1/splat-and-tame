@@ -25,7 +25,9 @@ local Card = {}
 
 local T = Theme7
 local C = T.colours
-local TAP_GUARD = T.flow.gateMoment.tapGuard
+-- Onboarding and unlock cards ignore taps for 1.2 s, twice the gate moment's guard: a player still clicking at
+-- creatures dismissed cards unread after 0.6 s (QA ui7b N25). A card's spec may set its own.
+local TAP_GUARD = 1.2
 
 export type How = "button" | "secondary" | "tap" | "timeout" | "hidden" | "cancelled"
 export type Spec = {
@@ -37,6 +39,7 @@ export type Spec = {
 	button: string,
 	secondary: string?, -- a quiet second button ("Got it" beside "Show me")
 	autoClose: number?,
+	tapGuard: number?, -- seconds before a tap may close it (default 1.2)
 	priority: number?,
 	sound: string?,
 	confetti: boolean?,
@@ -196,7 +199,7 @@ local function build(spec: Spec, done: (How) -> ()): (How) -> ()
 			Name = "Button_" .. variant, text = label, variant = variant, width = w, height = btnH, minSize = math.min(btnH, 48),
 			Position = UDim2.fromOffset(x, btnY), ZIndex = 7,
 			onClick = function()
-				if os.clock() - shownAt < TAP_GUARD then
+				if os.clock() - shownAt < (spec.tapGuard or TAP_GUARD) then
 					return
 				end
 				close(how)
@@ -215,7 +218,7 @@ local function build(spec: Spec, done: (How) -> ()): (How) -> ()
 	end
 
 	scrim.Activated:Connect(function()
-		if os.clock() - shownAt >= TAP_GUARD then
+		if os.clock() - shownAt >= (spec.tapGuard or TAP_GUARD) then
 			close("tap")
 		end
 	end)

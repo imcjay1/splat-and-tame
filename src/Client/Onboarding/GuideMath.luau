@@ -140,6 +140,45 @@ function GuideMath.insetsFrom(rects: { { x: number, y: number, w: number, h: num
 	return ins
 end
 
+-- Slides the edge arrow disc (centre x, y, side `size`) along its screen edge until it touches none of `avoid`
+-- (HUD buttons and the coach bubble, read at runtime; QA ui7b N7). On a left or right edge it moves up and down; on
+-- the top or bottom edge, left and right. Tries the nearest free spot first; keeps the original if none is free.
+function GuideMath.clearAlongEdge(x: number, y: number, size: number, avoid: { { x: number, y: number, w: number, h: number } }, viewW: number, viewH: number, gap: number?): (number, number)
+	local g = gap or 6
+	local half = size / 2
+	local function free(cx: number, cy: number): boolean
+		if cx - half < 0 or cy - half < 0 or cx + half > viewW or cy + half > viewH then
+			return false
+		end
+		for _, r in avoid do
+			if cx + half + g > r.x and cx - half - g < r.x + r.w and cy + half + g > r.y and cy - half - g < r.y + r.h then
+				return false
+			end
+		end
+		return true
+	end
+	if free(x, y) then
+		return x, y
+	end
+	local vertical = x < viewW * 0.25 or x > viewW * 0.75 -- on a side edge: slide vertically
+	local step = math.max(8, math.floor(size / 3))
+	local limit = if vertical then viewH else viewW
+	for k = 1, math.ceil(limit / step) do
+		for _, sgn in { -1, 1 } do
+			local nx, ny = x, y
+			if vertical then
+				ny = y + sgn * k * step
+			else
+				nx = x + sgn * k * step
+			end
+			if free(nx, ny) then
+				return nx, ny
+			end
+		end
+	end
+	return x, y
+end
+
 -- The nearest few of a list of candidate positions (for the "Creatures" guide): indices sorted by distance.
 function GuideMath.nearest(from: V3, cands: { V3 }, max: number, radius: number): { number }
 	local list: { { i: number, d: number } } = {}

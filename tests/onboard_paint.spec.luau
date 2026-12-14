@@ -120,6 +120,43 @@ t.test("world plates: ink plate, gold price, red when short, grey only when lock
 	t.eq(L.labelOn(T.accent, "pink"), "white")
 end)
 
+t.test("every unlock has a gate beat: ui7 icon, a line, the feature's colour (QA ui7b N5)", function()
+	local icons = readManifest()
+	local Model = require("../src/Client/Onboarding/OnboardingModel") :: any
+	for _, f in Unlocks do
+		local look = L.featureLooks[f.id]
+		t.ok(look ~= nil, "look for " .. f.id)
+		t.ok(icons[look.icon] ~= nil, f.id .. " icon " .. tostring(look.icon))
+		t.ok(T.accent[look.accent] ~= nil and look.accent ~= "grey" and look.accent ~= "blue" or f.id == "Index", f.id .. " has its own colour")
+		local c = Model.beatCopy(OCopy, f.id)
+		t.ok(c ~= nil and #c.title > 0 and #c.body > 0, f.id .. " line")
+	end
+	t.eq(L.featureLooks.Pets.accent, "pink"); t.eq(L.featureLooks.OfflineEarnings.accent, "teal")
+	-- the later features keep their own card; the rest only ever get the beat
+	t.eq(Model.unlockCard(OCopy, "Pets"), nil)
+end)
+
+t.test("the tip bubble keeps clear of every HUD button (QA ui7b N7), read at runtime", function()
+	-- a PC rail on the left and a bottom utility row: HUD rects as HudRects would report them
+	local rail = { { x = 16, y = 420, w = 68, h = 68 }, { x = 92, y = 420, w = 68, h = 68 } }
+	local free = L.tip(PC, 420, 52, T.keepOut, 1, rail)
+	for _, r in rail do
+		t.ok(not L.overlap(free, r), "not on a rail tile")
+	end
+	-- a button right where the tip would sit: the bubble climbs above it
+	local blocker = { { x = 500, y = 600, w = 280, h = 50 } }
+	local moved = L.tip(PC, 420, 52, T.keepOut, 1, blocker)
+	t.ok(not L.overlap(moved, blocker[1]))
+	t.ok(moved.y + moved.h <= 600, "above it")
+	t.ok(moved.y >= PC.topClear, "still under the top bar row")
+	-- the callout skips HUD rects too, except the button it points at
+	local skills = { x = 132, y = 66, w = 54, h = 54 }
+	local neighbour = { x = 200, y = 60, w = 54, h = 54 }
+	local co = L.callout(PHONE, skills, 248, 56, T.keepOut, 1, { skills, neighbour })
+	t.ok(not L.overlap(co.rect, neighbour), "not over the next tile")
+	t.ok(not L.overlap(co.rect, skills), "not over its own button")
+end)
+
 t.test("unlock and coach copy", function()
 	t.eq(OCopy.showMe, "Show me")
 	t.eq(OCopy.unlockButton, "Got it")

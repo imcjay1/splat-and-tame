@@ -311,17 +311,21 @@ t.test("markStageVisited: coins are a fraction of the next gate, whatever the in
 	t.eq(E.markStageVisited(rich, ctx, "Meadow_06").reward.coins, r.reward.coins)
 end)
 
-t.test("pet slots come from visiting stages 3, 8, 15, 21, 30 and never double count", function()
+-- UI pass 7 (QA ui7b N4): slots come with OPENING stages 3, 8, 15, 21 and 30 (Engine.syncPetSlots in unlockStage),
+-- no longer with the first visit; the first visit still reports petSlot and never double counts.
+t.test("pet slots come from opening stages 3, 8, 15, 21, 30 and never double count", function()
 	local s, ctx = newSession(), ctxAt(NOW)
-	Env.openStages(s, 40)
+	Env.openStages(s, 40) -- the helper writes d.stages directly, as an old save would
 	t.eq(s.data.pets.slots, 0)
+	t.eq(E.syncPetSlots(s, true), true)
+	t.eq(s.data.pets.slots, 5)
+	t.eq(notified(s, "PetSlotGained").params.slots, 5)
 	for _, id in { "Meadow_03", "Meadow_08", "Meadow_15", "Candy_01", "Candy_10" } do
 		local r = E.markStageVisited(s, ctx, id)
 		t.ok(r.firstVisit and r.reward.petSlot, id)
 		E.markStageVisited(s, ctx, id)
 	end
 	t.eq(s.data.pets.slots, 5)
-	t.eq(notified(s, "PetSlotGained").params.slots, 1)
 	E.markStageVisited(s, ctx, "Meadow_04")
 	t.eq(s.data.pets.slots, 5)
 end)

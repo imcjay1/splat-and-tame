@@ -66,12 +66,16 @@ local collectUntil = 0
 local pendingSeed: { string } = {} -- captured before the gate card was on screen: added as it opens
 local Net: any = Deps.Net
 
+-- Fallback icons, all real ui7 keys (Onboarding's PaintLayout.featureLooks is read first).
 local FEATURE_ICON: { [string]: string } = {
 	Quests = "quests", Pets = "pets", StatTree = "skills", Index = "index", TravelMap = "map", DailyGift = "daily",
 	OfflineEarnings = "clock", EggShop = "egg", Rebirth = "rebirth", StandPaint = "stat_paint", StandFireRate = "stat_firerate",
-	StandRange = "stat_range", StandPen = "pen", PetUpgrade = "stat_petpower", Fusion = "fuse", MakeShiny = "shiny",
-	MakeGold = "golden", RushQuests = "rush", WeeklyQuests = "weekly",
+	StandRange = "stat_range", StandPen = "pen", PetUpgrade = "stat_petpower", Fusion = "star", MakeShiny = "star",
+	MakeGold = "star", RushQuests = "clock", WeeklyQuests = "quests",
 }
+-- Features a gate beat has shown this session: onboarding's own card for the same feature is then skipped
+-- (QA ui7b N5: "Quests unlocked" and "Pets unlocked" were announced twice).
+local shownEver: { [string]: boolean } = {}
 
 -- Title, body, colour, icon and "Show me" for a feature: onboarding's unlock card copy when it has one, else the
 -- feature's name. Required lazily (Onboarding is another brief's folder and loads after UI).
@@ -81,14 +85,14 @@ local function beatFor(featureId: string): BeatSpec
 	local title: string = featureId
 	local body: string? = nil
 	local accent: string = "blue"
-	local icon: string = FEATURE_ICON[featureId] or "unlock"
+	local icon: string = FEATURE_ICON[featureId] or "star"
 	local showMe: (() -> ())? = nil
 	if ob then
 		local ok, res = pcall(function(): any
 			local Model = require(ob:WaitForChild("OnboardingModel", 2) :: any) :: any
 			local OCopy = require(ob:WaitForChild("OnboardingCopy", 2) :: any) :: any
 			local Paint = require(ob:WaitForChild("PaintLayout", 2) :: any) :: any
-			return { card = Model.unlockCard(OCopy, featureId), look = Paint.unlockCards[featureId] }
+			return { card = Model.beatCopy(OCopy, featureId), look = Paint.featureLooks[featureId] }
 		end)
 		if ok and res then
 			if res.card then
@@ -132,6 +136,11 @@ local function capture(featureId: string)
 	covered[featureId] = os.clock()
 	Present.cancel("unlock_" .. featureId) -- the separate card this beat replaces
 	StageBanner.addBeat(beatFor(featureId))
+end
+
+-- Has a gate beat shown this feature this session? Onboarding skips its own card for it.
+function StageBanner.shown(featureId: string): boolean
+	return shownEver[featureId] == true
 end
 
 -- Locks asks before it toasts "<feature> unlocked": a gate card that showed (or shows) it already said it.
@@ -355,17 +364,26 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 
 	local function unlockBeat(u: any)
 		me.refreshTiles = nil
+		if u.featureId then
+			shownEver[u.featureId] = true
+		end
 		Ui.setVariant(face, u.accent or "blue", 0.25)
-		local iconSize = math.floor(cardH * 0.56)
-		local ic = Ui.icon(u.icon or u.iconKey or "unlock", iconSize, nil, beatHost)
-		ic.AnchorPoint = Vector2.new(0, 0.5)
-		ic.Position = UDim2.new(0, 22, 0.46, 0)
+		-- the feature's 3D icon large on the kit burst, filling the left of the face (QA ui7b N5: two-thirds was empty)
+		local artW = math.floor(math.min(cardW * 0.38, cardH - 24))
+		local art = Ui.make("Frame", { Name = "Art", BackgroundTransparency = 1, Size = UDim2.fromOffset(artW, artW), AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 16, 0.5, 0), ZIndex = 7 }, beatHost)
+		local burst = Ui.burst(art)
+		burst.ZIndex = 7
+		Motion.loop(burst, 14, "linear", { Rotation = 360 }, false)
+		local ic = Ui.icon(u.icon or u.iconKey or "star", math.floor(artW * 0.86), nil, art)
+		ic.AnchorPoint = Vector2.new(0.5, 0.5)
+		ic.Position = UDim2.fromScale(0.5, 0.5)
 		ic.ZIndex = 8
 		Motion.pop(ic, { peak = 1.2 })
-		local tx = iconSize + 40
-		Ui.text({ Name = "Title", text = u.title, type = "hero", colour = C7.white, align = Enum.TextXAlignment.Left, Size = UDim2.new(1, -tx - 16, 0, 52), Position = UDim2.fromOffset(tx, 22), fit = true, minSize = 16, ZIndex = 8 }, beatHost)
+		local tx = artW + 32
+		Ui.text({ Name = "Kicker", text = Copy.ui7Hud.unlocked, type = "micro", colour = C7.white, align = Enum.TextXAlignment.Left, Size = UDim2.new(1, -tx - 16, 0, 18), Position = UDim2.fromOffset(tx, 18), fit = true, ZIndex = 8 }, beatHost)
+		Ui.text({ Name = "Title", text = u.title, type = "hero", colour = C7.white, align = Enum.TextXAlignment.Left, Size = UDim2.new(1, -tx - 16, 0, 52), Position = UDim2.fromOffset(tx, 36), fit = true, minSize = 16, ZIndex = 8 }, beatHost)
 		if u.body then
-			Ui.text({ Name = "Body", text = u.body, type = "bodyL", colour = C7.white, align = Enum.TextXAlignment.Left, wrapped = true, Size = UDim2.new(1, -tx - 16, 0, 56), Position = UDim2.fromOffset(tx, 76), ZIndex = 8 }, beatHost)
+			Ui.text({ Name = "Body", text = u.body, type = "bodyL", colour = C7.white, align = Enum.TextXAlignment.Left, wrapped = true, Size = UDim2.new(1, -tx - 16, 0, math.max(48, cardH - 36 - 52 - 16 - 48 - 24)), Position = UDim2.fromOffset(tx, 90), ZIndex = 8 }, beatHost)
 		end
 		local bw = math.floor((cardW - tx - 16 - 8) / 2)
 		local by = cardH - 16 - 48
@@ -402,6 +420,8 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 	end
 
 	renderBeat = function(beat: GateMoment.Beat)
+		-- the stage number belongs to the stage beat only; on an unlock beat it covered the title (QA ui7b N5)
+		bHolder.Visible = beat.kind == "stage"
 		if beat.kind == "stage" then
 			stageBeat()
 		elseif beat.kind == "unlock" and beat.unlock then

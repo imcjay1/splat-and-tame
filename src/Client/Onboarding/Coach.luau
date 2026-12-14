@@ -13,6 +13,7 @@
 -- One bubble, one line, never the centre of the screen, never takes a tap.
 
 local Players = game:GetService("Players")
+local TextService = game:GetService("TextService")
 local UserInputService = game:GetService("UserInputService")
 
 local UI = script.Parent.Parent:WaitForChild("UI")
@@ -23,6 +24,7 @@ local Theme7 = require(UI:WaitForChild("Theme7"))
 local Ui: any = require(UI:WaitForChild("UiKit"))
 
 local Copy = require(script.Parent.OnboardingCopy)
+local HudRects = require(script.Parent.HudRects)
 local Layers = require(script.Parent.Layers)
 local Paint = require(script.Parent.Paint)
 local PaintLayout = require(script.Parent.PaintLayout)
@@ -64,10 +66,12 @@ local function ensure(): Bubble
 		edge = T.edge.card, zindex = 3, bevel = false, flat = true,
 	})
 	local iconHolder = Paint.make("Frame", { Name = "IconHolder", BackgroundTransparency = 1, Size = UDim2.fromOffset(36, 36), AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 10, 0.5, 0), ZIndex = 5, Active = false }, block.face) :: Frame
+	-- wrapped, never cut: the bubble grows to a second line instead (QA ui7b N6, "Tap Quests to see today's...")
 	local label = Paint.text(block.face, {
-		text = "", token = "bodyL", colour = C.ink, align = Enum.TextXAlignment.Left,
+		text = "", token = "bodyL", colour = C.ink, align = Enum.TextXAlignment.Left, wrapped = true,
 		size = UDim2.new(1, -62, 1, -8), position = UDim2.fromOffset(52, 4), zindex = 5,
 	})
+	label.TextTruncate = Enum.TextTruncate.None
 	b = { holder = holder, block = block, label = label, iconHolder = iconHolder, icon = nil, tail = tail, tailStroke = tailStroke }
 	bubble = b
 	return b :: Bubble
@@ -101,22 +105,57 @@ local function view(): PaintLayout.View
 	}
 end
 
-local function widthFor(text: string): number
+-- The line's real width in design px (TextService, cached), with an estimate until it answers.
+local measured: { [string]: number } = {}
+local function textWidth(text: string): number
 	local px = Paint.size("bodyL")
-	return 70 + math.ceil(#text * px * 0.55)
+	local key = text .. "|" .. px
+	local w = measured[key]
+	if w then
+		return w
+	end
+	measured[key] = math.ceil(#text * px * 0.58) -- the estimate holds until the measure lands
+	task.spawn(function()
+		local ok, res = pcall(function()
+			local params = Instance.new("GetTextBoundsParams")
+			params.Text = text
+			params.Font = Ui.fontFace("bodyBold")
+			params.Size = px
+			params.Width = 4000
+			return TextService:GetTextBoundsAsync(params)
+		end)
+		if ok and typeof(res) == "Vector2" then
+			measured[key] = math.ceil(res.X) + 4
+		end
+	end)
+	return measured[key]
 end
 
--- Places the bubble: beside the pointed-at button (with the tail), else in the tip lane.
+-- Bubble size for a line: one line if it fits in maxW, else two (or three) lines at maxW. Pads: 52 left (icon),
+-- 12 right; 15 top and bottom.
+local function sizeFor(text: string, maxW: number): (number, number)
+	local px = Paint.size("bodyL")
+	local need = textWidth(text) + 64
+	local lineH = px + 6
+	if need <= maxW then
+		return need, math.max(52, lineH + 26)
+	end
+	local lines = math.min(3, math.ceil((need - 64) / math.max(80, maxW - 64)))
+	return maxW, math.max(52, lines * lineH + 26)
+end
+
+-- Places the bubble: beside the pointed-at button (with the tail), else in the tip lane. Every HUD button is
+-- avoided, read live (HudRects).
 local function place(b: Bubble)
 	local text = b.label.Text
 	local v = view()
 	local scale = Paint.scale()
-	local h = math.max(52, Paint.size("bodyL") + 30)
+	local avoid = HudRects.design(scale)
 	local target = if pointFn then pointFn() else nil
 	if target then
 		local r = { x = target.x / scale, y = target.y / scale, w = target.w / scale, h = target.h / scale }
-		local w = math.min(widthFor(text), PaintLayout.look.calloutW[if v.form == "tablet" then 2 elseif v.form == "desktop" then 3 else 1])
-		local co = PaintLayout.callout(v, r, w, h, T.keepOut, scale)
+		local w, h = sizeFor(text, PaintLayout.look.calloutW[if v.form == "tablet" then 2 elseif v.form == "desktop" then 3 else 1])
+		local co = PaintLayout.callout(v, r, w, h, T.keepOut, scale, avoid)
 		b.holder.Position = UDim2.fromOffset(co.rect.x, co.rect.y)
 		b.holder.Size = UDim2.fromOffset(co.rect.w, co.rect.h)
 		local half = PaintLayout.look.tail * 0.55
@@ -133,11 +172,23 @@ local function place(b: Bubble)
 		b.tail.Position = UDim2.fromOffset(tx, ty)
 		b.tail.Visible = true
 	else
-		local r = PaintLayout.tip(v, widthFor(text), h, T.keepOut, scale)
+		local maxW = PaintLayout.look.tipMax[if v.form == "tablet" then 2 elseif v.form == "desktop" then 3 else 1]
+		local w, h = sizeFor(text, maxW)
+		local r = PaintLayout.tip(v, w, h, T.keepOut, scale, avoid)
 		b.holder.Position = UDim2.fromOffset(r.x, r.y)
 		b.holder.Size = UDim2.fromOffset(r.w, r.h)
 		b.tail.Visible = false
 	end
+end
+
+-- The bubble's screen rect while it shows (the edge arrow keeps clear of it), else nil.
+function Coach.rect(): { x: number, y: number, w: number, h: number }?
+	local b = bubble
+	if not b or not b.holder.Visible then
+		return nil
+	end
+	local p, s = b.holder.AbsolutePosition, b.holder.AbsoluteSize
+	return { x = p.X, y = p.Y, w = s.X, h = s.Y }
 end
 
 -- Re-places the bubble a few times a second while it shows (the target or the XP bar can move with layout).
