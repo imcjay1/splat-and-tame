@@ -8,7 +8,7 @@ local UserInputService = game:GetService("UserInputService")
 local UI = script.Parent.Parent:WaitForChild("UI")
 local Assets = require(UI:WaitForChild("Assets"))
 local Motion = require(UI:WaitForChild("Motion"))
-local Theme = require(UI:WaitForChild("Theme"))
+local Theme7 = require(UI:WaitForChild("Theme7"))
 local Ui = require(UI:WaitForChild("UiKit"))
 
 local Copy = require(script.Parent.IntroCopy)
@@ -16,8 +16,17 @@ local Model = require(script.Parent.IntroModel)
 
 local IntroView = {}
 
-local C = Theme.colours
-local G = Theme.grad
+-- Paintbox (pass 7): the first screen a player sees already carries the brand. Ramps come from Theme7 under the
+-- names this file always used (top, bottom, shadow = the block edge), so the scenery code reads the same.
+local function rampG(key: string): { top: number, bottom: number, shadow: number }
+	local r = Theme7.ramp(key)
+	return { top = r.top, bottom = r.bottom, shadow = r.edge }
+end
+local G = {
+	gold = rampG("gold"), good = rampG("green"), pink = rampG("pink"), button = rampG("blue"), buttonAlt = rampG("teal"),
+	surface = { top = Theme7.island.Home.top, bottom = Theme7.colours.paper, shadow = Theme7.colours.paperEdge },
+}
+local P = Theme7.colours
 
 export type View = {
 	gui: ScreenGui,
@@ -56,12 +65,13 @@ local function wordmark(parent: Instance, text: string, size: number, gradKey: s
 		Position = UDim2.new(0.5, 0, 0, top + size * 0.52), Size = UDim2.new(1, 0, 0, size * 1.05), Active = false,
 	}, parent)
 	local stroke = math.max(5, math.floor(size * 0.08))
+	-- the hero face (Luckiest Guy), upper case, with the ink stroke; the block-edge copy under it is the voxel side
 	Ui.text({
-		Name = "Shadow", text = text, size = size, font = "display", colour = g.shadow, strokeThickness = stroke,
+		Name = "Shadow", text = string.upper(text), size = size, font = "hero", colour = g.shadow, strokeThickness = stroke,
 		Position = UDim2.fromOffset(0, math.floor(size * 0.09)), ZIndex = 1,
 	}, row)
 	local fill = Ui.text({
-		Name = "Fill", text = text, size = size, font = "display", colour = C.white, strokeThickness = stroke, ZIndex = 2,
+		Name = "Fill", text = string.upper(text), size = size, font = "hero", colour = P.white, strokeThickness = stroke, ZIndex = 2,
 	}, row)
 	Ui.gradient(fill, g.top, g.bottom, 90)
 	return row
@@ -79,10 +89,10 @@ function IntroView.new(playerGui: Instance, kind: string): View
 	local content: any = Ui.make("Frame", {
 		Name = "Content", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, Active = true,
 	}, gui)
-	-- sky: deep violet down through lilac and pink to a gold horizon, all from Theme
+	-- sky: the hub's bright blue down through the hub pink to a warm paper horizon (Theme7), the world's palette
 	Ui.make("UIGradient", {
 		Name = "Sky", Rotation = 90,
-		Color = seq({ { 0, G.surface.top }, { 0.45, G.button.top }, { 0.8, G.pink.top }, { 1, G.gold.top } }),
+		Color = seq({ { 0, Theme7.island.Home.primary }, { 0.45, Theme7.island.Home.top }, { 0.8, Theme7.island.Home.secondary }, { 1, P.paper } }),
 	}, content)
 
 	local clouds: any = Ui.make("Frame", { Name = "Clouds", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 2, Active = false }, content)
@@ -96,20 +106,26 @@ function IntroView.new(playerGui: Instance, kind: string): View
 		Size = UDim2.fromOffset(Model.LOGO_BOX_W, Model.LOGO_BOX_H), Active = false,
 	}, logo)
 	local fitScale: any = Ui.make("UIScale", { Scale = 1 }, fit)
+	-- the Paintbox title card: a paper panel block (ink outline, block edge, flat shadow) the wordmark sits on
+	local card: any = Ui.surface({
+		Name = "TitleCard", fill = "paper", elevation = 3, gloss = false, radius = Theme7.radius.panel,
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, 48, 1, 32), ZIndex = 0,
+	}, fit)
+	card.ZIndex = 0
 	local lineTop = wordmark(fit, Copy.titleTop, 100, "gold", 0)
 	local lineBottom = wordmark(fit, Copy.titleBottom, 56, "buttonAlt", 108)
 
 	local bottom: any = Ui.make("Frame", { Name = "Bottom", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1), ZIndex = 6, Active = false }, content)
-	local pct: any = Ui.text({ Name = "Percent", text = Copy.loading .. " 0%", font = "heavy", size = 14, colour = C.white, ZIndex = 6 }, bottom)
-	local bar: any = Ui.progress(bottom, { height = 16, ratio = 0, variant = "good" })
+	local pct: any = Ui.text({ Name = "Percent", text = Copy.loading .. " 0%", font = "bodyBold", size = 14, ink = true, ZIndex = 6 }, bottom)
+	local bar: any = Ui.progress(bottom, { height = 18, ratio = 0, variant = "green", stripes = true })
 	bar.frame.ZIndex = 6
 	local tip: any = Ui.text({
-		Name = "Tip", text = "", font = "bodyBold", size = 18, colour = C.white, wrapped = true, alignY = Enum.TextYAlignment.Top,
+		Name = "Tip", text = "", font = "bodyBold", size = 18, ink = "soft", wrapped = true, alignY = Enum.TextYAlignment.Top,
 		AnchorPoint = Vector2.new(0.5, 0), ZIndex = 6,
 	}, bottom)
 
 	local promptText = if touch then Copy.promptTouch else Copy.promptMouse
-	local promptBtn: any = Ui.button({ Name = "Prompt", variant = "gold", label = promptText, width = 240, height = 64, sound = false, Visible = false }, content)
+	local promptBtn: any = Ui.button({ Name = "Prompt", variant = "primary", label = promptText, width = 240, height = 64, sound = false, Visible = false }, content)
 	local promptHolder: any = promptBtn.Parent
 	promptHolder.AnchorPoint = Vector2.new(0.5, 1)
 	promptHolder.ZIndex = 8
@@ -129,12 +145,12 @@ function IntroView.new(playerGui: Instance, kind: string): View
 		local heights = Model.hills(lay.hillCols, 7)
 		for i, hFrac in heights do
 			local col = Ui.make("Frame", {
-				Name = "Hill" .. i, BorderSizePixel = 0, BackgroundColor3 = Ui.rgb(Theme.darken(G.good.bottom, 0.18)),
+				Name = "Hill" .. i, BorderSizePixel = 0, BackgroundColor3 = Ui.rgb(Theme7.island.Meadow.deep),
 				AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale((i - 1) / lay.hillCols, 1),
 				Size = UDim2.new(1 / lay.hillCols, 1, hFrac, 0), Active = false,
 			}, hills)
 			Ui.make("Frame", {
-				Name = "Cap", BorderSizePixel = 0, BackgroundColor3 = Ui.rgb(G.good.top), Size = UDim2.new(1, 0, 0, math.max(6, lay.cloudUnit * 0.5)), Active = false,
+				Name = "Cap", BorderSizePixel = 0, BackgroundColor3 = Ui.rgb(Theme7.island.Meadow.top), Size = UDim2.new(1, 0, 0, math.max(6, lay.cloudUnit * 0.5)), Active = false,
 			}, col)
 		end
 	end
@@ -204,7 +220,7 @@ function IntroView.new(playerGui: Instance, kind: string): View
 				Position = UDim2.fromScale(x, y), Size = UDim2.fromScale(size, size), Active = false,
 			}, spin)
 			Ui.pill(d)
-			Ui.stroke(d, Theme.stroke.thick, C.ink)
+			Ui.stroke(d, Theme7.outline.thick, P.ink)
 			Ui.gradient(d, g.top, g.bottom, 90)
 		end
 		for i, blob in Model.splatBlobs(10, 5) do
@@ -327,7 +343,7 @@ function IntroView.new(playerGui: Instance, kind: string): View
 		promptHolder.Visible = true
 		tapArea.Visible = true
 		Motion.pop(promptBtn, { peak = 1.12 })
-		Motion.breathe(promptBtn, { peak = 1.06, period = 0.9, glow = C.gold })
+		Motion.breathe(promptBtn, { peak = 1.06, period = 0.9, glow = Theme7.accent.green.top })
 		promptBtn.Activated:Connect(tapped)
 		tapArea.Activated:Connect(tapped)
 		-- keyboard and gamepad

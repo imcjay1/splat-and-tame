@@ -23,8 +23,6 @@ local PaintLayout = require(script.Parent.PaintLayout)
 
 local Card = {}
 
-type Block = Paint.Block
-
 local T = Theme7
 local C = T.colours
 local TAP_GUARD = T.flow.gateMoment.tapGuard
@@ -118,40 +116,17 @@ local function build(spec: Spec, done: (How) -> ()): (How) -> ()
 	-- slow rays behind the card (the popup moment); none with reduced motion (Motion.rays already respects it)
 	local rayHost = Paint.make("Frame", { Name = "Rays", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(rect.h, rect.h), Active = false, ZIndex = 2 }, holder)
 	local rays = Motion.rays(rayHost, T.ramp(spec.accent).top)
-	-- flat ink shadow, straight down
-	local shadow = Paint.make("Frame", {
-		Name = "Shadow", BackgroundColor3 = Paint.rgb(C.shadow), BackgroundTransparency = T.shadow.transparency, BorderSizePixel = 0,
-		Size = UDim2.fromScale(1, 1), Position = UDim2.fromOffset(0, T.shadow.offsetY), ZIndex = 2, Active = false,
+	-- the panel block from the kit: paper, 5 px ink outline, 8 px edge, the flat shadow (elevation 3)
+	local _, face = Ui.surface({
+		Name = "Panel", fill = "paper", Size = UDim2.fromScale(1, 1), radius = T.radius.panel, elevation = 3, gloss = false, ZIndex = 3,
 	}, holder)
-	Paint.corner(shadow, T.radius.panel)
-	local panel = Paint.block(holder, {
-		name = "Panel", ramp = "paper", size = UDim2.fromScale(1, 1), radius = T.radius.panel, outline = T.outline.panel,
-		edge = T.edge.panel, zindex = 3, bevel = false, flat = true,
-	})
-	local face = panel.face
 	face.ClipsDescendants = true
 
-	-- header slab in the feature colour, with voxel teeth and a 4 px ink line under it
+	-- header slab from the kit, in the feature's colour (teeth, ink line, the icon breaking out, the stroked title)
 	local ramp = T.ramp(spec.accent)
-	local header = Paint.make("Frame", { Name = "Header", BackgroundColor3 = Paint.rgb(ramp.base), BorderSizePixel = 0, Size = UDim2.new(1, 0, 0, headerH), ZIndex = 5, Active = false }, face)
-	Paint.make("UIGradient", { Color = ColorSequence.new(Paint.rgb(ramp.top), Paint.rgb(ramp.bottom)), Rotation = 90 }, header)
-	Paint.make("Frame", { Name = "InkLine", BackgroundColor3 = Paint.rgb(C.ink), BorderSizePixel = 0, Size = UDim2.new(1, 0, 0, 4), Position = UDim2.new(0, 0, 1, 0), ZIndex = 6, Active = false }, header)
-	local teeth = T.recipes.headerTeeth
-	local nTeeth = math.ceil(rect.w / (teeth.tile * 2))
-	for i = 0, nTeeth do
-		Paint.make("Frame", {
-			Name = "Tooth", BackgroundColor3 = Paint.rgb(ramp.edge), BackgroundTransparency = 0.45, BorderSizePixel = 0,
-			Size = UDim2.fromOffset(teeth.tile, teeth.height), Position = UDim2.new(0, i * teeth.tile * 2, 1, -teeth.height), ZIndex = 6, Active = false,
-		}, header)
-	end
-	local iconSize = T.pick(T.component.panel.header.iconSize, form)
-	local hIcon = Paint.icon(header, spec.icon, iconSize, 8)
-	hIcon.AnchorPoint = Vector2.new(0, 0.5)
-	hIcon.Position = UDim2.new(0, pad, 0.5, -4)
-	local title = Paint.text(header, {
-		text = spec.title, token = "title", onColour = ramp.label ~= "ink", colour = if ramp.label == "ink" then C.ink else nil,
-		align = Enum.TextXAlignment.Left, size = UDim2.new(1, -(pad * 2 + iconSize + 12), 1, -teeth.height), position = UDim2.fromOffset(pad + iconSize + 12, 0), zindex = 8,
-	})
+	local head = Ui.header(face, "unlock", spec.title, spec.icon, { height = headerH, variant = spec.accent })
+	local hIcon: GuiObject = head.icon or head.title
+	local title = head.title
 
 	-- art tile: the feature colour, rays, the 3D icon large
 	local bodyTop = headerH + 4 + pad
@@ -162,8 +137,10 @@ local function build(spec: Spec, done: (How) -> ()): (How) -> ()
 		name = "Art", ramp = spec.accent, size = UDim2.fromOffset(artRect.w, artRect.h), position = UDim2.fromOffset(artRect.x, artRect.y),
 		radius = T.radius.card, outline = T.outline.normal, edge = T.edge.card, zindex = 5, bevel = true,
 	})
-	local artRays = Paint.make("Frame", { Name = "ArtRays", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(artRect.h, artRect.h), ZIndex = 6, Active = false }, art.face)
-	local artRaysH = Motion.rays(artRays, C.white)
+	-- the kit's burst behind the icon, turning slowly (a loop: off with reduced motion)
+	local burst = Ui.burst(art.face)
+	burst.ZIndex = 6
+	local artRaysH = Motion.loop(burst, 14, "linear", { Rotation = 360 }, false)
 	local big = math.floor(math.min(artRect.w, artRect.h) * 0.72)
 	local bigIcon = Paint.icon(art.face, spec.icon, big, 8)
 	bigIcon.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -207,34 +184,21 @@ local function build(spec: Spec, done: (How) -> ()): (How) -> ()
 		task.delay(0.6, finish) -- if the exit motion is ever cancelled, the queue must still move on
 	end
 
-	local function button(label: string, variant: string, x: number, w: number, how: How)
-		local vdef = T.component.button.variants[variant]
-		local b = Paint.block(face, {
-			name = "Button_" .. variant, ramp = vdef.accent, size = UDim2.fromOffset(w, btnH), position = UDim2.fromOffset(x, btnY),
-			radius = T.radius.button, outline = T.outline.normal, edge = T.edge.button, zindex = 7,
-		})
-		Paint.text(b.face, { text = label, token = "button", onColour = vdef.label == "white", colour = if vdef.label == "ink" then C.ink else nil, size = UDim2.new(1, -16, 1, 0), position = UDim2.fromOffset(8, 0), zindex = 9 })
-		local hit = Paint.make("TextButton", { Name = "Hit", Text = "", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 10, AutoButtonColor = false }, b.holder) :: TextButton
-		local depth = T.pressDepth.button
-		hit.MouseButton1Down:Connect(function()
-			Motion.tween(b.face, 0.06, "snap", { Position = UDim2.fromOffset(0, depth) })
-		end)
-		hit.MouseButton1Up:Connect(function()
-			Motion.spring(b.face, "Position", 0, "press")
-		end)
-		hit.MouseLeave:Connect(function()
-			b.face.Position = UDim2.fromOffset(0, 0)
-		end)
-		hit.Activated:Connect(function()
-			if os.clock() - shownAt < TAP_GUARD then
-				return
-			end
-			Audio.play("uiClick", 0.7)
-			close(how)
-		end)
-		return b
+	local function button(label: string, variant: string, x: number, w: number, how: How): GuiObject
+		-- the kit button: role variant (primary green, quiet paper), press into its edge, click sound
+		local btn = Ui.button({
+			Name = "Button_" .. variant, text = label, variant = variant, width = w, height = btnH, minSize = math.min(btnH, 48),
+			Position = UDim2.fromOffset(x, btnY), ZIndex = 7,
+			onClick = function()
+				if os.clock() - shownAt < TAP_GUARD then
+					return
+				end
+				close(how)
+			end,
+		}, face)
+		return btn.Parent :: GuiObject
 	end
-	local primary: Block? = nil
+	local primary: GuiObject? = nil
 	if spec.secondary then
 		local gap = 10
 		local w2 = math.floor((colW - gap) * 0.38)
@@ -256,7 +220,7 @@ local function build(spec: Spec, done: (How) -> ()): (How) -> ()
 	Motion.pop(bigIcon, { peak = 1.25, rotate = 8, delay = 0.18 })
 	Motion.pop(hIcon, { peak = 1.2, delay = 0.1 })
 	if primary then
-		Motion.breathe((primary :: any).holder, { peak = 1.04, period = 1.2 })
+		Motion.breathe(primary :: GuiObject, { peak = 1.04, period = 1.2 })
 	end
 	if spec.confetti then
 		task.delay(0.2, function()
@@ -266,6 +230,7 @@ local function build(spec: Spec, done: (How) -> ()): (How) -> ()
 		end)
 	end
 	local _ = title
+	local _r = ramp
 	if spec.autoClose then
 		task.delay(spec.autoClose, function()
 			close("timeout")

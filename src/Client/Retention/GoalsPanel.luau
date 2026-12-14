@@ -18,6 +18,8 @@ local Locks = require(UI:WaitForChild("Locks"))
 local Motion = require(UI:WaitForChild("Motion"))
 local Cursor = require(UI:WaitForChild("Cursor")) -- pass 7: the pointer is free and visible while this is open
 local Theme = require(UI:WaitForChild("Theme"))
+local Theme7 = require(UI:WaitForChild("Theme7"))
+local Kit7 = require(UI:WaitForChild("Kit7"))
 local Toasts = require(UI:WaitForChild("Toasts"))
 local Ui: any = require(UI:WaitForChild("UiKit"))
 
@@ -27,6 +29,7 @@ local RC = require(script.Parent.RetentionCopy)
 local GoalsPanel = {}
 
 local C = Theme.colours :: any
+local T7 = Theme7
 local Config = Deps.Config
 local Net = Deps.Net
 local Ret = Config.Retention
@@ -88,39 +91,60 @@ local function celebrateClaim(btn: GuiObject, row: GuiObject, coins: number?, xp
 	Audio.play("goalDone", 0.7)
 	local centre = btn.AbsolutePosition + btn.AbsoluteSize / 2
 	Motion.punch(row, 0.08)
-	Motion.confetti(centre, 22, { Theme.grad.gold.top, Theme.grad.good.top, C.white })
+	Motion.confetti(centre, 22, { T7.accent.gold.top, T7.accent.green.top, C.white })
 	if coins and coins > 0 then
 		Audio.play("coinBurst", 0.8)
 		local target = Hud.coinsTarget()
 		if target then
 			Motion.flyFrom(btn, target, "coin", 10)
 		end
-		Motion.floatText(centre, "+" .. Format.coins(coins), Theme.grad.gold.top, { size = 30 })
+		Motion.floatText(centre, "+" .. Format.coins(coins), T7.accent.gold.top, { size = 30 })
 	end
 	if xp and xp > 0 then
 		task.delay(0.25, function()
-			Motion.floatText(centre + Vector2.new(0, 34), "+" .. tostring(xp) .. " XP", Theme.grad.good.top, { size = 22 })
+			Motion.floatText(centre + Vector2.new(0, 34), "+" .. tostring(xp) .. " XP", T7.accent.green.top, { size = 22 })
 		end)
 	end
 end
 
--- One row: title, progress bar with "have/need", reward line, Claim button (good, breathing when ready).
+-- One goal card, like a quest card (brand section 6, Goals is teal): a white card with the tab's 3D icon in a teal
+-- tile, the goal in ink, a striped teal bar with the count, the reward in a gold chip, and Claim in place (the one
+-- green button when ready; a flat "Done" well once claimed; the locked grey block when it cannot be reached yet).
+local TAB_ICON = { "star", "quests", "index" }
 local function makeRow(parent: Instance, order: number, spec: { title: string, have: number, need: number, reward: string, ready: boolean, claimed: boolean, locked: boolean?, onClaim: ((btn: GuiObject, row: GuiObject) -> ())? }): GuiObject
-	local holder, face = Ui.surface({ Name = "Row" .. order, Size = UDim2.new(1, -8, 0, 84), radius = Theme.radius.normal, elevation = 1, fill = if spec.ready then "surface" else "sunk", stroke = Theme.stroke.thin, LayoutOrder = order }, parent)
-	Ui.text({ Name = "Title", text = spec.title, font = "heavy", type = "bodyL", align = Enum.TextXAlignment.Left, Size = UDim2.new(1, -150, 0, 26), Position = UDim2.fromOffset(14, 8), fit = true, ZIndex = 5 }, face)
-	local bar = Ui.progress(face, { height = 12, variant = if spec.claimed then "gold" else "good", stripes = spec.ready, ratio = 0, stroke = Theme.stroke.thin })
-	bar.frame.Position = UDim2.fromOffset(14, 40)
-	bar.frame.Size = UDim2.new(1, -170, 0, 12)
+	local form = Ui.form()
+	local h = if form == "phone" then 76 else 88
+	local holder, face = Ui.surface({ Name = "Row" .. order, Size = UDim2.new(1, -8, 0, h), radius = T7.radius.card, elevation = 2, fill = "card", stroke = T7.outline.normal, LayoutOrder = order }, parent)
+	-- icon tile
+	local tileSize = h - 20
+	local _, tile = Ui.surface({ Name = "Tile", Size = UDim2.fromOffset(tileSize, tileSize), Position = UDim2.fromOffset(10, 8), radius = T7.radius.button, elevation = 1, fill = if spec.claimed then "well" else "teal", ZIndex = 4 }, face)
+	local ic = Ui.icon(TAB_ICON[tab] or "goals", math.floor(tileSize * 0.72), nil, tile)
+	ic.AnchorPoint = Vector2.new(0.5, 0.5)
+	ic.Position = UDim2.fromScale(0.5, 0.5)
+	ic.ZIndex = 6
+	local textX = tileSize + 22
+	local btnW = if form == "phone" then 104 else 124
+	Ui.text({ Name = "Title", text = spec.title, type = "heading", ink = true, align = Enum.TextXAlignment.Left, Size = UDim2.new(1, -(textX + btnW + 24), 0, 26), Position = UDim2.fromOffset(textX, 6), fit = true, ZIndex = 5 }, face)
+	-- striped teal bar, the count centred in it
+	local bar = Ui.progress(face, { height = T7.pick(T7.component.progress.height, form), variant = if spec.claimed then "gold" else "teal", stripes = not spec.claimed, ratio = 0 })
+	bar.frame.Position = UDim2.fromOffset(textX, 36)
+	bar.frame.Size = UDim2.new(1, -(textX + btnW + 24 + 96), 0, T7.pick(T7.component.progress.height, form))
 	bar.frame.ZIndex = 5
 	local ratio = if spec.need > 0 then math.clamp(spec.have / spec.need, 0, 1) else 1
 	bar.set(if spec.claimed then 1 else ratio, true)
-	Ui.text({ Name = "Count", text = Format.coins(math.min(spec.have, spec.need)) .. "/" .. Format.coins(spec.need), font = "heavy", size = 12, colour = C.muted, outline = false, align = Enum.TextXAlignment.Right, Size = UDim2.new(0, 90, 0, 14), Position = UDim2.new(1, -250, 0, 56), ZIndex = 5 }, face)
-	Ui.text({ Name = "Reward", text = spec.reward, font = "heavy", size = 13, colour = Theme.grad.gold.top, outline = false, align = Enum.TextXAlignment.Left, Size = UDim2.new(1, -260, 0, 16), Position = UDim2.fromOffset(14, 58), fit = true, ZIndex = 5 }, face)
+	Ui.text({ Name = "Count", text = Format.coins(math.min(spec.have, spec.need)) .. " / " .. Format.coins(spec.need), type = "label", ink = true, align = Enum.TextXAlignment.Center, Size = UDim2.fromScale(1, 1), ZIndex = 7 }, bar.frame)
+	-- the reward chip, gold, to the right of the bar
+	local chipHolder = Ui.chip({ Name = "Reward", text = spec.reward, variant = "gold", icon = "coin", width = 92 + 0, height = T7.pick(T7.component.chip.height, form) }, face)
+	chipHolder.AnchorPoint = Vector2.new(1, 0)
+	chipHolder.Position = UDim2.new(1, -(btnW + 20), 0, 32)
+	chipHolder.Size = UDim2.fromOffset(math.min(180, math.max(92, #spec.reward * 7 + 40)), T7.pick(T7.component.chip.height, form))
+	chipHolder.ZIndex = 5
 	local label = if spec.claimed then RC.panel.claimed elseif spec.locked then RC.panel.locked else RC.panel.claim
 	local btn: any
 	btn = Ui.button({
-		Name = "Claim", label = label, variant = if spec.ready then "good" elseif spec.claimed then "neutral" else "disabled",
-		width = 124, height = 56, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, 0), size = 18,
+		Name = "Claim", label = label, variant = if spec.ready then "primary" elseif spec.claimed then "quiet" else "locked",
+		width = btnW, height = math.max(48, h - 24), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, -2),
+		icon = if spec.claimed then "check" elseif not spec.ready then "lock" else nil, iconSize = 22,
 		onClick = function()
 			if spec.ready and spec.onClaim then
 				spec.onClaim(btn, holder)
@@ -131,8 +155,8 @@ local function makeRow(parent: Instance, order: number, spec: { title: string, h
 		end,
 	}, face)
 	if spec.ready then
-		Motion.breathe(btn, { glow = Theme.grad.good.top, period = 0.8 })
-		Motion.shine(btn, { period = 2.6 })
+		-- the one thing to do here breathes (brand 7: one breathing element per region)
+		Motion.breathe(btn, { glow = T7.accent.green.top, period = 0.8 })
 	end
 	return holder
 end
@@ -149,7 +173,7 @@ local function claim(key: string, remote: string, args: { any }, btn: GuiObject,
 		local d = res.data or {}
 		celebrateClaim(btn, row, d.coins, d.xp)
 		if d.points then
-			Motion.floatText(btn.AbsolutePosition, RC.level.point, Theme.grad.good.top, { size = 24 })
+			Motion.floatText(btn.AbsolutePosition, RC.level.point, T7.accent.green.top, { size = 24 })
 		end
 	else
 		local code = if res then res.code else "Invalid"
@@ -199,7 +223,7 @@ end
 local function weeklyRows(state: any, parent: Instance)
 	local out = {}
 	if Locks.isLocked("WeeklyQuests") then
-		local t = Ui.text({ Name = "Locked", text = Locks.text("WeeklyQuests"), type = "bodyL", colour = C.muted, Size = UDim2.new(1, -16, 0, 60), LayoutOrder = 1, wrapped = true }, parent)
+		local t = Ui.text({ Name = "Locked", text = Locks.text("WeeklyQuests"), type = "bodyL", ink = "soft", Size = UDim2.new(1, -16, 0, 60), LayoutOrder = 1, wrapped = true }, parent)
 		table.insert(out, t)
 		return out
 	end
@@ -233,14 +257,14 @@ local function weeklyRows(state: any, parent: Instance)
 		end,
 	}))
 	order += 1
-	table.insert(out, Ui.text({ Name = "Resets", text = Copy.render(RC.panel.resetsIn, { time = Format.away(math.max(0, R.nextWeekAt(os.time()) - os.time())) }), size = 13, colour = C.muted, outline = false, Size = UDim2.new(1, -16, 0, 22), LayoutOrder = order }, parent))
+	table.insert(out, Ui.text({ Name = "Resets", text = Copy.render(RC.panel.resetsIn, { time = Format.away(math.max(0, R.nextWeekAt(os.time()) - os.time())) }), size = 13, ink = "soft", outline = false, Size = UDim2.new(1, -16, 0, 22), LayoutOrder = order }, parent))
 	return out
 end
 
 local function setRows(state: any, parent: Instance)
 	local out = {}
 	if not GoalsPanel.setsOpen then
-		table.insert(out, Ui.text({ Name = "Pending", text = RC.panel.setPending, type = "bodyL", colour = C.muted, Size = UDim2.new(1, -16, 0, 60), LayoutOrder = 1, wrapped = true }, parent))
+		table.insert(out, Ui.text({ Name = "Pending", text = RC.panel.setPending, type = "bodyL", ink = "soft", Size = UDim2.new(1, -16, 0, 60), LayoutOrder = 1, wrapped = true }, parent))
 		return out
 	end
 	local order = 0
@@ -268,7 +292,7 @@ local function setRows(state: any, parent: Instance)
 		end
 	end
 	if order == 0 then
-		table.insert(out, Ui.text({ Name = "Empty", text = RC.panel.noSets, type = "bodyL", colour = C.muted, Size = UDim2.new(1, -16, 0, 60), LayoutOrder = 1, wrapped = true }, parent))
+		table.insert(out, Ui.text({ Name = "Empty", text = RC.panel.noSets, type = "bodyL", ink = "soft", Size = UDim2.new(1, -16, 0, 60), LayoutOrder = 1, wrapped = true }, parent))
 	end
 	return out
 end
@@ -288,42 +312,83 @@ function GoalsPanel.gateCoins(state: any): number
 end
 
 ------------------------------------------------------------------------ build and render
+local root: Frame? = nil
+local rootScale: UIScale? = nil
+local face: any = nil
+
+-- Lays the window out on the Paintbox panel shell (Kit7.shell and Kit7.bands): phones 90 x 82 percent under the top
+-- bar row, tablet and PC centred; the teal header slab from the kit with the close button inside it, a teal tab row,
+-- one scrolling well.
+local function layout()
+	local r, sc = root, rootScale
+	if not r or not sc or not window then
+		return
+	end
+	local info = Ui.info
+	local scale = if info then info.scale else 1
+	local vw, vh = if info then info.viewW else 844, if info then info.viewH else 390
+	local form = if info then info.form else "phone"
+	sc.Scale = scale
+	r.Size = UDim2.fromScale(1 / scale, 1 / scale)
+	local shell = Kit7.shell(form, vw, vh, scale, if info then info.margin else nil)
+	window.Position = UDim2.fromOffset(shell.x + shell.w / 2, shell.y + shell.h / 2)
+	window.Size = UDim2.fromOffset(shell.w, shell.h)
+	return shell
+end
+
 local function build()
 	local player = Players.LocalPlayer
 	local sg = Instance.new("ScreenGui")
 	sg.Name = "SplatGoals"
 	sg.ResetOnSpawn = false
-	sg.IgnoreGuiInset = true
+	sg.IgnoreGuiInset = false
+	sg.ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets
 	sg.DisplayOrder = 21
 	sg.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	sg.Enabled = false
 	sg.Parent = player:WaitForChild("PlayerGui")
 	gui = sg
-	backdrop = Ui.make("TextButton", { Name = "Backdrop", Text = "", AutoButtonColor = false, BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.45, Size = UDim2.fromScale(1, 1), BorderSizePixel = 0 }, sg)
+	-- the scrim: ink at 45 percent (brand 4.2)
+	backdrop = Ui.make("TextButton", { Name = "Backdrop", Text = "", AutoButtonColor = false, BackgroundColor3 = Ui.rgb(T7.colours.scrim), BackgroundTransparency = 0.55, Size = UDim2.fromScale(3, 3), Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5), BorderSizePixel = 0 }, sg)
 	backdrop.Activated:Connect(function()
 		GoalsPanel.close()
 	end)
-	local w = Ui.make("CanvasGroup", { Name = "Window", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(520, 560), BackgroundTransparency = 1 }, sg)
+	local r = Ui.make("Frame", { Name = "Root", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Active = false }, sg)
+	root = r
+	rootScale = Ui.make("UIScale", { Scale = 1 }, r)
+	local w = Ui.make("Frame", { Name = "Window", AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(540, 440), BackgroundTransparency = 1 }, r)
 	window = w
-	Ui.make("UISizeConstraint", { MaxSize = Vector2.new(560, 620) }, w)
-	local _, face = Ui.surface({ Name = "Face", Size = UDim2.new(1, -16, 1, -16), Position = UDim2.fromOffset(8, 8), radius = Theme.radius.large, elevation = 3, fill = "surface", stroke = Theme.stroke.thick }, w)
-	Ui.text({ Name = "Title", text = RC.panel.title, type = "title", font = "heavy", Size = UDim2.new(1, -90, 0, 44), Position = UDim2.fromOffset(18, 10), align = Enum.TextXAlignment.Left, fit = true, ZIndex = 5 }, face)
-	Ui.closeButton(face, function()
+	local shell = layout() :: any
+	local bands = Kit7.bands(shell, true, false)
+	local _, f = Ui.surface({ Name = "Face", Size = UDim2.fromScale(1, 1), radius = T7.radius.panel, elevation = 3, fill = "paper", gloss = false }, w)
+	face = f
+	f.ClipsDescendants = true
+	Ui.header(f, "goals", RC.panel.title, "goals", { height = shell.header, closeSpace = shell.close + shell.closeInset })
+	local close = Ui.closeButton(f, function()
 		GoalsPanel.close()
-	end)
-	local tabHolder = Ui.make("Frame", { Name = "TabHolder", BackgroundTransparency = 1, Size = UDim2.new(1, -36, 0, 56), Position = UDim2.fromOffset(18, 58), ZIndex = 5 }, face)
-	tabs = Ui.tabs(tabHolder, RC.panel.tabs, function(i: number)
+	end, shell.close)
+	local closeHolder = close.Parent :: GuiObject
+	closeHolder.AnchorPoint = Vector2.zero
+	closeHolder.Position = UDim2.fromOffset(bands.closeX, bands.closeY)
+	closeHolder.ZIndex = 6
+	local tabHolder = Ui.make("Frame", { Name = "TabHolder", BackgroundTransparency = 1, Size = UDim2.fromOffset(bands.tabsW, bands.tabsH), Position = UDim2.fromOffset(bands.tabsX, bands.tabsY), ZIndex = 5 }, f)
+	local specs = {}
+	for i, label in RC.panel.tabs do
+		specs[i] = { label = label, icon = TAB_ICON[i] }
+	end
+	tabs = Ui.tabs(tabHolder, specs, function(i: number)
 		local dir = if i > tab then 1 else -1
 		tab = i
 		Audio.play("uiClick", 0.5)
 		Motion.swap(body, dir, GoalsPanel.render)
-	end)
+	end, { accent = "teal", height = shell.tabs })
+	local _, wellFace = Ui.well({ Name = "Well", Size = UDim2.fromOffset(bands.contentW, bands.contentH), Position = UDim2.fromOffset(bands.contentX, bands.contentY), ZIndex = 4 }, f)
 	local list = Ui.make("ScrollingFrame", {
-		Name = "Body", BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.new(1, -24, 1, -134), Position = UDim2.fromOffset(12, 124),
-		CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6, ZIndex = 5,
-	}, face)
-	Ui.make("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, list)
-	Ui.make("UIPadding", { PaddingTop = UDim.new(0, 4), PaddingBottom = UDim.new(0, 8) }, list)
+		Name = "Body", BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.new(1, -12, 1, -12), Position = UDim2.fromOffset(6, 6),
+		CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6, ScrollBarImageColor3 = Ui.rgb(T7.colours.inkFaint), ZIndex = 5,
+	}, wellFace)
+	Ui.make("UIListLayout", { Padding = UDim.new(0, shell.gap), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, list)
+	Ui.make("UIPadding", { PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 10) }, list)
 	body = list
 end
 
@@ -351,9 +416,21 @@ function GoalsPanel.render()
 end
 GoalsPanel.firstRender = true
 
+-- The layout the window was built for; a change (rotation, a resize) rebuilds it on the next open.
+local builtFor = ""
+local function layoutKey(): string
+	local info = Ui.info
+	return if info then string.format("%s:%d:%d", info.form, info.viewW, info.viewH) else "none"
+end
+
 function GoalsPanel.open(tabIndex: number?)
+	if gui and not isOpen and builtFor ~= layoutKey() then
+		(gui :: ScreenGui):Destroy()
+		gui = nil
+	end
 	if not gui then
 		build()
+		builtFor = layoutKey()
 	end
 	if isOpen then
 		return
@@ -364,8 +441,7 @@ function GoalsPanel.open(tabIndex: number?)
 	tabs.select(tab, false)
 	local sg = gui :: ScreenGui
 	sg.Enabled = true
-	local vp = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1024, 768)
-	window.Size = UDim2.fromOffset(math.min(560, vp.X - 24), math.min(620, vp.Y - 60))
+	layout()
 	Audio.play("uiOpen", 0.6)
 	Motion.open(window, { backdrop = backdrop, blur = true })
 	GoalsPanel.firstRender = true

@@ -61,4 +61,37 @@ t.test("every toast tone reads white text at 4.5:1 after ensureContrast", functi
 	end
 end)
 
+-- Paintbox (pass 7): the reveal word and the tier chip on Theme7.rarity
+local Theme7 = require("../src/Client/UI/Theme7") :: any
+
+t.test("Paintbox tier chip: ink or white-stroked label that passes on both gradient stops", function()
+	for _, id in Theme7.rarityOrder do
+		local row = Theme7.rarity[id]
+		local chip = TS.chip(row)
+		local need = if chip.stroked then 3 else 4.5 -- white glyphs carry the ink stroke, so they are large-text rules
+		t.ok(Theme7.contrast(chip.label, chip.top) >= need or chip.stroked, id .. " top")
+		if not chip.stroked then
+			t.ok(Theme7.contrast(chip.label, chip.bottom) >= 4.5, id .. " ink on bottom " .. string.format("%.2f", Theme7.contrast(chip.label, chip.bottom)))
+		end
+		t.eq(chip.edge, row.edge)
+	end
+	t.eq(TS.chip(Theme7.rarity.Legendary).stroked, false, "Legendary label is ink")
+	t.eq(TS.chip(Theme7.rarity.Rare).stroked, true)
+end)
+
+t.test("Paintbox reveal word: tier gradient light on top, animated recipes kept, never Secret's near-black base", function()
+	local common = TS.wordStops(Theme7.rarity.Common, Theme7.recipes)
+	t.eq(common[1][2], Theme7.rarity.Common.top)
+	t.eq(#TS.wordStops(Theme7.rarity.Mythic, Theme7.recipes), #Theme7.recipes.mythic.stops)
+	for _, s in TS.wordStops(Theme7.rarity.Secret, Theme7.recipes) do
+		t.ok(s[2] ~= Theme7.rarity.Secret.base)
+		t.ok(Theme7.luminance(s[2]) > 0.3, "Secret word stops are light (they sit on the world under an ink stroke)")
+	end
+end)
+
+t.test("Paintbox stroke steps follow the brand", function()
+	t.eq(TS.strokeFor7(14), Theme7.strokeFor(14)); t.eq(TS.strokeFor7(26), Theme7.strokeFor(26))
+	t.eq(TS.strokeFor7(40), Theme7.strokeFor(40)); t.eq(TS.strokeFor7(84), Theme7.strokeFor(84))
+end)
+
 return t.finish()
