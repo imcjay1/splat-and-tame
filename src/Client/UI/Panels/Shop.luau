@@ -8,12 +8,12 @@
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 
-local Assets = require(script.Parent.Parent.Assets)
 local Blocks7 = require(script.Parent.Parent.Blocks7)
 local ClientEvents = require(script.Parent.Parent.ClientEvents)
 local Copy = require(script.Parent.Parent.Copy)
 local Format = require(script.Parent.Parent.Format)
 local PodBuy = require(script.Parent.Parent.PodBuy)
+local ShopShelf = require(script.Parent.Parent.ShopShelf)
 local ShopModel = require(script.Parent.Parent.ShopModel)
 local Theme7 = require(script.Parent.Parent.Theme7)
 local Kit = require(script.Parent.Kit)
@@ -29,7 +29,6 @@ local justBought: { [string]: boolean } = {} -- pass ids bought this session, st
 local hooked = false
 local currentApi: any = nil
 local coinLabel: TextLabel? = nil
-local scrollX: { [string]: number } = {} -- carousel position per tab, kept across re-renders while the panel is open
 
 local function prompt(row: ShopModel.Row, api: any)
 	if row.robloxId <= 0 then
@@ -76,107 +75,6 @@ local function hook()
 	end)
 end
 
------------------------------------------------------------------------- one card
-local function priceControl(face: GuiObject, api: any, row: ShopModel.Row, l: ShopModel.Layout, pod: any?)
-	local form = api.form
-	local size = UDim2.new(1, -l.btnInset * 2, 0, l.btnH)
-	local pos = UDim2.fromOffset(l.btnInset, l.btnY)
-	if row.state == "owned" then
-		local w = Blocks7.owned(face, S.owned, { Size = size, Position = pos, ZIndex = 8, form = form })
-		if justBought[row.id] then
-			justBought[row.id] = nil
-			-- the Owned well lands from 2x with a slam, then a punch
-			local sc = Instance.new("UIScale")
-			sc.Scale = 2
-			sc.Parent = w
-			Motion.tween(sc, 0.18, "backIn", { Scale = 1 }).finished:Once(function()
-				Motion.punch(w, 0.12)
-			end)
-		end
-		return
-	end
-	if row.state == "soon" then
-		Blocks7.button(face, { variant = "locked", text = S.soon, form = form, token = "label", Size = size, Position = pos, ZIndex = 8, audio = api.audio })
-		return
-	end
-	if row.currency == "Robux" then
-		Blocks7.button(face, { variant = "premium", text = ShopModel.priceText(row), robux = true, token = "hero", form = form,
-			Size = size, Position = pos, ZIndex = 8, audio = api.audio, onClick = function()
-				prompt(row, api)
-			end })
-		return
-	end
-	-- coin-priced pods: green with the coin; sold out or locked say so; short of coins shakes and says so
-	if row.state == "soldOut" or row.state == "locked" then
-		Blocks7.button(face, { variant = "locked", text = if row.state == "soldOut" then S.soldOut else S.locked, form = form, token = "label",
-			Size = size, Position = pos, ZIndex = 8, audio = api.audio })
-		return
-	end
-	local poor = row.state == "poor"
-	Blocks7.button(face, { variant = if poor then "locked" else "coin", coin = true, text = ShopModel.priceText(row, Format.coins), form = form,
-		Size = size, Position = pos, ZIndex = 8, audio = api.audio,
-		onClick = function()
-			if pod then
-				PodBuy.buy(api, pod)
-			end
-		end,
-		onRefused = function()
-			api.toasts.showCode("NotEnoughCoins")
-		end })
-end
-
-local function card(strip: Instance, api: any, row: ShopModel.Row, l: ShopModel.Layout, x: number, order: number, pod: any?): GuiObject
-	local form = api.form
-	local holder, face = Blocks7.block(strip, {
-		radius = T.component.shopCard.radius, outline = T.component.shopCard.outline, edge = T.component.shopCard.edge,
-		Size = UDim2.fromOffset(l.cardW, l.cardH), Position = UDim2.fromOffset(x, l.topRoom), ZIndex = 3, Name = "Card_" .. row.id,
-		LayoutOrder = order, bevel = false,
-	})
-	-- the art tile, square-footed: a strip of the tile's bottom colour hides its lower rounded corners
-	local ramp = T.ramp(row.tile)
-	Blocks7.artTile(face, row.tile, { Size = UDim2.new(1, 0, 0, l.artH), ZIndex = 3 })
-	local foot = Instance.new("Frame")
-	foot.Name = "TileFoot"
-	foot.BackgroundColor3 = Blocks7.rgb(ramp.bottom)
-	foot.BorderSizePixel = 0
-	foot.Position = UDim2.fromOffset(0, l.artH - T.radius.card)
-	foot.Size = UDim2.new(1, 0, 0, T.radius.card)
-	foot.ZIndex = 3
-	foot.Parent = face
-	local line = Instance.new("Frame")
-	line.Name = "TileLine"
-	line.BackgroundColor3 = Blocks7.rgb(T.colours.ink)
-	line.BorderSizePixel = 0
-	line.Position = UDim2.fromOffset(0, l.artH)
-	line.Size = UDim2.new(1, 0, 0, T.outline.normal)
-	line.ZIndex = 4
-	line.Parent = face
-	-- the art itself rides on the holder (not the clipped face) so it can break out of the card's top
-	local art = Blocks7.art(holder, row.art, l.artSize, { Position = UDim2.new(0.5, 0, 0, l.artH - 4), ZIndex = 6 })
-	if not Motion.isReduced() and Motion.effects().loops then
-		-- a slow bob, so the shelf feels alive without pulling the eye
-		Motion.loop(art, 1.6 + (order % 3) * 0.2, "sine", { Position = UDim2.new(0.5, 0, 0, l.artH - 8) }, true)
-	end
-	Blocks7.text(face, { text = row.name, token = "heading", form = form, Size = UDim2.new(1, -16, 0, l.nameH), Position = UDim2.fromOffset(8, l.nameY), ZIndex = 5, fit = true })
-	if l.blurbH > 0 and row.blurb ~= "" then
-		Blocks7.text(face, { text = row.blurb, token = "body", form = form, colour = T.colours.inkSoft, wrap = l.blurbLines > 1, fit = true,
-			yAlign = Enum.TextYAlignment.Top, Size = UDim2.new(1, -16, 0, l.blurbH), Position = UDim2.fromOffset(8, l.blurbY), ZIndex = 5 })
-	end
-	priceControl(face, api, row, l, pod)
-	if row.ribbon then
-		local best = row.ribbon == "best"
-		local text = if row.kind == "Egg" then S.bestForYou elseif best then S.bestValue else S.mostPopular
-		local tag = Blocks7.tag(holder, text, if best then "green" else "red", { Position = UDim2.new(1, 6, 0, 10), AnchorPoint = Vector2.new(1, 0), ZIndex = 20, form = form })
-		if api.firstRender then
-			Motion.pop(tag, { delay = 0.3 + order * 0.04 })
-		end
-	end
-	if row.robloxId > 0 then
-		cards[row.robloxId] = { holder = holder, id = row.id }
-	end
-	return holder
-end
-
 ------------------------------------------------------------------------ the tab
 local function rowsFor(api: any, tab: string): ({ ShopModel.Row }, { [number]: any })
 	local phone = api.form == "phone"
@@ -189,7 +87,7 @@ local function rowsFor(api: any, tab: string): ({ ShopModel.Row }, { [number]: a
 		end
 		return ShopModel.capRibbons(rows), pods
 	end
-	local rows = ShopModel.products(api.config.Products, api.state().passes, ShopModel.TAB_KIND[tab], S.blurbs, S.short, phone, Assets.has)
+	local rows = ShopModel.products(api.config.Products, api.state().passes, ShopModel.TAB_KIND[tab], S.blurbs, S.short, phone, Blocks7.hasIcon)
 	return ShopModel.capRibbons(rows), pods
 end
 
@@ -289,59 +187,18 @@ return {
 		end
 		table.insert(items, cap)
 
-		local well = Blocks7.well(content, { Size = UDim2.new(1, 0, 0, wellH), LayoutOrder = 2, ZIndex = 2, Name = "Shelf" })
+		local well = ShopShelf.render(content, api, rows, {
+			pods = pods, key = tab, wellH = wellH, order = 2, cards = cards, justBought = justBought,
+			prompt = function(row: ShopModel.Row)
+				prompt(row, api)
+			end,
+		})
 		table.insert(items, well)
 		if #rows == 0 then
 			Blocks7.text(well, { text = if tab == "Eggs" then S.eggsEmpty else S.soon, token = "bodyL", form = form, colour = T.colours.inkSoft, wrap = true,
 				Size = UDim2.new(1, -32, 1, 0), Position = UDim2.fromOffset(16, 0), ZIndex = 3 })
-			Kit.enter(items, api)
-			return
-		end
-		local btnH = math.max(T.pick(T.component.shopCard.priceHeight, form), T.touchSize(nil))
-		local wellW = api.contentW
-		local l = ShopModel.layout(form, wellW, wellH, #rows, btnH)
-		local strip: GuiObject
-		if l.mode == "carousel" then
-			local sf = Instance.new("ScrollingFrame")
-			sf.Name = "Carousel"
-			sf.BackgroundTransparency = 1
-			sf.BorderSizePixel = 0
-			sf.Size = UDim2.fromScale(1, 1)
-			sf.ScrollingDirection = Enum.ScrollingDirection.X
-			sf.CanvasSize = UDim2.fromOffset(l.canvasW, 0)
-			sf.ScrollBarThickness = 8
-			sf.ScrollBarImageColor3 = Blocks7.rgb(T.colours.inkSoft)
-			sf.ScrollBarImageTransparency = 0.2
-			sf.HorizontalScrollBarInset = Enum.ScrollBarInset.ScrollBar
-			sf.ElasticBehavior = Enum.ElasticBehavior.Always
-			sf.ZIndex = 3
-			sf.Parent = well
-			if api.firstRender then
-				scrollX[tab] = 0
-			else
-				sf.CanvasPosition = Vector2.new(scrollX[tab] or 0, 0)
-			end
-			sf:GetPropertyChangedSignal("CanvasPosition"):Connect(function()
-				scrollX[tab] = sf.CanvasPosition.X
-			end)
-			strip = sf
-		else
-			local f = Instance.new("Frame")
-			f.Name = "Row"
-			f.BackgroundTransparency = 1
-			f.Size = UDim2.fromScale(1, 1)
-			f.ZIndex = 3
-			f.Parent = well
-			strip = f
-		end
-		local cardsList: { GuiObject } = {}
-		for i, row in rows do
-			table.insert(cardsList, card(strip, api, row, l, ShopModel.cardX(l, i, #rows), i, pods[i]))
 		end
 		Kit.enter(items, api)
-		if api.firstRender and #cardsList > 0 then
-			Motion.entrance(cardsList, { step = 0.05 })
-		end
 	end,
 	-- Called by a shell that offers a header slot (brief 1's Ui.header `right`): the coins in a dark plate.
 	headerRight = function(holder: Instance, api: any)

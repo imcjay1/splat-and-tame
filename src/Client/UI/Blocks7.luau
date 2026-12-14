@@ -7,12 +7,17 @@
 -- The block (brand book 4.1): a holder in the ramp's edge colour with the ink outline, and a face inside it, shorter
 -- by the edge, with the ramp gradient and a white bevel along its top. Pressing moves the face down into the edge.
 
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
 local Assets = require(script.Parent.Assets)
 local Motion = require(script.Parent.Motion)
 local Theme7 = require(script.Parent.Theme7)
 local Ui: any = require(script.Parent.UiKit)
 
+local Icons7: any = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Ui"):WaitForChild("Icons7"))
+
 local Blocks7 = {}
+Blocks7.Icons7 = Icons7
 
 local T = Theme7
 local INK = T.colours.ink
@@ -46,6 +51,31 @@ local function gradient(parent: Instance, top: number, bottom: number, rotation:
 	g.Rotation = rotation or 90
 	g.Parent = parent
 	return g
+end
+
+------------------------------------------------------------------------ icons
+-- True when a ui7 icon key (or an old Assets key) has an uploaded image.
+function Blocks7.hasIcon(key: string): boolean
+	return Icons7.get(key) ~= "" or Assets.has(key)
+end
+
+-- A 3D voxel icon by ui7 key (Icons7, full colour, never tinted); falls back to Ui.icon (old art or a shape).
+function Blocks7.icon(key: string, size: number, parent: Instance?): GuiObject
+	local id = Icons7.get(key)
+	if id ~= "" then
+		local img = Instance.new("ImageLabel")
+		img.Name = "Icon"
+		img.BackgroundTransparency = 1
+		img.BorderSizePixel = 0
+		img.Image = id
+		img.ScaleType = Enum.ScaleType.Fit
+		img.Size = UDim2.fromOffset(size, size)
+		img.Active = false
+		img:SetAttribute("FullColour", true)
+		img.Parent = parent
+		return img
+	end
+	return Ui.icon(key, size, nil, parent)
 end
 
 ------------------------------------------------------------------------ text
@@ -212,7 +242,7 @@ end
 -- The face drops into the edge on press and springs back (brand book 4.1): Motion.press sinks the face it is given,
 -- so handing it the face (not the holder) makes the edge show above it, like a key going down.
 function Blocks7.pressable(hit: GuiButton, face: GuiObject)
-	Motion.press(hit, { face = face, sound = false })
+	Motion.press(hit, { face = face, sound = "" })
 end
 
 ------------------------------------------------------------------------ buttons
@@ -272,7 +302,7 @@ function Blocks7.button(parent: Instance, p: ButtonProps): (Frame, TextButton)
 		g.LayoutOrder = 1
 	elseif p.coin or p.icon or locked then
 		local key = if p.coin then "coin" elseif locked then "lock" else p.icon :: string
-		local ic = Ui.icon(key, math.floor(size * 1.15), nil, row)
+		local ic = Blocks7.icon(key, math.floor(size * 1.15), row)
 		ic.LayoutOrder = 1
 		ic.ZIndex = z
 	end
@@ -320,7 +350,7 @@ function Blocks7.owned(parent: Instance, text: string, p: { Size: UDim2, Positio
 	list.Parent = row
 	row.Parent = w
 	local size = T.type("button", p.form)
-	local tick = Ui.icon("check", math.floor(size * 1.2), T.accent.green.onLight, row)
+	local tick = Blocks7.icon("check", math.floor(size * 1.2), row)
 	tick.LayoutOrder = 1
 	tick.ZIndex = row.ZIndex
 	local l = Blocks7.text(row, { text = text, token = "button", form = p.form, colour = T.accent.green.onLight, ZIndex = row.ZIndex })
@@ -356,7 +386,7 @@ function Blocks7.chip(parent: Instance, p: { text: string, ramp: string?, icon: 
 	pad.PaddingRight = UDim.new(0, T.component.chip.padX)
 	pad.Parent = face
 	if p.icon then
-		local ic = Ui.icon(p.icon, math.floor(h * 0.75), nil, face)
+		local ic = Blocks7.icon(p.icon, math.floor(h * 0.75), face)
 		ic.LayoutOrder = 1
 		ic.ZIndex = z
 	end
@@ -402,7 +432,7 @@ function Blocks7.coinPlate(parent: Instance, text: string, p: { Size: UDim2, Pos
 	list.SortOrder = Enum.SortOrder.LayoutOrder
 	list.Parent = face
 	local h = p.Size.Y.Offset
-	local coin = Ui.icon("coin", math.floor(h * 0.78), nil, face)
+	local coin = Blocks7.icon("coin", math.floor(h * 0.78), face)
 	coin.LayoutOrder = 1
 	coin.ZIndex = z
 	local l = Blocks7.text(face, { text = text, token = "hero", size = math.floor(h * 0.62), colour = T.accent.gold.top, onColour = true, ZIndex = z, Name = "Count" })
@@ -427,12 +457,12 @@ function Blocks7.artTile(parent: Instance, rampKey: string, p: { Size: UDim2, Po
 	corner(g, p.radius or T.radius.card)
 	gradient(g, ramp.top, ramp.bottom)
 	if p.rays ~= false then
-		local burst = Assets.get("ui7_burst")
-		if burst and Assets.isReal(burst.id) then
+		local burstId = Icons7.get("tiles", "burst")
+		if burstId ~= "" then
 			local img = Instance.new("ImageLabel")
 			img.Name = "Burst"
 			img.BackgroundTransparency = 1
-			img.Image = burst.id
+			img.Image = burstId
 			img.ImageColor3 = Color3.new(1, 1, 1)
 			img.ImageTransparency = 0.55
 			img.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -464,7 +494,7 @@ end
 
 -- Product art (full colour, never tinted), sized `size` and anchored at its centre-bottom.
 function Blocks7.art(parent: Instance, key: string, size: number, p: { Position: UDim2, AnchorPoint: Vector2?, ZIndex: number? }): GuiObject
-	local img = Ui.icon(key, size, nil, parent)
+	local img = Blocks7.icon(key, size, parent)
 	img.AnchorPoint = p.AnchorPoint or Vector2.new(0.5, 1)
 	img.Position = p.Position
 	img.ZIndex = p.ZIndex or 6

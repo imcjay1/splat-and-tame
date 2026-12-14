@@ -1,0 +1,112 @@
+--!strict
+-- Paintbox shop (brief 4): rows, ribbons, art keys, the PC row and the phone carousel, against the real Products.
+local t = require("./lib/t")
+local fs = require("@lune/fs")
+local ShopModel = require("../src/Client/UI/ShopModel")
+local Products = require("../src/Shared/Config/Products") :: any
+local Theme7 = require("../src/Client/UI/Theme7") :: any
+local Icons7 = require("../src/Shared/Ui/Icons7") :: any
+
+local function hasIcons7(key: string): boolean
+	return Icons7.get(key) ~= ""
+end
+
+t.test("every product has a tile colour and ui7 art with an uploaded id", function()
+	for _, p in Products do
+		t.ok(ShopModel.TILE[p.id] ~= nil and Theme7.accent[ShopModel.TILE[p.id]] ~= nil, "tile " .. p.id)
+		t.ok(Icons7.get(ShopModel.ART[p.id] or "") ~= "", "art id " .. p.id)
+		t.eq(ShopModel.artKey(p.id, hasIcons7), ShopModel.ART[p.id])
+		t.eq(Icons7.get("product", p.id) ~= "", true, "Icons7 product map " .. p.id)
+	end
+	t.ok(Icons7.get("shop_egg") ~= "" and Icons7.get("tiles", "burst") ~= "", "egg art and burst tile")
+	for _, key in ShopModel.TAB_ICON do
+		t.ok(Icons7.get(key) ~= "", "tab icon " .. key)
+	end
+	-- before ids: the old uploaded art, then the ui7 key (a shape fallback)
+	t.eq(ShopModel.artKey("VIP", function(k)
+		return k == "shop_VIP"
+	end), "shop_VIP")
+	t.eq(ShopModel.artKey("VIP", function()
+		return false
+	end), "shop_vip")
+end)
+
+t.test("passes and boosts rows: owned, soon, ribbons, phone copy", function()
+	local rows = ShopModel.products(Products, { AutoTag = true }, "Pass", { DoubleCoins = "Long" }, { DoubleCoins = "Short" }, false, hasIcons7)
+	t.eq(#rows, 5)
+	local by = {}
+	for _, r in rows do
+		by[r.id] = r
+	end
+	t.eq(by.AutoTag.state, "owned"); t.eq(by.DoubleCoins.state, "buy"); t.eq(by.DoubleCoins.blurb, "Long")
+	t.eq(by.DoubleCoins.ribbon, "popular"); t.eq(by.VIP.ribbon, "best"); t.eq(by.BiggerPen.ribbon, nil)
+	t.eq(by.DoubleCoins.currency, "Robux"); t.eq(ShopModel.priceText(by.VIP), "399")
+	local phone = ShopModel.products(Products, nil, "Pass", { DoubleCoins = "Long" }, { DoubleCoins = "Short" }, true, hasIcons7)
+	t.eq(phone[1].blurb, "Short")
+	local boosts = ShopModel.products(Products, { LuckyLure = true }, "Product", nil, nil, false, hasIcons7)
+	t.eq(#boosts, 2)
+	t.eq(boosts[1].state, "buy", "products are never owned")
+	local unsold = ShopModel.products({ { id = "X", kind = "Pass", displayName = "X", priceRobux = 5, robloxId = 0 } }, nil, "Pass", nil, nil, false, hasIcons7)
+	t.eq(unsold[1].state, "soon")
+	-- passes order matches the mock: 2x Coins, Auto Tag, Bigger Pen, VIP, +2 Pet Slots
+	local ids = {}
+	for _, r in rows do
+		table.insert(ids, r.id)
+	end
+	t.eq(table.concat(ids, ","), "DoubleCoins,AutoTag,BiggerPen,VIP,PetSlots")
+end)
+
+t.test("eggs rows from pod rows; at most two ribbons a screen", function()
+	local pods = {
+		{ slot = 1, eggId = "MeadowPod", name = "Meadow Pod", islandName = "Puffmeadow", price = 500, stock = 3, soldOut = false, canAfford = true, locked = false, best = true, confirm = {} },
+		{ slot = 2, eggId = "CandyPod", name = "Candy Pod", islandName = "Sugar Shelf", price = 9000, stock = 0, soldOut = true, canAfford = false, locked = false, best = false, confirm = {} },
+		{ slot = 3, eggId = "X", name = "X", islandName = "Glassreach", price = 1e9, stock = 2, soldOut = false, canAfford = false, locked = true, best = false, confirm = {} },
+		{ slot = 4, eggId = "Y", name = "Y", islandName = "Puffmeadow", price = 1e9, stock = 2, soldOut = false, canAfford = false, locked = false, best = false, confirm = {}, valueText = "About 12/s" },
+	}
+	local rows = ShopModel.eggs(pods)
+	t.eq(rows[1].state, "buy"); t.eq(rows[1].currency, "Coins"); t.eq(rows[1].ribbon, "best"); t.eq(rows[1].slot, 1)
+	t.eq(rows[2].state, "soldOut"); t.eq(rows[3].state, "locked"); t.eq(rows[4].state, "poor"); t.eq(rows[4].blurb, "About 12/s")
+	t.eq(ShopModel.priceText(rows[1], function(n)
+		return "c" .. n
+	end), "c500")
+	local many = ShopModel.capRibbons({ { ribbon = "best" } :: any, { ribbon = "popular" } :: any, { ribbon = "best" } :: any })
+	t.eq(many[3].ribbon, nil)
+end)
+
+t.test("layout: one row of five on PC and tablet, a peeking carousel on phones", function()
+	-- PC panel 1344 x 774 design px: content about 1300 wide
+	local pc = ShopModel.layout("desktop", 1280, 500, 5, 52)
+	t.eq(pc.mode, "row")
+	t.ok(pc.cardW >= 200, "PC cards are big: " .. pc.cardW)
+	t.ok(ShopModel.cardX(pc, 1, 5) >= pc.pad and ShopModel.cardX(pc, 5, 5) + pc.cardW <= pc.viewW - pc.pad + 1, "five fit inside the well")
+	t.ok(pc.artH / pc.cardH > 0.4 and pc.artH / pc.cardH < 0.5, "art tile about 46 percent")
+	t.ok(pc.btnY + pc.btnH <= pc.cardH, "price button inside the card")
+	t.ok(pc.blurbY + pc.blurbH <= pc.btnY, "blurb above the button")
+	local tab = ShopModel.layout("tablet", 900, 420, 5, 48)
+	t.eq(tab.mode, "row")
+	-- phone panel 756 x 316: content about 720 x 230 for the well
+	local ph = ShopModel.layout("phone", 720, 230, 5, 44)
+	t.eq(ph.mode, "carousel")
+	t.ok(ph.cardW >= ShopModel.PHONE_CARD_W, "phone card at least 158")
+	t.ok(ph.canvasW > ph.viewW, "it scrolls")
+	local visible = (ph.viewW - ph.pad) / (ph.cardW + ph.gap)
+	t.ok(visible > 2 and visible < 3.5, "the next card peeks in: " .. visible)
+	t.ok(ph.artH / ph.cardH > 0.3 and ph.artH / ph.cardH < 0.42, "phone art tile about 36 percent")
+	t.ok(ph.btnH >= 44 and ph.btnY + ph.btnH <= ph.cardH)
+	t.eq(ph.blurbLines, 1, "one line on phones")
+	-- two boosts on a phone fit without scrolling
+	t.eq(ShopModel.layout("phone", 720, 230, 2, 44).mode, "row")
+end)
+
+t.test("shop panel keeps the purchase plumbing and uses Theme7 only", function()
+	local src = fs.readFile("src/Client/UI/Panels/Shop.luau")
+	t.ok(string.find(src, "PromptGamePassPurchase", 1, true) ~= nil and string.find(src, "PromptProductPurchase", 1, true) ~= nil)
+	t.ok(string.find(src, "PromptGamePassPurchaseFinished", 1, true) ~= nil)
+	t.ok(string.find(src, "robloxId <= 0", 1, true) ~= nil, "unsold items never prompt")
+	t.ok(string.find(src, "require(script.Parent.Parent.Theme)", 1, true) == nil, "no old Theme")
+	t.ok(string.find(src, "0x%x%x%x%x%x%x") == nil, "no hex literals")
+	local blocks = fs.readFile("src/Client/UI/Blocks7.luau")
+	t.ok(string.find(blocks, "0x%x%x%x%x%x%x") == nil, "Blocks7: no hex literals")
+end)
+
+return t.finish()
