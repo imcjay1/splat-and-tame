@@ -41,7 +41,7 @@ t.test("the deal is the hero and the decision is on the first screen", function(
 		local d = lay.deal
 		-- the multiplier is the largest text on the panel: bigger than the title token and every other line
 		t.ok(d.dealSize >= T.type("title", info.form), v.name .. ": the deal " .. d.dealSize .. " outranks the titles")
-		t.ok(d.dealSize >= 64 or info.form == "phone", v.name .. ": a big number on tablet and PC")
+		t.ok(d.dealSize >= T.type("hero", info.form) or info.form == "phone", v.name .. ": at least the hero size on tablet and PC")
 		-- one progress button: a large button, never a runaway bar (A4 width, A6)
 		local b = lay.button
 		t.ok(b.h >= RF.LARGE[info.form] and b.h >= info.minTouch, v.name .. ": a large button")

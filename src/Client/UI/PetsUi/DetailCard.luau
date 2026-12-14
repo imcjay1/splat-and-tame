@@ -52,7 +52,7 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 	local L: any = hooks.layout or PetsModel.detailLayout(rect.w, rect.h - T7.edge.card, touch, edge)
 	local holder, face = Ui.surface({
 		Name = "Detail", Position = UDim2.fromOffset(rect.x, rect.y), Size = UDim2.fromOffset(rect.w, rect.h - T7.edge.card),
-		fill = "card", radius = T7.component.card.radius, elevation = 2, edge = T7.edge.card, stroke = T7.outline.thick, gloss = false, ZIndex = 3,
+		fill = "card", radius = T7.component.card.radius, elevation = 2, edge = T7.edge.card, stroke = T7.outline.normal, gloss = false, ZIndex = 3, -- A5: a card has one 3 pt outline
 	}, parent)
 	local function at(r: PetsModel.Rect): (UDim2, UDim2)
 		return UDim2.fromOffset(r.x, r.y), UDim2.fromOffset(r.w, r.h)
@@ -73,7 +73,8 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 	local namePos, nameSize = at(L.name)
 	Kit.fit(face, card.name, Kit.type("heading"), P.ink, Enum.TextXAlignment.Left, nameSize, namePos).ZIndex = 6
 	local levelPos, levelSize = at(L.level)
-	local levelLabel = Kit.fit(face, "", Kit.type("bodyL"), P.inkSoft, if L.tall then Enum.TextXAlignment.Right else Enum.TextXAlignment.Left, levelSize, levelPos)
+	-- the one-page layouts give the level its own line (a `power` rect): label size, so it fits its line height
+	local levelLabel = Kit.fit(face, "", Kit.type(if L.power then "label" else "bodyL"), P.inkSoft, if L.tall then Enum.TextXAlignment.Right else Enum.TextXAlignment.Left, levelSize, levelPos)
 	levelLabel.ZIndex = 6
 	-- XP: a pink striped bar with the numbers on it
 	-- (the compact phone card has no XP bar: Level up says what is missing when pressed)
@@ -156,7 +157,10 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		end
 		if upBtn then
 			local can = not live.atCap and live.xpReady and api.coins() >= live.upgradeCost
-			Ui.setButtonText(upBtn, if live.atCap then PetsCopy.detail.maxLevel else PetsCopy.ui7.levelUp .. "  " .. PetsModel.short(live.upgradeCost))
+			-- the compact phone button is narrow: "Lv up 4.6K" beside the up-arrow icon, so the action reads (QA ui8)
+			Ui.setButtonText(upBtn, if live.atCap then PetsCopy.detail.maxLevel
+				elseif L.compact then PetsCopy.render(PetsCopy.ui7.levelUpShort, { cost = PetsModel.short(live.upgradeCost) })
+				else PetsCopy.ui7.levelUp .. "  " .. PetsModel.short(live.upgradeCost))
 			-- grey is for locked only (brand 2.3, QA ui7b N14): an unlocked Level up keeps its action colour whether or not
 			-- it can be bought this second (the press says why when it cannot); at max level it goes quiet; while the
 			-- feature is locked, Locks draws the grey padlock state over it
@@ -166,7 +170,7 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 	end
 
 	upBtn = Ui.button({
-		text = PetsCopy.ui7.levelUp, label = PetsCopy.ui7.levelUp, icon = if card.atCap then nil else "coin", iconSize = math.min(26, L.levelUp.h - 12),
+		text = PetsCopy.ui7.levelUp, label = PetsCopy.ui7.levelUp, icon = if card.atCap then nil elseif L.compact then "level_up" else "coin", iconSize = math.min(26, L.levelUp.h - 12),
 		width = L.levelUp.w, height = L.levelUp.h, minSize = 1, size = Kit.type("label") + 2,
 		variant = "blue", Position = UDim2.fromOffset(L.levelUp.x, L.levelUp.y), ZIndex = 8, sound = false,
 	}, face)

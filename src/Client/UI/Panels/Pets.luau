@@ -296,11 +296,14 @@ local function renderGrid(parent: Instance, api: any, P: PageLayout.Page, state:
 		return actionFor(c) ~= nil
 	end)
 	local cells: { GuiObject } = {}
+	-- "Get more pets" is the FIRST tile, so it is in view however far the collection scrolls (QA ui8)
+	local more = PageLayout.cell(g, 1)
+	table.insert(cells, getMoreTile(scroll, api, more, #cards, state.penCapacity or #cards, 1))
 	for i, r in list do
 		local c = r
-		local rect = PageLayout.cell(g, i)
+		local rect = PageLayout.cell(g, i + 1)
 		local cell = PetCard.tile(scroll, api, c, {
-			width = rect.w, height = rect.h, order = i, selected = c.uid == session.selected, action = actionFor(c),
+			width = rect.w, height = rect.h, order = i + 1, selected = c.uid == session.selected, action = actionFor(c),
 			-- over pen capacity: it earns nothing until there is room (it still works as a pet)
 			resting = rest.set[r.uid] == true, restingText = Copy.panels.restingTag, audio = api.audio,
 			onTap = function()
@@ -314,17 +317,13 @@ local function renderGrid(parent: Instance, api: any, P: PageLayout.Page, state:
 			end,
 		})
 		cell.Position = UDim2.fromOffset(rect.x, rect.y)
-		if i <= 12 then
+		if i <= 11 then
 			table.insert(cells, cell)
 		end
 	end
-	local more = PageLayout.cell(g, #list + 1)
-	scroll.CanvasSize = UDim2.fromOffset(0, more.y + more.h + g.pad)
-	table.insert(cells, getMoreTile(scroll, api, more, #cards, state.penCapacity or #cards, #list + 1))
-	if #cards == 0 then
-		Blocks7.text(scroll, { text = Copy.pets.empty, token = "body", form = api.form, colour = INK_SOFT, wrap = true, align = Enum.TextXAlignment.Left,
-			Size = UDim2.fromOffset(g.well.w - more.w - g.pad * 3, more.h), Position = UDim2.fromOffset(more.x + more.w + g.gap, more.y), ZIndex = 5 })
-	end
+	local last = PageLayout.cell(g, #list + 1)
+	scroll.CanvasSize = UDim2.fromOffset(0, last.y + last.h + g.pad)
+	scroll.ScrollBarThickness = if last.y + last.h + g.pad > g.well.h then 6 else 0
 	if api.firstRender and #cells > 0 then
 		Motion.entrance(cells, { step = 0.035, cap = 12 })
 	end
