@@ -296,7 +296,10 @@ t.test("Pets body: the grid well (and the Team well on big screens) fit, with th
 		end
 		if lay.team then
 			t.ok(inside(lay.team, w, h) and not overlap(lay.team, lay.grid), v.name .. ": team well apart")
-			t.ok(info.form ~= "phone", v.name .. ": no Team well on phones (equipped pets lead the grid instead)")
+			if info.form == "phone" then
+				t.eq(lay.team.h, PetsModel.TEAM_COMPACT_H, v.name .. ": a phone gets the compact Team strip")
+				t.ok(lay.grid.h >= lay.cellH, v.name .. ": and still a full row of pets under it (" .. lay.grid.h .. " for " .. lay.cellH .. ")")
+			end
 		end
 		t.ok(lay.cols >= 3 and lay.cols <= 7, v.name .. " columns " .. lay.cols)
 		t.ok(lay.cols * lay.cellW + (lay.cols - 1) * lay.cellGap <= lay.grid.w - lay.wellPad * 2, v.name .. ": the cells fit the well")
@@ -680,6 +683,33 @@ t.test("fix2: Daily streak card and colour roles (N19, N14)", function()
 	t.ok(T.feature.settings ~= "grey", "grey is for locked, never a header")
 	local map = fs.readFile("src/Client/UI/Panels/Map.luau")
 	t.ok(string.find(map, 'variant = "green", width = half', 1, true) ~= nil and string.find(map, 'variant = "blue", width = half', 1, true) ~= nil, "Continue green, Home blue")
+end)
+
+------------------------------------------------------------------------ QA round 3 (qa/ui7_report3.md)
+t.test("fix3: scroll bars need a real overflow, and every scroller follows the rule (m3)", function()
+	t.eq(K.needsScrollBar(349, 340), false, "9 px over (Skills on PC): no bar")
+	t.eq(K.needsScrollBar(356, 340), false)
+	t.eq(K.needsScrollBar(357, 340), true)
+	local kit = fs.readFile("src/Client/UI/UiKit.luau")
+	t.ok(string.find(kit, "function Ui.watchScrollers(", 1, true) ~= nil)
+	t.ok(string.find(fs.readFile("src/Client/UI/Panels/init.luau"), "Ui.watchScrollers(", 1, true) ~= nil, "the host watches the whole PlayerGui")
+end)
+
+t.test("fix3: the Index grid starts at the left edge and fills the row (m7)", function()
+	for _, w in { 420, 560, 700, 880, 1100 } do
+		for _, form in { "phone", "desktop" } do
+			local g = PanelModels.indexGrid(w, form)
+			local row = g.cols * g.cellW + (g.cols - 1) * g.pad
+			t.ok(row <= w and w - row < g.cols, form .. " " .. w .. ": " .. row .. " of " .. w)
+			t.ok(g.cellW >= PanelModels.indexCell(form).w, "cells only ever widen")
+		end
+	end
+	local index = fs.readFile("src/Client/UI/Panels/Index.luau")
+	t.ok(string.find(index, "HorizontalAlignment = Enum.HorizontalAlignment.Left", 1, true) ~= nil)
+	t.ok(string.find(index, "rewardsCard(content, api, g, if rares then 1 else 3)", 1, true) ~= nil, "Rares: rewards lead")
+	local sil = fs.readFile("src/Client/UI/Silhouette.luau")
+	t.ok(string.find(sil, "0.15", 1, true) == nil or string.find(sil, "p.transparency or 0.15", 1, true) == nil, "silhouettes are opaque")
+	t.ok(string.find(sil, "Color3.new(0, 0, 0)", 1, true) ~= nil, "and one flat colour")
 end)
 
 return t.finish()

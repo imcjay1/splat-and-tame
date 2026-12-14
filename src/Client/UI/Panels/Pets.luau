@@ -86,8 +86,12 @@ local function slotCell(parent: Instance, api: any, slot: PetView.Slot, x: numbe
 		lock.AnchorPoint = Vector2.new(0.5, 0.5)
 		lock.Position = UDim2.fromScale(0.5, 0.4)
 		lock.ZIndex = 6
-		local label = Ui.text({ text = PetView.slotLabel(slot, Copy.pets), type = "micro", colour = T7.colours.white, fit = true, Size = UDim2.new(1, -6, 0, 18), Position = UDim2.new(0, 3, 1, -22), ZIndex = 7 }, tile)
-		label.Active = false
+		if size >= 48 then -- a compact (phone) slot has no room for the words: the padlock says it
+			local label = Ui.text({ text = PetView.slotLabel(slot, Copy.pets), type = "micro", colour = T7.colours.white, fit = true, Size = UDim2.new(1, -6, 0, 18), Position = UDim2.new(0, 3, 1, -22), ZIndex = 7 }, tile)
+			label.Active = false
+		else
+			lock.Position = UDim2.fromScale(0.5, 0.5)
+		end
 		hit.Activated:Connect(function()
 			if slot.unlock == "pass" then
 				api.open("shop", { tab = 1 })
@@ -114,6 +118,31 @@ local function teamWell(parent: Instance, api: any, state: any, cards: { PetsMod
 	end
 	local pad = 12
 	local labelW = 96
+	if rect.h < 70 then
+		-- the compact phone strip: "Team" and the count on one line each at the left, then the slots; no boost text
+		local lw = 58
+		Kit.fit(face, PetsCopy.ui7.teamTitle, Kit.type("label"), T7.colours.ink, Enum.TextXAlignment.Left, UDim2.fromOffset(lw, 18), UDim2.new(0, 10, 0.5, -19)).ZIndex = 6
+		Kit.fit(face, PetsCopy.render(PetsCopy.ui7.teamOut, { n = used, max = open }), Kit.type("micro"), T7.accent.pink.onLight, Enum.TextXAlignment.Left, UDim2.fromOffset(lw, 16), UDim2.new(0, 10, 0.5, 0)).ZIndex = 6
+		local shownC: { PetView.Slot } = {}
+		local lockedC = false
+		for _, s in slots do
+			if s.status ~= "locked" then
+				table.insert(shownC, s)
+			elseif not lockedC then
+				lockedC = true
+				table.insert(shownC, s)
+			end
+		end
+		local gapC = 8
+		local roomC = rect.w - 10 - lw - 8 - 10
+		local sizeC = math.floor(math.min(rect.h - 14 - PetsModel.EDGE, (roomC - (#shownC - 1) * gapC) / math.max(#shownC, 1)))
+		local yC = math.floor((rect.h - sizeC - PetsModel.EDGE) / 2)
+		table.clear(slotTiles)
+		for i, s in shownC do
+			table.insert(slotTiles, slotCell(face, api, s, 10 + lw + 8 + (i - 1) * (sizeC + gapC), yC, sizeC, byUid))
+		end
+		return holder
+	end
 	Kit.fit(face, PetsCopy.ui7.teamTitle, Kit.type("heading"), T7.colours.ink, Enum.TextXAlignment.Left, UDim2.fromOffset(labelW, 26), UDim2.new(0, pad, 0.5, -26)).ZIndex = 6
 	Kit.fit(face, PetsCopy.render(PetsCopy.ui7.teamOut, { n = used, max = open }), Kit.type("label"), T7.accent.pink.onLight, Enum.TextXAlignment.Left, UDim2.fromOffset(labelW, 20), UDim2.new(0, pad, 0.5, 2)).ZIndex = 6
 	-- the boost at the right end: the team's biggest boost, in green
