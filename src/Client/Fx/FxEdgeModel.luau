@@ -49,6 +49,16 @@ function FxEdgeModel.alpha(age: number, cfg: any): number
 	return 1 - (1 - a) * vis
 end
 
+-- Reduced motion: the same fade in and out, held steady at the middle of the breathing range in between.
+function FxEdgeModel.steadyAlpha(age: number, cfg: any): number
+	if age < 0 or age >= cfg.seconds then
+		return 1
+	end
+	local a = (cfg.alpha + 0.6) * 0.5
+	local vis = math.min(math.clamp(age / 0.3, 0, 1), math.clamp(cfg.seconds - age, 0, 1))
+	return 1 - (1 - a) * vis
+end
+
 -- The one rare the glint follows: rarest first, then nearest. list entries: { key, rank, d }.
 function FxEdgeModel.pick(list: { { key: any, rank: number, d: number } }): any?
 	local best: { key: any, rank: number, d: number }? = nil

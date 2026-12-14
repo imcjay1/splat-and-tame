@@ -36,6 +36,14 @@ local homeMode = false
 local gateReady: boolean? = nil
 local showCountdown = false -- the chip's reward tail alternates between "what it gives" and "next pet slot in N"
 local flockText: string? = nil -- pass 7: during a golden flock the gate chip turns orange and counts it down
+-- Pass 9: a server event (running, or the next one a few minutes away) takes turns with the gate line in the chip.
+-- The golden flock wins over it. Compact phones show it only while a pulse lasts (Sessions client: at the moments
+-- Logic/Sessions9.chipPulseKey names), so the standing HUD stays as small as before.
+local eventText: string? = nil
+local eventIcon = "clock"
+local eventVariant = "teal"
+local eventPulseUntil = 0
+local eventTurn = false
 -- Compact phones (owner, 14 Dec): the strip is one pill (badge, short name, thin pip bar) and the gate chip is a detail
 -- that drops under it for a few seconds on a tap; a second tap while it shows opens the map.
 local compact = false
@@ -86,7 +94,7 @@ local function applyDetail()
 		els.chip.Visible = true
 		return
 	end
-	local on = detailShowing() or flockText ~= nil
+	local on = detailShowing() or flockText ~= nil or (eventText ~= nil and os.clock() < eventPulseUntil)
 	if els.chip.Visible ~= on then
 		els.chip.Visible = on
 		if on then
@@ -348,8 +356,11 @@ function StageStrip.refresh()
 	else
 		chipText = Copy.stage.allOpen
 	end
+	-- a server event takes every other turn of the chip (on a compact phone: all of a pulse)
+	local showEvent = eventText ~= nil and flockText == nil
+		and (if compact and os.clock() < eventPulseUntil then true else eventTurn)
 	-- a golden flock takes the chip over (orange, counting down)
-	local wantVariant = if flockText then "orange" else "gold"
+	local wantVariant = if flockText then "orange" elseif showEvent then eventVariant else "gold"
 	if els.chipVariant ~= wantVariant then
 		els.chipVariant = wantVariant
 		Ui.setVariant(els.chipFace, wantVariant, 0.2)
@@ -362,9 +373,11 @@ function StageStrip.refresh()
 	if flockText then
 		chipText = flockText
 		ready = false
+	elseif showEvent then
+		chipText = eventText :: string
 	end
 	-- QA ui7c m9: the golden flock wears the flock icon, the gate its own
-	local wantIcon = if flockText then "flock" else "gate"
+	local wantIcon = if flockText then "flock" elseif showEvent then eventIcon else "gate"
 	if els.chipIconKey ~= wantIcon and els.chipFace then
 		els.chipIconKey = wantIcon
 		local old = els.chipIcon
@@ -468,7 +481,10 @@ function StageStrip.init()
 		while true do
 			task.wait(3.5)
 			showCountdown = not showCountdown
-			chipPhase = (chipPhase + 1) % 3
+			eventTurn = not eventTurn
+			if not eventTurn or eventText == nil then
+				chipPhase = (chipPhase + 1) % 3 -- the gate's own lines advance on the gate's turns
+			end
 			StageStrip.refresh()
 		end
 	end)
@@ -488,6 +504,27 @@ function StageStrip.setFlock(text: string?)
 	end
 	flockText = text
 	StageStrip.refresh()
+end
+
+-- Pass 9: the server event line ("Lucky Hour 4:12", "Golden Flock in 2:10"); nil hands the chip back to the gate.
+-- icon: an Icons7 key; variant: a UiKit fill key for the chip face.
+function StageStrip.setEvent(text: string?, icon: string?, variant: string?)
+	local newIcon, newVariant = icon or "clock", variant or "teal"
+	if text == eventText and newIcon == eventIcon and newVariant == eventVariant then
+		return
+	end
+	eventText, eventIcon, eventVariant = text, newIcon, newVariant
+	StageStrip.refresh()
+end
+
+-- Pass 9: show the event line now for `seconds` (compact phones drop the chip under the pill for it).
+function StageStrip.pulseEvent(seconds: number?)
+	local secs = seconds or DETAIL_SECONDS
+	eventPulseUntil = os.clock() + secs
+	StageStrip.refresh()
+	task.delay(secs + 0.05, function()
+		StageStrip.refresh()
+	end)
 end
 
 function StageStrip.holder(): GuiObject

@@ -12,6 +12,8 @@
 --   gate "Hold to open"     ProximityPromptService hold began / ended (a charge that stops if let go)
 --   achievement complete    AchievementDone
 --   Team Tame toast         Notify TeamTame
+--   playtime gift paid      GiftsState with a granted gift (the wheel's ticks and win are GiftsPanel's spinTick, spinWin)
+--   server event starts     ServerEvent: a new event id after the join message
 -- Roblox runtime; the rules are SoundLogic.
 
 local CollectionService = game:GetService("CollectionService")
@@ -80,6 +82,29 @@ function Moments.start()
 				SoundService.play("coinPickup", { delay = 0.55 + (i - 1) * 0.07 })
 			end
 		end
+	end)
+
+	-- retention9: a playtime gift paid (GiftsState with something granted) and a server event starting (ServerEvent's
+	-- id changing to a new event; the first message after joining is the current state, not a start)
+	pcall(function()
+		Net.onEvent("GiftsState", function(_startedAt: any, _claimed: any, granted: any)
+			if type(granted) == "table" and type(granted.id) == "string" then
+				SoundService.play("giftOpen")
+			end
+		end)
+	end)
+	pcall(function()
+		local lastEvent: string? = nil
+		Net.onEvent("ServerEvent", function(id: any, endsAt: any)
+			if type(id) ~= "string" then
+				return
+			end
+			local key = id .. "@" .. tostring(endsAt)
+			if lastEvent ~= nil and id ~= "" and key ~= lastEvent then
+				SoundService.play("eventStart")
+			end
+			lastEvent = if id == "" then "" else key
+		end)
 	end)
 
 	-- an achievement completes (Social shows the toast; this is its sting)

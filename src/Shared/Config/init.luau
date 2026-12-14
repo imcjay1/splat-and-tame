@@ -35,6 +35,8 @@ local Config = {
 	Movement = require(script.Movement),
 	-- pass 9 audio: every sound key, group, mix and moment table (src/Client/Audio)
 	Sounds = require(script.Sounds),
+	-- pass 9 session retention: playtime gifts, the daily spin, server events (src/Server/Retention/SessionService)
+	Sessions = require(script.Sessions),
 	-- pass 9 retention boosts: friends together, group perk, favourite prompt, welcome-back boost, codes
 	Boosts = require(script.Boosts),
 	Codes = require(script.Codes),

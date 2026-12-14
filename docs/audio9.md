@@ -63,10 +63,10 @@ Four SoundGroups under SoundService: `SplatMusic` (Music), `SplatSfx` (SFX), `Sp
 | tameBurstBig | SFX | 9116420738 | Magic Transformation 1 (hatchBurst's asset) | ProSoundEffects | **new asset**: Rare+ tame burst (was flashStinger) |
 | newSpeciesStamp | SFX | 9119909107 | Table Hit Hand Smacks 10 (stampThud's asset) | ProSoundEffects | **new asset**: NEW SPECIES stamp (was goalDone) |
 | comboStep | SFX | 9119802009 | Synth Chime Single Synth Tone 3 | ProSoundEffects | **new asset**: combo step (climbs by the caller's pitch; was coinTick, which the coin count-up also uses) |
-| giftOpen | SFX | 9116422213 | Magic Transformation 17 | ProSoundEffects | **reserved** for retention9's gift |
-| spinTick | UI | 15675032796 | Roblox_UI_Small_Click at 1.3x | Roblox | **reserved** for retention9's spin ticks |
-| spinWin | SFX | (none) | falls back to jingleEpic | | **reserved** for retention9's spin win |
-| eventStart | SFX | (none) | falls back to gateFanfare | | **reserved** for retention9's event start |
+| giftOpen | SFX | 9116422213 | Magic Transformation 17 | ProSoundEffects | **new**: a playtime gift pays out (GiftsState) |
+| spinTick | UI | 15675032796 | Roblox_UI_Small_Click at 1.3x | Roblox | **new**: the daily wheel's slice ticks (GiftsPanel) |
+| spinWin | SFX | (none) | falls back to jingleEpic | | **new**: the wheel lands (GiftsPanel; was coinBurst) |
+| eventStart | SFX | (none) | falls back to gateFanfare | | **new**: a server event starts (ServerEvent) |
 | goalDone | SFX | 9045808250 | High Five Happy (sting) | APMOfficial | goals, claims |
 | coinBurst | SFX | 9113704271 | Candy Machine Coin Drops 7 | ProSoundEffects | coin rewards |
 | jingleNote | SFX | 9119802009 | Synth Chime Single Synth Tone 3 | ProSoundEffects | **new**: tame jingle notes |
@@ -138,7 +138,9 @@ All new ids (marked **new**) came from read-only `search_asset` Creator Store se
 | Stage Stamp | stampThud | UI/StampMoment's slam |
 | gate "Hold to open" | gateHold (stops on release) | ProximityPromptService hold began / ended, prompts with a hold |
 | redeemed code | reward | BoostRows (existing call) |
-| gift, spin, event start (retention9, not on main yet) | giftOpen, spinTick, spinWin, eventStart | reserved: call `SoundService.play(key)` or `Audio.play(key)` |
+| playtime gift | giftOpen | `GiftsState` with a granted gift |
+| daily spin | spinTick per slice, spinWin on landing | GiftsPanel (two key swaps) |
+| server event start | eventStart | `ServerEvent` with a new event id (not the join message) |
 | tab | uiTab | Panels tab select |
 | toggle | uiToggle | Settings switch tiles |
 | ambient beds | bed* | AmbientZone island (Home = hub), 2.5 s crossfade |
