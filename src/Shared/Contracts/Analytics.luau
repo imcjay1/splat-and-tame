@@ -76,6 +76,8 @@ Analytics.Custom = {
 	LevelUp = { value = "level", fields = {}, clientReported = false },
 	IndexOpened = { value = "entries", fields = {}, clientReported = true },
 	ShopOpened = { value = "minutesPlayed", fields = { "source" }, clientReported = true },
+	UiSizeChanged = { value = "factor", fields = { "size" }, clientReported = true,
+		notes = "pass 9 devices: the Settings UI size option. factor = 90, 100 or 115 (percent); size = small, normal or large." },
 	SessionEnd = { value = "minutes", fields = { "tames", "funnelStep", "bucket" }, clientReported = false,
 		notes = "bucket = the session length bucket label (12 Dec), see SessionBucket." },
 	SessionBucket = { value = "bucketMinutes", fields = { "bucket" }, clientReported = false,
@@ -93,6 +95,13 @@ Analytics.Custom = {
 		notes = "Pass 9. The full gate approach card opened (once per gate per session). value = coins / gate coins in percent; state = ready | coins | blocked." },
 	GateCardTapped = { value = "coinPercent", fields = { "stageId", "state" }, clientReported = true,
 		notes = "Pass 9. The not-ready action on the gate card was pressed. Same fields as GateCardShown." },
+	-- Pass 9 (long-term goals and social)
+	AchievementDone = { value = "minutesPlayed", fields = { "achievementId", "tier" }, clientReported = false },
+	AchievementClaimed = { value = "coins", fields = { "achievementId", "tier" }, clientReported = false },
+	TitleEquipped = { value = "rebirths", fields = { "titleId" }, clientReported = false },
+	ProfileViewed = { value = "minutesPlayed", fields = { "source" }, clientReported = true,
+		notes = "source = prompt (walked up to a player), list (player list) or board (hub leaderboard)." },
+	AchievementsOpened = { value = "ready", fields = { "source" }, clientReported = true },
 	GateStuck = { value = "coinsShortFraction", fields = { "stageId" }, clientReported = false,
 		notes = "Logged when the GateStuck offer condition fires (Economy.offers.gateStuck), whether or not the offer is shown. value = 1 - coins / gate coins." },
 }

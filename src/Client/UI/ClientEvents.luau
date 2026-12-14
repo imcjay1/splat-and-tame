@@ -24,6 +24,12 @@ function ClientEvents.shopOpened(minutes: number, source: string): string
 	return string.format("%d|%s", math.floor(minutes), clean(source))
 end
 
+-- pass 9: the Settings UI size option ("90|small", "100|normal", "115|large")
+function ClientEvents.uiSizeChanged(size: string): string
+	local factor = if size == "small" then 90 elseif size == "large" then 115 else 100
+	return string.format("%d|%s", factor, clean(size))
+end
+
 function ClientEvents.indexOpened(entries: number): string
 	return string.format("%d", math.floor(entries))
 end

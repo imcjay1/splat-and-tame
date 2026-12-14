@@ -14,7 +14,7 @@ export type Rect = { x: number, y: number, w: number, h: number }
 ------------------------------------------------------------------------ selection
 -- How much a kind matters when two prompts are in reach (studs of distance it is worth).
 PromptModel.KIND_WEIGHT = {
-	Gate = 6, Chest = 4, Egg = 3, Stand = 2, Daily = 3, Rebirth = 2, Forge = 2, Shrine = 2, Index = 1, Other = 0,
+	Gate = 6, Chest = 4, Egg = 3, Stand = 2, Daily = 3, Rebirth = 2, Forge = 2, Shrine = 2, Index = 1, Player = 0, Other = 0,
 } :: { [string]: number }
 PromptModel.READY_BONUS = 3 -- an action the player can take right now (affordable stand, ready gate) pulls ahead
 PromptModel.HYSTERESIS = 2 -- the shown prompt keeps its place unless another beats it by this many studs

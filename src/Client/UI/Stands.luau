@@ -188,7 +188,9 @@ local function setMode(e: Entry, full: boolean)
 	applyNames(e)
 end
 
-local function refresh(e: Entry)
+-- lazy (the 4 Hz affordability pass): skip every write when nothing the board shows has changed (pass 9 perf: up to
+-- 40 stands across 8 plots and the outposts each rewrote their texts and prompt four times a second).
+local function refresh(e: Entry, lazy: boolean?)
 	local state = ClientState.get()
 	if not state then
 		return
@@ -203,6 +205,12 @@ local function refresh(e: Entry)
 	local v = StandInfo.compute(e.upgrade, level, coins, Deps.costs, extra)
 	local key = table.concat({ v.level, v.canAfford and 1 or 0, v.cost or 0, v.valueNow }, "|")
 	local r = e.refs
+	local lockedNow = r.featureId ~= nil and Locks.isLocked(r.featureId)
+	local flashing = r.flashingBad ~= nil and os.clock() < r.flashingBad
+	key ..= "|" .. (if lockedNow then "L" else "") .. (if flashing then "F" else "") .. (if e.highlight then "H" else "") .. (if e.full then "W" else "")
+	if lazy and key == e.lastKey and not (r.rolling ~= nil and not r.rolling.done) then
+		return
+	end
 	r.plainName, r.plainLevel = v.name, Copy.render(Copy.stand.level, { level = v.level })
 	applyNames(e)
 	local costFmt = function(n: number): string
@@ -545,7 +553,7 @@ function Stands.init()
 		acc = 0
 		local t = os.clock()
 		for _, e in entries do
-			refresh(e) -- affordability follows the interpolated coins
+			refresh(e, true) -- affordability follows the interpolated coins
 			if e.highlight then
 				e.highlight.FillTransparency = 0.55 + 0.25 * math.sin(t * 4)
 			end

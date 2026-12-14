@@ -79,6 +79,8 @@ local function lookOf(prompt: ProximityPrompt): (string, string)
 			k, i = "Rebirth", "rebirth"
 		elseif CS:HasTag(node, "IndexBoard") then
 			k, i = "Index", "index"
+		elseif node:IsA("Model") and node:FindFirstChildOfClass("Humanoid") then
+			k, i = "Player", "medal" -- another player's card prompt (Social)
 		end
 		if k then
 			kind = if type(kind) == "string" then kind else k
