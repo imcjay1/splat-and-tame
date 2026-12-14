@@ -1,9 +1,8 @@
 --!strict
 -- How the Stage Stamps (pass 9, docs/retention9.md R5) and the Legendary pity meter (R3) look in the Index. Pure: no
 -- requires and no Roblox globals, so Lune tests it; Panels/Index.luau and StampMoment.luau draw what this returns.
---   * The stamp strip: one band under the Index collection header, on the tab of the island the player stands on.
---     Medal, "Clover Steps stamp" over "2 of 3 species: Puff Bun, Clovertoe, ?", and on the right one chip: the
---     Legendary meter where pity runs there, else the stamps still to go for the next skill point.
+--   * The stage's stamp itself is folded into the Index collection header (IndexLook.header with pips): no extra band,
+--     so a 720p PC still shows two full rows of cells.
 --   * The stamp book: a card over the Index with one section per island, 20 stage tiles each.
 -- Words come in from Copy; nothing here is player-facing text except the separators.
 
@@ -15,52 +14,6 @@ local function pick(t: { number }, form: string?): number
 	return t[if form == "tablet" then 2 elseif form == "desktop" then 3 else 1]
 end
 StampLook.pick = pick
-
------------------------------------------------------------------------- the strip
--- Design px per form { phone, tablet, desktop }. 48 on phones: the whole strip is the stamp book's tap target, so it
--- stays at or above the 44 pt touch minimum on every device.
-StampLook.STRIP = { h = { 48, 52, 52 }, pad = { 12, 14, 14 }, icon = { 28, 32, 32 }, chipW = { 200, 220, 236 }, chipH = { 34, 36, 36 }, gap = 12 }
-
-export type StripRects = { h: number, icon: Rect, title: Rect, line: Rect, chip: Rect }
-
--- The strip across `w` design px: the medal on the left, two text lines beside it, one chip on the right. The chip is
--- never wider than a third of the strip, and the text column always keeps at least 120 px.
-function StampLook.strip(w: number, form: string?): StripRects
-	local S = StampLook.STRIP
-	local h, pad, icon = pick(S.h, form), pick(S.pad, form), pick(S.icon, form)
-	local chipH = pick(S.chipH, form)
-	local chipW = math.min(pick(S.chipW, form), math.floor(w / 3))
-	local textX = pad + icon + S.gap
-	local textW = math.max(120, w - textX - S.gap - chipW - pad)
-	local titleH = math.floor((h - 8) * 0.5)
-	return {
-		h = h,
-		icon = { x = pad, y = math.floor((h - icon) / 2), w = icon, h = icon },
-		title = { x = textX, y = 4, w = textW, h = titleH },
-		line = { x = textX, y = 4 + titleH, w = textW, h = h - 8 - titleH },
-		chip = { x = w - pad - chipW, y = math.floor((h - chipH) / 2), w = chipW, h = chipH },
-	}
-end
-
--- "Puff Bun, Clovertoe, ?": the caught species by name and a "?" for each one still to find, in set order. When the
--- whole list would pass `maxChars`, the caught names are dropped and only the count of question marks is kept by the
--- caller's short template (returns nil so the caller can say "{n} to find").
-function StampLook.speciesList(names: { string }, caught: { boolean }, unknown: string, maxChars: number): string?
-	local parts: { string } = {}
-	for i, name in names do
-		parts[i] = if caught[i] then name else unknown
-	end
-	local s = table.concat(parts, ", ")
-	if #s > maxChars then
-		return nil
-	end
-	return s
-end
-
--- Characters that fit a line `w` px wide at `size` px type (an average glyph is a little over half the size).
-function StampLook.charsFor(w: number, size: number): number
-	return math.max(8, math.floor(w / math.max(1, size * 0.55)))
-end
 
 ------------------------------------------------------------------------ the pity meter
 export type Pity = { show: boolean, left: number, ratio: number, due: boolean, threshold: number }

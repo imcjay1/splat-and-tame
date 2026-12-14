@@ -25,10 +25,14 @@ export type Item = {
 	hide: (() -> ())?, -- leave the screen at once; `done` need not be called after it
 	onDropped: (() -> ())?,
 	maxSeconds: number?,
+	downgrade: (() -> ())?, -- its toast form, for the first-session budget (FirstSession); without one it waits
 }
 
 local state = PresentQueue.new()
 local blockedProbe: (() -> boolean)? = nil
+-- R1 Quiet first minute: the first-session budget (FirstSession) may hold an item back, or show its toast instead.
+-- It returns true when it has taken the item (and pushes it later through the function it is given).
+local budget: ((Item, (Item) -> ()) -> boolean)? = nil
 local listeners: { (boolean) -> () } = {}
 local wasBusy = false
 local running = false
@@ -116,13 +120,40 @@ local function ensureLoop()
 end
 
 -- Returns "queued", "updated" (the same id was waiting: this one replaces it) or "showing".
-function Present.enqueue(item: Item): string
+local function push(item: Item): string
 	ensureLoop()
 	return PresentQueue.push(state, item.id, item.priority, item, os.clock(), item.ttl)
 end
 
+function Present.enqueue(item: Item): string
+	if budget then
+		local ok, taken = pcall(budget :: any, item, push)
+		if ok and taken then
+			return "queued"
+		end
+	end
+	return push(item)
+end
+
+-- FirstSession installs the budget once the player's state is known.
+function Present.setBudget(fn: ((Item, (Item) -> ()) -> boolean)?)
+	budget = fn
+end
+
 -- Removes a waiting item, or asks the one on screen to leave.
+local cancelHooks: { (string) -> boolean } = {}
+-- FirstSession: an item it holds back is cancelled there.
+function Present.onCancel(fn: (string) -> boolean)
+	table.insert(cancelHooks, fn)
+end
+
 function Present.cancel(id: string)
+	for _, fn in cancelHooks do
+		local ok, took = pcall(fn, id)
+		if ok and took then
+			return
+		end
+	end
 	if PresentQueue.cancel(state, id) then
 		return
 	end

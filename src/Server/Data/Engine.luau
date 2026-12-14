@@ -728,6 +728,7 @@ function Engine.create(deps: Deps)
 		local creatureId, rarity, finish = input.creatureId, input.rarity, input.finish
 		local oddsOneIn = input.oddsOneIn
 		local bandUpgraded = false
+		local forcedByPity = false -- the Mythic pity forced the upgrade (R3 "Guaranteed!")
 		local luck = if type(input.luck) == "number" and input.luck == input.luck and input.luck > 0 then input.luck else 1
 		if pass4 and input.rollBand == true and input.source ~= "Egg" then
 			-- The runtime asks Economy for the authoritative rolls of a wild tame (DataService.grantTame), so
@@ -744,6 +745,7 @@ function Engine.create(deps: Deps)
 					rarity, creatureId = upgrade, L.Rolls.pickRareSpecies(Config.Creatures, upgrade, ctx.rng)
 					oddsOneIn = L.Rolls.bandOddsOneIn(Config.Rarities, Tables, stage.rarityWeights, rarity, island, index, luck)
 					bandUpgraded = true
+					forcedByPity = force
 				end
 			end
 			-- Ceiling backstop: nothing above the band's best rarity is ever handed out, from any source (a
@@ -751,7 +753,7 @@ function Engine.create(deps: Deps)
 			if input.allowAboveCeiling ~= true and not L.Rolls.allowedAt(Config.Rarities, Tables, island, index, rarity) then
 				local id, r = L.Rolls.pickAtOrBelow(Config.Rarities, Config.Creatures, stage.species, L.Rolls.ceilingRank(Config.Rarities, Tables, island, index), ctx.rng)
 				if id ~= nil and r ~= nil then
-					creatureId, rarity, bandUpgraded = id, r, false
+					creatureId, rarity, bandUpgraded, forcedByPity = id, r, false, false
 					oddsOneIn = L.Rolls.bandOddsOneIn(Config.Rarities, Tables, stage.rarityWeights, rarity, island, index, luck)
 				end
 			end
@@ -867,6 +869,7 @@ function Engine.create(deps: Deps)
 			notify(s, "PenFull", { capacity = capacity })
 		end
 
+		local rank0 = Config.RarityById[owned.rarity].rank
 		local result = {
 			uid = owned.uid,
 			creatureId = owned.creatureId,
@@ -885,6 +888,8 @@ function Engine.create(deps: Deps)
 			incomePerSecond = if res.added then contribution(s, owned, now) else 0,
 			source = input.source,
 			assist = if input.assist == true then true else nil, -- Team Tame helper (pass 9)
+			-- R3: the pity made this Legendary or better certain (a pity spawn, or the Mythic pity's forced roll)
+			guaranteed = if (input.source == "Pity" and rank0 >= LEGENDARY_RANK) or (forcedByPity and rank0 >= 6) then true else nil,
 		}
 
 		indexRewards(s, ctx, owned.rarity, isNew)

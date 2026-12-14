@@ -287,6 +287,25 @@ function PromptUi.setGateAlternative(fn: ((string) -> string?)?)
 	gateAlternative = fn
 end
 
+-- The stamp route (Stage Stamps, docs/retention9.md R5): a stamp on the stage the player stands on pays part of the next
+-- gate, so the gate card's next step offers it while that stamp is still to earn: "..., or catch 2 more species here
+-- for a stamp". UI/StageStamps answers from the same Logic the server pays with.
+gateAlternative = function(_stageId: string): string?
+	local mod = script.Parent:FindFirstChild("StageStamps")
+	if not mod then
+		return nil
+	end
+	local ok, SS = pcall(require, mod)
+	if not ok or type(SS) ~= "table" then
+		return nil
+	end
+	local hint = (SS :: any).nextHint(nil, nil)
+	if type(hint) ~= "table" or hint.stamped or (hint.need or 0) <= 0 then
+		return nil
+	end
+	return PromptModel.lowerFirst((SS :: any).hintText(hint))
+end
+
 local function hintFor(d: any): string
 	if d.state == "coins" then
 		local alt: string? = nil
@@ -294,10 +313,8 @@ local function hintFor(d: any): string
 			local ok, res = pcall(gateAlternative :: any, d.stage.id)
 			alt = if ok and type(res) == "string" then res else nil
 		end
-		if d.seconds == nil and not alt then
-			return CP.time.never
-		end
-		return PromptModel.coinsAction(Format.coins(math.max(0, d.gate.cost - d.gate.coins)), PromptModel.affordText(d.seconds, CP.time), alt, CP)
+		local eta = if d.seconds == nil then nil else PromptModel.affordText(d.seconds, CP.time)
+		return PromptModel.coinsAction(Format.coins(math.max(0, d.gate.cost - d.gate.coins)), eta, alt, CP)
 	end
 	if d.state == "ready" then
 		return CP.ready

@@ -25,23 +25,56 @@ local function bandsFor(size: any): (any, any, any)
 	return info, shell, K.bands(shell, true, false, 0)
 end
 
-t.test("strip: medal, text and chip 8 px apart on drawn edges and inside the card, at every size", function()
+t.test("header fold: stamp row and meter pill 8 px clear of everything, and two full rows still fit on a PC", function()
+	local IndexLook = require("../src/Client/UI/IndexLook")
+	local PanelModels = require("../src/Client/UI/PanelModels")
 	for _, size in SIZES do
 		local info, _, b = bandsFor(size)
 		local w = b.contentW - 12 -- the list's side padding
-		local r = StampLook.strip(w, info.form)
-		local where = "stamp strip @ " .. size.name
-		local items = {
-			{ name = "medal", rect = r.icon },
-			{ name = "text", rect = { x = r.title.x, y = r.title.y, w = r.title.w, h = r.title.h + r.line.h } },
-			{ name = "chip", rect = r.chip, bleed = K.bleed("chip") },
-		}
-		Spacing.check(t, where, items, 8)
-		Spacing.inside(t, where, items, { x = 0, y = 0, w = w, h = r.h }, 8, { "left", "right" })
-		t.ok(r.chip.y - K.bleed("chip").top >= 0 and r.chip.y + r.chip.h + K.bleed("chip").bottom <= r.h, where .. ": chip inside vertically")
-		t.ok(r.h * info.scale >= 44 or r.h >= 48, where .. ": the strip is a 44 pt touch target (" .. r.h .. ")")
-		t.ok(r.title.w >= 120, where .. ": text column keeps 120 px")
-		t.ok(r.chip.w <= w / 3 + 1, where .. ": chip at most a third")
+		for _, n in { 1, 3, 5, 9, 12 } do
+			for _, hasGoal in { true, false } do
+				local plain = IndexLook.header(w, info.form, hasGoal)
+				local r = IndexLook.header(w, info.form, hasGoal, n)
+				local st = r.stamp :: any
+				local where = string.format("Index header + stamp (%d pips) @ %s", n, size.name)
+				t.ok(st ~= nil, where)
+				t.eq(r.h, plain.h, where .. ": no extra height")
+				local items = {
+					{ name = "medal", rect = st.icon }, { name = "stamp words", rect = st.text }, { name = "pips", rect = st.pips },
+					{ name = "set bar", rect = r.bar, bleed = K.bleedOf(T.outline.normal, 0) },
+					{ name = "meter pill", rect = st.meter, bleed = K.bleedOf(T.outline.thin, 0) },
+					{ name = "next chip", rect = r.next, bleed = K.bleedOf(T.outline.thin, 0) },
+				}
+				if r.goal then
+					table.insert(items, { name = "goal", rect = r.goal, bleed = K.bleed("button") })
+				end
+				-- the new pieces (the first three and the meter) against everything; the pass 8 pieces keep their own test
+				local mine = { [1] = true, [2] = true, [3] = true, [5] = true }
+				for i = 1, #items do
+					for j = i + 1, #items do
+						if mine[i] or mine[j] then
+							Spacing.check(t, where, { items[i], items[j] }, 8)
+						end
+					end
+				end
+				Spacing.inside(t, where, items, { x = 0, y = 0, w = w, h = r.h }, 8, { "left", "right" })
+				t.ok(st.pip >= 6 and st.pip <= 12, where .. ": pip " .. st.pip)
+				t.ok(st.text.w >= 90, where .. ": words keep 90 px (" .. st.text.w .. ")")
+				t.ok(r.bar.w >= 100 and r.bar.w <= 280, where .. ": bar " .. r.bar.w)
+				t.ok(st.meter.w >= 120, where .. ": meter pill " .. st.meter.w)
+				t.ok(st.text.x + st.text.w <= r.name.x + r.name.w and st.meter.x + st.meter.w <= r.name.x + r.name.w + 0.01, where .. ": inside the left column")
+			end
+		end
+	end
+	-- the coordinator's rule: a 720p (and 1080p) PC still shows the header and two full rows of cells on the focus tab
+	for _, s in { { 1280, 720 }, { 1199, 655 }, { 1920, 1080 } } do
+		local info = L.compute(s[1], s[2], false, nil)
+		local shell = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+		local b = K.bands(shell, true, false, 0)
+		local cell = PanelModels.indexCell(info.form)
+		local head = IndexLook.header(b.contentW, info.form, true, 12)
+		local used = 4 + K.slot(head.h, K.bleed("card")).h + K.space("card") + cell.h * 2 + cell.pad
+		t.ok(used <= b.contentH, s[1] .. "x" .. s[2] .. ": header with the stamp and two rows (" .. used .. ") in " .. b.contentH)
 	end
 end)
 
@@ -79,13 +112,6 @@ t.test("moment: popup proportions, never under 300 x 220, a tap guard and a long
 	t.ok(M.tapGuard >= 0.6, "a firing thumb cannot skip it")
 	t.ok(M.hold >= 2.5 and M.holdFirst > M.hold, "minimum read, the intro reads longer")
 	t.ok(M.slamAt + M.slamSeconds < 1, "the stamp lands inside the first second")
-end)
-
-t.test("species line: caught by name, ? for the rest, nil when it will not fit", function()
-	t.eq(StampLook.speciesList({ "Puff Bun", "Clovertoe", "Mudlet" }, { true, false, false }, "?", 60), "Puff Bun, ?, ?")
-	t.eq(StampLook.speciesList({ "Puff Bun", "Clovertoe" }, { true, true }, "?", 60), "Puff Bun, Clovertoe")
-	t.eq(StampLook.speciesList({ "Puff Bun", "Clovertoe", "Mudlet" }, { true, true, true }, "?", 10), nil)
-	t.ok(StampLook.charsFor(300, 12) >= 40)
 end)
 
 t.test("pity meter: hidden where pity is off, counts down honestly, due at the threshold", function()
@@ -136,7 +162,7 @@ t.test("words: every stamp and pity string is in Copy, plain, no emoji; toasts f
 	for k, v in Copy.pity do
 		t.ok(not string.find(v, "[\240-\244]"), "pity." .. k .. " has no emoji")
 	end
-	t.eq(Copy.render(Copy.stamps.stripLine, { have = 1, total = 3, list = "Puff Bun, ?, ?" }), "1 of 3 species: Puff Bun, ?, ?")
+	t.eq(Copy.render(Copy.stamps.headerLine, { stage = "Clover Steps", have = 2, total = 3 }), "Clover Steps: 2 of 3")
 	t.eq(Copy.render(Copy.pity.meter, { n = 23 }), "Legendary in 23 tames")
 	t.ok(string.find(fs.readFile("src/Client/UI/StampLook.luau"), "Legendary in", 1, true) == nil, "no words in the pure module")
 end)
@@ -152,9 +178,10 @@ t.test("analytics: client events parse; server events declared", function()
 	t.ok(string.find(svc, "N.StageStampEarned", 1, true) ~= nil, "AnalyticsService listens")
 end)
 
-t.test("wiring: the strip only on the island the player is on; book, moment and nudges hooked up; HUD untouched", function()
+t.test("wiring: the stamp only on the island the player is on; book, moment and nudges hooked up; HUD untouched", function()
 	local idx = fs.readFile("src/Client/UI/Panels/Index.luau")
-	t.ok(string.find(idx, "focus.island == g.id", 1, true) ~= nil, "strip on the focus island's tab only")
+	t.ok(string.find(idx, "stage.island ~= g.id", 1, true) ~= nil, "the stamp folds in on the focus island's tab only")
+	t.ok(string.find(idx, "stampStrip", 1, true) == nil, "no separate strip band")
 	t.ok(string.find(idx, "stampButton(api)", 1, true) ~= nil, "Stamps header button")
 	t.ok(string.find(idx, '"stamps", "pity"', 1, true) ~= nil, "the panel re-renders on stamps and pity")
 	local ui = fs.readFile("src/Client/UI/UI.client.luau")

@@ -86,6 +86,74 @@ local function autoText(parent: Instance, text: string, font: string, size: numb
 	return l
 end
 
+-- Pass 9 (Stage Stamps R5, pity meter R3): the stage the player is on, when this tab is its island and it has a set.
+local function stampFocus(api: any, g: PanelModels.IndexGroup): (any?, any?)
+	local stage = api.config.StageById[StageStamps.focusStageId(nil)]
+	if not stage or stage.island ~= g.id then
+		return nil, nil
+	end
+	local p = StageStamps.progress(stage.id)
+	if not p or not p.eligible then
+		return nil, nil
+	end
+	return stage, p
+end
+
+-- The folded stamp row (rects from IndexLook.header): the medal (faint until stamped), "Clover Steps: 2 of 3", one
+-- pip per species of the set (the island's colour once caught), and in the bar row the Legendary meter as a slim
+-- pill that fills as the tames go by ("Legendary in 23 tames"), or the stamps to the next skill point where pity is
+-- off. The Stamps header button opens the book; nothing here is a tap target (all under the 44 pt minimum).
+local function stampRow(card: Instance, api: any, r: any, stage: any, p: any)
+	local P = T7.colours
+	local isl = T7.island[stage.island] or T7.island.Meadow
+	local stamped = p.stamped or p.complete
+	local medal = Ui.icon("medal", r.icon.w, if stamped then nil else P.inkFaint, card)
+	medal.Name = "StampMedal"
+	medal.Position = UDim2.fromOffset(r.icon.x, r.icon.y)
+	medal.ZIndex = 6
+	local line = if stamped
+		then Copy.render(Copy.stamps.headerDone, { stage = stage.displayName })
+		else Copy.render(Copy.stamps.headerLine, { stage = stage.displayName, have = p.have, total = p.total })
+	Kit.fit(card, line, Kit.type("label"), isl.onLight, Enum.TextXAlignment.Left, UDim2.fromOffset(r.text.w, r.text.h), UDim2.fromOffset(r.text.x, r.text.y)).ZIndex = 6
+	for i, id in p.set do
+		local caught = p.caught[id] == true
+		local pip = Ui.make("Frame", {
+			Name = "Pip" .. i, BorderSizePixel = 0, Size = UDim2.fromOffset(r.pip, r.pip),
+			Position = UDim2.fromOffset(r.pips.x + (i - 1) * (r.pip + r.pipGap), r.pips.y),
+			BackgroundColor3 = Ui.rgb(if caught then isl.primary else P.paperWell), ZIndex = 6, Active = false,
+		}, card)
+		Ui.corner(pip, r.pip)
+		Ui.stroke(pip, 1, P.ink)
+	end
+	-- the meter pill in the bar row
+	local m = r.meter
+	local pill = Ui.make("Frame", {
+		Name = "StampMeter", BorderSizePixel = 0, Size = UDim2.fromOffset(m.w, m.h), Position = UDim2.fromOffset(m.x, m.y),
+		BackgroundColor3 = Ui.rgb(P.paperWell), ZIndex = 5, Active = false, ClipsDescendants = true,
+	}, card)
+	Ui.corner(pill, m.h)
+	Ui.stroke(pill, T7.outline.thin, P.ink)
+	local meter, islandId = StageStamps.pity(nil)
+	local text: string
+	local icon: string
+	if meter.show then
+		text, icon = StageStamps.pityText(meter), "crown"
+		local fill = Ui.make("Frame", {
+			Name = "Fill", BorderSizePixel = 0, Size = UDim2.new(meter.ratio, 0, 1, 0),
+			BackgroundColor3 = Ui.rgb(QuestModel.wash(T7.accent.gold.base, if meter.due then 0.1 else 0.45)), ZIndex = 5, Active = false,
+		}, pill)
+		Ui.corner(fill, m.h)
+		StageStamps.markMeterSeen(meter, islandId)
+	else
+		text, icon = StageStamps.pointLine(nil), "skillpoint"
+	end
+	local is = math.max(16, m.h - 2)
+	local ic = Ui.icon(icon, is, nil, pill)
+	ic.Position = UDim2.fromOffset(4, math.floor((m.h - is) / 2))
+	ic.ZIndex = 7
+	Kit.fit(pill, text, Kit.type("micro"), P.ink, Enum.TextXAlignment.Left, UDim2.fromOffset(m.w - is - 12, m.h), UDim2.fromOffset(is + 8, 0)).ZIndex = 7
+end
+
 local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, order: number): GuiObject
 	local isl = island(api, g.id)
 	local p1, p2 = PanelModels.islandHeader(isl)
@@ -94,12 +162,18 @@ local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, o
 	local each = api.config.Economy.indexSetBoost or 0
 	local W = api.contentW
 	local hasGoal = prog.state ~= "none"
-	local r = IndexLook.header(W, api.form, hasGoal)
+	-- pass 9: on the tab of the island the player is on, the stage's stamp folds into the header (IndexLook.header)
+	local stampStage, stampProg = stampFocus(api, g)
+	local r = IndexLook.header(W, api.form, hasGoal, if stampProg then #stampProg.set else nil)
 	local card = Kit.card(content, r.h, nil, order)
 	local ink = T7.colours.ink
 	local valueSize = Kit.type("button")
 
-	Kit.fit(card, g.name, Kit.type("heading"), ink, Enum.TextXAlignment.Left, UDim2.fromOffset(r.name.w, r.name.h), UDim2.fromOffset(r.name.x, r.name.y)).ZIndex = 5
+	if r.stamp and stampStage and stampProg then
+		stampRow(card, api, r.stamp, stampStage, stampProg)
+	else
+		Kit.fit(card, g.name, Kit.type("heading"), ink, Enum.TextXAlignment.Left, UDim2.fromOffset(r.name.w, r.name.h), UDim2.fromOffset(r.name.x, r.name.y)).ZIndex = 5
+	end
 	local bar = paletteBar(card, prog.ratio, g.id, UDim2.fromOffset(r.bar.w, r.bar.h), UDim2.fromOffset(r.bar.x, r.bar.y))
 	local found = Copy.render(Copy.panels.indexSetFound, { found = prog.found, total = prog.total })
 	Kit.fit(bar, found, Kit.type("label"), ink, Enum.TextXAlignment.Center, UDim2.fromScale(1, 1), UDim2.new()).ZIndex = 8
@@ -455,77 +529,6 @@ local function stampButton(api: any)
 	})
 end
 
--- The stamp strip for the stage the player is on (only on that island's tab): the medal, "Clover Steps stamp" over
--- "2 of 3 species: Puff Bun, Clovertoe, ?", and one chip on the right: the Legendary meter where pity runs there,
--- else the stamps to the next skill point. The whole strip opens the book. Rects are StampLook.strip.
-local function stampStrip(content: Instance, api: any, order: number): GuiObject?
-	local cfg = api.config
-	local stageId = StageStamps.focusStageId(nil)
-	local stage = cfg.StageById[stageId]
-	local p = StageStamps.progress(stageId)
-	if not stage or not p or not p.eligible then
-		return nil
-	end
-	local W = api.contentW
-	local r = StampLook.strip(W, api.form)
-	local card = Kit.card(content, r.h, nil, order)
-	local ink = T7.colours.ink
-	local isl = T7.island[stage.island] or T7.island.Meadow
-	local medal = Ui.icon("medal", r.icon.w, if p.stamped then nil else T7.colours.inkFaint, card)
-	medal.Position = UDim2.fromOffset(r.icon.x, r.icon.y)
-	medal.ZIndex = 6
-	if not p.stamped then
-		(medal :: any).ImageTransparency = 0.35
-	end
-	Kit.fit(card, Copy.render(Copy.stamps.stripTitle, { stage = stage.displayName }), Kit.type("label"), isl.onLight, Enum.TextXAlignment.Left,
-		UDim2.fromOffset(r.title.w, r.title.h), UDim2.fromOffset(r.title.x, r.title.y)).ZIndex = 6
-	local line: string
-	if p.stamped or p.complete then
-		line = Copy.render(Copy.stamps.stripDone, { total = p.total })
-	else
-		local names: { string } = {}
-		local caught: { boolean } = {}
-		for i, id in p.set do
-			local c = cfg.CreatureById[id]
-			names[i] = if c then c.displayName else id
-			caught[i] = p.caught[id] == true
-		end
-		local microSize = Kit.type("micro")
-		local list = StampLook.speciesList(names, caught, Copy.stamps.unknown, StampLook.charsFor(r.line.w, microSize) - 16)
-		line = if list
-			then Copy.render(Copy.stamps.stripLine, { have = p.have, total = p.total, list = list })
-			else Copy.render(Copy.stamps.stripLineShort, { have = p.have, total = p.total, n = p.need })
-	end
-	Kit.fit(card, line, Kit.type("micro"), T7.colours.inkSoft, Enum.TextXAlignment.Left, UDim2.fromOffset(r.line.w, r.line.h), UDim2.fromOffset(r.line.x, r.line.y)).ZIndex = 6
-
-	-- the right chip: the Legendary meter (R3) when pity runs where the player stands, else the next skill point
-	local meter, island = StageStamps.pity(nil)
-	local chip = chipFrame(card, if meter.show then "PityMeter" else "NextPoint", r.chip, if meter.due then QuestModel.wash(T7.accent.gold.base, 0.35) else T7.colours.paperWell)
-	if meter.show then
-		local ic = Ui.icon("crown", math.floor(r.chip.h * 0.62), nil, chip)
-		ic.LayoutOrder = 1
-		ic.ZIndex = 7
-		local col = Ui.make("Frame", { Name = "Meter", BackgroundTransparency = 1, Size = UDim2.fromOffset(r.chip.w - math.floor(r.chip.h * 0.62) - 22, r.chip.h - 8), LayoutOrder = 2, ZIndex = 7 }, chip)
-		Kit.fit(col, StageStamps.pityText(meter), Kit.type("micro"), ink, Enum.TextXAlignment.Left, UDim2.new(1, 0, 0, math.floor((r.chip.h - 8) * 0.6)), UDim2.new()).ZIndex = 8
-		local bar = Ui.progress(col, { ratio = meter.ratio, variant = "gold", height = 8, stroke = 0 })
-		bar.frame.Position = UDim2.new(0, 0, 1, -9)
-		bar.frame.Size = UDim2.new(1, 0, 0, 8)
-		bar.frame.ZIndex = 8
-		StageStamps.markMeterSeen(meter, island)
-	else
-		local ic = Ui.icon("skillpoint", math.floor(r.chip.h * 0.62), nil, chip)
-		ic.LayoutOrder = 1
-		ic.ZIndex = 7
-		autoText(chip, StageStamps.pointLine(nil), "bodyBold", Kit.type("micro"), ink, 2)
-	end
-	local hit = Ui.make("TextButton", { Name = "Hit", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 12 }, card)
-	hit.Activated:Connect(function()
-		api.audio.play("uiClick", 0.5)
-		openBook(api, "card")
-	end)
-	return Kit.holder(card)
-end
-
 ------------------------------------------------------------------------ detail popover
 -- Tap a cell: a card pops from it with the big icon, tier word, island, times caught, first-caught date and income.
 -- An undiscovered creature shows its silhouette and a hint. A tap anywhere closes it. Lives in the host overlay.
@@ -650,17 +653,9 @@ return {
 		-- Polish pass 8 (Index item 2): a one-band collection header leads on every tab (76 to 92 px, so the grid's
 		-- first row still shows), then the grid, then the rewards row. The header carries the next milestone, which
 		-- is why Rares (QA ui7 round 3, m7) no longer needs its rewards row first.
-		table.insert(items, setCard(content, api, g, 0)) -- 0: the stamp strip (1) sits between it and the grid (2)
-		-- pass 9: the stamp strip for the stage the player is on, on that island's tab only (the other tabs keep the
-		-- pass 8 layout: header, then two full rows of cells on a 720p PC)
+		table.insert(items, setCard(content, api, g, 1))
+		-- pass 9: the Stamps header button opens the stamp book (the stage's stamp is folded into the header)
 		stampButton(api)
-		local focus = api.config.StageById[StageStamps.focusStageId(nil)]
-		if focus and focus.island == g.id then
-			local strip = stampStrip(content, api, 1)
-			if strip then
-				table.insert(items, strip)
-			end
-		end
 		table.insert(items, rewardsCard(content, api, g, 3))
 		local metrics = table.clone(PanelModels.indexCell(api.form))
 		metrics.w = PanelModels.indexGrid(api.contentW - 4, api.form).cellW -- left-aligned and filling the row
