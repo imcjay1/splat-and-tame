@@ -338,7 +338,96 @@ def _hub_direction(island: str) -> np.ndarray:
     return d / n if n > 1e-6 else np.array([0.0, 1.0])
 
 
-def _heights(height, rgb, rim_h, foot, x0, z0, px, quant, band, hub_dir):
+# ---------------------------------------------------------------- render6 (13 Dec 2026): break the slabs
+# The review of v118 still saw striped slabs with flat faces and straight edges from the spawns. Three changes, all
+# deterministic (seeded by the island) and all inside the far mesh, so the rim clip and the far-lod check are untouched:
+#   LUMP     the top silhouette rises and falls with low-frequency noise: up to LUMP_EDGE studs within LUMP_BAND of a
+#            drop or the island edge (the outline the hub sees), LUMP_TOP over plateau tops;
+#   TAPER    every inside drop of more than TAPER_MIN studs gets a ledge TAPER_DEPTH deep whose depth changes every
+#            TAPER_BLOCK studs along the wall, so a cliff face steps in and out instead of standing as one flat plane;
+#   both are whole blocks (per-cell noise stopped the greedy merge: 75k triangles) and only on the FRONT_SHARE of the
+#   island the hub sees; the facing band of 4-stud cells gives way to them (about 20k triangles each);
+#   WAVE     the wall texture's rows are shifted up and down by noise along the wall and their brightness jitters, so
+#            the strata from the side render wave instead of running ruler-straight.
+LUMP_EDGE = 12.0
+LUMP_TOP = 0.0     # plateau tops stay flat (they merge into big quads; lumps there cost triangles, not outline)
+LUMP_BLOCK = 32.0  # lumps change every 32 studs and ledges every 16 (whole blocks, so tops keep merging)
+LUMP_BAND = 16.0
+LUMP_SCALE = 48.0   # studs per noise cell
+TAPER_MIN = 12.0
+FRONT_SHARE = 0.6  # share of the island's depth, from the hub side, that gets LUMP and TAPER
+TAPER_STEPS = 1
+TAPER_BLOCK = 16.0
+TAPER_DEPTH = (4.0, 10.0)  # studs a ledge steps down, chosen per block
+WAVE_AMP = 2.5      # studs of vertical wave in the wall bands
+WAVE_SCALE = 14.0
+WAVE_SHADE = 0.10   # +- brightness jitter
+
+
+def _vnoise(x, z, scale, seed):
+    """Smooth value noise in [-1, 1] at (x, z), one random value per `scale`-stud lattice point."""
+    def h(ix, iz):
+        v = (ix * 374761393 + iz * 668265263 + seed * 1442695041) & 0xFFFFFFFF
+        v = ((v ^ (v >> 13)) * 1274126177) & 0xFFFFFFFF
+        return ((v ^ (v >> 16)) & 0xFFFF) / 32767.5 - 1.0
+    fx, fz = np.asarray(x, float) / scale, np.asarray(z, float) / scale
+    ix, iz = np.floor(fx).astype(np.int64), np.floor(fz).astype(np.int64)
+    tx, tz = fx - ix, fz - iz
+    tx, tz = tx * tx * (3 - 2 * tx), tz * tz * (3 - 2 * tz)
+    a, b = h(ix, iz), h(ix + 1, iz)
+    c, d = h(ix, iz + 1), h(ix + 1, iz + 1)
+    return (a * (1 - tx) + b * tx) * (1 - tz) + (c * (1 - tx) + d * tx) * tz
+
+
+def _break_up(hc, cell, x0, z0, q, seed, front=None):
+    """LUMP and TAPER (see above) on a filled 4-stud height grid."""
+    ni, nj = hc.shape
+    f = np.isfinite(hc)
+    X, Z = np.meshgrid(x0 + (np.arange(ni) + 0.5) * cell, z0 + (np.arange(nj) + 0.5) * cell, indexing="ij")
+    # distance (in cells) to the nearest drop of 6+ studs or the edge, up to the band
+    pad = np.pad(np.where(f, hc, -1e9), 1, constant_values=-1e9)
+    nbmin = np.minimum.reduce([pad[:-2, 1:-1], pad[2:, 1:-1], pad[1:-1, :-2], pad[1:-1, 2:]])
+    edge = f & (hc - nbmin > 6)
+    dist = np.where(edge, 0.0, np.inf)
+    for _ in range(int(LUMP_BAND / cell) + 1):
+        pd = np.pad(dist, 1, constant_values=np.inf)
+        dist = np.minimum(dist, np.minimum.reduce([pd[:-2, 1:-1], pd[2:, 1:-1], pd[1:-1, :-2], pd[1:-1, 2:]]) + 1)
+    w = np.clip(1 - dist * cell / LUMP_BAND, 0, 1)
+    amp = LUMP_TOP + (LUMP_EDGE - LUMP_TOP) * w
+    # noise sampled at LUMP_BLOCK centres, so a lump is a whole block (the 4-stud cells inside it stay equal)
+    BX = (np.floor((X - x0) / LUMP_BLOCK) + 0.5) * LUMP_BLOCK + x0
+    BZ = (np.floor((Z - z0) / LUMP_BLOCK) + 0.5) * LUMP_BLOCK + z0
+    n = _vnoise(BX, BZ, LUMP_SCALE, seed) * 0.7 + _vnoise(BX, BZ, LUMP_SCALE / 3, seed + 7) * 0.3
+    # the band weight too, per block (its largest cell), so it does not split the block
+    wb = {}
+    keyx, keyz = ((BX - x0) // LUMP_BLOCK).astype(int), ((BZ - z0) // LUMP_BLOCK).astype(int)
+    for a, b, v in zip(keyx.ravel(), keyz.ravel(), w.ravel()):
+        wb[(a, b)] = max(wb.get((a, b), 0.0), v)
+    wB = np.vectorize(lambda a, b: wb[(a, b)])(keyx, keyz)
+    amp = LUMP_TOP + (LUMP_EDGE - LUMP_TOP) * wB
+    step = 2.0
+    if front is not None:
+        amp = amp * front
+    out = np.where(f, hc + np.round(n * amp / step) * step, np.nan)
+    # TAPER: one or two ledges on every inside drop, their depth wandering along the wall
+    for it in range(TAPER_STEPS):
+        f = np.isfinite(out)
+        pad = np.pad(np.where(f, out, np.nan), 1, constant_values=np.nan)
+        nbs = np.stack([pad[:-2, 1:-1], pad[2:, 1:-1], pad[1:-1, :-2], pad[1:-1, 2:]])
+        with np.errstate(all="ignore"):
+            low = np.nanmin(nbs, axis=0)
+        drop = out - low
+        TX8 = (np.floor((X - x0) / TAPER_BLOCK) + 0.5) * TAPER_BLOCK + x0
+        TZ8 = (np.floor((Z - z0) / TAPER_BLOCK) + 0.5) * TAPER_BLOCK + z0
+        tn = np.round((_vnoise(TX8, TZ8, 16.0, seed + 31 + it) + 1) * 2) / 4  # 5 ledge depths, per 8-stud block
+        # a fixed ledge depth per block (not a share of the drop, which differs cell by cell and stops merging)
+        depth = np.minimum(TAPER_DEPTH[0] + (TAPER_DEPTH[1] - TAPER_DEPTH[0]) * tn, drop * 0.5)
+        cut = np.where(f & np.isfinite(low) & (drop > TAPER_MIN) & (True if front is None else front > 0), depth, 0.0)
+        out = np.where(cut > 0, np.round((out - cut) / 2.0) * 2.0, out)
+    return out
+
+
+def _heights(height, rgb, rim_h, foot, x0, z0, px, quant, band, hub_dir, seed=0):
     """4-stud cell heights (silhouette percentile, 1-stud steps), with every cell outside the facing band set to its
     8-stud block's height; plus mean colours, the lowest art per cell (for skirts) and the grid size."""
     cell = 4
@@ -392,6 +481,14 @@ def _heights(height, rgb, rim_h, foot, x0, z0, px, quant, band, hub_dir):
         if not grow.any():
             break
         hc = np.where(grow, nb, hc)
+    # only the part of the island the hub sees (FRONT_SHARE of its depth, in 32-stud steps so blocks stay whole)
+    smin = proj[present].min() if present.any() else 0.0
+    cut_at = smax - FRONT_SHARE * (smax - smin)
+    PB = (np.floor((X - x0) / 32) + 0.5) * 32 + x0, (np.floor((Z - z0) / 32) + 0.5) * 32 + z0
+    pproj = (PB[0] - ISLAND / 2) * hub_dir[0] + (PB[1] - ISLAND / 2) * hub_dir[1]
+    front = (pproj >= cut_at).astype(float)
+    hc = _break_up(hc, cell, x0, z0, q, seed, front)
+    hc = np.where(np.isfinite(hc), np.round((hc + OFF_LATTICE) / q) * q - OFF_LATTICE, np.nan)  # back off the lattice
     # slivers: a cell with fewer than two filled neighbours (a stray stub in a rim notch) is dropped, so every far-mesh
     # edge has the rim under it
     for _ in range(4):
@@ -613,9 +710,13 @@ def _mesh_v4(hc, colc, cell, x0, z0, skirt, inset, low, rgb, height, px, art):
             us = a + (np.arange(w) - 0.5) * ws  # texel centres, one texel of border either side
             ys = hi - (np.arange(h) - 0.5) * ws
             ci = np.clip(np.floor(us - a0).astype(int), 0, A - 1)
-            ri = np.clip(np.floor(y_top - ys).astype(int), 0, Hy - 1)
-            block = side[ri][:, ci]
-            got = hit[ri][:, ci]
+            # WAVE: each column of the wall samples the side render shifted up or down by noise along the wall
+            wseed = int(abs(plane) * 7 + axis * 13 + (sg > 0)) & 0xFFFF
+            dy = _vnoise(us, np.full_like(us, plane), WAVE_SCALE, wseed) * WAVE_AMP
+            RI = np.clip(np.floor(y_top - ys[:, None] - dy[None, :]).astype(int), 0, Hy - 1)
+            CI = np.broadcast_to(ci[None, :], RI.shape)
+            block = side[RI, CI] * (1 + WAVE_SHADE * _vnoise(us[None, :], ys[:, None], 6.0, wseed + 3))[..., None]
+            got = hit[RI, CI]
             # where nothing stands behind the plane: the shaded top colour of the cell above the wall
             cells_i = np.clip(np.floor(((us if axis == 2 else np.full_like(us, plane - sg * 1.0)) - x0) / cell).astype(int), 0, ni - 1)
             cells_j = np.clip(np.floor(((us if axis == 0 else np.full_like(us, plane - sg * 1.0)) - z0) / cell).astype(int), 0, nj - 1)
@@ -664,7 +765,8 @@ def build(island: str, target_tris: int = TARGET_TRIS, px: float = 1.0, quant: f
     hub_dir = _hub_direction(island)
     best = None
     for band in FACING_BANDS:
-        hc, colc, low, cell, k, ni, nj = _heights(height, rgb, rim_h, foot, x0, z0, px, quant, band, hub_dir)
+        hc, colc, low, cell, k, ni, nj = _heights(height, rgb, rim_h, foot, x0, z0, px, quant, band, hub_dir,
+                                                   seed=sum(map(ord, island)))
         P, N, UV, I, img = _mesh_v4(hc, colc, cell, x0, z0, skirt, inset, low, rgb, height, px,
                                     (tris, uvs, cols, tex, textures))
         best = (P, N, UV, I, img, band)
