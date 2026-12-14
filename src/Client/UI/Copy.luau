@@ -834,12 +834,9 @@ Copy.toasts.StageStampBackfillPoints = { text = "{count} stage stamps added to y
 Copy.toasts.PityNear = { text = "Legendary in {n} tames", tone = "info", seconds = 3 }
 Copy.toasts.PityDue = { text = "A Legendary is waiting nearby. Find it!", tone = "good", seconds = 4 }
 Copy.stamps = {
-	-- the Index strip
-	stripTitle = "{stage} stamp",
-	stripLine = "{have} of {total} species: {list}",
-	stripLineShort = "{have} of {total} species, {n} to find",
-	stripDone = "Stamped. All {total} species caught",
-	unknown = "?",
+	-- the stamp row folded into the Index header
+	headerLine = "{stage}: {have} of {total}",
+	headerDone = "{stage}: stamped",
 	pointIn = "Skill point in {n} stamps",
 	pointInOne = "Skill point in 1 stamp",
 	-- the book
