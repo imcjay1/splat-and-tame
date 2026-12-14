@@ -4,22 +4,38 @@ local Icons7 = {}
 
 Icons7.ids = {
 	["alert"] = "rbxassetid://128681769289315",
+	["alpha"] = "rbxassetid://127973136820194",
+	["arrow_right"] = "rbxassetid://70827461046314",
 	["branch_blaster"] = "rbxassetid://77759913917609",
 	["branch_companion"] = "rbxassetid://93424971559631",
 	["branch_fortune"] = "rbxassetid://89979831469893",
 	["branch_taming"] = "rbxassetid://75537159309376",
 	["check"] = "rbxassetid://86775950486443",
 	["chest"] = "rbxassetid://130450436129719",
+	["chest_open"] = "rbxassetid://127394983106321",
 	["clock"] = "rbxassetid://120887373316128",
 	["close"] = "rbxassetid://123277914677665",
 	["coin"] = "rbxassetid://108105326741946",
+	["collect"] = "rbxassetid://112943356472482",
+	["crown"] = "rbxassetid://120334585278063",
 	["daily"] = "rbxassetid://72152133854362",
 	["egg"] = "rbxassetid://78579244017244",
+	["flock"] = "rbxassetid://134531150973213",
+	["fuse"] = "rbxassetid://80847639060056",
+	["gate"] = "rbxassetid://89763003233035",
 	["goals"] = "rbxassetid://71639853214660",
+	["golden"] = "rbxassetid://115018201196949",
+	["heart"] = "rbxassetid://76217331567353",
 	["index"] = "rbxassetid://80684615543254",
+	["info"] = "rbxassetid://88355030260431",
 	["island"] = "rbxassetid://72688727230637",
+	["leaderboard"] = "rbxassetid://110361961822280",
+	["level_up"] = "rbxassetid://90585101539948",
+	["lightning"] = "rbxassetid://73675260233899",
 	["lock"] = "rbxassetid://88254339138814",
 	["map"] = "rbxassetid://131318882959774",
+	["medal"] = "rbxassetid://100803233169856",
+	["music"] = "rbxassetid://124242579993802",
 	["node_alphahunter"] = "rbxassetid://88791658159769",
 	["node_alphapack"] = "rbxassetid://104315468166254",
 	["node_bigsplat"] = "rbxassetid://132115598621048",
@@ -53,10 +69,17 @@ Icons7.ids = {
 	["node_treasurenose"] = "rbxassetid://80492676061830",
 	["node_whistle"] = "rbxassetid://95840703505082",
 	["pen"] = "rbxassetid://103160916528358",
+	["pen_full"] = "rbxassetid://115837664943701",
+	["pet_level"] = "rbxassetid://70775956913787",
 	["pets"] = "rbxassetid://104723980500298",
+	["plus"] = "rbxassetid://93047598896320",
 	["quests"] = "rbxassetid://126805465567339",
+	["rare"] = "rbxassetid://74537270409828",
 	["rebirth"] = "rbxassetid://85030110022333",
+	["robux"] = "rbxassetid://93157098229342",
+	["rush"] = "rbxassetid://121311795269891",
 	["settings"] = "rbxassetid://125622799039604",
+	["shiny"] = "rbxassetid://103743494772807",
 	["shop"] = "rbxassetid://104582906680624",
 	["shop_autotag"] = "rbxassetid://137267935175701",
 	["shop_biggerpen"] = "rbxassetid://70594735884440",
@@ -68,6 +91,9 @@ Icons7.ids = {
 	["shop_vip"] = "rbxassetid://97508461287662",
 	["skillpoint"] = "rbxassetid://89654266987298",
 	["skills"] = "rbxassetid://114915904199282",
+	["skip"] = "rbxassetid://140152404095400",
+	["sound"] = "rbxassetid://83922940104166",
+	["sparkle"] = "rbxassetid://113329031010149",
 	["star"] = "rbxassetid://117937882996904",
 	["stat_coins"] = "rbxassetid://115010065271031",
 	["stat_crit"] = "rbxassetid://117513725715419",
@@ -78,7 +104,14 @@ Icons7.ids = {
 	["stat_range"] = "rbxassetid://130212020281568",
 	["stat_speed"] = "rbxassetid://106932568180867",
 	["stat_xp"] = "rbxassetid://75710027421905",
+	["streak"] = "rbxassetid://134803743913481",
+	["tame"] = "rbxassetid://91215723408554",
+	["unlock"] = "rbxassetid://79868312664787",
+	["upgrade"] = "rbxassetid://137292987774320",
+	["warning"] = "rbxassetid://127858907692334",
+	["weekly"] = "rbxassetid://120769238750076",
 }
+Icons7.SECTIONS = { "hud", "stat", "branch", "node", "product", "quest", "questTab", "toast", "milestone", "trait", "goal", "setting", "feature", "look" }
 Icons7.hud = {
 	["daily"] = "daily",
 	["goals"] = "goals",
@@ -155,6 +188,96 @@ Icons7.product = {
 	["PetSlots"] = "shop_petslots",
 	["VIP"] = "shop_vip",
 }
+Icons7.quest = {
+	["Alpha"] = "alpha",
+	["Chest"] = "chest",
+	["DailyClaim"] = "daily",
+	["EarnCoins"] = "stat_coins",
+	["EquipPet"] = "pets",
+	["Fuse"] = "fuse",
+	["JoinFlock"] = "flock",
+	["NewSpecies"] = "index",
+	["PetLevel"] = "pet_level",
+	["QuestClaim"] = "quests",
+	["RushRare"] = "rare",
+	["StageUnlock"] = "gate",
+	["Tame"] = "tame",
+	["TameEpic"] = "rare",
+	["TameRare"] = "rare",
+	["VisitStage"] = "island",
+}
+Icons7.questTab = {
+	["rush"] = "rush",
+	["today"] = "quests",
+	["weekly"] = "weekly",
+}
+Icons7.toast = {
+	["bad"] = "close",
+	["collect"] = "collect",
+	["good"] = "check",
+	["info"] = "info",
+	["levelUp"] = "level_up",
+	["locked"] = "lock",
+	["milestone"] = "medal",
+	["penFull"] = "pen_full",
+	["rush"] = "rush",
+	["unlock"] = "unlock",
+	["warn"] = "warning",
+}
+Icons7.milestone = {
+	["rush"] = "rush",
+	["sets"] = "island",
+	["shinies"] = "shiny",
+	["species"] = "index",
+	["stars"] = "star",
+	["tames"] = "tame",
+	["weekly"] = "weekly",
+}
+Icons7.trait = {
+	["Coins"] = "stat_coins",
+	["Luck"] = "stat_luck",
+	["Paint"] = "stat_paint",
+	["Reach"] = "stat_range",
+	["Speed"] = "stat_speed",
+}
+Icons7.goal = {
+	["AllStages"] = "map",
+	["BuyUpgrade"] = "upgrade",
+	["Claim"] = "goals",
+	["CrossBridge"] = "island",
+	["EquipPet"] = "pets",
+	["Explore"] = "map",
+	["FirstTame"] = "tame",
+	["IndexFor"] = "index",
+	["Onboarding"] = "star",
+	["PenSpace"] = "pen",
+	["Rebirth"] = "rebirth",
+	["RebirthFor"] = "rebirth",
+	["SaveFor"] = "stat_coins",
+	["SpendPoints"] = "skillpoint",
+	["Tame3"] = "tame",
+	["TamesFor"] = "tame",
+	["UnlockReady"] = "unlock",
+	["UpgradeFor"] = "upgrade",
+}
+Icons7.setting = {
+	["lowEffects"] = "lightning",
+	["music"] = "music",
+	["reducedMotion"] = "clock",
+	["sfx"] = "sound",
+	["skipCinematics"] = "skip",
+}
+Icons7.feature = {
+	["Fusion"] = "fuse",
+	["MakeGold"] = "golden",
+	["MakeShiny"] = "shiny",
+	["default"] = "unlock",
+}
+Icons7.look = {
+	["Gold"] = "golden",
+	["Shiny"] = "shiny",
+	["Star"] = "star",
+}
 Icons7.tiles = {
 	["burst"] = "rbxassetid://74294863008750",
 	["dot_grid"] = "rbxassetid://76401638582949",
@@ -169,6 +292,16 @@ Icons7.store = {
 	["PetSlots"] = "rbxassetid://139200270848542",
 	["VIP"] = "rbxassetid://90456960991474",
 }
+
+-- The icon key a lookup section maps `name` to (e.g. Icons7.key("quest", "JoinFlock") == "flock"), else `fallback`.
+function Icons7.key(section: string, name: string, fallback: string?): string
+	local sec = (Icons7 :: any)[section]
+	local v = if type(sec) == "table" then sec[name] else nil
+	if type(v) == "string" and Icons7.ids[v] ~= nil then
+		return v
+	end
+	return fallback or ""
+end
 
 -- Image id for an icon key, a mapping section entry (e.g. Icons7.get("node", "SplatCrit")), or "" when missing.
 function Icons7.get(sectionOrKey: string, name: string?): string
