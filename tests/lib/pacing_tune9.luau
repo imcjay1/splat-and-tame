@@ -13,7 +13,8 @@
 --   * rebirth 1 opens at Economy.rebirth.minHighestStage and costs rebirthOneMinutes of that income (players take
 --     it as soon as they can afford it); rebirth 2 costs rebirthTwoMinutes of the income on arrival at the stage
 --     before the gate that needs it; rebirth 3 (the first endgame one) takes endgameFirstMinutes after stage 80.
---   * PlayerLevel requirements: levelShare of the level the typical player holds on arrival (two passes).
+--   * PlayerLevel requirements: levelShare of the level the typical player holds on arrival (two passes), never
+--     above PlayerData.seedLevel(order), the level an old save migrated at that stage is given.
 local fs = require("@lune/fs")
 local process = require("@lune/process")
 local serde = require("@lune/serde")
@@ -22,6 +23,7 @@ local Stages = require("../../src/Shared/Config/Stages") :: { any }
 local Economy = require("../../src/Shared/Config/Economy") :: any
 local Rebalance = require("../../src/Shared/Config/Rebalance") :: any
 local Progress = require("../../src/Shared/Logic/Progress")
+local PlayerData = require("../../src/Shared/Contracts/PlayerData")
 
 local plan = Rebalance.pass9
 local FIXED: { [string]: number } = { Meadow_02 = 640, Meadow_03 = 1900 } -- the onboarding copy quotes them
@@ -194,7 +196,8 @@ for p = 1, 2 do
 	for _, st in Stages do
 		local g = gateOf(st, "PlayerLevel")
 		if g and result.levels[st.id] then
-			g.level = math.max(1, math.floor(result.levels[st.id] * plan.levelShare))
+			-- never above the level a migrated old save at this stage is seeded with (PlayerData.seedLevel)
+			g.level = math.max(1, math.min(math.floor(result.levels[st.id] * plan.levelShare), PlayerData.seedLevel(st.order)))
 		end
 	end
 end

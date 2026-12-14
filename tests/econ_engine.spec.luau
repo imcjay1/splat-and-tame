@@ -385,18 +385,18 @@ t.test("offline: computed on load, capped, claimable once", function()
 	s.data.coins = 0
 	s.data.lastOnlineAt = NOW - 3600
 	E.onLoad(s, ctx)
-	-- pass 4 (Retention.offline): 40% for up to 2 hours
-	t.eq(s.data.offline.pendingCoins, 4 * 0.4 * 3600)
+	-- Retention.offline: 30% (pass 9; was 40%) for up to 2 hours
+	t.eq(s.data.offline.pendingCoins, 4 * 0.3 * 3600)
 	t.eq(s.data.offline.pendingSeconds, 3600)
 	t.eq(s.data.stats.sessions, 1)
 	local c = E.claimOffline(s, ctx)
-	t.ok(c.ok); t.eq(c.data.coins, 5760); t.eq(s.data.coins, 5760)
+	t.ok(c.ok); t.eq(c.data.coins, 4320); t.eq(s.data.coins, 4320)
 	t.eq(E.claimOffline(s, ctx).code, "NotReady")
 	-- cap
 	s.data.lastOnlineAt = NOW - 100 * 3600
 	E.onLoad(s, ctx)
 	t.eq(s.data.offline.pendingSeconds, 2 * 3600)
-	t.eq(s.data.offline.pendingCoins, 4 * 0.4 * 2 * 3600)
+	t.eq(s.data.offline.pendingCoins, 4 * 0.3 * 2 * 3600)
 	-- under two minutes away: nothing
 	local quick = newSession(); tame(quick, ctx, "PuffBun"); quick.data.lastOnlineAt = NOW - 119
 	E.onLoad(quick, ctx)

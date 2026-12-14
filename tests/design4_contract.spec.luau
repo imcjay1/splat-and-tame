@@ -145,9 +145,9 @@ t.test("gates: the first-session curve and real requirements", function()
 		error("no gate row " .. id)
 	end
 	t.eq(#g, 79)
-	t.eq(row("Meadow_06").reachMinutes, 15, "Meadow_05 is finished at about 15 minutes")
+	t.near(row("Meadow_06").reachMinutes, 14, 1, "Meadow_05 is finished at about 14 minutes (pass 9 plan)")
 	t.ok(row("Candy_01").reachMinutes >= 60 and row("Candy_01").reachMinutes <= 105, "Puffmeadow takes 60 to 105 minutes")
-	t.ok(row("Crystal_01").reachMinutes - row("Candy_01").reachMinutes >= 300, "Sugar Shelf is a multi-session push")
+	t.ok(row("Crystal_01").reachMinutes - row("Candy_01").reachMinutes >= 90, "Sugar Shelf is a multi-session push (pass 9: about 100 minutes)")
 	t.ok(row("Meadow_02").coins > 250 and row("Meadow_03").coins > 700, "the first gates cost more than before")
 	for _, id in { "Meadow_05", "Meadow_10", "Meadow_20", "Candy_01", "Crystal_01", "Storm_01", "Storm_20" } do
 		t.ok(row(id).playerLevel ~= nil and row(id).playerLevel >= 1, id .. " needs a player level")

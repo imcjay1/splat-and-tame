@@ -2,6 +2,8 @@
 """Writes the pass 9 tuner's output (tests/lib/pacing_tune9.luau) into Config.
 
   python3 tools/sim/apply_tune9.py /tmp/tune9.json
+  lune run tests/lib/pacing_reach9.luau /tmp/reach9.json
+  python3 tools/sim/apply_tune9.py /tmp/tune9.json --reach /tmp/reach9.json   # record the final config's reach
 
 Config/Stages.luau: every gate's Coins amount, PlayerLevel level and reachMinutes.
 Config/Rebalance.luau: gates[].coins, reachMinutes and playerLevel (the design record the contract tests read).
@@ -9,6 +11,7 @@ Config/Economy.luau: rebirth.costSchedule.
 Config/Eggs.luau: StageEggs prices (0.4 x their stage gate).
 """
 import json
+import math
 import re
 import sys
 
@@ -22,6 +25,8 @@ def fmt(x):
 def main():
     res = json.load(open(sys.argv[1]))
     gates, reach, levels = res["gates"], res["reach"], res["levelReq"]
+    if "--reach" in sys.argv:
+        reach = json.load(open(sys.argv[sys.argv.index("--reach") + 1]))["reach"]
 
     path = f"{ROOT}/src/Shared/Config/Stages.luau"
     src = open(path).read()
@@ -57,7 +62,7 @@ def main():
         return line
 
     src = re.sub(r'\{ stageId = "(\w+)", order = \d+, coins = [^\n]*\},', row, src)
-    sched = ", ".join(fmt(v) for v in res["rebirth"])
+    sched = ", ".join(fmt(v) for v in res["rebirth"][:2])  # rebirths 1 and 2 (the island ones)
     src = re.sub(r"rebirthCostSchedule = \{[^}]*\}", f"rebirthCostSchedule = {{ {sched} }}", src)
     open(path, "w").write(src)
 
@@ -74,7 +79,12 @@ def main():
         line = mm.group(0)
         sid = mm.group(1)
         if sid in gates:
-            line = re.sub(r"price = [0-9.e+]+", f"price = {sig2(0.4 * gates[sid]):.0f}", line)
+            want = 0.4 * gates[sid]
+            price = sig2(want)
+            if abs(price - want) > 0.025 * want:  # 2 significant figures, or 3 where 2 land too far off
+                e = math.floor(math.log10(want)) - 2
+                price = round(want / 10 ** e) * 10 ** e
+            line = re.sub(r"price = [0-9.e+]+", f"price = {price:.0f}", line)
         return line
 
     src = re.sub(r'stageId = "(\w+)", island = "\w+", price = [0-9.e+]+', egg, src)

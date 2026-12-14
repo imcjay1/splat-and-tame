@@ -53,8 +53,8 @@ t.test("time helpers: UTC day, countdown to 00:00 and the rounded-up Hh Mm", fun
 	t.eq(h, 0); t.eq(m, 0)
 end)
 
-t.test("Config.Quests: three slots, nine claims a day, every tier pays 3 to 15 percent", function()
-	t.eq(Cfg.slots, 3); t.eq(Cfg.dailyClaimCap, 9)
+t.test("Config.Quests: three slots, 30 claims a day (pass 9), every tier pays 3 to 15 percent", function()
+	t.eq(Cfg.slots, 3); t.eq(Cfg.dailyClaimCap, 30)
 	for name, tier in Cfg.tiers do
 		t.ok(tier.fraction >= 0.03 and tier.fraction <= 0.15, name)
 	end
@@ -98,11 +98,12 @@ t.test("targets scale with progress: tame counts and a share of the next gate", 
 	for _, d in Cfg.pool do
 		if d.id == "TameHere" then here = d elseif d.id == "EarnCoins" then earn = d end
 	end
-	t.eq(Q.targetFor(here, ctxWith({ position = 0 })), 5)
-	t.eq(Q.targetFor(here, ctxWith({ position = 1 })), 14)
+	-- pass 9 targets: TameHere 20 to 25, EarnCoins half the next gate
+	t.eq(Q.targetFor(here, ctxWith({ position = 0 })), 20)
+	t.eq(Q.targetFor(here, ctxWith({ position = 1 })), 25)
 	local mid = Q.targetFor(here, ctxWith({ position = 0.5 }))
-	t.ok(mid > 5 and mid < 14)
-	t.eq(Q.targetFor(earn, ctxWith({ nextGate = 10000 })), 3000)
+	t.ok(mid > 20 and mid < 25)
+	t.eq(Q.targetFor(earn, ctxWith({ nextGate = 10000 })), 5000)
 	t.eq(Q.targetFor(earn, ctxWith({ nextGate = 1 })), 1, "never below 1")
 end)
 
@@ -294,11 +295,11 @@ t.test("open slots obey the slot count and the daily claim cap; allDone at the c
 	t.eq(Q.openSlots(st, Cfg), 3)
 	st.active = { quest("OpenChest", 1) }
 	t.eq(Q.openSlots(st, Cfg), 2)
-	st.claimedToday = 8
-	t.eq(Q.openSlots(st, Cfg), 0, "8 claimed + 1 held = the cap of 9")
+	st.claimedToday = Cfg.dailyClaimCap - 1
+	t.eq(Q.openSlots(st, Cfg), 0, "cap - 1 claimed + 1 held = the cap")
 	st.active = {}
 	t.eq(Q.openSlots(st, Cfg), 1)
-	st.claimedToday = 9
+	st.claimedToday = Cfg.dailyClaimCap
 	t.eq(Q.openSlots(st, Cfg), 0)
 	t.ok(Q.allDone(st, Cfg))
 	st.active = { quest("OpenChest", 1) }
@@ -366,7 +367,7 @@ t.test("rewardCoins: a locked quest ignores the gate it is handed; lockLegacy ca
 	t.eq(Q.rewardCoins(q, 10000000, 25), 800)
 	t.eq(Q.rewardCoins(q, 0, 25), 800)
 	t.eq(Q.rewardCoins(quest("TameHere", 5, { coins = 3 }), 100, 25), 25, "still floored")
-	local eq = quest("EarnCoins", 300) -- 0.30 x a 1,000 gate
+	local eq = quest("EarnCoins", 500) -- 0.50 x a 1,000 gate
 	local def: any
 	for _, p in Cfg.pool do
 		if p.id == "EarnCoins" then def = p end
