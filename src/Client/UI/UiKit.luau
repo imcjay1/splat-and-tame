@@ -15,6 +15,7 @@ local Curves = require(script.Parent.MotionCurves)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
 local Theme7 = require(script.Parent.Theme7)
+local LockModel = require(script.Parent.LockModel)
 local Kit7 = require(script.Parent.Kit7)
 local CreatureIcon = require(script.Parent.CreatureIcon)
 local IconShapes = require(script.Parent.IconShapes)
@@ -113,6 +114,56 @@ function Ui.fontFace(token: string): Font
 end
 
 ------------------------------------------------------------------------ basics
+-- Kit rule (QA ui7 round 2, N24: thin scroll tracks on wells whose content fits): a scroller shows its bar only when
+-- there is something to scroll to. Every ScrollingFrame made with Ui.make follows it; the bar's own thickness is
+-- remembered and put back when the content outgrows the frame. Kit7.needsScrollBar is the test (16 px of slack,
+-- because layouts round: a 227.4 px canvas in a 225.6 px frame is not a scroll).
+function Ui.autoScrollBar(scroller: ScrollingFrame)
+	if scroller:GetAttribute("AutoBar") == true then
+		return -- already following the rule (Ui.make and the PlayerGui watcher can both see the same scroller)
+	end
+	scroller:SetAttribute("AutoBar", true)
+	local thickness: number? = nil
+	local applying = false
+	local function apply()
+		if applying then
+			return
+		end
+		applying = true
+		if thickness == nil or scroller.ScrollBarThickness > 0 then
+			thickness = scroller.ScrollBarThickness
+		end
+		local need = Kit7.needsScrollBar(scroller.AbsoluteCanvasSize.Y, scroller.AbsoluteSize.Y)
+			or Kit7.needsScrollBar(scroller.AbsoluteCanvasSize.X, scroller.AbsoluteSize.X)
+		scroller.ScrollBarThickness = if need then (thickness :: number) else 0
+		applying = false
+	end
+	scroller:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(apply)
+	scroller:GetPropertyChangedSignal("AbsoluteSize"):Connect(apply)
+	task.defer(apply)
+end
+
+-- The same rule for scrollers that were not made with Ui.make (QA ui7 round 3, m3: the Shop shelf builds its own with
+-- Instance.new, so its track still showed). Called once by the panel host: every ScrollingFrame under the player's
+-- gui, now or later, follows Ui.autoScrollBar.
+local watchingScrollers = false
+function Ui.watchScrollers(root: Instance)
+	if watchingScrollers then
+		return
+	end
+	watchingScrollers = true
+	for _, d in root:GetDescendants() do
+		if d:IsA("ScrollingFrame") then
+			Ui.autoScrollBar(d)
+		end
+	end
+	root.DescendantAdded:Connect(function(d: Instance)
+		if d:IsA("ScrollingFrame") then
+			Ui.autoScrollBar(d)
+		end
+	end)
+end
+
 function Ui.make(className: string, props: { [string]: any }?, parent: Instance?): any
 	local inst: any = Instance.new(className)
 	if props then
@@ -122,6 +173,9 @@ function Ui.make(className: string, props: { [string]: any }?, parent: Instance?
 	end
 	if parent then
 		inst.Parent = parent
+	end
+	if className == "ScrollingFrame" then
+		Ui.autoScrollBar(inst)
 	end
 	return inst
 end
@@ -669,7 +723,7 @@ function Ui.text(props: { [string]: any }, parent: Instance?): any
 		TextYAlignment = props.alignY or Enum.TextYAlignment.Center,
 		TextWrapped = props.wrapped or false,
 		TextScaled = props.scaled or false,
-		Text = props.text or "",
+		Text = Kit7.heroCase(props.text or "", fontToken, props.keepCase),
 		Size = props.Size or UDim2.fromScale(1, 1),
 		Position = props.Position or UDim2.new(),
 		AnchorPoint = props.AnchorPoint or Vector2.zero,
@@ -678,6 +732,15 @@ function Ui.text(props: { [string]: any }, parent: Instance?): any
 		RichText = false,
 		Active = false,
 	}, parent)
+	if fontToken == "hero" and not props.keepCase then
+		-- text written later (count-ups, beat titles, setButtonText) stays upper case too
+		label:GetPropertyChangedSignal("Text"):Connect(function()
+			local up = string.upper(label.Text)
+			if up ~= label.Text then
+				label.Text = up
+			end
+		end)
+	end
 	if props.fit then
 		Ui.fitLine(label, props.minSize or 10, size, fontToken)
 	elseif props.scaled then
@@ -795,7 +858,16 @@ local function buildSurface(props: { [string]: any }, faceClass: string, parent:
 	end
 	face:SetAttribute("UiFace", true)
 	face:SetAttribute("RestPosition", UDim2.fromScale(0.5, 0.5))
-	face:SetAttribute("PressDepth", e.press)
+	-- A4: a button's face drops by its edge less 2; anything else keeps the block's own press travel
+	face:SetAttribute("PressDepth", if faceClass == "TextButton" and props.press == nil and e.shadowY > 0 then Kit7.pressSink(e.shadowY) else e.press)
+	-- Polish 8, item 1 (the real bug): a face never recorded the colour it was BUILT with. Only Ui.setVariant wrote
+	-- "Variant", so a HUD tile that had never been re-coloured had none, Locks saved "" when it greyed the tile,
+	-- and on unlock there was nothing to put back: Quests, Pets, Skills, Index and Map stayed grey for good.
+	local built = if type(props.fill) == "string" then props.fill else fill.key
+	if built then
+		face:SetAttribute("Variant", built)
+		face:SetAttribute("BuiltVariant", built) -- never overwritten: the last resort for an unlock
+	end
 	return holder, face
 end
 
@@ -1194,9 +1266,11 @@ end
 ------------------------------------------------------------------------ toggle, tabs
 export type ToggleApi = { frame: TextButton, set: (on: boolean, animate: boolean?) -> () }
 
+-- Polish 8 (A10): "off" is a switch, never an "Off" button and never grey. Track 64 x 36; off track paperWell with
+-- the ink outline, on track green; knob 28, white with its own outline, on the left when off and the right when on.
 function Ui.toggle(parent: Instance, props: { on: boolean, onChange: (boolean) -> () }): ToggleApi
 	local track = Ui.make("TextButton", {
-		Name = "Toggle", Size = UDim2.fromOffset(64, 34), BackgroundColor3 = Ui.rgb(Theme7.accent.grey.base), BorderSizePixel = 0,
+		Name = "Toggle", Size = UDim2.fromOffset(64, 36), BackgroundColor3 = Ui.rgb(P.paperWell), BorderSizePixel = 0,
 		AutoButtonColor = false, Text = "",
 	}, parent)
 	Ui.pill(track)
@@ -1205,16 +1279,17 @@ function Ui.toggle(parent: Instance, props: { on: boolean, onChange: (boolean) -
 	Ui.pill(onLayer)
 	Ui.gradientFor(onLayer, "green")
 	local knob = Ui.make("Frame", {
-		Name = "Knob", Size = UDim2.fromOffset(28, 28), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, 17, 0.5, 0),
+		Name = "Knob", Size = UDim2.fromOffset(28, 28), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, 18, 0.5, 0),
 		BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, ZIndex = 3, Active = false,
 	}, track)
 	Ui.pill(knob)
-	borderStroke(knob, Theme.stroke.thin)
+	borderStroke(knob, Theme7.outline.normal, P.ink)
 	local state = props.on
 	local function apply(on: boolean, animate: boolean?)
 		state = on
-		local pos = UDim2.new(0, if on then 47 else 17, 0.5, 0)
+		local pos = UDim2.new(0, if on then 46 else 18, 0.5, 0)
 		local alpha = if on then 0 else 1
+		track:SetAttribute("On", on)
 		if animate then
 			Motion.tween(knob, 0.16, "decel", { Position = pos })
 			Motion.tween(onLayer, 0.16, "standard", { BackgroundTransparency = alpha })
@@ -1236,6 +1311,107 @@ function Ui.toggle(parent: Instance, props: { on: boolean, onChange: (boolean) -
 		props.onChange(state)
 	end)
 	return { frame = track, set = apply }
+end
+
+-- Polish 8 (A4): the two button states that replace every grey "not yet" slab.
+--   state = "waiting": paper face, ink label, the clock, the timer in `value`. For timers and "come back later".
+--   state = "progress": a grey face that fills from the left in `ramp` as the requirement fills, a padlock on the
+--     left and the count as its label ("3.1M / 10B"). At 100 percent it becomes the primary button and shines.
+-- props: state, width, height, text, ratio (progress), ramp (progress; default "green"), icon (waiting; default
+-- "clock"), onClick (called when tapped; a progress button passes whether it is complete), Position, AnchorPoint,
+-- ZIndex, LayoutOrder, Name. Returns { holder, face, set(ratio, text?), setText(text), complete() }.
+export type StateButton = { holder: GuiObject, face: GuiObject, set: (ratio: number, text: string?) -> (), setText: (text: string) -> (), complete: () -> boolean }
+
+function Ui.stateButton(parent: Instance, props: { [string]: any }): StateButton
+	local waiting = props.state == "waiting"
+	local form = Ui.form()
+	local spec = Kit7.buttonSpec(props.size or "medium", form)
+	local w: number = props.width or 200
+	local h: number = (props.height or spec.height) - spec.edge
+	local holder, face = buildSurface({
+		Name = props.Name or (if waiting then "Waiting" else "Progress"), Size = UDim2.fromOffset(w, h), Position = props.Position,
+		AnchorPoint = props.AnchorPoint, ZIndex = props.ZIndex or 5, LayoutOrder = props.LayoutOrder,
+		fill = if waiting then "paper" else "grey", radius = spec.radius, elevation = 2, edge = spec.edge, stroke = spec.outline,
+		gloss = not waiting, press = if waiting then 0 else nil,
+	}, "TextButton", parent)
+	face.AutoButtonColor = false
+	face.Text = ""
+	face.ClipsDescendants = true
+	local z = (props.ZIndex or 5) + 1
+	local iconSize = math.floor(math.min(h - 14, 30))
+	local fillFrame: Frame? = nil
+	if not waiting then
+		local f = Ui.make("Frame", { Name = "Fill", BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, Size = UDim2.fromOffset(0, h), ZIndex = z, Active = false, Visible = false }, face)
+		Ui.corner(f, spec.radius)
+		Ui.gradientFor(f, props.ramp or "green")
+		fillFrame = f
+	end
+	local icon = Ui.icon(if waiting then (props.icon or "clock") else "lock", iconSize, if waiting then nil else P.white, face)
+	icon.Name = "StateIcon"
+	icon.AnchorPoint = Vector2.new(0, 0.5)
+	icon.Position = UDim2.new(0, 10, 0.5, 0)
+	icon.ZIndex = z + 1
+	local label = Ui.text({
+		Name = "Label", text = props.text or "", type = "value", colour = if waiting then P.ink else P.white, ink = waiting or nil,
+		align = Enum.TextXAlignment.Center, Size = UDim2.new(1, -(iconSize + 26), 1, -4), Position = UDim2.fromOffset(iconSize + 16, 2), fit = true, ZIndex = z + 1,
+	}, face)
+	local st = label:FindFirstChildOfClass("UIStroke")
+	if waiting and st then
+		st.Enabled = false -- A3: ink text on paper never has a stroke
+	end
+	local done = false
+	local api = {} :: any
+	api.holder, api.face = holder, face
+	function api.setText(text: string)
+		label.Text = text
+	end
+	function api.complete(): boolean
+		return done
+	end
+	function api.set(ratio: number, text: string?)
+		if text then
+			label.Text = text
+		end
+		if waiting or not fillFrame then
+			return
+		end
+		local s = Kit7.progressState(ratio, 1, w, h)
+		if s.complete and not done then
+			-- 100 percent: it IS the primary button now
+			done = true
+			fillFrame.Visible = false
+			icon.Visible = false
+			label.Position = UDim2.fromOffset(8, 2)
+			label.Size = UDim2.new(1, -16, 1, -4)
+			Ui.setVariant(face, "green")
+			pcall(Motion.shine, face, { once = true })
+			return
+		end
+		fillFrame.Visible = s.fillW > 0
+		Motion.tween(fillFrame, 0.28, "decel", { Size = UDim2.fromOffset(s.fillW, h) })
+	end
+	if not waiting then
+		api.set(props.ratio or 0)
+		Motion.press(face, { face = face, sound = "" })
+	end
+	face.Activated:Connect(function()
+		if props.onClick then
+			props.onClick(done)
+		end
+	end)
+	return api :: StateButton
+end
+
+-- Width in design px of one line of `text` in the display face at `size`: measured with TextService, with a
+-- generous estimate when that is not available. Tabs are sized from this, so a label always fits its tab.
+local function textWidth(text: string, size: number): number
+	local ok, bounds = pcall(function()
+		return game:GetService("TextService"):GetTextSize(text, size, Enum.Font.FredokaOne, Vector2.new(4000, 200))
+	end)
+	if ok and bounds and bounds.X > 0 then
+		return math.ceil(bounds.X) + 4
+	end
+	return math.ceil(#text * size * 0.66) + 4
 end
 
 export type TabsApi = { frame: Frame, select: (i: number, animate: boolean?) -> (), right: Frame? }
@@ -1264,7 +1440,7 @@ function Ui.tabs(parent: Instance, labels: { TabSpec }, onSelect: (number) -> ()
 	for i, l in labels do
 		local spec = if type(l) == "table" then l else { label = l :: string }
 		specs[i] = spec :: any
-		widths[i] = math.ceil(#specs[i].label * size * Theme.glyphWidth.bodyBold)
+		widths[i] = textWidth(specs[i].label, size) -- the real glyphs: an estimate cut "Blaster" to "Bla..." (QA ui7 B4)
 	end
 	local cells: { { x: number, w: number } }
 	if rail then
@@ -1286,9 +1462,11 @@ function Ui.tabs(parent: Instance, labels: { TabSpec }, onSelect: (number) -> ()
 		selected = math.clamp(i, 1, n)
 		for k, t in tabs do
 			local on = k == selected
-			Ui.setVariant(t.face, if on then ((specs[k] :: any).accent or accent) else "well")
+			-- brand book: a locked tab is grey, selected or not (spec.locked, or a Locks overlay bound to the tab)
+			local locked = (specs[k] :: any).locked == true or t.face:FindFirstChild("LockOverlay") ~= nil
+			Ui.setVariant(t.face, if locked then "grey" elseif on then ((specs[k] :: any).accent or accent) else "well")
 			local label = t.face:FindFirstChild("Label")
-			if label and label:IsA("TextLabel") and not on then
+			if label and label:IsA("TextLabel") and not on and not locked then
 				label.TextColor3 = Ui.rgb(P.inkSoft)
 			end
 			-- raised when active, flat and lower when idle: the block edge shows only under the active tab
@@ -1325,13 +1503,26 @@ function Ui.tabs(parent: Instance, labels: { TabSpec }, onSelect: (number) -> ()
 		end
 		local l = Ui.text({
 			Name = "Label", text = sp.label, font = "display", size = size, colour = P.inkSoft, align = Enum.TextXAlignment.Center,
-			Size = UDim2.new(1, -(x + padX - 4), 1, 0), Position = UDim2.fromOffset(x, 0), fit = true, ZIndex = 5,
+			Size = UDim2.new(1, -(x + padX - 4), 1, 0), Position = UDim2.fromOffset(x, 0), fit = true, minSize = 10, ZIndex = 5,
 		}, face)
+		l.TextTruncate = Enum.TextTruncate.None -- a narrowed tab shrinks its label (down to 10 px); it never shows dots
 		-- the label carries a stroke that setVariant switches on for a white label and off for an ink one
 		if not l:FindFirstChildOfClass("UIStroke") then
 			Ui.stroke(l, Theme7.strokeFor(size), P.ink).Enabled = false
 		end
 		l.Visible = not rail or sp.icon == nil
+		if (sp :: any).locked == true then
+			-- the small padlock on the top-right corner, clear of the label; the tab's own icon is muted
+			local lock = Ui.icon("lock", 18, P.white, face)
+			lock.Name = "Padlock"
+			lock.AnchorPoint = Vector2.new(1, 0)
+			lock.Position = UDim2.new(1, 4, 0, -4)
+			lock.ZIndex = 7
+			local own = face:FindFirstChild("Icon")
+			if own and own:IsA("ImageLabel") then
+				own.ImageTransparency = 0.5
+			end
+		end
 		Motion.press(face, { face = face, sound = "" })
 		face.Activated:Connect(function()
 			if selected ~= i then
@@ -1430,7 +1621,23 @@ end
 
 -- A locked tile: the feature's own icon, muted, with a padlock on the corner. `face` is the tile's face.
 -- Returns { icon, lock }.
+-- The corner padlock of a locked tile: 24 to 28 px ON SCREEN (brand book; QA ui7 round 2, N20 measured 13), so the
+-- design size grows when the HUD's UIScale is under 1. Never more than 60 percent of the tile.
+function Ui.padlockSize(side: number): number
+	return Kit7.padlock(side, Ui.scale())
+end
+
 function Ui.lockTile(face: GuiObject, iconKey: string): { icon: GuiObject, lock: GuiObject }
+	-- brand book: a locked tile is GREY (never its feature colour, never darkened), with its icon muted and a small
+	-- padlock on the corner
+	if face:GetAttribute("UiFace") == true and face:FindFirstChild("FaceGradient") then
+		-- remember what it was, so whoever unlocks it (Locks) can bring the colour back
+		local was = face:GetAttribute("Variant")
+		if type(was) == "string" and was ~= "" and not LockModel.isLockedLook(was) then
+			face:SetAttribute("WasVariant", was)
+		end
+		Ui.setVariant(face, "grey")
+	end
 	local side = math.max(24, math.min(face.Size.X.Offset, face.Size.Y.Offset))
 	if side <= 24 and face.Parent and face.Parent:IsA("GuiObject") then
 		local hs = (face.Parent :: GuiObject).Size
@@ -1445,7 +1652,7 @@ function Ui.lockTile(face: GuiObject, iconKey: string): { icon: GuiObject, lock:
 		icon.ImageTransparency = 0.45
 		icon.ImageColor3 = Ui.rgb(Theme7.accent.grey.top) -- full-colour art is washed towards grey
 	end
-	local lock = Ui.icon("lock", math.max(16, math.floor(side * 0.36)), P.white, face)
+	local lock = Ui.icon("lock", Ui.padlockSize(side), P.white, face)
 	lock.Name = "Padlock"
 	lock.AnchorPoint = Vector2.new(1, 1)
 	lock.Position = UDim2.new(1, -2, 1, -2)
@@ -1508,15 +1715,45 @@ function Ui.header(parent: Instance, featureId: string, title: string, iconKey: 
 		x = pad + iconSize + 8
 	end
 	local closeSpace = o.closeSpace or 0
+	-- The title takes all the room up to the close button (QA ui7 B4: it was given half the slab and showed
+	-- "Get stron..."), shrinks to fit down to 12 px, and is never cut with dots. When something is put in `right`
+	-- (a context plate), the title gives up exactly that much.
 	local label = Ui.text({
 		Name = "Title", text = title, type = pc.header.titleToken, colour = fill.label, align = Enum.TextXAlignment.Left,
-		Position = UDim2.fromOffset(x, 0), Size = UDim2.new(0.5, -x, 0, h), ZIndex = 4,
+		Position = UDim2.fromOffset(x, 0), Size = UDim2.new(1, -(x + closeSpace + 12), 0, h), ZIndex = 4,
 	}, frame)
-	Ui.fitLine(label, 14, Theme7.type(pc.header.titleToken, form, Ui.scale()), "display")
+	Ui.fitLine(label, 12, Theme7.type(pc.header.titleToken, form, Ui.scale()), "display")
+	label.TextTruncate = Enum.TextTruncate.None
 	local right = Ui.make("Frame", {
 		Name = "Right", BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -(closeSpace + 8), 0, 0),
 		Size = UDim2.new(0.5, -(closeSpace + 8), 0, h), ZIndex = 4,
 	}, frame)
+	-- the slot keeps its size (panels anchor a plate to its right end); the title stops 8 px short of whatever is
+	-- actually in it, measured on screen
+	local function fitTitle()
+		local scale = math.max(Ui.scale(), 0.01)
+		local limit = frame.AbsolutePosition.X + frame.AbsoluteSize.X - (closeSpace + 12) * scale
+		for _, child in right:GetChildren() do
+			if child:IsA("GuiObject") and child.Visible and child.AbsoluteSize.X > 1 then
+				limit = math.min(limit, child.AbsolutePosition.X - 8 * scale)
+			end
+		end
+		local w = (limit - label.AbsolutePosition.X) / scale
+		if w > 40 and frame.AbsoluteSize.X > 1 then
+			label.Size = UDim2.fromOffset(math.floor(w), h)
+		end
+	end
+	local function watch(child: Instance)
+		if child:IsA("GuiObject") then
+			child:GetPropertyChangedSignal("AbsolutePosition"):Connect(fitTitle)
+			child:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitTitle)
+		end
+		task.defer(fitTitle)
+	end
+	right.ChildAdded:Connect(watch)
+	right.ChildRemoved:Connect(function()
+		task.defer(fitTitle)
+	end)
 	Ui.make("UIListLayout", {
 		FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Right,
 		VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder,

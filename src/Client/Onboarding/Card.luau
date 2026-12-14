@@ -25,7 +25,9 @@ local Card = {}
 
 local T = Theme7
 local C = T.colours
-local TAP_GUARD = T.flow.gateMoment.tapGuard
+-- Onboarding and unlock cards ignore taps for 1.2 s, twice the gate moment's guard: a player still clicking at
+-- creatures dismissed cards unread after 0.6 s (QA ui7b N25). A card's spec may set its own.
+local TAP_GUARD = 1.2
 
 export type How = "button" | "secondary" | "tap" | "timeout" | "hidden" | "cancelled"
 export type Spec = {
@@ -37,6 +39,7 @@ export type Spec = {
 	button: string,
 	secondary: string?, -- a quiet second button ("Got it" beside "Show me")
 	autoClose: number?,
+	tapGuard: number?, -- seconds before a tap may close it (default 1.2)
 	priority: number?,
 	sound: string?,
 	confetti: boolean?,
@@ -127,6 +130,12 @@ local function build(spec: Spec, done: (How) -> ()): (How) -> ()
 	local head = Ui.header(face, "unlock", spec.title, spec.icon, { height = headerH, variant = spec.accent })
 	local hIcon: GuiObject = head.icon or head.title
 	local title = head.title
+	-- the kit header gives its title half the slab (the other half is for a context plate); a card has no plate and
+	-- no close button, so the title takes the whole width and fits itself to one line (QA ui7 B4: "Get stron...")
+	head.right.Visible = false
+	local titleX = title.Position.X.Offset
+	title.Size = UDim2.new(1, -(titleX + pad), 0, title.Size.Y.Offset)
+	title:SetAttribute("FitMin", T.READABLE_FLOOR_PX)
 
 	-- art tile: the feature colour, rays, the 3D icon large
 	local bodyTop = headerH + 4 + pad
@@ -190,7 +199,7 @@ local function build(spec: Spec, done: (How) -> ()): (How) -> ()
 			Name = "Button_" .. variant, text = label, variant = variant, width = w, height = btnH, minSize = math.min(btnH, 48),
 			Position = UDim2.fromOffset(x, btnY), ZIndex = 7,
 			onClick = function()
-				if os.clock() - shownAt < TAP_GUARD then
+				if os.clock() - shownAt < (spec.tapGuard or TAP_GUARD) then
 					return
 				end
 				close(how)
@@ -209,7 +218,7 @@ local function build(spec: Spec, done: (How) -> ()): (How) -> ()
 	end
 
 	scrim.Activated:Connect(function()
-		if os.clock() - shownAt >= TAP_GUARD then
+		if os.clock() - shownAt >= (spec.tapGuard or TAP_GUARD) then
 			close("tap")
 		end
 	end)

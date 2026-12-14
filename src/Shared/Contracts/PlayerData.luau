@@ -48,7 +48,8 @@ local PlayerData = {}
 -- gain stageOrder and petXp. Rebirth keeps stages (Cameron's decision): see resetForRebirth.
 -- v3 (pass 4, 13 Dec): pet levels and stars on pen entries, copies, player level and XP, the stat tree, streak
 -- grace, milestones, rush and weekly quests, onboarding, unlock baseline, pods. Nothing is removed.
-PlayerData.VERSION = 3
+-- v4 (14 Dec movement): settings.alwaysSprint and settings.autoRun (both off). Nothing is removed.
+PlayerData.VERSION = 4
 -- The DataStore name stays "PlayerData_v1": profiles carry their own version and migrate on load.
 PlayerData.DATASTORE_NAME = "PlayerData_v1" -- Economy: one key per player, "u_<userId>"
 
@@ -125,7 +126,7 @@ export type Data = {
 		robuxSpent: number,
 	},
 
-	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean },
+	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean },
 
 	-- pass 4 (v3)
 	copies: { [string]: number }, -- CreatureId -> unspent copies (Config.PetPower: what fusion spends)
@@ -216,7 +217,9 @@ function PlayerData.default(now: number): Data
 			secrets = 0,
 			robuxSpent = 0,
 		},
-		settings = { lowEffects = false, music = true, sfx = true, skipCinematics = false, reducedMotion = false },
+		-- v4 (14 Dec movement): alwaysSprint is the sprint toggle (touch tile and Settings); autoRun means the player uses
+		-- auto-run (the tile is highlighted). It never starts a run on join: running starts with a tap or R each session.
+		settings = { lowEffects = false, music = true, sfx = true, skipCinematics = false, reducedMotion = false, alwaysSprint = false, autoRun = false },
 		copies = {},
 		level = 1,
 		xp = 0,
@@ -310,6 +313,18 @@ local MIGRATIONS: { [number]: (any, number) -> () } = {
 		data.onboarding = { step = 1, done = highest >= 3 }
 		data.unlockSeen = {}
 		data.unlockBaseline = { stage = highest, level = data.level, tames = tames }
+	end,
+	-- v3 -> v4 (14 Dec movement). Additive: the two movement toggles start off; the other settings are kept as saved
+	-- (a save with no settings table gets the whole default one from fillMissing).
+	[3] = function(data, _now)
+		if type(data.settings) == "table" then
+			if type(data.settings.alwaysSprint) ~= "boolean" then
+				data.settings.alwaysSprint = false
+			end
+			if type(data.settings.autoRun) ~= "boolean" then
+				data.settings.autoRun = false
+			end
+		end
 	end,
 }
 
@@ -596,7 +611,7 @@ export type ClientState = {
 	boosts: { luckUntil: number, doubleCoinsUntil: number, inviteUntil: number },
 	offline: { pendingCoins: number, pendingSeconds: number },
 	stats: { tames: number, mythics: number, secrets: number },
-	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean },
+	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean },
 	-- derived by Economy, not saved:
 	incomePerSecond: number,
 	penCapacity: number,

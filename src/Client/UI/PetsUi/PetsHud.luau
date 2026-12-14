@@ -53,7 +53,7 @@ function PetsHud.start(openPanel: () -> ())
 			task.wait(0.5)
 		end
 		if not slot then
-			slot = HudSlots.register({ id = SLOT_ID, featureId = "Pets", icon = "heart", label = "Pets", order = 20, variant = "good", onActivated = openPanel })
+			slot = HudSlots.register({ id = SLOT_ID, featureId = "Pets", icon = "pets", label = "Pets", order = 20, variant = "good", onActivated = openPanel })
 		end
 		local last: number? = nil
 		while true do

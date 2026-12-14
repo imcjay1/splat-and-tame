@@ -45,6 +45,8 @@ export type Row = {
 	art: string, -- Assets key to draw
 	stock: number?,
 	island: string?, -- an egg's pool island (its stage chip)
+	islandId: string?, -- an egg's pool island id: its tile wears that island's colours, so pods are told apart (QA ui7 m5)
+	promise: string?, -- a locked pod of an island not open yet: "Opens at Sugar Shelf" (grey card, padlock, faded art)
 }
 
 -- The art to draw: the ui7 art once its id is in Assets, else the old uploaded art, else the egg / star icon (which
@@ -89,15 +91,109 @@ function ShopModel.products(products: { any }, passes: { [string]: boolean }?, k
 	return out
 end
 
+-- The ui7 art key for a hub pod or stage egg (manifest "egg": a pod per hub pod, an egg per island and stage tier),
+-- else the generic shop egg. `icons` is Icons7 (passed in so this stays pure).
+function ShopModel.eggArt(eggId: string?, icons: any?): string
+	if icons and eggId then
+		return icons.key("egg", eggId, "shop_egg")
+	end
+	return "shop_egg"
+end
+
+-- The ui7 icon key for an island tab (manifest "island": one per island, Home and Hub share the hub), else "island".
+function ShopModel.islandIcon(islandId: string?, icons: any?): string
+	if icons and islandId then
+		return icons.key("island", islandId, "island")
+	end
+	return "island"
+end
+
+-- QA ui7 m4 (round 3): the pod shop rolls slots 1-3 from the unlocked islands' pods, so with one island open all three
+-- are the same pod (Logic/EggShop.build), which drew three identical "Meadow Pod" cards. One card per pod instead: the
+-- stock of its slots summed, bought from the first slot that still has stock (the server buys by slot), "best" if
+-- any of them is. Order of first appearance is kept. Each card is then a different pod with its own art and name.
+function ShopModel.mergePods(rows: { any }): { any }
+	local out: { any } = {}
+	local byId: { [string]: { any } } = {}
+	local order: { string } = {}
+	for _, r in rows do
+		local id = r.eggId or ("slot" .. tostring(r.slot))
+		if byId[id] == nil then
+			byId[id] = {}
+			table.insert(order, id)
+		end
+		table.insert(byId[id], r)
+	end
+	for _, id in order do
+		local group = byId[id]
+		local rep = group[1]
+		for _, r in group do
+			if (r.stock or 0) > 0 then
+				rep = r
+				break
+			end
+		end
+		local merged = table.clone(rep)
+		local stock, best = 0, false
+		local slots: { number } = {}
+		for _, r in group do
+			stock += math.max(0, r.stock or 0)
+			best = best or r.best == true
+			table.insert(slots, r.slot)
+		end
+		merged.stock = stock
+		merged.soldOut = stock <= 0
+		merged.best = best
+		merged.slots = slots
+		table.insert(out, merged)
+	end
+	return out
+end
+
+-- The hub pods of islands the player has not opened yet, as locked pod rows for the end of the shelf (locked is a
+-- promise: one open pod no longer sits alone, and the next islands show what is coming). eggs: Config.Eggs (the rare
+-- pod is skipped); islandById: Config.IslandById; isOpen(islandId): the island's _01 stage is unlocked (the server's
+-- rule); opens(islandName): the worded promise. Sorted by island order; a pod already on the shelf is skipped.
+function ShopModel.lockedPods(eggs: { any }, islandById: { [string]: any }, isOpen: (string) -> boolean, shown: { [string]: boolean },
+	opens: (string) -> string): { any }
+	local out: { any } = {}
+	for _, e in eggs do
+		if e.minRarity == nil and not shown[e.id] and not isOpen(e.island) then
+			local isl = islandById[e.island]
+			local name = if isl then isl.displayName else e.island
+			table.insert(out, {
+				slot = 0, eggId = e.id, name = e.displayName, poolIsland = e.island, islandName = name, price = e.price, stock = 0,
+				soldOut = false, canAfford = false, locked = true, best = false, confirm = {}, promise = opens(name),
+				order = if isl then isl.order else 99,
+			})
+		end
+	end
+	table.sort(out, function(a, b)
+		return a.order < b.order
+	end)
+	return out
+end
+
+-- A locked pod's art: its low-saturation version (manifest "eggLocked"), else its own art.
+function ShopModel.eggLockedArt(eggId: string?, icons: any?): string
+	local own = ShopModel.eggArt(eggId, icons)
+	if icons and eggId then
+		return icons.key("eggLocked", eggId, own)
+	end
+	return own
+end
+
 -- Eggs rows from PanelModels.podRows output (the pod shop's own maths: price, stock, lock and value).
-function ShopModel.eggs(pods: { any }): { Row }
+function ShopModel.eggs(pods: { any }, icons: any?): { Row }
 	local out: { Row } = {}
 	for _, p in pods do
-		local state = if p.locked then "locked" elseif p.soldOut then "soldOut" elseif not p.canAfford then "poor" else "buy"
+		local state = if p.locked or p.promise then "locked" elseif p.soldOut then "soldOut" elseif not p.canAfford then "poor" else "buy"
 		table.insert(out, {
-			id = p.eggId or ("slot" .. tostring(p.slot)), kind = "Egg", name = p.name, blurb = p.valueText or p.islandName or "",
+			id = p.eggId or ("slot" .. tostring(p.slot)), kind = "Egg", name = p.name, blurb = p.promise or p.valueText or p.islandName or "",
 			price = p.price, currency = "Coins", robloxId = 0, slot = p.slot, state = state,
-			ribbon = if p.best then "best" else nil, tile = ShopModel.EGG_TILE, art = "shop_egg", stock = p.stock, island = p.islandName,
+			ribbon = if p.best and not p.promise then "best" else nil, tile = if p.promise then "grey" else ShopModel.EGG_TILE,
+			art = if p.promise then ShopModel.eggLockedArt(p.eggId, icons) else ShopModel.eggArt(p.eggId, icons), stock = p.stock,
+			island = p.islandName, islandId = if p.promise then nil else p.poolIsland, promise = p.promise,
 		})
 	end
 	return out
@@ -198,6 +294,22 @@ function ShopModel.priceText(row: Row, coins: ((number) -> string)?): string
 		return if coins then coins(row.price) else tostring(row.price)
 	end
 	return tostring(math.floor(row.price))
+end
+
+-- A button label's text size: the token's size, but never taller than 58 percent of the button face (the rest is
+-- the bevel and breathing room), so hero price digits sit inside the gold block (QA ui7 M3). faceH 0 = unknown.
+ShopModel.LABEL_SHARE = 0.58
+function ShopModel.labelSize(tokenSize: number, faceH: number, floor: number?): number
+	if faceH <= 0 then
+		return tokenSize
+	end
+	return math.max(floor or 12, math.min(tokenSize, math.floor(faceH * ShopModel.LABEL_SHARE)))
+end
+
+-- Natural width of a price label row in design px (glyph, gap, digits), for the fit check: digits are about
+-- 0.62 of the text size wide in the hero face.
+function ShopModel.priceWidth(text: string, size: number): number
+	return size + 6 + math.ceil(#text * size * 0.62)
 end
 
 return ShopModel

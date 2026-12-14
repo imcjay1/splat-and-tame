@@ -24,10 +24,11 @@ export type View = {
 }
 
 -- Icon (Assets key) per quest kind; a few defs have their own.
+-- ui7 3D icon keys only (assets/ui7/icons; the same map is Icons7.quest in the manifest).
 QuestModel.kindIcons = {
-	Tame = "paint", Chest = "chest_daily", EquipPet = "heart", EarnCoins = "coin_stack", VisitStage = "island", PetLevel = "star", Alpha = "star",
+	Tame = "tame", Chest = "chest", EquipPet = "pets", EarnCoins = "stat_coins", VisitStage = "island", PetLevel = "pet_level", Alpha = "alpha",
 } :: { [string]: string }
-QuestModel.defIcons = { NewSpecies = "index", JoinFlock = "flock", TameRare = "star", TameEpic = "star" } :: { [string]: string }
+QuestModel.defIcons = { NewSpecies = "index", JoinFlock = "flock", TameRare = "rare", TameEpic = "rare" } :: { [string]: string }
 
 function QuestModel.iconFor(def: string, kind: string): string
 	return QuestModel.defIcons[def] or QuestModel.kindIcons[kind] or "star"
@@ -145,30 +146,147 @@ function QuestModel.bonusText(bonus: { kind: string, minutes: number?, amount: n
 	return ""
 end
 
------------------------------------------------------------------------- ui7 card layout
--- One quest card (UI pass 7): an icon tile on the left, the title over a striped bar, and the reward chip on the
--- right. A finished quest shows a Claim button exactly where its bar was, so nothing else on the card moves.
--- All rects are design px inside the card face.
+------------------------------------------------------------------------ card layout (polish pass 8, card anatomy A5)
+-- One quest card: an icon tile (the quest's colour washed pale), the title over a short bar, and on the right the
+-- reward as a coin and a number. A finished quest swaps the reward for a Claim button that carries it ("Claim [coin]
+-- 25"), so the reward is the hero of the card and nothing else moves. No element is wider than 45 percent of the card
+-- (docs/ui_polish8.md, Quests item 1), and the bar is never longer than 320 px.
+-- All rects are design px inside the card face. Measures are { phone, tablet, desktop }.
 export type Rect = { x: number, y: number, w: number, h: number }
-export type CardRects = { h: number, tile: Rect, title: Rect, bar: Rect, reward: Rect }
+export type CardRects = { h: number, tile: Rect, title: Rect, bar: Rect, reward: Rect, claim: Rect }
+-- The locked state of a quest tab, filling a body of w by h: a big square tile, the tab's name and the
+-- requirement, stacked and centred. The card takes the whole body less the list's padding.
+function QuestModel.lockedRects(w: number, h: number): { h: number, tile: { x: number, y: number, w: number, h: number }, title: { x: number, y: number, w: number, h: number }, text: { x: number, y: number, w: number, h: number } }
+	local cardH = math.max(150, math.floor(h - 34))
+	local titleH, textH, gap = 30, 24, 8
+	local tile = math.floor(math.clamp(cardH - titleH - textH - gap * 2 - 32, 56, 128))
+	local top = math.max(12, math.floor((cardH - (tile + gap + titleH + gap + textH)) / 2) - 3)
+	return {
+		h = cardH,
+		tile = { x = math.floor((w - tile) / 2), y = top, w = tile, h = tile },
+		title = { x = 12, y = top + tile + gap, w = w - 24, h = titleH },
+		text = { x = 12, y = top + tile + gap + titleH + gap, w = w - 24, h = textH },
+	}
+end
+
+QuestModel.REWARD_GAP = 20 -- clear space between the title and bar column and the reward or Claim column
+QuestModel.MAX_SHARE = 0.45 -- no element wider than this share of the card
+QuestModel.BAR_MAX = 320
+QuestModel.CLAIM_MAX = 200
+QuestModel.EDGE = { tile = 3, claim = 6 } -- block edges (Theme7.edge.chip, Theme7.edge.button): inside the rects
+
+local function pick(t: { number }, form: string?): number
+	return t[if form == "tablet" then 2 elseif form == "desktop" then 3 else 1]
+end
+
+QuestModel.CARD = {
+	h = { 84, 92, 100 }, pad = { 14, 12, 14 }, tile = { 48, 56, 64 }, title = { 26, 28, 30 }, bar = { 20, 22, 24 },
+	reward = { 36, 38, 40 }, claim = { 48, 52, 56 },
+}
+
 function QuestModel.cardRects(contentW: number, form: string?, minTouch: number?): CardRects
-	local phone = form == nil or form == "phone"
-	local pad = if phone then 8 else 12
-	-- the action row must hold a full touch target, because the Claim button replaces the bar in place
-	local actionH = math.max(if phone then 36 else 40, math.min(minTouch or 0, 56))
-	local titleH = if phone then 22 else 26
-	local h = pad * 2 + titleH + 4 + actionH
-	local tile = h - pad * 2
-	local rewardW = math.clamp(math.floor(contentW * 0.22), 96, 170)
-	local x = pad + tile + pad
-	local midW = math.max(60, contentW - x - pad - rewardW - pad)
+	local C = QuestModel.CARD
+	local h = pick(C.h, form)
+	local pad = pick(C.pad, form)
+	local tile = pick(C.tile, form)
+	local cap = math.floor(contentW * QuestModel.MAX_SHARE)
+	-- the Claim button is a full touch target even where the design size is small (a phone's minTouch is in design px)
+	local claimH = math.min(h - 2 * 6, math.max(pick(C.claim, form), math.min(minTouch or 0, 60)))
+	local rightW = math.min(cap, QuestModel.CLAIM_MAX, math.max(150, math.floor(contentW * 0.3)))
+	local rightX = contentW - pad - rightW
+	local x = pad + tile + 12
+	local midW = math.max(60, rightX - QuestModel.REWARD_GAP - x)
+	local titleH = pick(C.title, form)
+	local barH = pick(C.bar, form)
+	local stack = titleH + 6 + barH
+	local top = math.floor((h - stack) / 2)
+	local rewardH = pick(C.reward, form)
 	return {
 		h = h,
-		tile = { x = pad, y = pad, w = tile, h = tile },
-		title = { x = x, y = pad, w = midW, h = titleH },
-		bar = { x = x, y = pad + titleH + 4, w = midW, h = actionH },
-		reward = { x = contentW - pad - rewardW, y = pad + math.floor((tile - 32) / 2), w = rewardW, h = 32 },
+		tile = { x = pad, y = math.floor((h - tile) / 2), w = tile, h = tile },
+		title = { x = x, y = top, w = math.min(midW, cap), h = titleH },
+		bar = { x = x, y = top + titleH + 6, w = math.min(midW, cap, QuestModel.BAR_MAX), h = barH },
+		reward = { x = rightX, y = math.floor((h - rewardH) / 2), w = rightW, h = rewardH },
+		claim = { x = rightX, y = math.floor((h - claimH) / 2), w = rightW, h = claimH },
 	}
+end
+
+-- Display order: claimable first, then quests under way (closest to done first), expired last. Ties keep the
+-- server's order, so cards do not shuffle between renders.
+function QuestModel.sorted(rows: { Row }): { Row }
+	local out = table.clone(rows)
+	local pos: { [Row]: number } = {}
+	for i, r in rows do
+		pos[r] = i
+	end
+	local function rank(r: Row): number
+		return if r.done and not r.expired then 0 elseif r.expired then 2 else 1
+	end
+	table.sort(out, function(a: Row, b: Row): boolean
+		local ra, rb = rank(a), rank(b)
+		if ra ~= rb then
+			return ra < rb
+		end
+		if ra == 1 and a.ratio ~= b.ratio then
+			return a.ratio > b.ratio
+		end
+		return pos[a] < pos[b]
+	end)
+	return out
+end
+
+-- The one row whose Claim breathes and shines (the first claimable in display order), or nil.
+function QuestModel.heroClaim(rows: { Row }): string?
+	for _, r in rows do
+		if r.done and not r.expired then
+			return r.id
+		end
+	end
+	return nil
+end
+
+-- A reward as icon + number pairs: the coins first, then the bonus. `fmt` abbreviates coins; `luckShort` is the
+-- "{minutes}m" template. Never words like "coins": the icon says what it is (A2).
+export type RewardPart = { icon: string, text: string }
+function QuestModel.rewardParts(row: Row, fmt: (number) -> string, luckShort: string): { RewardPart }
+	local out: { RewardPart } = { { icon = "coin", text = fmt(row.coins) } }
+	local b = row.bonus
+	if b and b.kind == "LuckBoost" and b.minutes then
+		table.insert(out, { icon = "stat_luck", text = (string.gsub(luckShort, "{minutes}", tostring(b.minutes))) })
+	elseif b and b.kind == "PetXp" and b.amount then
+		table.insert(out, { icon = "stat_xp", text = tostring(b.amount) })
+	end
+	return out
+end
+
+-- A colour washed toward white: `amount` of the colour, the rest white (the card icon tile at 25 percent, A5).
+function QuestModel.wash(hex: number, amount: number): number
+	local function ch(v: number): number
+		return math.floor(v * amount + 255 * (1 - amount) + 0.5)
+	end
+	local r, g, b = (hex // 65536) % 256, (hex // 256) % 256, hex % 256
+	return ch(r) * 65536 + ch(g) * 256 + ch(b)
+end
+
+-- A locked tab names what opens it ("Rush, Stage 6"): `def` is the Config.Unlocks row, `stageTpl` and `levelTpl`
+-- the short templates ("Stage {n}", "Lv {n}"). An open tab, or one with no rule, keeps its plain name.
+QuestModel.TAB_NEEDS = "{tab}, {need}"
+function QuestModel.tabLabel(name: string, locked: boolean, def: any, stageTpl: string, levelTpl: string): string
+	if not locked or type(def) ~= "table" then
+		return name
+	end
+	local need: string? = nil
+	if def.lock == "Level" and def.level then
+		need = (string.gsub(levelTpl, "{n}", tostring(def.level)))
+	elseif def.stage then
+		need = (string.gsub(stageTpl, "{n}", tostring(def.stage)))
+	end
+	if not need then
+		return name
+	end
+	local out = string.gsub(QuestModel.TAB_NEEDS, "{tab}", name)
+	out = string.gsub(out, "{need}", need)
+	return out
 end
 
 -- The Quests tabs: Today is always there; Rush and Weekly show as locked, naming what opens them, until open.

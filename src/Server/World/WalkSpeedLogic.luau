@@ -5,7 +5,7 @@
 
 local WalkSpeedLogic = {}
 
-WalkSpeedLogic.BASE = 16 -- Roblox default; Config.Pets: "Speed = WalkSpeed from 16"
+WalkSpeedLogic.BASE = 16 -- Roblox default. Superseded 14 Dec by Config.Movement.baseWalkSpeed (MovementLogic.resolve)
 
 function WalkSpeedLogic.speed(base: number, buff: any, cap: number): number
 	local b = 0

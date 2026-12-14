@@ -129,4 +129,125 @@ t.test("brief 4 screens read Theme7 only and keep their plumbing", function()
 	end
 end)
 
+t.test("QA ui7 M3: price digits fit the gold button on every form", function()
+	for _, form in { "phone", "tablet", "desktop" } do
+		local btnH = math.max(Theme7.pick(Theme7.component.shopCard.priceHeight, form), 48)
+		local faceH = btnH - Theme7.component.button.edge
+		local size = ShopModel.labelSize(Theme7.type("hero", form), faceH)
+		t.ok(size <= faceH * 0.6, form .. ": digits shorter than the face (" .. size .. " in " .. faceH .. ")")
+		t.ok(size >= 20, form .. ": still a big number")
+		-- the narrowest card on the form still holds glyph + 3 digits at that size (the runtime also scales down)
+		local w = ShopModel.layout(form, if form == "phone" then 720 else 1280, 400, 5, btnH).cardW - 2 * 12 - 16
+		t.ok(ShopModel.priceWidth("399", size) <= w, form .. ": 399 fits in " .. w)
+	end
+	t.eq(ShopModel.labelSize(40, 0), 40, "unknown face height keeps the token")
+	t.eq(ShopModel.labelSize(40, 10), 12, "never under the floor")
+end)
+
+t.test("QA ui7 m5 / m4: every pod and egg has its own art; every island tab has its own icon", function()
+	local Eggs = require("../src/Shared/Config/Eggs") :: any
+	local seen: { [string]: string } = {}
+	local function check(id: string)
+		local k = ShopModel.eggArt(id, Icons7)
+		t.ok(k ~= "shop_egg", id .. " has its own art")
+		t.ok(seen[k] == nil, id .. " art not shared with " .. tostring(seen[k]))
+		seen[k] = id
+		t.ok(string.find(Icons7.get(k), "^rbxassetid://%d+$") ~= nil, k .. " uploaded")
+	end
+	for _, e in Eggs.Eggs or Eggs.eggs or {} do
+		check(e.id)
+	end
+	for _, e in Eggs.StageEggs or Eggs.stageEggs or {} do
+		check(e.id)
+	end
+	t.ok(next(seen) ~= nil, "eggs found")
+	t.eq(ShopModel.eggArt("NoSuchEgg", Icons7), "shop_egg", "fallback")
+	t.eq(ShopModel.eggArt("MeadowPod"), "shop_egg", "no Icons7: the generic egg")
+	local Islands = require("../src/Shared/Config/Islands") :: any
+	local icons: { [string]: boolean } = {}
+	for _, isl in Islands.list or Islands.Islands or Islands do
+		if type(isl) == "table" and isl.id and isl.id ~= "Home" then
+			local k = ShopModel.islandIcon(isl.id, Icons7)
+			t.ok(k ~= "island" and not icons[k], isl.id .. " has its own icon")
+			icons[k] = true
+		end
+	end
+	t.ok(icons.island_meadow and icons.island_candy and icons.island_crystal and icons.island_storm, "four islands")
+	local map = fs.readFile("src/Client/UI/Panels/Map.luau")
+	local index = fs.readFile("src/Client/UI/Panels/Index.luau")
+	t.ok(string.find(map, 'Icons7.key("island", isl.id', 1, true) ~= nil, "map tabs per island")
+	t.ok(string.find(index, 'Icons7.key("island", t.id', 1, true) ~= nil, "index tabs per island")
+	-- (Pets has no pod shelf of its own since the one-page panel: "Get more pets" opens Shop > Eggs)
+	for _, f in { "Eggs", "Shop" } do
+		t.ok(string.find(fs.readFile("src/Client/UI/Panels/" .. f .. ".luau"), "ShopModel.eggs(podRows, ", 1, true) ~= nil, f .. " passes Icons7")
+	end
+	t.ok(string.find(fs.readFile("src/Client/UI/Panels/StageEgg.luau"), "ShopModel.eggArt(egg.id", 1, true) ~= nil, "stage egg art")
+end)
+
+t.test("QA ui7 m4 (round 3): slots that rolled the same pod share one card", function()
+	local rows = {
+		{ slot = 1, eggId = "MeadowPod", stock = 0, price = 150, best = false, soldOut = true },
+		{ slot = 2, eggId = "MeadowPod", stock = 3, price = 150, best = true, soldOut = false },
+		{ slot = 3, eggId = "MeadowPod", stock = 2, price = 150, best = false, soldOut = false },
+		{ slot = 4, eggId = "PrismPod", stock = 1, price = 750, best = false, soldOut = false },
+	}
+	local m = ShopModel.mergePods(rows)
+	t.eq(#m, 2, "one Meadow Pod card and the Prism Pod")
+	t.eq(m[1].eggId, "MeadowPod")
+	t.eq(m[1].stock, 5, "stock summed")
+	t.eq(m[1].slot, 2, "bought from the first slot with stock")
+	t.ok(m[1].best and not m[1].soldOut)
+	t.eq(#m[1].slots, 3)
+	t.eq(m[2].slot, 4)
+	t.eq(rows[1].stock, 0, "input untouched")
+	local empty = ShopModel.mergePods({ { slot = 1, eggId = "CandyPod", stock = 0 }, { slot = 2, eggId = "CandyPod", stock = 0 } })
+	t.ok(#empty == 1 and empty[1].soldOut and empty[1].slot == 1, "all sold out: one sold-out card")
+	-- the merged cards are distinct pods with distinct art and names
+	local cards = ShopModel.eggs(m, Icons7)
+	t.ok(cards[1].art ~= cards[2].art, "distinct art")
+	t.ok(string.find(fs.readFile("src/Client/UI/PodBuy.luau"), "ShopModel.mergePods(PanelModels.podRows(", 1, true) ~= nil, "every pod shelf merges")
+end)
+
+t.test("QA follow-up: pods of islands not open yet are grey promise cards with faded art", function()
+	local Eggs = require("../src/Shared/Config/Eggs") :: any
+	local Islands = require("../src/Shared/Config/Islands") :: any
+	local byId: { [string]: any } = {}
+	for _, i in Islands do
+		byId[i.id] = i
+	end
+	local open = { Meadow = true }
+	local locked = ShopModel.lockedPods(Eggs.Eggs, byId, function(id: string): boolean
+		return open[id] == true
+	end, { MeadowPod = true, PrismPod = true }, function(name: string): string
+		return "Opens at " .. name
+	end)
+	t.eq(#locked, 3, "Candy, Crystal and Storm pods")
+	t.eq(locked[1].eggId, "CandyPod", "island order")
+	t.eq(locked[3].eggId, "StormPod")
+	t.eq(locked[1].promise, "Opens at Sugar Shelf")
+	for _, r in locked do
+		t.ok(r.eggId ~= "PrismPod", "never the rare pod")
+	end
+	local cards = ShopModel.eggs(locked, Icons7)
+	for _, c in cards do
+		t.eq(c.state, "locked")
+		t.eq(c.tile, "grey", "grey is locked only")
+		t.ok(c.ribbon == nil, "no ribbon on a promise")
+		t.ok(string.find(c.art, "_locked$") ~= nil, c.id .. " faded art")
+		t.ok(string.find(Icons7.get(c.art), "^rbxassetid://%d+$") ~= nil, c.art .. " uploaded")
+		t.eq(c.blurb, c.promise)
+	end
+	open.Candy = true
+	local later = ShopModel.lockedPods(Eggs.Eggs, byId, function(id: string): boolean
+		return open[id] == true
+	end, { MeadowPod = true }, function(n: string): string
+		return n
+	end)
+	t.eq(#later, 2, "an open island's pod is never a promise, even if the shop did not roll it")
+	local pb = fs.readFile("src/Client/UI/PodBuy.luau")
+	t.ok(string.find(pb, 'islandId .. "_01"', 1, true) ~= nil, "open = the island's _01 stage, as on the server")
+	local shelf = fs.readFile("src/Client/UI/ShopShelf.luau")
+	t.ok(string.find(shelf, 'Blocks7.icon("lock"', 1, true) ~= nil, "corner padlock")
+end)
+
 return t.finish()

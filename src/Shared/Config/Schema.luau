@@ -41,6 +41,7 @@ export type Config = {
 	Unlocks: { any }?,
 	Onboarding: any?,
 	Rebalance: any?,
+	Movement: any?, -- 14 Dec movement (absent in configs built before it)
 }
 
 local function relClose(a: number, b: number, tol: number): boolean
@@ -346,6 +347,67 @@ function Schema.validatePass4(c: Config, err: (string, ...any) -> ())
 			end
 		end
 		lastGate = g
+	end
+end
+
+-- Movement (14 Dec): the speed ladder must stay ordered so sprint is always faster and nothing passes the cap.
+function Schema.validateMovement(m: any, petSpeedCap: number?, err: (string, ...any) -> ())
+	local function pos(name: string, v: any)
+		if type(v) ~= "number" or v ~= v or v <= 0 then
+			err("Movement.%s: needs a number > 0", name)
+			return false
+		end
+		return true
+	end
+	local ok = pos("baseWalkSpeed", m.baseWalkSpeed) and pos("sprintMultiplier", m.sprintMultiplier)
+		and pos("minWalkSpeed", m.minWalkSpeed) and pos("maxWalkSpeed", m.maxWalkSpeed)
+	if ok then
+		if m.sprintMultiplier < 1 then
+			err("Movement.sprintMultiplier: must be >= 1")
+		end
+		if not (m.minWalkSpeed <= m.baseWalkSpeed and m.baseWalkSpeed <= m.maxWalkSpeed) then
+			err("Movement: needs minWalkSpeed <= baseWalkSpeed <= maxWalkSpeed")
+		end
+		local top = m.baseWalkSpeed * (1 + (petSpeedCap or 0)) * m.sprintMultiplier
+		if top > m.maxWalkSpeed + 1e-9 then
+			err("Movement.maxWalkSpeed: %s is under the top speed %s (base x max Speed pets x sprint)", tostring(m.maxWalkSpeed), tostring(top))
+		end
+	end
+	pos("sendInterval", m.sendInterval)
+	pos("padLatchIdleSeconds", m.padLatchIdleSeconds)
+	if type(m.sprintFovKick) ~= "number" or m.sprintFovKick < 0 or m.sprintFovKick > 20 then
+		err("Movement.sprintFovKick: 0 to 20 degrees")
+	end
+	local a = m.autoRun
+	if type(a) ~= "table" then
+		err("Movement.autoRun: missing")
+	else
+		pos("autoRun.wallSeconds", a.wallSeconds)
+		if type(a.wallSpeedFraction) ~= "number" or a.wallSpeedFraction <= 0 or a.wallSpeedFraction >= 1 then
+			err("Movement.autoRun.wallSpeedFraction: between 0 and 1")
+		end
+		if type(a.stickDeadzone) ~= "number" or a.stickDeadzone < 0 or a.stickDeadzone >= 1 then
+			err("Movement.autoRun.stickDeadzone: 0 to below 1")
+		end
+	end
+	local s = m.sanity
+	if type(s) ~= "table" then
+		err("Movement.sanity: missing")
+	else
+		for _, k in { "intervalSeconds", "slackFactor", "skipVerticalStuds", "skipJumpStuds", "strikesToLog", "logCooldownSeconds" } do
+			pos("sanity." .. k, s[k])
+		end
+		if type(s.slackFactor) == "number" and s.slackFactor < 1 then
+			err("Movement.sanity.slackFactor: must be >= 1 (lenient)")
+		end
+	end
+	local b = m.touchButton
+	if type(b) ~= "table" then
+		err("Movement.touchButton: missing")
+	elseif type(b.tilePt) ~= "number" or type(b.minPt) ~= "number" or b.minPt < 48 or b.tilePt < b.minPt then
+		err("Movement.touchButton: tilePt >= minPt >= 48 (Theme7.touch.min)")
+	elseif type(b.jumpGapPt) ~= "number" or b.jumpGapPt < 8 then
+		err("Movement.touchButton.jumpGapPt: at least 8")
 	end
 end
 
@@ -1189,6 +1251,11 @@ function Schema.validate(c: Config): { string }
 	-- Pass 4 (absent in configs built before it)
 	if c.Combat ~= nil or c.Rebalance ~= nil or c.StatTree ~= nil then
 		Schema.validatePass4(c, err)
+	end
+
+	-- Movement (absent in configs built before it)
+	if c.Movement ~= nil then
+		Schema.validateMovement(c.Movement, if c.Pets and c.Pets.caps then c.Pets.caps.Speed else nil, err)
 	end
 
 	return errors

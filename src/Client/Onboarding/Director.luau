@@ -28,6 +28,7 @@ local Notify = require(UI:WaitForChild("Notify"))
 local Theme = require(UI:WaitForChild("Theme"))
 
 local Coach = require(script.Parent.Coach)
+local Present = require(UI:WaitForChild("Present"))
 local Copy = require(script.Parent.OnboardingCopy)
 local GuidePath = require(script.Parent.GuidePath)
 local HudPointer = require(script.Parent.HudPointer)
@@ -35,6 +36,7 @@ local Layers = require(script.Parent.Layers)
 local Model = require(script.Parent.OnboardingModel)
 local OnboardingState = require(script.Parent.OnboardingState)
 local Card = require(script.Parent.Card)
+local UnlockCards = require(script.Parent.UnlockCards)
 local PaintLayout = require(script.Parent.PaintLayout)
 local Targets = require(script.Parent.Targets)
 
@@ -440,6 +442,20 @@ local function render(prev: Cur)
 		Coach.done()
 	end
 	local view = Model.view(Copy, step, ctx(step.id))
+	-- a gate's unlock beat already introduced this feature (Quests, Pets, Skills, pet upgrades): no second card, the
+	-- guidance starts at once (QA ui7b N5)
+	local feature = Model.waitFeature[step.id]
+	-- one announcement per unlock (QA ui7d M2): a gate beat, an unlock card or a toast that already said it wins; the
+	-- intro card claims the announcement the first time it is about to show
+	if view.card and feature and not cardShown[step.id] and not UnlockCards.claim(feature, "intro") then
+		cardShown[step.id] = true
+		if step.done == "PopupClosed" then
+			Net.send("OnboardingEvent", "PopupClosed")
+		else
+			startGuidance(view, my)
+		end
+		return
+	end
 	if view.card and not cardShown[step.id] then
 		-- the coach line steps aside while the card is up; the guide follows the card
 		setHint(nil)
@@ -557,9 +573,13 @@ function Director.start()
 		while true do
 			task.wait(0.2)
 			if released and not cur.done and cur.step > 0 then
-				local busy = cinematicPlaying()
+				-- QA ui7 M7: the tip and the edge arrow stayed up during the gate moment and cards. A centre moment is
+				-- anything the presentation queue is showing, not only a tame reveal.
+				-- a reveal, or any centre moment (gate card, level-up): the coach and the guide step aside with the HUD
+				local busy = cinematicPlaying() or Present.isBusy()
 				Coach.setHidden(busy or panelOpen())
-				GuidePath.setHidden(busy)
+				-- ui8 plan #3: the floor guide and its edge arrow also stand down while a panel is open
+				GuidePath.setHidden(busy or panelOpen())
 				if hintNow and not busy and Model.shouldNudge(os.clock() - lastProgress, HINT_IDLE) then
 					lastProgress = os.clock()
 					Coach.nudge()

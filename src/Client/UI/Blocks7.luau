@@ -11,6 +11,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Assets = require(script.Parent.Assets)
 local Motion = require(script.Parent.Motion)
+local ShopModel = require(script.Parent.ShopModel)
 local Theme7 = require(script.Parent.Theme7)
 local Ui: any = require(script.Parent.UiKit)
 
@@ -246,6 +247,12 @@ function Blocks7.pressable(hit: GuiButton, face: GuiObject)
 end
 
 ------------------------------------------------------------------------ buttons
+-- A button label's text size: the token's size, but never taller than 58 percent of the face (the rest is the
+-- bevel and breathing room), so hero digits sit inside the block. faceH 0 = unknown (scale-sized button).
+function Blocks7.labelSize(tokenSize: number, faceH: number): number
+	return ShopModel.labelSize(tokenSize, faceH, T.READABLE_FLOOR_PX)
+end
+
 export type ButtonProps = {
 	variant: string, -- "premium" | "primary" | "secondary" | "danger" | "quiet" | "locked" | "coin"
 	text: string,
@@ -278,35 +285,62 @@ function Blocks7.button(parent: Instance, p: ButtonProps): (Frame, TextButton)
 	local z = (p.ZIndex or 6) + 1
 	local labelColour = if ramp.label == "ink" then INK else T.colours.white
 	local onColour = ramp.label ~= "ink"
+	-- The label row is centred in the face and scaled down (never up) when it is wider than the face, so a price
+	-- like "299" in the hero face always fits beside the Robux glyph (QA ui7 M3: the digits broke out of the button).
 	local row = Instance.new("Frame")
 	row.Name = "Content"
 	row.BackgroundTransparency = 1
-	row.Size = UDim2.new(1, -12, 1, 0)
-	row.Position = UDim2.fromOffset(6, 0)
+	row.Size = UDim2.new(1, -16, 1, 0)
+	row.Position = UDim2.fromOffset(8, 0)
 	row.ZIndex = z
 	row.Active = false
+	row.Parent = btn
+	local inner = Instance.new("Frame")
+	inner.Name = "Fit"
+	inner.BackgroundTransparency = 1
+	inner.AnchorPoint = Vector2.new(0.5, 0.5)
+	inner.Position = UDim2.fromScale(0.5, 0.5)
+	inner.Size = UDim2.fromScale(0, 1)
+	inner.AutomaticSize = Enum.AutomaticSize.X
+	inner.ZIndex = z
+	inner.Active = false
+	inner.Parent = row
 	local list = Instance.new("UIListLayout")
 	list.FillDirection = Enum.FillDirection.Horizontal
 	list.HorizontalAlignment = Enum.HorizontalAlignment.Center
 	list.VerticalAlignment = Enum.VerticalAlignment.Center
-	list.Padding = UDim.new(0, 8)
+	list.Padding = UDim.new(0, 6)
 	list.SortOrder = Enum.SortOrder.LayoutOrder
-	list.Parent = row
-	row.Parent = btn
+	list.Parent = inner
+	local fitScale = Instance.new("UIScale")
+	fitScale.Parent = inner
+	local function refit()
+		local natural = list.AbsoluteContentSize.X / math.max(fitScale.Scale, 0.01)
+		local room = row.AbsoluteSize.X
+		if natural > 0 and room > 0 then
+			fitScale.Scale = math.clamp(room / natural, 0.4, 1)
+		end
+	end
+	list:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(refit)
+	row:GetPropertyChangedSignal("AbsoluteSize"):Connect(refit)
+	task.defer(refit)
+	local faceH = if p.Size.Y.Offset > 0 then p.Size.Y.Offset - edge else 0
+	row = inner :: Frame
 	local token = p.token or "button"
-	local size = T.type(token, p.form)
+	local size = Blocks7.labelSize(T.type(token, p.form), faceH)
 	if p.robux then
-		-- Roblox's own Robux glyph (private-use U+E002, drawn by Builder Sans), in ink, on gold only
-		local g = Blocks7.text(row, { text = utf8.char(0xE002), token = "heading", size = math.floor(size * 0.9), colour = INK, Size = UDim2.fromOffset(size, size), ZIndex = z, Name = "Robux" })
-		g.FontFace = Blocks7.font("bodyBold")
+		-- the ui7 3D Robux token before a real-money price
+		local g = Blocks7.icon("robux", if faceH > 0 then math.min(math.floor(size * 1.15), math.floor(faceH * 0.74)) else math.floor(size * 1.15), row)
+		g.Name = "Robux"
 		g.LayoutOrder = 1
+		g.ZIndex = z
 	elseif p.coin or p.icon or locked then
 		local key = if p.coin then "coin" elseif locked then "lock" else p.icon :: string
-		local ic = Blocks7.icon(key, math.floor(size * 1.15), row)
+		local ic = Blocks7.icon(key, if faceH > 0 then math.min(math.floor(size * 1.15), math.floor(faceH * 0.74)) else math.floor(size * 1.15), row)
 		ic.LayoutOrder = 1
 		ic.ZIndex = z
 	end
-	local l = Blocks7.text(row, { text = p.text, token = token, form = p.form, colour = labelColour, onColour = onColour, ZIndex = z, Name = "Label" })
+	local l = Blocks7.text(row, { text = p.text, token = token, size = size, form = p.form, colour = labelColour, onColour = onColour, ZIndex = z, Name = "Label" })
 	l.AutomaticSize = Enum.AutomaticSize.X
 	l.Size = UDim2.fromScale(0, 1)
 	l.LayoutOrder = 2

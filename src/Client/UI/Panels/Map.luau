@@ -1,22 +1,32 @@
 --!strict
--- Travel map: one tab per island, each a serpentine node map of its 20 stages (current, travel, walk-there, locked).
--- Tap a node you have reached to call TravelToStage; Home and Continue sit at the top. Sizes come from
--- StageModel.mapGrid (nodes never drop under the touch minimum on phones). Roblox runtime.
+-- Travel map (polish pass 8 #13, mock ui8_mock_map): one tab per island; each island is a path of its 20 stages on a
+-- paper board, with a detail card on the right that never scrolls. The path is a snake of right-angled legs in the
+-- island colour where reached and the quiet path colour ahead (the skill tree's language). Five node looks: reached,
+-- you (gold, bigger, "YOU" plate), next gate (white, gate icon), locked (grey, corner padlock) and the summit
+-- (crown). Tapping a node only fills the card; the card's one button travels. Home is a quiet header action and
+-- island progress is a chip at the end of the tab row.
+--
+-- Geometry and looks are MapModel7 (Lune-tested). The travel calls are the same as before: StageActions.travel for a
+-- stage or "Home", StageActions.continue for the furthest stage reached. Roblox runtime.
 local Copy = require(script.Parent.Parent.Copy)
 local Deps = require(script.Parent.Parent.Deps)
 local Format = require(script.Parent.Parent.Format)
+local MapModel7 = require(script.Parent.Parent.MapModel7)
 local StageActions = require(script.Parent.Parent.StageActions)
 local Blocks7 = require(script.Parent.Parent.Blocks7)
 local Theme7 = require(script.Parent.Parent.Theme7)
-local Kit = require(script.Parent.Kit)
 local Motion = require(script.Parent.Parent.Motion)
 local Ui: any = require(script.Parent.Parent.UiKit)
 
 local T = Theme7
-local P = Copy.ui7panels :: any
-local INK, INK_SOFT = T.colours.ink, T.colours.inkSoft
+local M = Copy.ui8map :: any
+local INK, INK_SOFT, WHITE = T.colours.ink, T.colours.inkSoft, T.colours.white
 local Model = Deps.StageModel
 local idx = Deps.stages
+local rgb = Blocks7.rgb
+
+-- the node last picked on each island, kept between renders (a state change re-renders the panel)
+local picked: { [string]: string } = {}
 
 local function islands(api: any): { any }
 	local out = {}
@@ -36,18 +46,11 @@ local function currentStageId(): string?
 	return if type(v) == "string" and idx.byId[v] then v else nil
 end
 
--- Node fill and number colour (brand book 5: map tiles in the island's colours; grey is locked and nothing else).
-local function nodeStyle(action: string, isNext: boolean, isl: Theme7.Island): (any, number)
-	if action == "here" then
-		return T.accent.gold.base, INK
-	elseif action == "travel" then
-		return isl.primary, if isl.label == "ink" then INK else T.colours.white
-	elseif action == "walk" then
-		return isl.top, INK
-	elseif isNext then
-		return T.colours.card, INK
+local function clearNamed(parent: Instance?, name: string)
+	local old = if parent then parent:FindFirstChild(name) else nil
+	if old then
+		old:Destroy()
 	end
-	return T.accent.grey.base, T.colours.white
 end
 
 return {
@@ -55,157 +58,398 @@ return {
 	accent = "good",
 	feature = "map",
 	icon = "map",
+	rail = true, -- phones: the island tabs go down the left edge so the board keeps its height
+	coinPlate = false, -- the header carries Home; on phones the coin plate would sit on top of it
 	watch = { "stages", "stageVisited" },
 	tabs = function(api: any): { any }
 		local labels = {}
+		local state = api.state()
 		for _, isl in islands(api) do
-			table.insert(labels, { label = isl.displayName, icon = "island" })
+			-- a locked island's tab carries the padlock (not colour alone); its card names what opens it
+			local open = Model.unlockedInIsland(state, idx, isl.id) > 0
+			table.insert(labels, { label = isl.displayName, icon = if open then Blocks7.Icons7.key("island", isl.id, "island") else "lock" })
 		end
 		return labels
 	end,
 	render = function(content: Instance, api: any, _args: any)
+		local form: string = api.form or "desktop"
 		local state = api.state()
 		local list = islands(api)
 		local isl = list[api.tab or 1] or list[1]
 		local islT = T.island[isl.id] or T.island.Meadow
 		local currentId = currentStageId()
-		local items: { GuiObject } = {}
-
-		-- Home and Continue
-		local top = Kit.row(content, math.max(64, api.minTouch + 8), 1)
-		local half = math.floor((api.contentW - 10) / 2)
-		Kit.action(top, api, Copy.buttons.home, true, function()
-			if StageActions.travel("Home") then
-				api.close()
-			end
-		end, { variant = "neutral", width = half, height = api.minTouch, icon = "island", Position = UDim2.fromOffset(0, 0), size = Kit.type("heading") })
-		Kit.action(top, api, Copy.buttons.continue, true, function()
-			if StageActions.continue() then
-				api.close()
-			end
-		end, { variant = "gold", width = half, height = api.minTouch, icon = "arrow_right", Position = UDim2.fromOffset(half + 10, 0), size = Kit.type("heading"), shine = true })
-		table.insert(items, top)
-
-		-- island tile: the island's colours, its 3D island, name and "n / 20 stages", and a progress bar; a locked
-		-- island is a grey lock tile naming its gate
+		local stages: { any } = idx.byIsland[isl.id] or {}
+		local count = #stages
 		local open = Model.unlockedInIsland(state, idx, isl.id)
-		local first = (idx.byIsland[isl.id] or {})[1]
-		local locked = open == 0
-		local headH = 84
-		local headHolder, head = Blocks7.block(content, {
-			top = if locked then T.accent.grey.top else islT.top, bottom = if locked then T.accent.grey.bottom else islT.primary,
-			edgeColour = if locked then T.accent.grey.edge else islT.deep, radius = T.radius.card, outline = T.outline.normal, edge = T.edge.card,
-			Size = UDim2.new(1, 0, 0, headH), LayoutOrder = 2, ZIndex = 3, Name = "IslandTile",
-		})
-		local onTile = if locked or islT.label ~= "ink" then T.colours.white else INK
-		Blocks7.art(head, if locked then "lock" else "island", headH - 12, { Position = UDim2.new(0, 8 + (headH - 12) / 2, 1, -6), ZIndex = 5 })
-		Blocks7.text(head, { text = isl.displayName, token = "heading", form = api.form, colour = onTile, onColour = onTile ~= INK, align = Enum.TextXAlignment.Left,
-			Size = UDim2.new(0.55, -headH, 0, 30), Position = UDim2.fromOffset(headH + 4, 8), ZIndex = 5, fit = true })
-		Blocks7.chip(head, { text = if locked and first then Copy.render(P.mapLockedGate, { stage = first.displayName }) else Copy.render(P.mapStages, { n = open }),
-			ramp = "paper", icon = if locked then "lock" else nil, form = api.form, Position = UDim2.new(1, -12, 0, 8), AnchorPoint = Vector2.new(1, 0), ZIndex = 6 })
-		if not locked then
-			local track = Blocks7.well(head, { Size = UDim2.new(1, -(headH + 16), 0, 16), Position = UDim2.fromOffset(headH + 4, headH - 40), ZIndex = 5, Name = "SetBar", radius = 999 })
-			local fill = Instance.new("Frame")
-			fill.Name = "Fill"
-			fill.BorderSizePixel = 0
-			fill.BackgroundColor3 = Blocks7.rgb(islT.secondary)
-			fill.Size = UDim2.fromScale(math.clamp(open / 20, 0.06, 1), 1)
-			fill.ZIndex = 6
-			local fc = Instance.new("UICorner")
-			fc.CornerRadius = UDim.new(1, 0)
-			fc.Parent = fill
-			Blocks7.stroke(fill, T.outline.thin)
-			fill.Parent = track
-		end
-		table.insert(items, headHolder)
-
-		-- node grid
-		local stages = idx.byIsland[isl.id] or {}
-		local g = Model.mapGrid(api.contentW - 8, api.minTouch, #stages)
-		local gridRow = Kit.row(content, g.height + 12, 3)
-		local grid = Ui.make("Frame", { Name = "Nodes", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 6), Size = UDim2.fromOffset(g.width, g.height), Active = false }, gridRow)
 		local nextStage = Model.nextLocked(state, idx)
-		local caption: TextLabel? = nil
-		local function describe(stage: any)
-			if not caption then
+		local islandArt = Blocks7.Icons7.key("island", isl.id, "island")
+		local onIsland = if islT.label == "ink" then INK else WHITE
+
+		local W: number = api.contentW
+		local H: number = math.max(180, api.contentH - 14) -- the host's list padding: this screen never scrolls
+		local scr = MapModel7.screen(W, H, form)
+		local board = MapModel7.board(scr.board.w, scr.board.h, count, form)
+
+		local holder: Frame = Ui.make("Frame", { Name = "TravelMap", BackgroundTransparency = 1, Size = UDim2.fromOffset(W, H), LayoutOrder = 1 }, content)
+		local scroller: ScrollingFrame? = if content:IsA("ScrollingFrame") then content else nil
+		local scrollWas = if scroller then { thickness = scroller.ScrollBarThickness, enabled = scroller.ScrollingEnabled } else nil
+		if scroller then
+			scroller.ScrollBarThickness = 0
+			scroller.ScrollingEnabled = false
+			scroller.CanvasPosition = Vector2.zero
+		end
+
+		---------------------------------------------------------------- header: Home, a quiet paper action
+		local slot: Instance? = api.headerRight
+		local homeHolder: Instance? = nil
+		if slot and slot.Parent then
+			clearNamed(slot, "MapHome")
+			local shellH: number = if type(api.shell) == "table" and type(api.shell.header) == "number" then api.shell.header else T.pick(T.component.panel.header.height, form)
+			local hh = math.min(shellH - 12, T.pick(T.component.button.height.medium, form))
+			homeHolder = Blocks7.button(slot, {
+				variant = "quiet", text = Copy.buttons.home, icon = "island_hub", form = form, token = "label", Name = "MapHome",
+				Size = UDim2.fromOffset(if form == "phone" then 104 else 124, hh), ZIndex = 5, audio = api.audio,
+				onClick = function()
+					if StageActions.travel("Home") then
+						api.close()
+					end
+				end,
+			})
+		end
+		-- island progress: a chip at the free end of the tab row (PC and tablet; the phone rail has no row)
+		local tabsRight: Instance? = api.tabsRight
+		local progressChip: Instance? = nil
+		if tabsRight and tabsRight.Parent then
+			clearNamed(tabsRight, "MapStages")
+			progressChip = Blocks7.chip(tabsRight, { text = Copy.render(M.stages, { n = open, total = count }), ramp = "paper", icon = if open > 0 then "gate" else "lock", form = form, Name = "MapStages" })
+		end
+
+		---------------------------------------------------------------- the board
+		local br = scr.board
+		local well = Blocks7.well(holder, { Name = "Board", Size = UDim2.fromOffset(br.w, br.h), Position = UDim2.fromOffset(br.x, br.y), ZIndex = 2 })
+		well.ClipsDescendants = true
+		local dots = Blocks7.Icons7.get("tiles", "dot_grid")
+		if dots ~= "" then
+			Ui.make("ImageLabel", {
+				Name = "Dots", BackgroundTransparency = 1, Image = dots, ScaleType = Enum.ScaleType.Tile, TileSize = UDim2.fromOffset(T.recipes.treeBoard.grid / 2, T.recipes.treeBoard.grid / 2),
+				Size = UDim2.fromScale(1, 1), ZIndex = 2, Active = false,
+			}, well)
+		end
+		local wash: Frame = Ui.make("Frame", { Name = "Wash", Size = UDim2.fromScale(1, 1), BorderSizePixel = 0, BackgroundColor3 = rgb(islT.primary), BackgroundTransparency = 1 - T.recipes.treeBoard.wash, ZIndex = 2, Active = false }, well)
+		Ui.make("UICorner", { CornerRadius = UDim.new(0, T.component.well.radius) }, wash)
+		if open > 0 then
+			-- the island, faint, in the lower right of the board
+			local size = math.floor(br.h * 0.5)
+			local mark = Blocks7.icon(islandArt, size, well)
+			mark.AnchorPoint, mark.Position, mark.ZIndex = Vector2.new(1, 1), UDim2.new(1, -8, 1, -4), 2
+			if mark:IsA("ImageLabel") then
+				mark.ImageTransparency = 0.82
+			end
+		end
+
+		-- the path first, so the nodes sit on it: ink underneath on its own layer, then the leg in its colour
+		local unbought = T.lerpHex(T.colours.paperEdge, T.accent.grey.base, 0.3)
+		local cw, co = board.connector.width, board.connector.outline
+		local function rect(leg: MapModel7.Leg, grow: number): (UDim2, UDim2)
+			local x0, x1 = math.min(leg.x1, leg.x2) - cw / 2 - grow, math.max(leg.x1, leg.x2) + cw / 2 + grow
+			local y0, y1 = math.min(leg.y1, leg.y2) - cw / 2 - grow, math.max(leg.y1, leg.y2) + cw / 2 + grow
+			return UDim2.fromOffset(x0, y0), UDim2.fromOffset(x1 - x0, y1 - y0)
+		end
+		for _, leg in board.legs do
+			local pos, size = rect(leg, co)
+			Ui.make("Frame", { Name = "PathInk", BorderSizePixel = 0, BackgroundColor3 = rgb(INK), Position = pos, Size = size, ZIndex = 3, Active = false }, well)
+		end
+		for _, leg in board.legs do
+			local lit = Model.isUnlocked(state, stages[leg.to].id)
+			local pos, size = rect(leg, 0)
+			local f: Frame = Ui.make("Frame", { Name = "Path", BorderSizePixel = 0, BackgroundColor3 = rgb(if lit then islT.primary else unbought), Position = pos, Size = size, ZIndex = 4, Active = false }, well)
+			if lit then
+				local across = leg.y1 == leg.y2
+				Ui.make("Frame", {
+					Name = "Shine", BorderSizePixel = 0, BackgroundColor3 = rgb(islT.top), Position = UDim2.fromOffset(1, 1),
+					Size = if across then UDim2.new(1, -2, 0, 2) else UDim2.new(0, 2, 1, -2), ZIndex = 4, Active = false,
+				}, f)
+			end
+		end
+
+		---------------------------------------------------------------- the detail card (shell)
+		local dr = scr.detail
+		local cardEdge = T.component.card.edge
+		local _, cardFace = Blocks7.block(holder, {
+			ramp = "paper", top = T.colours.card, bottom = T.colours.card, edgeColour = T.colours.cardEdge, radius = T.component.card.radius,
+			outline = T.component.card.outline, edge = cardEdge, bevel = false,
+			Size = UDim2.fromOffset(dr.w, dr.h), Position = UDim2.fromOffset(dr.x, dr.y), ZIndex = 3, Name = "Detail",
+		})
+		local body: Frame = Ui.make("Frame", { Name = "Body", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 4 }, cardFace)
+		local C = MapModel7.card(dr.h - cardEdge, form)
+		local selected: string? = nil
+		local ring: Frame? = nil
+		local nodeAt: { [string]: MapModel7.Node } = {}
+		local nodeSize: { [string]: number } = {}
+
+		local function renderCard()
+			Motion.cancelAll(body)
+			body:ClearAllChildren()
+			local stage = if selected then idx.byId[selected] else nil
+			if not stage then
 				return
 			end
 			local action = Model.nodeAction(state, stage.id, currentId)
-			local tail = if action == "here" then Copy.stage.mapHere elseif action == "travel" then Copy.stage.mapLegend.visited elseif action == "walk" then Copy.stage.mapLegend.open else Copy.stage.mapLegend.locked
-			caption.Text = stage.displayName .. "  -  " .. tail
-		end
-		-- connectors first so the nodes draw over them
-		for i = 2, #stages do
-			local ax, ay = Model.nodePos(i - 1, g)
-			local bx, by = Model.nodePos(i, g)
-			local lit = Model.isUnlocked(state, stages[i].id)
-			local thick = 8
-			local cx1, cy1 = ax + g.node / 2, ay + g.node / 2
-			local cx2, cy2 = bx + g.node / 2, by + g.node / 2
-			local line = Ui.frame({
-				Name = "Link", BackgroundColor3 = Ui.rgb(if lit then islT.primary else T.colours.paperEdge), ZIndex = 1,
-				Position = UDim2.fromOffset(math.min(cx1, cx2) - (if cx1 == cx2 then thick / 2 else 0), math.min(cy1, cy2) - (if cy1 == cy2 then thick / 2 else 0)),
-				Size = UDim2.fromOffset(if cx1 == cx2 then thick else math.abs(cx2 - cx1), if cy1 == cy2 then thick else math.abs(cy2 - cy1)),
-			}, grid)
-			line.Active = false
-		end
-		for i, stage in stages do
-			local x, y = Model.nodePos(i, g)
-			local action = Model.nodeAction(state, stage.id, currentId)
 			local isNext = nextStage ~= nil and nextStage.id == stage.id
-			local fill, textCol = nodeStyle(action, isNext, islT)
-			local btn: any
-			btn = Ui.button({
-				Name = "Node" .. i, label = "", variant = fill, fill = fill, width = g.node, height = g.node, minSize = 40, radius = T.radius.button,
-				elevation = 1, stroke = if action == "here" or isNext then T.outline.thick else T.outline.normal, ZIndex = 3,
-				Position = UDim2.fromOffset(x, y), sound = false,
-				onClick = function()
-					describe(stage)
-					if action == "travel" then
+			local look = MapModel7.look(action, isNext, stage.index, count)
+			local w = dr.w - 2 * C.pad
+			local reached = look.look == "reached" or look.look == "you"
+
+			-- island art tile with the stage badge
+			local tile = Blocks7.artTile(body, "green", {
+				Size = UDim2.fromOffset(w, C.art), Position = UDim2.fromOffset(C.pad, C.pad), ZIndex = 4, radius = T.radius.button,
+				top = if reached or isNext then islT.top else T.accent.grey.top, bottom = if reached or isNext then islT.primary else T.accent.grey.bottom,
+			})
+			Blocks7.stroke(tile, T.outline.normal)
+			local art = Blocks7.art(tile, islandArt, math.floor(C.art * 0.92), { Position = UDim2.new(0.56, 0, 1, -2), ZIndex = 5 })
+			if art:IsA("ImageLabel") and not (reached or isNext) then
+				art.ImageColor3 = rgb(T.accent.grey.base)
+				art.ImageTransparency = 0.25
+			end
+			local badge = math.min(C.art - 12, T.pick({ 32, 40, 44 }, form))
+			local bh, bf = Blocks7.block(body, {
+				ramp = if look.look == "locked" then "grey" else "gold", radius = T.radius.chip + 2, outline = T.outline.normal, edge = T.edge.chip,
+				Size = UDim2.fromOffset(badge, badge), Position = UDim2.fromOffset(C.pad + 6, C.pad + 6), ZIndex = 6, Name = "StageBadge",
+			})
+			local _ = bh
+			Blocks7.text(bf, { text = Model.nodeNumber(stage), token = "heading", form = form, colour = if look.look == "locked" then WHITE else INK, onColour = look.look == "locked", fit = true, Size = UDim2.new(1, -6, 1, -2), Position = UDim2.fromOffset(3, 0), ZIndex = 7 })
+
+			Blocks7.text(body, { Name = "Name", text = stage.displayName, token = "heading", form = form, align = Enum.TextXAlignment.Left, fit = true, Size = UDim2.fromOffset(w, C.nameH), Position = UDim2.fromOffset(C.pad, C.ys.name), ZIndex = 5 })
+			Blocks7.text(body, {
+				Name = "Where", text = Copy.render(M.stageOf, { island = isl.displayName, n = stage.index, total = count }), token = "label", form = form, colour = INK_SOFT,
+				align = Enum.TextXAlignment.Left, fit = true, Size = UDim2.fromOffset(w, C.subH), Position = UDim2.fromOffset(C.pad, C.ys.sub), ZIndex = 5,
+			})
+
+			-- state chips: the gate, then visited or the pod altar
+			if C.chips then
+				local row: Frame = Ui.make("Frame", { Name = "Chips", BackgroundTransparency = 1, Position = UDim2.fromOffset(C.pad, C.ys.chips), Size = UDim2.fromOffset(w, C.chipH), ZIndex = 5 }, body)
+				Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, VerticalAlignment = Enum.VerticalAlignment.Top, Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, row)
+				if look.look == "you" then
+					Blocks7.chip(row, { text = M.here, ramp = "gold", form = form, LayoutOrder = 1 })
+				elseif reached then
+					Blocks7.chip(row, { text = M.gateOpen, ramp = "green", icon = "check", form = form, LayoutOrder = 1 })
+				elseif isNext then
+					Blocks7.chip(row, { text = M.gateNext, ramp = "paper", icon = "gate", form = form, LayoutOrder = 1 })
+				else
+					Blocks7.chip(row, { text = M.locked, ramp = "grey", icon = "lock", form = form, LayoutOrder = 1 })
+				end
+				if stage.eggId and w >= 220 then
+					Blocks7.chip(row, { text = M.pod, ramp = "paper", icon = "egg", form = form, LayoutOrder = 2 })
+				elseif action == "travel" then
+					Blocks7.chip(row, { text = M.visited, ramp = "paper", form = form, LayoutOrder = 2 })
+				end
+			end
+
+			-- the next gate and how close the coins are to it (one bar, never the widest thing on the panel)
+			local gateText: string
+			if nextStage == nil then
+				gateText = M.allOpen
+			elseif look.look == "locked" then
+				gateText = Copy.render(M.opensAfter, { stage = nextStage.displayName })
+			else
+				gateText = Copy.render(M.nextGate, { stage = nextStage.displayName })
+			end
+			Blocks7.text(body, { Name = "Gate", text = gateText, token = "label", form = form, align = Enum.TextXAlignment.Left, fit = true, Size = UDim2.fromOffset(w, C.gateH), Position = UDim2.fromOffset(C.pad, C.ys.gate), ZIndex = 5 })
+			if nextStage then
+				local cost = Model.coinCost(nextStage)
+				local coins = api.coins()
+				local ratio = Model.coinRatio(coins, cost)
+				local track = Blocks7.well(body, { Name = "GateBar", Size = UDim2.fromOffset(w, C.barH), Position = UDim2.fromOffset(C.pad, C.ys.bar), ZIndex = 5, radius = 999 })
+				track.ClipsDescendants = true
+				if ratio > 0 then
+					-- a fill is never thinner than the bar is tall
+					local fill: Frame = Ui.make("Frame", { Name = "Fill", BorderSizePixel = 0, BackgroundColor3 = Color3.new(1, 1, 1), Size = UDim2.new(ratio, 0, 1, 0), ZIndex = 5, Active = false }, track)
+					Ui.make("UISizeConstraint", { MinSize = Vector2.new(C.barH, 0) }, fill)
+					Ui.make("UICorner", { CornerRadius = UDim.new(1, 0) }, fill)
+					Ui.make("UIGradient", { Rotation = 90, Color = ColorSequence.new(rgb(T.accent.gold.top), rgb(T.accent.gold.bottom)) }, fill)
+				end
+				Blocks7.text(track, {
+					Name = "Amount", text = Format.coins(math.min(coins, cost)) .. " / " .. Format.coins(cost), size = math.max(T.READABLE_FLOOR_PX, C.barH - 6), token = "label", form = form,
+					fit = true, Size = UDim2.new(1, -12, 1, 0), Position = UDim2.fromOffset(6, 0), ZIndex = 6,
+				})
+			end
+
+			-- the one action
+			local kind = MapModel7.action(action, isNext)
+			local btnSize, btnPos = UDim2.fromOffset(w, C.btnH), UDim2.fromOffset(C.pad, C.btnY)
+			if kind == "here" then
+				-- you are standing on it: no button at all
+				local note = Blocks7.well(body, { Name = "Here", Size = UDim2.fromOffset(w, C.btnH - 8), Position = UDim2.fromOffset(C.pad, C.btnY + 4), ZIndex = 5, radius = T.radius.button })
+				Blocks7.text(note, { text = M.here, token = "button", form = form, colour = T.accent.gold.onLight, fit = true, Size = UDim2.new(1, -12, 1, 0), Position = UDim2.fromOffset(6, 0), ZIndex = 6 })
+			elseif kind == "travel" then
+				local bHolder = Blocks7.button(body, {
+					variant = "primary", text = M.travel, form = form, Size = btnSize, Position = btnPos, ZIndex = 6, audio = api.audio, Name = "Travel",
+					onClick = function()
 						if StageActions.travel(stage.id) then
 							api.close()
 						end
-					elseif action == "here" then
-						api.toasts.show("TravelHere")
-						Motion.punch(btn.Parent, 0.1)
-					elseif action == "walk" then
-						api.toasts.show("TravelWalk")
-					else
-						api.audio.play("denied", 0.4)
-						Motion.shake(btn.Parent)
-						api.toasts.show("TravelStageLocked")
-					end
-				end,
-			}, grid)
-			if action == "locked" then
-				local ic = Ui.icon("lock", math.floor(g.node * 0.4), textCol, btn)
-				ic.AnchorPoint = Vector2.new(0.5, 0.5)
-				ic.Position = UDim2.fromScale(0.5, 0.5)
-				ic.ZIndex = 6
+					end,
+				})
+				Motion.shine(bHolder, { period = 3.5 })
+			elseif kind == "continue" then
+				-- unlocked but never walked to, or the gate to open next: go to the furthest stage reached and walk on
+				Blocks7.button(body, {
+					variant = "primary", text = Copy.buttons.continue, icon = "arrow_right", form = form, Size = btnSize, Position = btnPos, ZIndex = 6, audio = api.audio, Name = "Continue",
+					onClick = function()
+						if StageActions.continue() then
+							api.close()
+						elseif action == "walk" then
+							api.toasts.show("TravelWalk")
+						end
+					end,
+				})
 			else
-				Ui.text({ Name = "Num", text = Model.nodeNumber(stage), font = "display", size = 24, colour = textCol, fit = true, minSize = 12, Size = UDim2.new(1, -8, 0, math.floor(g.node * 0.5)), Position = UDim2.new(0, 4, 0.5, -math.floor(g.node * 0.25)), ZIndex = 6 }, btn)
+				Blocks7.button(body, {
+					variant = "locked", text = M.locked, form = form, Size = btnSize, Position = btnPos, ZIndex = 6, audio = api.audio, Name = "Locked",
+					onRefused = function()
+						api.toasts.show("TravelStageLocked")
+					end,
+				})
 			end
-			-- small markers: stage 20 crown, the next gate's cost
-			if stage.index == 20 then
-				local cr = Blocks7.icon("star", math.floor(g.node * 0.36), btn)
-				cr.AnchorPoint = Vector2.new(1, 0)
-				cr.Position = UDim2.new(1, -2, 0, 2)
-				cr.ZIndex = 7
-			end
-			if action == "here" then
-				Motion.breathe(btn.Parent, { glow = T.accent.gold.top, peak = 1.06 })
-			end
-			table.insert(items, btn.Parent)
 		end
 
-		-- caption under the grid: the stage you are on, or the one you last tapped
-		local capRow = Kit.row(content, 30, 4)
-		local here = if currentId then idx.byId[currentId] else nil
-		caption = Blocks7.text(capRow, { text = if here then here.displayName .. "  -  " .. Copy.stage.mapHere else Copy.stage.mapHomeHint, token = "body", form = api.form, colour = INK_SOFT, fit = true })
-		if nextStage and nextStage.island == isl.id then
-			local nr = Kit.row(content, 28, 5)
-			Blocks7.text(nr, { text = Copy.render(Copy.stage.nextGate, { cost = Format.coins(Model.coinCost(nextStage)) }) .. "  -  " .. nextStage.displayName, token = "body", form = api.form, colour = T.accent.gold.onLight, fit = true })
+		local function placeRing(animate: boolean)
+			local p = if selected then nodeAt[selected] else nil
+			if not p or not selected then
+				if ring then
+					ring.Visible = false
+				end
+				return
+			end
+			local r = ring
+			if not r then
+				r = Ui.make("Frame", { Name = "Selected", AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = rgb(WHITE), BorderSizePixel = 0, ZIndex = 5, Active = false }, well)
+				Ui.make("UICorner", { CornerRadius = UDim.new(0, T.radius.button + 4) }, r)
+				Ui.make("UIStroke", { Thickness = T.outline.thick, Color = rgb(T.accent.blue.base) }, r)
+				Ui.make("UIScale", { Name = "Scale", Scale = 1 }, r)
+				ring = r
+			end
+			local f = r :: Frame
+			local size = nodeSize[selected] or p.size
+			f.Visible = true
+			f.Position = UDim2.fromOffset(p.x, p.y)
+			f.Size = UDim2.fromOffset(size + 8, size + 8)
+			local sc = f:FindFirstChild("Scale") :: UIScale
+			if animate and not Motion.isReduced() then
+				sc.Scale = 1.3
+				Motion.spring(sc, "Scale", 1, "bouncy")
+			else
+				sc.Scale = 1
+			end
 		end
-		Kit.enter({ top, headHolder, gridRow }, api)
+
+		local function select(id: string, animate: boolean)
+			selected = id
+			picked[isl.id] = id
+			placeRing(animate)
+			renderCard()
+		end
+
+		---------------------------------------------------------------- nodes
+		local popIn: { GuiObject } = {}
+		for i, stage in stages do
+			local p = board.nodes[i]
+			local action = Model.nodeAction(state, stage.id, currentId)
+			local isNext = nextStage ~= nil and nextStage.id == stage.id
+			local look = MapModel7.look(action, isNext, stage.index, count)
+			local size = if look.big then board.big else p.size
+			nodeAt[stage.id], nodeSize[stage.id] = p, size
+			local top, bottom, edgeColour, label = T.accent.grey.top, T.accent.grey.bottom, T.accent.grey.edge, WHITE
+			if look.look == "you" then
+				top, bottom, edgeColour, label = T.accent.gold.top, T.accent.gold.bottom, T.accent.gold.edge, INK
+			elseif look.look == "reached" then
+				top, bottom, edgeColour, label = islT.top, islT.primary, islT.deep, onIsland
+			elseif look.look == "next" then
+				top, bottom, edgeColour, label = T.colours.card, T.colours.paper, T.colours.cardEdge, INK
+			end
+			local edge = if size >= 52 then T.edge.card else T.edge.card - 1
+			local h, face = Blocks7.block(well, {
+				top = top, bottom = bottom, edgeColour = edgeColour, radius = math.min(T.radius.button, math.floor(size * 0.3)),
+				outline = if look.big then T.outline.thick else T.outline.normal, edge = edge, className = "TextButton",
+				Size = UDim2.fromOffset(size, size), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(p.x, p.y), ZIndex = 6, Name = "Node" .. i,
+			})
+			local btn = face :: TextButton
+			Blocks7.pressable(btn, face)
+			local faceH = size - edge
+			if look.summit then
+				local crown = Blocks7.icon("crown", math.floor(faceH * 0.7), face)
+				crown.AnchorPoint, crown.Position, crown.ZIndex = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), 7
+				if look.look == "locked" and crown:IsA("ImageLabel") then
+					crown.ImageColor3 = rgb(T.accent.grey.base)
+				end
+			elseif look.look == "next" then
+				local gate = Blocks7.icon("gate", math.floor(faceH * 0.72), face)
+				gate.AnchorPoint, gate.Position, gate.ZIndex = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), 7
+			else
+				local num = Blocks7.text(face, {
+					Name = "Num", text = Model.nodeNumber(stage), token = "heading", form = form, colour = label, onColour = label == WHITE and look.look ~= "locked", fit = true,
+					Size = UDim2.new(1, -6, 1, -4), Position = UDim2.fromOffset(3, 1), ZIndex = 7,
+				})
+				if look.look == "locked" then
+					num.TextTransparency = 0.45
+				end
+			end
+			-- corner badge: the pod altar's egg, else the padlock on a locked stage (never both)
+			local corner = math.max(16, math.floor(size * 0.4))
+			if stage.eggId then
+				local egg = Blocks7.icon("egg", corner, h)
+				egg.AnchorPoint, egg.Position, egg.ZIndex = Vector2.new(0.5, 0.5), UDim2.new(1, -2, 0, 2), 8
+				if look.look == "locked" and egg:IsA("ImageLabel") then
+					egg.ImageColor3 = rgb(T.accent.grey.base)
+				end
+			elseif look.padlock or (look.summit and look.look == "locked") then
+				local lock = Blocks7.icon("lock", corner, h)
+				lock.AnchorPoint, lock.Position, lock.ZIndex = Vector2.new(0.5, 0.5), UDim2.new(1, -2, 0, 2), 8
+			end
+			if look.look == "you" then
+				-- the "YOU" plate above the node: ink, white text, no stroke
+				local plate: Frame = Ui.make("Frame", {
+					Name = "You", BorderSizePixel = 0, BackgroundColor3 = rgb(T.colours.plate), AnchorPoint = Vector2.new(0.5, 1),
+					Position = UDim2.new(0.5, 0, 0, -3), Size = UDim2.fromOffset(math.max(38, math.floor(size * 0.8)), board.top + 2), ZIndex = 9, Active = false,
+				}, h)
+				Ui.make("UICorner", { CornerRadius = UDim.new(0, T.radius.chip) }, plate)
+				Blocks7.text(plate, { text = M.you, token = "micro", form = form, colour = WHITE, ZIndex = 9 })
+				Motion.breathe(h, { peak = 1.04, period = 1.6 })
+			end
+			btn.Activated:Connect(function()
+				api.audio.play("uiClick", 0.5)
+				select(stage.id, true)
+			end)
+			if #popIn < 8 then
+				table.insert(popIn, h)
+			end
+		end
+
+		---------------------------------------------------------------- first paint
+		local start: string? = picked[isl.id]
+		if not start or not nodeAt[start] then
+			local here = if currentId then idx.byId[currentId] else nil
+			local at = MapModel7.defaultPick(if here and here.island == isl.id then here.index else nil, open, count)
+			start = if stages[at] then stages[at].id else nil
+		end
+		if start then
+			select(start, false)
+		end
+		if api.firstRender then
+			Motion.entrance(popIn, { step = Motion.dur.stagger or 0.04, from = 0.6 })
+		end
+
+		holder.Destroying:Once(function()
+			if scroller and scrollWas then
+				scroller.ScrollBarThickness = scrollWas.thickness
+				scroller.ScrollingEnabled = scrollWas.enabled
+			end
+			if homeHolder then
+				homeHolder:Destroy()
+			end
+			if progressChip then
+				progressChip:Destroy()
+			end
+		end)
 	end,
 }

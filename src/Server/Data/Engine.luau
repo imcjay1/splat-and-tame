@@ -24,7 +24,8 @@ Engine.Funnel = {
 }
 local STAGE3_ORDER = 3
 
-local SETTINGS: { [string]: boolean } = { lowEffects = true, music = true, sfx = true, skipCinematics = true, reducedMotion = true }
+-- SetSetting keys (anything else is ignored). alwaysSprint and autoRun: 14 Dec movement, PlayerData v4.
+local SETTINGS: { [string]: boolean } = { lowEffects = true, music = true, sfx = true, skipCinematics = true, reducedMotion = true, alwaysSprint = true, autoRun = true }
 local BOOST_FIELD: { [string]: string } = { Luck = "luckUntil", DoubleCoins = "doubleCoinsUntil", Invite = "inviteUntil" }
 local LEGENDARY_RANK = 5
 -- Config.Unlocks feature that opens each walk-up stand.
@@ -460,6 +461,30 @@ function Engine.create(deps: Deps)
 	-- Opens a stage's gate: previous stage unlocked, every requirement held, coins spent. Codes follow the
 	-- remote: Invalid (unknown or already open), Locked (a requirement unmet; data.missing lists them, and
 	-- data.previousLocked is true when the stage before is still shut), NotEnoughCoins.
+	-- Pet slots are derived from the stages OPENED (d.stages), so they can never drift or double count. Raises
+	-- d.pets.slots when it is behind; `announce` adds the PetSlotGained notify and the patch.
+	function E.syncPetSlots(s: Dict, announce: boolean): boolean
+		local d = s.data
+		-- opened OR visited: a visited stage is always opened in a real save, but an old or hand-made one may only
+		-- carry the visit, and that must still count
+		local seen: { [string]: boolean } = table.clone(d.stageVisited)
+		for id, open in d.stages do
+			if open == true then
+				seen[id] = true
+			end
+		end
+		local earned = L.PetMath.slotsEarned(seen, Config.Stages, Config.Pets)
+		if earned <= d.pets.slots then
+			return false
+		end
+		d.pets.slots = earned
+		if announce then
+			touch(s, "pets")
+			notify(s, "PetSlotGained", { slots = earned })
+		end
+		return true
+	end
+
 	function E.unlockStage(s: Dict, ctx: Dict, stageId: string): ActionResult
 		local stage = Config.StageById[stageId]
 		if not stage or s.data.stages[stageId] == true then
@@ -482,6 +507,9 @@ function Engine.create(deps: Deps)
 		touch(s, "highestStage")
 		emit(s, "StageUnlocked", { stageId = stageId, order = stage.order, cost = st.coinCost })
 		notify(s, "StageUnlocked", { stageId = stageId })
+		-- UI pass 7 (QA ui7b N4): a stage's pet slot comes with opening its gate, not with the first step inside it.
+		-- The gate moment and the "Pets unlocked" card promise the slot at once, so it must exist at once.
+		E.syncPetSlots(s, true)
 		if stage.order >= STAGE3_ORDER then
 			E.funnel(s, Engine.Funnel.Stage3Unlocked)
 		end
@@ -1159,13 +1187,8 @@ function Engine.create(deps: Deps)
 				E.addBoost(s, ctx, "Luck", r.minutes * 60)
 				reward.luckMinutes = r.minutes
 			elseif r.kind == "PetSlot" then
-				-- Derived from the stages visited, so it can never drift or double count.
-				local earned = L.PetMath.slotsEarned(d.stageVisited, Config.Stages, Config.Pets)
-				if earned > d.pets.slots then
-					d.pets.slots = earned
-					touch(s, "pets")
-					notify(s, "PetSlotGained", { slots = earned })
-				end
+				-- Already granted when the gate opened (E.syncPetSlots); this re-check only repairs an old save.
+				E.syncPetSlots(s, true)
 				reward.petSlot = true
 			elseif r.kind == "Alpha" then
 				reward.alpha = r.creatureId
@@ -1467,11 +1490,9 @@ function Engine.create(deps: Deps)
 		end
 		s.petBuffs = E.computePetBuffs(s)
 		E.syncIslands(s)
-		-- Slots are derived from the stages visited; this also repairs any save where they drifted.
-		local earned = L.PetMath.slotsEarned(d.stageVisited, Config.Stages, Config.Pets)
-		if earned > d.pets.slots then
-			d.pets.slots = earned
-		end
+		-- Slots are derived from the stages opened; this also repairs any save where they drifted (including the
+		-- saves from before UI pass 7 that opened a slot stage but never walked into it).
+		E.syncPetSlots(s, false)
 		if Q then
 			Q.onLoad(s, ctx)
 		end
@@ -1751,6 +1772,7 @@ function Engine.create(deps: Deps)
 		d.highestStage = math.max(d.highestStage, stage.order)
 		touch(s, "stages")
 		touch(s, "highestStage")
+		E.syncPetSlots(s, true)
 		local before: { [string]: boolean } = table.clone(d.islands)
 		E.syncIslands(s)
 		for id in d.islands do

@@ -17,6 +17,8 @@ local PetsModel = require(script.Parent.PetsModel)
 local HoldRepeat = require(script.Parent.HoldRepeat)
 local PetCard = require(script.Parent.PetCard)
 local PetsNet = require(script.Parent.PetsNet)
+local EquipGate = require(script.Parent.EquipGate)
+local PetView = require(script.Parent.Parent.PetView)
 
 local DetailCard = {}
 
@@ -29,6 +31,13 @@ local TRAITS = { "Paint", "Coins", "Luck", "Speed", "Reach" }
 export type Hooks = {
 	slotTarget: () -> GuiObject?, -- where an equipped pet flies to
 	onReleased: (uid: string) -> (), -- the pet is gone: pick another
+	-- the one-page panel (PetsUi/PageLayout.detail): the card's layout at its natural height, with a `power` rect
+	-- beside the render; nil = PetsModel.detailLayout for the rect
+	layout: any?,
+	-- a refusal (no slot, not enough coins or XP) said in the panel (Panels.notice); nil = said on the card / toast
+	notice: ((text: string) -> ())?,
+	-- called with the card's face once it is built (the compact phone card draws the fuse ladder strip into it)
+	extra: ((face: GuiObject) -> ())?,
 }
 
 -- UI pass 7 detail card (Paintbox). It never scrolls: PetsModel.detailLayout places everything for the card's size.
@@ -40,7 +49,7 @@ export type Hooks = {
 function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps: PetsModel.Deps, rect: PetsModel.Rect, hooks: Hooks): GuiObject
 	local touch = math.max(api.minTouch, 40)
 	local edge = T7.edge.button
-	local L = PetsModel.detailLayout(rect.w, rect.h - T7.edge.card, touch, edge)
+	local L: any = hooks.layout or PetsModel.detailLayout(rect.w, rect.h - T7.edge.card, touch, edge)
 	local holder, face = Ui.surface({
 		Name = "Detail", Position = UDim2.fromOffset(rect.x, rect.y), Size = UDim2.fromOffset(rect.w, rect.h - T7.edge.card),
 		fill = "card", radius = T7.component.card.radius, elevation = 2, edge = T7.edge.card, stroke = T7.outline.thick, gloss = false, ZIndex = 3,
@@ -67,21 +76,40 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 	local levelLabel = Kit.fit(face, "", Kit.type("bodyL"), P.inkSoft, if L.tall then Enum.TextXAlignment.Right else Enum.TextXAlignment.Left, levelSize, levelPos)
 	levelLabel.ZIndex = 6
 	-- XP: a pink striped bar with the numbers on it
-	local xpBar = Ui.progress(face, { height = L.xp.h, variant = "pink", ratio = card.xpRatio, stripes = true })
-	xpBar.frame.Position = UDim2.fromOffset(L.xp.x, L.xp.y)
-	xpBar.frame.Size = UDim2.fromOffset(L.xp.w, L.xp.h)
-	xpBar.frame.ZIndex = 6
-	local xpLabel = Kit.fit(xpBar.frame, "", Kit.type("label"), P.ink, Enum.TextXAlignment.Center, UDim2.fromScale(1, 1), UDim2.new())
-	xpLabel.ZIndex = 9
+	-- (the compact phone card has no XP bar: Level up says what is missing when pressed)
+	local xpBar: any = nil
+	local xpLabel: TextLabel? = nil
+	if L.xp then
+		xpBar = Ui.progress(face, { height = L.xp.h, variant = "pink", ratio = card.xpRatio, stripes = true })
+		xpBar.frame.Position = UDim2.fromOffset(L.xp.x, L.xp.y)
+		xpBar.frame.Size = UDim2.fromOffset(L.xp.w, L.xp.h)
+		xpBar.frame.ZIndex = 6
+		local xl = Kit.fit(xpBar.frame, "", Kit.type("label"), P.ink, Enum.TextXAlignment.Center, UDim2.fromScale(1, 1), UDim2.new())
+		xl.ZIndex = 9
+		xpLabel = xl
+	end
 
-	-- three facts: power, the pet's own boost, its trait share
+	-- three facts: power, the pet's own boost, its trait share. With a `power` rect (the one-page panel) power sits
+	-- beside the render as the big number, and the rows hold the other two.
 	local powerLabel: TextLabel? = nil
+	if L.power then
+		local pr = L.power
+		local row = Ui.make("Frame", { Name = "Power", BackgroundTransparency = 1, Position = UDim2.fromOffset(pr.x, pr.y), Size = UDim2.fromOffset(pr.w, pr.h), ZIndex = 6 }, face)
+		local ic = Ui.icon("stat_petpower", pr.h, nil, row)
+		ic.ZIndex = 7
+		local v = Kit.fit(row, PetsModel.short(card.power), Kit.type("bodyL"), P.ink, Enum.TextXAlignment.Left, UDim2.new(1, -(pr.h + 8), 1, 0), UDim2.fromOffset(pr.h + 8, 0))
+		v.ZIndex = 7
+		powerLabel = v
+	end
 	local facts = {
 		{ icon = "stat_petpower", label = PetsCopy.ui7.power, value = PetsModel.short(card.power), power = true },
 		{ icon = "stat_coins", label = PetsCopy.render(PetsCopy.ui7.ownBoost, { trait = PetCard.traitName(card.trait) }), value = "+" .. PetsModel.percent(card.ownBoost) },
 		{ icon = "stat_luck", label = PetsCopy.render(PetsCopy.ui7.traitLine, { trait = PetCard.traitName(card.trait) }),
 			value = if card.allShare > 0 then "+" .. PetsModel.percent(card.allShare) else "-" },
 	}
+	if L.power then
+		table.remove(facts, 1)
+	end
 	for i, r in L.stats do
 		local f = facts[i]
 		if L.statRows then
@@ -121,13 +149,19 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 	local upBtn: any
 	local function paint()
 		levelLabel.Text = PetsCopy.render(PetsCopy.ui7.level, { n = live.level })
-		xpLabel.Text = if live.atCap then PetsCopy.ui7.xpMax else PetsCopy.render(PetsCopy.ui7.xp, { have = PetsModel.short(live.xpInto), need = PetsModel.short(live.xpNeed) })
-		xpBar.setVariant(if live.atCap then "gold" elseif live.xpReady then "green" else "pink")
-		xpBar.set(if live.atCap then 1 else live.xpRatio, true)
+		if xpLabel and xpBar then
+			xpLabel.Text = if live.atCap then PetsCopy.ui7.xpMax else PetsCopy.render(PetsCopy.ui7.xp, { have = PetsModel.short(live.xpInto), need = PetsModel.short(live.xpNeed) })
+			xpBar.setVariant(if live.atCap then "gold" elseif live.xpReady then "green" else "pink")
+			xpBar.set(if live.atCap then 1 else live.xpRatio, true)
+		end
 		if upBtn then
 			local can = not live.atCap and live.xpReady and api.coins() >= live.upgradeCost
 			Ui.setButtonText(upBtn, if live.atCap then PetsCopy.detail.maxLevel else PetsCopy.ui7.levelUp .. "  " .. PetsModel.short(live.upgradeCost))
-			Ui.setVariant(upBtn, if can then "blue" else "grey")
+			-- grey is for locked only (brand 2.3, QA ui7b N14): an unlocked Level up keeps its action colour whether or not
+			-- it can be bought this second (the press says why when it cannot); at max level it goes quiet; while the
+			-- feature is locked, Locks draws the grey padlock state over it
+			local _ = can
+			Ui.setVariant(upBtn, if live.atCap then "paper" else "blue")
 		end
 	end
 
@@ -199,8 +233,12 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		if live.atCap or not live.xpReady or api.coins() < live.upgradeCost then
 			api.audio.play("denied", 0.5)
 			Motion.shake(upBtn.Parent or upBtn)
-			api.toasts.showText("PetUpgrade", if live.atCap then PetsCopy.codes.MaxLevel elseif not live.xpReady then PetsCopy.codes.NotEnoughXp
-				else PetsCopy.codes.NotEnoughCoins, "bad", 2)
+			local why = if live.atCap then PetsCopy.codes.MaxLevel elseif not live.xpReady then PetsCopy.codes.NotEnoughXp else PetsCopy.codes.NotEnoughCoins
+			if hooks.notice then
+				hooks.notice(why)
+			else
+				api.toasts.showText("PetUpgrade", why, "bad", 2)
+			end
 			return
 		end
 		holding = true
@@ -238,8 +276,58 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		end
 	end)
 
-	-- equip / unequip: the one primary (green) action of the screen
+	-- equip / unequip: the one primary (green) action of the screen, but only when a slot is free; otherwise the grey
+	-- locked block that says why on tap (EquipGate, QA ui7b N4)
+	local gate: EquipGate.Verdict = { enabled = true }
+	do
+		local ok, v = pcall(function(): EquipGate.Verdict
+			local state = api.state()
+			local cfg = api.config
+			local slots = PetView.slots(state, cfg.Pets, cfg.Stages)
+			local open = PetView.openSlots(slots)
+			local used = if state.pets and state.pets.equipped then #state.pets.equipped else 0
+			local nextStage: string? = nil
+			for _, sl in slots do
+				if sl.status == "locked" and sl.stage then
+					nextStage = sl.stage.displayName
+					break
+				end
+			end
+			return EquipGate.verdict(open, used, card.equipped, nextStage, PetsCopy.detail)
+		end)
+		if ok and v then
+			gate = v
+		end
+	end
 	Kit.action(face, api, if card.equipped then PetsCopy.detail.unequip else PetsCopy.detail.equip, true, function()
+		if not gate.enabled then
+			api.audio.play("denied", 0.5)
+			-- said right above the Equip button, inside the card: never a toast over the panel (QA ui7b N8) and never a
+			-- notice over the Level up / Release row (QA ui7c m5)
+			local reason = gate.reason or PetsCopy.codes.NoSlot
+			if hooks.notice then
+				hooks.notice(reason) -- the one-page panel: Panels.notice along the window's foot
+				return
+			end
+			local old = face:FindFirstChild("EquipReason")
+			if old then
+				old:Destroy()
+			end
+			local line = Ui.text({
+				Name = "EquipReason", text = reason, type = "label", ink = "soft", fit = true, minSize = 11,
+				AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromOffset(L.equip.x, L.equip.y - 4),
+				Size = UDim2.fromOffset(L.equip.w, 22), ZIndex = 9,
+			}, face)
+			Motion.pop(line, { peak = 1.08 })
+			task.delay(3, function()
+				if line.Parent then
+					Motion.tween(line, 0.25, "exit", { TextTransparency = 1 }):onDone(function()
+						line:Destroy()
+					end)
+				end
+			end)
+			return
+		end
 		local res = PetsNet.equip(api, card.uid, not card.equipped)
 		if res.ok and not card.equipped then
 			local target = hooks.slotTarget()
@@ -249,7 +337,7 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 			end
 			api.audio.play("goalDone", 0.5)
 		end
-	end, { variant = if card.equipped then "paper" else "green", width = L.equip.w, height = L.equip.h, size = Kit.type("button"),
+	end, { variant = if card.equipped then "paper" elseif gate.enabled then "green" else "locked", icon = if gate.enabled then nil else "lock", width = L.equip.w, height = L.equip.h, size = Kit.type("button"),
 		Position = UDim2.fromOffset(L.equip.x, L.equip.y), ZIndex = 8 })
 
 	-- release: red and the smallest. It asks first: a confirm card slides over the three buttons, with Keep (the
@@ -278,7 +366,20 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		if confirm then
 			return
 		end
-		local CL = PetsModel.releaseConfirm(L, touch, edge)
+		local CL: any
+		if L.confirm then
+			-- the compact card: the confirm covers its first screen (the render, the actions and the ladder strip)
+			local box = L.confirm
+			local bh = math.max(math.min(touch, 56), 40)
+			local by = box.h - 8 - edge - bh
+			local releaseW = math.floor(math.clamp((box.w - 16) * 0.38, math.max(touch, 64), 160))
+			CL = {
+				box = box, text = { x = 8, y = 8, w = box.w - 16, h = math.max(16, by - 16) },
+				keep = { x = 8, y = by, w = box.w - 16 - releaseW - 8, h = bh }, release = { x = box.w - 8 - releaseW, y = by, w = releaseW, h = bh },
+			}
+		else
+			CL = PetsModel.releaseConfirm(L, touch, edge)
+		end
 		local cHolder, cFace = Ui.surface({
 			Name = "ReleaseConfirm", Position = UDim2.fromOffset(CL.box.x, CL.box.y), Size = UDim2.fromOffset(CL.box.w, CL.box.h),
 			fill = "paper", radius = T7.component.card.radius, elevation = 1, edge = 0, stroke = T7.outline.normal, gloss = false, ZIndex = 20,
@@ -303,6 +404,9 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 	end
 	Kit.action(face, api, PetsCopy.ui7.release, not card.equipped, openConfirm, { variant = "red", width = L.release.w, height = L.release.h, size = Kit.type("label"),
 		Position = UDim2.fromOffset(L.release.x, L.release.y), ZIndex = 8 })
+	if hooks.extra then
+		hooks.extra(face)
+	end
 	return holder
 end
 

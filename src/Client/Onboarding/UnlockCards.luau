@@ -10,6 +10,7 @@
 
 local UI = script.Parent.Parent:WaitForChild("UI")
 local Present = require(UI:WaitForChild("Present"))
+local Announce = require(UI:WaitForChild("UnlockAnnounce"))
 
 local Card = require(script.Parent.Card)
 local Copy = require(script.Parent.OnboardingCopy)
@@ -27,6 +28,17 @@ function UnlockCards.has(featureId: string): boolean
 	return Model.unlockCard(Copy, featureId) ~= nil
 end
 
+-- Whether something other than a toast announces this feature: its unlock card, or an onboarding intro card (the
+-- waitFeature steps). Locks never toasts such a feature (QA ui7d M2): the card is its one announcement, even when it
+-- has to queue behind other cards for longer than a toast would wait.
+local introFeatures: { [string]: boolean } = {}
+for _, f in Model.waitFeature do
+	introFeatures[f] = true
+end
+function UnlockCards.hasAnnouncer(featureId: string): boolean
+	return introFeatures[featureId] == true or UnlockCards.has(featureId)
+end
+
 -- "Show me": the pointer lands on the feature's HUD button for a few seconds.
 function UnlockCards.point(featureId: string)
 	local look = PaintLayout.unlockCards[featureId]
@@ -40,18 +52,67 @@ function UnlockCards.point(featureId: string)
 	task.delay(POINT_SECONDS, HudPointer.hide)
 end
 
+-- StageBanner (lazily: it lives in UI and must not be required before it is ready).
+local function stageBanner(): any
+	local mod = UI:FindFirstChild("StageBanner")
+	if not mod or not mod:IsA("ModuleScript") then
+		return nil
+	end
+	local ok, SB = pcall(require, mod)
+	return if ok and type(SB) == "table" then SB else nil
+end
+
+-- Did a gate's unlock beat already show this feature? Then nothing announces it again (QA ui7b N5).
+function UnlockCards.shownByGate(featureId: string): boolean
+	local SB = stageBanner()
+	if SB and type(SB.shown) == "function" then
+		local ok, res = pcall(SB.shown, featureId)
+		return ok and res == true
+	end
+	return false
+end
+
+-- One announcement per unlock for the whole session (QA ui7c M4, ui7d M2): the UI's Announce registry, which every
+-- card, gate beat, intro card and unlock toast asks. A gate beat that showed the feature counts too.
+function UnlockCards.markAnnounced(featureId: string)
+	Announce.strong(featureId, "intro")
+end
+
+-- Claim the announcement for a card about to show: true = show it, false = already announced this session.
+function UnlockCards.claim(featureId: string, kind: string): boolean
+	if UnlockCards.shownByGate(featureId) then
+		Announce.strong(featureId, "beat")
+		return false
+	end
+	return Announce.strong(featureId, kind)
+end
+
+function UnlockCards.announced(featureId: string): boolean
+	return Announce.announced(featureId) or UnlockCards.shownByGate(featureId)
+end
+
+-- The feature's player-facing name (its card or beat title), for anyone that announces it.
+function UnlockCards.nameOf(featureId: string): string?
+	local c = Model.beatCopy(Copy, featureId)
+	return if c then c.title else nil
+end
+
 local function gateBusy(): boolean
 	local cur = Present.current()
 	return cur ~= nil and string.sub(cur, 1, 5) == "gate:"
 end
 
--- Queues the card (or the gate beat). Returns false when the feature has no card (call onClose yourself then).
+-- Queues the card (or the gate beat). Returns false when the feature has no card, or when it was already announced
+-- this session (a gate beat, an intro card or a toast said it): call onClose yourself then.
 function UnlockCards.show(featureId: string, onClose: (() -> ())?): boolean
 	local c = Model.unlockCard(Copy, featureId)
 	if not c then
 		return false
 	end
-	local look = PaintLayout.unlockCards[featureId] or { accent = "blue", icon = "star", hud = nil }
+	if not UnlockCards.claim(featureId, "card") then
+		return false
+	end
+	local look = PaintLayout.unlockCards[featureId] or { accent = "blue", icon = "unlock", hud = nil }
 	local canPoint = look.hud ~= nil
 	-- inside a gate moment: one more beat in the same card frame
 	if gateBusy() then

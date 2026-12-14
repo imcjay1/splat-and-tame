@@ -27,7 +27,8 @@ local player = Players.LocalPlayer
 local PIPS = 20
 
 local els: any = {}
-local hooks: { openMap: () -> (), continue: () -> () } = { openMap = function() end, continue = function() end }
+type Hooks = { openMap: () -> (), continue: () -> (), onDetail: ((boolean) -> ())? }
+local hooks: Hooks = { openMap = function() end, continue = function() end }
 local layoutW, layoutH = 340, 56
 local lastKey = ""
 local readyLoops: { any } = {}
@@ -35,17 +36,93 @@ local homeMode = false
 local gateReady: boolean? = nil
 local showCountdown = false -- the chip's reward tail alternates between "what it gives" and "next pet slot in N"
 local flockText: string? = nil -- pass 7: during a golden flock the gate chip turns orange and counts it down
+-- Compact phones (owner, 14 Dec): the strip is one pill (badge, short name, thin pip bar) and the gate chip is a detail
+-- that drops under it for a few seconds on a tap; a second tap while it shows opens the map.
+local compact = false
+local detailUntil = 0
+local DETAIL_SECONDS = 4
+local chipPhase = 0 -- QA ui7b N6: the chip cycles gate line, what it gives, next reward instead of one cut-off line
 
 local function currentStageId(): string?
 	local v = player:GetAttribute(Deps.World.PlayerAttributes.CurrentStage)
 	return if type(v) == "string" and v ~= "Home" and idx.byId[v] then v else nil
 end
 
-function StageStrip.build(parent: Instance, h: { openMap: () -> (), continue: () -> () })
+-- ui8 HUD phone 2: on the compact pill the name shrinks to 14 pt at most; a name that still will not fit shows its
+-- short form from Copy (never an ellipsis). Re-checked when the label is resized.
+local titleFull = ""
+local function fitTitle()
+	local label = els.title
+	if not label then
+		return
+	end
+	if label.Text ~= titleFull then
+		label.Text = titleFull
+	end
+	if not compact or titleFull == "" then
+		return
+	end
+	local w = label.AbsoluteSize.X
+	if w > 1 and label.TextBounds.X > w + 1 then
+		label.Text = Copy.shortStageName(titleFull)
+	end
+end
+
+local function setTitle(name: string)
+	titleFull = name
+	fitTitle()
+end
+
+local function detailShowing(): boolean
+	return compact and os.clock() < detailUntil
+end
+
+-- The gate chip's visibility on a compact phone: up while the detail is open or a golden flock counts down.
+local function applyDetail()
+	if not els.chip then
+		return
+	end
+	if not compact then
+		els.chip.Visible = true
+		return
+	end
+	local on = detailShowing() or flockText ~= nil
+	if els.chip.Visible ~= on then
+		els.chip.Visible = on
+		if on then
+			Motion.popIn(els.chip)
+		end
+		local cb = hooks.onDetail
+		if cb then
+			cb(on)
+		end
+	end
+end
+
+-- Compact phones: drop the gate detail under the pill for a few seconds.
+function StageStrip.showDetail(seconds: number?)
+	if not compact then
+		return
+	end
+	detailUntil = os.clock() + (seconds or DETAIL_SECONDS)
+	applyDetail()
+	task.delay((seconds or DETAIL_SECONDS) + 0.05, applyDetail)
+end
+
+function StageStrip.hideDetail()
+	detailUntil = 0
+	applyDetail()
+end
+
+function StageStrip.build(parent: Instance, h: Hooks)
 	hooks = h
 	local card = Ui.button({
 		Name = "Card", label = "", variant = "plate", width = 100, height = 56, minSize = 40, radius = Theme7.component.hudPlate.radius,
 		elevation = 2, stroke = Theme7.component.hudPlate.outline, ZIndex = 2, sound = false, onClick = function()
+			if compact and not homeMode and not detailShowing() then
+				StageStrip.showDetail()
+				return
+			end
 			hooks.openMap()
 		end,
 	}, parent)
@@ -66,6 +143,7 @@ function StageStrip.build(parent: Instance, h: { openMap: () -> (), continue: ()
 
 	els.title = Ui.text({ Name = "Title", text = "", font = "display", size = 20, fit = true, minSize = 12, align = Enum.TextXAlignment.Left, ZIndex = 6,
 		Size = UDim2.fromOffset(100, 22), Position = UDim2.fromOffset(54, 5) }, card)
+	els.title:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitTitle)
 	els.sub = Ui.text({ Name = "Sub", text = "", font = "heavy", size = 13, fit = true, minSize = 11, colour = Theme7.accent.grey.top, align = Enum.TextXAlignment.Left, outline = false, ZIndex = 6,
 		Size = UDim2.fromOffset(100, 16), Position = UDim2.fromOffset(54, 28) }, card)
 
@@ -96,45 +174,105 @@ function StageStrip.build(parent: Instance, h: { openMap: () -> (), continue: ()
 
 	-- the next-gate chip hangs off the bottom edge
 	-- pass 7: the gold next-gate chip sits under the plate (its own rect, Layout.hud().gateChip)
-	local chip, label = Ui.chip({ Name = "GateChip", text = "", width = 150, height = 28, variant = "gold", stroke = Theme7.outline.normal, ZIndex = 6, icon = "lock", iconSize = 18 }, parent)
+	local chip, label = Ui.chip({ Name = "GateChip", text = "", width = 150, height = 28, variant = "gold", stroke = Theme7.outline.normal, ZIndex = 6, icon = "gate", iconSize = 18 }, parent)
 	els.chip, els.chipLabel = chip, label
+	Ui.fitLine(label, 10, 16, "bodyBold") -- QA ui7 B5: a long gate line shrinks to the chip, never runs off the screen
 	els.chipFace = chip:FindFirstChild("Face")
+	els.chipIcon = els.chipFace and els.chipFace:FindFirstChild("Icon")
+	els.chipIconKey = "gate"
 	chip.AnchorPoint = Vector2.new(0, 0)
 	chip.ZIndex = 6
 	label.TextColor3 = Ui.rgb(Theme7.colours.ink)
 end
 
--- rect: the whole strip block (card plus overhang), design px.
-function StageStrip.applyLayout(info: Layout.Info, rect: Layout.Rect, cardH: number)
-	layoutW, layoutH = rect.w, cardH
-	els.cardHolder.Position = UDim2.fromOffset(0, 0)
-	els.cardHolder.Size = UDim2.fromOffset(rect.w, cardH)
-	local textW = rect.w - 54 - 12
-	els.title.Size = UDim2.fromOffset(textW, 22)
+-- rect: the whole strip block (card plus overhang), design px. Compact phones pass opts: the card's and the gate
+-- detail's rects inside the block (the block spans both so the detail is never clipped by its CanvasGroup).
+function StageStrip.applyLayout(info: Layout.Info, rect: Layout.Rect, cardH: number, opts: { card: Layout.Rect, chip: Layout.Rect, compact: boolean? }?)
+	compact = opts ~= nil and opts.compact == true
+	local cardX, cardY, cardW = 0, 0, rect.w
+	if opts then
+		cardX, cardY, cardW = opts.card.x, opts.card.y, opts.card.w
+	end
+	layoutW, layoutH = cardW, cardH
+	els.cardHolder.Position = UDim2.fromOffset(cardX, cardY)
+	els.cardHolder.Size = UDim2.fromOffset(cardW, cardH)
+	-- the stage badge: 38 on the standing strip, the pill's height less a margin on a compact phone
+	local badge = if compact then math.floor(cardH - 10) else 38
+	els.badgeHolder.Size = UDim2.fromOffset(badge, badge)
+	els.badgeHolder.Position = UDim2.new(0, if compact then 5 else 8, 0.5, -1)
+	Ui.setFitMax(els.badgeNum, if compact then math.floor(badge * 0.62) else 24)
+	local textX = (if compact then 5 else 8) + badge + (if compact then 6 else 8)
+	local textW = cardW - textX - (if compact then 8 else 12)
+	local titleH = if compact then math.floor(cardH * 0.5) else 22
+	els.title.Position = UDim2.fromOffset(textX, if compact then 3 else 5)
+	els.title.Size = UDim2.fromOffset(textW, titleH)
+	-- QA ui7c M1 / ui8 HUD phone 2: the compact pill's name shrinks to 14 pt, then shows its short form (fitTitle);
+	-- never truncated (a truncated line also under-reports its width to the fit). The strip keeps its floor
+	els.title:SetAttribute("FitMin", if compact then math.ceil(14 / info.scale) else 12)
+	els.title.TextTruncate = if compact then Enum.TextTruncate.None else Enum.TextTruncate.AtEnd
+	els.sub.Position = UDim2.fromOffset(textX, 28)
 	els.sub.Size = UDim2.fromOffset(textW, 16)
-	Ui.setFitMax(els.title, if info.form == "phone" then 19 else 21)
-	-- pips
-	local gap = 2
-	local pw = math.max(4, math.floor((textW - (PIPS - 1) * gap) / PIPS))
-	els.pipRow.Size = UDim2.fromOffset(PIPS * pw + (PIPS - 1) * gap, 14)
-	els.pipRow.Position = UDim2.fromOffset(54, cardH - 14 - 9)
+	Ui.setFitMax(els.title, if compact then math.floor(titleH * 0.9) elseif info.form == "phone" then 19 else 21)
+	-- pips: a thin bar of 20 on a compact pill
+	local gap = if compact then 1 else 2
+	local ph = if compact then 5 else 8
+	local pw = math.max(if compact then 2 else 4, math.floor((textW - (PIPS - 1) * gap) / PIPS))
+	local rowH = ph + 6
+	els.pipRow.Size = UDim2.fromOffset(PIPS * pw + (PIPS - 1) * gap, rowH)
+	els.pipRow.Position = UDim2.fromOffset(textX, cardH - rowH - (if compact then 4 else 9))
+	els.pipH = ph
 	for i, pip in els.pips do
 		pip.Position = UDim2.fromOffset((i - 1) * (pw + gap), 3)
-		pip.Size = UDim2.fromOffset(pw, 8)
+		pip.Size = UDim2.fromOffset(pw, ph)
 	end
-	-- Home mode pieces
-	local contW = math.floor(rect.w * 0.56)
-	els.contHolder.Position = UDim2.fromOffset(52, 6)
-	els.contHolder.Size = UDim2.fromOffset(contW - 52 - 2, cardH - 12)
-	els.contHit.Position = UDim2.fromOffset(0, 0)
-	els.contHit.Size = UDim2.fromOffset(contW, cardH)
-	els.mapHint.Position = UDim2.fromOffset(contW + 34, 0)
-	els.mapHint.Size = UDim2.fromOffset(rect.w - contW - 34 - 8, cardH)
-	els.mapIcon.Position = UDim2.fromOffset(contW + 6, math.floor((cardH - 22) / 2))
-	-- chip: the full width of the strip, under the plate
-	local chipH = math.max(20, rect.h - cardH - 4)
-	els.chip.Size = UDim2.fromOffset(rect.w, chipH)
-	els.chip.Position = UDim2.fromOffset(0, rect.h - chipH)
+	-- Home mode pieces: on a compact pill Continue takes the card and the map glyph sits at its right end
+	if compact then
+		local mapW = cardH
+		els.contHolder.Position = UDim2.fromOffset(4, 4)
+		els.contHolder.Size = UDim2.fromOffset(cardW - mapW - 6, cardH - 8)
+		els.contHit.Position = UDim2.fromOffset(0, 0)
+		els.contHit.Size = UDim2.fromOffset(cardW - mapW, cardH)
+		els.mapHint.Size = UDim2.fromOffset(0, 0)
+		local ms = math.floor(cardH * 0.55)
+		els.mapIcon.Size = UDim2.fromOffset(ms, ms)
+		els.mapIcon.Position = UDim2.fromOffset(cardW - mapW + math.floor((mapW - ms) / 2), math.floor((cardH - ms) / 2))
+		els.contLabel.Size = UDim2.new(1, -10, 1, -4)
+		els.contLabel.Position = UDim2.fromOffset(5, 2)
+		els.contSub.Size = UDim2.fromOffset(0, 0)
+	else
+		local contW = math.floor(rect.w * 0.56)
+		els.contHolder.Position = UDim2.fromOffset(52, 6)
+		els.contHolder.Size = UDim2.fromOffset(contW - 52 - 2, cardH - 12)
+		els.contHit.Position = UDim2.fromOffset(0, 0)
+		els.contHit.Size = UDim2.fromOffset(contW, cardH)
+		els.mapHint.Position = UDim2.fromOffset(contW + 34, 0)
+		els.mapHint.Size = UDim2.fromOffset(rect.w - contW - 34 - 8, cardH)
+		els.mapIcon.Size = UDim2.fromOffset(22, 22)
+		els.mapIcon.Position = UDim2.fromOffset(contW + 6, math.floor((cardH - 22) / 2))
+		els.contLabel.Size = UDim2.new(1, -10, 0, 22)
+		els.contLabel.Position = UDim2.fromOffset(5, 3)
+		els.contSub.Size = UDim2.new(1, -10, 0, 14)
+	end
+	els.contSub:SetAttribute("FitMin", 9) -- QA ui7b N6: "To Sunflower Rows" shrinks a little rather than losing its end
+	-- chip: the full width of the strip under the plate, or the compact detail rect
+	local chipX, chipY, chipW, chipH = 0, 0, rect.w, math.max(20, rect.h - cardH - 4)
+	if opts then
+		chipX, chipY, chipW, chipH = opts.chip.x, opts.chip.y, opts.chip.w, opts.chip.h
+	else
+		chipY = rect.h - chipH
+	end
+	els.chip.Size = UDim2.fromOffset(chipW, chipH)
+	els.chip.Position = UDim2.fromOffset(chipX, chipY)
+	-- QA ui7b N20: the gate icon is at least 20 pt on screen (it measured 14)
+	els.chipIconSize = math.min(math.ceil(21 / info.scale), chipH - 4)
+	if els.chipIcon then
+		local is = els.chipIconSize
+		els.chipIcon.Size = UDim2.fromOffset(is, is)
+		local label = els.chipLabel
+		label.Position = UDim2.fromOffset(10 + is + 6, 0)
+		label.Size = UDim2.new(1, -(10 + is + 6 + 10), 1, 0)
+	end
+	applyDetail()
 	lastKey = "" -- force a repaint at the new size
 	StageStrip.refresh()
 end
@@ -193,10 +331,19 @@ function StageStrip.refresh()
 		else
 			chipText = Copy.render(Copy.stage.nextGate, { cost = cost })
 		end
-		-- what this gate gives, or the next pet slot, as a short tail so the player sees the prize
-		local tail = RewardAdapter.tail(nextStage.id, showCountdown)
+		-- QA ui7b N6: "Next gate: 48B - Pet XP in 3..." was cut. The chip now takes turns: the gate line, then the
+		-- first thing the gate gives, then the next pet slot or reward, each short enough for the chip.
+		local tail: string? = nil
+		if chipPhase == 1 then
+			local lines = RewardAdapter.lines(nextStage.id)
+			if lines[1] then
+				tail = Copy.render(Copy.stage.givesTail, { what = lines[1] })
+			end
+		elseif chipPhase == 2 then
+			tail = RewardAdapter.tail(nil, true)
+		end
 		if tail then
-			chipText ..= "  -  " .. tail
+			chipText = tail
 		end
 	else
 		chipText = Copy.stage.allOpen
@@ -216,10 +363,30 @@ function StageStrip.refresh()
 		chipText = flockText
 		ready = false
 	end
+	-- QA ui7c m9: the golden flock wears the flock icon, the gate its own
+	local wantIcon = if flockText then "flock" else "gate"
+	if els.chipIconKey ~= wantIcon and els.chipFace then
+		els.chipIconKey = wantIcon
+		local old = els.chipIcon
+		local is: number = els.chipIconSize or 18
+		local icon = Ui.icon(wantIcon, is, nil, els.chipFace)
+		icon.Name = "Icon"
+		icon.AnchorPoint = Vector2.new(0, 0.5)
+		icon.Position = UDim2.new(0, 10, 0.5, 0)
+		icon.ZIndex = 5
+		els.chipIcon = icon
+		if old then
+			old:Destroy()
+		end
+	end
 	if els.chipLabel.Text ~= chipText then
 		els.chipLabel.Text = chipText
 	end
-	els.chip.Visible = true
+	applyDetail()
+	-- compact phones: a gate that has just become ready shows its detail once
+	if compact and ready and gateReady == false then
+		StageStrip.showDetail()
+	end
 	setReady(ready)
 
 	-- card content
@@ -262,7 +429,7 @@ function StageStrip.refresh()
 	end
 	Motion.cancelAll(els.contHolder)
 	local st = stage :: any
-	els.title.Text = st.displayName
+	setTitle(st.displayName)
 	els.badgeNum.Text = tostring(st.index)
 	local col = islandColour(st.island)
 	Ui.setVariant(els.badgeFace, "island:" .. tostring(st.island))
@@ -274,13 +441,14 @@ function StageStrip.refresh()
 			if stroke then
 				stroke:Destroy()
 			end
-			pip.Size = UDim2.fromOffset(pip.Size.X.Offset, 8)
+			local ph = els.pipH or 8
+			pip.Size = UDim2.fromOffset(pip.Size.X.Offset, ph)
 			pip.Position = UDim2.fromOffset(pip.Position.X.Offset, 3)
 			if p.state == "current" then
 				pip.BackgroundColor3 = Ui.rgb(Theme7.accent.gold.base)
-				pip.Size = UDim2.fromOffset(pip.Size.X.Offset, 12)
+				pip.Size = UDim2.fromOffset(pip.Size.X.Offset, ph + 4)
 				pip.Position = UDim2.fromOffset(pip.Position.X.Offset, 1)
-				Ui.stroke(pip, 2, C.ink)
+				Ui.stroke(pip, if compact then 1 else 2, C.ink)
 			elseif p.state == "visited" then
 				pip.BackgroundColor3 = Ui.rgb(col)
 			elseif p.state == "open" then
@@ -300,6 +468,7 @@ function StageStrip.init()
 		while true do
 			task.wait(3.5)
 			showCountdown = not showCountdown
+			chipPhase = (chipPhase + 1) % 3
 			StageStrip.refresh()
 		end
 	end)

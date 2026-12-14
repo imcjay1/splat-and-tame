@@ -64,6 +64,7 @@ local headerLayer: CanvasGroup?
 local closeHolder: GuiObject
 local tabsRow: Frame
 local content: ScrollingFrame
+local staticList: Frame -- a noScroll module's list (same layout as `content`, but not a scroller)
 local body: Frame -- the fixed (non-scrolling) body a `fixed` module draws into
 local sideFrame: Frame -- the right-hand column a module may ask for (module.side): api.side
 local applyBandsNow: () -> () = function() end
@@ -163,8 +164,8 @@ end
 ------------------------------------------------------------------------ rendering
 local function updateFades()
 	local pos, canvas, view = content.CanvasPosition.Y, content.AbsoluteCanvasSize.Y, content.AbsoluteSize.Y
-	fadeTop.Visible = pos > 2
-	fadeBottom.Visible = canvas - view - pos > 2
+	fadeTop.Visible = content.Visible and pos > 2
+	fadeBottom.Visible = content.Visible and canvas - view - pos > 2
 end
 
 local function render()
@@ -188,12 +189,18 @@ local function render()
 	-- and nothing scrolls unless it builds a well that does (brand book 4.2: at most one scrolling well, and the
 	-- detail card and the action buttons never scroll away). Everything else renders into the scrolling list.
 	local fixed = mod.fixed == true or (type(mod.fixed) == "function" and mod.fixed(tabIndex) == true)
-	content.Visible = not fixed
+	-- noScroll: a compact card that budgets its rows to the body (welcome back) is not in a scroller at all. It
+	-- renders into a plain list frame, so nothing clips its button and no scroll track can show (QA round 2, N9:
+	-- a 227.4 px canvas in a 225.6 px scroller drew a track line and cut Collect's right end).
+	local static = mod.noScroll == true and not fixed
+	Kit.clear(staticList)
+	content.Visible = not fixed and not static
+	staticList.Visible = static
 	body.Visible = fixed
 	api.firstRender = first
 	api.tab = tabIndex
 	api.contentW = if fixed then bandsNow(tabsApi ~= nil).contentW else bandsNow(tabsApi ~= nil).contentW - 8
-	local ok, err = pcall(mod.render, if fixed then body else content, api, openArgs)
+	local ok, err = pcall(mod.render, if fixed then body elseif static then staticList else content, api, openArgs)
 	api.firstRender = false
 	if not ok then
 		warn("Panels: " .. tostring(openName) .. " render failed: " .. tostring(err))
@@ -227,8 +234,10 @@ local function applyBands(hasTabs: boolean)
 	contentGroup.Size = UDim2.fromOffset(b.contentW, b.contentH)
 	fadeTop.Position = contentGroup.Position
 	fadeTop.Size = UDim2.fromOffset(b.contentW - 6, 16)
-	fadeBottom.Position = UDim2.fromOffset(b.contentX, b.contentY + b.contentH - 16)
-	fadeBottom.Size = UDim2.fromOffset(b.contentW - 6, 16)
+	-- owner's Studio capture: the last quest row was cut by the panel's bottom with nothing to say it scrolls. The
+	-- bottom fade is 40 px now (it was 16 and went unseen) and the list ends with 20 px of padding.
+	fadeBottom.Position = UDim2.fromOffset(b.contentX, b.contentY + b.contentH - 40)
+	fadeBottom.Size = UDim2.fromOffset(b.contentW - 6, 40)
 	api.minTouch = layoutInfo.minTouch
 	api.contentH = b.contentH
 	api.contentW = b.contentW - 8 -- the list's width: scroll area minus its right padding (the 5 px bar floats inside it)
@@ -303,6 +312,85 @@ function Panels.refresh()
 	end
 end
 
+-- A refusal while a panel is open ("Not enough coins", "Pen full") shows IN the panel: a red notice along the bottom
+-- of the window for a few seconds (QA ui7 round 2, N8: the toast used to draw over the panel from its own gui).
+-- One at a time; the newest replaces the last. Returns false when no panel is open, so the toast shows as usual.
+function Panels.notice(text: string, tone: string?): boolean
+	if openName == nil or not face or not face.Parent then
+		return false
+	end
+	local old = face:FindFirstChild("Notice")
+	if old then
+		old:Destroy()
+	end
+	local bad = tone == nil or tone == "bad"
+	local h = 40
+	local holder, plate = Ui.surface({
+		Name = "Notice", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -(shell.padding + 4)), Size = UDim2.new(1, -shell.padding * 4, 0, h),
+		fill = if bad then "red" else "plate", radius = Theme7.radius.button, elevation = 2, stroke = Theme7.outline.normal, canvas = true, ZIndex = 60,
+	}, face)
+	holder.Name = "Notice"
+	local ic = Ui.icon(if bad then "close" else "info", 24, nil, plate)
+	ic.AnchorPoint = Vector2.new(0, 0.5)
+	ic.Position = UDim2.new(0, 10, 0.5, 0)
+	ic.ZIndex = 61
+	local label = Ui.text({ Name = "Label", text = text, type = "bodyL", colour = Theme7.colours.white, align = Enum.TextXAlignment.Left, scaled = true,
+		Size = UDim2.new(1, -52, 1, -8), Position = UDim2.fromOffset(42, 4), ZIndex = 61 }, plate)
+	label.TextWrapped = false
+	for _, d in holder:GetDescendants() do
+		if d:IsA("GuiObject") then
+			d.Active = false -- it never takes a tap from the button under it
+		end
+	end
+	holder.Active = false
+	Motion.popIn(holder, { from = 0.9 })
+	task.delay(2.8, function()
+		if holder.Parent then
+			holder:Destroy()
+		end
+	end)
+	return true
+end
+
+-- A panel that lives outside Panels/ (Goals, in Client/Retention) joins the same shell: same window, same HUD hide,
+-- same coin plate, same toast hold (QA ui7 round 2, N1: Goals was its own gui and left the whole HUD up). Safe before
+-- or after init; the module has the usual shape ({ title, feature, watch, tabs?, render }).
+local watched: { [string]: boolean } = {}
+local function watchModule(name: string, mod: any)
+	if watched[name] then
+		return
+	end
+	watched[name] = true
+	for _, path in mod.watch or {} do
+		ClientState.onChanged(path, function()
+			if openName == name and not dirty then
+				dirty = true
+				task.delay(math.max(0.25, holdUntil - os.clock()), function()
+					dirty = false
+					if openName == name and os.clock() >= holdUntil then
+						render()
+					end
+				end)
+			end
+		end)
+	end
+end
+
+local started = false
+function Panels.register(name: string, mod: any)
+	mod.watch = mod.watch or {}
+	modules[name] = mod
+	if started then
+		watchModule(name, mod)
+	end
+end
+
+-- Is the open panel a compact card (module popup = true)? The phone coin plate does not ride in a popup's header.
+function Panels.isPopup(): boolean
+	local mod = if openName then modules[openName] else nil
+	return mod ~= nil and mod.popup == true
+end
+
 function Panels.isOpen(): boolean
 	return openName ~= nil
 end
@@ -326,6 +414,13 @@ function Panels.current(): string?
 	return openName
 end
 
+-- Whether the open panel wants the coin plate in its header on phones. A panel that seats its own plate there
+-- (Skills: skill points) says `coinPlate = false`, and the HUD takes the coin plate away while it is open.
+function Panels.wantsCoinPlate(): boolean
+	local mod = if openName then modules[openName] else nil
+	return mod == nil or mod.coinPlate ~= false
+end
+
 -- Bottom edge of the open window's header and tab bands in design px (toasts stay below it), or nil while closed.
 function Panels.bandsBottom(): number?
 	if openName == nil or layoutInfo == nil then
@@ -335,6 +430,11 @@ function Panels.bandsBottom(): number?
 end
 
 -- The open panel's window, for gamepad focus (PadNav). nil while closed.
+-- The shell Panels is drawing now and its scale (brief 2: a phone's coin plate rides in this header).
+function Panels.shell(): (Kit7.Shell, number)
+	return shell, if layoutInfo then layoutInfo.scale else 1
+end
+
 function Panels.window(): GuiObject?
 	return if openName ~= nil then window else nil
 end
@@ -430,6 +530,39 @@ local function openOrigin(name: string): Vector2?
 	return nil
 end
 
+local topClear: (() -> number?)? = nil -- set by Panels.setTopClear (UI.client: the coin plate's bottom edge, screen px)
+-- Size and place the window for the open module: a full panel, or a compact card for a module with popup = true.
+local shellPopup = false
+local shellLarge = false -- module.large = true: the larger window (Theme7.largeCoverage)
+local function sizeWindow()
+	local info = layoutInfo
+	if not info then
+		return
+	end
+	local mod = if openName then modules[openName] else nil
+	shellPopup = mod ~= nil and mod.popup == true
+	shellLarge = mod ~= nil and mod.large == true
+	-- the coin plate stays on screen while a panel is open: the shell's top clears it (screen px -> design px)
+	local clearPx = topClear and topClear() or nil
+	-- a popup module may say how much body its rows need (module.popupBody(form)); the card is then that tall
+	local wantBody: number? = nil
+	if mod and shellPopup and type(mod.popupBody) == "function" then
+		local ok, v = pcall(mod.popupBody, info.form)
+		wantBody = if ok and type(v) == "number" then v else nil
+	end
+	shell = Kit7.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, if clearPx then clearPx / info.scale else nil, shellPopup, wantBody, shellLarge)
+	winW, winH = shell.w, shell.h
+	window.Size = UDim2.fromOffset(winW + 2 * PAD, winH + 2 * PAD)
+	window.Position = UDim2.fromOffset(shell.x + winW / 2, shell.y + winH / 2)
+	local holder = face.Parent :: Frame
+	holder.Size = UDim2.fromOffset(winW, winH)
+	-- phones: no flat shadow under the panel, so the block's edge and outline end on screen (Kit7.shellUnder)
+	local flat = holder:FindFirstChild("FlatShadow")
+	if flat and flat:IsA("GuiObject") then
+		flat.Visible = info.form ~= "phone"
+	end
+end
+
 function Panels.open(name: string, args: any?)
 	local mod = modules[name]
 	if not mod then
@@ -448,6 +581,9 @@ function Panels.open(name: string, args: any?)
 	end
 	openName = name
 	openArgs = args
+	if (mod.popup == true) ~= shellPopup or (mod.large == true) ~= shellLarge then
+		sizeWindow() -- a compact card, a full panel and a large panel are different windows
+	end
 	ProximityPromptService.Enabled = PanelClose.promptsEnabled(true)
 	closeToken += 1
 	tabToken += 1
@@ -497,6 +633,11 @@ end
 
 -- The host reads its own view size: the panels gui ignores the GUI inset (the backdrop dims the whole screen), so
 -- the HUD's Info is only a trigger. The window still sits inside the safe area, using the real insets as margins.
+-- UI.client hands over the coin plate's bottom edge in screen px (the panel's top stays below it).
+function Panels.setTopClear(fn: () -> number?)
+	topClear = fn
+end
+
 function Panels.applyLayout(_hudInfo: Layout.Info?)
 	local size = gui.AbsoluteSize
 	if size.X < 10 or size.Y < 10 then
@@ -513,13 +654,8 @@ function Panels.applyLayout(_hudInfo: Layout.Info?)
 	layoutInfo = info
 	rootScale.Scale = info.scale
 	rootFrame.Size = UDim2.fromScale(1 / info.scale, 1 / info.scale)
-	shell = Kit7.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
-	winW, winH = shell.w, shell.h
+	sizeWindow()
 	local hasTabs = tabsApi ~= nil
-	window.Size = UDim2.fromOffset(winW + 2 * PAD, winH + 2 * PAD)
-	window.Position = UDim2.fromOffset(shell.x + winW / 2, shell.y + winH / 2)
-	local holder = face.Parent :: Frame
-	holder.Size = UDim2.fromOffset(winW, winH)
 	applyBands(hasTabs)
 	if openName then
 		local mod = modules[openName]
@@ -615,8 +751,13 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	}, contentGroup)
 	Ui.make("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, content)
 	body = Ui.make("Frame", { Name = "Body", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false, ZIndex = 3 }, contentGroup)
+	staticList = Ui.make("Frame", { Name = "Static", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false, ZIndex = 3 }, contentGroup)
+	Ui.make("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, staticList)
+	-- 6 px each side: a full-width button's outline and edge draw outside its face, and the content group clips
+	-- (QA ui7 round 3, m6: Collect's left outline was cut flat by about 2 px on phones)
+	Ui.make("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 6), PaddingTop = UDim.new(0, 4) }, staticList)
 	sideFrame = Ui.make("Frame", { Name = "Side", BackgroundTransparency = 1, Visible = false, ZIndex = 3 }, face)
-	Ui.make("UIPadding", { PaddingBottom = UDim.new(0, 10), PaddingRight = UDim.new(0, 8), PaddingTop = UDim.new(0, 4) }, content)
+	Ui.make("UIPadding", { PaddingBottom = UDim.new(0, 20), PaddingRight = UDim.new(0, 8), PaddingTop = UDim.new(0, 4) }, content)
 
 	-- edge fades hint at more content above or below
 	local mid = Theme7.colours.paper
@@ -719,20 +860,11 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	ClientState.onChanged("settings", applySettingsToMotion)
 
 	-- re-render an open panel when something it watches changes (debounced to one render per 0.25 s)
+	started = true
+	Toasts.setInlineSink(Panels.notice)
+	Ui.watchScrollers(Players.LocalPlayer:WaitForChild("PlayerGui")) -- the scroll-bar rule, for every scroller
 	for name, mod in modules do
-		for _, path in mod.watch do
-			ClientState.onChanged(path, function()
-				if openName == name and not dirty then
-					dirty = true
-					task.delay(math.max(0.25, holdUntil - os.clock()), function()
-						dirty = false
-						if openName == name and os.clock() >= holdUntil then
-							render()
-						end
-					end)
-				end
-			end)
-		end
+		watchModule(name, mod)
 	end
 end
 

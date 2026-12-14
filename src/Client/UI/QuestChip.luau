@@ -1,8 +1,11 @@
 --!strict
--- HUD quest chip under the goal card. Phones show one pill ("Quests 2/9", gold "Claim reward" when something is
--- finished); tablets and desktop show a header and the three quests with a thin bar each. Any tap opens the Quests
--- panel, where claiming happens. Hidden until the player has done the opening goals. Roblox runtime; the state,
--- text and numbers are QuestModel (Lune-tested).
+-- HUD quest tracker under the objective plate. Phones show one pill ("Quests 2/9", gold "Claim reward" when something
+-- is finished); tablets and desktop show a header and the three quests. Any tap opens the Quests panel, where claiming
+-- happens. Hidden until the player has done the opening goals. Roblox runtime; the state, text and numbers are
+-- QuestModel (Lune-tested).
+-- Owner, 15 Dec: the cream card with outlined yellow and white text broke the book ("no outlined text on paper") and
+-- looked cheap. It is now a navy HUD plate like the objective's: each row is the quest's 3D icon, its line in plain
+-- white, the count in soft grey and a thin bar; a finished quest shows a small green Claim pill.
 
 local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
@@ -10,16 +13,18 @@ local Layout = require(script.Parent.Layout)
 local Motion = require(script.Parent.Motion)
 local QuestAdapter = require(script.Parent.QuestAdapter)
 local QuestModel = require(script.Parent.QuestModel)
-local Theme = require(script.Parent.Theme)
+local Theme7 = require(script.Parent.Theme7)
 local Ui: any = require(script.Parent.UiKit)
 
-local C = Theme.colours :: any
+local A = Theme7.accent
 
 local QuestChip = {}
 
 local els: any = {}
 local rect: { x: number, y: number, w: number, h: number }? = nil
 local phone = true
+local scale = 1
+local formNow = "desktop"
 local lastKey = ""
 local tick = 0
 
@@ -31,16 +36,16 @@ local function clearRows()
 end
 
 function QuestChip.build(parent: Instance, onTap: () -> ())
-	local holder, face = Ui.surface({ Name = "QuestChip", radius = Theme.radius.large, elevation = 1, fill = "surface", stroke = Theme.stroke.normal }, parent)
+	local holder, face = Ui.plate({ Name = "QuestChip" }, parent)
 	els.holder, els.face = holder, face
 	holder.Visible = false
 	els.title = Ui.text({
 		Name = "Title", text = "", type = "heading", align = Enum.TextXAlignment.Left, ZIndex = 5, fit = true, minSize = 11,
-		Size = UDim2.new(1, -54, 0, 24), Position = UDim2.fromOffset(14, 6),
+		Size = UDim2.new(1, -54, 0, 22), Position = UDim2.fromOffset(14, 5),
 	}, face)
-	els.icon = Ui.icon("star", 22, C.coin, face)
+	els.icon = Ui.icon("quests", 22, nil, face)
 	els.icon.AnchorPoint = Vector2.new(1, 0)
-	els.icon.Position = UDim2.new(1, -12, 0, 7)
+	els.icon.Position = UDim2.new(1, -12, 0, 5)
 	els.icon.ZIndex = 5
 	els.rows = {}
 	local hit = Ui.make("TextButton", { Name = "Hit", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), ZIndex = 12 }, face)
@@ -64,6 +69,11 @@ function QuestChip.applyLayout(info: any, r: { x: number, y: number, w: number, 
 	end
 	rect = if r and r.h > 0 then r else nil
 	phone = info.form == "phone"
+	scale = info.scale
+	formNow = info.form
+	-- QA ui7b N20: the quest icon is at least 20 pt on screen (it measured 18)
+	local is = math.max(22, math.ceil(21 / info.scale))
+	els.icon.Size = UDim2.fromOffset(is, is)
 	if rect then
 		els.holder.Size = UDim2.fromOffset(rect.w, rect.h)
 		els.holder.Position = UDim2.fromOffset(0, 0)
@@ -71,6 +81,57 @@ function QuestChip.applyLayout(info: any, r: { x: number, y: number, w: number, 
 	end
 	lastKey = ""
 	QuestChip.refresh()
+end
+
+-- One quest row (ui8 A9): the quest's 3D icon, its line in white `label` with no stroke, the count right-aligned in a
+-- light value colour, and a 12 px compact bar under the line. A claimable row shows a small gold Claim button (ink
+-- label) in place of its count, and nothing else changes colour.
+local function buildRow(row: QuestModel.Row, i: number, y: number): Frame
+	local H = Layout.QUEST_ROW_H
+	local rowHolder = Ui.make("Frame", { Name = "Row" .. i, BackgroundTransparency = 1, Size = UDim2.new(1, -24, 0, H), Position = UDim2.fromOffset(12, y), ZIndex = 5, Active = false }, els.face)
+	local is = math.max(24, math.ceil(24 / scale))
+	local icon = Ui.icon(row.icon, is, nil, rowHolder)
+	icon.Name = "Icon"
+	icon.AnchorPoint = Vector2.new(0, 0.5)
+	icon.Position = UDim2.new(0, 0, 0.5, 0)
+	icon.ZIndex = 6
+	if row.expired then
+		(icon :: any).ImageTransparency = 0.5
+	end
+	local textX = is + 8
+	local rightW = 56
+	local lineH = H - 12 - 4 -- the line above, the 12 px bar below
+	local labelSize = Theme7.type("label", formNow, scale)
+	if row.done then
+		local pill, pillFace = Ui.surface({ Name = "Claim", radius = Theme7.radius.chip, elevation = 1, fill = "gold", stroke = Theme7.outline.thin, ZIndex = 6 }, rowHolder)
+		pill.AnchorPoint = Vector2.new(1, 0.5)
+		pill.Position = UDim2.new(1, 0, 0.5, 0)
+		pill.Size = UDim2.fromOffset(rightW, math.min(H - 6, math.ceil(28 / scale)))
+		local label = Ui.text({ Name = "Label", text = Copy.quests.claim, font = "heavy", size = labelSize, ink = true, fit = true, minSize = 10, Size = UDim2.new(1, -8, 1, 0), Position = UDim2.fromOffset(4, 0), ZIndex = 7 }, pillFace)
+		label.Active = false
+	else
+		local right = Ui.text({
+			Name = "Right", text = QuestAdapter.progressText(row), font = "hero", size = labelSize, colour = A.gold.top, outline = false,
+			align = Enum.TextXAlignment.Right, fit = true, minSize = 10, Size = UDim2.new(0, rightW, 0, lineH), Position = UDim2.new(1, -rightW, 0, 0), ZIndex = 6,
+		}, rowHolder)
+		right.Active = false
+	end
+	-- QA ui7b N6 / ui7c M1: the line shrinks to fit (two lines at most), never trailing dots
+	local text = Ui.text({
+		Name = "Text", text = QuestAdapter.text(row), size = labelSize, font = "bodyBold", colour = if row.expired then A.grey.top else Theme7.colours.white,
+		outline = false, align = Enum.TextXAlignment.Left, wrapped = true, scaled = true,
+		Size = UDim2.new(1, -(textX + rightW + 6), 0, lineH), Position = UDim2.fromOffset(textX, 0), ZIndex = 6,
+	}, rowHolder)
+	text.TextTruncate = Enum.TextTruncate.None
+	local cap = text:FindFirstChildOfClass("UITextSizeConstraint")
+	if cap then
+		cap.MinTextSize = 10
+	end
+	local bar = Ui.progress(rowHolder, { height = 12, variant = if row.done then "gold" else "good", ratio = if row.expired then 0 else row.ratio, stroke = Theme7.outline.thin, onPlate = true })
+	bar.frame.Position = UDim2.new(0, textX, 1, -14)
+	bar.frame.Size = UDim2.new(1, -(textX + (if row.done then rightW + 6 else 0)), 0, 12)
+	bar.frame.ZIndex = 6
+	return rowHolder
 end
 
 function QuestChip.refresh()
@@ -105,40 +166,25 @@ function QuestChip.refresh()
 	local firstShow = lastKey == ""
 	lastKey = key
 	els.title.Text = label
-	els.title.TextColor3 = Ui.rgb(if st == "claim" then C.coin else C.white)
+	els.title.TextColor3 = Ui.rgb(if st == "claim" then A.gold.base else Theme7.colours.white)
 	els.icon.Visible = true
 	if not firstShow and st == "claim" then
 		Motion.punch(els.holder, 0.08)
 	end
 	clearRows()
 	if phone then
-		els.title.Position = UDim2.fromOffset(14, math.floor((r.h - 24) / 2))
+		els.title.Position = UDim2.fromOffset(14, math.floor((r.h - 22) / 2))
 		els.icon.Position = UDim2.new(1, -12, 0.5, -11)
 		return
 	end
-	els.title.Position = UDim2.fromOffset(14, 6)
-	els.icon.Position = UDim2.new(1, -12, 0, 7)
+	els.title.Position = UDim2.fromOffset(14, 5)
+	els.icon.Position = UDim2.new(1, -12, 0, 5)
 	local y = Layout.QUEST_HEADER_H
 	for i, row in view.rows do
 		if i > 3 then
 			break
 		end
-		local rowHolder = Ui.make("Frame", { Name = "Row" .. i, BackgroundTransparency = 1, Size = UDim2.new(1, -24, 0, Layout.QUEST_ROW_H), Position = UDim2.fromOffset(12, y), ZIndex = 5, Active = false }, els.face)
-		local right = if row.done then Copy.quests.claim else QuestAdapter.progressText(row)
-		local rightLabel = Ui.text({
-			text = right, type = "label", colour = if row.done then C.coin else C.muted, align = Enum.TextXAlignment.Right, fit = true, minSize = 10,
-			Size = UDim2.new(0, 64, 0, 16), Position = UDim2.new(1, -64, 0, 0), ZIndex = 6,
-		}, rowHolder)
-		rightLabel.Name = "Right"
-		local text = Ui.text({
-			text = QuestAdapter.text(row), type = "label", colour = if row.done then C.coin elseif row.expired then C.muted else C.white, align = Enum.TextXAlignment.Left, fit = true, minSize = 10,
-			Size = UDim2.new(1, -70, 0, 16), Position = UDim2.fromOffset(0, 0), ZIndex = 6,
-		}, rowHolder)
-		text.Name = "Text"
-		local bar = Ui.progress(rowHolder, { height = 6, variant = if row.done then "gold" else "good", ratio = if row.expired then 0 else row.ratio, stroke = 0 })
-		bar.frame.Position = UDim2.new(0, 0, 1, -7)
-		bar.frame.ZIndex = 6
-		table.insert(els.rows, { holder = rowHolder })
+		table.insert(els.rows, { holder = buildRow(row, i, y) })
 		y += Layout.QUEST_ROW_H + 4
 	end
 	tick += 1

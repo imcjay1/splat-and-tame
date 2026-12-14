@@ -235,6 +235,89 @@ function PanelModels.offline(state: any, minSeconds: number)
 	return { show = o.pendingCoins > 0 and o.pendingSeconds >= minSeconds, coins = o.pendingCoins, seconds = o.pendingSeconds }
 end
 
+-- Index rewards row (owner's Studio capture: milestones were plain lines of text). One row of reward chips: the
+-- island's chests first, then the milestones. Each chip is an icon, a label, a small bar and a count or a tick.
+function PanelModels.rewardIcon(kind: string?): string
+	return if kind == "Coins" then "coin" elseif kind == "LuckBoost" then "stat_luck" elseif kind == "PetXp" then "stat_xp"
+		elseif kind == "Egg" then "egg" elseif kind == "Chest" then "chest" else "star"
+end
+
+-- Chip rects for `n` chips across `w` px: up to `perRow` a row (2 on a narrow body), wrapping. Returns the rects
+-- and the height they take.
+function PanelModels.rewardChips(w: number, n: number, form: string?): ({ { x: number, y: number, w: number, h: number } }, number)
+	local gap = 8
+	local perRow = if w < 520 then 2 else 4
+	local cols = math.max(1, math.min(n, perRow))
+	local cw = math.floor((w - (cols - 1) * gap) / cols)
+	local ch = if form == "phone" then 52 else 56
+	local out = {}
+	for i = 1, n do
+		local col, row = (i - 1) % cols, math.floor((i - 1) / cols)
+		out[i] = { x = col * (cw + gap), y = row * (ch + gap), w = cw, h = ch }
+	end
+	local rows = math.ceil(n / cols)
+	return out, if n > 0 then rows * ch + (rows - 1) * gap else 0
+end
+
+-- Daily's streak card (QA ui7 round 2, N19: about a third of the panel stood empty under a thin line of text).
+-- Given the body height, what the button takes and the height the row of seven actually used, the card takes the
+-- room that is left, between 64 and 120 px. `tiers` are Retention.streak.tiers ({ days }), ascending. Returns the
+-- card height, the tier in force, the next tier, and progress toward the next (1 at the top tier).
+function PanelModels.dailyStreak(streak: number, tiers: { any }): (any?, any?, number)
+	local cur, nxt = nil, nil
+	for _, t in tiers do
+		if streak >= t.days then
+			cur = t
+		elseif not nxt then
+			nxt = t
+		end
+	end
+	local from = if cur then cur.days else 0
+	local ratio = if nxt then math.clamp((streak - from) / math.max(1, nxt.days - from), 0, 1) else 1
+	return cur, nxt, ratio
+end
+
+-- Pips toward the next streak bonus (polish 8, Daily 4): one per day from the tier in force to the next one, at
+-- most 7 shown; `filled` of them are done. At the top tier there are no pips.
+function PanelModels.streakPips(streak: number, cur: any?, nxt: any?): (number, number)
+	if not nxt then
+		return 0, 0
+	end
+	local from = if cur then cur.days else 0
+	local total = math.max(1, nxt.days - from)
+	local filled = math.clamp(streak - from, 0, total)
+	if total > 7 then
+		-- a long stretch: scale to 7 pips, never showing a full row before the bonus is reached
+		filled = math.min(6, math.floor(filled * 7 / total))
+		total = 7
+	end
+	return total, filled
+end
+
+function PanelModels.dailyStreakCardH(bodyH: number, rowH: number, buttonH: number, gap: number): number
+	return math.floor(math.clamp(bodyH - rowH - buttonH - gap * 3 - 28, 64, 120))
+end
+
+-- Welcome back is a compact card with no scroll (QA ui7 M9): its rows are budgeted to the body height `h`. The
+-- amount, the chips and Collect always show; the "kept earning" line shows when there is room for it; the pen
+-- scene takes what is left and is dropped when that is under 56 px. `gap` is the list gap, `pad` the list's own
+-- top and bottom padding. Returns the scene height (0 = none), whether the line shows, and the height used.
+function PanelModels.offlineBudget(h: number, bodyH: number, amountH: number, chipRowH: number, btnRowH: number, gap: number?, pad: number?): (number, boolean, number)
+	local g = gap or 10
+	local need = amountH + chipRowH + btnRowH + g * 2 + (pad or 14)
+	local showBody = h - need >= bodyH + g
+	if showBody then
+		need += bodyH + g
+	end
+	local sceneH = math.floor(math.min(h - need - g, 180))
+	if sceneH < 56 then
+		sceneH = 0
+	else
+		need += sceneH + g
+	end
+	return sceneH, showBody, need
+end
+
 ------------------------------------------------------------------------ shop
 export type ShopRow = {
 	id: string, name: string, kind: string, price: number, buyable: boolean, owned: boolean, robloxId: number, blurb: string,
@@ -479,6 +562,14 @@ function PanelModels.indexTabs(groups: { IndexGroup }, raresLabel: string): { In
 end
 
 -- 104 x 124 cells (phone 92 x 112); icon 84 (phone 74); name strip 24.
+-- The Index grid across a body `w` wide (QA ui7 round 3, m7: centred fixed cells left the grid about 45 px in from
+-- the tab row). Cells start at the left edge, level with the tabs, and widen to share the whole row.
+function PanelModels.indexGrid(w: number, form: string): { cols: number, cellW: number, pad: number }
+	local m = PanelModels.indexCell(form)
+	local cols = math.max(1, math.floor((w + m.pad) / (m.w + m.pad)))
+	return { cols = cols, cellW = math.floor((w - (cols - 1) * m.pad) / cols), pad = m.pad }
+end
+
 function PanelModels.indexCell(form: string): { w: number, h: number, icon: number, strip: number, pad: number }
 	if form == "phone" then
 		return { w = 92, h = 112, icon = 74, strip = 24, pad = 10 }

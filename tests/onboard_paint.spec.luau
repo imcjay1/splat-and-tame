@@ -120,6 +120,65 @@ t.test("world plates: ink plate, gold price, red when short, grey only when lock
 	t.eq(L.labelOn(T.accent, "pink"), "white")
 end)
 
+t.test("every unlock has a gate beat: ui7 icon, a line, the feature's colour (QA ui7b N5)", function()
+	local icons = readManifest()
+	local Model = require("../src/Client/Onboarding/OnboardingModel") :: any
+	for _, f in Unlocks do
+		local look = L.featureLooks[f.id]
+		t.ok(look ~= nil, "look for " .. f.id)
+		t.ok(icons[look.icon] ~= nil, f.id .. " icon " .. tostring(look.icon))
+		t.ok(T.accent[look.accent] ~= nil and look.accent ~= "grey" and look.accent ~= "blue" or f.id == "Index", f.id .. " has its own colour")
+		local c = Model.beatCopy(OCopy, f.id)
+		t.ok(c ~= nil and #c.title > 0 and #c.body > 0, f.id .. " line")
+	end
+	t.eq(L.featureLooks.Pets.accent, "pink"); t.eq(L.featureLooks.OfflineEarnings.accent, "teal")
+	-- the later features keep their own card; the rest only ever get the beat
+	t.eq(Model.unlockCard(OCopy, "Pets"), nil)
+end)
+
+t.test("the tip bubble keeps clear of every HUD button (QA ui7b N7), read at runtime", function()
+	-- a PC rail on the left and a bottom utility row: HUD rects as HudRects would report them
+	local rail = { { x = 16, y = 420, w = 68, h = 68 }, { x = 92, y = 420, w = 68, h = 68 } }
+	local free = L.tip(PC, 420, 52, T.keepOut, 1, rail)
+	for _, r in rail do
+		t.ok(not L.overlap(free, r), "not on a rail tile")
+	end
+	-- a button right where the tip would sit: the bubble climbs above it
+	local blocker = { { x = 500, y = 600, w = 280, h = 50 } }
+	local moved = L.tip(PC, 420, 52, T.keepOut, 1, blocker)
+	t.ok(not L.overlap(moved, blocker[1]))
+	t.ok(moved.y + moved.h <= 600, "above it")
+	t.ok(moved.y >= PC.topClear, "still under the top bar row")
+	-- the callout skips HUD rects too, except the button it points at
+	local skills = { x = 132, y = 66, w = 54, h = 54 }
+	local neighbour = { x = 200, y = 60, w = 54, h = 54 }
+	local co = L.callout(PHONE, skills, 248, 56, T.keepOut, 1, { skills, neighbour })
+	t.ok(not L.overlap(co.rect, neighbour), "not over the next tile")
+	t.ok(not L.overlap(co.rect, skills), "not over its own button")
+end)
+
+t.test("a pointing bubble never lies on another rail tile (QA ui7c B1)", function()
+	-- the PC rail: 2 x 3 tiles of 68 at the left, under the quest tracker
+	local tiles = {}
+	for row = 0, 2 do
+		for col = 0, 1 do
+			table.insert(tiles, { x = 16 + col * 76, y = 300 + row * 76, w = 68, h = 68 })
+		end
+	end
+	for _, target in tiles do
+		local co = L.callout(PC, target, 300, 56, T.keepOut, 1, tiles)
+		for _, other in tiles do
+			t.ok(not L.overlap(co.rect, other), "bubble clear of every tile")
+		end
+	end
+end)
+
+t.test("the gate prompt hangs about 4 studs above the barrier base (QA ui7c B2)", function()
+	t.eq(L.promptLift(20), 4 - 10, "20-stud barrier: 6 studs below its centre")
+	t.eq(L.promptLift(6), 0, "a short barrier: its centre")
+	t.ok(L.promptLift(20) + 10 <= 5, "below eye height at the gate")
+end)
+
 t.test("unlock and coach copy", function()
 	t.eq(OCopy.showMe, "Show me")
 	t.eq(OCopy.unlockButton, "Got it")

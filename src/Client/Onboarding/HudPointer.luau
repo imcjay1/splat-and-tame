@@ -20,6 +20,69 @@ local ARROW = 46
 type View = { ring: Frame, ping: Frame, pingStroke: UIStroke, arrowHolder: Frame, bob: Frame, side: string?, loops: { any } }
 
 local view: View? = nil
+-- While a centre moment owns the screen (a gate card, a level-up, a reveal) the HUD hides, and so does the pointer
+-- (QA ui7c M3); it comes back with the HUD.
+local centreBusy = false
+do
+	local mod = UI:FindFirstChild("Present")
+	if mod and mod:IsA("ModuleScript") then
+		local ok, Present = pcall(require, mod)
+		if ok and type(Present) == "table" then
+			if type((Present :: any).isBusy) == "function" then
+				local okB, b = pcall((Present :: any).isBusy)
+				centreBusy = okB and b == true
+			end
+			if type((Present :: any).onBusyChanged) == "function" then
+				(Present :: any).onBusyChanged(function(busy: boolean)
+					centreBusy = busy
+				end)
+			end
+		end
+	end
+end
+-- ui8 plan #3: while a panel is open the pointer never sits on the hidden HUD or the scrim beside the window. It only
+-- shows for a target inside the open window (a step that points at a button in the panel).
+local panelsMod: any = nil
+local function panelsApi(): any
+	if panelsMod == nil then
+		local mod = UI:FindFirstChild("Panels")
+		local ok, P = false, nil
+		if mod then
+			ok, P = pcall(require, mod :: any)
+		end
+		panelsMod = if ok and type(P) == "table" then P else false
+	end
+	return if panelsMod then panelsMod else nil
+end
+
+-- The rect to point at, or nil when a panel is open and the rect is not inside its window.
+local function allowed(r: Targets.Rect?): Targets.Rect?
+	if not r then
+		return nil
+	end
+	local P = panelsApi()
+	if not P or type(P.isOpen) ~= "function" then
+		return r
+	end
+	local okO, open = pcall(P.isOpen)
+	if not okO or not open then
+		return r
+	end
+	local okW, win = pcall(function()
+		return if type(P.window) == "function" then P.window() else nil
+	end)
+	if not okW or typeof(win) ~= "Instance" or not (win :: Instance):IsA("GuiObject") then
+		return nil
+	end
+	local w = win :: GuiObject
+	local p, s = w.AbsolutePosition, w.AbsoluteSize
+	local cx, cy = r.x + r.w / 2, r.y + r.h / 2
+	if cx >= p.X and cx <= p.X + s.X and cy >= p.Y and cy <= p.Y + s.Y then
+		return r
+	end
+	return nil
+end
+
 local getRect: (() -> Targets.Rect?)? = nil
 local token = 0
 
@@ -103,7 +166,7 @@ function HudPointer.show(rectFn: () -> Targets.Rect?)
 	local shown = false
 	task.spawn(function()
 		while token == my do
-			local r = getRect and getRect() or nil
+			local r = if centreBusy then nil elseif getRect then allowed(getRect()) else nil
 			if r then
 				place(v, r)
 				if not shown then

@@ -9,6 +9,7 @@ local T = require("../src/Client/UI/Theme7")
 local K = require("../src/Client/UI/Kit7")
 local Assets = require("../src/Client/UI/Assets")
 local L = require("../src/Client/UI/Layout")
+local IndexLook = require("../src/Client/UI/IndexLook")
 K.use(T)
 
 local function walk(dir: string, out: { string })
@@ -296,7 +297,10 @@ t.test("Pets body: the grid well (and the Team well on big screens) fit, with th
 		end
 		if lay.team then
 			t.ok(inside(lay.team, w, h) and not overlap(lay.team, lay.grid), v.name .. ": team well apart")
-			t.ok(info.form ~= "phone", v.name .. ": no Team well on phones (equipped pets lead the grid instead)")
+			if info.form == "phone" then
+				t.eq(lay.team.h, PetsModel.TEAM_COMPACT_H, v.name .. ": a phone gets the compact Team strip")
+				t.ok(lay.grid.h >= lay.cellH, v.name .. ": and still a full row of pets under it (" .. lay.grid.h .. " for " .. lay.cellH .. ")")
+			end
 		end
 		t.ok(lay.cols >= 3 and lay.cols <= 7, v.name .. " columns " .. lay.cols)
 		t.ok(lay.cols * lay.cellW + (lay.cols - 1) * lay.cellGap <= lay.grid.w - lay.wellPad * 2, v.name .. ": the cells fit the well")
@@ -360,7 +364,9 @@ t.test("Quest card: tile, title, bar and reward chip never collide; Claim takes 
 		t.ok(not overlap(r.tile, r.title) and not overlap(r.tile, r.bar), v.name)
 		t.ok(not overlap(r.reward, r.title) and not overlap(r.reward, r.bar), v.name .. ": the reward chip is clear")
 		t.ok(not overlap(r.title, r.bar), v.name)
-		t.ok(r.bar.h * info.scale >= 35.5, v.name .. ": the Claim button that replaces the bar is tappable")
+		-- polish pass 8: the Claim button takes the reward chip's place (the reward rides inside it), not the bar's
+		t.ok(r.claim.h * info.scale >= 35.5, v.name .. ": the Claim button that replaces the reward is tappable")
+		t.ok(not overlap(r.claim, r.title) and not overlap(r.claim, r.bar) and not overlap(r.claim, r.tile), v.name .. ": Claim is clear")
 		t.ok(r.h <= 140, v.name .. ": three quests fit a screen (" .. r.h .. ")")
 	end
 end)
@@ -455,6 +461,463 @@ t.test("no old dark fills are left in the fuse ceremony or the Index panel", fun
 	local ceremony = fs.readFile("src/Client/UI/PetsUi/FuseCeremony.luau")
 	t.ok(string.find(ceremony, "require%(script%.Parent%.Parent%.Theme%)") == nil, "the ceremony reads Theme7 only")
 	t.ok(string.find(ceremony, "0x%x%x%x%x%x%x") == nil, "no hex literal in the ceremony")
+end)
+
+------------------------------------------------------------------------ QA fix round (qa/ui7_report.md)
+local FuseModel = require("../src/Client/UI/PetsUi/FuseModel")
+local Icons7 = require("../src/Shared/Ui/Icons7")
+
+local FIX_SCREENS = { { 844, 390, true }, { 667, 375, true }, { 932, 430, true }, { 1024, 768, true }, { 1280, 720, false }, { 1920, 1080, false } }
+
+t.test("fix: the panel block never runs off the bottom (edge, outline and shadow are reserved)", function()
+	for _, s in FIX_SCREENS do
+		local info = L.compute(s[1], s[2], s[3], nil)
+		local shell = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+		t.ok(shell.y + shell.h + K.shellUnder(info.form) <= info.viewH + 0.01, s[1] .. "x" .. s[2] .. " bottom " .. (shell.y + shell.h + K.shellUnder(info.form)))
+		t.ok(shell.y >= info.margin.top - K.PHONE_LIFT - 0.01, "top inside the margin (a phone may lift 4 px)")
+	end
+end)
+
+t.test("fix: a popup shell is a compact centred card, smaller than the panel", function()
+	for _, s in FIX_SCREENS do
+		local info = L.compute(s[1], s[2], s[3], nil)
+		local full = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+		local pop = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, nil, true)
+		t.ok(pop.w < full.w, s[1] .. " popup narrower: " .. pop.w .. " < " .. full.w)
+		t.ok(pop.h <= full.h, "popup no taller")
+		t.ok(pop.y + pop.h + K.shellUnder(info.form) <= info.viewH + 0.01, "popup on screen")
+		t.ok(math.abs((pop.x + pop.w / 2) - info.viewW / 2) <= 1, "popup centred")
+		-- welcome back fits its body with no scroll: what the budget uses is never more than the body
+		local body = K.bands(pop, false, false, 0).contentH
+		local btn = T.pick(T.component.button.height.large, info.form) + 4 + T.edge.button
+		local chip = T.pick(T.component.chip.height, info.form) + 4
+		local sceneH, _, used = PanelModels.offlineBudget(body, T.type("bodyL", info.form) + 8, T.type("hero", info.form) + 12, chip, btn)
+		t.ok(used <= body, s[1] .. "x" .. s[2] .. " welcome back fits: " .. used .. " <= " .. body)
+		t.ok(sceneH == 0 or sceneH >= 56, "the scene is whole or absent")
+	end
+end)
+
+t.test("fix: welcome back drops the scene first, then the line, and keeps the amount and Collect", function()
+	local scene, line, used = PanelModels.offlineBudget(400, 30, 60, 36, 70)
+	t.ok(scene >= 56 and line, "roomy: everything")
+	t.ok(used <= 400)
+	scene, line = PanelModels.offlineBudget(250, 30, 60, 36, 70)
+	t.eq(scene, 0, "tight: no scene")
+	t.eq(line, true, "tight: the line stays")
+	scene, line = PanelModels.offlineBudget(210, 30, 60, 36, 70)
+	t.eq(scene, 0)
+	t.eq(line, false, "very tight: the line goes too")
+end)
+
+t.test("fix: the Pets grid fills its well and PC 720p has the Team well", function()
+	for _, s in FIX_SCREENS do
+		local info = L.compute(s[1], s[2], s[3], nil)
+		local shell = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+		local sideW = PetsModel.sideWidth(shell.w - shell.padding * 2, info.form)
+		local b = K.bands(shell, true, false, sideW)
+		local lay = PetsModel.panelLayout(b.contentW, b.contentH, info.form, shell.gap, sideW > 0)
+		local usable = lay.grid.w - lay.wellPad * 2 - PetsModel.GRID_SCROLL_PAD
+		local row = lay.cols * lay.cellW + (lay.cols - 1) * lay.cellGap
+		t.ok(row <= usable, s[1] .. " the row fits, so no column wraps: " .. row .. " <= " .. usable)
+		t.ok(usable - row < lay.cols, "and it fills the well: " .. (usable - row) .. " px spare")
+		if info.form ~= "phone" and sideW > 0 then
+			t.ok(lay.team ~= nil, s[1] .. "x" .. s[2] .. " has the Team well (body " .. b.contentH .. ")")
+			t.ok(lay.grid.h >= lay.cellH, "and still at least one full row of pets")
+		end
+	end
+end)
+
+t.test("fix: quest Claim and bar stop clear of the reward chip, which is wide enough", function()
+	for _, s in FIX_SCREENS do
+		local info = L.compute(s[1], s[2], s[3], nil)
+		local shell = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+		local r = QuestModel.cardRects(K.bands(shell, true, false, 0).contentW - 8, info.form, info.minTouch)
+		t.ok(r.bar.x + r.bar.w + QuestModel.REWARD_GAP <= r.reward.x + 0.01, s[1] .. " gap before the chip")
+		t.ok(r.title.x + r.title.w <= r.reward.x, "title clear of the chip")
+		t.ok(r.reward.w >= 112, "chip width " .. r.reward.w)
+	end
+end)
+
+t.test("fix: quest kind icons and the warn toast are ui7 art", function()
+	local function isUi7(key: string): boolean
+		return (Assets.ui7 :: any)[key] ~= nil or (Icons7.ids :: any)[key] ~= nil
+	end
+	for kind, key in QuestModel.kindIcons do
+		t.ok(isUi7(key), "quest kind " .. kind .. " -> " .. key)
+	end
+	for _, kind in { "Coins", "LuckBoost", "PetXp", "Egg", "Chest", "Other" } do
+		t.ok(isUi7(PanelModels.rewardIcon(kind)), "reward icon for " .. kind)
+	end
+	local toasts = fs.readFile("src/Client/UI/Toasts.luau")
+	t.ok(string.find(toasts, 'warn = "warning"', 1, true) ~= nil and isUi7("warning"), "the warn toast uses the ui7 warning")
+	t.ok(string.find(toasts, 'info = "info"', 1, true) ~= nil and isUi7("info"), "the info toast uses the ui7 info badge")
+end)
+
+t.test("fix: Index shows two full rows of creatures on a PC, and rewards are a row of chips", function()
+	for _, s in { { 1280, 720 }, { 1920, 1080 } } do
+		local info = L.compute(s[1], s[2], false, nil)
+		local shell = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+		local b = K.bands(shell, true, false, 0)
+		local cell = PanelModels.indexCell(info.form)
+		t.ok(4 + cell.h * 2 + cell.pad <= b.contentH, s[1] .. ": two rows (" .. (cell.h * 2 + cell.pad) .. ") in a body of " .. b.contentH)
+	end
+	-- polish pass 8 (Index item 2): the collection header leads now; it is one 64 px band, so two full rows still fit
+	for _, s in { { 1280, 720 }, { 1920, 1080 } } do
+		local info = L.compute(s[1], s[2], false, nil)
+		local shell = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+		local b = K.bands(shell, true, false, 0)
+		local cell = PanelModels.indexCell(info.form)
+		local head = IndexLook.header(b.contentW, info.form, true)
+		t.ok(head.h + 5 + 10 + cell.h * 2 + cell.pad <= b.contentH, s[1] .. ": header and two rows in " .. b.contentH)
+	end
+	local index = fs.readFile("src/Client/UI/Panels/Index.luau")
+	t.ok(string.find(index, "AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 2 }, content)", 1, true) ~= nil, "the grid follows the header")
+	for _, w in { 300, 480, 560, 900 } do
+		for n = 1, 4 do
+			local rects, h = PanelModels.rewardChips(w, n, "phone")
+			t.eq(#rects, n)
+			for i, r in rects do
+				t.ok(r.x >= 0 and r.x + r.w <= w and r.y + r.h <= h, "chip " .. i .. " inside at " .. w)
+				t.ok(r.w >= 120, "chip wide enough for a label and a bar: " .. r.w)
+				for j = i + 1, n do
+					local o = rects[j]
+					t.ok(r.x + r.w <= o.x or o.x + o.w <= r.x or r.y + r.h <= o.y or o.y + o.h <= r.y, "chips apart")
+				end
+			end
+		end
+	end
+end)
+
+t.test("fix: the Fuse tab puts an action above the picker; on phones above the pet card too", function()
+	local phone, pc = FuseModel.rowOrder("phone"), FuseModel.rowOrder("desktop")
+	t.ok(phone.firstAction < phone.head and phone.head < phone.picker)
+	t.ok(pc.head < pc.firstAction and pc.firstAction < pc.picker)
+	for _, o in { phone, pc } do
+		t.ok(o.restActions + 2 > o.firstAction and o.restActions + 2 > o.head and o.restActions + 9 < o.pickTitle, "other actions between")
+	end
+end)
+
+t.test("fix: source rules the QA round set", function()
+	local present = fs.readFile("src/Client/UI/Present.luau")
+	t.ok(string.find(present, 'Cursor.hold("centre")', 1, true) ~= nil and string.find(present, 'Cursor.release("centre")', 1, true) ~= nil, "Present frees the cursor for a centre item")
+	local locks = fs.readFile("src/Client/UI/Locks.luau")
+	t.ok(string.find(locks, 'Ui.setVariant(button, "grey")', 1, true) ~= nil, "a locked face goes grey")
+	t.ok(string.find(locks, "icon.AnchorPoint = Vector2.new(1, 0)", 1, true) ~= nil, "the padlock is on the corner")
+	t.ok(string.find(locks, "fromScale(0.5, if withLabel", 1, true) == nil, "and never centred over the label")
+	local toasts = fs.readFile("src/Client/UI/Toasts.luau")
+	t.ok(string.find(toasts, "local modal = panelOpen or Cursor.isFree()", 1, true) ~= nil, "toasts hold while anything modal is up")
+	local director = fs.readFile("src/Client/Onboarding/Director.luau")
+	t.ok(string.find(director, "cinematicPlaying() or Present.isBusy()", 1, true) ~= nil, "the coach hides during centre moments")
+	local quests = fs.readFile("src/Client/UI/Panels/Quests.luau")
+	t.ok(string.find(quests, 'not api.tabsRight:FindFirstChild("Claimed")', 1, true) == nil, "the claimed chip is rebuilt each render")
+	t.ok(string.find(quests, "locked = tab.locked == true", 1, true) ~= nil, "locked quest tabs are marked locked (grey, corner padlock)")
+	local kit = fs.readFile("src/Client/UI/UiKit.luau")
+	t.ok(string.find(kit, 'Ui.setVariant(t.face, if locked then "grey"', 1, true) ~= nil, "a locked tab is grey")
+	local offline = fs.readFile("src/Client/UI/Panels/Offline.luau")
+	t.ok(string.find(offline, "popup = true", 1, true) ~= nil and string.find(offline, "noScroll = true", 1, true) ~= nil, "welcome back is a compact card with no scroll")
+end)
+
+------------------------------------------------------------------------ QA round 2 (qa/ui7_report2.md)
+local Throttle = require("../src/Client/UI/NoticeThrottle")
+local Copy = require("../src/Client/UI/Copy")
+local RC = require("../src/Client/Retention/RetentionCopy")
+
+t.test("fix2: Goals is a Panels module, not its own gui (N1)", function()
+	local goals = fs.readFile("src/Client/Retention/GoalsPanel.luau")
+	t.ok(string.find(goals, 'Instance.new("ScreenGui")', 1, true) == nil, "no ScreenGui of its own")
+	t.ok(string.find(goals, 'panels.register("goals"', 1, true) ~= nil, "registered with the panel host")
+	local host = fs.readFile("src/Client/UI/Panels/init.luau")
+	t.ok(string.find(host, "function Panels.register(", 1, true) ~= nil)
+	for track, key in { tames = "tame", species = "index", shinies = "shiny", stars = "star", WeekFuse = "fuse", Chest = "chest" } do
+		t.ok(string.find(goals, track .. ' = "' .. key .. '"', 1, true) ~= nil and (Icons7.ids :: any)[key] ~= nil, "row icon " .. track)
+	end
+end)
+
+t.test("fix2: plurals read right at 1 and at many (N19, N21)", function()
+	t.eq(Copy.render(RC.streak.line, { n = 1 }), "Streak 1 day")
+	t.eq(Copy.render(RC.streak.line, { n = 3 }), "Streak 3 days")
+	t.eq(Copy.render(RC.milestones.shinies, { n = 1 }), "Own 1 Shiny pet")
+	t.eq(Copy.render(RC.milestones.shinies, { n = 5 }), "Own 5 Shiny pets")
+	t.eq(Copy.render(RC.weekly.WeekFuse, { n = 1 }), "Fuse pets 1 time")
+	t.eq(Copy.render(RC.milestones.tames, { n = 10 }), "Tame 10 creatures")
+end)
+
+t.test("fix2: scroll bars, padlocks and the pen-full throttle (N24, N20, N18)", function()
+	t.eq(K.needsScrollBar(227.4, 225.6), false, "layout rounding is not a scroll (the Welcome back case)")
+	t.eq(K.needsScrollBar(225.6, 225.6), false)
+	t.eq(K.needsScrollBar(400, 225.6), true)
+	t.eq(K.needsScrollBar(10, 0), false, "an unmeasured frame shows no bar")
+	for _, scale in { 1, 0.79, 0.55 } do
+		for _, side in { 44, 52, 64, 96 } do
+			local px = K.padlock(side, scale) * scale
+			t.ok(px >= 23.5 and px <= 28.5 or K.padlock(side, scale) >= math.floor(side * 0.6) - 1, "padlock " .. px .. " px on a " .. side .. " tile at " .. scale)
+			t.ok(K.padlock(side, scale) <= side * 0.6 + 0.01, "never over 60 percent of the tile")
+		end
+	end
+	t.eq(Throttle.PEN_FULL_SECONDS, 180)
+	local s = Throttle.new()
+	t.ok(Throttle.allow(s, "repeat:DailyGiftReady", "Your daily gift is ready", 10, Throttle.REPEAT_SECONDS))
+	t.ok(not Throttle.allow(s, "repeat:DailyGiftReady", "Your daily gift is ready", 14, Throttle.REPEAT_SECONDS), "back to back: dropped")
+	t.ok(Throttle.allow(s, "repeat:DailyGiftReady", "Your daily gift is ready", 40, Throttle.REPEAT_SECONDS))
+	t.ok(#(Copy.toast("DailyGiftClaimed") :: any).text <= 24, "the daily toast is short now")
+	t.ok(string.find(fs.readFile("src/Client/Retention/RetentionCopy.luau"), 'firstEarn = "Your pen earns for {hours}h while away"', 1, true) ~= nil, "and the pen one")
+end)
+
+t.test("fix2: a locked quest tab fills the body (N22)", function()
+	for _, s in FIX_SCREENS do
+		local info = L.compute(s[1], s[2], s[3], nil)
+		local shell = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+		local b = K.bands(shell, true, false, 0)
+		local r = QuestModel.lockedRects(b.contentW - 8, b.contentH)
+		t.ok(r.h >= b.contentH * 0.75 or r.h == 150, s[1] .. ": the card takes the body (" .. r.h .. " of " .. b.contentH .. ")")
+		t.ok(r.tile.w >= 56 and r.tile.y >= 0 and r.text.y + r.text.h <= r.h, s[1] .. ": tile, name and requirement inside")
+		t.ok(r.tile.y + r.tile.h <= r.title.y and r.title.y + r.title.h <= r.text.y, "stacked, apart")
+	end
+	local quests = fs.readFile("src/Client/UI/Panels/Quests.luau")
+	t.ok(string.find(quests, 'if tab.id == "rush" then "rush" else "weekly")', 1, true) ~= nil, "the tab's own icon")
+end)
+
+t.test("fix2: Daily streak card and colour roles (N19, N14)", function()
+	local tiers = { { days = 3 }, { days = 7 } }
+	local cur, nxt, ratio = PanelModels.dailyStreak(1, tiers)
+	t.eq(cur, nil)
+	t.eq(nxt.days, 3)
+	t.near(ratio, 1 / 3, 0.001)
+	cur, nxt, ratio = PanelModels.dailyStreak(5, tiers)
+	t.eq(cur.days, 3)
+	t.eq(nxt.days, 7)
+	t.near(ratio, 0.5, 0.001)
+	local _, top, full = PanelModels.dailyStreak(9, tiers)
+	t.eq(top, nil)
+	t.eq(full, 1)
+	t.eq(PanelModels.dailyStreakCardH(340, 150, 62, 12), 64)
+	t.eq(PanelModels.dailyStreakCardH(520, 180, 62, 12), 120)
+	t.ok(T.feature.settings ~= "grey", "grey is for locked, never a header")
+	local map = fs.readFile("src/Client/UI/Panels/Map.luau")
+	-- polish pass 8 (Map 4) replaced the half-width blue Home slab: Home is a quiet paper action in the header and the
+	-- card's one action is the panel's only green button
+	t.ok(string.find(map, 'variant = "quiet", text = Copy.buttons.home', 1, true) ~= nil, "Home is a quiet header action")
+	t.eq(string.find(map, 'variant = "blue"', 1, true), nil, "no blue Home slab")
+	t.ok(string.find(map, 'variant = "primary", text = M.travel', 1, true) ~= nil, "Travel here is the primary")
+end)
+
+------------------------------------------------------------------------ QA round 3 (qa/ui7_report3.md)
+t.test("fix3: scroll bars need a real overflow, and every scroller follows the rule (m3)", function()
+	t.eq(K.needsScrollBar(349, 340), false, "9 px over (Skills on PC): no bar")
+	t.eq(K.needsScrollBar(356, 340), false)
+	t.eq(K.needsScrollBar(357, 340), true)
+	local kit = fs.readFile("src/Client/UI/UiKit.luau")
+	t.ok(string.find(kit, "function Ui.watchScrollers(", 1, true) ~= nil)
+	t.ok(string.find(fs.readFile("src/Client/UI/Panels/init.luau"), "Ui.watchScrollers(", 1, true) ~= nil, "the host watches the whole PlayerGui")
+end)
+
+t.test("fix3: the Index grid starts at the left edge and fills the row (m7)", function()
+	for _, w in { 420, 560, 700, 880, 1100 } do
+		for _, form in { "phone", "desktop" } do
+			local g = PanelModels.indexGrid(w, form)
+			local row = g.cols * g.cellW + (g.cols - 1) * g.pad
+			t.ok(row <= w and w - row < g.cols, form .. " " .. w .. ": " .. row .. " of " .. w)
+			t.ok(g.cellW >= PanelModels.indexCell(form).w, "cells only ever widen")
+		end
+	end
+	local index = fs.readFile("src/Client/UI/Panels/Index.luau")
+	t.ok(string.find(index, "HorizontalAlignment = Enum.HorizontalAlignment.Left", 1, true) ~= nil)
+	-- polish pass 8: the header leads on every tab (Rares too) and carries the next milestone, so rewards follow
+	t.ok(string.find(index, "setCard(content, api, g, 1)", 1, true) ~= nil, "the header leads on every tab")
+	local sil = fs.readFile("src/Client/UI/Silhouette.luau")
+	t.ok(string.find(sil, "0.15", 1, true) == nil or string.find(sil, "p.transparency or 0.15", 1, true) == nil, "silhouettes are opaque")
+	t.ok(string.find(sil, "Color3.new(0, 0, 0)", 1, true) ~= nil, "and one flat colour")
+end)
+
+------------------------------------------------------------------------ polish pass 8 (docs/ui_polish8.md)
+local LockModel = require("../src/Client/UI/LockModel")
+local Curves = require("../src/Client/UI/MotionCurves")
+
+t.test("polish8 #1: unlocking restores the colour the button was built with", function()
+	-- the bug: Locks saved "" (the face had no Variant) and restored nothing, so the HUD rail stayed grey
+	t.eq(LockModel.restoreVariant({ "", nil, nil, "grey", "feature:quests" }), "feature:quests", "nothing saved: the built colour comes back")
+	t.eq(LockModel.restoreVariant({ "feature:pets", nil, nil, "grey", "feature:pets" }), "feature:pets")
+	t.eq(LockModel.restoreVariant({ "grey", "feature:map" }), "feature:map", "a saved grey is never restored; Ui.lockTile's record is used")
+	t.eq(LockModel.restoreVariant({ "", "grey", "disabled", "locked" }), nil, "no real colour known: leave it")
+	for _, v in { "grey", "disabled", "locked", "neutral" } do
+		t.ok(LockModel.isLockedLook(v), v .. " is a locked look")
+	end
+	t.ok(not LockModel.isLockedLook("feature:skills") and not LockModel.isLockedLook("green"))
+	local kit = fs.readFile("src/Client/UI/UiKit.luau")
+	local a = string.find(kit, "local function buildSurface", 1, true) :: number
+	local b = string.find(kit, "\nend\n", a, true) :: number
+	local body = string.sub(kit, a, b)
+	t.ok(string.find(body, 'face:SetAttribute("Variant", built)', 1, true) ~= nil, "buildSurface records the Variant it built")
+	t.ok(string.find(body, 'face:SetAttribute("BuiltVariant", built)', 1, true) ~= nil, "and a copy nothing overwrites")
+	local locks = fs.readFile("src/Client/UI/Locks.luau")
+	t.ok(string.find(locks, "LockModel.restoreVariant({", 1, true) ~= nil, "Locks restores through the model")
+	t.ok(string.find(locks, 'b.button:GetAttribute("BuiltVariant")', 1, true) ~= nil, "with the built colour as the last resort")
+end)
+
+t.test("polish8 #2: toast text is the plate's label colour; the flock is a toast", function()
+	local plate = K.fill("plate") :: any
+	t.eq(plate.label, T.colours.white, "white on the ink plate")
+	t.ok(T.contrast(plate.label, T.colours.plate) >= 7, "and it passes 7:1")
+	local toasts = fs.readFile("src/Client/UI/Toasts.luau")
+	t.ok(string.find(toasts, 'Kit7.fill("plate")', 1, true) ~= nil)
+	t.ok(string.find(toasts, "ensureContrast", 1, true) == nil, "no tone-coloured text any more")
+	t.ok(string.find(fs.readFile("src/Client/UI/Banners.luau"), "flockToast(text, seconds)", 1, true) ~= nil, "the flock banner goes to the toast stack")
+	t.ok(string.find(fs.readFile("src/Client/UI/UI.client.luau"), "Banners.setFlockToast(", 1, true) ~= nil)
+	t.eq(K.strokeAllowed(true, "green"), false, "ink text never has a stroke")
+	t.eq(K.strokeAllowed(false, "paper"), false)
+	t.eq(K.strokeAllowed(false, "card"), false)
+	t.eq(K.strokeAllowed(false, "plate"), false, "text on the ink plate has no stroke")
+	t.eq(K.strokeAllowed(false, "green"), true, "white on a colour face does")
+end)
+
+t.test("polish8 #6 and #15: button anatomy, press depth and the progress state (A4)", function()
+	for _, c in { { "large", "phone", 56, 7, 5 }, { "large", "desktop", 64, 7, 5 }, { "medium", "tablet", 52, 6, 4 }, { "small", "phone", 40, 4, 2 } } do
+		local b = K.buttonSpec(c[1], c[2])
+		t.eq(b.height, c[3], c[1] .. " " .. c[2] .. " height")
+		t.eq(b.edge, c[4])
+		t.eq(b.sink, c[5], c[1] .. ": the face drops by the edge less 2")
+		t.ok(b.edge - b.sink == 2, "2 px of edge always shows")
+	end
+	t.eq(Curves.press.downScale, 0.96)
+	t.eq(Curves.press.hoverLift, 2)
+	t.eq(Curves.press.idleShine, 3.5)
+	local s = K.progressState(0, 10, 200, 44)
+	t.eq(s.fillW, 0, "0 percent: an empty face, not a stub")
+	t.eq(s.complete, false)
+	s = K.progressState(1, 100, 200, 44)
+	t.eq(s.fillW, 44, "never thinner than the face is tall")
+	s = K.progressState(7, 10, 200, 44)
+	t.eq(s.fillW, 140)
+	t.near(s.ratio, 0.7, 0.0001)
+	s = K.progressState(12, 10, 200, 44)
+	t.eq(s.complete, true)
+	t.eq(s.fillW, 200)
+	t.ok(T.type("value", "desktop") == 24 and T.type("value", "phone") == 20, "the value token (A2)")
+	local kit = fs.readFile("src/Client/UI/UiKit.luau")
+	t.ok(string.find(kit, "function Ui.stateButton(", 1, true) ~= nil)
+	local goals = fs.readFile("src/Client/Retention/GoalsPanel.luau")
+	t.ok(string.find(goals, 'state = "progress"', 1, true) ~= nil, "Goals uses the progress state")
+	t.ok(string.find(goals, '"locked"', 1, true) == nil, "and has no locked Claim button")
+	local daily = fs.readFile("src/Client/UI/Panels/Daily.luau")
+	t.ok(string.find(daily, 'state = "waiting"', 1, true) ~= nil, "Daily's timer is the waiting state")
+	t.ok(string.find(daily, '"disabled"', 1, true) == nil, "no grey slab on Daily")
+end)
+
+t.test("polish8: goals sort claimable first, then nearest to done", function()
+	local rows = K.sortGoals({
+		{ id = "a", have = 0, need = 1 }, { id = "b", have = 7, need = 10 }, { id = "c", have = 5, need = 5, ready = true },
+		{ id = "d", have = 3, need = 3, claimed = true }, { id = "e", have = 7, need = 10 },
+	})
+	local order = {}
+	for i, r in rows do
+		order[i] = r.id
+	end
+	t.eq(table.concat(order, ""), "cbead")
+end)
+
+t.test("polish8 #9 and #11: Settings tiles and Daily's prize row", function()
+	local rects, h = K.settingsGrid(700, 5, "desktop")
+	t.eq(#rects, 5)
+	t.eq(rects[1].h, 96)
+	t.ok(rects[2].x >= rects[1].x + rects[1].w + 8 and rects[2].y == rects[1].y, "two across, at least 8 apart")
+	t.eq(rects[3].y, 96 + 12)
+	t.eq(h, 3 * 96 + 2 * 12)
+	t.ok(rects[2].x + rects[2].w <= 700)
+	local phone = K.settingsGrid(380, 5, "phone")
+	t.ok(phone[2].x == 0 and phone[2].y > phone[1].y, "phones: one column")
+	local settings = fs.readFile("src/Client/UI/Panels/Settings.luau")
+	t.ok(string.find(settings, "settingsOff", 1, true) == nil and string.find(settings, '"grey"', 1, true) == nil, "no Off button, no grey face")
+	t.ok(string.find(settings, "Ui.toggle(", 1, true) ~= nil)
+	for _, w in { 420, 560, 760, 1000 } do
+		local tiles, th = K.dailyPrizeRow(w, 200, 8)
+		t.eq(#tiles, 7)
+		t.near(tiles[7].w / tiles[1].w, 1.4, 0.12, "day 7 is about 1.4 times as wide at " .. w)
+		t.ok(tiles[7].x + tiles[7].w <= w, "inside the row")
+		for i = 2, 7 do
+			t.eq(tiles[i].x - (tiles[i - 1].x + tiles[i - 1].w), 8, "8 px apart")
+		end
+		t.ok(th >= 72)
+	end
+end)
+
+------------------------------------------------------------------------ QA round 4 (qa/ui7_report4.md)
+local TierStyle = require("../src/Client/UI/TierStyle")
+local ToastQueue = require("../src/Client/UI/ToastQueue")
+
+t.test("qa4: every toast tone reads at 4.5:1 on the ink plate, and contrast works both ways", function()
+	local plate = T.colours.plate
+	local label = (K.fill("plate") :: any).label
+	for tone in ToastQueue.TONES do
+		-- the text of every tone is the plate's label colour
+		t.ok(T.contrast(label, plate) >= 4.5, tone .. " text on the plate: " .. T.contrast(label, plate))
+	end
+	for tone, pair in ToastQueue.TONES do
+		-- and a tone colour used ON the plate (a key word, an accent) is lifted until it reads, never darkened
+		local c = TierStyle.ensureContrast(pair[1], plate, 4.5)
+		t.ok(TierStyle.contrast(plate, c) >= 4.5, tone .. " on the plate: " .. TierStyle.contrast(plate, c))
+		local deep = TierStyle.ensureContrast(pair[2], plate, 4.5)
+		t.ok(TierStyle.contrast(plate, deep) >= 4.5, tone .. " (deep) on the plate")
+	end
+	-- the old direction still holds: a light fill is darkened until white text reads on it
+	local fill = TierStyle.ensureContrast(0xFFE23A, 0xFFFFFF, 4.5)
+	t.ok(TierStyle.contrast(0xFFFFFF, fill) >= 4.5, "white on a darkened yellow")
+	t.eq(TierStyle.ensureContrast(0x1B1D42, 0xFFFFFF, 4.5), 0x1B1D42, "already fine: untouched")
+end)
+
+t.test("qa4: the toast pill hugs its text and never clips; held toasts wait out a card run", function()
+	local w, fits = ToastQueue.pillWidth(90, 50, false, 600)
+	t.eq(w, 220, "a short toast is the minimum pill")
+	t.ok(fits)
+	w, fits = ToastQueue.pillWidth(260, 50, false, 600)
+	t.eq(w, 326, "icon block + text + 16")
+	t.ok(w <= 600 and fits)
+	w = ToastQueue.pillWidth(260, 50, true, 600)
+	t.eq(w, 326 + ToastQueue.COUNT_W, "room for the count pill")
+	w, fits = ToastQueue.pillWidth(700, 50, false, 420)
+	t.eq(w, 420, "never wider than the room")
+	t.eq(fits, false, "the text shrinks then")
+	t.eq(ToastQueue.pillWidth(40, 44, false, 180), 180, "a narrow phone stack: the room wins over the minimum")
+	t.eq(Throttle.settled(10, 10.3), false, "the 0.35 s gap between two cards is not settled")
+	t.eq(Throttle.settled(10, 10.5), false)
+	t.eq(Throttle.settled(10, 11), true)
+	local toasts = fs.readFile("src/Client/UI/Toasts.luau")
+	t.ok(string.find(toasts, "NoticeThrottle.settled(lastModalAt, os.clock())", 1, true) ~= nil)
+	t.ok(string.find(toasts, "fitRow(views[item.id], item)", 1, true) ~= nil)
+	t.ok(string.find(toasts, 'flock = "flock"', 1, true) ~= nil, "the flock toast has the flock icon")
+end)
+
+------------------------------------------------------------------------ polish 8 leftovers (ui8/kit2)
+t.test("kit2: toasts sit 8 px under the coin plate and never overlap it", function()
+	for _, c in { { 12, 12, 260, 60, 1280 }, { 8, 8, 220, 48, 844 }, { 300, 10, 340, 56, 700 } } do
+		local coins = { x = c[1], y = c[2], w = c[3], h = c[4] }
+		local r = ToastQueue.underPlate({ x = 400, y = 200, w = 420, h = 52 }, coins, c[5], 8)
+		t.eq(r.y, coins.y + coins.h + 8)
+		t.ok(r.x >= 8 and r.x + r.w <= c[5] - 8 + 0.5, "inside the view at " .. c[5])
+		t.ok(r.y >= coins.y + coins.h, "below the plate, so no overlap")
+	end
+	local narrow = ToastQueue.underPlate({ x = 0, y = 0, w = 500, h = 52 }, { x = 8, y = 8, w = 200, h = 48 }, 390, 8)
+	t.eq(narrow.w, 374, "never wider than the view")
+end)
+
+t.test("kit2: hover lightens 8 percent, streak pips, goal rewards without sentences", function()
+	local r, g, b = Curves.lighten(0.5, 0, 1, Curves.press.hoverLighten)
+	t.near(r, 0.54, 0.0001)
+	t.near(g, 0.08, 0.0001)
+	t.near(b, 1, 0.0001)
+	local total, filled = PanelModels.streakPips(1, nil, { days = 3 })
+	t.eq(total, 3)
+	t.eq(filled, 1)
+	total, filled = PanelModels.streakPips(5, { days = 3 }, { days = 7 })
+	t.eq(total, 4)
+	t.eq(filled, 2)
+	total, filled = PanelModels.streakPips(20, { days = 7 }, { days = 30 })
+	t.eq(total, 7, "a long stretch is scaled to 7 pips")
+	t.ok(filled >= 1 and filled <= 6, "and never looks finished early")
+	total = PanelModels.streakPips(40, { days = 30 }, nil)
+	t.eq(total, 0, "top tier: no pips")
+	local goals = fs.readFile("src/Client/Retention/GoalsPanel.luau")
+	t.ok(string.find(goals, "RC.panel.reward,", 1, true) == nil and string.find(goals, "RC.panel.chestBody", 1, true) == nil, "no reward sentence with 'and'")
+	t.ok(string.find(goals, 'icon = "stat_xp"', 1, true) ~= nil and (Icons7.ids :: any).stat_xp ~= nil)
 end)
 
 return t.finish()

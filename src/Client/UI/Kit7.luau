@@ -78,6 +78,16 @@ function Kit7.flatFill(hex: number): Fill
 end
 
 -- Whether text of this colour takes the ink outline: ink and other dark text never, light text always.
+-- Luckiest Guy (the hero face) has lowercase glyphs that read as mixed case ("PeTS", "AWAY eARnings": QA ui7d), so
+-- hero text is always upper case. Numbers and symbols pass through; `keepCase` is for a unit like "15m" where the
+-- capital would change the meaning (minutes, not millions).
+function Kit7.heroCase(text: string, fontToken: string?, keepCase: boolean?): string
+	if fontToken == "hero" and not keepCase then
+		return string.upper(text)
+	end
+	return text
+end
+
 function Kit7.textStroked(colour: number): boolean
 	return T.luminance(colour) > 0.18
 end
@@ -110,24 +120,177 @@ export type Shell = {
 -- px); `topInset` is the engine's own inset above our gui in design px (0 when the gui already starts under it).
 -- Phones: 90 percent wide, 82 percent tall, starting right under the top bar row so the close button can never sit
 -- on Roblox's buttons. Tablet and PC: centred.
-function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, margins: { top: number, bottom: number }?): Shell
+--
+-- The block draws BELOW its face: the panel edge, the outline and the flat shadow (Kit7.shellUnder). The window
+-- height leaves room for them on screen (they may use the bottom margin), so the bottom of a panel is never cut off on a phone (QA ui7 M2).
+--
+-- `popup` (a module with popup = true, e.g. welcome back): a compact centred card at Theme7.popupCoverage rather
+-- than a full panel, never smaller than POPUP_MIN where the screen allows.
+-- clearTop (design px in the panel's own frame): the panel's top never rises above it. UI.client passes the coin
+-- plate's bottom edge, so the plate (the one HUD piece that stays while a panel is open) is never under the header
+-- (Cameron, 14 Dec: only "18" of the count showed under the Quests header). The shell stays centred when it already
+-- clears it; otherwise it starts there and gives back height before it would run off the bottom.
+-- A phone panel has no flat shadow (the shell hides it): every pixel of height there is worth more than a shadow.
+------------------------------------------------------------------------ polish 8: button anatomy (A4) and states
+-- Button anatomy per size (brand A4), design px for a form: height is face plus edge. `sink` is how far the face
+-- drops when pressed: the edge less 2, so 2 px of edge always shows.
+local BUTTON = {
+	large = { height = { 56, 60, 64 }, edge = 7, radius = 16, outline = 3, padX = 24 },
+	medium = { height = { 48, 52, 56 }, edge = 6, radius = 14, outline = 3, padX = 20 },
+	small = { height = { 40, 44, 44 }, edge = 4, radius = 12, outline = 2, padX = 16 },
+}
+function Kit7.pressSink(edge: number): number
+	return math.max(1, math.floor(edge) - 2)
+end
+
+function Kit7.buttonSpec(size: string?, form: string?): { height: number, edge: number, radius: number, outline: number, padX: number, sink: number }
+	local b = (BUTTON :: any)[size or "medium"] or BUTTON.medium
+	return { height = T.pick(b.height, form or "phone"), edge = b.edge, radius = b.radius, outline = b.outline, padX = b.padX, sink = Kit7.pressSink(b.edge) }
+end
+
+-- The `progress` button state (A4): a grey face that fills from the left as the requirement fills and becomes the
+-- primary button at 100 percent. `fillW` is the fill's width inside a face `faceW` by `faceH`: never thinner than
+-- the face is tall (a pill, not a sliver, A6) and nothing at all at 0.
+function Kit7.progressState(have: number, need: number, faceW: number?, faceH: number?): { ratio: number, complete: boolean, fillW: number }
+	local ratio = if need > 0 then math.clamp(have / need, 0, 1) else 1
+	local w, h = faceW or 0, faceH or 0
+	local fillW = if ratio <= 0 then 0 else math.floor(math.max(math.min(h, w), w * ratio))
+	return { ratio = ratio, complete = ratio >= 1, fillW = fillW }
+end
+
+-- A3: may this text carry an ink stroke? Only white (or light) text on a colour face. Never ink text, never any
+-- text on paper, card or a well, and never on the ink plate.
+function Kit7.strokeAllowed(textIsInk: boolean, surfaceKey: string): boolean
+	local key = Kit7.LEGACY[surfaceKey] or surfaceKey
+	if textIsInk or key == "paper" or key == "card" or key == "well" or key == "plate" then
+		return false
+	end
+	return true
+end
+
+-- Settings tiles (polish 8, Settings 2): two columns on tablet and PC, one on phones; tiles 96 tall (phones 76),
+-- 12 px apart. Returns the tile rects and the height they take.
+function Kit7.settingsGrid(w: number, n: number, form: string?): ({ { x: number, y: number, w: number, h: number } }, number)
+	local phone = form == nil or form == "phone"
+	local cols = if phone or w < 520 then 1 else 2
+	local gap = if phone then 8 else 12
+	local th = if phone then 76 else 96
+	local tw = math.floor((w - (cols - 1) * gap) / cols)
+	local out = {}
+	for i = 1, n do
+		local col, row = (i - 1) % cols, math.floor((i - 1) / cols)
+		out[i] = { x = col * (tw + gap), y = row * (th + gap), w = tw, h = th }
+	end
+	local rows = math.ceil(n / cols)
+	return out, if n > 0 then rows * th + (rows - 1) * gap else 0
+end
+
+-- Daily's row of seven with day 7 as the prize (polish 8, Daily 1): six equal tiles and a seventh 1.4 times as wide.
+function Kit7.dailyPrizeRow(innerW: number, maxH: number, gap: number): ({ { day: number, x: number, y: number, w: number, h: number } }, number)
+	local unit = math.floor((innerW - 6 * gap) / 7.4)
+	local last = innerW - 6 * gap - 6 * unit
+	local h = math.floor(math.max(72, math.min(maxH, unit * 1.4)))
+	local tiles = {}
+	for day = 1, 7 do
+		tiles[day] = { day = day, x = (day - 1) * (unit + gap), y = 0, w = if day == 7 then last else unit, h = h }
+	end
+	return tiles, h
+end
+
+-- Goals order (polish 8, Goals 4): claimable first, then the nearest to done; claimed last. Stable for ties.
+function Kit7.sortGoals(rows: { any }): { any }
+	local keyed = {}
+	for i, r in rows do
+		local ratio = if r.need and r.need > 0 then math.clamp((r.have or 0) / r.need, 0, 1) else 0
+		keyed[i] = { r = r, i = i, rank = if r.claimed then 2 elseif r.ready then 0 else 1, ratio = ratio }
+	end
+	table.sort(keyed, function(a, b)
+		if a.rank ~= b.rank then
+			return a.rank < b.rank
+		end
+		if a.ratio ~= b.ratio then
+			return a.ratio > b.ratio
+		end
+		return a.i < b.i
+	end)
+	local out = {}
+	for i, k in keyed do
+		out[i] = k.r
+	end
+	return out
+end
+
+-- Does a scroller with this canvas and this view (same units) need its bar? Layout rounding is not a scroll.
+-- QA ui7 round 3, m3: Skills on PC ran 9 px over its window and showed a bar for it. A bar earns its place only when
+-- there is a real amount to scroll to, so the slack is 16 px (the content still scrolls under that, without a bar).
+Kit7.SCROLL_SLACK = 16
+
+function Kit7.needsScrollBar(canvas: number, view: number): boolean
+	return view > 0 and canvas - view > Kit7.SCROLL_SLACK
+end
+
+-- Corner padlock size in design px for a tile `side` px across under UIScale `scale`: 24 to 28 px on screen.
+function Kit7.padlock(side: number, scale: number?): number
+	local s = math.clamp(scale or 1, 0.4, 1)
+	local want = math.clamp(math.floor(side * 0.42), 24, 28) / s
+	return math.max(12, math.floor(math.min(want, side * 0.6)))
+end
+
+function Kit7.shellUnder(form: string?): number
+	local block = T.edge.panel + T.component.panel.outline
+	return if form == "phone" then block else block + T.shadow.offsetY
+end
+Kit7.POPUP_MIN = { w = 380, h = 300 }
+Kit7.PHONE_LIFT = 4
+
+-- `popupBody`: a popup card that knows how tall its rows are asks for exactly that much body (polish pass 8: the
+-- welcome-back card was a fixed share of the screen, which dropped its art on PC and left paper under its button).
+-- `large`: the module asked for the large window (Theme7.largeCoverage); a popup ignores it.
+function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, margins: { top: number, bottom: number }?, clearTop: number?, popup: boolean?, popupBody: number?, large: boolean?): Shell
 	local p = T.component.panel
-	local w, h = T.panelSize(form, viewW, viewH)
+	local w, h = T.panelSize(form, viewW, viewH, large == true and not popup)
 	local m = margins or { top = 0, bottom = 0 }
+	local under = Kit7.shellUnder(form)
+	-- the edge and shadow are decoration, so they may sit in the bottom margin, but never off the screen
+	-- A phone may lift the window by up to PHONE_LIFT px into the top margin's slack rather than lose a grid step
+	-- of body height: at 844 x 390 the skill tree's nodes are exactly a touch target tall, with nothing to spare.
+	local lift = if form == "phone" and not popup then Kit7.PHONE_LIFT else 0
+	local maxH = viewH - (m.top - lift) - math.max(m.bottom, under)
+	if popup then
+		local c = T.popupCoverage[form] or T.popupCoverage.phone
+		w = math.min(math.max(math.floor(viewW * c.w / T.grid) * T.grid, Kit7.POPUP_MIN.w), math.floor((viewW - 32) / T.grid) * T.grid)
+		h = math.max(math.floor(viewH * c.h / T.grid) * T.grid, Kit7.POPUP_MIN.h)
+		if popupBody and popupBody > 0 then
+			-- header slab, its 4 px line, padding above and below the body (Kit7.bands), then the body itself
+			local s0 = math.max(scale or 1, 0.01)
+			local close0 = math.max(T.pick(p.close.size, form), math.ceil(T.touch.min / s0))
+			local header0 = math.max(T.pick(p.header.height, form), close0 + p.close.inset)
+			h = math.ceil((header0 + 4 + 2 * T.pick(p.padding, form) + popupBody) / T.grid) * T.grid
+		end
+	end
 	local x = math.floor((viewW - w) / 2)
 	local y: number
 	local anchor: string
-	if form == "phone" then
+	-- never off the bottom: give height back before overlapping the bottom margin
+	if h > maxH then
+		h = math.floor(maxH / T.grid) * T.grid
+	end
+	if popup then
+		anchor = "centre"
+		y = math.max(m.top, math.floor((viewH - h - under) / 2))
+	elseif form == "phone" then
 		anchor = "top"
-		y = m.top
-		-- never off the bottom: give height back before overlapping the bottom margin
-		local maxH = viewH - m.top - m.bottom
-		if h > maxH then
-			h = math.floor(maxH / T.grid) * T.grid
-		end
+		y = math.max(m.top - lift, math.min(m.top, viewH - under - h))
 	else
 		anchor = "centre"
 		y = math.max(m.top, math.floor((viewH - h) / 2))
+	end
+	if clearTop and y < clearTop then
+		y = math.ceil(clearTop)
+		local roomH = viewH - math.max(m.bottom, under) - y -- the block's edge stays on screen here too
+		if h > roomH then
+			h = math.floor(roomH / T.grid) * T.grid
+		end
 	end
 	local s = math.max(scale or 1, 0.01)
 	local close = math.max(T.pick(p.close.size, form), math.ceil(T.touch.min / s))

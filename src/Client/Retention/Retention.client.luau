@@ -10,6 +10,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Client = script.Parent.Parent
 local UI = Client:WaitForChild("UI")
+local Announce = require(UI:WaitForChild("UnlockAnnounce"))
 local Audio = require(UI:WaitForChild("Audio"))
 local ClientState = require(UI:WaitForChild("ClientState"))
 local Copy = require(UI:WaitForChild("Copy"))
@@ -83,7 +84,7 @@ end
 
 ------------------------------------------------------------------------ the Goals slot
 local goalsSlot = HudSlots.register({
-	id = "goals", icon = "trophy", label = RC.panel.slot, order = 15, variant = "buttonAlt",
+	id = "goals", icon = "goals", label = RC.panel.slot, order = 15, variant = "buttonAlt",
 	onActivated = function()
 		local s = ClientState.get()
 		local tabIndex = 1
@@ -168,9 +169,9 @@ Net.onEvent("LevelUp", function(level: any, points: any, rewards: any)
 	for _, rw in if type(rewards) == "table" then rewards else {} do
 		if type(rw) == "table" then
 			if rw.kind == "Egg" then
-				table.insert(rows, { icon = "pod", text = RC.level.pod })
+				table.insert(rows, { icon = "egg", text = RC.level.pod })
 			elseif rw.kind == "LuckBoost" then
-				table.insert(rows, { icon = "luck", text = render(RC.level.luck, { minutes = rw.minutes or m.luckMinutes }) })
+				table.insert(rows, { icon = "stat_luck", text = render(RC.level.luck, { minutes = rw.minutes or m.luckMinutes }) })
 			end
 		end
 	end
@@ -204,7 +205,7 @@ Net.onEvent("RushOffer", function(def: any, target: any, seconds: any, offerEnds
 	local task_ = render((RC.rush :: any)[def] or RC.rush.RushTame, { n = target })
 	Audio.play("flockWarning", 0.6)
 	Notify.popup({
-		id = "rush", priority = Notify.priority.normal, accent = "buttonAlt", icon = "lightning",
+		id = "rush", priority = Notify.priority.normal, accent = "buttonAlt", icon = "rush",
 		title = RC.rush.title,
 		body = render(RC.rush.offer, { task = task_, minutes = math.floor((seconds or 300) / 60), coins = coins or 0 }),
 		amount = { value = coins or 0, icon = "coin" },
@@ -236,7 +237,7 @@ local function rushTick()
 				rushSeenDone = rush.def .. tostring(rush.endsAt)
 				Audio.play("goalDone", 0.8)
 				Notify.popup({
-					id = "rushDone", priority = Notify.priority.high, accent = "gold", icon = "trophy", confetti = 30,
+					id = "rushDone", priority = Notify.priority.high, accent = "gold", icon = "medal", confetti = 30,
 					title = RC.rush.done, amount = { value = math.floor(GoalsPanel.gateCoins(s) * Ret.rush.gateFraction), icon = "coin" },
 					button = { text = RC.rush.claim, variant = "good", onClick = function()
 						local res = Net.invoke("RushQuest", "Claim")
@@ -250,7 +251,7 @@ local function rushTick()
 			end
 		else
 			Notify.side({
-				key = "rush", tone = "info", icon = "lightning", seconds = 3,
+				key = "rush", tone = "info", icon = "rush", seconds = 3,
 				text = render(RC.rush.progress, { have = math.floor(rush.progress), need = rush.target, time = Format.clock(left) }),
 			})
 		end
@@ -275,7 +276,7 @@ local function checkMilestones(state: any)
 			seen[m.id] = true
 			if not first then
 				Audio.play("toast", 0.6)
-				Notify.side({ key = "ms:" .. m.id, tone = "good", icon = "trophy", text = render(RC.milestoneReady, { text = render((RC.milestones :: any)[m.track], { n = m.need }) }) })
+				Notify.side({ key = "ms:" .. m.id, tone = "good", icon = "medal", text = render(RC.milestoneReady, { text = render((RC.milestones :: any)[m.track], { n = m.need }) }) })
 				goalsSlot.pulse(4)
 			end
 		end
@@ -441,7 +442,9 @@ local function checkAway(s: any)
 	local announced = R.announced(Config.Unlocks, "OfflineEarnings", s)
 	if firstEarnPending and announced then
 		firstEarnPending = false
-		task.delay(2.5, function()
+		-- it restates the away-earnings unlock, so it is that unlock's toast: it plays only when no card or gate beat
+		-- has announced away earnings this session (QA ui7d M2: "Your pen earns for 2h while away" after the card)
+		Announce.weak("OfflineEarnings", "side", function()
 			Audio.play("toast", 0.6)
 			Notify.side({ key = "offlineOn", tone = "good", icon = "clock", seconds = 7, text = render(RC.away.firstEarn, { hours = hours }) })
 		end)

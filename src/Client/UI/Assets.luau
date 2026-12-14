@@ -156,17 +156,24 @@ end
 -- Ui.icon draws the old glyph of the same name (index, shop, lock, star...) or a shape. Once a ui7 id is set the
 -- ui7 art wins over the old glyph of the same name. A Lune test checks this list against the manifest.
 Assets.UI7_KEYS = {
-	"alert", "branch_blaster", "branch_companion", "branch_fortune", "branch_taming", "check", "chest", "clock",
-	"close", "coin", "daily", "egg", "goals", "index", "island", "lock", "map", "node_alphahunter",
-	"node_alphapack", "node_bigsplat", "node_coinsense", "node_deeppockets", "node_fetch", "node_firmgrip",
-	"node_forgemaster", "node_frenzy", "node_glint", "node_goldentouch", "node_heavypaint", "node_longbarrel",
-	"node_longnap", "node_luckystreak", "node_mastertamer", "node_nightshift", "node_overcharge", "node_packbond",
-	"node_patience", "node_quicktrigger", "node_rapidfire", "node_scholar", "node_splash", "node_splatcrit",
-	"node_stickypaint", "node_thickpaint", "node_thrifty", "node_tracker", "node_trainer", "node_treasurenose",
-	"node_whistle", "pen", "pets", "quests", "rebirth", "settings", "shop", "shop_autotag", "shop_biggerpen",
-	"shop_doublecoins", "shop_egg", "shop_luckboost", "shop_luckylure", "shop_petslots", "shop_vip", "skillpoint",
-	"skills", "star", "stat_coins", "stat_crit", "stat_firerate", "stat_luck", "stat_paint", "stat_petpower",
-	"stat_range", "stat_speed", "stat_xp",
+	"alert", "alpha", "arrow_right", "branch_blaster", "branch_companion", "branch_fortune", "branch_taming", "check",
+	"chest", "chest_open", "clock", "close", "coin", "collect", "crown", "daily", "egg", "egg_candy_1", "egg_candy_2",
+	"egg_candy_3", "egg_candy_4", "egg_crystal_1", "egg_crystal_2", "egg_crystal_3", "egg_crystal_4", "egg_meadow_1",
+	"egg_meadow_2", "egg_meadow_3", "egg_meadow_4", "egg_storm_1", "egg_storm_2", "egg_storm_3", "egg_storm_4",
+	"flock", "fuse", "gate", "goals", "golden", "heart", "index", "info", "island", "island_candy", "island_crystal",
+	"island_hub", "island_meadow", "island_storm", "leaderboard", "level_up", "lightning", "lock", "map", "medal",
+	"music", "node_alphahunter", "node_alphapack", "node_bigsplat", "node_coinsense", "node_deeppockets", "node_fetch",
+	"node_firmgrip", "node_forgemaster", "node_frenzy", "node_glint", "node_goldentouch", "node_heavypaint",
+	"node_longbarrel", "node_longnap", "node_luckystreak", "node_mastertamer", "node_nightshift", "node_overcharge",
+	"node_packbond", "node_patience", "node_quicktrigger", "node_rapidfire", "node_scholar", "node_splash",
+	"node_splatcrit", "node_stickypaint", "node_thickpaint", "node_thrifty", "node_tracker", "node_trainer",
+	"node_treasurenose", "node_whistle", "pen", "pen_full", "pet_level", "pets", "plus", "pod_candy",
+	"pod_candy_locked", "pod_crystal", "pod_crystal_locked", "pod_meadow", "pod_prism", "pod_storm",
+	"pod_storm_locked", "quests", "rare", "rebirth", "robux", "rush", "settings", "shiny", "shop", "shop_autotag",
+	"shop_biggerpen", "shop_doublecoins", "shop_egg", "shop_luckboost", "shop_luckylure", "shop_petslots", "shop_vip",
+	"skillpoint", "skills", "skip", "sound", "sparkle", "star", "stat_coins", "stat_crit", "stat_firerate",
+	"stat_luck", "stat_paint", "stat_petpower", "stat_range", "stat_speed", "stat_xp", "streak", "tame", "unlock",
+	"upgrade", "warning", "weekly",
 }
 Assets.UI7_TILES = { ui7_teeth = "header_teeth", ui7_dots = "dot_grid", ui7_burst = "burst" } -- key -> file in assets/ui7/tiles
 

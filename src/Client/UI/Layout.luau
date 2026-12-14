@@ -16,6 +16,7 @@ export type Info = {
 	viewW: number, -- design px
 	viewH: number,
 	margin: Insets, -- design px
+	compact: boolean?, -- a phone in landscape whose short side is 450 px or less: the compact HUD (Layout.hudCompact)
 }
 
 Layout.MIN_TOUCH_PX = 56
@@ -69,8 +70,18 @@ function Layout.margins(insets: Insets?, scale: number): Insets
 	}
 end
 
+-- The owner on an iPhone 14 (14 Dec): "The UI on phone takes up way too much of the screen". Phones up to this short
+-- side get the compact HUD; bigger phones, tablets and PC keep the pass 7 layout.
+Layout.COMPACT_SHORT = 450
+
+function Layout.isCompact(form: string, w: number, h: number): boolean
+	return form == "phone" and w >= h and math.min(w, h) <= Layout.COMPACT_SHORT
+end
+
 function Layout.compute(w: number, h: number, touch: boolean, insets: Insets?): Info
 	local form, scale = Layout.scaleFor(w, h, touch)
+	local compact = Layout.isCompact(form, w, h)
+	local margin = Layout.margins(insets, scale)
 	return {
 		form = form,
 		landscape = w >= h,
@@ -78,7 +89,8 @@ function Layout.compute(w: number, h: number, touch: boolean, insets: Insets?): 
 		minTouch = Layout.minTouch(scale),
 		viewW = w / scale,
 		viewH = h / scale,
-		margin = Layout.margins(insets, scale),
+		margin = margin,
+		compact = compact,
 	}
 end
 
@@ -107,7 +119,8 @@ export type Hud = {
 	sideCols: number,
 	sideRows: number,
 	sideSize: number,
-	sideGap: number,
+	sideGap: number, -- between tiles side by side
+	sideGapV: number, -- between tiles one above the other (the upper tile's block edge is drawn into it)
 	paint: Rect,
 	toasts: Rect,
 	toastRows: number,
@@ -122,6 +135,7 @@ export type Hud = {
 	utilRows: number,
 	utilSize: number,
 	utilGap: number,
+	utilGapV: number,
 	utilDir: string, -- "row" | "column"
 	players: Rect, -- the touch Players tile (zero size without it)
 	xp: Rect,
@@ -129,6 +143,11 @@ export type Hud = {
 	board: Rect, -- where the player list may open
 	keepOuts: { Rect },
 	centre: Rect,
+	-- compact phones (Layout.hudCompact); elsewhere compact is false, more and goalTab are zero and xpScale is 1
+	compact: boolean,
+	more: Rect, -- the "more" button the utility tiles fan out of
+	goalTab: Rect, -- the objective collapsed to its icon tab
+	xpScale: number, -- UIScale on the mounted XP widget (the compact bar is drawn at half its own size)
 }
 
 -- HUD block sizes per device class (spec 3.1), design px. Phone portrait, phone landscape, tablet, desktop.
@@ -160,8 +179,8 @@ end
 
 -- The quest chip's reserved height under the goal card (12 Dec). Phones keep a one-line pill (the list opens as a
 -- popover when tapped); tablets and desktop have room for the header and the three quests below it.
-Layout.QUEST_ROW_H = 28
-Layout.QUEST_HEADER_H = 36
+Layout.QUEST_ROW_H = 40 -- ui8 A9: a row is its line (label 16, up to two lines) over a 12 px compact bar
+Layout.QUEST_HEADER_H = 30
 Layout.QUEST_PHONE_H = 40
 function Layout.questHeight(info: Info): number
 	if info.form == "phone" then
@@ -197,6 +216,64 @@ Layout.HUD7 = {
 	desktop = { coinW = 300, coinH = 60, objW = 330, objH = 56, stageW = 300, stageH = 58, chipH = 30, rail = 68, railGap = 8,
 		util = 52, utilGap = 8, toastW = 440, toastH = 52, xpW = 400, xpH = 34, tipW = 400, tipH = 52, trackerW = 250, gap = 6 },
 } :: { [string]: HudSizes7 }
+-- Spacing tokens, mirrored from Theme7.spacing (ui_spacing pins them). Gaps are between drawn bounds; these helpers
+-- turn a token into the design px between two layout rects.
+Layout.SPACING = {
+	grid = 8,
+	hudGap = { phone = 8, tablet = 12, desktop = 12 },
+	groupGap = { phone = 12, tablet = 16, desktop = 16 },
+	edge = { phone = 8, tablet = 12, desktop = 12 },
+	tileGap = 8,
+	panelGap = 12,
+	hudBleed = { top = 3, side = 3, bottom = 9 },
+	panelBleed = 5,
+}
+local BLEED = Layout.SPACING.hudBleed
+
+-- The element gap token for this form, in design px.
+function Layout.gapPx(info: Info): number
+	return (Layout.SPACING.hudGap[info.form] or 12) / info.scale
+end
+-- Design px between two rects stacked one above the other (the upper one's edge and outline, the lower one's outline).
+function Layout.vGap(info: Info): number
+	return Layout.gapPx(info) + BLEED.bottom + BLEED.top
+end
+-- Design px between two rects side by side.
+function Layout.hGap(info: Info): number
+	return Layout.gapPx(info) + 2 * BLEED.side
+end
+-- The group gap token (ui8 A1) in design px; `phoneFallback` drops a phone to the element gap where a row has no room.
+function Layout.groupPx(info: Info, phoneFallback: boolean?): number
+	if info.form == "phone" and phoneFallback then
+		return Layout.gapPx(info)
+	end
+	return (Layout.SPACING.groupGap[info.form] or 16) / info.scale
+end
+-- Design px between two groups stacked, and side by side.
+function Layout.groupVGap(info: Info, phoneFallback: boolean?): number
+	return Layout.groupPx(info, phoneFallback) + BLEED.bottom + BLEED.top
+end
+function Layout.groupHGap(info: Info, phoneFallback: boolean?): number
+	return Layout.groupPx(info, phoneFallback) + 2 * BLEED.side
+end
+-- The HUD's own margins: at least the edge token from the safe area (12 on tablet and PC, 8 on phones, ui8 A1).
+function Layout.hudMargins(info: Info): Insets
+	local m = info.margin
+	local e = (Layout.SPACING.edge[info.form] or 8) / info.scale
+	return { top = m.top, left = math.max(m.left, e), right = math.max(m.right, e), bottom = math.max(m.bottom, e) }
+end
+-- Design px between tiles of the rail, the utility row and the fan: side by side, and one above the other.
+function Layout.tileGapPx(info: Info): (number, number)
+	local t = Layout.SPACING.tileGap / info.scale
+	return t + 2 * BLEED.side, t + BLEED.bottom + BLEED.top
+end
+-- What a HUD rect draws on screen: the rect plus its outline and block edge (and, for the coin plate, the coin that
+-- overhangs its left end).
+function Layout.drawn(r: Rect, coin: boolean?): Rect
+	local left = if coin then math.max(BLEED.side, r.h * 0.375) else BLEED.side
+	return { x = r.x - left, y = r.y - BLEED.top, w = r.w + left + BLEED.side, h = r.h + BLEED.top + BLEED.bottom }
+end
+
 Layout.KEEP_STICK = { w = 220, h = 200 } -- mirrors Theme7.keepOut (Layout stays require-free; ui_hud7 pins them)
 Layout.KEEP_JUMP = { w = 180, h = 180 }
 
@@ -216,9 +293,149 @@ function Layout.centreBox(info: Info): Rect
 	return { x = info.viewW * 0.25, y = info.viewH * 0.30, w = info.viewW * 0.5, h = info.viewH * 0.5 }
 end
 
-function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean?, utility: number?, players: boolean? }?): Hud
+-- Compact phone HUD (owner, 14 Dec: "The UI on phone takes up way too much of the screen and visibility of the actual
+-- map"). Sizes are in POINTS (screen px), turned into design px by the scale, so every touch target is 44 pt on any
+-- phone. Standing pieces: the icon-only rail (2 columns) top-left under Roblox's buttons, the coin plate top centre
+-- with the objective pill under it (it folds to an icon tab after a few seconds), the stage pill top-right with the
+-- "more" button beside it, and a thin XP bar bottom centre. On a tap only: the gate detail under the stage pill and
+-- the utility fan (Daily, Goals, Rebirth, Settings, Players) under the stage pill, one at a time; toasts and tips
+-- take the objective's row. Nothing standing goes in the thumbstick zone (bottom-left 40 % of the height), the jump
+-- and fire zone (bottom 45 %, right 30 %) or the centre box (x 25 to 75 %, y 22 to 85 %; the XP bar may).
+-- The 3D coin overlaps the coin plate's left end: it is 1.25 x the plate's height, centred 0.25 of its size in from
+-- the edge, so it reaches this share of the plate's height past the plate (Hud.applyLayout draws it so).
+Layout.COIN_OVERHANG = 0.375
+
+Layout.COMPACT = {
+	touch = 44, -- tiles; their gaps are the spacing tokens (Layout.tileGapPx)
+	coinW = 132, coinH = 30,
+	objMax = 260, objFrac = 0.30, -- the objective pill: at most this wide and this share of the width (brief: 40 %)
+	stageW = 148, -- the stage pill (touch tall): room for a ten-letter name at 14 pt (ui8 HUD phone 2)
+	gateW = 230, gateH = 28, -- the gate detail under the stage pill
+	toastW = 300, toastFrac = 0.4,
+	-- the XP widget drawn at 32/44 of its size: the level badge 32 pt (ui8 HUD phone 5); its small label is hidden
+	xpW = 150, xpH = 32, xpDrawn = 32 / 44,
+	railCols = 2, fanCols = 3,
+}
+
+-- The zones the compact HUD keeps clear, design px: the thumbstick (bottom-left), the jump and fire buttons
+-- (bottom-right) and the centre of the view. Pure; the tests and Layout.hudCompact share them.
+function Layout.phoneZones(info: Info): { stick: Rect, jump: Rect, centre: Rect }
+	local W, H, s = info.viewW, info.viewH, info.scale
+	local stickW = math.max(Layout.KEEP_STICK.w / s, W * 0.35)
+	return {
+		stick = { x = 0, y = H * 0.6, w = stickW, h = H * 0.4 },
+		jump = { x = W * 0.7, y = H * 0.55, w = W * 0.3, h = H * 0.45 },
+		centre = { x = W * 0.25, y = H * 0.22, w = W * 0.5, h = H * 0.63 },
+	}
+end
+
+function Layout.hudCompact(info: Info, buttonCount: number, opts: { quest: boolean?, utility: number?, players: boolean? }?): Hud
 	local o = opts or {}
-	local W, H, m = info.viewW, info.viewH, info.margin
+	local W, H, m, s = info.viewW, info.viewH, Layout.hudMargins(info), info.scale
+	local K = Layout.COMPACT
+	local function p(pt: number): number
+		return pt / s
+	end
+	local T = p(K.touch)
+	-- spacing tokens (owner, 15 Dec): tiles 8 pt apart, separate elements 8 pt apart, measured between drawn bounds
+	local g, gv = Layout.tileGapPx(info)
+	local hg, vg, gp = Layout.hGap(info), Layout.vGap(info), Layout.gapPx(info)
+	local mainN = math.max(1, buttonCount or 6)
+	local players = o.players == true
+	local utilTotal = math.max(0, o.utility or 4) + (if players then 1 else 0)
+	local zones = Layout.phoneZones(info)
+
+	local railCols = math.min(K.railCols, mainN)
+	local railRows = math.ceil(mainN / railCols)
+	local side = { x = m.left, y = m.top, w = railCols * T + (railCols - 1) * g, h = railRows * T + (railRows - 1) * gv }
+
+	local coins = { x = (W - p(K.coinW)) / 2, y = m.top, w = p(K.coinW), h = p(K.coinH) }
+	-- the objective pill sits beside the coin plate, between the rail and the plate, and folds towards it. (Under the
+	-- plate it would cross the centre box on every compact phone once the 8 pt gaps are kept.) QA ui7c M6: it ends
+	-- short of the coin that overhangs the plate's left end.
+	-- ui8 A1: the rail, the objective and the coin plate are separate groups, 12 pt apart where the row has room
+	-- (8 where it has not: the objective keeps at least a fifth of the width)
+	local function row(fallback: boolean): (number, number)
+		local gx = Layout.groupPx(info, fallback)
+		return side.x + side.w + gx + 2 * BLEED.side, coins.x - math.max(BLEED.side, coins.h * Layout.COIN_OVERHANG) - gx - BLEED.side
+	end
+	local railR, right = row(false)
+	if right - railR < W * 0.2 then
+		railR, right = row(true)
+	end
+	local gw = math.max(T, math.min(W * K.objFrac, p(K.objMax), right - railR))
+	local goal = { x = right - gw, y = m.top, w = gw, h = T }
+	local goalTab = { x = right - T, y = goal.y, w = T, h = T }
+
+	local quest = { x = goal.x, y = goal.y + goal.h, w = goal.w, h = 0 }
+
+	local stage = { x = W - m.right - p(K.stageW), y = m.top, w = p(K.stageW), h = T }
+	local more = { x = stage.x - Layout.groupHGap(info) - T, y = m.top, w = T, h = T } -- the utility group, beside the strip
+	-- the gate detail: wider than the pill where it ends above the centre box, the pill's width or the last quarter
+	-- of the screen where it would not
+	local chipY, chipH = stage.y + stage.h + vg, p(K.gateH)
+	local chipW = math.max(stage.w, p(K.gateW))
+	if chipY + chipH > zones.centre.y then
+		chipW = math.max(stage.w, math.min(chipW, W - m.right - (zones.centre.x + zones.centre.w) - 1))
+	end
+	local gateChip = { x = W - m.right - chipW, y = chipY, w = chipW, h = chipH }
+
+	-- the fan: a grid right-aligned under the stage pill (it never shows with the gate detail)
+	local fanCols = math.max(1, math.min(K.fanCols, utilTotal))
+	local fanRows = math.max(1, math.ceil(utilTotal / fanCols))
+	local fanW = fanCols * T + (fanCols - 1) * g
+	-- under the stage pill a group gap (12 pt), or 8 where 12 would put the second row of tiles into the jump zone
+	local fanY = stage.y + stage.h + Layout.groupVGap(info)
+	if fanY + fanRows * T + (fanRows - 1) * gv > zones.jump.y then
+		fanY = stage.y + stage.h + Layout.groupVGap(info, true)
+	end
+	local utility = { x = W - m.right - fanW, y = fanY, w = fanW, h = if utilTotal > 0 then fanRows * T + (fanRows - 1) * gv else 0 }
+	local playersTile = { x = utility.x, y = utility.y, w = 0, h = 0 }
+	if players then
+		local c, r = Layout.gridCell(utilTotal, fanCols)
+		playersTile = { x = utility.x + c * (T + g), y = utility.y + r * (T + gv), w = T, h = T }
+	end
+
+	local xp = { x = (W - p(K.xpW)) / 2, y = H - m.bottom - p(K.xpH), w = p(K.xpW), h = p(K.xpH) }
+	-- ui8 HUD phone 3: the toast lane is under the top row (never under the coin plate), at most 62 % of the width and
+	-- clear of the rail and the fan on either side
+	local laneY = math.max(goal.y + goal.h, coins.y + coins.h) + Layout.groupVGap(info)
+	local ghg = Layout.groupHGap(info)
+	local half = math.min(W / 2 - (side.x + side.w + ghg), (utility.x - ghg) - W / 2)
+	local tw = math.max(T, math.min(W * 0.62, p(K.toastW), 2 * half))
+	local toasts = { x = (W - tw) / 2, y = laneY, w = tw, h = T }
+	local tip = { x = toasts.x, y = toasts.y, w = toasts.w, h = toasts.h }
+
+	local fireZone: Rect = { x = W * 0.62, y = H * 0.50, w = W * 0.38, h = H * 0.50 }
+	local freeL, freeR = side.x + side.w + 8, fireZone.x - 8
+	local paintW = math.max(100, math.min(260, freeR - freeL))
+	local paint: Rect = { x = freeL + math.max(0, (freeR - freeL - paintW) / 2), y = H * 0.58, w = paintW, h = 56 }
+	local incW = math.floor(coins.w * 0.36)
+	local incH = math.min(p(22), coins.h - p(6))
+	local income: Rect = { x = coins.x + coins.w - incW - p(4), y = coins.y + (coins.h - incH) / 2, w = incW, h = incH }
+	local boardTop = stage.y + stage.h + 8
+	local boardW = math.min(300, W - m.left - m.right)
+	local board: Rect = { x = W - m.right - boardW, y = boardTop, w = boardW, h = math.max(0, H - m.bottom - boardTop) }
+	local zero = { x = W - m.right, y = m.top, w = 0, h = 0 }
+
+	return {
+		coins = coins, pill = coins, income = income, goal = goal, objective = goal, quest = quest, flock = zero, pen = zero,
+		strip = stage, stage = stage, gateChip = gateChip,
+		side = side, rail = side, sideCols = railCols, sideRows = railRows, sideSize = T, sideGap = g, sideGapV = gv,
+		utility = utility, utilCols = fanCols, utilRows = fanRows, utilSize = T, utilGap = g, utilGapV = gv, utilDir = "grid",
+		players = playersTile, xp = xp, tip = tip, board = board,
+		paint = paint, toasts = toasts, toastRows = 1, fireZone = fireZone,
+		keepOuts = { zones.stick, zones.jump }, centre = zones.centre,
+		compact = true, more = more, goalTab = goalTab, xpScale = K.xpDrawn / s,
+	}
+end
+
+function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean?, utility: number?, players: boolean? }?): Hud
+	if info.compact then
+		return Layout.hudCompact(info, buttonCount, opts)
+	end
+	local o = opts or {}
+	local W, H, m = info.viewW, info.viewH, Layout.hudMargins(info)
 	local z = Layout.HUD7[info.form] or Layout.HUD7.phone
 	local touch = info.form ~= "desktop"
 	local mainN = math.max(1, buttonCount or 6)
@@ -226,38 +443,42 @@ function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean?, ut
 	local players = o.players == true and touch
 	local keep = Layout.keepOuts(info, touch)
 	local box = Layout.centreBox(info)
-	local rail = math.max(z.rail, math.ceil(56 / info.scale)) -- used in play: 56 screen px (brand book 5)
+	-- used in play: 56 screen px on phones; the tablet and PC rail is 64 screen px (brand book 5)
+	local rail = math.max(z.rail, math.ceil((if info.form == "phone" then 56 else 64) / info.scale))
 	local util = math.max(z.util, math.ceil(48 / info.scale))
-	local gap = z.gap
+	-- spacing tokens (owner, 15 Dec: "UI elements should not be touching"): gaps between drawn bounds
+	local tg, tgv = Layout.tileGapPx(info)
+	local hg, vg = Layout.hGap(info), Layout.vGap(info) -- inside a group (the stage plate and its gate chip)
+	local ghg, gvg = Layout.groupHGap(info), Layout.groupVGap(info) -- between groups (ui8 A1)
 
 	local coins: Rect, goal: Rect, strip: Rect, stage: Rect, gateChip: Rect, side: Rect, utility: Rect
 	local quest: Rect, xp: Rect, toasts: Rect, tip: Rect, playersTile: Rect
 	local railCols, railRows, utilCols, utilRows = 1, 1, 1, 1
 	local utilDir = "row"
 	local utilTotal = utilN + (if players then 1 else 0)
-	local utilGapUsed = z.utilGap
+	local utilGapUsed = tg
 
 	if not info.landscape then
 		-- portrait: rail column on the left, utility column on the right, plates stacked in the band between
 		railCols, railRows = 1, mainN
-		side = { x = m.left, y = m.top, w = rail, h = mainN * rail + (mainN - 1) * z.railGap }
+		side = { x = m.left, y = m.top, w = rail, h = mainN * rail + (mainN - 1) * tgv }
 		utilDir = "column"
 		utilCols, utilRows = 1, utilTotal
-		utility = { x = W - m.right - util, y = m.top, w = util, h = math.max(0, utilTotal * util + (utilTotal - 1) * z.utilGap) }
-		local bandL, bandR = side.x + side.w + 8, utility.x - 8
+		utility = { x = W - m.right - util, y = m.top, w = util, h = math.max(0, utilTotal * util + (utilTotal - 1) * tgv) }
+		local bandL, bandR = side.x + side.w + ghg, utility.x - ghg
 		local band = math.max(0, bandR - bandL)
 		local function centred(w: number, y: number, h: number): Rect
 			local ww = math.min(w, band)
 			return { x = bandL + (band - ww) / 2, y = y, w = ww, h = h }
 		end
 		coins = centred(z.coinW, m.top, z.coinH)
-		stage = centred(z.stageW, coins.y + coins.h + gap + 2, z.stageH)
-		gateChip = centred(z.stageW, stage.y + stage.h + gap, z.chipH)
-		goal = centred(z.objW, gateChip.y + gateChip.h + gap + 2, z.objH)
-		xp = centred(z.xpW, goal.y + goal.h + gap + 2, z.xpH)
+		stage = centred(z.stageW, coins.y + coins.h + gvg, z.stageH)
+		gateChip = centred(z.stageW, stage.y + stage.h + vg, z.chipH)
+		goal = centred(z.objW, gateChip.y + gateChip.h + gvg, z.objH)
+		xp = centred(z.xpW, goal.y + goal.h + gvg, z.xpH)
 		quest = { x = goal.x, y = goal.y + goal.h, w = goal.w, h = 0 }
-		toasts = centred(z.toastW, xp.y + xp.h + gap + 2, z.toastH)
-		tip = centred(z.tipW, toasts.y + toasts.h + gap, z.tipH)
+		toasts = centred(z.toastW, xp.y + xp.h + gvg, z.toastH)
+		tip = centred(z.tipW, toasts.y + toasts.h + gvg, z.tipH)
 		playersTile = { x = utility.x, y = utility.y + utility.h, w = 0, h = 0 }
 		if players then
 			playersTile = { x = utility.x, y = utility.y + utility.h - util, w = util, h = util }
@@ -265,59 +486,78 @@ function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean?, ut
 	else
 		coins = { x = (W - z.coinW) / 2, y = m.top, w = z.coinW, h = z.coinH }
 		stage = { x = W - m.right - z.stageW, y = m.top, w = z.stageW, h = z.stageH }
-		gateChip = { x = stage.x, y = stage.y + stage.h + gap, w = stage.w, h = z.chipH }
+		gateChip = { x = stage.x, y = stage.y + stage.h + vg, w = stage.w, h = z.chipH }
 		if info.form == "phone" then
 			-- phone landscape: rail 3 x 2 top-left above the thumbstick, objective under the coin plate (ending above
 			-- the centre box), utility row under the gate chip and right of the centre box, Players beside the stage plate
 			railCols = math.min(3, mainN)
 			railRows = math.ceil(mainN / railCols)
-			side = { x = m.left, y = m.top, w = railCols * rail + (railCols - 1) * z.railGap, h = railRows * rail + (railRows - 1) * z.railGap }
-			local gy = coins.y + coins.h + gap
+			side = { x = m.left, y = m.top, w = railCols * rail + (railCols - 1) * tg, h = railRows * rail + (railRows - 1) * tgv }
+			local gy = coins.y + coins.h + gvg
 			-- centred, unless a notch margin has pushed the rail into its way: then it starts right of the rail
-			local gx = math.max((W - z.objW) / 2, side.x + side.w + 8)
-			local gw = math.min(z.objW, W - m.right - gx)
+			local gx = math.max((W - z.objW) / 2, side.x + side.w + ghg)
+			-- and it ends a gap short of the Players tile (or the stage plate) beside it
+			local rightLimit = stage.x - ghg
+			if players then
+				rightLimit -= math.min(util, z.stageH) + ghg
+			end
+			local gw = math.min(z.objW, W - m.right - gx, rightLimit - gx)
 			goal = { x = gx, y = gy, w = gw, h = math.max(28, math.min(z.objH, math.floor(box.y) - gy)) }
 			quest = { x = goal.x, y = goal.y + goal.h, w = goal.w, h = 0 }
 			utilCols, utilRows = utilN, 1
-			-- the row must end right of the centre box: tighten the gap (never under 2) before it would cross it
-			local avail = W - m.right - math.ceil(box.x + box.w)
-			local ug = z.utilGap
-			if utilN > 1 and utilN * util + (utilN - 1) * ug > avail then
-				ug = math.max(2, math.floor((avail - utilN * util) / (utilN - 1)))
-			end
+			local ug = tg
 			utilGapUsed = ug
 			local uw = math.max(0, utilN * util + (utilN - 1) * ug)
-			utility = { x = W - m.right - uw, y = gateChip.y + gateChip.h + gap + 2, w = uw, h = if utilN > 0 then util else 0 }
+			-- the phone fallback (8 pt) under the gate chip: the touch movement tiles need the room above the jump button
+			utility = { x = W - m.right - uw, y = gateChip.y + gateChip.h + Layout.groupVGap(info, true), w = uw, h = if utilN > 0 then util else 0 }
 			playersTile = { x = stage.x, y = stage.y, w = 0, h = 0 }
 			if players then
 				local pt = math.min(util, z.stageH)
-				playersTile = { x = stage.x - 6 - pt, y = stage.y + (z.stageH - pt) / 2, w = pt, h = pt }
+				playersTile = { x = stage.x - ghg - pt, y = stage.y + (z.stageH - pt) / 2, w = pt, h = pt }
 			end
-			toasts = { x = goal.x + (goal.w - math.min(z.toastW, goal.w)) / 2, y = goal.y + goal.h + gap + 2, w = math.min(z.toastW, goal.w), h = z.toastH }
+			toasts = { x = goal.x + (goal.w - math.min(z.toastW, goal.w)) / 2, y = goal.y + goal.h + gvg, w = math.min(z.toastW, goal.w), h = z.toastH }
 		else
 			-- tablet and PC: objective and quest tracker top-left, rail under them, utility bottom-right (above the
-			-- jump button on touch)
-			goal = { x = m.left, y = m.top, w = z.objW, h = z.objH }
+			-- jump button on touch). ui8 A9: one column, the objective and the tracker the same width, which stops
+			-- short of the centre box
+			local colW = math.min(z.objW, box.x - m.left - BLEED.side - 1)
+			goal = { x = m.left, y = m.top, w = colW, h = z.objH }
 			local trackerH = if o.quest == true then Layout.questHeight(info) else 0
-			quest = { x = m.left, y = goal.y + goal.h + (if trackerH > 0 then 8 else 0), w = z.trackerW, h = trackerH }
+			-- three groups, each a token apart: the objective, the quest tracker, the rail (owner, 15 Dec)
+			-- ui8 A9: the tracker is as wide as the objective plate, one column with the rail
+			quest = { x = m.left, y = goal.y + goal.h + (if trackerH > 0 then gvg else 0), w = colW, h = trackerH }
+			local railTop = (if trackerH > 0 then quest.y + quest.h else goal.y + goal.h) + gvg
 			railCols = math.min(2, mainN)
 			railRows = math.ceil(mainN / railCols)
-			side = { x = m.left, y = quest.y + quest.h + 8, w = railCols * rail + (railCols - 1) * z.railGap, h = railRows * rail + (railRows - 1) * z.railGap }
-			utilCols, utilRows = utilTotal, 1
-			local uw = math.max(0, utilTotal * util + (utilTotal - 1) * z.utilGap)
-			local floor = H - m.bottom
-			if touch then
-				floor = H - Layout.KEEP_JUMP.h / info.scale - 8
+			-- on a touch screen the rail must end above the thumbstick zone: a third column before it would reach it
+			if touch and railTop + railRows * rail + (railRows - 1) * tgv > Layout.phoneZones(info).stick.y - vg then
+				railCols = math.min(3, mainN)
+				railRows = math.ceil(mainN / railCols)
 			end
-			utility = { x = W - m.right - uw, y = floor - util, w = uw, h = if utilTotal > 0 then util else 0 }
+			side = { x = m.left, y = railTop, w = railCols * rail + (railCols - 1) * tg, h = railRows * rail + (railRows - 1) * tgv }
+			utilCols, utilRows = utilTotal, 1
+			local uw = math.max(0, utilTotal * util + (utilTotal - 1) * tg)
+			if touch then
+				-- tablet (QA ui7b N2: on an iPad the row sat on Roblox's jump button and fire touched Daily): the row
+				-- hangs under the gate chip, right-aligned, far above the jump and fire zone
+				utility = { x = W - m.right - uw, y = gateChip.y + gateChip.h + gvg, w = uw, h = if utilTotal > 0 then util else 0 }
+			else
+				utility = { x = W - m.right - uw, y = H - m.bottom - util, w = uw, h = if utilTotal > 0 then util else 0 }
+			end
 			playersTile = { x = utility.x + uw, y = utility.y, w = 0, h = 0 }
 			if players then
 				playersTile = { x = utility.x + uw - util, y = utility.y, w = util, h = util }
 			end
-			toasts = { x = (W - math.min(z.toastW, W * 0.5)) / 2, y = coins.y + coins.h + gap + 2, w = math.min(z.toastW, W * 0.5), h = z.toastH }
+			toasts = { x = (W - math.min(z.toastW, W * 0.5)) / 2, y = coins.y + coins.h + gvg, w = math.min(z.toastW, W * 0.5), h = z.toastH }
 		end
 		xp = { x = (W - z.xpW) / 2, y = H - m.bottom - z.xpH, w = z.xpW, h = z.xpH }
-		tip = { x = (W - z.tipW) / 2, y = xp.y - 8 - z.tipH, w = z.tipW, h = z.tipH }
+		-- on touch the tip stays between the thumbstick and jump zones
+		local tipW = z.tipW
+		if touch and info.form == "tablet" then
+			local zs = Layout.phoneZones(info)
+			tipW = math.min(tipW, W - 2 * (zs.stick.w + 8))
+		end
+		tip = { x = (W - tipW) / 2, y = xp.y - gvg - z.tipH, w = tipW, h = z.tipH }
 	end
 	strip = { x = stage.x, y = stage.y, w = stage.w, h = gateChip.y + gateChip.h - stage.y }
 
@@ -336,7 +576,7 @@ function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean?, ut
 	local incW = math.floor(coins.w * 0.34)
 	local income: Rect = { x = coins.x + coins.w - incW - 10, y = coins.y + (coins.h - 26) / 2, w = incW, h = 26 }
 	-- leaderboard: hangs under the stage strip (phones: under the utility row)
-	local boardTop = math.max(strip.y + strip.h, if info.landscape and info.form == "phone" then utility.y + utility.h else 0) + 8
+	local boardTop = math.max(strip.y + strip.h, if info.landscape and touch then utility.y + utility.h else 0) + 8
 	local board: Rect = { x = W - m.right - math.min(300, W - m.left - m.right), y = boardTop, w = math.min(300, W - m.left - m.right), h = math.max(0, H - m.bottom - boardTop) }
 	-- retired chips: zero size on the right margin line, where a point can never sit inside another rect
 	local zero = { x = W - m.right, y = m.top, w = 0, h = 0 }
@@ -344,12 +584,58 @@ function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean?, ut
 	return {
 		coins = coins, pill = coins, income = income, goal = goal, objective = goal, quest = quest, flock = zero, pen = zero,
 		strip = strip, stage = stage, gateChip = gateChip,
-		side = side, rail = side, sideCols = railCols, sideRows = railRows, sideSize = rail, sideGap = z.railGap,
-		utility = utility, utilCols = utilCols, utilRows = utilRows, utilSize = util, utilGap = utilGapUsed, utilDir = utilDir,
+		side = side, rail = side, sideCols = railCols, sideRows = railRows, sideSize = rail, sideGap = tg, sideGapV = tgv,
+		utility = utility, utilCols = utilCols, utilRows = utilRows, utilSize = util, utilGap = utilGapUsed, utilGapV = tgv, utilDir = utilDir,
 		players = playersTile, xp = xp, tip = tip, board = board,
 		paint = paint, toasts = toasts, toastRows = 1, fireZone = fireZone,
-		keepOuts = keep, centre = box,
+		-- QA ui7b N2: tablets keep the phone's thumbstick and jump zones clear too (the stock keep-outs were too small)
+		keepOuts = if touch and info.form == "tablet" then (function(): { Rect }
+			local zs = Layout.phoneZones(info)
+			return { zs.stick, zs.jump }
+		end)() else keep,
+		centre = box,
+		compact = false, more = zero, goalTab = zero, xpScale = 1,
 	}
+end
+
+-- A HUD block's CanvasGroup bounds: the rect plus `pad` on each side (room for punches and shadows), the pad clamped
+-- at every screen edge so the bounds never leave the screen (QA ui7 B5). Returns the bounds and the inner offset.
+function Layout.blockBounds(r: Rect, pad: number, W: number, H: number): (Rect, number, number)
+	local pl = math.max(0, math.min(pad, r.x))
+	local pt = math.max(0, math.min(pad, r.y))
+	local pr = math.max(0, math.min(pad, W - (r.x + r.w)))
+	local pb = math.max(0, math.min(pad, H - (r.y + r.h)))
+	return { x = r.x - pl, y = r.y - pt, w = r.w + pl + pr, h = r.h + pt + pb }, pl, pt
+end
+
+-- Where the coin plate ends on screen (px from the top of the screen): the HUD gui sits under Roblox's top bar
+-- (insetTopPx), its rects are design px at hudScale. A panel's top stays below this plus `gapPx`.
+function Layout.coinPlateBottomPx(h: Hud, hudScale: number, insetTopPx: number, gapPx: number): number
+	return insetTopPx + (h.coins.y + h.coins.h) * hudScale + gapPx
+end
+
+-- Where an open panel's window may start (screen px from the top) so the coin plate floats clear of it by the panel
+-- gap token (owner, 15 Dec: the plate sat right on the panel's top edge): the plate's drawn bottom (its block edge
+-- and outline), the gap, then the window's own outline, which is drawn above the window.
+function Layout.panelClearPx(h: Hud, hudScale: number, insetTopPx: number, panelScale: number?): number
+	local S = Layout.SPACING
+	return insetTopPx + (h.coins.y + h.coins.h + S.hudBleed.bottom) * hudScale + S.panelGap + S.panelBleed * (panelScale or hudScale)
+end
+
+-- Phones (coordinator, 14 Dec): the panel keeps its full height and the coin plate moves INTO its header slab while it
+-- is open, right-aligned just left of the close button and sized to the slab. shell: Kit7.shell (panel design px at
+-- panelScale, the panel gui is the whole screen); coins: Layout.hud().coins (HUD design px at hudScale, the HUD gui
+-- starts insetTopPx down). Returns the plate's new top-left in HUD design px, its scale, and its screen rect.
+function Layout.plateInHeader(shell: any, panelScale: number, hudScale: number, insetTopPx: number, coins: Rect): { x: number, y: number, scale: number, screen: Rect }
+	local ps = panelScale
+	local headerTop, headerH = shell.y * ps, shell.header * ps
+	local closeLeft = (shell.x + shell.w - shell.closeInset - shell.close) * ps
+	local targetH = headerH * 0.72
+	local k = targetH / math.max(1, coins.h * hudScale)
+	local targetW = coins.w * hudScale * k
+	local sx = closeLeft - 8 * ps - targetW
+	local sy = headerTop + (headerH - targetH) / 2
+	return { x = sx / hudScale, y = (sy - insetTopPx) / hudScale, scale = k, screen = { x = sx, y = sy, w = targetW, h = targetH } }
 end
 
 -- Cell (column, row) of tile i in a grid of `cols` columns, row-first. Pure.

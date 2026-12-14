@@ -68,7 +68,8 @@ Theme7.role = {
 -- Panel header colour per feature (the header slab and the panel's HUD button share it).
 Theme7.feature = {
 	quests = "orange", goals = "teal", pets = "pink", skills = "violet", index = "blue", map = "green",
-	daily = "red", shop = "gold", settings = "grey", rebirth = "teal", eggs = "pink", offline = "teal",
+	-- settings is blue (QA ui7 round 2, N14): grey is reserved for locked and disabled, so it cannot be a header
+	daily = "red", shop = "gold", settings = "blue", rebirth = "teal", eggs = "pink", offline = "teal",
 	stage = "green", unlock = "blue",
 } :: { [string]: string }
 
@@ -140,6 +141,7 @@ Theme7.typeScale = {
 	title = { 28, 32, 36, "display", "title" }, -- panel titles
 	heading = { 22, 24, 26, "display", "title" }, -- card titles, section heads, button labels (large)
 	button = { 20, 22, 24, "display", "title" }, -- button labels
+	value = { 20, 22, 24, "hero", "upper" }, -- polish 8 A2: numbers in chips, rewards, costs and timers
 	bodyL = { 18, 19, 20, "bodyBold", "sentence" }, -- card copy, popup body
 	body = { 16, 17, 18, "body", "sentence" }, -- descriptions
 	label = { 14, 15, 16, "bodyBold", "sentence" }, -- chips, stats, tab labels (small)
@@ -153,6 +155,21 @@ Theme7.textStroke = { small = 2, medium = 3, large = 4, hero = 5 }
 ------------------------------------------------------------------------ shape
 Theme7.grid = 4 -- every size, gap and inset is a multiple of 4 design px
 Theme7.space = { xs = 4, s = 8, m = 12, l = 16, xl = 24, xxl = 32 }
+-- HUD spacing (owner, 15 Dec: "UI elements should not be touching"): an 8 pt grid. A gap is measured between what is
+-- DRAWN, not between layout rects: a HUD plate or tile draws its ink outline and its block edge outside its rect
+-- (hudBleed), which is how rects 8 px apart came to touch on screen. Layout mirrors these (it requires nothing).
+Theme7.spacing = {
+	grid = 8,
+	hudGap = { phone = 8, tablet = 12, desktop = 12 }, -- pt between two elements of one group (stage plate and gate chip)
+	-- pt between groups (objective, quest tracker, rail, stage strip, utility row, coin plate): ui8 A1. Phones use 12
+	-- where the row has room and never less than hudGap
+	groupGap = { phone = 12, tablet = 16, desktop = 16 },
+	edge = { phone = 8, tablet = 12, desktop = 12 }, -- pt from the safe area's edges (ui8 A1)
+	tileGap = 8, -- pt between the tiles of the rail and of the utility row or fan
+	panelGap = 12, -- pt between the coin plate and an open panel window
+	hudBleed = { top = 3, side = 3, bottom = 9 }, -- design px drawn outside a HUD rect: outline 3, block edge 6
+	panelBleed = 5, -- design px the panel window's outline draws outside the window
+}
 Theme7.radius = { chip = 8, button = 14, card = 16, panel = 24, pill = 999 }
 Theme7.outline = { thin = 2, normal = 3, thick = 4, panel = 5 } -- UIStroke thickness in ink
 Theme7.edge = { chip = 3, button = 6, card = 5, panel = 8, hud = 5 } -- block edge height (the "voxel side")
@@ -170,6 +187,13 @@ Theme7.coverage = {
 	phone = { w = 0.90, h = 0.82 },
 	tablet = { w = 0.80, h = 0.80 },
 	desktop = { w = 0.70, h = 0.72 },
+} :: { [string]: { w: number, h: number } }
+-- A large panel (module.large = true; the one-page Pets panel, owner 15 Dec: "UI should take up more of the
+-- screen"): about 80 x 80 percent on PC, still centred, still under the coin plate (Kit7.shell clears it).
+Theme7.largeCoverage = {
+	phone = { w = 0.90, h = 0.82 },
+	tablet = { w = 0.86, h = 0.84 },
+	desktop = { w = 0.80, h = 0.80 },
 } :: { [string]: { w: number, h: number } }
 Theme7.popupCoverage = {
 	phone = { w = 0.62, h = 0.78 },
@@ -357,8 +381,9 @@ function Theme7.labelOn(key: string): number
 end
 
 -- Panel window size in design px for a screen of w by h design px.
-function Theme7.panelSize(form: string?, w: number, h: number): (number, number)
-	local c = Theme7.coverage[form or "phone"] or Theme7.coverage.phone
+function Theme7.panelSize(form: string?, w: number, h: number, large: boolean?): (number, number)
+	local cov = if large then Theme7.largeCoverage else Theme7.coverage
+	local c = cov[form or "phone"] or cov.phone
 	local g = Theme7.grid
 	return math.floor(w * c.w / g) * g, math.floor(h * c.h / g) * g
 end

@@ -106,7 +106,7 @@ local function applyBadge(e: Entry, n: number?)
 	if v == 0 then
 		e.badge.show(false)
 	else
-		e.badge.set(if v > 1 then v else nil)
+		e.badge.set(v) -- always the count, a lone 1 included (QA ui7 round 2, N21 m2: Daily and Goals wore empty dots)
 	end
 end
 
@@ -169,7 +169,7 @@ function HudSlots.register(spec: SlotSpec): Slot
 	}
 	if spec.featureId then
 		-- locked until the server's first Unlock_ push (or the retention resolver) says otherwise (review #5)
-		e.lock = Locks.bind(face, spec.featureId, { name = spec.label, compact = true, defaultLocked = true })
+		e.lock = Locks.bind(face, spec.featureId, { name = spec.label, compact = true, defaultLocked = true, padlockPt = 24, variant = variant })
 	end
 	local handle: Slot = {
 		button = face,
@@ -239,6 +239,12 @@ function HudSlots.count(): number
 		n += 1
 	end
 	return n
+end
+
+-- The badge count a slot shows right now (0 when none): the compact phone's "more" button sums its fan's.
+function HudSlots.badgeCount(id: string): number
+	local e = entries[id]
+	return if e then e.badgeN else 0
 end
 
 -- Whether a slot can be tapped right now (registered and not behind a lock).

@@ -1,22 +1,35 @@
 {
- "note": "Our own generated art (Runway, 14 Dec 2026), 512 x 512 RGBA, palette-quantised. Asset ids are filled by the orchestrator after upload.",
+ "note": "Our own generated art (Runway, 14 Dec 2026), 512 x 512 RGBA, palette-quantised. Asset ids are filled by the orchestrator after upload. Pass 2 (14 Dec 2026): 32 more icons from sheets G, H, I; same 512 px canvas, 6% padding, palette-quantised. Pass 3 (14 Dec 2026): 26 more from sheets J, K (a distinct egg per island and stage tier, a pod per hub pod, an icon per island); same canvas and quantising. Locked pods (14 Dec 2026): pod_candy/crystal/storm at 22% saturation (PIL, no Runway), for the shelf's locked cards.",
  "style": "chunky voxel-pixel 3D toy, soft bevels, matte clay plastic, top-left light, dark outline, three-quarter view; sheet A (HUD) is the style reference for every later sheet",
  "runway": {
   "model": "nano-banana-3",
-  "generations": 6,
+  "generations": 11,
   "sheets": {
    "A": "HUD and system, 4x4, 2K",
    "B": "stats and branches, 4x4, 2K",
    "C": "skill nodes 1, 4x4, 2K",
    "D": "skill nodes 2, 4x4, 2K",
    "E": "shop art, 3x3, 2K",
-   "F": "replacements (quick trigger, rapid fire) plus skill point and alert, 2x2, 1K"
+   "F": "replacements (quick trigger, rapid fire) plus skill point and alert, 2x2, 1K",
+   "G": "pass 2: quests, toasts and HUD (tame, flock, alpha, rare, pet_level, rush, weekly, leaderboard, pen_full, gate, upgrade, info, warning, level_up, medal, chest_open), 4x4, 2K, transparent, style reference = 16 pass-1 icons",
+   "H": "pass 2: system (crown, fuse, unlock, streak, arrow_right, plus, lightning, music, skip, robux, heart, collect), 4x4, 2K, transparent",
+   "I": "pass 2 replacements: flock, shiny, golden, sparkle, sound (sheet H versions too pale or small at 48 px), 3x2, 2K, transparent",
+   "J": "pass 3: stage eggs, 4x4, 2K, transparent, rows = Meadow, Candy, Crystal, Storm; columns = tier 1 plain, 2 banded, 3 gem-studded, 4 crowned in a golden nest; style reference = 8 pass-1 icons",
+   "K": "pass 3: hub pods (meadow, candy, crystal, storm, prism, each on its own paint splat) and island icons (hub, meadow, candy, crystal, storm), 4x3, 2K, transparent"
   }
  },
  "icons": {
   "alert": {
    "file": "alert.png",
    "assetId": "rbxassetid://128681769289315"
+  },
+  "alpha": {
+   "file": "alpha.png",
+   "assetId": "rbxassetid://127973136820194"
+  },
+  "arrow_right": {
+   "file": "arrow_right.png",
+   "assetId": "rbxassetid://70827461046314"
   },
   "branch_blaster": {
    "file": "branch_blaster.png",
@@ -42,6 +55,10 @@
    "file": "chest.png",
    "assetId": "rbxassetid://130450436129719"
   },
+  "chest_open": {
+   "file": "chest_open.png",
+   "assetId": "rbxassetid://127394983106321"
+  },
   "clock": {
    "file": "clock.png",
    "assetId": "rbxassetid://120887373316128"
@@ -54,6 +71,14 @@
    "file": "coin.png",
    "assetId": "rbxassetid://108105326741946"
   },
+  "collect": {
+   "file": "collect.png",
+   "assetId": "rbxassetid://112943356472482"
+  },
+  "crown": {
+   "file": "crown.png",
+   "assetId": "rbxassetid://120334585278063"
+  },
   "daily": {
    "file": "daily.png",
    "assetId": "rbxassetid://72152133854362"
@@ -62,17 +87,53 @@
    "file": "egg.png",
    "assetId": "rbxassetid://78579244017244"
   },
+  "flock": {
+   "file": "flock.png",
+   "assetId": "rbxassetid://134531150973213"
+  },
+  "fuse": {
+   "file": "fuse.png",
+   "assetId": "rbxassetid://80847639060056"
+  },
+  "gate": {
+   "file": "gate.png",
+   "assetId": "rbxassetid://89763003233035"
+  },
   "goals": {
    "file": "goals.png",
    "assetId": "rbxassetid://71639853214660"
+  },
+  "golden": {
+   "file": "golden.png",
+   "assetId": "rbxassetid://115018201196949"
+  },
+  "heart": {
+   "file": "heart.png",
+   "assetId": "rbxassetid://76217331567353"
   },
   "index": {
    "file": "index.png",
    "assetId": "rbxassetid://80684615543254"
   },
+  "info": {
+   "file": "info.png",
+   "assetId": "rbxassetid://88355030260431"
+  },
   "island": {
    "file": "island.png",
    "assetId": "rbxassetid://72688727230637"
+  },
+  "leaderboard": {
+   "file": "leaderboard.png",
+   "assetId": "rbxassetid://110361961822280"
+  },
+  "level_up": {
+   "file": "level_up.png",
+   "assetId": "rbxassetid://90585101539948"
+  },
+  "lightning": {
+   "file": "lightning.png",
+   "assetId": "rbxassetid://73675260233899"
   },
   "lock": {
    "file": "lock.png",
@@ -81,6 +142,14 @@
   "map": {
    "file": "map.png",
    "assetId": "rbxassetid://131318882959774"
+  },
+  "medal": {
+   "file": "medal.png",
+   "assetId": "rbxassetid://100803233169856"
+  },
+  "music": {
+   "file": "music.png",
+   "assetId": "rbxassetid://124242579993802"
   },
   "node_alphahunter": {
    "file": "node_alphahunter.png",
@@ -214,21 +283,49 @@
    "file": "pen.png",
    "assetId": "rbxassetid://103160916528358"
   },
+  "pen_full": {
+   "file": "pen_full.png",
+   "assetId": "rbxassetid://115837664943701"
+  },
+  "pet_level": {
+   "file": "pet_level.png",
+   "assetId": "rbxassetid://70775956913787"
+  },
   "pets": {
    "file": "pets.png",
    "assetId": "rbxassetid://104723980500298"
+  },
+  "plus": {
+   "file": "plus.png",
+   "assetId": "rbxassetid://93047598896320"
   },
   "quests": {
    "file": "quests.png",
    "assetId": "rbxassetid://126805465567339"
   },
+  "rare": {
+   "file": "rare.png",
+   "assetId": "rbxassetid://74537270409828"
+  },
   "rebirth": {
    "file": "rebirth.png",
    "assetId": "rbxassetid://85030110022333"
   },
+  "robux": {
+   "file": "robux.png",
+   "assetId": "rbxassetid://93157098229342"
+  },
+  "rush": {
+   "file": "rush.png",
+   "assetId": "rbxassetid://121311795269891"
+  },
   "settings": {
    "file": "settings.png",
    "assetId": "rbxassetid://125622799039604"
+  },
+  "shiny": {
+   "file": "shiny.png",
+   "assetId": "rbxassetid://103743494772807"
   },
   "shop": {
    "file": "shop.png",
@@ -274,6 +371,18 @@
    "file": "skills.png",
    "assetId": "rbxassetid://114915904199282"
   },
+  "skip": {
+   "file": "skip.png",
+   "assetId": "rbxassetid://140152404095400"
+  },
+  "sound": {
+   "file": "sound.png",
+   "assetId": "rbxassetid://83922940104166"
+  },
+  "sparkle": {
+   "file": "sparkle.png",
+   "assetId": "rbxassetid://113329031010149"
+  },
   "star": {
    "file": "star.png",
    "assetId": "rbxassetid://117937882996904"
@@ -313,6 +422,146 @@
   "stat_xp": {
    "file": "stat_xp.png",
    "assetId": "rbxassetid://75710027421905"
+  },
+  "streak": {
+   "file": "streak.png",
+   "assetId": "rbxassetid://134803743913481"
+  },
+  "tame": {
+   "file": "tame.png",
+   "assetId": "rbxassetid://91215723408554"
+  },
+  "unlock": {
+   "file": "unlock.png",
+   "assetId": "rbxassetid://79868312664787"
+  },
+  "upgrade": {
+   "file": "upgrade.png",
+   "assetId": "rbxassetid://137292987774320"
+  },
+  "warning": {
+   "file": "warning.png",
+   "assetId": "rbxassetid://127858907692334"
+  },
+  "weekly": {
+   "file": "weekly.png",
+   "assetId": "rbxassetid://120769238750076"
+  },
+  "egg_candy_1": {
+   "file": "egg_candy_1.png",
+   "assetId": "rbxassetid://139974534162205"
+  },
+  "egg_candy_2": {
+   "file": "egg_candy_2.png",
+   "assetId": "rbxassetid://85866834905678"
+  },
+  "egg_candy_3": {
+   "file": "egg_candy_3.png",
+   "assetId": "rbxassetid://101274291429465"
+  },
+  "egg_candy_4": {
+   "file": "egg_candy_4.png",
+   "assetId": "rbxassetid://120813319070639"
+  },
+  "egg_crystal_1": {
+   "file": "egg_crystal_1.png",
+   "assetId": "rbxassetid://86160002077151"
+  },
+  "egg_crystal_2": {
+   "file": "egg_crystal_2.png",
+   "assetId": "rbxassetid://81664905208199"
+  },
+  "egg_crystal_3": {
+   "file": "egg_crystal_3.png",
+   "assetId": "rbxassetid://89527630227285"
+  },
+  "egg_crystal_4": {
+   "file": "egg_crystal_4.png",
+   "assetId": "rbxassetid://124269014717786"
+  },
+  "egg_meadow_1": {
+   "file": "egg_meadow_1.png",
+   "assetId": "rbxassetid://134988999047602"
+  },
+  "egg_meadow_2": {
+   "file": "egg_meadow_2.png",
+   "assetId": "rbxassetid://117761461970866"
+  },
+  "egg_meadow_3": {
+   "file": "egg_meadow_3.png",
+   "assetId": "rbxassetid://108464945332276"
+  },
+  "egg_meadow_4": {
+   "file": "egg_meadow_4.png",
+   "assetId": "rbxassetid://132300634287689"
+  },
+  "egg_storm_1": {
+   "file": "egg_storm_1.png",
+   "assetId": "rbxassetid://91874750703752"
+  },
+  "egg_storm_2": {
+   "file": "egg_storm_2.png",
+   "assetId": "rbxassetid://87894492766132"
+  },
+  "egg_storm_3": {
+   "file": "egg_storm_3.png",
+   "assetId": "rbxassetid://130362347276919"
+  },
+  "egg_storm_4": {
+   "file": "egg_storm_4.png",
+   "assetId": "rbxassetid://89772008099893"
+  },
+  "island_candy": {
+   "file": "island_candy.png",
+   "assetId": "rbxassetid://73490188401715"
+  },
+  "island_crystal": {
+   "file": "island_crystal.png",
+   "assetId": "rbxassetid://87706831297407"
+  },
+  "island_hub": {
+   "file": "island_hub.png",
+   "assetId": "rbxassetid://77442178865622"
+  },
+  "island_meadow": {
+   "file": "island_meadow.png",
+   "assetId": "rbxassetid://110824147924861"
+  },
+  "island_storm": {
+   "file": "island_storm.png",
+   "assetId": "rbxassetid://132356715763172"
+  },
+  "pod_candy": {
+   "file": "pod_candy.png",
+   "assetId": "rbxassetid://79931828132846"
+  },
+  "pod_crystal": {
+   "file": "pod_crystal.png",
+   "assetId": "rbxassetid://133374165190378"
+  },
+  "pod_meadow": {
+   "file": "pod_meadow.png",
+   "assetId": "rbxassetid://104328805044051"
+  },
+  "pod_prism": {
+   "file": "pod_prism.png",
+   "assetId": "rbxassetid://127974130985092"
+  },
+  "pod_storm": {
+   "file": "pod_storm.png",
+   "assetId": "rbxassetid://93463936824739"
+  },
+  "pod_candy_locked": {
+   "file": "pod_candy_locked.png",
+   "assetId": "rbxassetid://88169291635405"
+  },
+  "pod_crystal_locked": {
+   "file": "pod_crystal_locked.png",
+   "assetId": "rbxassetid://134955471660161"
+  },
+  "pod_storm_locked": {
+   "file": "pod_storm_locked.png",
+   "assetId": "rbxassetid://82973357325174"
   }
  },
  "hud": {
@@ -434,5 +683,131 @@
    "file": "../../store/ui7_VIP.png",
    "assetId": "rbxassetid://90456960991474"
   }
+ },
+ "quest": {
+  "Tame": "tame",
+  "Chest": "chest",
+  "EquipPet": "pets",
+  "EarnCoins": "stat_coins",
+  "VisitStage": "island",
+  "PetLevel": "pet_level",
+  "Alpha": "alpha",
+  "NewSpecies": "index",
+  "JoinFlock": "flock",
+  "TameRare": "rare",
+  "TameEpic": "rare",
+  "RushRare": "rare",
+  "QuestClaim": "quests",
+  "StageUnlock": "gate",
+  "Fuse": "fuse",
+  "DailyClaim": "daily"
+ },
+ "questTab": {
+  "today": "quests",
+  "rush": "rush",
+  "weekly": "weekly"
+ },
+ "toast": {
+  "good": "check",
+  "bad": "close",
+  "info": "info",
+  "warn": "warning",
+  "levelUp": "level_up",
+  "penFull": "pen_full",
+  "unlock": "unlock",
+  "collect": "collect",
+  "milestone": "medal",
+  "rush": "rush",
+  "locked": "lock"
+ },
+ "milestone": {
+  "tames": "tame",
+  "species": "index",
+  "shinies": "shiny",
+  "stars": "star",
+  "sets": "island",
+  "weekly": "weekly",
+  "rush": "rush"
+ },
+ "trait": {
+  "Paint": "stat_paint",
+  "Coins": "stat_coins",
+  "Luck": "stat_luck",
+  "Speed": "stat_speed",
+  "Reach": "stat_range"
+ },
+ "goal": {
+  "FirstTame": "tame",
+  "Tame3": "tame",
+  "CrossBridge": "island",
+  "EquipPet": "pets",
+  "BuyUpgrade": "upgrade",
+  "PenSpace": "pen",
+  "TamesFor": "tame",
+  "UpgradeFor": "upgrade",
+  "IndexFor": "index",
+  "RebirthFor": "rebirth",
+  "AllStages": "map",
+  "SaveFor": "stat_coins",
+  "UnlockReady": "unlock",
+  "Rebirth": "rebirth",
+  "Claim": "goals",
+  "SpendPoints": "skillpoint",
+  "Onboarding": "star",
+  "Explore": "map"
+ },
+ "setting": {
+  "lowEffects": "lightning",
+  "reducedMotion": "clock",
+  "music": "music",
+  "sfx": "sound",
+  "skipCinematics": "skip"
+ },
+ "feature": {
+  "Fusion": "fuse",
+  "MakeShiny": "shiny",
+  "MakeGold": "golden",
+  "default": "unlock"
+ },
+ "look": {
+  "Star": "star",
+  "Shiny": "shiny",
+  "Gold": "golden"
+ },
+ "egg": {
+  "MeadowPod": "pod_meadow",
+  "CandyPod": "pod_candy",
+  "CrystalPod": "pod_crystal",
+  "StormPod": "pod_storm",
+  "PrismPod": "pod_prism",
+  "WindmillPod": "egg_meadow_1",
+  "OrchardPod": "egg_meadow_2",
+  "BluffPod": "egg_meadow_3",
+  "CrownPod": "egg_meadow_4",
+  "GumdropPod": "egg_candy_1",
+  "JellyPod": "egg_candy_2",
+  "FizzPod": "egg_candy_3",
+  "SugarloafPod": "egg_candy_4",
+  "FrostPod": "egg_crystal_1",
+  "GlassPod": "egg_crystal_2",
+  "QuarryPod": "egg_crystal_3",
+  "CrownShardPod": "egg_crystal_4",
+  "SquallPod": "egg_storm_1",
+  "AnvilPod": "egg_storm_2",
+  "NimbusPod": "egg_storm_3",
+  "ThunderPod": "egg_storm_4"
+ },
+ "island": {
+  "Home": "island_hub",
+  "Hub": "island_hub",
+  "Meadow": "island_meadow",
+  "Candy": "island_candy",
+  "Crystal": "island_crystal",
+  "Storm": "island_storm"
+ },
+ "eggLocked": {
+  "CandyPod": "pod_candy_locked",
+  "CrystalPod": "pod_crystal_locked",
+  "StormPod": "pod_storm_locked"
  }
 }

@@ -29,6 +29,10 @@ PetsCopy.ui7 = {
 	slotLevel = "Lv {n}",
 	eggsBody = "Hatch new pets from pods.",
 	eggsOpen = "Open pods",
+	-- the one-page panel (14 Dec 2026)
+	getMore = "Get more pets",
+	slotHint = "Pick a pet, then tap Equip",
+	slotLocked = "Reach {stage} to open this slot",
 }
 
 PetsCopy.team = {
@@ -67,6 +71,11 @@ PetsCopy.detail = {
 	levelUp = "+{n} Lv",
 	powerUp = "+{n}",
 	stats = "Boosts",
+	-- Equip with no free slot (EquipGate): said on the button tap, never a green button that fails
+	noSlotsYet = "Your first pet slot opens at {stage}",
+	noSlotsNone = "No pet slots yet",
+	slotsFull = "All {n} pet slots are in use. Unequip a pet first",
+	slotsFullOne = "Your pet slot is in use. Unequip your pet first",
 }
 
 PetsCopy.sort = {
@@ -103,6 +112,16 @@ PetsCopy.fuse = {
 	Shiny = "Make Shiny",
 	Gold = "Make Gold",
 	StarBody = "Star {star}: power x{mult}, +5 level cap, boosts every stat",
+	-- the ladder's one line (40 characters at most, polish 8 A5)
+	StarShort = "Star {star}: power x{mult}, +5 levels",
+	ShinyShort = "Power x{mult}, earns x{income}",
+	GoldShort = "Power x{mult}, earns x{income}",
+	StarStep = "Stars {star}/{max}",
+	ShinyStep = "Shiny",
+	GoldStep = "Gold",
+	fuseFor = "Fuse {coins}",
+	allDone = "Fully upgraded",
+	allDoneLine = "Every star and finish is done",
 	ShinyBody = "Shiny: power x{mult}, earns x{income} in the pen",
 	GoldBody = "Gold: power x{mult}, earns x{income} in the pen",
 	needCopies = "{have}/{need} copies",
@@ -135,7 +154,7 @@ PetsCopy.codes = {
 	NotEnoughXp = "Tame more creatures to earn pet XP",
 	NotEnoughCoins = "Not enough coins",
 	NotEnoughCopies = "Not enough copies",
-	NoSlot = "All pet slots are full",
+	NoSlot = "No free pet slot. Unequip a pet first", -- the server's code; with 0 slots EquipGate speaks before it
 	RateLimited = "Slow down a little",
 	Busy = "Try again in a moment",
 }

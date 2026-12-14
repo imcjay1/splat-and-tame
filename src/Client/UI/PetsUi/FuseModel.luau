@@ -139,4 +139,68 @@ function FuseModel.speciesNeed(cards: { any }, state: any, deps: any, creatureId
 	return have, if p then p.need else nil
 end
 
+-- LayoutOrder of the Fuse tab's rows (QA ui7 M5: the main button above the fold). Tablet and PC: the chosen pet,
+-- its actions, then the picker. Phone: the first action, the chosen pet, the other actions, then the picker.
+function FuseModel.rowOrder(form: string?): { head: number, firstAction: number, restActions: number, pickTitle: number, picker: number }
+	if form == nil or form == "phone" then
+		return { firstAction = 1, head = 2, restActions = 2, pickTitle = 20, picker = 21 }
+	end
+	return { head = 1, firstAction = 2, restActions = 1, pickTitle = 20, picker = 21 }
+end
+
+-- The fuse ladder (UI polish 8, section 3): Add star, then Make Shiny, then Make Gold, as three steps in the detail
+-- card. Each step's state: "done" (nothing left on that step: 5 stars, already Shiny or Gold), "open" (possible
+-- now), "later" (needs an earlier step first: Shiny before Gold, or more stars) or "locked" (the feature's gate is
+-- still closed; isLocked(featureId) is Locks). Pure.
+export type Step = { action: string, featureId: string, state: string }
+function FuseModel.ladder(actions: { Action }, isLocked: (string) -> boolean): { Step }
+	local out: { Step } = {}
+	for _, a in actions do
+		local state: string
+		if isLocked(a.featureId) then
+			state = "locked"
+		elseif a.possible then
+			state = "open"
+		elseif a.reason == "MaxStars" or a.reason == "AlreadyShiny" or (a.reason == "AlreadyGold") then
+			state = "done"
+		else
+			state = "later"
+		end
+		table.insert(out, { action = a.action, featureId = a.featureId, state = state })
+	end
+	return out
+end
+
+-- Which step the card shows: the player's pick unless that step is done (a later or locked pick shows what it needs),
+-- else the first step that is ready to fuse, else the first open step, else the first locked one (it names its gate),
+-- else nil (every step done).
+function FuseModel.pickStep(steps: { Step }, actions: { Action }, preferred: string?): string?
+	local byAction: { [string]: Action } = {}
+	for _, a in actions do
+		byAction[a.action] = a
+	end
+	for _, st in steps do
+		if st.action == preferred and st.state ~= "done" then
+			return st.action
+		end
+	end
+	for _, st in steps do
+		local a = byAction[st.action]
+		if st.state == "open" and a and a.ready then
+			return st.action
+		end
+	end
+	for _, st in steps do
+		if st.state == "open" then
+			return st.action
+		end
+	end
+	for _, st in steps do
+		if st.state == "locked" then
+			return st.action
+		end
+	end
+	return nil
+end
+
 return FuseModel

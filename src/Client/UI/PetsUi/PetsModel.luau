@@ -372,6 +372,11 @@ end
 -- beside the tabs) and the body is the grid well, with the Team well above it on tablet and PC (phones show
 -- equipped pets first in the grid instead). Without it the grid sits over the detail card. Rects are design px
 -- inside the body, which is w by h.
+PetsModel.TEAM_COMPACT_H = 52 -- the phone Team strip: small slots and the count, no boost line
+PetsModel.TEAM_COMPACT_MIN_BODY = 160
+PetsModel.TEAM_MIN_BODY = 300 -- the Team well shows (tablet and PC) when the body is at least this tall
+PetsModel.GRID_SCROLL_PAD = 16 -- see panelLayout: scroller padding 8 + 12, less the 4 it is widened by
+
 function PetsModel.panelLayout(w: number, h: number, form: string?, gapIn: number?, hasSide: boolean?): PanelLayout
 	local gap = gapIn or 8
 	local phone = form == nil or form == "phone"
@@ -386,15 +391,25 @@ function PetsModel.panelLayout(w: number, h: number, form: string?, gapIn: numbe
 	else
 		detail = { x = 0, y = 0, w = 0, h = 0 } -- in the side column
 		local top = 0
-		if not phone and h >= 420 then
-			local th = math.floor(math.clamp(h * 0.26, 104, 150))
+		-- QA ui7 M2: the Team well never showed on a 720p PC, where the body is about 340 px tall (the bar was 420)
+		if not phone and h >= PetsModel.TEAM_MIN_BODY then
+			local th = math.floor(math.clamp(h * 0.26, 92, 150))
 			team = { x = 0, y = 0, w = w, h = th }
 			top = th + gap
+		end
+		-- QA ui7 round 3, m9: phones had no Team well at all. A compact strip (TEAM_COMPACT_H) when the body can
+		-- spare it and still show a full row of pets.
+		if phone and h >= PetsModel.TEAM_COMPACT_MIN_BODY then
+			team = { x = 0, y = 0, w = w, h = PetsModel.TEAM_COMPACT_H }
+			top = PetsModel.TEAM_COMPACT_H + gap
 		end
 		grid = { x = 0, y = top, w = w, h = h - top }
 	end
 	local cellGap = if phone then 10 else 12
-	local inner = grid.w - wellPad * 2 - 10 -- 10: the scroll bar and the corner chips that hang off a block
+	-- What the scrolling grid really has for cells: the well's padding, then the scroller's own padding (8 left and
+	-- 12 right, for the corner chips and the scroll bar) less the 4 px it is widened by. QA ui7 M2: this was
+	-- under-counted by 6 px, so the last column wrapped and about a third of the well stood empty.
+	local inner = grid.w - wellPad * 2 - PetsModel.GRID_SCROLL_PAD
 	local minCell = if phone then 78 else 100
 	local cols = math.clamp(math.floor((inner + cellGap) / (minCell + cellGap)), 3, 7)
 	local cellW = math.floor((inner - (cols - 1) * cellGap) / cols)

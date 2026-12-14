@@ -41,9 +41,21 @@ local Net = Deps.Net
 local Config = Deps.Config
 
 type Rect = Layout.Rect
-type Block = { group: any, inner: any, pad: number, base: UDim2, order: number }
+-- off: retired or folded away, never shown; movedAt: when Hud last moved it (the settle check leaves it alone then)
+type Block = { group: any, inner: any, pad: number, base: UDim2, order: number, off: boolean?, movedAt: number? }
 
 local els: any = {}
+-- the coin plate while it rides in a phone panel header (Hud.setPlateSpot)
+local plateSpot: { x: number, y: number, scale: number }? = nil
+local plateHome: Instance? = nil
+local plateGui: ScreenGui? = nil
+local plateRoot: Frame? = nil
+local plateScale: UIScale? = nil
+
+local function plateTarget(spot: { x: number, y: number, scale: number }): UDim2
+	local inner = els.coinsBlock.inner.Position
+	return UDim2.fromOffset(spot.x - inner.X.Offset * spot.scale, spot.y - inner.Y.Offset * spot.scale)
+end
 local blocks: { Block } = {}
 local layoutInfo: Layout.Info
 local hudRects: Layout.Hud
@@ -87,9 +99,10 @@ local buttonDefs = {
 	{ id = "settings", label = Copy.buttons.settings, icon = "settings" },
 	{ id = "rebirth", label = Copy.buttons.rebirth, variant = "disabled", icon = "rebirth", featureId = "Rebirth" }, -- quiet until affordable
 }
--- The Players tile (touch only, and not when a keyboard is present: Tab opens the list there).
+-- The Players tile on touch devices (keyboards also have Tab). QA ui7b m6: every touch device gets it (Studio's phone emulator also reports a keyboard, which hid it); on a compact
+-- phone it lives in the "more" fan.
 local function wantsPlayersTile(): boolean
-	return UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+	return UserInputService.TouchEnabled
 end
 local buttonHandlers: { [string]: () -> () } = {}
 local badgeOn: { [string]: number } = {} -- side button id -> badge count (0 = no badge)
@@ -112,10 +125,16 @@ local function newBlock(name: string, root: Instance, pad: number, order: number
 	return blk
 end
 
+-- The pad (room for punches and shadows inside the CanvasGroup) is clamped at each screen edge, so no block's bounds
+-- ever run past the screen (QA ui7 B5: the utility row and the stage strip measured 17 and 13 pt off screen).
+local viewW7, viewH7 = 1e9, 1e9
 local function setBlock(blk: Block, r: Rect)
-	blk.base = UDim2.fromOffset(r.x - blk.pad, r.y - blk.pad)
+	local b, pl, pt = Layout.blockBounds(r, blk.pad, viewW7, viewH7)
+	blk.movedAt = os.clock()
+	blk.base = UDim2.fromOffset(b.x, b.y)
 	blk.group.Position = blk.base
-	blk.group.Size = UDim2.fromOffset(r.w + blk.pad * 2, r.h + blk.pad * 2)
+	blk.group.Size = UDim2.fromOffset(b.w, b.h)
+	blk.inner.Position = UDim2.fromOffset(pl, pt)
 	blk.inner.Size = UDim2.fromOffset(r.w, r.h)
 end
 
@@ -167,6 +186,216 @@ local function faceOf(holder: any): any
 	return holder:FindFirstChild("Face")
 end
 
+------------------------------------------------------------------------ compact phone
+-- Owner, 14 Dec: "The UI on phone takes up way too much of the screen and visibility of the actual map." On a compact
+-- phone (Layout.hudCompact) the objective folds to its icon tab a few seconds after it changes (a tap opens it again),
+-- and the utility tiles fan out of one "more" button. Both only do anything while hudRects.compact is set.
+local GOAL_OPEN_SECONDS = 6
+local FAN_SECONDS = 5
+local goalCollapsed = false
+local goalExpandUntil = 0
+local goalFoldAt = 0
+local fanOpen = false
+local fanCloseAt = 0
+local fanToggledAt = 0
+local FAN_DEBOUNCE = 0.3 -- one tap, one toggle, whichever input path reports it first
+local moreBadgeN = 0
+local centreBusy = false -- a centre moment or a panel is up (applyCoinsOnly)
+local plateHidden = false
+local setGoalText: (string) -> () = function(_: string) end
+local lastGoalMain = ""
+
+local function compactNow(): boolean
+	return hudRects ~= nil and hudRects.compact == true
+end
+
+-- The goal holder's place inside the goal block: the whole pill, or the icon tab.
+local function goalShape(collapsed: boolean): (number, number, number, number)
+	local r = hudRects.goal
+	if collapsed and hudRects.compact then
+		local tab = hudRects.goalTab
+		return tab.x - r.x, tab.y - r.y, tab.w, tab.h
+	end
+	return 0, 0, r.w, r.h
+end
+
+-- ui8 HUD phone 4: the compact phone's "+" (more) and the folded objective tab carry no caption. The first time each
+-- shows in a session a small ink caption chip names it under the button for a few seconds. The chips live on a plain
+-- layer over the HUD (a block's CanvasGroup would clip them).
+local CAPTION_SECONDS = 5
+local captionShown: { [string]: boolean } = {}
+local function showCaption(key: string, r: Rect, text: string)
+	local layer = els.captionLayer
+	if captionShown[key] or not layer or not layoutInfo then
+		return
+	end
+	captionShown[key] = true
+	local s = layoutInfo.scale
+	local size = math.ceil(13 / s)
+	local w = math.ceil(#text * size * 0.62) + 20
+	local h = math.ceil(size * 1.9)
+	local holder, face = Ui.surface({ Name = "Caption_" .. key, radius = Theme7.radius.chip, elevation = 1, fill = "plate", stroke = Theme7.outline.thin, ZIndex = 8 }, layer)
+	holder.AnchorPoint = Vector2.new(0.5, 0)
+	holder.Size = UDim2.fromOffset(w, h)
+	holder.Position = UDim2.fromOffset(r.x + r.w / 2, r.y + r.h + Layout.SPACING.hudBleed.bottom + math.ceil(6 / s))
+	local label = Ui.text({ Name = "Label", text = text, font = "bodyBold", size = size, outline = false, Size = UDim2.fromScale(1, 1), ZIndex = 9 }, face)
+	label.Active = false
+	Motion.popIn(holder)
+	task.delay(CAPTION_SECONDS, function()
+		if holder.Parent then
+			Motion.fade(holder, 1, Motion.dur.base)
+			task.delay(Motion.dur.base + 0.05, function()
+				holder:Destroy()
+			end)
+		end
+	end)
+end
+
+local function applyGoalFold(collapsed: boolean, instant: boolean?)
+	if not hudRects or not els.goalHolder then
+		return
+	end
+	goalCollapsed = collapsed and hudRects.compact == true
+	goalFoldAt = os.clock()
+	local x, y, w, h = goalShape(goalCollapsed)
+	local holder = els.goalHolder
+	local pos, size = UDim2.fromOffset(x + w / 2, y + h / 2), UDim2.fromOffset(w, h)
+	if goalCollapsed then
+		els.goalContent.Visible = false
+	end
+	if instant then
+		holder.Position, holder.Size = pos, size
+		els.goalContent.Visible = not goalCollapsed
+		return
+	end
+	Motion.tween(holder, Motion.dur.medium, "standard", { Position = pos, Size = size }):onDone(function()
+		if not goalCollapsed then
+			els.goalContent.Visible = true
+		end
+	end)
+	if goalCollapsed and not hudHidden and not centreBusy then
+		showCaption("goal", hudRects.goalTab, Copy.ui7Hud.goalCaption)
+	end
+end
+
+-- Open the objective pill for `seconds` (a new objective, a tap, a pulse). Elsewhere it never folds.
+local function expandGoal(seconds: number?)
+	goalExpandUntil = os.clock() + (seconds or GOAL_OPEN_SECONDS)
+	if goalCollapsed then
+		applyGoalFold(false)
+	end
+end
+
+local function setFan(open: boolean)
+	local blk = els.utilBlock
+	if not blk or not els.moreBlock then
+		return
+	end
+	if not compactNow() then
+		open = false
+	end
+	if fanOpen == open then
+		return
+	end
+	fanOpen = open
+	fanToggledAt = os.clock()
+	fanCloseAt = os.clock() + FAN_SECONDS
+	blk.movedAt = os.clock()
+	local g = blk.group
+	if els.moreIcon then
+		Motion.tween(els.moreIcon, Motion.dur.fast, "standard", { Rotation = if open then 45 else 0 }) -- the plus turns into a cross
+	end
+	if els.moreButton then
+		Ui.setVariant(els.moreButton, if open then "red" else "plate", Motion.dur.fast) -- close is red (brand book)
+	end
+	Motion.cancelAll(g)
+	if open then
+		StageStrip.hideDetail() -- one drop-down under the stage pill at a time
+		blk.off = false
+		if hudHidden or centreBusy then
+			return
+		end
+		g.Visible = true
+		g.GroupTransparency = 1
+		g.Position = UDim2.new(blk.base.X.Scale, blk.base.X.Offset, blk.base.Y.Scale, blk.base.Y.Offset - 8)
+		Motion.tween(g, Motion.dur.base, "decel", { GroupTransparency = 0, Position = blk.base })
+	else
+		blk.off = true
+		g.Position = blk.base
+		Motion.tween(g, Motion.dur.fast, "exit", { GroupTransparency = 1 }):onDone(function()
+			if not fanOpen then
+				g.Visible = false
+			end
+		end)
+	end
+end
+
+-- The XP widget (StatTree/XpBar) sits in a host frame Hud owns. On a compact phone the host carries a UIScale so the
+-- widget is drawn at half its size (a 22 pt badge, a 10 pt bar) and is no tap target there (it would be under 44 pt;
+-- Skills is on the rail). The widget's own MotionScale stays free for its pops.
+local function applyXpScale()
+	local host = els.xpHost
+	if not host or not hudRects then
+		return
+	end
+	local k = hudRects.xpScale
+	local sc = host:FindFirstChild("CompactScale")
+	if k ~= 1 then
+		if not sc then
+			sc = Ui.make("UIScale", { Name = "CompactScale", Scale = k }, host)
+		end
+		(sc :: UIScale).Scale = k
+		host.Size = UDim2.fromOffset(hudRects.xp.w / k, hudRects.xp.h / k)
+	else
+		if sc then
+			sc:Destroy()
+		end
+		host.Size = UDim2.fromScale(1, 1)
+	end
+	local widget = host:FindFirstChild("XpBar")
+	if widget then
+		pcall(function()
+			(widget :: any).Interactable = k == 1
+		end)
+		-- ui8 HUD phone 5: the "203 / 788 XP" line would draw under the 12 pt floor at this size: hidden (the level
+		-- badge carries the number)
+		local label = widget:FindFirstChild("Xp", true)
+		if label and label:IsA("TextLabel") then
+			label.Visible = k == 1
+		end
+	end
+end
+
+-- ui8 HUD PC 5 (A9): the coin plate's width follows its content: the coin, the count, 8 px, then the +n/s chip, with
+-- 12 px padding and a minimum of 220 (the layout rect is the maximum). The 0-coin spawn plate is no longer a wide empty
+-- slab. Compact phones keep their fixed small plate. The count is measured at its cap size by a hidden twin label.
+local function hugPlate()
+	local r, info = hudRects, layoutInfo
+	if not r or not info or not els.pill then
+		return
+	end
+	local fullW, h = r.pill.w, r.pill.h
+	local w = fullW
+	local incW = r.income.w
+	local incomeOn = els.incomeHolder.Visible
+	local coinSize = math.floor(h * 1.25)
+	local amountX = math.floor(coinSize * 0.75)
+	if not r.compact then
+		local m = els.amountMeasure
+		m.TextSize = els.amount:GetAttribute("FitMax") or els.amount.TextSize
+		m.Text = els.amount.Text
+		local textW = m.TextBounds.X / math.max(info.scale, 0.01)
+		if textW > 0 then
+			w = amountX + textW + (if incomeOn then 8 + incW + 10 else 12)
+			w = math.clamp(w, math.min(220, fullW), fullW)
+		end
+	end
+	centre(els.pill, (fullW - w) / 2, 0, w, h)
+	local incX = (fullW + w) / 2 - incW - (if r.compact then (r.coins.x + r.coins.w - r.income.x - incW) else 10)
+	centre(els.incomeHolder, incX, r.income.y - r.coins.y, incW, r.income.h)
+	els.amount.Size = UDim2.new(0, math.max(40, w - amountX - (if incomeOn then incW + 16 else 12)), 1, 0)
+end
+
 ------------------------------------------------------------------------ build
 local function buildCoins(root: Instance)
 	local blk = newBlock("Coins", root, 28, 1)
@@ -195,6 +424,29 @@ local function buildCoins(root: Instance)
 	}, face)
 	amount.TextXAlignment = Enum.TextXAlignment.Left
 	els.amount = amount
+	-- the count's twin at its cap size, invisible, so the plate can hug the number (hugPlate)
+	local measure = Ui.make("TextLabel", {
+		Name = "AmountMeasure", BackgroundTransparency = 1, TextTransparency = 1, FontFace = amount.FontFace, TextSize = amount.TextSize,
+		Text = "", Size = UDim2.fromOffset(2000, 10), Position = UDim2.fromOffset(-4000, 0), Active = false,
+	}, face)
+	els.amountMeasure = measure
+	amount:GetPropertyChangedSignal("Text"):Connect(function()
+		hugPlate()
+	end)
+	-- QA ui7c m1: the count-up's closing punch (Motion.countTo, up to 1.26 x) grew the number over the +n/s chip for
+	-- half a second. The punch scales from the label's left edge, so it is capped where the text would leave its
+	-- own box (which ends short of the chip): TextBounds and AbsoluteSize scale together, so their ratio holds.
+	local amountScale = Motion.scaleOf(amount)
+	amountScale:GetPropertyChangedSignal("Scale"):Connect(function()
+		local lw, tw = amount.AbsoluteSize.X, amount.TextBounds.X
+		if lw <= 0 or tw <= 0 then
+			return
+		end
+		local cap = math.max(1, lw / tw)
+		if amountScale.Scale > cap then
+			amountScale.Scale = cap
+		end
+	end)
 
 	local iHolder, iFace = Ui.surface({ Name = "Income", radius = Theme7.radius.chip, elevation = 1, fill = "green", stroke = Theme7.outline.thin }, blk.inner)
 	els.incomeHolder = iHolder
@@ -210,6 +462,9 @@ local function buildGoal(root: Instance)
 	local holder, face = Ui.plate({ Name = "Card" }, blk.inner)
 	els.goalHolder, els.goalFace = holder, face
 	els.goalAccent = Ui.frame({ Name = "Accent", Visible = false, Size = UDim2.fromOffset(0, 0), BackgroundTransparency = 1 }, face)
+	-- the line, the bar and the reward tail: hidden together while the compact pill is folded to its tab
+	local content = Ui.make("Frame", { Name = "Content", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 4, Active = false }, face)
+	els.goalContent = content
 	local tHolder, tFace = Ui.surface({ Name = "IconTile", Size = UDim2.fromOffset(40, 40), radius = Theme7.radius.chip, elevation = 1, fill = "gold", stroke = Theme7.outline.thin, ZIndex = 4 }, face)
 	tHolder.AnchorPoint = Vector2.new(0, 0.5)
 	tHolder.Position = UDim2.new(0, 10, 0.5, 0)
@@ -218,10 +473,14 @@ local function buildGoal(root: Instance)
 	els.goalText = Ui.text({
 		Name = "GoalText", text = "", type = "heading", wrapped = true, align = Enum.TextXAlignment.Left, ZIndex = 5,
 		Size = UDim2.new(1, -66, 1, -6), Position = UDim2.fromOffset(58, 3),
-	}, face)
-	els.goalText.TextTruncate = Enum.TextTruncate.AtEnd
+	}, content)
+	-- QA ui7b N6: never trailing dots; setGoalText shrinks the text (and drops the next-unlock line) until it fits
+	els.goalText.TextTruncate = Enum.TextTruncate.None
+	els.goalText:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+		setGoalText(lastGoalMain)
+	end)
 	els.goalText.RichText = true -- the next-unlock line (pass 4) is a smaller second line in the same label
-	local bar = Ui.progress(face, { height = 10, variant = "good", stripes = true, ratio = 0, stroke = Theme.stroke.thin })
+	local bar = Ui.progress(content, { height = 10, variant = "good", stripes = true, ratio = 0, stroke = Theme.stroke.thin })
 	bar.frame.AnchorPoint = Vector2.new(0, 1)
 	bar.frame.Position = UDim2.new(0, 58, 1, -9)
 	bar.frame.Size = UDim2.new(1, -90, 0, 10)
@@ -231,13 +490,21 @@ local function buildGoal(root: Instance)
 	els.goalReward = Ui.text({
 		Name = "GoalReward", text = "", font = "heavy", size = 12, fit = true, minSize = 9, colour = Theme.grad.gold.top, outline = false,
 		align = Enum.TextXAlignment.Right, Size = UDim2.new(0.5, -44, 0, 14), Position = UDim2.new(0.5, 34, 1, -23), ZIndex = 5, Active = false,
-	}, face)
+	}, content)
 	els.goalReward.Visible = false
 	-- pass 4: tapping the goal card asks the retention layer to point the guide at the goal
 	local tap = Ui.make("TextButton", { Name = "Tap", Text = "", BackgroundTransparency = 1, AutoButtonColor = false, Size = UDim2.fromScale(1, 1), ZIndex = 9 }, face)
 	tap.Activated:Connect(function()
 		Motion.squash(face, 0.08)
 		Audio.play("uiClick", 0.5)
+		if compactNow() then
+			-- compact phones: a tap on the folded tab only opens it again
+			local was = goalCollapsed
+			expandGoal()
+			if was then
+				return
+			end
+		end
 		for _, fn in goalTapHandlers do
 			task.spawn(fn, goal)
 		end
@@ -303,6 +570,11 @@ local function buildStrip(root: Instance)
 				h()
 			end
 		end,
+		onDetail = function(on: boolean)
+			if on then
+				setFan(false)
+			end
+		end,
 	})
 end
 
@@ -335,13 +607,25 @@ local relayoutSlots: () -> () = function() end
 local function fitTile(face: any, size: number, captioned: boolean)
 	local icon = face:FindFirstChild("Icon")
 	if icon and icon:IsA("GuiObject") then
-		local k = if captioned then 0.6 else Theme7.component.hudButton.iconScale
+		-- ui8 HUD PC 4: a captioned rail tile keeps its icon in the upper 72 % (sized 66 % so it never meets the
+		-- caption); icon-only tiles use the book's utility scale
+		local k = if captioned then 0.66 else Theme7.component.hudButton.iconScale
 		icon.Size = UDim2.fromOffset(math.floor(size * k), math.floor(size * k))
-		icon.Position = UDim2.fromScale(0.5, if captioned then 0.4 else 0.48)
+		icon.Position = UDim2.fromScale(0.5, if captioned then 0.37 else 0.48)
 	end
 	local label = face:FindFirstChild("Label")
 	if label and label:IsA("GuiObject") then
 		label.Visible = captioned
+		if captioned and label:IsA("TextLabel") then
+			-- the caption in `label` (16 on PC), inside the face's lower 28 %, never below the readable floor
+			label.AnchorPoint = Vector2.new(0.5, 0.5)
+			label.Position = UDim2.fromScale(0.5, 0.86)
+			label.Size = UDim2.new(1, -6, 0.28, 0)
+			local info = layoutInfo
+			local cap = Theme7.type("label", form(), if info then info.scale else 1)
+			label:SetAttribute("FitMin", math.ceil(12 / (if info then info.scale else 1)))
+			Ui.setFitMax(label, math.min(cap, math.floor(size * 0.26)))
+		end
 	end
 end
 
@@ -352,13 +636,16 @@ local function buildSide(root: Instance)
 	els.buttons = {}
 	local defs = table.clone(buttonDefs)
 	if wantsPlayersTile() then
-		table.insert(defs, { id = "players", label = Copy.ui7Hud.players, icon = "crown" })
+		table.insert(defs, { id = "players", label = Copy.ui7Hud.players, icon = "leaderboard" })
 	end
 	for _, def in defs do
 		local slot = HudSlots.register({
 			id = def.id, featureId = def.featureId, icon = def.icon, label = def.label, variant = def.variant,
 			order = (HudModel.slotOrder :: any)[def.id],
 			onActivated = function()
+				if fanOpen then
+					setFan(false) -- a tile in the fan was used: fold it away
+				end
 				local h = buttonHandlers[def.id]
 				if h then
 					h()
@@ -369,6 +656,35 @@ local function buildSide(root: Instance)
 		els.buttons[def.id] = { button = face, holder = face.Parent, badge = nil, slot = slot }
 	end
 	HudSlots.attach(blk.inner)
+	-- compact phones: the "more" button the utility tiles fan out of (off elsewhere)
+	local mblk = newBlock("More", root, 20, 4)
+	els.moreBlock = mblk
+	mblk.off = true
+	mblk.group.Visible = false
+	local more = Ui.button({
+		Name = "More", label = "", variant = "plate", icon = "plus", layout = "stack", width = 56, height = 56, minSize = 44,
+		radius = Theme7.component.hudButton.radius, elevation = 2, onClick = function()
+			if os.clock() - fanToggledAt < FAN_DEBOUNCE then
+				return -- this tap already closed the fan (the screen-wide release below), or a doubled event
+			end
+			setFan(not fanOpen)
+		end,
+	}, mblk.inner)
+	-- QA ui7c M5: on the phone the fan's X did not close it (4 taps on More.Face; the fan waited for its timer). The fan
+	-- is a pop-over, so ANY touch or click released anywhere closes it once it has been open a moment: on the X, on
+	-- the world, on a tile (whose own action still runs). The X's Activated then finds the fan just closed and stands
+	-- down, so the tap never reopens it.
+	UserInputService.InputEnded:Connect(function(input: InputObject)
+		local t = input.UserInputType
+		if fanOpen and (t == Enum.UserInputType.Touch or t == Enum.UserInputType.MouseButton1) and os.clock() - fanToggledAt >= FAN_DEBOUNCE then
+			setFan(false)
+		end
+	end)
+	els.moreButton = more
+	els.moreHolder = more.Parent
+	els.moreHolder.AnchorPoint = Vector2.new(0.5, 0.5)
+	els.moreIcon = more:FindFirstChild("Icon")
+	els.moreBadge = Ui.badge(more)
 	-- a feature registering its own slot later (Skills, retention panels) re-flows the side block
 	HudSlots.onChanged(function()
 		relayoutSlots()
@@ -378,10 +694,14 @@ end
 ------------------------------------------------------------------------ layout
 function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	layoutInfo, hudRects = info, rects
+	viewW7, viewH7 = info.viewW, info.viewH
 	local z = Layout.hudSizes(info)
 
 	-- coins: the pill at the block origin, the sub-pill hanging below it
 	setBlock(els.coinsBlock, rects.coins)
+	if plateSpot then
+		els.coinsBlock.group.Position = plateTarget(plateSpot) -- a resize while the plate sits in a panel header
+	end
 	centre(els.pill, 0, 0, rects.pill.w, rects.pill.h)
 	-- the coin overlaps the plate's left end, a little bigger than the plate is tall (mock ui7_mock_hud_*)
 	local coinSize = math.floor(rects.pill.h * 1.25)
@@ -389,20 +709,51 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	els.coinIcon.Position = UDim2.new(0, math.floor(coinSize * 0.2), 0.5, 0)
 	if els.coinGlow then
 		els.coinGlow.Size = UDim2.fromOffset(coinSize * 1.7, coinSize * 1.7)
+		-- compact phones: the soft glow reached 24 pt left of the plate, over the objective beside it (QA ui7c M6)
+		els.coinGlow.Visible = not rects.compact
 	end
 	els.amount.Position = UDim2.new(0, math.floor(coinSize * 0.75), 0.5, 0)
-	els.amount.Size = UDim2.new(0, math.max(40, rects.income.x - rects.coins.x - math.floor(coinSize * 0.75) - 6), 1, -6)
-	setLabelCap(els.amount, Theme7.type("hero", info.form, info.scale))
+	els.amount.Size = UDim2.new(0, math.max(40, rects.income.x - rects.coins.x - math.floor(coinSize * 0.75) - 6), 1, 0)
+	-- QA ui7 B3: the hero face needs its full line height; cap the size to the plate and let fitLine shrink a long
+	-- count ("18.5K", "2.8B" from Format.coins) to the width, never truncate it
+	els.amount.TextTruncate = Enum.TextTruncate.None
+	setLabelCap(els.amount, math.min(Theme7.type("hero", info.form, info.scale), rects.pill.h - 6))
 	centre(els.incomeHolder, rects.income.x - rects.coins.x, rects.income.y - rects.coins.y, rects.income.w, rects.income.h)
-	setLabelCap(els.income, if info.form == "phone" then (if info.landscape then 14 else 15) else 16)
+	setLabelCap(els.income, if rects.compact then math.max(10, math.floor(rects.income.h * 0.7)) elseif info.form == "phone" then (if info.landscape then 14 else 15) else 16)
+	hugPlate()
 
 	-- goal card
 	setBlock(els.goalBlock, rects.goal)
 	centre(els.goalHolder, 0, 0, rects.goal.w, rects.goal.h)
-	els.goalText.TextSize = if info.form == "phone" then 16 else 20
-	els.goalTileHolder.Size = UDim2.fromOffset(math.floor(rects.goal.h * 0.72), math.floor(rects.goal.h * 0.72))
-	els.goalText.Position = UDim2.fromOffset(math.floor(rects.goal.h * 0.72) + 18, 3)
-	els.goalText.Size = UDim2.new(1, -math.floor(rects.goal.h * 0.72) - 26, 1, -6)
+	local gh = rects.goal.h
+	local tile = math.floor(gh * 0.72)
+	els.goalTileHolder.Size = UDim2.fromOffset(tile, tile)
+	if rects.compact then
+		-- one line: the tile centred in the left square (it stays put when the pill folds to its tab), the line, a
+		-- thin bar under it
+		els.goalTileHolder.AnchorPoint = Vector2.new(0.5, 0.5)
+		els.goalTileHolder.Position = UDim2.new(0, math.floor(gh / 2), 0.5, 0)
+		els.goalText.TextWrapped = false
+		els.goalText.Position = UDim2.fromOffset(gh + 2, 2)
+		els.goalText.Size = UDim2.new(1, -(gh + 10), 1, -12)
+		local bh = math.max(3, math.floor(4 / info.scale))
+		els.goalBar.frame.Position = UDim2.new(0, gh + 2, 1, -5)
+		els.goalBar.frame.Size = UDim2.new(1, -(gh + 12), 0, bh)
+		els.goalReward.Visible = false
+	else
+		els.goalTileHolder.AnchorPoint = Vector2.new(0, 0.5)
+		els.goalTileHolder.Position = UDim2.new(0, 10, 0.5, 0)
+		els.goalText.TextWrapped = true
+		els.goalText.Position = UDim2.fromOffset(tile + 18, 3)
+		els.goalText.Size = UDim2.new(1, -tile - 26, 1, -6)
+		els.goalBar.frame.Position = UDim2.new(0, 58, 1, -9)
+		els.goalBar.frame.Size = UDim2.new(1, -90, 0, 10)
+	end
+	-- the line's starting size; setGoalText shrinks it to fit (QA ui7b N6)
+	els.goalBaseSize = if rects.compact then math.floor(15 / info.scale) elseif info.form == "phone" then 16 else 20
+	els.goalText.TextSize = els.goalBaseSize
+	applyGoalFold(goalCollapsed, true)
+	setGoalText(lastGoalMain)
 
 	-- quest chip (12 Dec): under the goal card; a zero-height rect (Layout.hud called without opts.quest) hides it
 	if els.questBlock and rects.quest then
@@ -412,6 +763,9 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 
 	-- chips
 	setBlock(els.flockBlock, rects.flock)
+	-- pass 7: the flock and pen chips are retired (QA ui7 M2: a "Pen 2/18" fragment poked into the top bar)
+	els.flockBlock.off, els.penBlock.off = true, true
+	els.flockBlock.group.Visible, els.penBlock.group.Visible = false, false
 	centre(els.flockHolder, 0, 0, rects.flock.w, rects.flock.h)
 	setLabelCap(els.flockText, if info.form == "phone" then 15 else 16)
 	setBlock(els.penBlock, rects.pen)
@@ -419,10 +773,28 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	setLabelCap(els.penText, if info.form == "phone" then 15 else 16)
 
 	-- stage strip
-	setBlock(els.stripBlock, rects.strip)
-	StageStrip.applyLayout(info, rects.strip, rects.stage.h)
+	if rects.compact then
+		-- the block spans the pill and the gate detail under it, so its CanvasGroup never clips the detail
+		local st, gc = rects.stage, rects.gateChip
+		local x0, y0 = math.min(st.x, gc.x), st.y
+		local span = { x = x0, y = y0, w = math.max(st.x + st.w, gc.x + gc.w) - x0, h = gc.y + gc.h - y0 }
+		setBlock(els.stripBlock, span)
+		StageStrip.applyLayout(info, span, st.h, {
+			card = { x = st.x - x0, y = 0, w = st.w, h = st.h },
+			chip = { x = gc.x - x0, y = gc.y - y0, w = gc.w, h = gc.h },
+			compact = true,
+		})
+	else
+		-- the plate and the gate chip at Layout's rects, the spacing token apart (owner, 15 Dec)
+		local sr, st, gc = rects.strip, rects.stage, rects.gateChip
+		setBlock(els.stripBlock, sr)
+		StageStrip.applyLayout(info, sr, st.h, {
+			card = { x = st.x - sr.x, y = st.y - sr.y, w = st.w, h = st.h },
+			chip = { x = gc.x - sr.x, y = gc.y - sr.y, w = gc.w, h = gc.h },
+		})
+	end
 	-- Belt and braces for QA round 3 issue 2: measure the real card and pull it back inside the gui's safe area.
-	local stripGui = els.stripBlock.group:FindFirstAncestorOfClass("ScreenGui")
+	local stripGui = if rects.compact then nil else els.stripBlock.group:FindFirstAncestorOfClass("ScreenGui")
 	if stripGui then
 		local card = StageStrip.holder()
 		local pos, size = card.AbsolutePosition, card.AbsoluteSize
@@ -443,17 +815,45 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 		setBlock(els.buffBlock, buffRect)
 	end
 	els.buffBlock.group.Visible = buffRect ~= nil
+	els.buffBlock.off = buffRect == nil
 	BuffChip.applyLayout(buffRect)
 
 	-- the stat tree's XP bar (StatTree/XpBar mounted into this block): clear of the thumbstick and the fire zone
 	if els.xpBlock then
 		setBlock(els.xpBlock, rects.xp) -- pass 7: bottom centre (portrait: under the objective), tested clear of every keep-out
+		applyXpScale()
 	end
 
 	-- pass 7: the main rail (grid, captions) and the utility row (icon-only; a column in portrait). The touch Players
 	-- tile sits at rects.players: the end of the utility row, or beside the stage plate on phone landscape.
 	setBlock(els.sideBlock, rects.side)
 	setBlock(els.utilBlock, rects.utility)
+	-- compact phones: the "more" button stands, the utility tiles fan out of it on a tap
+	local mblk, ublk = els.moreBlock, els.utilBlock
+	if rects.compact then
+		setBlock(mblk, rects.more)
+		centre(els.moreHolder, 0, 0, rects.more.w, rects.more.h)
+		fitTile(els.moreButton, rects.more.w, false)
+		if mblk.off then
+			mblk.off = false
+			mblk.group.Visible = not hudHidden and not centreBusy
+			mblk.group.GroupTransparency = if mblk.group.Visible then 0 else 1
+		end
+		if not fanOpen then
+			ublk.off = true
+			ublk.group.Visible = false
+		end
+	else
+		fanOpen = false
+		mblk.off = true
+		mblk.group.Visible = false
+		if ublk.off then
+			ublk.off = false
+			ublk.group.Visible = not hudHidden and not centreBusy
+			ublk.group.GroupTransparency = if ublk.group.Visible then 0 else 1
+			ublk.group.Position = ublk.base
+		end
+	end
 	local mainI, utilI = 0, 0
 	local ux, uy = rects.utility.x, rects.utility.y
 	for _, sl in HudSlots.list() do
@@ -462,8 +862,8 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 			mainI += 1
 			holder.Parent = els.sideBlock.inner
 			local col, row = Layout.gridCell(mainI, rects.sideCols)
-			centre(holder, col * (rects.sideSize + rects.sideGap), row * (rects.sideSize + rects.sideGap), rects.sideSize, rects.sideSize)
-			fitTile(sl.button, rects.sideSize, true)
+			centre(holder, col * (rects.sideSize + rects.sideGap), row * (rects.sideSize + rects.sideGapV), rects.sideSize, rects.sideSize)
+			fitTile(sl.button, rects.sideSize, not rects.compact) -- compact phones: icon-only tiles
 		elseif sl.id == "players" and rects.players.w > 0 and (rects.players.x < ux or rects.players.y < uy or rects.players.x >= ux + rects.utility.w) then
 			-- phone landscape: beside the stage plate, outside the utility block
 			holder.Parent = els.utilBlock.inner
@@ -472,8 +872,12 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 		else
 			utilI += 1
 			holder.Parent = els.utilBlock.inner
-			local step = rects.utilSize + rects.utilGap
-			local dx, dy = if rects.utilDir == "column" then 0 else (utilI - 1) * step, if rects.utilDir == "column" then (utilI - 1) * step else 0
+			local step, stepV = rects.utilSize + rects.utilGap, rects.utilSize + rects.utilGapV
+			local dx, dy = if rects.utilDir == "column" then 0 else (utilI - 1) * step, if rects.utilDir == "column" then (utilI - 1) * stepV else 0
+			if rects.utilDir == "grid" then
+				local col, row = Layout.gridCell(utilI, rects.utilCols)
+				dx, dy = col * step, row * stepV
+			end
 			centre(holder, dx, dy, rects.utilSize, rects.utilSize)
 			fitTile(sl.button, rects.utilSize, false)
 		end
@@ -647,21 +1051,30 @@ local entrancePlayed = false
 ------------------------------------------------------------------------ hide and show
 -- Fades every HUD block out (cinematics) or back in staggered 40 ms: coins, goal, chips, side buttons. The paint
 -- meter simply stays hidden while the HUD is hidden. Side buttons also slide 24 px to the left.
--- Pass 7 (brand book 8): while a centre moment plays, only the coin plate stays (its coins may fly to it).
-local centreBusy = false
-function Hud.setCentreBusy(on: boolean)
+-- Pass 7 (brand book 8 and 11): while a centre moment plays or a panel is open, only the coin plate stays. Reasons
+-- stack ("present", "panel"); the HUD comes back when none is left. Every block is put back at its base position:
+-- a slide or entrance cut short here used to leave the rail 20 px off the left edge (QA ui7 B5).
+local coinsOnly: { [string]: boolean } = {}
+local function applyCoinsOnly()
+	local on = next(coinsOnly) ~= nil
 	if centreBusy == on or not els.coinsBlock then
 		centreBusy = on
 		return
 	end
 	centreBusy = on
+	if on then
+		setFan(false)
+	end
 	if hudHidden then
-		return -- a cinematic or panel already has everything down; setHidden(false) restores what is allowed
+		return -- a cinematic already has everything down; setHidden(false) restores what is allowed
 	end
 	for _, blk in blocks do
-		if blk ~= els.meterBlock and blk ~= els.coinsBlock then
+		if blk ~= els.meterBlock and blk ~= els.coinsBlock and not blk.off then
 			local g = blk.group
+			blk.movedAt = os.clock()
 			Motion.cancelAll(g)
+			Motion.scaleOf(g).Scale = 1
+			g.Position = blk.base
 			if on then
 				Motion.tween(g, Motion.dur.fast, "exit", { GroupTransparency = 1 }):onDone(function()
 					if centreBusy then
@@ -676,18 +1089,109 @@ function Hud.setCentreBusy(on: boolean)
 	end
 end
 
+-- Phones (coordinator, 14 Dec): while a panel is open the coin plate moves into the panel's header slab, left of the
+-- close button (Layout.plateInHeader gives the spot), so the panel keeps its full height. The plate's block is
+-- lifted into its own gui above the panels (DisplayOrder 21, same insets and scale as the HUD) for the trip and
+-- tweened there and back. nil sends it home.
+
+local function ensurePlateGui(): Frame
+	if not plateGui then
+		local g = Ui.make("ScreenGui", {
+			Name = "SplatCoinsTop", ResetOnSpawn = false, IgnoreGuiInset = false, ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets,
+			DisplayOrder = 21, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, -- above the panels (20), under the popups (22)
+		}, Players.LocalPlayer:WaitForChild("PlayerGui"))
+		plateGui = g
+		plateRoot = Ui.make("Frame", { Name = "Root", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Active = false }, g)
+		plateScale = Ui.make("UIScale", { Scale = 1 }, plateRoot)
+	end
+	local s = if layoutInfo then layoutInfo.scale else 1
+	;(plateScale :: UIScale).Scale = s
+	;(plateRoot :: Frame).Size = UDim2.fromScale(1 / s, 1 / s)
+	return plateRoot :: Frame
+end
+
+function Hud.setPlateSpot(spot: { x: number, y: number, scale: number }?)
+	local blk = els.coinsBlock
+	if not blk then
+		return
+	end
+	local g = blk.group
+	local sc = Motion.scaleOf(g)
+	blk.movedAt = os.clock()
+	if spot then
+		if not plateHome then
+			plateHome = g.Parent
+			g.Parent = ensurePlateGui()
+		end
+		plateSpot = spot
+		Motion.cancelAll(g)
+		Motion.cancelAll(sc)
+		Motion.tween(g, Motion.dur.base, "decel", { Position = plateTarget(spot) })
+		Motion.tween(sc, Motion.dur.base, "decel", { Scale = spot.scale })
+	elseif plateHome then
+		plateSpot = nil
+		local home = plateHome
+		Motion.cancelAll(g)
+		Motion.cancelAll(sc)
+		Motion.tween(sc, Motion.dur.base, "decel", { Scale = 1 })
+		Motion.tween(g, Motion.dur.base, "decel", { Position = blk.base }):onDone(function()
+			if plateSpot == nil and plateHome == home then
+				plateHome = nil
+				g.Parent = home
+			end
+		end)
+	end
+end
+
+function Hud.setCoinsOnly(reason: string, on: boolean)
+	coinsOnly[reason] = if on then true else nil
+	applyCoinsOnly()
+end
+
+-- QA ui7b N16: a panel with its own coin plate in the header (Shop, Eggs) hides the HUD's, so coins never show twice;
+-- so does a phone panel whose header carries another plate (Skills shows skill points, QA N10). Safe to call every
+-- tick: only a change does anything.
+function Hud.setPlateHidden(on: boolean)
+	local blk = els.coinsBlock
+	if not blk or plateHidden == on then
+		return
+	end
+	plateHidden = on
+	blk.off = on -- the hide, show and entrance passes leave it alone meanwhile
+	blk.movedAt = os.clock()
+	local g = blk.group
+	if on then
+		Motion.tween(g, Motion.dur.fast, "exit", { GroupTransparency = 1 }):onDone(function()
+			if plateHidden then
+				g.Visible = false
+			end
+		end)
+	elseif not hudHidden then
+		g.Visible = true
+		Motion.tween(g, Motion.dur.base, "standard", { GroupTransparency = 0 })
+	end
+end
+
+function Hud.setCentreBusy(on: boolean)
+	Hud.setCoinsOnly("present", on)
+end
+
 function Hud.setHidden(hidden: boolean, instant: boolean?)
 	if not els.coinsBlock then
 		return
 	end
 	local was = hudHidden
+	if hidden then
+		setFan(false)
+	end
 	hudHidden = hidden
 	if was == hidden and not instant then
 		return
 	end
 	for _, blk in blocks do
-		if blk ~= els.meterBlock then
+		if blk ~= els.meterBlock and not blk.off then
 			local g = blk.group
+			blk.movedAt = os.clock()
 			local isSide = blk == els.sideBlock
 			local away = UDim2.new(blk.base.X.Scale, blk.base.X.Offset - 24, blk.base.Y.Scale, blk.base.Y.Offset)
 			Motion.cancelAll(g)
@@ -718,9 +1222,9 @@ function Hud.setHidden(hidden: boolean, instant: boolean?)
 			else
 				g.Visible = true
 				local delay = (blk.order - 1) * 0.04
+				g.Position = blk.base -- whatever motion was cut short, start from the block's own place
 				if instant then
 					g.GroupTransparency = 0
-					g.Position = blk.base
 				else
 					if isSide then
 						g.Position = away
@@ -748,8 +1252,9 @@ function Hud.playEntrance()
 	local E = Curves.hudEntrance
 	local reduced = Motion.isReduced()
 	for _, blk in blocks do
-		if blk ~= els.meterBlock and blk.group.Visible then
+		if blk ~= els.meterBlock and blk.group.Visible and not blk.off then
 			local g = blk.group
+			blk.movedAt = os.clock() + 1
 			local delay = (blk.order - 1) * E.step
 			g.GroupTransparency = 1
 			Motion.tween(g, E.fade, "standard", { GroupTransparency = 0 }, delay)
@@ -778,6 +1283,7 @@ function Hud.onGoalTap(fn: (Goals.Goal) -> ())
 end
 
 function Hud.pulseGoal()
+	expandGoal()
 	local holder = els.goalHolder
 	for i = 0, 2 do
 		task.delay(i * 0.45, function()
@@ -818,10 +1324,26 @@ end
 
 -- The reward tail on the goal card: only for goals about a gate. The bar shrinks to make room for it.
 local goalRewardAlt = false
+-- QA ui7b N6: one short item ("Gives 4.2K coins", "Next pet slot in 2 stages"), never the whole list cut short.
+local function goalTail(stageId: string, alt: boolean): string?
+	if alt then
+		local cd = RewardAdapter.tail(nil, true)
+		if cd then
+			return cd
+		end
+	end
+	local lines = RewardAdapter.lines(stageId)
+	return if lines[1] then Copy.render(Copy.stage.givesTail, { what = lines[1] }) else nil
+end
+
 local function paintGoalReward()
+	if compactNow() then
+		els.goalReward.Visible = false -- one line on a compact phone; the stage pill's detail shows the reward
+		return
+	end
 	local text: string? = nil
 	if goal.stageId and goal.id ~= "CrossBridge" and goal.id ~= "AllStages" then
-		text = RewardAdapter.tail(goal.stageId, goalRewardAlt)
+		text = goalTail(goal.stageId, goalRewardAlt)
 	end
 	els.goalReward.Visible = text ~= nil
 	if text and els.goalReward.Text ~= text then
@@ -840,7 +1362,7 @@ function Hud.setGoalWhere(where: string)
 	end
 	goalWhere = where
 	if goal.id == "BuyUpgrade" and goalInitialised and not goalAnimating then
-		els.goalText.Text = cardText(goalTextFor(goal))
+		setGoalText(goalTextFor(goal))
 	end
 end
 
@@ -861,6 +1383,42 @@ cardText = function(main: string): string
 	end
 	local size = math.max(11, math.floor(els.goalText.TextSize * 0.72))
 	return string.format('%s\n<font size="%d" color="#%06X">%s</font>', richEscape(main), size, Theme.grad.gold.top, richEscape(nextUnlockLine))
+end
+
+-- Sets the objective line and fits it (QA ui7b N6: no trailing dots). The line starts at the layout's size and shrinks
+-- a point at a time; on PC and tablet the smaller next-unlock line goes first if the two will not fit together. A
+-- compact phone shows the objective alone, on one line.
+local goalFitKey = ""
+setGoalText = function(main: string)
+	local label = els.goalText
+	if not label then
+		return
+	end
+	lastGoalMain = main
+	local base: number = els.goalBaseSize or label.TextSize
+	local key = table.concat({ main, nextUnlockLine or "", tostring(base), tostring(compactNow()), tostring(label.AbsoluteSize.X), tostring(label.AbsoluteSize.Y) }, "|")
+	if key == goalFitKey then
+		return
+	end
+	goalFitKey = key
+	local compact = compactNow()
+	local minSize = if compact then math.max(9, math.floor(base * 0.6)) else 12
+	local withLine = not compact
+	for _ = 1, 2 do
+		local size = base
+		while true do
+			label.TextSize = size
+			label.Text = if withLine then cardText(main) else richEscape(main)
+			if label.TextFits or size <= minSize then
+				break
+			end
+			size -= 1
+		end
+		if label.TextFits or not withLine or not nextUnlockLine then
+			break
+		end
+		withLine = false -- the objective matters more than the next-unlock hint
+	end
 end
 
 goalTextFor = function(g: Goals.Goal): string
@@ -894,7 +1452,7 @@ local function applyGoalVisuals(g: Goals.Goal)
 	icon.Position = UDim2.fromScale(0.5, 0.5)
 	icon.ZIndex = 5
 	els.goalAccent.BackgroundColor3 = Ui.rgb(accent.top)
-	els.goalText.Text = cardText(goalTextFor(g))
+	setGoalText(goalTextFor(g))
 	paintGoalReward()
 	if g.progress ~= nil then
 		els.goalBar.frame.Visible = true
@@ -910,8 +1468,11 @@ end
 
 -- The old goal was finished: flash the bar, pop a check over the tile, burst confetti, then slide the card out
 -- to the left and the new goal in.
+local goalAnimStarted = 0
 local function playGoalComplete()
 	goalAnimating = true
+	goalAnimStarted = os.clock()
+	els.goalBlock.movedAt = os.clock() + 1.2
 	local bar = els.goalBar
 	if bar.frame.Visible then
 		bar.set(1, true)
@@ -949,6 +1510,7 @@ local function refreshGoal()
 		local firstShow = not goalInitialised
 		goalInitialised = true
 		goalShownAt = os.clock()
+		expandGoal() -- compact phones: a new objective opens the pill for a few seconds
 		if firstShow or goalAnimating or not els.goalBlock.group.Visible then
 			if not goalAnimating then
 				applyGoalVisuals(goal)
@@ -962,7 +1524,7 @@ local function refreshGoal()
 		end
 	elseif not goalAnimating then
 		goalInitialised = true
-		els.goalText.Text = cardText(goalTextFor(goal))
+		setGoalText(goalTextFor(goal))
 		paintGoalReward()
 		if goal.progress ~= nil then
 			els.goalBar.frame.Visible = true
@@ -1012,7 +1574,7 @@ function Hud.setNextUnlockLine(text: string?)
 	end
 	nextUnlockLine = text
 	if goalInitialised and not goalAnimating then
-		els.goalText.Text = cardText(goalTextFor(goal))
+		setGoalText(goalTextFor(goal))
 	end
 end
 
@@ -1046,6 +1608,12 @@ local function refreshPen()
 	els.penBar.set(v.ratio, true)
 	if els.penFull ~= v.full then
 		Ui.setVariant(els.penFace, if v.full then "bad" else "surface", 0.2)
+		-- the chip's icon turns into the overflowing pen while it is full
+		local penIcon = els.penFace:FindFirstChild("Icon", true)
+		local penArt = Assets.get(if v.full then "pen_full" else "pen")
+		if penIcon and penIcon:IsA("ImageLabel") and penArt and Assets.isReal(penArt.id) then
+			penIcon.Image = penArt.id
+		end
 		els.penBar.setVariant(if v.full then "bad" else "buttonAlt")
 		setPenPulse(v.full)
 		penShakeAt = os.clock()
@@ -1321,6 +1889,67 @@ local function updateMeter(dt: number)
 	els.meterBar.set(meter.fill, false)
 end
 
+-- QA ui7b N3: the objective plate's face was found 7 pt off the left edge on PC and tablet, and the stage strip 1 pt
+-- above the top on phone, at rest. Whatever motion left them there (a slide or a pop cut short by a hide, a panel or a
+-- re-layout), a block that Hud has not moved for a while is put back exactly at its base, at scale 1, and a goal
+-- animation that never finished is closed. Compact phones also fold the objective and the fan here and keep the
+-- "more" badge in step with the tiles inside it.
+local function settleBlocks()
+	local now = os.clock()
+	if goalAnimating and now - goalAnimStarted > 3 then
+		goalAnimating = false
+		applyGoalVisuals(goal)
+	end
+	if not hudHidden and entrancePlayed then
+		for _, blk in blocks do
+			if not blk.off and blk ~= els.meterBlock and now - (blk.movedAt or 0) > 1.5 and not (blk == els.coinsBlock and plateSpot) then
+				local g = blk.group
+				if g.Position ~= blk.base then
+					g.Position = blk.base
+				end
+				local sc = g:FindFirstChild("MotionScale")
+				if sc and sc:IsA("UIScale") and sc.Scale ~= 1 then
+					sc.Scale = 1
+				end
+			end
+		end
+		if hudRects and els.goalHolder and not goalAnimating and now - (els.goalBlock.movedAt or 0) > 1.5 then
+			local x, y, w, h = goalShape(goalCollapsed)
+			local want = UDim2.fromOffset(x + w / 2, y + h / 2)
+			if els.goalHolder.Position ~= want and now - goalFoldAt > 0.8 then
+				els.goalHolder.Position = want
+				els.goalHolder.Size = UDim2.fromOffset(w, h)
+				els.goalContent.Visible = not goalCollapsed
+			end
+		end
+	end
+	if compactNow() then
+		if entrancePlayed and not hudHidden and not centreBusy and els.moreBlock and not els.moreBlock.off then
+			showCaption("more", hudRects.more, Copy.ui7Hud.moreCaption)
+		end
+		if not goalCollapsed and not goalAnimating and now > goalExpandUntil then
+			applyGoalFold(true)
+		end
+		if fanOpen and now > fanCloseAt then
+			setFan(false)
+		end
+		local n = 0
+		for _, sl in HudSlots.list() do
+			if sl.group ~= "main" then
+				n += HudSlots.badgeCount(sl.id)
+			end
+		end
+		if n ~= moreBadgeN and els.moreBadge then
+			moreBadgeN = n
+			if n > 0 then
+				els.moreBadge.set(n) -- QA ui7c m9: the count, never an empty dot
+			else
+				els.moreBadge.show(false)
+			end
+		end
+	end
+end
+
 local function frame(dt: number)
 	updateCoins(dt)
 	updateMeter(dt)
@@ -1342,6 +1971,7 @@ local function frame(dt: number)
 	acc += dt
 	if acc >= 0.25 then
 		acc = 0
+		settleBlocks()
 		refreshFlock()
 		refreshGoal()
 		refreshRebirthButton()
@@ -1350,6 +1980,7 @@ local function frame(dt: number)
 end
 
 function Hud.init(root: Instance)
+	els.captionLayer = Ui.make("Frame", { Name = "Captions", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 8, Active = false }, root)
 	buildCoins(root)
 	buildGoal(root)
 	buildChips(root)
@@ -1367,6 +1998,7 @@ function Hud.init(root: Instance)
 	-- XP bar block (pass 4): a Hud block, so it hides with the HUD during cinematics and pops in with the entrance
 	local xpBlk = newBlock("Xp", root, 8, 3)
 	els.xpBlock = xpBlk
+	els.xpHost = Ui.make("Frame", { Name = "Host", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Active = false }, xpBlk.inner)
 	task.spawn(function()
 		local client = script.Parent.Parent
 		local folder = client:WaitForChild("StatTree", 20)
@@ -1380,7 +2012,8 @@ function Hud.init(root: Instance)
 		end
 		local x: any = XpBar
 		x.start() -- idempotent: builds the widget if StatTree.client has not yet
-		x.mount(xpBlk.inner)
+		x.mount(els.xpHost)
+		applyXpScale()
 	end)
 	-- QA B5: the quest chip (progress and "Claim reward") stays out of sight until Quests has had its unlock moment
 	task.spawn(function()
@@ -1434,7 +2067,10 @@ function Hud.init(root: Instance)
 			return
 		end
 		local rate = state.incomePerSecond or 0
-		els.incomeHolder.Visible = rate > 0
+		if els.incomeHolder.Visible ~= (rate > 0) then
+			els.incomeHolder.Visible = rate > 0
+			hugPlate()
+		end
 		if rate > 0 then
 			els.income.Text = Copy.render(Copy.hud.incomeShort, { rate = Format.rate(rate) })
 		end

@@ -19,7 +19,7 @@ Copy.toasts = {
 	Busy = { text = "Busy, try again in a moment", tone = "info" },
 	OutOfStock = { text = "Sold out until the next restock", tone = "bad" },
 	EggBought = { text = "Pod bought", tone = "good" },
-	DailyGiftClaimed = { text = "Daily gift claimed. Come back tomorrow.", tone = "good", seconds = 3.5 },
+	DailyGiftClaimed = { text = "Daily gift claimed", tone = "good", seconds = 3.5 },
 	DailyGiftReady = { text = "Your daily gift is ready", tone = "info", seconds = 3.5 },
 	AlreadyClaimed = { text = "Already claimed", tone = "info" },
 	NotReady = { text = "Not ready yet", tone = "info" },
@@ -323,8 +323,12 @@ Copy.panels = {
 	indexTabRares = "Rares",
 	indexNew = "NEW",
 	indexSetFound = "{found} / {total} found",
+	indexFindNext = "Find {n}", -- before the next milestone's reward in the Index header: "Find 6 [coin] 380"
+	indexUnknownChip = "?", -- the corner chip on an undiscovered species
 	dailyClaimDay = "Claim day {day}",
 	dailyNext = "Next gift in {time}",
+	dailyStreakStart = "Claim every day to build a streak",
+	dailyToday = "Today",
 	dailyLuckShort = "{minutes}m", -- tile text: short so it fits one line on the 60 px tiles
 	eggsSoldOut = "Sold out",
 	offlineAway = "You were away for {away}",
@@ -336,12 +340,32 @@ Copy.panels = {
 	rebirthKeep = { "Creatures and pets", "Index and stages", "Pen Space" },
 	rebirthLose = { "Coins", "Other upgrades" },
 	rebirthTight = "Keeps creatures, pets, Index, stages and Pen Space. Resets coins and upgrades.",
+	-- QA ui7 N12: keep and reset as two icon lists (short captions under the icons; Rebirth.luau pairs the icons)
+	rebirthKeepShort = { "Pets", "Index", "Stages", "Pen Space" },
+	rebirthLoseShort = { "Coins", "Upgrades" },
+	rebirthProgress = "{have} / {cost}",
+	rebirthReady = "Ready!",
 	rebirthPerkTitle = "Pick a perk",
 	rebirthPerkLevel = "Level {level}/{max}",
 	rebirthPerkMaxed = "Maxed",
 	rebirthPerkNext = "Next: {effect}",
 	rebirthPerkNames = { Income = "Income", Luck = "Luck", Paint = "Paint", Pen = "Pen slots" },
-	rebirthPerkEffect = { Income = "+{amount}% income", Luck = "+{amount}% luck", Paint = "+{amount}% paint per hit", Pen = "+{amount} pen slot" },
+	-- one line on a perk card (polish 8: "+10% paint", not "+10% paint per hit")
+	rebirthPerkEffect = { Income = "+{amount}% income", Luck = "+{amount}% luck", Paint = "+{amount}% paint", Pen = "+{amount} pen slot" },
+	-- ui8 Rebirth (mock ui8_mock_rebirth.png)
+	rebirthMultTitle = "Income multiplier",
+	rebirthMultDoubled = "Every coin you earn, doubled",
+	rebirthMultTimes = "Every coin you earn, x{ratio}",
+	rebirthCostLabel = "Cost",
+	rebirthIncomeRow = "Income",
+	rebirthPerkRow = "Perk",
+	rebirthRate = "{rate}/s",
+	rebirthPerkFrom = "{perk} Lv {level}",
+	rebirthPerkTo = "Lv {level}, {effect}",
+	rebirthPerkCaption = "Added on every rebirth",
+	rebirthFills = "Fills as you earn. Hold to rebirth when full.",
+	rebirthProgressCoins = "{have} / {cost} coins",
+	rebirthPerkLevelOf = "Level {level} / {max}",
 	rebirthPerkNow = "Now {effect}",
 	rebirthAllMaxed = "Every perk is maxed. Rebirth still doubles your income.",
 	-- resting creatures (pen over capacity)
@@ -360,6 +384,10 @@ Copy.panels = {
 	indexChestsAll = "All chests found",
 	indexChestsNext = "Chests {opened}/{total}. Next chest: {coins} coins",
 	indexMilestonesTitle = "Milestones",
+	indexRewardsTitle = "Rewards",
+	indexChestChip = "Chests",
+	indexChestChipNext = "Next chest: {coins}",
+	indexChipCount = "{have}/{need}",
 	indexMilestonesSoon = "Milestone rewards are coming soon",
 	indexMilestone = "{label} {have}/{need}",
 	indexMilestoneDone = "{need} species: {label}",
@@ -375,6 +403,38 @@ Copy.panels = {
 	indexHintAny = "Not found yet. It can turn up on any island if you are lucky.",
 }
 
+-- ui8 HUD phone 2: the compact phone's stage pill has room for about ten letters. A name that will not fit at 14 px
+-- shows its short form here (the stage number sits beside it), never an ellipsis. Unlisted names fall back to their
+-- first word (StageStrip).
+Copy.stageShort = {
+	["Mushroom Hollow"] = "Mushroom", ["Windmill Rise"] = "Windmill", ["Sunflower Rows"] = "Sunflowers",
+	["Beehive Orchard"] = "Beehives", ["Old Oak Glade"] = "Old Oak", ["Hay Bale Farm"] = "Hay Bales",
+	["Blossom Hills"] = "Blossoms", ["Waterfall Ledge"] = "Waterfall", ["Cloudberry Bluffs"] = "Cloudberry",
+	["Lantern Grove"] = "Lanterns", ["Puff Tree Roots"] = "Tree Roots", ["Puff Tree Crown"] = "Tree Crown",
+	["Sprinkle Landing"] = "Sprinkles", ["Gumdrop Garden"] = "Gumdrops", ["Lemonade Lagoon"] = "Lemonade",
+	["Licorice Thicket"] = "Licorice", ["Marshmallow Meadow"] = "Mallows", ["Candy Cane Forest"] = "Candy Cane",
+	["Rock Candy Caves"] = "Rock Candy", ["Sorbet Slopes"] = "Sorbet", ["Bonbon Bazaar"] = "Bonbons",
+	["Caramel Dunes"] = "Caramel", ["Frosting Cliffs"] = "Frosting", ["Lollipop Spires"] = "Lollipops",
+	["Sugarloaf Crown"] = "Sugarloaf", ["Frostgate Landing"] = "Frostgate", ["Icicle Terrace"] = "Icicles",
+	["Snowdrift Steps"] = "Snowdrift", ["Shard Gardens"] = "Shards", ["Geode Hollows"] = "Geodes",
+	["Prism Bridges"] = "Prisms", ["Lilac Ice Fields"] = "Lilac Ice", ["Hoarfrost Woods"] = "Hoarfrost",
+	["Frostbell Chapel"] = "Frostbell", ["Lantern Ice Caves"] = "Ice Caves", ["Starfrost Ridge"] = "Starfrost",
+	["Squall Landing"] = "Squall", ["Thundercloud Shelf"] = "Cloudshelf", ["Downpour Docks"] = "Downpour",
+	["Wind Turbines"] = "Turbines", ["Lightning Lanes"] = "Lightning", ["Nimbus Terraces"] = "Nimbus",
+	["Hailstone Hills"] = "Hailstone", ["Eye of the Storm"] = "Storm Eye", ["Skyrender Ridge"] = "Skyrender",
+	["Thunder Anvil"] = "Thunder", ["Cupcake Hill"] = "Cupcakes", ["Cocoa Canyon"] = "Cocoa", ["Toffee Falls"] = "Toffee",
+	["Burrow Green"] = "Burrows", ["Clover Steps"] = "Clovers", ["Pebble Brook"] = "Pebbles", ["Bramble Maze"] = "Brambles",
+}
+
+-- The short form of a stage name: the Copy entry, else the first word.
+function Copy.shortStageName(name: string): string
+	local s = (Copy.stageShort :: any)[name]
+	if s then
+		return s
+	end
+	return string.match(name, "^(%S+)") or name
+end
+
 Copy.stage = {
 	hudStage = "Stage {n}",
 	hudHome = "Home",
@@ -385,7 +445,7 @@ Copy.stage = {
 	allOpen = "All stages open",
 	continueTo = "To {stage}",
 	continueAhead = "Then walk on to {stage}",
-	continueFresh = "Cross the bridge to start",
+	continueFresh = "Cross the bridge", -- QA ui7b N6: the longer line was cut on the strip
 	bannerNew = "NEW STAGE",
 	bannerStage = "Stage {n} of 20",
 	bannerIsland = "{island}",
@@ -584,6 +644,9 @@ Copy.shopBlurbs = {
 -- ui7: HUD and notification flow (brief 2)
 Copy.ui7Hud = {
 	players = "Players",
+	-- ui8 HUD phone 4: what the compact phone's two unlabelled top-row buttons are, the first time each shows
+	moreCaption = "More buttons",
+	goalCaption = "Your goal",
 	gateOpen = "GATE OPEN",
 	newStage = "NEW STAGE",
 	newIsland = "NEW ISLAND",
@@ -653,6 +716,7 @@ Copy.ui7shop = {
 	soon = "Coming soon",
 	soldOut = "Sold out",
 	locked = "Locked",
+	opensAt = "Opens at {island}", -- a locked pod of an island not open yet (the shelf's promise cards)
 	mostPopular = "MOST POPULAR",
 	bestValue = "BEST VALUE",
 	bestForYou = "BEST FOR YOU",
@@ -679,6 +743,34 @@ Copy.ui7panels = {
 	settingsOff = "Off",
 	unlockGate = "Open the gate",
 	eggOdds = "Odds",
+}
+
+-- ui7: skills (brief 3)
+Copy.ui7skills = {
+	levelReward = "Level {level} reward",
+	levelUpHero = "Level up",
+	nice = "Nice!",
+}
+
+-- ui8: map (screens-b)
+Copy.ui8map = {
+	travel = "Travel here",
+	stageOf = "{island}, stage {n} of {total}",
+	stages = "{n} / {total} stages",
+	gateOpen = "Gate open",
+	gateNext = "Next gate",
+	locked = "Locked",
+	visited = "Visited",
+	notVisited = "Not visited yet",
+	here = "You are here",
+	you = "YOU",
+	pod = "Pod altar",
+	summit = "Summit",
+	nextGate = "Next gate: {stage}",
+	allOpen = "Every gate is open",
+	opensAt = "Opens at {stage}",
+	opensAfter = "Open {stage} first",
+	walk = "Walk there",
 }
 
 return Copy

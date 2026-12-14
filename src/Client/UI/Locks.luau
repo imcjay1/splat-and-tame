@@ -16,6 +16,7 @@
 
 local Players = game:GetService("Players")
 
+local Announce = require(script.Parent.UnlockAnnounce)
 local Audio = require(script.Parent.Audio)
 local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
@@ -23,6 +24,7 @@ local Deps = require(script.Parent.Deps)
 local LockModel = require(script.Parent.LockModel)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
+local Theme7 = require(script.Parent.Theme7) :: any
 local Toasts = require(script.Parent.Toasts)
 local Ui: any = require(script.Parent.UiKit)
 
@@ -33,6 +35,8 @@ export type BindOpts = {
 	name: string?, -- display name for the "<name> unlocked" toast
 	defaultLocked: boolean?,
 	compact: boolean?, -- padlock only, no label (small buttons)
+	variant: string?, -- the fill to restore on unlock when the face did not record one (ui8 HUD PC 1)
+	padlockPt: number?, -- the padlock's size on SCREEN (pt), whatever the UI scale: HUD tiles ask for the book's 24 to 28
 	onLockedTap: (() -> ())?,
 }
 export type Binding = { unbind: () -> (), isLocked: () -> boolean }
@@ -78,12 +82,50 @@ function Locks.text(featureId: string): string
 	return LockModel.text(req, Copy.locks, reqName)
 end
 
+-- The fill a locked face goes back to: what it recorded, else the caller's, else its feature's colour.
+local FEATURE_ALIAS: { [string]: string } = { travelmap = "map", dailygift = "daily", stattree = "skills" }
+function Locks.restoreVariant(featureId: string, given: string?): string?
+	if given and given ~= "" then
+		return given
+	end
+	local id = string.lower(featureId)
+	id = FEATURE_ALIAS[id] or id
+	return if Theme7.feature[id] then "feature:" .. id else nil
+end
+
 function Locks.isLocked(featureId: string): boolean
 	return (current(featureId))
 end
 
 local function removeOverlay(b: Bound, celebrate: boolean)
 	local overlay = b.overlay
+	-- the colour floods back: the face returns to the variant it had, and its art to full strength
+	if overlay and b.button.Parent then
+		-- LockModel.restoreVariant: the saved colour, else the one Ui.lockTile saved, the caller's, or the one the
+		-- face was built with. Polish 8 item 1: the saved value used to be "" and nothing came back.
+		local was = LockModel.restoreVariant({
+			overlay:GetAttribute("WasVariant"), b.button:GetAttribute("WasVariant"), (b.opts :: any).variant,
+			b.button:GetAttribute("Variant"), b.button:GetAttribute("BuiltVariant"),
+		})
+		if was then
+			Ui.setVariant(b.button, was, if celebrate then 0.3 else nil)
+			b.button:SetAttribute("WasVariant", nil)
+			-- Ui.lockTile's own dressing goes with the lock
+			for _, name in { "LockedIcon", "Padlock" } do
+				local d = b.button:FindFirstChild(name)
+				if d and d ~= b.icon and name == "Padlock" then
+					d:Destroy()
+				end
+			end
+		end
+		for _, d in b.button:GetDescendants() do
+			local muted = if d:IsA("ImageLabel") then d:GetAttribute("LockMuted") else nil
+			if type(muted) == "number" then
+				(d :: ImageLabel).ImageTransparency = muted
+				d:SetAttribute("LockMuted", nil)
+			end
+		end
+	end
 	b.overlay, b.icon = nil, nil
 	if b.conn then
 		b.conn:Disconnect()
@@ -137,7 +179,6 @@ local function showBubble(featureId: string, b: Bound): boolean
 		bubble:Destroy()
 		bubble = nil
 	end
-	local Theme7 = require(script.Parent.Theme7) :: any
 	local scale = Ui.scale()
 	local w, h = math.floor(300 * scale), math.floor(92 * scale)
 	local pos, size = button.AbsolutePosition, button.AbsoluteSize
@@ -212,6 +253,12 @@ local function onLockedTap(featureId: string, b: Bound)
 	end
 end
 
+-- QA ui7 B4 and M1: the lock used to be a dark scrim with a large padlock in the middle, which covered the button's
+-- label ("Fu[lock]", "Le[lock]up") and left a locked HUD tile in a darkened feature colour. Brand book: a locked
+-- thing is GREY with its icon muted and a small padlock on the CORNER. So the overlay is now a clear tap-catcher;
+-- a UiKit face is switched to the grey variant (and back on unlock), its icons are muted, and the padlock sits on
+-- the top-right corner at 18 to 24 px, clear of any label. A big tile (not compact) also gets its requirement in
+-- a strip along the bottom.
 local function buildOverlay(featureId: string, b: Bound)
 	if b.overlay or not b.button.Parent then
 		return
@@ -219,31 +266,67 @@ local function buildOverlay(featureId: string, b: Bound)
 	local button = b.button
 	-- a face that lays out its children would lay out the overlay too: cover it from its holder instead
 	local host: Instance = if Ui.hasLayout(button) and button.Parent then button.Parent else button
+	local kitFace = button:GetAttribute("UiFace") == true and button:FindFirstChild("FaceGradient") ~= nil
 	local overlay = Ui.make("TextButton", {
 		Name = "LockOverlay", Text = "", AutoButtonColor = false, BorderSizePixel = 0, Active = true,
-		BackgroundColor3 = Ui.rgb(Theme.colours.scrim), BackgroundTransparency = 0.38,
+		BackgroundColor3 = Ui.rgb(Theme7.accent.grey.base), BackgroundTransparency = if kitFace then 1 else 0.35,
 		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), ZIndex = 60,
 	}, host)
 	local corner = button:FindFirstChildOfClass("UICorner")
 	if corner then
 		corner:Clone().Parent = overlay
 	end
+	if kitFace then
+		-- the colour to restore: what the face recorded (Polish 8 item 1, LockModel.restoreVariant), else the caller's
+		-- or the feature's own colour
+		local was = LockModel.restoreVariant({ button:GetAttribute("Variant"), button:GetAttribute("WasVariant"), button:GetAttribute("BuiltVariant") })
+			or Locks.restoreVariant(featureId, b.opts.variant)
+		overlay:SetAttribute("WasVariant", was or "")
+		Ui.setVariant(button, "grey")
+		-- ui8 HUD PC 6: a locked tile keeps a hint of its feature, its block edge in the feature's colour, so a row of
+		-- locked tiles is not a row of identical grey squares
+		local fillKey = was
+		local holder = button.Parent
+		local shadow = if holder then holder:FindFirstChild("Shadow") else nil
+		if type(fillKey) == "string" and fillKey ~= "" and shadow and shadow:IsA("Frame") then
+			local ok, f = pcall(Ui.resolveFill, fillKey)
+			if ok and f then
+				shadow.BackgroundColor3 = Ui.rgb(f.shadow)
+			end
+		end
+	end
+	-- mute the button's own art while it is locked
+	for _, d in button:GetDescendants() do
+		if d:IsA("ImageLabel") and d.Name == "Icon" and d:GetAttribute("LockMuted") == nil then
+			d:SetAttribute("LockMuted", d.ImageTransparency)
+			d.ImageTransparency = math.max(d.ImageTransparency, 0.5)
+		end
+	end
 	local size = button.AbsoluteSize
 	local scale = math.max(Ui.scale(), 0.01)
 	local h = if size.Y > 0 then size.Y / scale else 56
 	local withLabel = b.opts.compact ~= true and h >= 76
-	local iconSize = math.clamp(math.floor(h * (if withLabel then 0.34 else 0.5)), 18, 44)
-	local icon = Ui.icon("lock", iconSize, Theme.colours.white, overlay)
+	-- a tile gets the brand book's 24 to 28 px padlock; a small button or tab (compact) the 18 to 24 px one
+	local iconSize = if b.opts.compact == true then math.clamp(math.floor(h * 0.34), 18, 24) else Ui.padlockSize(h)
+	if b.opts.padlockPt then
+		iconSize = math.ceil(b.opts.padlockPt / scale) -- QA ui7c m2: phone HUD padlocks measured 16 pt
+	end
+	local icon = Ui.icon("lock", iconSize, Theme7.colours.white, overlay)
 	icon.Name = "Padlock"
-	icon.AnchorPoint = Vector2.new(0.5, 0.5)
-	icon.Position = UDim2.fromScale(0.5, if withLabel then 0.36 else 0.5)
+	icon.AnchorPoint = Vector2.new(1, 0)
+	icon.Position = UDim2.new(1, 4, 0, -4) -- on the corner, a little outside it
 	icon:SetAttribute("RestPosition", icon.Position)
 	icon.ZIndex = 61
 	if withLabel then
-		local label = Ui.text({
-			Name = "LockText", text = Locks.text(featureId), type = "micro", colour = Theme.colours.white, wrapped = true, scaled = true,
-			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.76), Size = UDim2.new(1, -10, 0.4, 0), ZIndex = 61,
+		local strip = Ui.make("Frame", {
+			Name = "LockStrip", BackgroundColor3 = Ui.rgb(Theme7.colours.plate), BackgroundTransparency = 0.15, BorderSizePixel = 0,
+			AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -4), Size = UDim2.new(1, -8, 0, math.max(20, math.floor(h * 0.26))), ZIndex = 61, Active = false,
 		}, overlay)
+		Ui.corner(strip, Theme7.radius.chip)
+		local label = Ui.text({
+			Name = "LockText", text = Locks.text(featureId), type = "micro", colour = Theme7.colours.white, scaled = true,
+			Size = UDim2.new(1, -8, 1, -2), Position = UDim2.fromOffset(4, 1), ZIndex = 62,
+		}, strip)
 		label.Active = false
 	end
 	b.overlay, b.icon = overlay, icon
@@ -256,7 +339,7 @@ end
 
 local function refreshLabel(featureId: string, b: Bound)
 	local overlay = b.overlay
-	local label = if overlay then overlay:FindFirstChild("LockText") else nil
+	local label = if overlay then overlay:FindFirstChild("LockText", true) else nil
 	if label and label:IsA("TextLabel") then
 		label.Text = Locks.text(featureId)
 	end
@@ -288,9 +371,40 @@ local function evaluate(featureId: string)
 			for _, b in list do
 				removeOverlay(b, true)
 			end
-			Audio.play(LockModel.config.sound, 0.8)
+			-- QA ui7 B2: a gate card that carries this unlock as a beat already says it: no second chime or toast
+			local okSB, SB = pcall(require, script.Parent.StageBanner)
+			if okSB and type(SB) == "table" and (SB :: any).covers and (SB :: any).covers(featureId) then
+				return
+			end
+			-- One announcement per unlock for the whole session (QA ui7c M4, ui7d M2), always named. A feature with its
+			-- own card (an unlock card or an onboarding intro) is announced by that card, never by a toast. Anything
+			-- else goes through Announce: the toast waits a moment for a card or beat and plays only if none came.
 			local name = names[featureId]
-			Toasts.showText("Unlocked:" .. featureId, if name then Copy.render(Copy.locks.unlocked, { feature = name }) else Copy.locks.unlockedPlain, "good", 3)
+			local UC: any = nil
+			local client = script.Parent.Parent
+			local ob = client:FindFirstChild("Onboarding")
+			local ucMod = ob and ob:FindFirstChild("UnlockCards")
+			if ucMod then
+				local okUC, mod = pcall(require, ucMod)
+				if okUC and type(mod) == "table" then
+					UC = mod
+				end
+			end
+			if UC and type(UC.hasAnnouncer) == "function" and UC.hasAnnouncer(featureId) then
+				return
+			end
+			if not name and UC and type(UC.nameOf) == "function" then
+				name = UC.nameOf(featureId)
+			end
+			Announce.weak(featureId, "toast", function()
+				if okSB and type(SB) == "table" and (SB :: any).covers and (SB :: any).covers(featureId) then
+					return
+				end
+				Audio.play(LockModel.config.sound, 0.8)
+				if name then
+					Toasts.showText("Unlocked:" .. featureId, Copy.render(Copy.locks.unlocked, { feature = name }), "good", 3)
+				end
+			end)
 		end)
 	else
 		for _, b in list do

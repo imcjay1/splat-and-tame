@@ -64,8 +64,8 @@ end
 local function gateText(gate: TreeModel.Gate): string
 	if gate.kind == "Stage" then
 		return TreeCopy.render(T.gateStage, { n = gate.value })
-	elseif gate.kind == "Tier" then
-		return TreeCopy.render(T.gateTier, { n = gate.value })
+	elseif gate.kind == "Needs" then
+		return "" -- no words: the chip shows an arrow back to the skill it needs, and the detail card names it
 	end
 	return TreeCopy.render(T.gateLevel, { n = gate.value })
 end
@@ -83,7 +83,21 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 	local W: number = api.contentW
 	local H: number = math.max(200, api.contentH - 14) -- the host's list padding (4 above, 10 below): the screen never scrolls
 	local branches: { string } = TREE.branches
-	local scr = TreeModel.screen7(T7, W, H, form, #branches)
+	local tabNames: { string } = {}
+	for i, id in branches do
+		local bc = TreeCopy.branches[id]
+		tabNames[i] = if bc then bc.name else id
+	end
+	-- points spent per branch decide which tabs carry a count chip (none on an untouched branch)
+	local function spentNow(ranks: { [string]: number }): { number }
+		local out: { number } = {}
+		for i, id in branches do
+			out[i] = TreeModel.branchSpent(TREE, id, ranks)
+		end
+		return out
+	end
+	local tabSpent = spentNow(TreeController.ctx().ranks)
+	local scr = TreeModel.screen7(T7, W, H, form, #branches, tabNames, tabSpent)
 	local small = scr.mode ~= "row" -- rail and stack: icon tiles for branches, a small Reset tile
 
 	local branch: string = memory.branch or branches[1]
@@ -96,6 +110,15 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 	memory.branch = branch
 
 	local holder: Frame = Ui.make("Frame", { Name = "SkillTree", BackgroundTransparency = 1, Size = UDim2.fromOffset(W, H), LayoutOrder = 1 }, content)
+	-- This screen fits its window and never scrolls, so the host's scroll area must not draw a track beside the
+	-- detail card or take a drag (QA N24). Put back when the screen goes, for whichever panel renders next.
+	local scroller: ScrollingFrame? = if content:IsA("ScrollingFrame") then content else nil
+	local scrollWas = if scroller then { thickness = scroller.ScrollBarThickness, enabled = scroller.ScrollingEnabled } else nil
+	if scroller then
+		scroller.ScrollBarThickness = 0
+		scroller.ScrollingEnabled = false
+		scroller.CanvasPosition = Vector2.zero
+	end
 
 	local ctx = TreeController.ctx()
 	local views = TreeModel.views(D, TREE, branch, ctx)
@@ -156,73 +179,99 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 	end
 
 	---------------------------------------------------------------- branch tabs (a row on PC, an icon rail on phones)
-	type TabUi = { id: string, holder: any, label: TextLabel, count: TextLabel?, dot: Frame }
+	type TabUi = { id: string, holder: any, label: TextLabel, count: TextLabel? }
 	local tabUi: { TabUi } = {}
 	local setBranch: (string) -> ()
-	for i, id in branches do
-		local r = scr.tabs[i]
-		local bc = TreeCopy.branches[id]
-		local name = if bc then bc.name else id
-		local edge = T7.edge.card
-		local h, f = Draw.block(holder, {
-			Name = "Tab_" .. id, Size = UDim2.fromOffset(r.w, r.h), Position = UDim2.fromOffset(r.x, r.y), ZIndex = 4,
-			ramp = Draw.wellRamp, radius = T7.radius.button, outline = T7.outline.normal, edge = edge, button = true,
-		})
-		local faceH = r.h - edge
-		local label: TextLabel
-		local count: TextLabel? = nil
-		if small then
-			local labelH = if faceH >= 40 then 12 else 0
-			local iconSize = math.floor(math.min(r.w - 16, faceH - labelH - 4))
-			local ic = Draw.icon(f, Draw.id("branch", id), TreeCopy.branchFallback[id] or "star", iconSize, C.inkSoft)
-			ic.AnchorPoint, ic.Position, ic.ZIndex = Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 2), 3
-			label = Draw.text(f, {
-				Name = "Name", text = name, size = Draw.size("micro"), font = "display", fit = 9, colour = C.inkSoft,
-				Size = UDim2.new(1, -6, 0, math.max(labelH, 1)), Position = UDim2.new(0, 3, 1, -labelH - 2),
-			})
-			label.Visible = labelH > 0
-		else
-			local iconSize = faceH - 12
-			local ic = Draw.icon(f, Draw.id("branch", id), TreeCopy.branchFallback[id] or "star", iconSize, C.inkSoft)
-			ic.AnchorPoint, ic.Position, ic.ZIndex = Vector2.new(0, 0.5), UDim2.new(0, 6, 0.5, 0), 3
-			local countW = 28
-			label = Draw.text(f, {
-				Name = "Name", text = name, token = "heading", fit = 11, colour = C.inkSoft, align = Enum.TextXAlignment.Left,
-				Size = UDim2.new(1, -(iconSize + countW + 22), 1, 0), Position = UDim2.fromOffset(iconSize + 10, 0),
-			})
-			local pill = Draw.well(f, {
-				Name = "Spent", fill = C.card, radius = T7.radius.chip, outline = T7.outline.thin, AnchorPoint = Vector2.new(1, 0.5),
-				Position = UDim2.new(1, -6, 0.5, 0), Size = UDim2.fromOffset(countW, math.min(faceH - 14, 26)), ZIndex = 3,
-			})
-			count = Draw.text(pill, { Name = "Count", text = "0", token = "label", font = "display", fit = 10 })
+	local tabRects, tabRow = scr.tabs, scr.tabRow
+	local function buildTabs()
+		for _, old in tabUi do
+			Motion.cancelAll(old.holder)
+			old.holder:Destroy()
 		end
-		-- a green dot when something in the branch can be bought right now
-		local dot: Frame = Ui.make("Frame", {
-			Name = "Ready", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 4, 0, -4), Size = UDim2.fromOffset(14, 14),
-			BackgroundColor3 = rgb(T7.accent.green.base), BorderSizePixel = 0, ZIndex = 6, Visible = false, Active = false,
-		}, h)
-		Ui.make("UICorner", { CornerRadius = UDim.new(1, 0) }, dot)
-		Ui.make("UIStroke", { Thickness = T7.outline.thin, Color = rgb(C.ink) }, dot)
-		h.Activated:Connect(function()
-			if id ~= branch then
-				Audio.play("uiClick", 0.5)
-				setBranch(id)
+		table.clear(tabUi)
+		for i, id in branches do
+			local r = tabRects[i]
+			local bc = TreeCopy.branches[id]
+			local name = if bc then bc.name else id
+			local edge = T7.edge.card
+			local h, f = Draw.block(holder, {
+				Name = "Tab_" .. id, Size = UDim2.fromOffset(r.w, r.h), Position = UDim2.fromOffset(r.x, r.y), ZIndex = 4,
+				ramp = Draw.wellRamp, radius = T7.radius.button, outline = T7.outline.normal, edge = edge, button = true,
+			})
+			local faceH = r.h - edge
+			local label: TextLabel
+			local count: TextLabel? = nil
+			if small then
+				-- icon over the whole name: the rail was made wide enough for it (TreeModel.railWidth), so the label is a
+				-- fixed readable size with no shrink-to-fit and nothing to truncate
+				local cfg = TreeModel.screen7Config
+				local labelH = if faceH >= 40 then cfg.railText + 2 else 0
+				local iconSize = math.floor(math.min(r.w - 16, faceH - labelH - 3))
+				local ic = Draw.icon(f, Draw.id("branch", id), TreeCopy.branchFallback[id] or "star", iconSize, C.inkSoft)
+				ic.AnchorPoint, ic.Position, ic.ZIndex = Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 2), 3
+				label = Draw.text(f, {
+					Name = "Name", text = name, size = cfg.railText, font = "display", colour = C.inkSoft,
+					Size = UDim2.new(1, -2 * cfg.railPad, 0, math.max(labelH, 1)), Position = UDim2.new(0, cfg.railPad, 1, -labelH - 1),
+				})
+				label.Visible = labelH > 0
+			else
+				-- sized by TreeModel.tabRow7: icon, the whole name at a size that fits, then a small count chip.
+				-- No shrink-to-fit and no truncation here: the width was made for the name.
+				local row: any = tabRow
+				local iconSize: number = if row then row.icon else faceH - 14
+				local pad: number = if row then row.pad else 8
+				local inner: number = if row then row.inner else 5
+				local countW: number = if row then row.chips[i] else 22
+				local nameW: number = if row then row.nameW[i] else math.max(20, r.w - iconSize - countW - 2 * pad - 2 * inner)
+				local ic = Draw.icon(f, Draw.id("branch", id), TreeCopy.branchFallback[id] or "star", iconSize, C.inkSoft)
+				ic.AnchorPoint, ic.Position, ic.ZIndex = Vector2.new(0, 0.5), UDim2.new(0, pad, 0.5, 0), 3
+				label = Draw.text(f, {
+					Name = "Name", text = name, size = if row then row.text else Draw.size("label"), font = "display", colour = C.inkSoft,
+					align = Enum.TextXAlignment.Left, Size = UDim2.new(0, nameW, 1, 0), Position = UDim2.fromOffset(pad + iconSize + inner, 0),
+				})
+				if countW > 0 then
+					-- points spent in this branch: a small chip, only once there are some
+					local pill = Draw.well(f, {
+						Name = "Spent", fill = C.card, radius = T7.radius.chip - 2, outline = T7.outline.thin, AnchorPoint = Vector2.new(1, 0.5),
+						Position = UDim2.new(1, -pad, 0.5, 0), Size = UDim2.fromOffset(countW, math.min(faceH - 18, 20)), ZIndex = 3,
+					})
+					count = Draw.text(pill, { Name = "Count", text = "0", size = Draw.size("micro"), font = "display", fit = 9, Size = UDim2.new(1, -2, 1, 0), Position = UDim2.fromOffset(1, 0) })
+				end
 			end
-		end)
-		tabUi[i] = { id = id, holder = h, label = label, count = count, dot = dot }
+			h.Activated:Connect(function()
+				if id ~= branch then
+					Audio.play("uiClick", 0.5)
+					setBranch(id)
+				end
+			end)
+			tabUi[i] = { id = id, holder = h, label = label, count = count }
+		end
 	end
+	buildTabs()
 
 	local function paintTabs()
+		-- a branch's first point adds its count chip (and its last refund removes it): the row is laid out again
+		local spent = spentNow(ctx.ranks)
+		local changed = false
+		for i in branches do
+			if (spent[i] > 0) ~= (tabSpent[i] > 0) then
+				changed = true
+			end
+		end
+		tabSpent = spent
+		if changed and not small then
+			local again = TreeModel.screen7(T7, W, H, form, #branches, tabNames, spent)
+			tabRects, tabRow = again.tabs, again.tabRow
+			buildTabs()
+		end
 		for _, tu in tabUi do
 			local on = tu.id == branch
 			local ramp = branchRamp(tu.id)
 			Draw.setRamp(tu.holder, if on then ramp else Draw.wellRamp)
 			Draw.setOnColour(tu.label, on and onColour(ramp), if on then C.ink else C.inkSoft)
-			local spent = TreeModel.branchSpent(TREE, tu.id, ctx.ranks)
 			if tu.count then
-				tu.count.Text = tostring(spent)
+				tu.count.Text = tostring((TreeModel.branchSpent(TREE, tu.id, ctx.ranks)))
 			end
-			tu.dot.Visible = not on and TreeModel.buyable(TreeModel.views(D, TREE, tu.id, ctx)) > 0
 		end
 	end
 
@@ -247,7 +296,7 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 	for tier = 1, TreeModel.TIERS do
 		local text = if tier == TreeModel.TIERS then T.capstone else TreeCopy.render(T.tier, { n = tier })
 		tierLabels[tier] = Draw.text(boardFrame, {
-			Name = "Tier" .. tier, text = text, token = "micro", fit = 9, colour = C.inkSoft, AnchorPoint = Vector2.new(0.5, 0),
+			Name = "Tier" .. tier, text = string.upper(text), size = math.min(Draw.size("label"), math.floor(board.pitch / 5.2)), font = "bodyBold", colour = C.inkSoft, AnchorPoint = Vector2.new(0.5, 0),
 			Size = UDim2.fromOffset(math.floor(board.pitch) - 2, board.ruler - 2), Position = UDim2.fromOffset(board.columns[tier], 2), ZIndex = 2,
 		})
 		if tier > 1 then
@@ -278,7 +327,7 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 			return
 		end
 		cu.live = live
-		local times = TreeModel.legTimes(cu.conn.points, 0.45)
+		local times = TreeModel.legTimes(cu.conn.points, Motion.dur.base) -- polish pass 8: parent to child over dur.base
 		for i, fill in cu.fills do
 			Motion.cancelAll(fill)
 			local horizontal = cu.conn.points[i][2] == cu.conn.points[i + 1][2]
@@ -290,7 +339,7 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 				-- paint runs from the skill before to the one just bought, one leg after another
 				fill.Size = empty
 				fill.Visible = true
-				Motion.tween(fill, math.max(0.05, times[i].dur), "linear", { Size = full }, 0.08 + times[i].delay)
+				Motion.tween(fill, math.max(0.03, times[i].dur), "linear", { Size = full }, 0.04 + times[i].delay)
 			else
 				fill.Size = full
 				fill.Visible = true
@@ -336,9 +385,27 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 	end
 
 	---------------------------------------------------------------- nodes
+	-- One thing breathes on the board (polish pass 8 A8): the picked node if it can be bought, else the first node
+	-- that can. 1.6 s, to 1.04.
+	local breatheTarget: (() -> string?)? = nil
 	local function startBreathe(nu: NodeUi, key: string)
-		if alive and nu.key == key and not nu.breathe and nu.holder.Parent then
-			nu.breathe = Motion.breathe(nu.holder, { peak = 1.06, period = 1.1 })
+		local want = if breatheTarget then breatheTarget() else nil
+		if alive and nu.key == key and not nu.breathe and nu.holder.Parent and want == nu.node.id then
+			nu.breathe = Motion.breathe(nu.holder, { peak = 1.04, period = 1.6 })
+		end
+	end
+	local function syncBreathe()
+		local want = if breatheTarget then breatheTarget() else nil
+		for id, nu in nodeUi do
+			if nu.breathe and id ~= want then
+				nu.breathe:cancel(false)
+				nu.breathe = nil
+				Motion.scaleOf(nu.holder).Scale = 1
+			end
+		end
+		local nu = if want then nodeUi[want] else nil
+		if nu and entranceDone then
+			startBreathe(nu, nu.key)
 		end
 	end
 
@@ -385,17 +452,24 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 			if chipText then
 				local p = nu.place
 				local textSize = Draw.size("micro")
-				local cw = math.min(math.max(board.cell.w - 2, p.size), math.floor(#chipText * textSize * 0.6) + board.chipH + 12)
+				local arrowOnly = chipText == ""
+				local cw = if arrowOnly then 2 * board.chipH + 4 else math.min(math.max(board.cell.w - 2, p.size), math.floor(#chipText * textSize * 0.6) + board.chipH + 12)
 				local chip = Draw.well(boardLayer, {
 					Name = "Gate_" .. nu.node.id, fill = C.paper, radius = T7.radius.chip - 2, outline = T7.outline.thin, AnchorPoint = Vector2.new(0.5, 0),
 					Position = UDim2.fromOffset(p.x, p.y + p.size / 2 - math.floor(board.chipH / 2)), Size = UDim2.fromOffset(cw, board.chipH), ZIndex = 7,
 				})
 				local lock = Draw.icon(chip, Draw.id("lock"), "lock", board.chipH - 4, T7.accent.gold.onLight)
 				lock.AnchorPoint, lock.Position = Vector2.new(0, 0.5), UDim2.new(0, 3, 0.5, 0)
-				Draw.text(chip, {
-					text = chipText, size = textSize, font = "display", fit = 9, Size = UDim2.new(1, -(board.chipH + 4), 1, 0),
-					Position = UDim2.fromOffset(board.chipH, 0),
-				})
+				if arrowOnly then
+					-- needs the skill before it: an arrow back along the path
+					local arrow = Ui.icon("arrow_right", board.chipH - 6, C.inkSoft, chip)
+					arrow.AnchorPoint, arrow.Position, arrow.Rotation = Vector2.new(1, 0.5), UDim2.new(1, -4, 0.5, 0), 180
+				else
+					Draw.text(chip, {
+						text = chipText, size = textSize, font = "display", fit = 9, Size = UDim2.new(1, -(board.chipH + 4), 1, 0),
+						Position = UDim2.fromOffset(board.chipH, 0),
+					})
+				end
 				nu.chip = chip
 			end
 		end
@@ -453,11 +527,26 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 		end
 	end
 
+	breatheTarget = function(): string?
+		local pick = if selected then views[selected] else nil
+		if pick and pick.canBuy and pick.rank == 0 then
+			return selected
+		end
+		for _, n in nodes do
+			local v = views[n.id]
+			if v and v.canBuy and v.rank == 0 then
+				return n.id
+			end
+		end
+		return nil
+	end
+
 	local function select(id: string, animate: boolean)
 		selected = id
 		memory.picked[branch] = id
 		placeSelection(animate)
 		renderDetail()
+		syncBreathe()
 	end
 
 	local function buildNodes(ramp: any)
@@ -638,9 +727,9 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 		elseif gate.kind == "Feature" then
 			return TreeCopy.render(T.lockLevel, { n = gate.value })
 		elseif #v.needs >= 2 then
-			return TreeCopy.render(TreeCopy.locks.RequiresBoth, { what = nodeCopy(v.needs[1]).name, other = nodeCopy(v.needs[2]).name })
+			return TreeCopy.render(T.needsBoth, { what = nodeCopy(v.needs[1]).name, other = nodeCopy(v.needs[2]).name })
 		end
-		return TreeCopy.render(TreeCopy.locks.Requires, { what = nodeCopy(v.needs[1] or n.requires[1] or "").name })
+		return TreeCopy.render(T.needs, { what = nodeCopy(gate.id or v.needs[1] or n.requires[1] or "").name })
 	end
 
 	renderDetail = function()
@@ -673,14 +762,25 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 		-- a phone's card is short: everything tightens a little so the cost chip never meets the button
 		local tight = not sheet and dh < 236
 
+		-- The stat row is sized first: the stat's whole name must show, so a long one takes two lines and the icon
+		-- tile gives up the height on a phone (QA round 3: "Paint damage" was clipped to "Paint").
+		local rowH = if tight then 24 elseif phone or sheet then 26 else 32
+		-- three text sizes on the card (A2): heading (name, button), label (words) and value (every number)
+		local labelSize = Draw.size("label")
+		local nowSize, nextSize = Draw.size("value"), Draw.size("value")
+		local fromText: string? = if tip.nodeNext ~= nil then nowValue(n.stat, tip.nodeNow) else nil
+		local toText = if tip.nodeNext ~= nil then value(n.stat, tip.nodeNext) else value(n.stat, tip.nodeNow)
+		local statRow = TreeModel.statRow7(sc.label, fromText, toText, colW, nowSize, nextSize, labelSize)
+		local statH = math.max(rowH, statRow.label.height + 2)
+
 		-- the icon tile, the name and the rank
-		local tile = if tight then 44 elseif phone or sheet then 48 else 64
+		local tile = if tight then math.max(36, 44 - (statH - rowH)) elseif sheet then 48 else Draw.pick({ 48, 56, 64 }) -- A7 card icon tile
 		local tileRamp = if look == "maxed" then T7.ramp("gold") elseif look == "locked" then T7.ramp("grey") else ramp
 		local _, tileFace = Draw.block(detailBody, {
 			Name = "Icon", Size = UDim2.fromOffset(tile, tile), Position = UDim2.fromOffset(pad, y), ramp = tileRamp,
-			radius = T7.radius.button, outline = T7.outline.normal, edge = T7.edge.chip + 1,
+			radius = T7.radius.button, outline = T7.outline.thin, edge = T7.edge.chip + 1, -- nested in a card: a 2 px outline (A3)
 		})
-		local ic, art = Draw.icon(tileFace, Draw.id("node", n.id), nc.icon, math.floor(tile * 0.74), C.white)
+		local ic, art = Draw.icon(tileFace, Draw.id("node", n.id), nc.icon, math.floor(tile * 0.75), C.white)
 		ic.AnchorPoint, ic.Position, ic.ZIndex = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), 3
 		Draw.dimIcon(ic, art, look == "locked", if look == "locked" then C.paperWell else C.white)
 		local nameX = pad + tile + 8
@@ -690,30 +790,34 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 			Name = "Name", text = nc.name, token = "heading", fit = 12, align = Enum.TextXAlignment.Left,
 			Size = UDim2.fromOffset(nameW, nameH), Position = UDim2.fromOffset(nameX, y + 2),
 		})
-		local rankText = if v.state == "soon" then T.soon else TreeCopy.render(T.rankOf, { rank = v.rank, max = v.maxRank })
-		Draw.text(detailBody, {
-			Name = "Rank", text = rankText, token = "micro", fit = 10, align = Enum.TextXAlignment.Left,
-			colour = if look == "maxed" then T7.accent.gold.onLight elseif look == "locked" then C.inkFaint else ramp.onLight,
-			Size = UDim2.fromOffset(nameW, tile - nameH - 6), Position = UDim2.fromOffset(nameX, y + nameH + 2),
+		-- the rank, as a small violet chip under the name (gold when maxed, grey when locked)
+		local rankText = if v.state == "soon" then T.soon else TreeCopy.render(T.rankChip, { rank = v.rank, max = v.maxRank })
+		local rankRamp = if look == "maxed" then T7.ramp("gold") elseif look == "locked" then T7.ramp("grey") else T7.ramp(T7.role.skill)
+		local rankH = math.min(tile - nameH - 4, 22)
+		local rankSize = math.min(labelSize, rankH - 6)
+		local rankW = math.min(nameW, math.ceil(#rankText * rankSize * 0.6) + 16)
+		local _, rankFace = Draw.block(detailBody, {
+			Name = "Rank", Size = UDim2.fromOffset(rankW, rankH), Position = UDim2.fromOffset(nameX, y + nameH + 3), ramp = rankRamp,
+			radius = T7.radius.chip - 2, outline = T7.outline.thin, edge = 2, bevel = false,
 		})
+		Draw.text(rankFace, { text = rankText, size = rankSize, font = "display", onColour = onColour(rankRamp), colour = if onColour(rankRamp) then nil else C.ink })
 		y += tile + (if tight then 4 else 6)
 
 		-- the button is pinned to the foot of the card; the rows above it share what is left
 		local btnH: number = if tight then Theme7.touchSize(1, "min") else Draw.pick(T7.component.button.height.large)
 		local btnY = dh - pad - btnH
-		local rowH = if tight then 24 elseif phone or sheet then 26 else 32
 		local afterLine = if tight then 2 else 4
 		local afterRows = if tight then 6 else 8
 		local afterChip = if tight then 6 else 10
 		local chipH: number = Draw.pick(T7.component.chip.height)
 		local maxed = look == "maxed"
-		local room = if sheet then btnY - pad - 2 * rowH - chipH - 22 else btnY - y - 40 - 2 * rowH - chipH - 22
+		local room = if sheet then btnY - pad - statH - rowH - chipH - 22 else btnY - y - 40 - statH - rowH - chipH - 22
 		local showMax = not maxed and n.maxRank > 1 and sc.kind ~= "flag" and room >= 0
-		local rows = 1 + (if showMax then 1 else 0)
-		local lower = rows * rowH + 4 + afterRows + (if maxed then 0 else chipH + afterChip)
+		local lower = statH + (if showMax then rowH else 0) + 4 + afterRows + (if maxed then 0 else chipH + afterChip)
 		local lineH = if sheet then math.max(24, dh - pad - y) else math.max(24, btnY - y - lower - afterLine)
 		Draw.text(detailBody, {
-			Name = "Line", text = nc.line, token = "body", scaled = 11, colour = C.inkSoft, align = Enum.TextXAlignment.Left, alignY = Enum.TextYAlignment.Top,
+			-- one short line of copy (40 characters at most; it may fold once in the narrow card), in the card's label size
+			Name = "Line", text = nc.line, size = labelSize, font = "bodyBold", wrapped = true, colour = C.inkSoft, align = Enum.TextXAlignment.Left, alignY = Enum.TextYAlignment.Top,
 			Size = UDim2.fromOffset(colW, lineH), Position = UDim2.fromOffset(pad, y),
 		})
 		local y2 = if sheet then pad else y + lineH + afterLine
@@ -722,25 +826,26 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 			Ui.make("Frame", { Name = "Rule", BorderSizePixel = 0, BackgroundColor3 = rgb(C.paperEdge), Position = UDim2.fromOffset(x2, at), Size = UDim2.fromOffset(colW, 2), Active = false, ZIndex = 2 }, detailBody)
 		end
 		-- "Crit chance   0% -> +3%": what this skill gives now and at the next rank (green)
-		local function valueRow(at: number, label: string, from: string?, to: string, toColour: number): TextLabel
-			local valuesW = math.floor(colW * 0.56)
-			local long = #label > 14
+		local function valueRow(at: number, height: number, label: string, from: string?, to: string, toColour: number): TextLabel
+			local row = if label == sc.label then statRow else TreeModel.statRow7(label, from, to, colW, nowSize, nextSize, labelSize)
+			local valuesW, fit = row.valuesW, row.label
+			-- the name is broken into lines by the model and never wrapped or cut by the engine
 			Draw.text(detailBody, {
-				Name = "Stat", text = label, size = Draw.size(if long then "micro" else "label"), font = "bodyBold", colour = C.inkSoft, wrapped = true,
-				align = Enum.TextXAlignment.Left, Size = UDim2.fromOffset(colW - valuesW - 2, rowH), Position = UDim2.fromOffset(x2, at),
+				Name = "Stat", text = table.concat(fit.lines, "\n"), size = fit.size, font = "bodyBold", colour = C.inkSoft,
+				align = Enum.TextXAlignment.Left, Size = UDim2.fromOffset(colW - valuesW - 4, height), Position = UDim2.fromOffset(x2, at),
 			})
-			local box: Frame = Ui.make("Frame", { Name = "Values", BackgroundTransparency = 1, Position = UDim2.fromOffset(x2 + colW - valuesW, at), Size = UDim2.fromOffset(valuesW, rowH), ZIndex = 2 }, detailBody)
+			local box: Frame = Ui.make("Frame", { Name = "Values", BackgroundTransparency = 1, Position = UDim2.fromOffset(x2 + colW - valuesW, at), Size = UDim2.fromOffset(valuesW, height), ZIndex = 2 }, detailBody)
 			Ui.make("UIListLayout", {
 				FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Right, VerticalAlignment = Enum.VerticalAlignment.Center,
 				Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder,
 			}, box)
 			if from then
-				local fl = Draw.text(box, { Name = "Now", text = from, token = "label", colour = C.inkSoft, Size = UDim2.new(0, 0, 1, 0) })
+				local fl = Draw.text(box, { Name = "Now", text = from, size = row.nowSize, font = Theme7.typeFont("value"), colour = C.inkSoft, Size = UDim2.new(0, 0, 1, 0) })
 				fl.AutomaticSize, fl.LayoutOrder = Enum.AutomaticSize.X, 1
 			end
-			local arrow = Ui.icon("arrowRight", 12, C.inkFaint, box)
+			local arrow = Ui.icon("arrow_right", 12, C.inkFaint, box)
 			arrow.LayoutOrder = 2
-			local tl = Draw.text(box, { Name = "Next", text = to, token = "bodyL", colour = toColour, Size = UDim2.new(0, 0, 1, 0) })
+			local tl = Draw.text(box, { Name = "Next", text = to, size = row.nextSize, font = Theme7.typeFont("value"), colour = toColour, Size = UDim2.new(0, 0, 1, 0) })
 			tl.AutomaticSize, tl.LayoutOrder = Enum.AutomaticSize.X, 3
 			return tl
 		end
@@ -748,13 +853,13 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 		y2 += 4
 		local green = T7.accent.green.onLight
 		if tip.nodeNext ~= nil then
-			nowValueLabel = valueRow(y2, sc.label, nowValue(n.stat, tip.nodeNow), value(n.stat, tip.nodeNext), green)
+			nowValueLabel = valueRow(y2, statH, sc.label, fromText, toText, green)
 		else
-			nowValueLabel = valueRow(y2, sc.label, nil, value(n.stat, tip.nodeNow), T7.accent.gold.onLight)
+			nowValueLabel = valueRow(y2, statH, sc.label, nil, toText, T7.accent.gold.onLight)
 		end
-		y2 += rowH
+		y2 += statH
 		if showMax then
-			valueRow(y2, T.atMax, nil, value(n.stat, tip.nodeMax), green)
+			valueRow(y2, rowH, T.atMax, nil, value(n.stat, tip.nodeMax), green)
 			y2 += rowH
 		end
 		rule(y2 + 1)
@@ -766,8 +871,10 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 				Name = "CostWord", text = T.cost, token = "label", colour = C.inkSoft, align = Enum.TextXAlignment.Left,
 				Size = UDim2.fromOffset(math.floor(colW * 0.3), chipH), Position = UDim2.fromOffset(x2, y2),
 			})
-			local costText = if n.cost == 1 then T.costOne else TreeCopy.render(T.costMany, { cost = n.cost })
-			local chipW = math.min(math.floor(colW * 0.68), #costText * 8 + chipH + 14)
+			-- a cost is an icon and a number (A2): the skill point token and how many
+			local costText = tostring(n.cost)
+			local valueSize = math.min(Draw.size("value"), chipH - 8)
+			local chipW = chipH + math.ceil(#costText * valueSize * 0.62) + 14
 			local violet = T7.ramp(T7.role.skill)
 			local ch, cf = Draw.block(detailBody, {
 				Name = "Cost", Size = UDim2.fromOffset(chipW, chipH), AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromOffset(x2 + colW, y2),
@@ -776,8 +883,8 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 			local token = Draw.icon(cf, Draw.id(TreeCopy.pointIcon.key), TreeCopy.pointIcon.fallback, chipH - 9, C.white)
 			token.AnchorPoint, token.Position, token.ZIndex = Vector2.new(0, 0.5), UDim2.new(0, 5, 0.5, 0), 3
 			Draw.text(cf, {
-				text = costText, token = "label", font = "display", onColour = true, fit = 10,
-				Size = UDim2.new(1, -(chipH + 4), 1, 0), Position = UDim2.fromOffset(chipH - 2, 0),
+				text = costText, size = valueSize, font = Theme7.typeFont("value"), onColour = true,
+				Size = UDim2.new(1, -(chipH + 2), 1, 0), Position = UDim2.fromOffset(chipH - 2, 0),
 			})
 			costChip = ch
 		end
@@ -831,12 +938,16 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 			text = TreeCopy.render(T.respecCost, { coins = Format.coins(r.cost) })
 		end
 		local variant = T7.component.button.variants[if armed then "danger" else "quiet"]
+		-- A4 small button: as wide as its label plus 16 px each side (never the whole card), 2 px outline, 4 px edge
+		local textSize = Draw.size("label")
+		local wide = math.min(rr.w, math.ceil(#text * textSize * 0.6) + 32)
 		local h, f = Draw.block(resetSlot, {
-			Name = "Button", Size = UDim2.fromScale(1, 1), ramp = T7.ramp(variant.accent), radius = T7.radius.button,
-			outline = T7.outline.normal, edge = if small then T7.edge.chip + 1 else T7.edge.card, button = true,
+			Name = "Button", Size = if small then UDim2.fromScale(1, 1) else UDim2.new(0, wide, 1, 0), AnchorPoint = Vector2.new(0.5, 0),
+			Position = UDim2.fromScale(0.5, 0), ramp = T7.ramp(variant.accent), radius = T7.radius.button - 2,
+			outline = if small then T7.outline.normal else T7.outline.thin, edge = 4, button = true,
 		})
 		local label = Draw.text(f, {
-			text = text, token = if small then "micro" else "label", font = "display", onColour = armed, fit = 9,
+			text = text, size = textSize, font = "display", onColour = armed, fit = 9,
 			colour = if armed then nil else C.ink, Size = UDim2.new(1, -8, 1, 0), Position = UDim2.fromOffset(4, 0),
 		})
 		if not r.can and not armed then
@@ -930,6 +1041,7 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 		paintPoints(animate)
 		renderDetail()
 		renderReset()
+		syncBreathe()
 	end
 
 	setBranch = function(id: string)
@@ -1087,6 +1199,10 @@ function TreeView.mount(content: Instance, api: any, args: any?)
 	end))
 	holder.Destroying:Once(function()
 		alive = false
+		if scroller and scrollWas then
+			scroller.ScrollBarThickness = scrollWas.thickness
+			scroller.ScrollingEnabled = scrollWas.enabled
+		end
 		for _, d in disconnects do
 			d()
 		end

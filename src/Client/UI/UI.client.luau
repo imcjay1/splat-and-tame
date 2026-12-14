@@ -6,6 +6,7 @@
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
+local GuiService = game:GetService("GuiService")
 
 local UI = script.Parent
 
@@ -43,6 +44,7 @@ local StageActions = require(UI.StageActions)
 local StageBanner = require(UI.StageBanner)
 local Stands = require(UI.Stands)
 local Toasts = require(UI.Toasts)
+local ToastQueue = require(script.Parent.ToastQueue)
 local Theme = require(UI.Theme)
 local Ui = require(UI.UiKit)
 
@@ -149,6 +151,10 @@ StageBanner.setCoinHooks(Hud.coinsTarget, function(n: number)
 end)
 AlphaPlates.init()
 Banners.setCinematicProbe(Cinematics.isPlaying)
+-- polish 8: the Golden Flock is a normal toast (tone "flock": the flock icon), so it waits for panels like the rest
+Banners.setFlockToast(function(text: string, seconds: number)
+	Toasts.showText("flock", text, "flock", seconds)
+end)
 
 ------------------------------------------------------------------------ layout
 local function applyLayout()
@@ -165,6 +171,18 @@ local function applyLayout()
 	Hud.applyLayout(info, rects)
 	Toasts.applyLayout(rects.toasts, rects.toastRows)
 	Banners.applyLayout(info)
+	-- the coin plate stays while a panel is open, so the panel's top clears it (Cameron, 14 Dec)
+	Panels.setTopClear(function(): number?
+		local okI, tl = pcall(function()
+			return GuiService:GetGuiInset()
+		end)
+		local inset = if okI and tl then (tl :: Vector2).Y else 0
+		-- phones keep the full panel height: the coin plate moves into the header slab instead (Hud.setPlateSpot)
+		if info.form == "phone" then
+			return nil
+		end
+		return Layout.panelClearPx(rects, info.scale, inset)
+	end)
 	Panels.applyLayout(info)
 	Notify.applyLayout(info, rects)
 	Leaderboard.applyLayout(function(rowCount: number)
@@ -350,6 +368,10 @@ Net.onEvent("Notify", function(key: string, params: any)
 		return
 	end
 	if action.kind == "toast" then
+		-- QA ui7c M4: a gate card that just opened already showed its pet slot tile; no second announcement
+		if (action.key == "PetSlotGained" or action.key == "PetSlotGainedOne") and StageBanner.anyRecentGate(12) then
+			return
+		end
 		Toasts.show(action.key :: string, action.params)
 	elseif action.kind == "panel" then
 		-- through the popup queue: it waits for a cinematic or an open panel instead of landing on top of it
@@ -423,18 +445,77 @@ local function seatToasts()
 		local r, rows = Layout.toastsOverPanel(info, rects, bottom)
 		Toasts.applyLayout(r, rows)
 	else
-		Toasts.applyLayout(rects.toasts, rects.toastRows)
+		-- polish 8 (Toasts 4): always 8 px under the coin plate, so a toast and the plate can never overlap
+		-- a compact phone's lane is already under the whole top row (the objective sits beside the plate there)
+		Toasts.applyLayout(if rects.compact then rects.toasts else ToastQueue.underPlate(rects.toasts, rects.coins, info.viewW, info.margin.left), rects.toastRows)
 	end
 end
+local platePanel: string? = nil
+-- Phones: where the coin plate goes while a panel is open (inside the header slab, left of the X). nil elsewhere.
+-- Where the coin plate docks while a coin-spending panel is open: inside its header slab, left of the X (Layout.
+-- plateInHeader), on every form. nil on a popup, whose header has no room (QA ui7 round 2, N9).
+local function headerPlateSpot(): { x: number, y: number, scale: number }?
+	local info = currentInfo
+	if not info or Panels.isPopup() then
+		return nil
+	end
+	local okI, tl = pcall(function()
+		return GuiService:GetGuiInset()
+	end)
+	local insetTop = if okI and tl then (tl :: Vector2).Y else 0
+	local shell, pscale = Panels.shell()
+	local rects = Layout.hud(info, Hud.buttonCount(), Hud.layoutOpts())
+	local spot = Layout.plateInHeader(shell, pscale, info.scale, insetTop, rects.coins)
+	return { x = spot.x, y = spot.y, scale = spot.scale }
+end
+
+-- ui8 plan #3 (design lead, docs/ui_polish8.md): the floating coin plate competed with every panel. Only panels that
+-- spend coins keep a coin readout, inside the header: Shop and Eggs draw their own; Pets (level up, fuse), Rebirth
+-- and the stage pod stand dock the HUD plate in theirs. Everywhere else (Quests, Index, Skills, Settings, Map, Daily,
+-- Welcome back...) the plate is put away while the panel is open.
+local COIN_DOCK: { [string]: boolean } = { pets = true, rebirth = true, stageEgg = true }
+
+local function plateHiddenFor(cur: string?): boolean
+	if cur == nil then
+		return false
+	end
+	return COIN_DOCK[cur] ~= true
+end
+
+local function panelPlateSpot(cur: string?): { x: number, y: number, scale: number }?
+	local info = currentInfo
+	if not info or plateHiddenFor(cur) then
+		return nil
+	end
+	local spot = headerPlateSpot()
+	if spot then
+		return spot
+	end
+	-- a spending popup: the plate stays at its own place, lifted above the scrim at full brightness
+	local rects = Layout.hud(info, Hud.buttonCount(), Hud.layoutOpts())
+	return { x = rects.coins.x, y = rects.coins.y, scale = 1 }
+end
+
 task.spawn(function()
 	while true do
 		task.wait(0.25)
 		local open = Panels.isOpen()
+		local cur = if open then Panels.current() else nil
 		if open ~= toastsOverPanel then
 			toastsOverPanel = open
 			seatToasts()
 			Toasts.setPanelOpen(open)
+			Hud.setCoinsOnly("panel", open) -- QA ui7 B6: behind a panel only the coin plate stays
+			Hud.setPlateSpot(if open then panelPlateSpot(cur) else nil) -- a coin-spending panel docks the plate in its header (ui8 #3)
 		end
+		-- one panel replaced by another (a popup-sized one has a different header): re-seat the plate
+		if open and cur ~= platePanel then
+			Hud.setPlateSpot(panelPlateSpot(cur))
+		end
+		-- one rule, every tick (an earlier second call un-hid the plate on PC a quarter second after it hid): after
+		-- the move, so its fade is never cancelled
+		Hud.setPlateHidden(open and plateHiddenFor(cur))
+		platePanel = cur
 		if not open then
 			while #deferred > 0 do
 				local d = table.remove(deferred, 1) :: any

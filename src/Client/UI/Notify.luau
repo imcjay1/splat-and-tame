@@ -16,6 +16,7 @@ local Format = require(script.Parent.Format)
 local Motion = require(script.Parent.Motion)
 local NotifyStack = require(script.Parent.NotifyStack)
 local Present = require(script.Parent.Present)
+local LevelUpStage = require(script.Parent.LevelUpStage)
 local Cursor = require(script.Parent.Cursor)
 local Theme = require(script.Parent.Theme)
 local Theme7 = require(script.Parent.Theme7)
@@ -40,6 +41,9 @@ export type PopupSpec = {
 	rows: { { icon: string?, text: string } }?, -- reward lines, staggered in
 	button: Button?, secondary: Button?,
 	autoClose: number?, sound: string?, confetti: number?,
+	burst: number?, -- a ray burst turning behind the card, this many times its size (the level-up card)
+	stage: { level: number }?, -- the player's level-up: a staged celebration (LevelUpStage) instead of the generic card
+	rowsTitle: string?, -- a small heading over the reward lines
 	onShow: (() -> ())?, onClose: (() -> ())?,
 }
 export type SideSpec = { key: string, text: string, tone: string?, icon: string?, seconds: number? }
@@ -123,17 +127,74 @@ local function closeCard(instant: boolean?)
 	end
 end
 
+-- Pass 7 (QA ui7 M5): every generic card is a Paintbox popup: a paper body with the ink outline, a header slab in the
+-- card's colour carrying its 3D icon and title, ink text on paper, the amount in hero gold, buttons sized to fit.
+local ACCENT7: { [string]: string } = { good = "green", info = "blue", warn = "orange", bad = "red" }
+
+-- Polish pass 8 (#8): the player's level-up is a celebration, not a dialog. LevelUpStage draws it (violet slab, the
+-- level badge in mega, LEVEL UP in hero, reward tiles, rays, one "Nice!" button); the queue, the scrim, the cursor
+-- and the close are the same as every other card's.
+local function buildLevelStage(spec: PopupSpec)
+	local st: any
+	st = LevelUpStage.build(rootFrame, {
+		level = (spec.stage :: any).level, rows = spec.rows, viewW = viewW, viewH = viewH, form = Ui.form(),
+		heroText = Copy.ui7skills.levelUpHero, buttonText = Copy.ui7skills.nice,
+		onPrimary = function()
+			local c = card
+			if not c or c.closing or c.holder ~= st.holder then
+				return
+			end
+			st.leave() -- rays off, the skill point token flies to the Skills tile
+			closeCard()
+		end,
+	})
+	card = { holder = st.holder, face = st.face, closing = false, panel = false, seenOpen = true, openedAt = os.clock(), spec = spec, done = pendingDone or function() end }
+	backdrop.Visible = true
+	Cursor.hold("popup")
+	Audio.play(spec.sound or "uiOpen", 0.7)
+	Motion.open(st.face, { backdrop = backdrop, blur = false })
+	st.play()
+	if spec.onShow then
+		task.spawn(spec.onShow)
+	end
+end
+
 local function buildCard(spec: PopupSpec)
+	if spec.stage then
+		buildLevelStage(spec)
+		return
+	end
 	local accent = (ToastQueue.TONES :: any)[spec.accent or "info"] or ToastQueue.TONES.info
-	local w = math.min(360, viewW - 32)
+	local ramp = ACCENT7[spec.accent or "info"] or (if Theme7.accent[spec.accent or ""] then spec.accent :: string else "blue")
+	local cov = Theme7.popupCoverage[Ui.form()] or Theme7.popupCoverage.phone
+	local w = math.floor(math.clamp(viewW * cov.w, 300, 460))
 	local pad = 18
-	local y = pad
 	local holder, face = Ui.surface({
 		Name = "Popup", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(w, 100),
-		radius = Theme.radius.large, elevation = 3, fill = "surface", canvas = true, ZIndex = 5,
+		radius = Theme7.radius.panel, elevation = 3, fill = "paper", stroke = Theme7.outline.panel, canvas = true, ZIndex = 5,
 	}, rootFrame)
-	local function line(text: string, token: string, colour: number, h: number): TextLabel
-		local l = Ui.text({ text = text, type = token, colour = colour, wrapped = true, scaled = true, Size = UDim2.new(1, -pad * 2, 0, h), Position = UDim2.fromOffset(pad, y), ZIndex = 5 }, face)
+	local hdr = Ui.header(face, "unlock", spec.title or "", spec.icon, { variant = ramp, closeSpace = 0 })
+	if spec.burst and not Motion.isReduced() then
+		-- behind the card (the holder is not clipped): slow rays in the card's colour, gone with the card
+		local rays = Ui.burst(holder)
+		rays.Size = UDim2.fromScale(spec.burst, spec.burst)
+		rays.ZIndex = 0
+		local tint = Ui.rgb(Theme7.ramp(ramp).top)
+		for _, d in rays:GetDescendants() do
+			if d:IsA("ImageLabel") then
+				d.ImageColor3 = tint
+				d.ImageTransparency = 0.25
+			elseif d:IsA("Frame") then
+				d.BackgroundColor3 = tint
+				d.BackgroundTransparency = 0.45
+			end
+		end
+		Motion.popIn(rays, { from = 0.4, delay = 0.05 })
+		Motion.loop(rays, 18, "linear", { Rotation = 360 }, false)
+	end
+	local y = hdr.frame.Size.Y.Offset + 12
+	local function line(text: string, token: string, _colour: number, h: number): TextLabel
+		local l = Ui.text({ text = text, type = token, ink = true, wrapped = true, scaled = true, Size = UDim2.new(1, -pad * 2, 0, h), Position = UDim2.fromOffset(pad, y), ZIndex = 5 }, face)
 		y += h + 8
 		return l
 	end
@@ -142,17 +203,7 @@ local function buildCard(spec: PopupSpec)
 	local surface = Theme.grad.surface
 	local titleColour = TierStyle.readableOn(accent[1], { surface.top, surface.bottom }, NotifyStack.TITLE_CONTRAST)
 	local staged: { GuiObject } = {}
-	if spec.icon then
-		local ic = Ui.icon(spec.icon, 56, nil, face)
-		ic.AnchorPoint = Vector2.new(0.5, 0)
-		ic.Position = UDim2.new(0.5, 0, 0, y)
-		ic.ZIndex = 5
-		y += 56 + 8
-		table.insert(staged, ic)
-	end
-	if spec.title then
-		table.insert(staged, line(spec.title, "heading", titleColour, 34))
-	end
+	local _ = titleColour -- the title lives in the header slab now
 	local amountLabel: TextLabel? = nil
 	local am = spec.amount
 	if am then
@@ -161,7 +212,7 @@ local function buildCard(spec: PopupSpec)
 		local ic = Ui.icon(am.icon or "coin", 44, nil, row)
 		ic.LayoutOrder = 1
 		local fmt: (number) -> string = am.format or (Format.coins :: any)
-		local l = Ui.text({ text = fmt(am.from or 0), type = "display", colour = Theme.colours.coin, Size = UDim2.fromOffset(0, 52), ZIndex = 5 }, row)
+		local l = Ui.text({ text = fmt(am.from or 0), type = "hero", font = "hero", colour = Theme7.accent.gold.base, Size = UDim2.fromOffset(0, 52), ZIndex = 5 }, row)
 		l.AutomaticSize = Enum.AutomaticSize.X
 		l.LayoutOrder = 2
 		amountLabel = l
@@ -170,7 +221,15 @@ local function buildCard(spec: PopupSpec)
 	if spec.body then
 		local bodySize = Theme.type("body", Ui.form(), Ui.scale())
 		local bodyH = NotifyStack.textHeight(#spec.body, w - pad * 2, bodySize)
-		table.insert(staged, line(spec.body, "body", Theme.colours.text, bodyH))
+		table.insert(staged, line(spec.body, "body", Theme7.colours.ink, bodyH))
+	end
+	if spec.rowsTitle and spec.rows and #spec.rows > 0 then
+		local heading = Ui.text({
+			Name = "RowsTitle", text = spec.rowsTitle, type = "micro", colour = Theme7.ramp(ramp).onLight, outline = false, align = Enum.TextXAlignment.Left,
+			Size = UDim2.new(1, -pad * 2, 0, 18), Position = UDim2.fromOffset(pad, y), ZIndex = 5,
+		}, face)
+		y += 22
+		table.insert(staged, heading)
 	end
 	for _, r in spec.rows or {} do
 		local row = Ui.make("Frame", { Name = "Row", BackgroundTransparency = 1, Size = UDim2.new(1, -pad * 2, 0, 30), Position = UDim2.fromOffset(pad, y), ZIndex = 5 }, face)
@@ -181,7 +240,7 @@ local function buildCard(spec: PopupSpec)
 			ic.ZIndex = 5
 			x = 34
 		end
-		Ui.text({ text = r.text, type = "body", colour = Theme.colours.text, align = Enum.TextXAlignment.Left, scaled = true, Size = UDim2.new(1, -x, 1, 0), Position = UDim2.fromOffset(x, 0), ZIndex = 5 }, row)
+		Ui.text({ text = r.text, type = "body", ink = true, align = Enum.TextXAlignment.Left, scaled = true, Size = UDim2.new(1, -x, 1, 0), Position = UDim2.fromOffset(x, 0), ZIndex = 5 }, row)
 		y += 34
 		table.insert(staged, row)
 	end
@@ -192,13 +251,14 @@ local function buildCard(spec: PopupSpec)
 		table.insert(buttons, { def = spec.secondary, primary = false })
 	end
 	table.insert(buttons, { def = spec.button or {}, primary = true })
-	local bw = (w - pad * 2 - (#buttons - 1) * 10) / #buttons
+	-- buttons always fit inside the card (QA ui7 M5: the OK button ran off the right edge)
+	local bw = math.floor((w - pad * 2 - (#buttons - 1) * 10) / #buttons)
 	local primaryFace: GuiObject? = nil
 	for i, b in buttons do
 		local def = b.def
 		local btn = Ui.button({
-			label = def.text or Copy.notify.ok, variant = def.variant or (if b.primary then "good" else "button"),
-			width = bw, height = btnH, Position = UDim2.fromOffset(pad + (i - 1) * (bw + 10), y), ZIndex = 6,
+			label = def.text or Copy.notify.ok, variant = def.variant or (if b.primary then "green" else "paper"),
+			width = bw, height = btnH, minSize = math.min(48, bw), Position = UDim2.fromOffset(pad + (i - 1) * (bw + 10), y), ZIndex = 6,
 			onClick = function()
 				local c = card
 				if not c or c.closing then
@@ -240,7 +300,9 @@ local function buildCard(spec: PopupSpec)
 	if (spec.confetti or 0) > 0 then
 		task.delay(0.2, function()
 			if holder.Parent then
-				Motion.confetti(holder.AbsolutePosition + Vector2.new(holder.AbsoluteSize.X / 2, 20), spec.confetti :: number, { accent[1], Theme.colours.coin, Theme.colours.white })
+				-- a card in a Paintbox ramp (the violet level-up) throws its own colour; tone cards keep theirs
+				local own: number = if Theme7.accent[spec.accent or ""] then Theme7.ramp(ramp).base else accent[1]
+				Motion.confetti(holder.AbsolutePosition + Vector2.new(holder.AbsoluteSize.X / 2, 20), spec.confetti :: number, { own, Theme.colours.coin, Theme.colours.white })
 			end
 		end)
 	end
@@ -359,17 +421,47 @@ end
 -- ("Puff Bun reached level 3"). `name` is the pet's name for pet level-ups.
 function Notify.levelUp(opts: { level: number, name: string?, big: boolean?, rows: { { icon: string?, text: string } }?, id: string?, onClose: (() -> ())? })
 	if opts.big then
+		-- QA N17: level and skill moments are violet (Theme7.role.skill), the point is the skill point token, and a
+		-- player's every-5th level is the bigger moment: rays behind the card, more confetti and a named reward list.
+		local player = opts.name == nil
+		local milestone = player and opts.level % 5 == 0
+		local rows = opts.rows
+		if player and rows then
+			rows = table.clone(rows)
+			for i, r in rows do
+				if r.icon == "star" then
+					rows[i] = { icon = "skillpoint", text = r.text } -- callers still name the old glyph for the point
+				end
+			end
+		end
+		if player then
+			-- pass 8: the staged celebration. No "You reached level N" and no reward caption: the badge says it.
+			Notify.popup({
+				id = opts.id or "levelUp", priority = Notify.priority.normal, sound = "petLevelUp",
+				stage = { level = opts.level }, rows = rows, onClose = opts.onClose,
+			})
+			if milestone then
+				Audio.play("goalDone", 0.5)
+			end
+			return
+		end
+		-- a pet's big level-up keeps the card; its violet header carries the gold star (the green arrow fought it)
 		Notify.popup({
-			id = opts.id or "levelUp", priority = Notify.priority.normal, accent = "good", icon = "star", sound = "petLevelUp", confetti = 24,
+			id = opts.id or "levelUp", priority = Notify.priority.normal, accent = Theme7.role.skill, icon = "star", sound = "petLevelUp",
+			confetti = if milestone then 60 else 24, burst = if milestone then 2.6 else nil,
+			rowsTitle = if milestone then Copy.render(Copy.ui7skills.levelReward, { level = opts.level }) else nil,
 			title = Copy.render(Copy.notify.levelUpTitle, { level = opts.level }),
 			body = if opts.name then Copy.render(Copy.notify.petLevelUp, { pet = opts.name, level = opts.level }) else Copy.render(Copy.notify.levelUpBody, { level = opts.level }),
-			rows = opts.rows, onClose = opts.onClose,
+			rows = rows, onClose = opts.onClose,
 		})
+		if milestone then
+			Audio.play("goalDone", 0.5)
+		end
 		return
 	end
 	Audio.play("petLevelUp", 0.6)
 	Notify.side({
-		key = "LevelUp:" .. (opts.name or "player"), tone = "good", icon = "star",
+		key = "LevelUp:" .. (opts.name or "player"), tone = "good", icon = "level_up",
 		text = if opts.name then Copy.render(Copy.notify.petLevelUp, { pet = opts.name, level = opts.level }) else Copy.render(Copy.notify.levelUpBody, { level = opts.level }),
 	})
 end
