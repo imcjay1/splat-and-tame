@@ -4,8 +4,9 @@
 --
 -- Reward amounts: coins are a share of the next gate the player faces (gateFraction), like Retention's milestones,
 -- so a gift is worth the same effort at every stage.
--- TODO(econ/pacing9): replace the gateFraction numbers with the economy agent's EconBudget helpers
--- (src/Shared/Logic/EconBudget) once they land on main; the shapes below stay.
+-- Pass 9 economy (docs/economy9.md): the numbers below are sized against Config.EconBudget (PlaytimeGift, DailySpin,
+-- ServerEvent, all live). The coin gifts of one session add up to about a tenth of a gate (about a minute of
+-- progress); the things (a pod, a skill point, luck) are the bigger part of the ladder.
 --
 -- Reward kinds (Data's grantReward bundle): coins (gateFraction), luckMinutes, points (skill points), pod
 -- ("CurrentIsland" a free pod now, "Shiny" the next pod tames a Shiny, "GoldChance" the next pod may roll Gold),
@@ -24,14 +25,14 @@ local Sessions = {
 	-- Gifts come due at these minutes of the current session (the server's clock, from join) and are paid at once.
 	-- They reset every session; a rejoin starts the ladder again. The last is at 30 minutes.
 	gifts = {
-		{ id = "G1", minute = 1, reward = { gateFraction = 0.03 }, icon = "stat_coins" },
-		{ id = "G2", minute = 3, reward = { gateFraction = 0.05 }, icon = "stat_coins" },
+		{ id = "G1", minute = 1, reward = { gateFraction = 0.01 }, icon = "stat_coins" },
+		{ id = "G2", minute = 3, reward = { gateFraction = 0.02 }, icon = "stat_coins" },
 		{ id = "G3", minute = 5, reward = { luckMinutes = 5 }, icon = "stat_luck" },
-		{ id = "G4", minute = 8, reward = { gateFraction = 0.08 }, icon = "stat_coins" },
+		{ id = "G4", minute = 8, reward = { gateFraction = 0.03 }, icon = "stat_coins" },
 		{ id = "G5", minute = 12, reward = { pod = "CurrentIsland" }, icon = "egg" },
 		{ id = "G6", minute = 15, reward = { points = 1 }, icon = "skillpoint" },
-		{ id = "G7", minute = 20, reward = { gateFraction = 0.12 }, icon = "stat_coins" },
-		{ id = "G8", minute = 25, reward = { luckMinutes = 10 }, icon = "stat_luck" },
+		{ id = "G7", minute = 20, reward = { gateFraction = 0.04 }, icon = "stat_coins" },
+		{ id = "G8", minute = 25, reward = { luckMinutes = 5 }, icon = "stat_luck" },
 		{ id = "G9", minute = 30, reward = { spins = 1, pod = "GoldChance" }, icon = "golden" },
 	} :: { Gift },
 
@@ -46,7 +47,7 @@ local Sessions = {
 			{ id = "CoinsBig", weight = 10, reward = { gateFraction = 0.20 }, icon = "coin", colour = "gold" },
 			{ id = "Point", weight = 8, reward = { points = 1 }, icon = "skillpoint", colour = "violet" },
 			{ id = "ShinyPod", weight = 5, reward = { pod = "Shiny" }, icon = "shiny", colour = "blue" },
-			{ id = "Jackpot", weight = 2, reward = { gateFraction = 0.50 }, icon = "crown", colour = "red" },
+			{ id = "Jackpot", weight = 2, reward = { gateFraction = 0.25 }, icon = "crown", colour = "red" },
 		} :: { Segment },
 		maxExtra = 3, -- banked extra spins never pass this
 	},
@@ -57,7 +58,7 @@ local Sessions = {
 	events = {
 		defs = {
 			{ id = "LuckyHour", luck = 2, coins = 1, minutes = 10, icon = "stat_luck", colour = "green" },
-			{ id = "CoinRush", luck = 1, coins = 2, minutes = 5, icon = "stat_coins", colour = "gold" },
+			{ id = "CoinRush", luck = 1, coins = 1.5, minutes = 5, icon = "stat_coins", colour = "gold" },
 			{ id = "RareRain", luck = 1.5, coins = 1, minutes = 4, icon = "rare", colour = "violet" },
 		} :: { EventDef },
 		-- Global schedule, per UTC hour: { id, startMinute, everyHours (1 = every hour), hourOffset }.

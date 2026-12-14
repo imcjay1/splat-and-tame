@@ -47,6 +47,7 @@ local Logic = {
 	Quests = require(LogicFolder:WaitForChild("Quests")),
 	Design4 = require(LogicFolder:WaitForChild("Design4")),
 	StageStamps = require(LogicFolder:WaitForChild("StageStamps")), -- pass 9, R5
+	EconBudget = require(LogicFolder:WaitForChild("EconBudget")), -- pass 9 reward budget (session reward decay)
 }
 
 local E = Engine.create({

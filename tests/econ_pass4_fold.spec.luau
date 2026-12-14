@@ -367,20 +367,20 @@ t.test("IndexSets: step keys are not whole sets; Shiny and Gold sets feed luck a
 	t.near(E.damageBonus(s), 0.25 + 0.2, 1e-12, "the Perks stat provider: Gold set + rebirth Paint perk")
 end)
 
-t.test("offline: 40% for 2 hours; Night Shift, Long Nap and the streak raise it to their ceilings", function()
+t.test("offline: 30% (pass 9) for 2 hours; Night Shift, Long Nap and the streak raise it to their ceilings", function()
 	local s, ctx = quiet(), ctxAt(NOW)
 	Env.tame(s, ctx, "Emberbrush") -- 6 a second
 	local rules = E.offlineRules(s, NOW)
-	t.eq(rules.rate, 0.4); t.eq(rules.capSeconds, 2 * 3600)
+	t.eq(rules.rate, 0.3); t.eq(rules.capSeconds, 2 * 3600)
 	rankAll(s, "OfflineRate"); rankAll(s, "OfflineHours")
 	s.data.daily = { streak = 30, lastClaimDay = Daily.dayOf(NOW), best = 30, graceDay = 0 }
 	rules = E.offlineRules(s, NOW)
-	t.near(rules.rate, 0.6, 1e-9); t.eq(rules.capSeconds, 10 * 3600) -- 2 + 4 (Long Nap) + 4 (30-day streak)
+	t.near(rules.rate, 0.5, 1e-9); t.eq(rules.capSeconds, 10 * 3600) -- 2 + 4 (Long Nap) + 4 (30-day streak)
 	local income = E.incomePerSecond(s, NOW)
 	s.data.lastOnlineAt = NOW - 48 * 3600
 	E.onLoad(s, ctx)
 	t.eq(s.data.offline.pendingSeconds, 10 * 3600)
-	t.near(s.data.offline.pendingCoins, math.floor(income * 0.6 * 10 * 3600), 1)
+	t.near(s.data.offline.pendingCoins, math.floor(income * 0.5 * 10 * 3600), 1)
 end)
 
 t.test("streak: grace once a week, tiers, and the standing bonus only while alive", function()
