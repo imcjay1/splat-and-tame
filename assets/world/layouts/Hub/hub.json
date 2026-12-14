@@ -526,7 +526,7 @@
    "role": "penFence"
   },
   {
-   "kit": "T_Path_Straight_B",
+   "kit": "H_PlotPath_A",
    "p": [
     -96.0,
     3.0,
@@ -535,7 +535,7 @@
    "yaw": 0,
    "solid": false,
    "class": "path",
-   "palette": "Meadow"
+   "plot": "Plot1"
   },
   {
    "kit": "H_FlowerBed_A",
@@ -945,16 +945,21 @@
    "role": "penFence"
   },
   {
-   "kit": "T_Path_Straight_B",
+   "kit": "H_PlotPath_A",
    "p": [
     0.0,
     3.0,
-    -120.0
+    -119.95
    ],
    "yaw": 0,
    "solid": false,
    "class": "path",
-   "palette": "Meadow"
+   "plot": "Plot2",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
   },
   {
    "kit": "H_FlowerBed_A",
@@ -1369,7 +1374,7 @@
    "role": "penFence"
   },
   {
-   "kit": "T_Path_Straight_B",
+   "kit": "H_PlotPath_A",
    "p": [
     96.0,
     3.0,
@@ -1378,7 +1383,7 @@
    "yaw": 0,
    "solid": false,
    "class": "path",
-   "palette": "Meadow"
+   "plot": "Plot3"
   },
   {
    "kit": "H_FlowerBed_A",
@@ -1788,7 +1793,7 @@
    "role": "penFence"
   },
   {
-   "kit": "T_Path_Straight_B",
+   "kit": "H_PlotPath_A",
    "p": [
     72.0,
     3.0,
@@ -1797,7 +1802,7 @@
    "yaw": 90,
    "solid": false,
    "class": "path",
-   "palette": "Meadow"
+   "plot": "Plot4"
   },
   {
    "kit": "H_FlowerBed_A",
@@ -2217,7 +2222,7 @@
    "role": "penFence"
   },
   {
-   "kit": "T_Path_Straight_B",
+   "kit": "H_PlotPath_A",
    "p": [
     96.0,
     3.0,
@@ -2226,7 +2231,7 @@
    "yaw": 0,
    "solid": false,
    "class": "path",
-   "palette": "Meadow"
+   "plot": "Plot5"
   },
   {
    "kit": "H_FlowerBed_A",
@@ -2641,7 +2646,7 @@
    "role": "penFence"
   },
   {
-   "kit": "T_Path_Straight_B",
+   "kit": "H_PlotPath_A",
    "p": [
     0.0,
     3.0,
@@ -2650,7 +2655,7 @@
    "yaw": 0,
    "solid": false,
    "class": "path",
-   "palette": "Meadow"
+   "plot": "Plot6"
   },
   {
    "kit": "H_FlowerBed_A",
@@ -3070,7 +3075,7 @@
    "role": "penFence"
   },
   {
-   "kit": "T_Path_Straight_B",
+   "kit": "H_PlotPath_A",
    "p": [
     -96.0,
     3.0,
@@ -3079,7 +3084,7 @@
    "yaw": 0,
    "solid": false,
    "class": "path",
-   "palette": "Meadow"
+   "plot": "Plot7"
   },
   {
    "kit": "H_FlowerBed_A",
@@ -3494,16 +3499,16 @@
    "role": "penFence"
   },
   {
-   "kit": "T_Path_Straight_B",
+   "kit": "H_PlotPath_A",
    "p": [
     -72.0,
     3.0,
     0.0
    ],
-   "yaw": 90,
+   "yaw": 270,
    "solid": false,
    "class": "path",
-   "palette": "Meadow"
+   "plot": "Plot8"
   },
   {
    "kit": "H_FlowerBed_A",

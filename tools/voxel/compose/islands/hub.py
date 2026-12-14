@@ -716,7 +716,8 @@ class Hub:
                                       "note": "beside the pen gate, 13 studs from the spawn pad, axis-aligned"}
             # the path out of the far gate to the plot edge (and on to the plaza or the north promenade)
             pp = w(0, -24)
-            self.path(pp[0], pp[2], along_x=abs(view[0]) > 0, y=PLOT_Y)
+            # (hub9b) H_PlotPath: the T_Path tiles' open ends showed as slits at the raised terrace's edge
+            self.add("H_PlotPath_A", pp[0], PLOT_Y, pp[2], yaw, cls="path", plot=P)
             self.plot_decor(P, w, yaw)
             self.plot_room(P, cx, cz, yaw, R, o)
             # onboarding targets and the reserved spots (OnboardingTarget, GuideKey, PlotIndex; PlotNestSpot and
