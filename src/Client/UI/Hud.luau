@@ -197,6 +197,8 @@ local goalExpandUntil = 0
 local goalFoldAt = 0
 local fanOpen = false
 local fanCloseAt = 0
+local fanToggledAt = 0
+local FAN_DEBOUNCE = 0.3 -- one tap, one toggle, whichever input path reports it first
 local moreBadgeN = 0
 local centreBusy = false -- a centre moment or a panel is up (applyCoinsOnly)
 local plateHidden = false
@@ -261,11 +263,15 @@ local function setFan(open: boolean)
 		return
 	end
 	fanOpen = open
+	fanToggledAt = os.clock()
 	fanCloseAt = os.clock() + FAN_SECONDS
 	blk.movedAt = os.clock()
 	local g = blk.group
 	if els.moreIcon then
 		Motion.tween(els.moreIcon, Motion.dur.fast, "standard", { Rotation = if open then 45 else 0 }) -- the plus turns into a cross
+	end
+	if els.moreButton then
+		Ui.setVariant(els.moreButton, if open then "red" else "plate", Motion.dur.fast) -- close is red (brand book)
 	end
 	Motion.cancelAll(g)
 	if open then
@@ -347,6 +353,20 @@ local function buildCoins(root: Instance)
 	}, face)
 	amount.TextXAlignment = Enum.TextXAlignment.Left
 	els.amount = amount
+	-- QA ui7c m1: the count-up's closing punch (Motion.countTo, up to 1.26 x) grew the number over the +n/s chip for
+	-- half a second. The punch scales from the label's left edge, so it is capped where the text would leave its
+	-- own box (which ends short of the chip): TextBounds and AbsoluteSize scale together, so their ratio holds.
+	local amountScale = Motion.scaleOf(amount)
+	amountScale:GetPropertyChangedSignal("Scale"):Connect(function()
+		local lw, tw = amount.AbsoluteSize.X, amount.TextBounds.X
+		if lw <= 0 or tw <= 0 then
+			return
+		end
+		local cap = math.max(1, lw / tw)
+		if amountScale.Scale > cap then
+			amountScale.Scale = cap
+		end
+	end)
 
 	local iHolder, iFace = Ui.surface({ Name = "Income", radius = Theme7.radius.chip, elevation = 1, fill = "green", stroke = Theme7.outline.thin }, blk.inner)
 	els.incomeHolder = iHolder
@@ -552,9 +572,22 @@ local function buildSide(root: Instance)
 	local more = Ui.button({
 		Name = "More", label = "", variant = "plate", icon = "plus", layout = "stack", width = 56, height = 56, minSize = 44,
 		radius = Theme7.component.hudButton.radius, elevation = 2, onClick = function()
+			if os.clock() - fanToggledAt < FAN_DEBOUNCE then
+				return -- this tap already closed the fan (the screen-wide release below), or a doubled event
+			end
 			setFan(not fanOpen)
 		end,
 	}, mblk.inner)
+	-- QA ui7c M5: on the phone the fan's X did not close it (4 taps on More.Face; the fan waited for its timer). The fan
+	-- is a pop-over, so ANY touch or click released anywhere closes it once it has been open a moment: on the X, on
+	-- the world, on a tile (whose own action still runs). The X's Activated then finds the fan just closed and stands
+	-- down, so the tap never reopens it.
+	UserInputService.InputEnded:Connect(function(input: InputObject)
+		local t = input.UserInputType
+		if fanOpen and (t == Enum.UserInputType.Touch or t == Enum.UserInputType.MouseButton1) and os.clock() - fanToggledAt >= FAN_DEBOUNCE then
+			setFan(false)
+		end
+	end)
 	els.moreButton = more
 	els.moreHolder = more.Parent
 	els.moreHolder.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -584,6 +617,8 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	els.coinIcon.Position = UDim2.new(0, math.floor(coinSize * 0.2), 0.5, 0)
 	if els.coinGlow then
 		els.coinGlow.Size = UDim2.fromOffset(coinSize * 1.7, coinSize * 1.7)
+		-- compact phones: the soft glow reached 24 pt left of the plate, over the objective beside it (QA ui7c M6)
+		els.coinGlow.Visible = not rects.compact
 	end
 	els.amount.Position = UDim2.new(0, math.floor(coinSize * 0.75), 0.5, 0)
 	els.amount.Size = UDim2.new(0, math.max(40, rects.income.x - rects.coins.x - math.floor(coinSize * 0.75) - 6), 1, 0)
@@ -1009,21 +1044,14 @@ function Hud.setPlateSpot(spot: { x: number, y: number, scale: number }?)
 	end
 end
 
--- Phones: a panel whose header carries its own plate (Skills shows skill points) takes the coin plate off screen
--- while it is open. Safe to call every tick; the plate comes back the moment this is cleared.
-function Hud.setPlateHidden(hidden: boolean)
-	local blk = els.coinsBlock
-	if blk and blk.group.Visible == hidden then
-		blk.group.Visible = not hidden
-	end
-end
-
 function Hud.setCoinsOnly(reason: string, on: boolean)
 	coinsOnly[reason] = if on then true else nil
 	applyCoinsOnly()
 end
 
--- QA ui7b N16: a panel with its own coin plate in the header (Shop, Eggs) hides the HUD's, so coins never show twice.
+-- QA ui7b N16: a panel with its own coin plate in the header (Shop, Eggs) hides the HUD's, so coins never show twice;
+-- so does a phone panel whose header carries another plate (Skills shows skill points, QA N10). Safe to call every
+-- tick: only a change does anything.
 function Hud.setPlateHidden(on: boolean)
 	local blk = els.coinsBlock
 	if not blk or plateHidden == on then
@@ -1812,7 +1840,7 @@ local function settleBlocks()
 		if n ~= moreBadgeN and els.moreBadge then
 			moreBadgeN = n
 			if n > 0 then
-				els.moreBadge.set(if n > 1 then n else nil)
+				els.moreBadge.set(n) -- QA ui7c m9: the count, never an empty dot
 			else
 				els.moreBadge.show(false)
 			end

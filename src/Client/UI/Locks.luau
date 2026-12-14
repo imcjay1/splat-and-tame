@@ -34,6 +34,7 @@ export type BindOpts = {
 	name: string?, -- display name for the "<name> unlocked" toast
 	defaultLocked: boolean?,
 	compact: boolean?, -- padlock only, no label (small buttons)
+	padlockPt: number?, -- the padlock's size on SCREEN (pt), whatever the UI scale: HUD tiles ask for the book's 24 to 28
 	onLockedTap: (() -> ())?,
 }
 export type Binding = { unbind: () -> (), isLocked: () -> boolean }
@@ -266,6 +267,9 @@ local function buildOverlay(featureId: string, b: Bound)
 	local withLabel = b.opts.compact ~= true and h >= 76
 	-- a tile gets the brand book's 24 to 28 px padlock; a small button or tab (compact) the 18 to 24 px one
 	local iconSize = if b.opts.compact == true then math.clamp(math.floor(h * 0.34), 18, 24) else Ui.padlockSize(h)
+	if b.opts.padlockPt then
+		iconSize = math.ceil(b.opts.padlockPt / scale) -- QA ui7c m2: phone HUD padlocks measured 16 pt
+	end
 	local icon = Ui.icon("lock", iconSize, Theme7.colours.white, overlay)
 	icon.Name = "Padlock"
 	icon.AnchorPoint = Vector2.new(1, 0)

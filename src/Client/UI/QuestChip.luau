@@ -141,6 +141,12 @@ function QuestChip.refresh()
 		}, rowHolder)
 		text.Name = "Text"
 		text.TextTruncate = Enum.TextTruncate.None
+		-- QA ui7c M1: the readable floor kept two lines too tall for the row, so the second was clipped; two lines
+		-- of a smaller size beat a clipped one
+		local cap = text:FindFirstChildOfClass("UITextSizeConstraint")
+		if cap then
+			cap.MinTextSize = 8
+		end
 		local bar = Ui.progress(rowHolder, { height = 6, variant = if row.done then "gold" else "good", ratio = if row.expired then 0 else row.ratio, stroke = 0 })
 		bar.frame.Position = UDim2.new(0, 0, 1, -7)
 		bar.frame.ZIndex = 6
