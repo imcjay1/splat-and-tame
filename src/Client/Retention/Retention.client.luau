@@ -104,6 +104,9 @@ local goalsSlot = HudSlots.register({
 	end,
 })
 
+-- Pass 9: the one Gift entry (playtime gifts and the daily spin) and the server event line (Sessions).
+require(script.Parent:WaitForChild("Sessions")).start()
+
 local SLOT_FOR_FEATURE = {
 	Quests = "quests", Pets = "pets", StatTree = "skills", Index = "index", TravelMap = "map", DailyGift = "daily", Rebirth = "rebirth",
 }

@@ -58,7 +58,7 @@ end
 
 -- row: a PanelModels pod row (merged; slot is the slot the server buys from first). buy(count, mode) and
 -- autoOpen() are PodBuy's.
-function DropTable.open(api: any, row: any, buy: (number, string) -> (), autoOpen: () -> ())
+function DropTable.open(api: any, row: any, buy: (number, string) -> (), autoOpen: () -> (), nestIt: (() -> ())?)
 	local overlay: Frame = api.overlay()
 	api.clearOverlay()
 	local form = api.form
@@ -126,6 +126,18 @@ function DropTable.open(api: any, row: any, buy: (number, string) -> (), autoOpe
 			autoOpen()
 		end)
 	end)
+	-- R9: "Nest it" opens the tier chooser (Quick, Nap, Overnight)
+	if nestIt then
+		local np, ns = at(L.nest)
+		Blocks7.button(card, { variant = if canBuy then "secondary" else "locked", text = HatchCopy.nest.nestIt, icon = "clock", token = "label", form = form,
+			Size = ns, Position = np, ZIndex = z, audio = api.audio, Name = "NestIt",
+			onClick = function()
+				nestIt()
+			end,
+			onRefused = function()
+				api.toasts.showCode(if row.soldOut then "OutOfStock" else "NotEnoughCoins")
+			end })
+	end
 	local _, closeBtn = Blocks7.button(card, { variant = "quiet", text = "", icon = "close", form = form, Size = UDim2.fromOffset(L.close.w, L.close.h),
 		Position = UDim2.fromOffset(L.close.x, L.close.y), ZIndex = z, audio = api.audio, onClick = close, Name = "Close" })
 
