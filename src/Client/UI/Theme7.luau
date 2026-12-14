@@ -139,13 +139,15 @@ Theme7.typeScale = {
 	mega = { 56, 72, 84, "hero", "upper" }, -- STAGE UNLOCKED, rarity reveals
 	hero = { 40, 48, 56, "hero", "upper" }, -- popup titles, the coin count
 	title = { 28, 32, 36, "display", "title" }, -- panel titles
-	heading = { 22, 24, 26, "display", "title" }, -- card titles, section heads, button labels (large)
+	-- Pass 9: the A2 scale (docs/ui_polish8.md), applied as one change. heading is 2 px smaller so card titles sit
+	-- below panel titles; bodyL is 2 px smaller; micro is for badges and corner tags only (12 / 12 / 13).
+	heading = { 20, 22, 24, "display", "title" }, -- card titles, section heads
 	button = { 20, 22, 24, "display", "title" }, -- button labels
 	value = { 20, 22, 24, "hero", "upper" }, -- polish 8 A2: numbers in chips, rewards, costs and timers
-	bodyL = { 18, 19, 20, "bodyBold", "sentence" }, -- card copy, popup body
+	bodyL = { 16, 17, 18, "bodyBold", "sentence" }, -- card support lines, popup body
 	body = { 16, 17, 18, "body", "sentence" }, -- descriptions
 	label = { 14, 15, 16, "bodyBold", "sentence" }, -- chips, stats, tab labels (small)
-	micro = { 12, 13, 14, "bodyBold", "upper" }, -- badges, corner tags, HUD button captions
+	micro = { 12, 12, 13, "bodyBold", "upper" }, -- badges and corner tags only: never a sentence
 } :: { [string]: { any } }
 Theme7.READABLE_FLOOR_PX = 12 -- nothing smaller than this on screen, ever
 
@@ -192,6 +194,12 @@ Theme7.touch = { min = 48, comfortable = 56, hud = 64 } -- screen px; nothing ta
 -- Panel window as a share of the whole screen, per device form. Tests hold these inside the brief's targets
 -- (phones 80 to 90 percent, PC 65 to 75 percent). On phones the window starts right under Roblox's top bar row
 -- (Theme7.keepOut.topBar) and runs to the bottom margin; on tablet and desktop it is centred.
+-- Large screens (pass 9: 1440p, 4K, ultrawide). A panel is a share of the screen only up to these design px, then
+-- it stops growing and sits centred; a line of running text is never wider than maxLine (about 70 characters of
+-- body text), whatever the panel's width.
+Theme7.panelMax = { w = 1120, h = 700 }
+Theme7.maxLine = 640
+
 Theme7.coverage = {
 	phone = { w = 0.90, h = 0.82 },
 	tablet = { w = 0.80, h = 0.80 },

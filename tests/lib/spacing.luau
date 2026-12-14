@@ -26,6 +26,16 @@ Spacing.SIZES = {
 	{ name = "PC 1280x720", w = 1280, h = 720, touch = false },
 	{ name = "PC 1920x1080", w = 1920, h = 1080, touch = false },
 }
+-- Pass 9 (all devices): phones and tablets held upright, and large screens (1440p, 4K, ultrawide).
+Spacing.MORE_SIZES = {
+	{ name = "small phone portrait 360x640", w = 360, h = 640, touch = true },
+	{ name = "phone portrait 390x844", w = 390, h = 844, touch = true },
+	{ name = "tablet portrait 768x1024", w = 768, h = 1024, touch = true },
+	{ name = "tablet portrait 820x1180", w = 820, h = 1180, touch = true },
+	{ name = "PC 2560x1440", w = 2560, h = 1440, touch = false },
+	{ name = "PC 3840x2160", w = 3840, h = 2160, touch = false },
+	{ name = "ultrawide 3440x1440", w = 3440, h = 1440, touch = false },
+}
 
 -- Smallest drawn gap among the items, and the pair that has it.
 function Spacing.min(items: { Item }): (number, string?, string?)
