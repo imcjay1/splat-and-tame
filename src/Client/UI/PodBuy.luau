@@ -15,6 +15,10 @@ local PanelModels = require(script.Parent.PanelModels)
 local ShopModel = require(script.Parent.ShopModel)
 local Deps = require(script.Parent.Deps)
 local DropTable = require(script.Parent.DropTable)
+local NestChooser = require(script.Parent.NestChooser)
+local HatchCopy = require(script.Parent.HatchCopy)
+local NestModel = require(script.Parent.NestModel)
+local ClientEvents = require(script.Parent.ClientEvents)
 local Theme7 = require(script.Parent.Theme7)
 
 local PodBuy = {}
@@ -92,12 +96,34 @@ function PodBuy.autoOpen(api: any, row: PanelModels.PodRow)
 	api.autoHatch(row.eggId, artOf(row))
 end
 
--- The pod's drop table, with Open 1 / 3 / all and the Auto open switch.
+-- R9 Paint Nest: buy this pod and nest it for a tier (the server picks the free nest slot and owns the timer).
+function PodBuy.nest(api: any, row: PanelModels.PodRow, tierId: string)
+	local res = api.net.invoke("NestPod", row.slot, tierId)
+	local N = HatchCopy.nest
+	if res.ok and type(res.data) == "table" then
+		local cfg = Deps.Config.Retention.nest
+		local tier = if cfg then NestModel.tier(cfg, tierId) else nil
+		local minutes = if tier then tier.minutes else 0
+		api.toasts.showText("nest", HatchCopy.render(N.nested, { time = NestModel.lengthText(minutes) }), "good", 3)
+		api.net.send("ClientEvent", "NestStarted", ClientEvents.nestStarted(minutes, tierId, row.eggId or ""))
+		api.refresh()
+	elseif res.code == "NoSlot" then
+		api.toasts.showText("nest", N.full, "bad", 3)
+	else
+		api.toasts.showCode(res.code or "Busy")
+	end
+end
+
+-- The pod's drop table, with Open 1 / 3 / all, the Auto open switch and Nest it.
 function PodBuy.odds(api: any, row: PanelModels.PodRow)
 	DropTable.open(api, row, function(count: number, mode: string)
 		PodBuy.buyMany(api, row, count, mode)
 	end, function()
 		PodBuy.autoOpen(api, row)
+	end, function()
+		NestChooser.open(api, row, function(tierId: string)
+			PodBuy.nest(api, row, tierId)
+		end)
 	end)
 end
 

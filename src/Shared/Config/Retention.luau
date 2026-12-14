@@ -107,6 +107,18 @@ local Retention = {
 	-- TameResult.isNewToIndex and isNewVariant; its thresholds are CollectRule.config. Nothing to tune here but
 	-- whether the small toast shows the copies count:
 	collectToastShowsCopies = true,
+	-- Pass 9 R9 Paint Nest: timed pods on the plot. A pod bought at the pod shop can be opened now or nested; the
+	-- longer the nest, the better the luck (the global luck cap still applies). Overnight never gives below Rare.
+	-- slotStages: the Stage.order that opens each slot (1 = from the start, 21 = Candy_01). No paid skips, ever:
+	-- Quick always exists, so nobody has to wait long.
+	nest = {
+		tiers = {
+			{ id = "Quick", minutes = 10, luck = 1.25 },
+			{ id = "Nap", minutes = 60, luck = 2 },
+			{ id = "Overnight", minutes = 480, luck = 3, minRarity = "Rare" },
+		},
+		slotStages = { 1, 21 },
+	},
 }
 
 return Retention
