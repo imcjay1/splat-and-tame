@@ -256,6 +256,7 @@ end
 export type TileOpts = {
 	width: number, height: number, order: number, selected: boolean, action: string?, resting: boolean?, restingText: string?,
 	onTap: (() -> ())?, audio: any?,
+	newTag: string?, -- pass 9: "NEW" on a pet hatched this session and not looked at yet (in the level chip's place)
 }
 function PetCard.tile(parent: Instance, api: any, card: PetsModel.Card, o: TileOpts): GuiObject
 	local PageLayout = require(script.Parent.PageLayout)
@@ -288,9 +289,13 @@ function PetCard.tile(parent: Instance, api: any, card: PetsModel.Card, o: TileO
 	end
 	local z = 8
 	local lvlPos, lvlSize = at(L.level)
-	local lvl = Ui.chip({ Name = "Level", text = Copy.render(Copy.ui7.levelShort, { n = card.level }), variant = "paper", width = L.level.w, height = L.level.h,
+	local lvl = Ui.chip({ Name = "Level", text = if o.newTag then o.newTag else Copy.render(Copy.ui7.levelShort, { n = card.level }),
+		variant = if o.newTag then "pink" else "paper", width = L.level.w, height = L.level.h,
 		size = Kit.type("micro"), pad = 4, Position = lvlPos, ZIndex = z }, b.block)
-	lvl.Name = "Level"
+	lvl.Name = if o.newTag then "New" else "Level"
+	if o.newTag and Motion.effects().loops then
+		Motion.badge(lvl)
+	end
 	local _ = lvlSize
 	if card.equipped then
 		local tick = Ui.icon("check", L.tick.w, nil, b.block)

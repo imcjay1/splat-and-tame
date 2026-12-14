@@ -6,6 +6,7 @@
 local Blocks7 = require(script.Parent.Blocks7)
 local Copy = require(script.Parent.Copy)
 local Format = require(script.Parent.Format)
+local HatchCopy = require(script.Parent.HatchCopy)
 local PodBuy = require(script.Parent.PodBuy)
 local ShopModel = require(script.Parent.ShopModel)
 local Theme7 = require(script.Parent.Theme7)
@@ -16,6 +17,7 @@ local ShopShelf = {}
 local T = Theme7
 local S = Copy.ui7shop :: any
 local scrollX: { [string]: number } = {} -- carousel position per shelf, kept across re-renders
+local oddsTipShown = false
 
 export type Opts = {
 	pods: { [number]: any }?, -- pod rows by index (Eggs)
@@ -132,6 +134,30 @@ local function card(strip: Instance, api: any, row: ShopModel.Row, l: ShopModel.
 		blurb.TextTruncate = Enum.TextTruncate.AtEnd
 	end
 	priceControl(face, api, row, l, pod, o)
+	if pod and not promise then
+		-- pass 9: the pod's drop table (odds, the species as silhouettes until found, the best pet you can get,
+		-- Open 3 / Open all / Auto open). An info button in the art tile's top-left corner (the ribbon has the right),
+		-- and a tap on the art itself opens it too.
+		local s = math.max(T.touchSize(nil), 44)
+		local _, oddsBtn = Blocks7.button(holder, { variant = "quiet", text = "", icon = "info", form = form, Name = "Odds",
+			Size = UDim2.fromOffset(s, s), Position = UDim2.fromOffset(8, 8), ZIndex = 18, audio = api.audio,
+			onClick = function()
+				PodBuy.odds(api, pod)
+			end })
+		local _ = oddsBtn
+		local artHit = Instance.new("TextButton")
+		artHit.Name = "ArtHit"
+		artHit.Text = ""
+		artHit.BackgroundTransparency = 1
+		artHit.AutoButtonColor = false
+		artHit.Size = UDim2.new(1, 0, 0, l.artH)
+		artHit.ZIndex = 7
+		artHit.Parent = holder
+		artHit.Activated:Connect(function()
+			api.audio.play("uiClick", 0.5)
+			PodBuy.odds(api, pod)
+		end)
+	end
 	if row.ribbon then
 		local best = row.ribbon == "best"
 		local text = if row.kind == "Egg" then S.bestForYou elseif best then S.bestValue else S.mostPopular
@@ -200,6 +226,18 @@ function ShopShelf.render(content: Instance, api: any, rows: { ShopModel.Row }, 
 	end
 	if api.firstRender and #cardsList > 0 then
 		Motion.entrance(cardsList, { step = 0.05 })
+	end
+	-- pass 9 first-time intro (one coach line, once per session): where the odds and the multi-open live
+	if o.pods and next(o.pods) ~= nil and not oddsTipShown then
+		oddsTipShown = true
+		task.delay(0.6, function()
+			local ok, P = pcall(function(): any
+				return require(script.Parent.Panels :: any)
+			end)
+			if ok and P and P.notice then
+				P.notice(HatchCopy.introTip, "info")
+			end
+		end)
 	end
 	return well, cardsList
 end

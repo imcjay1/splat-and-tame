@@ -33,6 +33,9 @@ local PageLayout = require(PetsUi.PageLayout)
 local PetsNet = require(PetsUi.PetsNet)
 local PetsHud = require(PetsUi.PetsHud)
 local Forge = require(PetsUi.Forge)
+local NewPets = require(PetsUi.NewPets)
+local HatchCopy = require(script.Parent.Parent.HatchCopy)
+local ClientEvents = require(script.Parent.Parent.ClientEvents)
 
 local T7 = require(script.Parent.Parent.Theme7)
 
@@ -189,13 +192,35 @@ local function teamStrip(parent: Instance, api: any, P: PageLayout.Page, shown: 
 			open += 1
 		end
 	end
-	-- "Team" and "2 of 3 out", ink on paper
-	local lp, ls = at(S.label)
-	local labels = Ui.make("Frame", { Name = "Label", BackgroundTransparency = 1, Position = lp, Size = ls, ZIndex = 5 }, face)
-	Blocks7.text(labels, { text = PetsCopy.ui7.teamTitle, token = "heading", form = api.form, colour = INK, align = Enum.TextXAlignment.Left,
-		Size = UDim2.new(1, 0, 0.55, 0), ZIndex = 6, fit = true })
-	Blocks7.text(labels, { text = PetsCopy.render(PetsCopy.ui7.teamOut, { n = used, max = open }), token = "label", form = api.form, colour = T7.accent.pink.onLight,
-		align = Enum.TextXAlignment.Left, Size = UDim2.new(1, 0, 0.45, 0), Position = UDim2.fromScale(0, 0.55), ZIndex = 6, fit = true })
+	-- "Team" and "2 of 3 out", ink on paper (phones give this room to the Equip best crown)
+	if S.label.w > 0 then
+		local lp, ls = at(S.label)
+		local labels = Ui.make("Frame", { Name = "Label", BackgroundTransparency = 1, Position = lp, Size = ls, ZIndex = 5 }, face)
+		Blocks7.text(labels, { text = PetsCopy.ui7.teamTitle, token = "heading", form = api.form, colour = INK, align = Enum.TextXAlignment.Left,
+			Size = UDim2.new(1, 0, 0.55, 0), ZIndex = 6, fit = true })
+		Blocks7.text(labels, { text = PetsCopy.render(PetsCopy.ui7.teamOut, { n = used, max = open }), token = "label", form = api.form, colour = T7.accent.pink.onLight,
+			align = Enum.TextXAlignment.Left, Size = UDim2.new(1, 0, 0.45, 0), Position = UDim2.fromScale(0, 0.55), ZIndex = 6, fit = true })
+	end
+	-- pass 9: Equip best. Green when it would change the team, quiet when the best pets are already out.
+	local differs = PetsModel.bestDiffers(cards, open)
+	local bp0, bs0 = at(S.best)
+	local compactBest = S.label.w <= 0
+	Blocks7.button(face, {
+		variant = if differs then "primary" else "quiet", text = if compactBest then "" else HatchCopy.equipBest, icon = "crown", token = "label", form = api.form,
+		Name = "EquipBest", Size = bs0, Position = bp0, ZIndex = 6, audio = api.audio,
+		onClick = function()
+			if not differs then
+				notice(api, HatchCopy.equipBestSame, "info")
+				Deps.Net.send("ClientEvent", "EquipBestUsed", ClientEvents.equipBestUsed(false, "strip"))
+				return
+			end
+			local res = PetsNet.equipBest(api)
+			Deps.Net.send("ClientEvent", "EquipBestUsed", ClientEvents.equipBestUsed(res ~= nil and res.ok == true, "strip"))
+			if res and res.ok then
+				notice(api, HatchCopy.equipBestDone, "good")
+			end
+		end,
+	})
 	table.clear(slotTiles)
 	for i, s in shown do
 		local r = S.slots[i]
@@ -380,12 +405,14 @@ local function renderGrid(parent: Instance, api: any, P: PageLayout.Page, state:
 			width = rect.w, height = rect.h, order = i + 1, selected = c.uid == session.selected, action = actionFor(c),
 			-- over pen capacity: it earns nothing until there is room (it still works as a pet)
 			resting = rest.set[r.uid] == true, restingText = Copy.panels.restingTag, audio = api.audio,
+			newTag = if NewPets.isNew(c.uid) then HatchCopy.newTag else nil,
 			onTap = function()
 				if session.selected == c.uid then
 					-- second tap on the selected pet: equip or unequip it
 					PetsNet.equip(api, c.uid, not c.equipped)
 				else
 					session.selected = c.uid
+					NewPets.seen(c.uid) -- looked at: the NEW tag goes
 					api.refresh()
 				end
 			end,
@@ -519,6 +546,15 @@ return {
 			session.selected = (selected :: PetsModel.Card).uid
 		end
 		session.fuseUid = session.selected
+		-- a pet the player has looked at is no longer new (pass 9 NEW badge); pets gone from the pen drop out too
+		local present: { [string]: boolean } = {}
+		for _, c in cards do
+			present[c.uid] = true
+		end
+		NewPets.keepOnly(present)
+		if api.firstRender and type(args) == "table" and type(args.uid) == "string" then
+			NewPets.seen(args.uid) -- opened on this pet: it has been looked at
+		end
 		local items: { GuiObject } = { teamStrip(body, api, P, shown, cards, depsNow) }
 		for i, r in P.chips do
 			table.insert(items, sortChip(body, api, r, i == 1))
