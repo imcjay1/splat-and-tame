@@ -1,7 +1,7 @@
 --!strict
 -- Draws the onboarding step the server says the player is on (Roblox runtime). The server owns the step
 -- (OnboardingStep); this module only shows it:
---   card     a Notify.popup that springs in (tap anywhere or the button closes it; it closes by itself after a while)
+--   card     a Paintbox Card through Present (tap anywhere or the button closes it; it closes by itself after a while)
 --   coach    the one-line hint above the bottom controls, with a quiet-spell nudge
 --   guide    the ground path and bouncing arrow (world targets) or the ring and pointer (HUD buttons)
 --   moments  a celebration on every step done, the pen glance on PenIntro, the "Your pet helps!" callout, the copies
@@ -34,7 +34,8 @@ local HudPointer = require(script.Parent.HudPointer)
 local Layers = require(script.Parent.Layers)
 local Model = require(script.Parent.OnboardingModel)
 local OnboardingState = require(script.Parent.OnboardingState)
-local TapToClose = require(script.Parent.TapToClose)
+local Card = require(script.Parent.Card)
+local PaintLayout = require(script.Parent.PaintLayout)
 local Targets = require(script.Parent.Targets)
 
 local Director = {}
@@ -43,10 +44,6 @@ local STEPS = Config.Onboarding.steps
 local HINT_IDLE = Config.Onboarding.hintIdleSeconds
 local player = Players.LocalPlayer
 
-local CARD_ICONS = {
-	Welcome = "paint", PenIntro = "coin", FirstUpgrade = "blaster", AwayEarnings = "clock", QuestsIntro = "trophy",
-	SkillsIntro = "star", PetsIntro = "heart", PetUpgradeIntro = "plus", GoalChip = "crown",
-} :: { [string]: string }
 -- Buttons inside the open panel the pointer moves to (pets4-ui and stattree4 set attribute OnboardingKey on them).
 local PANEL_KEYS = { PetsIntro = "EquipBest", PetUpgradeIntro = "PetUpgrade", SkillsIntro = "SkillStart" } :: { [string]: string }
 
@@ -211,12 +208,12 @@ local function publish()
 	OnboardingState.set({ step = cur.step, id = cur.id, done = cur.done, hint = hintNow })
 end
 
-local function setHint(text: string?)
+local function setHint(text: string?, icon: string?)
 	if text ~= hintNow then
 		lastProgress = os.clock()
 	end
 	hintNow = text
-	Coach.set(text)
+	Coach.set(text, icon)
 	publish()
 end
 
@@ -227,6 +224,7 @@ local function clearStep()
 	end
 	cleanup = {}
 	HudPointer.hide()
+	Coach.attach(nil)
 	GuidePath.clearAll()
 end
 
@@ -303,7 +301,8 @@ local function startGuidance(view: Model.View, my: number)
 	if token ~= my then
 		return
 	end
-	setHint(view.hint)
+	local step0 = stepById(view.id)
+	setHint(view.hint, PaintLayout.hintIcon(if step0 then step0.guide else "None", view.waiting))
 	local g = view.guide
 	if view.id == "FirstShot" or view.id == "FirstTame" then
 		pulseFire(my)
@@ -333,12 +332,15 @@ local function startGuidance(view: Model.View, my: number)
 	elseif g.kind == "Hud" and g.key then
 		local key = g.key :: string
 		local inPanel = PANEL_KEYS[view.id]
-		HudPointer.show(function(): Targets.Rect?
+		local function rect(): Targets.Rect?
 			if panelOpen() then
 				return if inPanel then Targets.inPanel(inPanel) else nil
 			end
 			return Targets.hud(key)
-		end)
+		end
+		HudPointer.show(rect)
+		-- the coach bubble points at the same button (beside it, with its tail), never in the top bar row
+		Coach.attach(rect)
 	end
 	-- PanelOpened steps: report the panel once it is really open
 	local step = stepById(view.id)
@@ -359,57 +361,41 @@ end
 
 local MAX_CARD_TRIES = 3
 
--- The card for a step. Notify steps a card aside at once when a reveal starts under it (the 6th tame can be a new
--- species, whose reveal lands just after the step changes: that is how FirstUpgrade's card went missing, QA B8).
--- So a card closed by anything other than the player or its own timer is queued again once the screen is free, and
--- every card waits a beat before queueing so a reveal that is about to start goes first.
+-- The card for a step (Paintbox Card through Present). A card a reveal had to clear away ("hidden") is queued again
+-- once the centre is free (QA B8: the 6th tame's reveal used to swallow FirstUpgrade's card), and every card but
+-- Welcome waits a beat before queueing so a reveal that is about to start goes first.
 local function showCard(view: Model.View, step: any, my: number, tries: number?)
 	local card = view.card :: Model.Card
 	local id = "onboard_" .. view.id
 	local attempt = (tries or 0) + 1
-	local autoClose = if view.id == "Welcome" then Model.welcomeAutoClose else Model.cardAutoClose
-	local byPlayer = false
-	local shownAt: number? = nil
+	local look = PaintLayout.stepCards[view.id] or { accent = "blue", icon = "star" }
 	local function queue()
 		if token ~= my then
 			return
 		end
-		Notify.popup({
+		Card.show({
 			id = id,
-			priority = Notify.priority.high,
+			accent = look.accent,
+			icon = look.icon,
 			title = card.title,
 			body = card.body,
-			icon = CARD_ICONS[view.id],
-			accent = if view.id == "GoalChip" then "good" else "info",
-			button = {
-				text = card.button,
-				onClick = function()
-					byPlayer = true
-					if card.openPanel then
-						task.delay(0.15, openPanel, card.openPanel)
-					end
-				end,
-			},
-			autoClose = autoClose,
-			confetti = if view.id == "Welcome" or view.id == "GoalChip" then 30 else nil,
-			sound = "uiOpen",
+			button = card.button,
+			autoClose = if view.id == "Welcome" then Model.welcomeAutoClose else Model.cardAutoClose,
+			confetti = view.id == "Welcome" or view.id == "GoalChip",
 			onShow = function()
-				shownAt = os.clock()
 				cardShown[view.id] = true
-				TapToClose.attach(id, function()
-					byPlayer = true
-				end)
 			end,
-			onClose = function()
+			onClose = function(how: Card.How)
 				if token ~= my then
 					return
 				end
-				local seenFor = if shownAt then os.clock() - (shownAt :: number) else 0
-				local timedOut = seenFor >= autoClose - 0.25
-				if not byPlayer and not timedOut and attempt < MAX_CARD_TRIES then
+				if (how == "hidden" or how == "cancelled") and attempt < MAX_CARD_TRIES then
 					cardShown[view.id] = nil
 					task.delay(0.5, showCard, view, step, my, attempt)
 					return
+				end
+				if how == "button" and card.openPanel then
+					task.delay(0.15, openPanel, card.openPanel)
 				end
 				if step.done == "PopupClosed" then
 					Net.send("OnboardingEvent", "PopupClosed")
@@ -426,7 +412,7 @@ local function showCard(view: Model.View, step: any, my: number, tries: number?)
 		task.delay(Model.cardDelay, queue)
 	end
 	table.insert(cleanup, function()
-		Notify.cancelPopup(id)
+		Card.cancel(id)
 	end)
 end
 
@@ -533,7 +519,8 @@ function Director.start()
 				end
 				if grew and not tipShown and tames >= 2 then
 					tipShown = true
-					Notify.side({ key = "onboardTip", text = Copy.tipCopies, tone = "info", icon = "sparkle", seconds = 6 })
+					-- side notices are retired (brand 8): the tip is a toast
+					Notify.text("onboardTip", Copy.tipCopies, "info", 5)
 				end
 			end
 		end)

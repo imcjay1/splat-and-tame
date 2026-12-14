@@ -1,29 +1,75 @@
 --!strict
--- Custom look for the walk-up ProximityPrompts (stands, chest, shrine, board, gates): a gold-trimmed card with a key
--- chip (or an arrow on touch), the action and object text, and a hold bar. Touch can tap the card to trigger it.
+-- Custom look for the walk-up ProximityPrompts (stands, chest, shrine, forge, board, gates), in the Paintbox look
+-- (pass 7). Touch can tap the card to trigger it.
 -- The prompt keeps working through the default path if anything here fails. Roblox runtime.
 
+local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local UserInputService = game:GetService("UserInputService")
 
 local Motion = require(script.Parent.Motion)
-local Theme = require(script.Parent.Theme)
+local Theme7 = require(script.Parent.Theme7)
 local Ui = require(script.Parent.UiKit)
+local Paint = require(script.Parent.Parent:WaitForChild("Onboarding"):WaitForChild("Paint"))
 
 local PromptUi = {}
 
-local C = Theme.colours
+local T = Theme7
+local C = T.colours
 
--- Switch `prompt` to the custom style. Idempotent.
+-- The 3D icon a prompt carries: attribute PromptIcon (a ui7 key) on the prompt or its parent wins; otherwise it is
+-- read from what the prompt sits on (the shrine, the forge, a stand by its upgrade, a chest, a gate).
+local STAND_ICONS = { FireRate = "stat_firerate", PaintPower = "stat_paint", Range = "stat_range", PenSpace = "pen" } :: { [string]: string }
+local function iconFor(prompt: ProximityPrompt): string?
+	local own = prompt:GetAttribute("PromptIcon")
+	if type(own) == "string" then
+		return own
+	end
+	local node: Instance? = prompt.Parent
+	for _ = 1, 6 do
+		if not node then
+			break
+		end
+		local attr = node:GetAttribute("PromptIcon")
+		if type(attr) == "string" then
+			return attr
+		end
+		if CollectionService:HasTag(node, "SkillShrine") then
+			return "skills"
+		elseif CollectionService:HasTag(node, "FusionForge") then
+			return "star"
+		elseif CollectionService:HasTag(node, "UpgradeStand") then
+			local id = node:GetAttribute("UpgradeId")
+			return if type(id) == "string" then STAND_ICONS[id] or "coin" else "coin"
+		elseif CollectionService:HasTag(node, "StageChest") or CollectionService:HasTag(node, "DailyGiftChest") then
+			return "chest"
+		elseif CollectionService:HasTag(node, "StageGate") then
+			return "map"
+		elseif CollectionService:HasTag(node, "EggStand") or CollectionService:HasTag(node, "EggAltar") then
+			return "egg"
+		end
+		node = node.Parent
+	end
+	return nil
+end
+
+-- Switch `prompt` to the Paintbox style (brand section 6, world billboards): an ink plate with the block edge, a gold
+-- key block (the key on keyboard, a pointing arrow on touch), white action text with the ink stroke, the object in
+-- the light grey, the thing's 3D icon breaking out of the right edge, and a gold hold bar. Idempotent.
 function PromptUi.style(prompt: ProximityPrompt)
 	if prompt:GetAttribute("SplatPromptUi") then
 		return
 	end
 	prompt:SetAttribute("SplatPromptUi", true)
 	prompt.Style = Enum.ProximityPromptStyle.Custom
-	local gui: ScreenGui? = nil
+	local gui: BillboardGui? = nil
+	local conns: { RBXScriptConnection } = {}
 	local function hide()
+		for _, c in conns do
+			c:Disconnect()
+		end
+		conns = {}
 		if gui then
 			local g = gui
 			gui = nil
@@ -38,38 +84,66 @@ function PromptUi.style(prompt: ProximityPrompt)
 			return
 		end
 		local touch = UserInputService.TouchEnabled
+		local icon = iconFor(prompt)
+		local h = math.max(T.touch.comfortable + 20, Ui.minTouch() + 20)
 		local g = Ui.make("BillboardGui", {
-			Name = "SplatPrompt", Adornee = prompt.Parent, Size = UDim2.fromOffset(260, math.max(76, Ui.minTouch() + 16)),
+			Name = "SplatPrompt", Adornee = prompt.Parent, Size = UDim2.fromOffset(if icon then 300 else 270, h + 18),
 			StudsOffset = Vector3.new(0, 2.5, 0), AlwaysOnTop = true, LightInfluence = 0, ResetOnSpawn = false, Active = true,
 		}, pg)
 		gui = g
-		local holder, face = Ui.surface({ Name = "Card", Size = UDim2.fromScale(1, 1), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), radius = Theme.radius.normal, elevation = 2, fill = "surface", canvas = false }, g)
-		local stroke = face:FindFirstChildOfClass("UIStroke")
-		if stroke then
-			stroke.Color = Ui.rgb(C.gold)
-		end
-		-- key chip: the key on keyboard, an arrow on touch
-		local chipHolder, chipFace = Ui.surface({ Name = "Key", Size = UDim2.fromOffset(44, 44), Position = UDim2.fromOffset(12, 16), radius = Theme.radius.small, elevation = 1, fill = "gold", ZIndex = 5 }, face)
+		local block = Paint.block(g, {
+			name = "Card", ramp = "plate", size = UDim2.new(1, if icon then -30 else 0, 0, h), position = UDim2.fromOffset(0, 14),
+			radius = T.component.hudPlate.radius, outline = T.outline.normal, edge = T.edge.hud, zindex = 2, bevel = false,
+		})
+		local holder, face = block.holder, block.face
+		-- key block: gold, ink label (keyboard) or the gold voxel arrow pointing in (touch)
+		local keySize = h - T.edge.hud - 16
+		local key = Paint.block(face, {
+			name = "Key", ramp = "gold", size = UDim2.fromOffset(keySize, keySize), position = UDim2.fromOffset(8, 6),
+			radius = T.radius.button, outline = T.outline.normal, edge = T.edge.chip, zindex = 5,
+		})
 		if touch then
-			local arrow = Ui.icon("arrowRight", 30, C.inkText, chipFace)
-			arrow.AnchorPoint = Vector2.new(0.5, 0.5)
-			arrow.Position = UDim2.fromScale(0.5, 0.5)
-			arrow.ZIndex = 6
+			local spin = Paint.make("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Rotation = -90, ZIndex = 7 }, key.face)
+			local a = Paint.arrow(spin, math.floor(keySize * 0.62), 7)
+			a.AnchorPoint = Vector2.new(0.5, 0.5)
+			a.Position = UDim2.fromScale(0.5, 0.5)
 		else
-			local key = prompt.KeyboardKeyCode.Name
-			Ui.text({ text = if #key == 1 then key else "E", type = "heading", colour = C.inkText, ZIndex = 6 }, chipFace)
+			local k = prompt.KeyboardKeyCode.Name
+			Paint.text(key.face, { text = if #k == 1 then k else "E", token = "heading", colour = C.ink, size = UDim2.fromScale(1, 1), zindex = 7 })
 		end
-		local action = Ui.text({ text = prompt.ActionText, type = "heading", Size = UDim2.new(1, -80, 0, 28), Position = UDim2.fromOffset(68, 8), align = Enum.TextXAlignment.Left, scaled = true, ZIndex = 5 }, face)
+		local textX = keySize + 18
+		local action = Paint.text(face, {
+			text = prompt.ActionText, token = "heading", onColour = true, align = Enum.TextXAlignment.Left,
+			size = UDim2.new(1, -(textX + (if icon then 40 else 12)), 0, 28), position = UDim2.fromOffset(textX, 6), zindex = 5,
+		})
 		action.Name = "Action"
-		Ui.text({ text = prompt.ObjectText, type = "label", colour = C.muted, Size = UDim2.new(1, -80, 0, 22), Position = UDim2.fromOffset(68, 36), align = Enum.TextXAlignment.Left, scaled = true, ZIndex = 5 }, face).Name = "Object"
-		-- hold bar along the bottom
-		local bar = Ui.frame({ Name = "HoldTrack", Size = UDim2.new(1, -24, 0, 6), Position = UDim2.new(0, 12, 1, -12), BackgroundColor3 = Ui.rgb(C.sunk), ZIndex = 5, Active = false }, face)
-		Ui.pill(bar)
-		local fill = Ui.frame({ Name = "Fill", Size = UDim2.fromScale(0, 1), BackgroundColor3 = Ui.rgb(C.gold), ZIndex = 6, Active = false }, bar)
-		Ui.pill(fill)
-		if prompt.HoldDuration <= 0 then
-			bar.Visible = false
+		local object = Paint.text(face, {
+			text = prompt.ObjectText, token = "label", colour = T.accent.grey.top, align = Enum.TextXAlignment.Left,
+			size = UDim2.new(1, -(textX + (if icon then 40 else 12)), 0, 20), position = UDim2.fromOffset(textX, 34), zindex = 5,
+		})
+		object.Name = "Object"
+		if icon then
+			local ic = Paint.icon(g, icon, 64, 8)
+			ic.AnchorPoint = Vector2.new(1, 0)
+			ic.Position = UDim2.new(1, 0, 0, 0)
+			Motion.pop(ic, { peak = 1.2, rotate = 8, delay = 0.08 })
 		end
+		local fill: Frame
+		do
+			-- the gold hold bar, in an ink well along the bottom of the plate
+			local track = Paint.make("Frame", {
+				Name = "HoldTrack", BackgroundColor3 = Paint.rgb(C.plateEdge), BorderSizePixel = 0,
+				Size = UDim2.new(1, -(textX + 12), 0, 8), Position = UDim2.new(0, textX, 1, -14), ZIndex = 5, Active = false,
+			}, face)
+			Paint.corner(track, 999)
+			fill = Paint.make("Frame", { Name = "Fill", BackgroundColor3 = Paint.rgb(T.accent.gold.base), BorderSizePixel = 0, Size = UDim2.fromScale(0, 1), ZIndex = 6, Active = false }, track) :: Frame
+			Paint.corner(fill, 999)
+			if prompt.HoldDuration <= 0 then
+				track.Visible = false
+			end
+		end
+		local bar = fill.Parent :: Frame
+		local _ = bar
 		-- tapping the card triggers the prompt
 		local btn = Ui.make("TextButton", { Name = "Tap", BackgroundTransparency = 1, Text = "", Size = UDim2.fromScale(1, 1), ZIndex = 9 }, face)
 		btn.InputBegan:Connect(function(input: InputObject)
@@ -85,24 +159,23 @@ function PromptUi.style(prompt: ProximityPrompt)
 		local sc = Motion.scaleOf(holder)
 		sc.Scale = 0.8
 		Motion.tween(sc, 0.2, "back", { Scale = 1 })
-		prompt.PromptButtonHoldBegan:Connect(function()
+		table.insert(conns, prompt.PromptButtonHoldBegan:Connect(function()
 			if fill.Parent then
 				fill.Size = UDim2.fromScale(0, 1)
 				Motion.tween(fill, math.max(prompt.HoldDuration, 0.05), "linear", { Size = UDim2.fromScale(1, 1) })
 			end
-		end)
-		prompt.PromptButtonHoldEnded:Connect(function()
+		end))
+		table.insert(conns, prompt.PromptButtonHoldEnded:Connect(function()
 			if fill.Parent then
 				Motion.cancelAll(fill)
 				fill.Size = UDim2.fromScale(0, 1)
 			end
-		end)
-		prompt.Triggered:Connect(function()
+		end))
+		table.insert(conns, prompt.Triggered:Connect(function()
 			if holder.Parent then
 				Motion.punch(holder, 0.1)
 			end
-		end)
-		local _ = chipHolder
+		end))
 	end)
 	prompt.PromptHidden:Connect(hide)
 	prompt.Destroying:Connect(hide)
