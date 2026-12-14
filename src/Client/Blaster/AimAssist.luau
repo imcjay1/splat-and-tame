@@ -94,23 +94,6 @@ function AimAssist.lead(px: number, py: number, pz: number, vx: number, vy: numb
 	return tx, ty, tz
 end
 
--- Held-fire bloom (degrees): each shot adds perShot up to max; it recovers at recover per second.
-function AimAssist.bloomAfterShot(bloom: number, perShot: number, max: number): number
-	return math.min(max, bloom + perShot)
-end
-
-function AimAssist.bloomRecover(bloom: number, dt: number, recover: number): number
-	return math.max(0, bloom - recover * dt)
-end
-
--- Random cone offset for a free shot: two angles in radians (yaw, pitch) inside a cone of coneDeg,
--- from two uniform numbers in [0, 1). Uniform over the disc, so the centre is not over-weighted.
-function AimAssist.spreadAngles(coneDeg: number, r1: number, r2: number): (number, number)
-	local rad = math.rad(math.max(0, coneDeg)) * math.sqrt(math.clamp(r1, 0, 1))
-	local a = r2 * math.pi * 2
-	return rad * math.cos(a), rad * math.sin(a)
-end
-
 -- What a finished touch was. A press that started on a creature is "Fire" (it fired while held); a
 -- short, still press on nothing is a "Tap" (one shot); anything else is a camera "Drag" (never fires).
 function AimAssist.classifyTouch(startedOnCreature: boolean, heldSeconds: number, movedPx: number, tapMaxSeconds: number, tapMaxMovePx: number): string

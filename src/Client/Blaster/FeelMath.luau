@@ -4,14 +4,13 @@
 
 local FeelMath = {}
 
--- Camera kick in degrees: add a kick (capped), then let it decay exponentially back to 0.
-function FeelMath.kickAdd(current: number, add: number, maxDeg: number): number
-	return math.min(maxDeg, current + math.max(0, add))
-end
-
-function FeelMath.kickDecay(current: number, dt: number, recover: number): number
-	local v = current * math.exp(-math.max(0, recover) * math.max(0, dt))
-	return if v < 0.01 then 0 else v
+-- Camera bounce: how far (studs) the camera dips at time t of a bounce lasting dur. A half sine: out and back,
+-- 0 at both ends, peak amp at the middle, 0 outside [0, dur].
+function FeelMath.bounceAt(t: number, dur: number, amp: number): number
+	if t <= 0 or t >= dur or dur <= 0 then
+		return 0
+	end
+	return math.max(0, amp) * math.sin(math.pi * t / dur)
 end
 
 -- Lob height above the straight line at progress a (0..1) for a shot of length dist.

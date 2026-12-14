@@ -437,27 +437,6 @@ local function impact(p: Projectile)
 	end
 end
 
--- Blaster kick: the equipped Tool's Grip rotates -6 degrees and settles back over 0.1 s (local view only).
-local kickTool: Tool? = nil
-local kickBase = CFrame.identity
-local kickAt = -1
-
-function Effects.kick()
-	if FxSettings.reduced() then
-		return
-	end
-	local char = Players.LocalPlayer.Character
-	local tool = char and char:FindFirstChildOfClass("Tool")
-	if not tool then
-		return
-	end
-	if kickTool ~= tool or kickAt < 0 then
-		kickBase = tool.Grip
-	end
-	kickTool = tool
-	kickAt = os.clock()
-end
-
 -- Celebration burst when no UI cinematic exists. rank is the rarity rank (1..7).
 function Effects.pop(at: Vector3, colourHex: number, rank: number)
 	Effects.emit({ pos = at, colour = colour3(colourHex), puff = 10 + rank * 8 })
@@ -466,16 +445,6 @@ end
 -------------------------------------------------------------------------------- step
 local function step()
 	local now = os.clock()
-	if kickAt >= 0 and kickTool then
-		local tool = kickTool
-		local deg = VfxMath.kickDegrees(now - kickAt)
-		if deg == 0 and now - kickAt >= 0.1 then
-			tool.Grip = kickBase
-			kickAt = -1
-		else
-			tool.Grip = kickBase * CFrame.Angles(math.rad(deg), 0, 0)
-		end
-	end
 	local i = 1
 	while i <= #projectiles do
 		local p = projectiles[i]

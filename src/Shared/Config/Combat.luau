@@ -5,7 +5,7 @@
 -- Owner: Creatures and combat (branch combat/feel4). The design director tunes the NUMBERS here
 -- (branch design/pass4); new fields go through Creatures and combat so the runtime reads them.
 -- Read by: Server/Creatures (CombatMath, EvasionLogic, CreatureService, CombatService) and
--- Client/Blaster (AimAssist, BlasterController, Effects, Reticle, HitNumbers, HealthRing, CameraKick).
+-- Client/Blaster (AimAssist, BlasterController, Effects, Reticle, HitNumbers, HealthRing, CameraBounce).
 -- Lune: tests/combat_config.spec.luau pins the shape and the sane ranges.
 --
 -- Units: "hp" is hits at damage 1. A player's damage per shot is their PaintStrength upgrade value
@@ -42,10 +42,7 @@ Combat.blaster = {
 	maxTravelSeconds = 0.6, -- longest flight the server waits for (very long shots land at this)
 	arcPerStud = 0.03, -- visual lob: arc height per stud of distance (0 = dead straight)
 	arcMax = 3, -- studs
-	spreadDeg = 1.0, -- random cone on shots with no target (guided shots fly true)
-	bloomPerShotDeg = 0.35, -- held fire widens the free-aim cone...
-	bloomMaxDeg = 2.5,
-	bloomRecoverPerSecond = 6, -- ...and it closes again this fast when you stop
+	-- No recoil (14 Dec): no spread, no bloom and no kick. Every shot flies exactly where the crosshair points.
 }
 
 -------------------------------------------------------------------------------- creature health
@@ -153,10 +150,11 @@ Combat.validation = {
 
 -------------------------------------------------------------------------------- feedback (client)
 Combat.feedback = {
-	cameraKickDeg = 0.7, -- camera pitch kick per shot (off with reduced motion)
-	cameraKickCritDeg = 1.4,
-	cameraKickMaxDeg = 2.5,
-	cameraKickRecover = 12, -- per second, exponential
+	-- Camera bounce per shot: a tiny dip along the camera's up axis and back (translation only, never a
+	-- rotation or FOV change, so the aim point never moves). Off with reduced motion.
+	cameraBounceStuds = 0.06,
+	cameraBounceCritStuds = 0.11,
+	cameraBounceSeconds = 0.1,
 	hitMarkerSeconds = 0.16,
 	critMarkerSeconds = 0.28,
 	numberSeconds = 0.75,
