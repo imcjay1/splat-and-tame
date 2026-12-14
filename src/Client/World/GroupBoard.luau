@@ -3,7 +3,9 @@
 -- Client-side: draws the board's words and gives its Prompt part a ProximityPrompt (PromptKind "GroupBoard", so the
 -- shared Paintbox prompt card shows it). Using it opens the same flow as the Settings group card: Roblox's join prompt,
 -- then the CheckGroup remote (PromptUi.style(prompt) gives it the shared card), which grants the perk on the server. While Config.Boosts.group.groupId is 0 (perk off)
--- the board reads "coming soon" and has no prompt; for a member it shows their bonus and the prompt is off.
+-- the board is a neutral Kaizen Games sign (no perk text, no prompt); for a member it shows their bonus and the prompt
+-- is off. (hub9b, Studio v137: the words are placed from the art piece's own pivot; the Model's pivot is the Prompt
+-- part's centre, 4 studs up, which pushed the title over the board's top.)
 -- Analytics: ClientEvent GroupBoardUsed (value = 1 when the player was already a member, else 0).
 
 local CollectionService = game:GetService("CollectionService")
@@ -66,10 +68,14 @@ local function member(): boolean
 	return player:GetAttribute(attr) == true
 end
 
-local function lines(): (string, string)
+local function perkOn(): boolean
 	local g = group()
-	if not g or type(g.groupId) ~= "number" or g.groupId <= 0 then
-		return Copy.groupBoardTitle, Copy.groupBoardSoon
+	return g ~= nil and type(g.groupId) == "number" and g.groupId > 0
+end
+
+local function lines(): (string, string)
+	if not perkOn() then
+		return Copy.groupBoardNeutral, ""
 	end
 	if member() then
 		return Copy.groupBoardTitle, Logic.fill(Copy.groupBoardMember, { luck = luckPct() })
@@ -92,22 +98,29 @@ local function label(parent: Instance, name: string, font: Font, colour: Color3,
 end
 
 type Board = { title: TextLabel, body: TextLabel, prompt: ProximityPrompt? }
+
+-- Title and body frames (scale of the panel): with no body the title fills the panel's middle.
+local TITLE_WITH_BODY = { pos = UDim2.fromScale(0.08, 0.08), size = UDim2.fromScale(0.84, 0.26) }
+local TITLE_ALONE = { pos = UDim2.fromScale(0.08, 0.3), size = UDim2.fromScale(0.84, 0.36) }
 local boards: { [Instance]: Board } = {}
 
 local function refresh(b: Board)
 	local t, body = lines()
 	b.title.Text = t
 	b.body.Text = body
-	local g = group()
+	b.body.Visible = body ~= ""
+	local frame = if body ~= "" then TITLE_WITH_BODY else TITLE_ALONE
+	b.title.Position = frame.pos
+	b.title.Size = frame.size
 	if b.prompt then
-		b.prompt.Enabled = g ~= nil and type(g.groupId) == "number" and g.groupId > 0 and not member()
+		b.prompt.Enabled = perkOn() and not member()
 	end
 end
 
 local busy = false
 local function use()
 	local g = group()
-	if busy or not g or type(g.groupId) ~= "number" or g.groupId <= 0 then
+	if busy or not perkOn() or not g then
 		return
 	end
 	busy = true
@@ -124,10 +137,25 @@ local function use()
 	busy = false
 end
 
+-- The board art's own pivot (bottom centre of H_GroupBoard_A); the Model's pivot is its Prompt part.
+local function artPivot(m: Model): CFrame
+	for _, d in m:GetDescendants() do
+		if d:IsA("Model") and d:GetAttribute("KitId") == "H_GroupBoard_A" then
+			return d:GetPivot()
+		end
+	end
+	local prompt = m:FindFirstChild("Prompt")
+	if prompt and prompt:IsA("BasePart") then
+		return prompt.CFrame * CFrame.new(0, -prompt.Size.Y / 2, 0)
+	end
+	return m:GetPivot()
+end
+
 local function onBoard(m: Instance)
 	if boards[m] or not m:IsA("Model") then
 		return
 	end
+	local model = m :: Model
 	local promptPart = m:FindFirstChild("Prompt")
 	local plate = Instance.new("Part")
 	plate.Name = "GroupBoardFace"
@@ -138,7 +166,7 @@ local function onBoard(m: Instance)
 	plate.CastShadow = false
 	plate.Transparency = 1
 	plate.Size = Vector3.new(PLATE.w, PLATE.h, 0.1)
-	plate.CFrame = m:GetPivot() * CFrame.new(0, PLATE.y, PLATE.z - 0.06)
+	plate.CFrame = artPivot(model) * CFrame.new(0, PLATE.y, PLATE.z - 0.06)
 	local gui = Instance.new("SurfaceGui")
 	gui.Face = Enum.NormalId.Front
 	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
@@ -147,8 +175,9 @@ local function onBoard(m: Instance)
 	gui.MaxDistance = 140
 	gui.Adornee = plate
 	gui.Parent = plate
-	local title = label(gui, "Title", DISPLAY, BLUE, UDim2.fromScale(0.06, 0.06), UDim2.fromScale(0.88, 0.3))
-	local body = label(gui, "Body", BODY, INK, UDim2.fromScale(0.08, 0.42), UDim2.fromScale(0.84, 0.5))
+	local title = label(gui, "Title", DISPLAY, BLUE, TITLE_WITH_BODY.pos, TITLE_WITH_BODY.size)
+	title.TextWrapped = false -- one line, scaled to the frame (Studio v137: it wrapped over the board's top)
+	local body = label(gui, "Body", BODY, INK, UDim2.fromScale(0.1, 0.42), UDim2.fromScale(0.8, 0.46))
 	plate.Parent = m
 	local prompt: ProximityPrompt? = nil
 	if promptPart and promptPart:IsA("BasePart") then

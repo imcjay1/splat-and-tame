@@ -58,28 +58,32 @@ PEN_KIT = "P_PenFence_Duo_A"
 # middle of each side and at the corners: a garden room
 PLOT_Y = 3
 PEN_RING = 28
-PEN_Z = -4           # pen centre, local: ring z -18 to +10, gates on both z sides
-SPAWN_Z = 22
-NEST_SPOT = (10, 22)        # R9 Paint Nest: the P_NestPedestal_A beside the pad (10 studs), marker tagged PaintNest
-SHOWCASE_SPOT = (-9, 14)    # R10 showcase plinth: beside the near pen gate (12.7 studs)
+# (hub9b, Studio v137 review) the pad moved 8 studs nearer the pen and the stands out of the first view: in Studio the
+# front pair (8 studs ahead of the pad, 24 to the side) filled about 40 percent of the spawn camera. Now one pair stands
+# level with the pad at the plot's sides (59 degrees off the camera's axis: outside a 16:9 view) and the other pair
+# behind the camera, along the back edge; the Index board and rebirth shrine stand between them
+PEN_Z = -8           # pen centre, local: ring z -22 to +6, gates on both z sides
+SPAWN_Z = 14
+NEST_SPOT = (10, 14)        # R9 Paint Nest: the P_NestPedestal_A beside the pad (10 studs), marker tagged PaintNest
+SHOWCASE_SPOT = (-10, 22)   # R10 showcase plinth: behind the gift chest (12.8 studs)
 # (kit, local x, local z, local yaw, role). Local -x is the player's left looking along the view. Stands: slot 1 left
 # front, 2 left back, 3 right front, 4 right back (validate_layout stand-order), boards facing the pad lane, and out of
 # the 90-degree view ahead of the pad (stand-view)
 PLOT_LOCAL = [("P_SpawnPad_A", 0, SPAWN_Z, 0, "spawn"),
-              ("O_UpgradeStand_1_Lite", -24, 6, 90, "stand1"), ("O_UpgradeStand_2_Lite", -24, 22, 90, "stand2"),
-              ("O_UpgradeStand_3_Lite", 24, 6, 270, "stand3"), ("O_UpgradeStand_4_Lite", 24, 22, 270, "stand4"),
+              ("O_UpgradeStand_1_Lite", -24, 13, 90, "stand1"), ("O_UpgradeStand_2_Lite", -24, 29, 180, "stand2"),
+              ("O_UpgradeStand_3_Lite", 24, 13, 270, "stand3"), ("O_UpgradeStand_4_Lite", 24, 29, 180, "stand4"),
               ("P_GiftChest_A", -10, SPAWN_Z, 90, "dailyGift"),
-              ("P_RebirthShrine_A", 12, 30, 0, "rebirth"), ("P_IndexBoard_A", -12, 30, 0, "index")]
+              ("P_RebirthShrine_A", 11, 28, 0, "rebirth"), ("P_IndexBoard_A", -11, 28, 0, "index")]
 # Decoration tiers (role decor<n>): src/Server/World/PlotDecor shows tier n and below for the plot's owner
 # (Config.PlotDecor: Pen Space level or rebirths). Walk-through dressing only (no collision slabs: a hidden piece must
 # not leave an invisible wall). Tier 0 is always there.
 PLOT_DECOR = [
     (0, "H_FlowerBed_A", -21, -26, 0), (0, "H_FlowerBed_B", 21, -26, 90),
-    (1, "H_Lantern_A", -16, 13, 0), (1, "H_Lantern_A", 16, 13, 0),
-    (1, "H_Verge_16_A", -16.5, -4, 90), (1, "H_Verge_16_A", 16.5, -4, 90),
-    (2, "H_Banner_A", -7, -21, 0), (2, "H_Banner_B", 7, -21, 0),
+    (1, "H_Lantern_A", -16, 9, 0), (1, "H_Lantern_A", 16, 9, 0),
+    (1, "H_Verge_16_A", -16.5, -8, 90), (1, "H_Verge_16_A", 16.5, -8, 90),
+    (2, "H_Banner_A", -7, -25, 0), (2, "H_Banner_B", 7, -25, 0),
     (2, "H_FlowerBed_B", -21, -14, 0), (2, "H_FlowerBed_A", 21, -14, 90),
-    (3, "P_PlotTrophy_A", -12, -27, 0), (3, "P_PlotTrophy_A", 12, -27, 0),
+    (3, "P_PlotTrophy_A", -13, -28, 0), (3, "P_PlotTrophy_A", 13, -28, 0),
 ]
 SHOP_P = (-32, 26)
 BRIDGE_MOUTH_P = (48, -144)
@@ -319,8 +323,7 @@ class Hub:
         Y = PLOT_Y
         for kit, lx, lz, lyaw, ln in (("H_PlotHedge_24_A", -31, 15, 90, 24), ("H_PlotHedge_24_A", -31, -15, 90, 24),
                                       ("H_PlotHedge_24_A", 31, 15, 90, 24), ("H_PlotHedge_24_A", 31, -15, 90, 24),
-                                      ("H_PlotHedge_24_A", -17, -31, 0, 24), ("H_PlotHedge_24_A", 17, -31, 0, 24),
-                                      ("H_PlotHedge_12_A", -24, 31, 0, 12), ("H_PlotHedge_12_A", 24, 31, 0, 12)):
+                                      ("H_PlotHedge_24_A", -17, -31, 0, 24), ("H_PlotHedge_24_A", 17, -31, 0, 24)):
             c = R @ np.array([lx, 0, lz], float) + o
             self.add(kit, c[0], Y, c[2], (yaw + lyaw) % 360, cls="S", plot=P, note="plot hedge")
             sz = np.abs(R @ rot(lyaw)) @ np.array([ln, 2.5, 1.5])
@@ -383,7 +386,9 @@ class Hub:
         there: markers tagged LeaderboardMount), Kaizen banners and lanterns on the terrace corners and along the
         bridge lane, flower beds round the plaza."""
         mounts = []
-        for n, (x, board) in enumerate(((-38, "TopIncome"), (-20, "TotalTames"), (22, "Rebirths"))):
+        # (hub9b) a tighter row (x -30 to 30, plus the group board at 30): seen from the fountain it spans 72 degrees, so
+        # the HUD rails at the screen edges no longer cover its ends
+        for n, (x, board) in enumerate(((-30, "TopIncome"), (-13, "TotalTames"), (13, "Rebirths"))):
             pc = self.add("H_BoardMount_A", x, TERRACE, 58, 0, cls="M", role="boardMount")
             self.slab([x, TERRACE + 0.5, 58], [16, 1, 3], "prop", "board mount plinth")
             for sx in (-7, 7):
@@ -395,7 +400,7 @@ class Hub:
                            "attributes": {"MountId": f"South{n + 1}", "FaceYaw": 0, "Board": board,
                                           "Note": "board faces -Z (north, the plaza); 12 x 10 studs"}})
         # Kaizen banners: the plaza's south corners and either side of the bridge lane's foot
-        for x, z, k in ((-54, 52, "H_Banner_A"), (54, 44, "H_Banner_B"), (-30, 58, "H_Banner_B"), (12, 58, "H_Banner_A"),
+        for x, z, k in ((-54, 52, "H_Banner_A"), (54, 44, "H_Banner_B"),
                         (40, -68, "H_Banner_A"), (56, -80, "H_Banner_B")):
             y = TERRACE if max(abs(x), abs(z)) < 64 else 0
             self.add(k, x, y, z, 0, cls="S", role="banner")
@@ -458,7 +463,7 @@ class Hub:
                 ("H_FusionForge_A", "FusionForge", "fusionForge", 50, 54, 0, "FusionForge", [12, 8, 10]),
                 # (hub9) the Kaizen Games group board (R4 group perk) at the east end of the south terrace's board row,
                 # facing the plaza; src/Client/World/GroupBoard adds its ProximityPrompt (PromptKind "GroupBoard")
-                ("H_GroupBoard_A", "GroupBoard", "groupBoard", 37, 58, 0, "GroupBoard", [10, 8, 8])):
+                ("H_GroupBoard_A", "GroupBoard", "groupBoard", 30, 58, 0, "GroupBoard", [10, 8, 8])):
             y = PY if name == "SkillShrine" else TERRACE      # shrine on the plaza, forge on the lawn terrace by the pens
             pc = self.add(k, x, y, z, yaw, cls="L", role=role)
             self.box_for(pc, 0.85, name)
@@ -711,7 +716,7 @@ class Hub:
                 self.slab(c, np.abs(R) @ np.array([sw, 5, sd]), "prop", f"{P} pen fence")
             info["pen"] = {"p": [round(pen_c[0]), PLOT_Y, round(pen_c[2])], "size": [22, 1, 22],
                            "note": "Pen part: the fenced lawn (pen floor top at y 0); gates toward the pad and the far side"}
-            ss = w(10, 12)
+            ss = w(17, 8)
             info["startSpawnZone"] = {"p": [round(ss[0]), PLOT_Y + 3, round(ss[2])], "size": [12, 6, 6], "yaw": 0,
                                       "note": "beside the pen gate, 13 studs from the spawn pad, axis-aligned"}
             # the path out of the far gate to the plot edge (and on to the plaza or the north promenade)
@@ -774,7 +779,7 @@ class Hub:
             "generator": "tools/voxel/compose/islands/hub.py",
             "notes": [
                 "Plaza: fountain (Golden Flock ring), four island portals (Meadow and Candy on the north side, Crystal west, Storm east), egg shop with four egg stands on the west, the Highest-stage leaderboard on the east.",
-                "Plots (hub9): spawn pad at the back, the two-gate P_PenFence_Duo_A pen ahead of it (walk through your creatures), four O_UpgradeStand_<n>_Lite pieces either side of the pad, gift chest and the reserved Paint Nest and showcase spots within 13 studs of the pad, rebirth shrine and Index board behind the pad, decoration tiers (role decor1..3, src/Server/World/PlotDecor). front = the view from the pad.",
+                "Plots (hub9): spawn pad at the back, the two-gate P_PenFence_Duo_A pen ahead of it (walk through your creatures), four O_UpgradeStand_<n>_Lite pieces (one pair level with the pad at the plot sides, one pair behind it), gift chest, Paint Nest pedestal and showcase spot within 13 studs of the pad, rebirth shrine and Index board behind the pad, decoration tiers (role decor1..3, src/Server/World/PlotDecor). front = the view from the pad.",
                 "Hub9: path network (bridge lane, north promenade behind plots 1 to 3, a spur out of every pen's far gate), H_WayPost signposts at the junctions (role waypost:<upper>:<lower>, words drawn by src/Client/World/HubSigns), three reserved leaderboard mounts on the south terrace (markers tagged LeaderboardMount), Kaizen banners, lanterns, flower beds, a pond.",
                 "The Puff Bridge (bridges4: two B_BridgeGrand_32 spans between B_BridgeGrand_End heads, 20 studs walkable, 16-stud gate mouths, one flat deck slab) leaves the north edge between Plot2 and Plot3 (x = +48) and lands on Meadow_01's south rim.",
                 "Dressing (hub2): stone paths from every spawn pad to the plaza (corner plots turn along the gap beside the side plot), hedges, planters and trees in the gaps between plots, a planter ring round the fountain, benches, island-colour banners at each portal, two lamps at the Puff Bridge lane, market stalls by the egg shop, H24 rim cliffs with a low parapet, and mini-islets and clouds beyond the south, east and west edges (shell).",
