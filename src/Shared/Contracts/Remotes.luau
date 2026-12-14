@@ -436,12 +436,24 @@ local Remotes: { [string]: RemoteSpec } = {
 		owner = "Economy",
 		notes = "slots: {{eggId: string, stock: integer, price: number, poolIsland: IslandId?, incomeEach: number?, odds: {{r: RarityId, p: number, s: {CreatureId}}}?}}. odds (pass 9) is the pod's drop table: chance p of each rarity r on one open at the player's steady luck and the species s it can be (Logic/PodOdds). poolIsland (the island whose creatures the pod rolls; differs from the egg's own island on the rare slot) and incomeEach (expected coins per second of one creature from this pod with the player's current multipliers, Logic/EggValue) are additive and optional for old clients. Per player (stock is personal). restockAt is os.time() epoch seconds (the restock clock is global), not GetServerTimeNow.",
 	},
+	ComboState = {
+		kind = "Event",
+		dir = "S2C",
+		args = {
+			{ name = "combo", type = "integer" }, -- the tame combo after this tame: 1 = none yet, 2..Config.Combat.combo.maxStep
+			{ name = "coins", type = "number" }, -- the bonus this tame paid (0 below x2), already added as Combo coins
+			{ name = "banked", type = "number" }, -- coins banked in this combo so far (never lost when it breaks)
+			{ name = "window", type = "number" }, -- seconds the combo stays alive without another tame
+		},
+		owner = "Feel",
+		notes = "Pass 9: sent to the tamer after every blaster tame (sources in Config.Combat.combo.sources) by src/Server/Feel/ComboService, from the CreatureTamed bus event. The client draws the combo meter and, when the window runs out, the peak and the banked total (no loss feedback).",
+	},
 	Notify = {
 		kind = "Event",
 		dir = "S2C",
 		args = { { name = "key", type = "string" }, { name = "params", type = "table?" } },
 		owner = "any server role",
-		notes = "Toast. key is a string id in UI's copy table (e.g. PenFull, IslandUnlocked, OfflineEarnings). No raw text from the server. World spec keys (params): StageUnlocked { stageId }, StageFirstEntry { stageId }, ChestFound { stageId, coins }, PetSlotGained { slots } (slots = number the pass adds, not the new total), GateStuckOffer { stageId }, PetLevelUp { uid, level }, AlphaAppeared { stageId, creatureId }, IslandOpensSoon { islandId, opensAt }, IndexMilestone { milestone, species, reward: { kind, coins? | minutes? | amount? } }. Pass 4 keys: Collected { creatureId, rarity, finish, count, copies } (the small collect toast; count = merged tames), PetUpgraded { uid, level }, PetFused { uid, action, star }, StreakKept { streak, grace: boolean }, StreakTier { days }, MilestoneReady { milestoneId }, RushDone { def }, RushFailed { def }, WeeklyReady { objectiveId }, OfflineReminder { hours }, FeatureLocked { featureId } (a locked surface was used). 12 Dec quest keys: QuestComplete { questId, kind } (a quest just finished and is ready to claim), QuestsRefreshed { } (the daily set rotated at 00:00 UTC), QuestClaimed { coins, bonusKind? } (sent after a claim, so a claim from any surface shows one toast). Pass 9 Team Tame: TeamTame { creatureId, rarity, names: {string} (the other players' display names), assist: boolean } to every player on a team tame. Pass 9 Stage Stamps: StageStamp { stageId, total, points, coins, xp, untilPoint } (a Stage Stamp landed on a tame; the UI plays the stamp moment), StageStampBackfill { count, total, points } (stamps an older save already qualified for, claimed on load: one toast).",
+		notes = "Toast. key is a string id in UI's copy table (e.g. PenFull, IslandUnlocked, OfflineEarnings). No raw text from the server. World spec keys (params): StageUnlocked { stageId }, StageFirstEntry { stageId }, ChestFound { stageId, coins }, PetSlotGained { slots } (slots = number the pass adds, not the new total), GateStuckOffer { stageId }, PetLevelUp { uid, level }, AlphaAppeared { stageId, creatureId }, IslandOpensSoon { islandId, opensAt }, IndexMilestone { milestone, species, reward: { kind, coins? | minutes? | amount? } }. Pass 4 keys: Collected { creatureId, rarity, finish, count, copies } (the small collect toast; count = merged tames), PetUpgraded { uid, level }, PetFused { uid, action, star }, StreakKept { streak, grace: boolean }, StreakTier { days }, MilestoneReady { milestoneId }, RushDone { def }, RushFailed { def }, WeeklyReady { objectiveId }, OfflineReminder { hours }, FeatureLocked { featureId } (a locked surface was used). 12 Dec quest keys: QuestComplete { questId, kind } (a quest just finished and is ready to claim), QuestsRefreshed { } (the daily set rotated at 00:00 UTC), QuestClaimed { coins, bonusKind? } (sent after a claim, so a claim from any surface shows one toast). Pass 9 Team Tame: TeamTame { creatureId, rarity, names: {string} (the other players' display names), assist: boolean } to every player on a team tame. Pass 9 Stage Stamps: StageStamp { stageId, total, points, coins, xp, untilPoint } (a Stage Stamp landed on a tame; the UI plays the stamp moment), StageStampBackfill { count, total, points } (stamps an older save already qualified for, claimed on load: one toast). Pass 9: ComboIntro { window } (the first tame combo of a player's life, once, from Feel/ComboService).",
 	},
 	BounceLaunch = {
 		kind = "Event",
@@ -513,6 +525,30 @@ local Remotes: { [string]: RemoteSpec } = {
 		args = { { name = "def", type = "string" }, { name = "target", type = "number" }, { name = "seconds", type = "integer" }, { name = "offerEndsAt", type = "number" }, { name = "coins", type = "number" } },
 		owner = "Retention",
 		notes = "A rush quest is on offer until offerEndsAt (os.time()). RushQuest('Accept') starts it; progress then arrives in StatePatch (rush).",
+	},
+	---------------------------------------------------------------- pass 9 session retention (Retention)
+	SpinWheel = {
+		kind = "Function",
+		dir = "C2S",
+		args = {},
+		limit = { perSecond = 1, burst = 2 },
+		owner = "Retention",
+		returns = "{ segment: integer, segmentId: string, kind: string, coins: number?, luckMinutes: number?, points: integer?, pod: string?, spin: table }",
+		notes = "One spin of the daily wheel: today's free spin first, then a banked extra. The server rolls (Config.Sessions.spin weights) and pays; the client turns the wheel to `segment`. Codes: NoSpins.",
+	},
+	GiftsState = {
+		kind = "Event",
+		dir = "S2C",
+		args = { { name = "startedAt", type = "number" }, { name = "claimed", type = "table" }, { name = "granted", type = "table" } },
+		owner = "Retention",
+		notes = "On join and whenever a playtime gift comes due: the session start (workspace:GetServerTimeNow() seconds), the gift ids already paid, and what was just paid ({ id, coins?, luckMinutes?, points?, pod?, spins? }, empty on join). Gifts pay themselves (design review 3.2); the client only shows them.",
+	},
+	ServerEvent = {
+		kind = "Event",
+		dir = "S2C",
+		args = { { name = "id", type = "string" }, { name = "endsAt", type = "number" }, { name = "nextId", type = "string" }, { name = "nextAt", type = "number" }, { name = "source", type = "string" } },
+		owner = "Retention",
+		notes = "The server event now (id \"\" = none, endsAt os.time()), the next one this server will run, global or its own pre-rolled mini event (nextAt os.time()), and the source of the current one (Global | Mini | None). On join, at every change, and once a minute. The Golden Flock keeps its own FlockState.",
 	},
 	AchievementDone = {
 		kind = "Event",

@@ -8,6 +8,7 @@ local Copy = {}
 -- Notify keys. tone: "good" | "bad" | "info" | "warn" picks the toast colour.
 Copy.toasts = {
 	PenFull = { text = "Pen full. Release a creature or buy Pen Space.", tone = "warn", seconds = 3.5 },
+	ComboIntro = { text = "Combo! Tame again within {window} seconds for bonus coins", tone = "good", seconds = 4 }, -- pass 9, once ever
 	IslandUnlocked = { text = "{island} unlocked", tone = "good", seconds = 3.5 },
 	OfflineEarnings = { text = "Welcome back. {coins} coins earned while away.", tone = "good", seconds = 4 },
 	NotEnoughCoins = { text = "Not enough coins yet", tone = "bad" },
@@ -302,7 +303,8 @@ Copy.panels = {
 	rebirthCost = "Cost {cost}",
 	rebirthNow = "Rebirth",
 	rebirthCurrent = "Rebirths {count}  Income x{multiplier}",
-	dailyTitle = "Daily Gift",
+	dailyTitle = "Gifts", -- pass 9: the one Gift entry (daily gift, daily spin, playtime gifts)
+	dailyTab = "Daily",
 	dailyDay = "Day {day}",
 	dailyClaimed = "Come back tomorrow",
 	dailyReady = "Claim your gift",
@@ -598,6 +600,11 @@ Copy.stageEggCodeToKey = { Locked = "TravelStageLocked", NotEnoughCoins = "NotEn
 Copy.combat = {
 	dodged = "Dodged",
 	crit = "Crit",
+	-- pass 9 game feel (src/Client/Blaster)
+	newSpecies = "New species", -- the stamp over a creature tamed for the first time (micro caps)
+	comboStep = "x{n}", -- the combo meter's big number
+	comboLabel = "Combo",
+	comboCoins = "+{coins}", -- the coin bonus under the meter
 }
 
 -- Pass 4: locked features (Locks.luau) and the notification stack (Notify.luau).

@@ -27,9 +27,32 @@ function FxKit.low(): boolean
 	return ok and v == true
 end
 
+-- Reduced motion: the blaster's reader (saved setting and Roblox's own flag) or the UI's Motion.isReduced (the
+-- ui9/devices Settings toggle sets it at once, before the saved setting comes back). Motion is required lazily so
+-- the FX layer never loads the UI at start.
+local Motion: any = nil
+local motionTried = false
 function FxKit.reduced(): boolean
 	local ok, v = pcall(FxSettings.reduced)
-	return ok and v == true
+	if ok and v == true then
+		return true
+	end
+	if not motionTried then
+		motionTried = true
+		local ui = script.Parent.Parent:FindFirstChild("UI")
+		local mod = ui and ui:FindFirstChild("Motion")
+		if mod and mod:IsA("ModuleScript") then
+			local ok2, m = pcall(require, mod)
+			if ok2 then
+				Motion = m
+			end
+		end
+	end
+	if Motion then
+		local ok3, r = pcall(Motion.isReduced)
+		return ok3 and r == true
+	end
+	return false
 end
 
 -- The player's manual Roblox graphics quality (1..10), or nil for Automatic; re-read at most every 2 s.
@@ -457,10 +480,11 @@ function FxKit.releaseOrb(o: Orb)
 	end)
 end
 
--- A one-off point flash (fuse, level-up). Skipped on phones, Low effects and reduced motion caps it.
+-- A one-off point flash (fuse, level-up, rare flare, gate). Skipped on phones, Low effects and reduced motion
+-- (pass 9: reduced motion means fewer flashes, so none of these light pops at all).
 function FxKit.flash(pos: Vector3, colour: Color3, brightness: number, range: number, dur: number)
 	local cap = Cfg.caps.lights[FxKit.form()] or 0
-	if cap <= 0 or FxKit.low() or lightsOn >= cap then
+	if cap <= 0 or FxKit.low() or FxKit.reduced() or lightsOn >= cap then
 		return
 	end
 	lightsOn += 1
@@ -472,7 +496,7 @@ function FxKit.flash(pos: Vector3, colour: Color3, brightness: number, range: nu
 	l.Shadows = false
 	l.Parent = p
 	p.Parent = FxKit.folder()
-	local peak = if FxKit.reduced() then brightness * 0.35 else brightness
+	local peak = brightness
 	FxKit.every(function(_dt, age)
 		local a = age / dur
 		l.Brightness = peak * math.max(0, 1 - a) ^ 2
