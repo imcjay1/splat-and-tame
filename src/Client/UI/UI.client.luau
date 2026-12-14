@@ -43,6 +43,8 @@ local Panels = require(UI.Panels)
 local GateSigns = require(UI.GateSigns)
 local StageActions = require(UI.StageActions)
 local StageBanner = require(UI.StageBanner)
+local StageStamps = require(UI.StageStamps) -- pass 9: Stage Stamps and the Legendary pity meter
+local StampMoment = require(UI.StampMoment)
 local Stands = require(UI.Stands)
 local Toasts = require(UI.Toasts)
 local UnlockAnnounce = require(UI.UnlockAnnounce)
@@ -381,8 +383,18 @@ local notifyCtx: NotifyPrep.Ctx = {
 	end,
 }
 
+StageStamps.start() -- the Legendary meter's toast nudges while playing
 Net.onEvent("Notify", function(key: string, params: any)
 	if type(key) ~= "string" then
+		return
+	end
+	-- pass 9: a Stage Stamp is its own short centre moment (a toast during onboarding); a load that claimed old stamps
+	-- is one toast
+	if key == "StageStamp" then
+		StampMoment.play(params)
+		return
+	elseif key == "StageStampBackfill" then
+		StampMoment.backfill(params)
 		return
 	end
 	local action = NotifyPrep.prepare(key, if type(params) == "table" then params else nil, notifyCtx)
