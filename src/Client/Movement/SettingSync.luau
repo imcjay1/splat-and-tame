@@ -34,4 +34,17 @@ function SettingSync.next(st: State, current: { [string]: boolean }, now: number
 	return nil, nil
 end
 
+-- The session flags a join restores from the saved settings. Auto-run is remembered only as "the player uses it"
+-- (autoRunUsed: the tile is highlighted and the Settings row is on); running itself is never restored, so nobody
+-- spawns running off a ledge or onto the tutorial bridge. It starts with a tap or R each session.
+function SettingSync.restore(saved: any): { sprintToggle: boolean, autoRunUsed: boolean, autoRun: boolean }
+	local s = if type(saved) == "table" then saved else {}
+	return { sprintToggle = s.alwaysSprint == true, autoRunUsed = s.autoRun == true, autoRun = false }
+end
+
+-- The saved settings for the session flags (settings.autoRun is the "uses auto-run" flag, not the running state).
+function SettingSync.saveable(flags: { [string]: boolean }): { [string]: boolean }
+	return { alwaysSprint = flags.sprintToggle == true, autoRun = flags.autoRunUsed == true }
+end
+
 return SettingSync

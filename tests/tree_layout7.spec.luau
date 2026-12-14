@@ -342,7 +342,7 @@ t.test("paint runs down a connector one leg after another", function()
 	t.eq(#M.legTimes({ { 5, 5 }, { 5, 5 } }, 1), 1)
 end)
 
-t.test("lock chips name the real gate: stage, then level, then the tier that must be bought first", function()
+t.test("lock chips name the real gate: stage, then level, then the skill that must be bought first", function()
 	local byId: { [string]: any } = {}
 	for _, n in Tree.nodes do
 		byId[n.id] = n
@@ -352,9 +352,9 @@ t.test("lock chips name the real gate: stage, then level, then the tier that mus
 	g = M.gate(Tree, byId.BigSplat, {}, 10, 5, true, 0)
 	t.eq(g.kind, "Level"); t.eq(g.value, 16)
 	g = M.gate(Tree, byId.BigSplat, {}, 16, 5, true, 0)
-	t.eq(g.kind, "Tier"); t.eq(g.value, 3)
+	t.eq(g.kind, "Needs"); t.eq(g.value, 3); t.eq(g.id, "SplatCrit")
 	g = M.gate(Tree, byId.QuickTrigger, {}, 1, 1, true, 0)
-	t.eq(g.kind, "Tier"); t.eq(g.value, 1)
+	t.eq(g.kind, "Needs"); t.eq(g.value, 1); t.eq(g.id, "HeavyPaint")
 	t.eq(M.gate(Tree, byId.QuickTrigger, { HeavyPaint = 1 }, 1, 1, true, 0), nil)
 	g = M.gate(Tree, byId.HeavyPaint, {}, 1, 1, false, 5)
 	t.eq(g.kind, "Feature"); t.eq(g.value, 5)
@@ -453,6 +453,38 @@ t.test("detail card stat names show whole on phone, tablet and PC: one line, or 
 	t.eq(#two.lines, 2); t.eq(two.lines[1], "Damage to"); t.eq(two.lines[2], "Rare and above"); t.ok(two.size <= cfg.twoLineMax); t.ok(two.fits)
 	local word = M.statLabel7("Supercalifragilistic", 40, 14)
 	t.eq(#word.lines, 1); t.eq(word.size, cfg.minSize); t.ok(not word.fits)
+end)
+
+t.test("polish pass 8 Skills: short copy, needs in words, chips only on branches with points, a small Reset", function()
+	-- one line of copy per skill, 40 characters or fewer
+	for _, n in Tree.nodes do
+		local line = Copy.nodes[n.id].line
+		t.ok(#line <= 40, n.id .. " line is " .. #line .. " characters: " .. line)
+		t.ok(string.sub(line, 1, 8) ~= "Capstone", n.id .. ": the board already shows the crown")
+	end
+	-- no locked chip says "Tier N": a missing skill is named in words on the card
+	t.eq(Copy.render(Copy.ui.needs, { what = "Heavy Paint" }), "Needs Heavy Paint")
+	t.eq(Copy.render(Copy.ui.rankChip, { rank = 0, max = 5 }), "Rank 0 / 5")
+	local names: { string } = {}
+	for i, b in Tree.branches do
+		names[i] = Copy.branches[b].name
+	end
+	-- an untouched branch's tab is icon and name only; a branch with points gets the small chip
+	local none = M.tabRow7(names, 580, 52, 8, { 0, 0, 0, 0 })
+	local some = M.tabRow7(names, 580, 52, 8, { 3, 0, 0, 1 })
+	for i in names do
+		t.eq(none.chips[i], 0)
+		t.eq(none.widths[i], none.pad + none.icon + none.inner + none.nameW[i] + none.pad)
+	end
+	t.ok(some.chips[1] > 0 and some.chips[4] > 0); t.eq(some.chips[2], 0); t.eq(some.chips[3], 0)
+	t.eq(some.widths[1], some.pad + some.icon + some.inner + some.nameW[1] + some.inner + some.chips[1] + some.pad)
+	t.ok(none.total <= some.total or none.text > some.text, "no chips never makes the row longer at the same text size")
+	local w, h, form = shell7(1280, 720, false)
+	local scr = M.screen7(T7, w, h, form, 4, names, { 0, 0, 0, 0 })
+	t.ok(scr.tabs[4].x + scr.tabs[4].w <= scr.board.w - M.tabRow7Config.clear)
+	-- Reset: a 44 px small button under the card, and the card gets the height back
+	t.eq(scr.reset.h, 44); t.eq(scr.reset.y + scr.reset.h, h)
+	t.ok(scr.detail.h == h - 44 - scr.gap)
 end)
 
 t.test("every node, branch and the point token has an uploaded pass 7 icon, matching the manifest", function()

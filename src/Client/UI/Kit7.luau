@@ -243,7 +243,9 @@ end
 Kit7.POPUP_MIN = { w = 380, h = 300 }
 Kit7.PHONE_LIFT = 4
 
-function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, margins: { top: number, bottom: number }?, clearTop: number?, popup: boolean?): Shell
+-- `popupBody`: a popup card that knows how tall its rows are asks for exactly that much body (polish pass 8: the
+-- welcome-back card was a fixed share of the screen, which dropped its art on PC and left paper under its button).
+function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, margins: { top: number, bottom: number }?, clearTop: number?, popup: boolean?, popupBody: number?): Shell
 	local p = T.component.panel
 	local w, h = T.panelSize(form, viewW, viewH)
 	local m = margins or { top = 0, bottom = 0 }
@@ -257,6 +259,13 @@ function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, 
 		local c = T.popupCoverage[form] or T.popupCoverage.phone
 		w = math.min(math.max(math.floor(viewW * c.w / T.grid) * T.grid, Kit7.POPUP_MIN.w), math.floor((viewW - 32) / T.grid) * T.grid)
 		h = math.max(math.floor(viewH * c.h / T.grid) * T.grid, Kit7.POPUP_MIN.h)
+		if popupBody and popupBody > 0 then
+			-- header slab, its 4 px line, padding above and below the body (Kit7.bands), then the body itself
+			local s0 = math.max(scale or 1, 0.01)
+			local close0 = math.max(T.pick(p.close.size, form), math.ceil(T.touch.min / s0))
+			local header0 = math.max(T.pick(p.header.height, form), close0 + p.close.inset)
+			h = math.ceil((header0 + 4 + 2 * T.pick(p.padding, form) + popupBody) / T.grid) * T.grid
+		end
 	end
 	local x = math.floor((viewW - w) / 2)
 	local y: number
