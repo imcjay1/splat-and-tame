@@ -111,6 +111,47 @@ t.test("PC: four tabs across the board, the card 256 wide with Reset under it", 
 	t.eq(scr.board.y, scr.tabs[1].h + scr.gap)
 end)
 
+t.test("PC and tablet tabs: full branch names, sized to their content, inside the board and clear of the card", function()
+	local names: { string } = {}
+	for i, b in Tree.branches do
+		names[i] = Copy.branches[b].name
+	end
+	local cfg = M.tabRow7Config
+	-- QA's failing capture was a 1199 x 655 pt PC window; plus the standard sizes and a small PC window
+	for _, s in { { 1199, 655, false }, { 1280, 720, false }, { 1920, 1080, false }, { 1024, 600, false }, { 1180, 820, true }, { 820, 1180, true } } do
+		local name = s[1] .. " x " .. s[2]
+		local w, h, form = shell7(s[1], s[2], s[3])
+		local scr = M.screen7(T7, w, h, form, #names, names)
+		t.eq(scr.mode, "row", name)
+		local row = scr.tabRow
+		t.ok(row ~= nil, name)
+		t.ok(row.text >= 12, name .. ": tab text " .. row.text .. " px is readable")
+		t.ok(row.count <= 24, name .. ": the count chip is small")
+		if s[1] > s[2] then
+			t.ok(row.count > 0, name .. ": landscape shows points spent")
+		end
+		local right = 0
+		for i, r in scr.tabs do
+			-- the label box holds the whole name at the chosen size (no truncation, no shrink)
+			t.ok(row.nameW[i] >= #names[i] * row.text * cfg.glyph, name .. ": " .. names[i] .. " fits its label")
+			t.eq(r.w, row.pad + row.icon + row.inner + row.nameW[i] + (if row.count > 0 then row.inner + row.count else 0) + row.pad, name .. ": tab " .. i .. " is its content")
+			t.ok(r.x >= right, name .. ": tab " .. i .. " does not overlap the one before")
+			right = r.x + r.w
+			t.eq(r.y, 0); t.ok(r.y + r.h <= scr.board.y, name .. ": tabs sit above the board")
+		end
+		-- the row ends inside the board's width with room for a hovered tab's lift: never near the detail card
+		t.ok(right <= scr.board.w - cfg.clear, name .. ": row ends at " .. right .. " of board " .. scr.board.w)
+		t.ok(scr.detail.x - right >= scr.gap + cfg.clear, name .. ": clear of the detail card")
+		t.ok(scr.tabs[4].w > scr.tabs[2].w, name .. ": Companion is wider than Taming")
+	end
+	-- a board far too narrow still keeps every name whole
+	local tight = M.tabRow7(names, 300, 48, 8)
+	t.eq(tight.text, cfg.minText); t.eq(tight.count, 0)
+	for i, nm in names do
+		t.ok(tight.nameW[i] >= #nm * tight.text * cfg.glyph)
+	end
+end)
+
 t.test("node positions: tier is the column and lane is the row, on every branch", function()
 	local w, h, form = shell7(1280, 720, false)
 	local scr = M.screen7(T7, w, h, form, 4)
