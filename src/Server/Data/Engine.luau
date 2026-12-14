@@ -835,6 +835,7 @@ function Engine.create(deps: Deps)
 
 	local flooredWeights: (weights: { [string]: number }, minRank: number) -> { [string]: number }
 	local podValue: (stage: Dict, minRank: number, luck: number) -> number
+	local podOdds: (stage: Dict, minRank: number, luck: number) -> { Dict }?
 
 	function E.eggShopState(s: Dict, ctx: Dict): Dict
 		local shop = Config.Eggs.Shop
@@ -859,6 +860,8 @@ function Engine.create(deps: Deps)
 				then podValue(podStage, minRank, podLuck)
 				else L.EggValue.expectedBase(Config.Rarities, Config.Creatures, Config.Finishes, slot.poolIsland, minRank, podLuck)
 			slot.incomeEach = L.EggValue.scaleIncome(base, slot.stageOrder or 1, scales, bonus[slot.poolIsland], mult)
+			-- Pass 9: the drop table the pod shelf shows (Logic/PodOdds on the same weights and band the roll uses)
+			slot.odds = podOdds(podStage, minRank, podLuck)
 		end
 		return { slots = slots, restockAt = (rid + 1) * shop.restockSeconds }
 	end
@@ -867,7 +870,8 @@ function Engine.create(deps: Deps)
 	function E.eggShopWire(state: Dict): Dict
 		local out = {}
 		for _, slot in state.slots do
-			table.insert(out, { eggId = slot.eggId, stock = slot.stock, price = slot.price, poolIsland = slot.poolIsland, incomeEach = slot.incomeEach })
+			table.insert(out, { eggId = slot.eggId, stock = slot.stock, price = slot.price, poolIsland = slot.poolIsland, incomeEach = slot.incomeEach,
+				odds = slot.odds })
 		end
 		return { slots = out, restockAt = state.restockAt }
 	end
@@ -947,6 +951,23 @@ function Engine.create(deps: Deps)
 			weights, species = flooredPool(stage, minRank)
 		end
 		return L.EggValue.expectedStage(Config.Rarities, Config.Creatures, Tables, { island = stage.island, index = stage.index, species = species }, weights, luck)
+	end
+
+	-- The pod's drop table for the shelf (pass 9): rarity chances and the species each can be, after the floor and
+	-- the steady-state luck. nil when Logic/PodOdds is not injected (older test set-ups).
+	podOdds = function(stage: Dict, minRank: number, luck: number): { Dict }?
+		if L.PodOdds == nil then
+			return nil
+		end
+		local weights, species = stage.rarityWeights, stage.species
+		if minRank > 1 then
+			weights, species = flooredPool(stage, minRank)
+		end
+		local pMythic, pSecret = 0, 0
+		if pass4 then
+			pMythic, pSecret = L.Rolls.bandUpgradeChances(Config.Rarities, Tables, stage.island, stage.index, luck)
+		end
+		return L.PodOdds.wire(L.PodOdds.rows(Config.Rarities, Config.Creatures, weights, species, luck, pMythic, pSecret))
 	end
 
 	-- One roll from a stage's own species list and weights, then that band's Mythic and Secret roll and the
@@ -1029,6 +1050,52 @@ function Engine.create(deps: Deps)
 		s.data.eggShop.bought[key] = (s.data.eggShop.bought[key] or 0) + 1
 		emit(s, "EggBought", { eggId = slot.eggId, price = slot.price })
 		return ok(E.grantTame(s, ctx, input))
+	end
+
+	-- Pass 9 multi-open (BuyEggs): up to `count` pods of the kind in `slotIndex` (Eggs.Hatch.maxPerBuy at most), each
+	-- a normal buyEgg, bought from that slot first and then from other slots that rolled the same pod (the shelf
+	-- merges them into one card). Stops at the first refusal; refused only when nothing was bought. Each roll is the
+	-- server's, done before the client animates anything.
+	function E.buyEggs(s: Dict, ctx: Dict, slotIndex: number, count: number): ActionResult
+		local hatch = Config.Eggs.Hatch
+		local cap = if hatch then hatch.maxPerBuy else 1
+		if type(count) ~= "number" or count ~= math.floor(count) or count < 1 or count > cap then
+			return fail("Invalid")
+		end
+		local first = E.eggShopState(s, ctx).slots[slotIndex]
+		if not first or slotIndex ~= math.floor(slotIndex) then
+			return fail("Invalid")
+		end
+		local tames: { Dict } = {}
+		local stopped: string? = nil
+		while #tames < count do
+			local state = E.eggShopState(s, ctx)
+			local pick: number? = nil
+			if state.slots[slotIndex].stock > 0 then
+				pick = slotIndex
+			else
+				for i, sl in state.slots do
+					if sl.eggId == first.eggId and sl.stock > 0 then
+						pick = i
+						break
+					end
+				end
+			end
+			if pick == nil then
+				stopped = "OutOfStock"
+				break
+			end
+			local res = E.buyEgg(s, ctx, pick)
+			if not res.ok then
+				stopped = res.code
+				break
+			end
+			table.insert(tames, res.data)
+		end
+		if #tames == 0 then
+			return fail(stopped or "Invalid")
+		end
+		return ok({ tames = tames, stopped = stopped })
 	end
 
 	-- Altar eggs and first-entry pods: the stage's own list, with its spotlight and late-stage variant bonus.

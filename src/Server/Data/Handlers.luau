@@ -214,6 +214,23 @@ function Handlers.start()
 		return result
 	end)
 
+	-- Pass 9: several pods of one kind in one call (Open 3, Open all). Same stand check as BuyEgg; every tame is
+	-- announced like a single buy.
+	Net.onInvoke("BuyEggs", function(player: Player, slot: number, count: number)
+		if not nearEggStand(player, slot) then
+			return { ok = false, code = "TooFar" }
+		end
+		local result = DataService.act(player, function(s, ctx)
+			return E.buyEggs(s, ctx, slot, count)
+		end)
+		if result.ok then
+			for _, tame in result.data.tames do
+				withTameAnnounce(player, tame)
+			end
+		end
+		return result
+	end)
+
 	Net.onInvoke("ReleaseCreature", function(player: Player, uid: string)
 		return DataService.act(player, function(s, ctx)
 			return E.release(s, ctx, uid)
