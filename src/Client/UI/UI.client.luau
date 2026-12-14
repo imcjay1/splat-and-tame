@@ -44,6 +44,7 @@ local StageActions = require(UI.StageActions)
 local StageBanner = require(UI.StageBanner)
 local Stands = require(UI.Stands)
 local Toasts = require(UI.Toasts)
+local ToastQueue = require(script.Parent.ToastQueue)
 local Theme = require(UI.Theme)
 local Ui = require(UI.UiKit)
 
@@ -150,6 +151,10 @@ StageBanner.setCoinHooks(Hud.coinsTarget, function(n: number)
 end)
 AlphaPlates.init()
 Banners.setCinematicProbe(Cinematics.isPlaying)
+-- polish 8: the Golden Flock is a normal toast (tone "flock": the flock icon), so it waits for panels like the rest
+Banners.setFlockToast(function(text: string, seconds: number)
+	Toasts.showText("flock", text, "flock", seconds)
+end)
 
 ------------------------------------------------------------------------ layout
 local function applyLayout()
@@ -440,7 +445,8 @@ local function seatToasts()
 		local r, rows = Layout.toastsOverPanel(info, rects, bottom)
 		Toasts.applyLayout(r, rows)
 	else
-		Toasts.applyLayout(rects.toasts, rects.toastRows)
+		-- polish 8 (Toasts 4): always 8 px under the coin plate, so a toast and the plate can never overlap
+		Toasts.applyLayout(ToastQueue.underPlate(rects.toasts, rects.coins, info.viewW, info.margin.left), rects.toastRows)
 	end
 end
 local platePanel: string? = nil

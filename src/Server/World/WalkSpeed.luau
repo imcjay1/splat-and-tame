@@ -1,7 +1,8 @@
 --!strict
--- Walk speed from the summed Speed pet buff. Pets hands buffs to DataService (setPetBuffs); World
--- reads them back with getPetBuffs and writes Humanoid.WalkSpeed, so there is one writer. Polled
--- once a second (buffs change on equip and level-up, rarely) and on every respawn. Roblox runtime.
+-- Walk speed from Config.Movement, the summed Speed pet buff and sprint (14 Dec). Pets hands buffs to DataService
+-- (setPetBuffs); World reads them back with getPetBuffs and writes Humanoid.WalkSpeed, so there is one writer. Polled
+-- once a second (buffs change on equip and level-up, rarely), on every respawn, and at once when the player starts
+-- or stops sprinting (Movement.onChanged). Roblox runtime; the maths is MovementLogic.resolve.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -10,6 +11,8 @@ local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Co
 
 local DataBridge = require(script.Parent.DataBridge)
 local WalkSpeedLogic = require(script.Parent.WalkSpeedLogic)
+local MovementLogic = require(script.Parent.MovementLogic)
+local Movement = require(script.Parent.Movement)
 
 local WalkSpeed = {}
 
@@ -23,7 +26,7 @@ local function apply(player: Player)
 		return
 	end
 	local buffs = DataBridge.getPetBuffs(player)
-	local target = WalkSpeedLogic.speed(WalkSpeedLogic.BASE, buffs.Speed, Config.Pets.caps.Speed)
+	local target = MovementLogic.resolve(Config.Movement, buffs.Speed, Config.Pets.caps.Speed, Movement.isSprinting(player))
 	if WalkSpeedLogic.needsUpdate(hum.WalkSpeed, target) then
 		hum.WalkSpeed = target
 	end
@@ -34,6 +37,9 @@ function WalkSpeed.start()
 		return
 	end
 	started = true
+	Movement.onChanged(function(player: Player)
+		apply(player)
+	end)
 	local function watch(player: Player)
 		player.CharacterAdded:Connect(function()
 			task.defer(apply, player)

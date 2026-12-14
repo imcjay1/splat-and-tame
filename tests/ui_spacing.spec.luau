@@ -7,6 +7,7 @@
 local t = require("./lib/t")
 local L = require("../src/Client/UI/Layout")
 local Theme7 = require("../src/Client/UI/Theme7")
+local MoveTiles = require("./lib/movetiles")
 
 local SIZES = {
 	{ "phone landscape 844x390", 844, 390, true },
@@ -38,7 +39,7 @@ end
 type Item = { name: string, group: string, rect: any }
 
 -- Every HUD element as drawn, with its group (tiles of one group are held to the tile gap among themselves).
-local function collect(info: any, hud: any): { Item }
+local function collect(info: any, hud: any, touch: boolean?): { Item }
 	local out: { Item } = {}
 	local function add(name: string, group: string, r: any, coin: boolean?)
 		if r and r.w > 0 and r.h > 0 then
@@ -76,6 +77,12 @@ local function collect(info: any, hud: any): { Item }
 	if hud.players.w > 0 and not inside(hud.players, u) then
 		add("players", "players", hud.players)
 	end
+	-- 14 Dec movement: the touch sprint and auto-run tiles are HUD tiles of one group (tests/lib/movetiles)
+	if touch then
+		local p = MoveTiles.place(info, hud)
+		add("sprint tile", "move", p.sprint)
+		add("auto-run tile", "move", p.autoRun)
+	end
 	return out
 end
 
@@ -89,6 +96,10 @@ local function exclusive(compact: boolean, a: string, b: string): boolean
 		if pair("gateChip", "utility") or pair("gateChip", "players") then
 			return true
 		end
+		-- the tap-only drop-downs are drawn over the movement tiles while open (HUD gui 10 over the tiles' gui 9)
+		if pair("move", "gateChip") or pair("move", "utility") or pair("move", "players") then
+			return true
+		end
 		if pair("toasts", "objective") or pair("tip", "objective") or pair("toasts", "tip") then
 			return true
 		end
@@ -96,8 +107,8 @@ local function exclusive(compact: boolean, a: string, b: string): boolean
 	return false
 end
 
-local function minGaps(info: any, hud: any): (number, number, string)
-	local items = collect(info, hud)
+local function minGaps(info: any, hud: any, touch: boolean?): (number, number, string)
+	local items = collect(info, hud, touch)
 	local s = info.scale
 	local minEl, minTile, worst = math.huge, math.huge, ""
 	for i = 1, #items do
@@ -146,7 +157,7 @@ for _, v in SIZES do
 	t.test("spacing " .. name .. ": no two HUD elements closer than the token, tiles 8 pt apart", function()
 		local info = L.compute(w, h, touch, nil)
 		local hud = L.hud(info, MAIN, OPTS)
-		local minEl, minTile, worst = minGaps(info, hud)
+		local minEl, minTile, worst = minGaps(info, hud, touch)
 		local token = L.SPACING.hudGap[info.form]
 		t.ok(minEl >= token - 1e-6, string.format("%s: %s only %.1f pt apart (token %d)", name, worst, minEl, token))
 		t.ok(minTile >= L.SPACING.tileGap - 1e-6, string.format("%s: tiles only %.1f pt apart", name, minTile))
