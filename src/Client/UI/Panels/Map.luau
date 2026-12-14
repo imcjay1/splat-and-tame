@@ -56,10 +56,10 @@ return {
 	feature = "map",
 	icon = "map",
 	watch = { "stages", "stageVisited" },
-	tabs = function(api: any): { string }
+	tabs = function(api: any): { any }
 		local labels = {}
 		for _, isl in islands(api) do
-			table.insert(labels, isl.displayName)
+			table.insert(labels, { label = isl.displayName, icon = "island" })
 		end
 		return labels
 	end,

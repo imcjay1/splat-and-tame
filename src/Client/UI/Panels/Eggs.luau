@@ -43,8 +43,15 @@ return {
 		local cap = Kit.row(content, capH, 1)
 		local restock = Blocks7.text(cap, { text = restockText(shop), token = "label", form = form, colour = T.colours.inkSoft,
 			align = Enum.TextXAlignment.Left, Size = UDim2.new(0.6, 0, 1, 0), ZIndex = 4, fit = true })
-		Blocks7.coinPlate(cap, Format.coins(api.coins()), { Size = UDim2.fromOffset(math.floor(capH * 3.2), capH), Position = UDim2.new(1, 0, 0.5, 0),
-			AnchorPoint = Vector2.new(1, 0.5), ZIndex = 10, form = form })
+		-- the coins in the header's context slot when the shell offers one, else at the end of the caption row
+		local slot = api.headerRight
+		local inHeader = typeof(slot) == "Instance" and (slot :: Instance).Parent ~= nil
+		if inHeader then
+			(slot :: Instance):ClearAllChildren()
+		end
+		local plateH = if inHeader then T.pick(T.component.chip.height, form) + 10 else capH
+		Blocks7.coinPlate(if inHeader then slot else cap, Format.coins(api.coins()), { Size = UDim2.fromOffset(math.floor(plateH * 3.2), plateH),
+			Position = UDim2.new(1, 0, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5), ZIndex = 10, form = form })
 		if shop.restockAt and shop.restockAt > 0 then
 			task.spawn(function()
 				while restock.Parent do

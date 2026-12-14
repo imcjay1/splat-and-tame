@@ -102,21 +102,17 @@ local function captionText(api: any, tab: string): string
 	return S.caption[tab] or ""
 end
 
--- The coin plate: in the header when the panel shell offers a slot for it (api.headerRight), else at the right end
--- of the caption row (brand book 4.3: the right end of the tab row is for context chips).
+-- The coin plate: in the header's context slot when the shell offers one (api.headerRight, brief 1's Ui.header
+-- `right`), else at the right end of the caption row.
 local function coinPlate(api: any, fallbackParent: Instance, h: number)
-	local text = Format.coins(api.coins())
-	local holderParent: Instance = fallbackParent
-	local inHeader = false
-	if type(api.headerRight) == "function" then
-		local slot = api.headerRight()
-		if slot then
-			holderParent = slot
-			inHeader = true
-		end
-	end
+	local slot = api.headerRight
+	local inHeader = typeof(slot) == "Instance" and (slot :: Instance).Parent ~= nil
+	local parent: Instance = if inHeader then slot else fallbackParent
 	local plateH = if inHeader then math.max(h, T.pick(T.component.chip.height, api.form) + 10) else h
-	local _, label = Blocks7.coinPlate(holderParent, text, {
+	if inHeader then
+		(slot :: Instance):ClearAllChildren()
+	end
+	local _, label = Blocks7.coinPlate(parent, Format.coins(api.coins()), {
 		Size = UDim2.fromOffset(math.floor(plateH * 3.2), plateH), Position = UDim2.new(1, 0, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5),
 		ZIndex = 10, form = api.form,
 	})
@@ -148,14 +144,13 @@ return {
 	feature = "shop",
 	icon = "shop",
 	watch = { "passes" },
-	tabs = function(_api: any): { string }
+	tabs = function(_api: any): { any }
 		local out = {}
 		for _, t in ShopModel.TABS do
-			table.insert(out, S.tabs[t])
+			table.insert(out, { label = S.tabs[t], icon = ShopModel.TAB_ICON[t] })
 		end
 		return out
 	end,
-	tabIcons = { ShopModel.TAB_ICON.Passes, ShopModel.TAB_ICON.Boosts, ShopModel.TAB_ICON.Eggs },
 	render = function(content: Instance, api: any, _args: any)
 		hook()
 		currentApi = api
@@ -165,14 +160,29 @@ return {
 		local rows, pods = rowsFor(api, tab)
 		local gap = 10 -- the panel content list's own padding
 		local capH = T.type("label", form) + 14
-		local wellH = math.max(220, (api.contentH or 320) - capH - gap - 16)
 		local items: { GuiObject } = {}
 
-		-- caption row: what this tab is for, and the coins when the header has no slot for them
-		local cap = Kit.row(content, capH, 1)
-		local capText = Blocks7.text(cap, { text = captionText(api, tab), token = "label", form = form, colour = T.colours.inkSoft,
-			align = Enum.TextXAlignment.Left, Size = UDim2.new(0.6, 0, 1, 0), ZIndex = 4, fit = true })
-		coinPlate(api, cap, capH)
+		-- the caption (what this tab is for) sits at the free end of the tab row when the shell offers it
+		-- (api.tabsRight, brand book 4.3), and the coins in the header; without those, both share a caption row
+		local tabsRight = api.tabsRight
+		local headerSlot = api.headerRight
+		local captionInTabs = typeof(tabsRight) == "Instance" and (tabsRight :: Instance).Parent ~= nil
+		local plateInHeader = typeof(headerSlot) == "Instance" and (headerSlot :: Instance).Parent ~= nil
+		local needRow = not (captionInTabs and plateInHeader)
+		local wellH = math.max(220, (api.contentH or 320) - (if needRow then capH + gap else 0) - 16)
+		if captionInTabs then
+			(tabsRight :: Instance):ClearAllChildren()
+		end
+		local cap: Frame? = nil
+		if needRow then
+			cap = Kit.row(content, capH, 1)
+			table.insert(items, cap :: Frame)
+		end
+		local capParent: Instance = if captionInTabs then tabsRight else cap :: Frame
+		local capText = Blocks7.text(capParent, { text = captionText(api, tab), token = "label", form = form, colour = T.colours.inkSoft,
+			align = if captionInTabs then Enum.TextXAlignment.Right else Enum.TextXAlignment.Left,
+			Size = if captionInTabs then UDim2.fromScale(1, 1) else UDim2.new(0.6, 0, 1, 0), ZIndex = 4, fit = true })
+		coinPlate(api, if cap then cap else content, capH)
 		tickCoins(api)
 		if tab == "Eggs" then
 			local shop = api.eggShop()
@@ -185,7 +195,6 @@ return {
 				end
 			end)
 		end
-		table.insert(items, cap)
 
 		local well = ShopShelf.render(content, api, rows, {
 			pods = pods, key = tab, wellH = wellH, order = 2, cards = cards, justBought = justBought,
@@ -199,14 +208,5 @@ return {
 				Size = UDim2.new(1, -32, 1, 0), Position = UDim2.fromOffset(16, 0), ZIndex = 3 })
 		end
 		Kit.enter(items, api)
-	end,
-	-- Called by a shell that offers a header slot (brief 1's Ui.header `right`): the coins in a dark plate.
-	headerRight = function(holder: Instance, api: any)
-		local h = T.pick(T.component.chip.height, api.form) + 10
-		local _, label = Blocks7.coinPlate(holder, Format.coins(api.coins()), {
-			Size = UDim2.fromOffset(math.floor(h * 3.2), h), Position = UDim2.new(1, 0, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5), ZIndex = 10, form = api.form,
-		})
-		coinLabel = label
-		tickCoins(api)
 	end,
 }
