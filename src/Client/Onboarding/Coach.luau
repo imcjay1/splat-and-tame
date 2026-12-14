@@ -60,11 +60,9 @@ local function ensure(): Bubble
 	local tail = Paint.make("Frame", { Name = "Tail", BackgroundColor3 = Paint.rgb(C.card), BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(PaintLayout.look.tail * 1.6, PaintLayout.look.tail * 1.6), Rotation = 45, Visible = false, ZIndex = 2, Active = false }, holder) :: Frame
 	local tailStroke = Paint.stroke(tail, T.outline.normal)
 	local block = Paint.block(holder, {
-		name = "Bubble", ramp = "paper", size = UDim2.fromScale(1, 1), radius = T.radius.card, outline = T.outline.normal,
+		name = "Bubble", ramp = "card", size = UDim2.new(1, 0, 1, -T.edge.card), radius = T.radius.card, outline = T.outline.normal,
 		edge = T.edge.card, zindex = 3, bevel = false, flat = true,
 	})
-	block.face.BackgroundColor3 = Paint.rgb(C.card)
-	block.holder.BackgroundColor3 = Paint.rgb(C.cardEdge)
 	local iconHolder = Paint.make("Frame", { Name = "IconHolder", BackgroundTransparency = 1, Size = UDim2.fromOffset(36, 36), AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 10, 0.5, 0), ZIndex = 5, Active = false }, block.face) :: Frame
 	local label = Paint.text(block.face, {
 		text = "", token = "bodyL", colour = C.ink, align = Enum.TextXAlignment.Left,
@@ -261,13 +259,7 @@ function Coach.done()
 		end
 		st:Destroy()
 		b.label.TextColor3 = Paint.rgb(C.ink)
-		Paint.recolour(b.block, "paper")
-		b.block.face.BackgroundColor3 = Paint.rgb(C.card)
-		b.block.holder.BackgroundColor3 = Paint.rgb(C.cardEdge)
-		local g = b.block.face:FindFirstChildOfClass("UIGradient")
-		if g then
-			g:Destroy()
-		end
+		Paint.recolour(b.block, "card")
 		local nextText = current
 		current = "\0" -- differs from any real line, so set() redraws
 		if hidden then

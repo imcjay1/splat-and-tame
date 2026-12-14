@@ -5,11 +5,12 @@
 
 local CinematicStyle = {
 	flashFrom = 0xFFFFFF, -- the flash starts white and ends on the tier colour
+	-- Paintbox (pass 7): the card is white paper with ink text; odds read in gold's text tone (Theme7 gold.onLight)
 	card = {
-		panel = 0x1B1B2F,
-		panelAlpha = 0.18, -- transparency of the card fill (0 = solid)
-		title = 0xFFFFFF,
-		oddsText = 0xFFE9A8,
+		panel = 0xFFF8EA,
+		panelAlpha = 0, -- transparency of the card fill (0 = solid)
+		title = 0x1B1D42,
+		oddsText = 0x8A5200,
 	},
 	camera = {
 		baseFov = 70,

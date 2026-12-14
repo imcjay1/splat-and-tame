@@ -60,7 +60,7 @@ local STAND_FEATURE = { FireRate = "StandFireRate", PaintStrength = "StandPaint"
 local function scaledText(parent: Instance, name: string, row: { number }, colour: number, stroked: boolean, token: string): TextLabel
 	local l = Paint.text(parent, {
 		text = "", name = name, token = token, onColour = stroked, colour = colour,
-		size = UDim2.fromScale(0.92, row[2]), position = UDim2.fromScale(0.04, row[1]), zindex = 5,
+		size = UDim2.fromScale(0.92, row[2]), position = UDim2.fromScale(0.04, row[1]), zindex = 5, scaled = true,
 	})
 	-- world-scaled board: the text fills its row at any distance (no pixel cap)
 	local cap = l:FindFirstChildOfClass("UITextSizeConstraint")
@@ -116,7 +116,7 @@ local function buildGui(anchor: Part, standHeight: number, upgradeId: string): (
 	coin.Size = UDim2.fromScale(0.2, 0.9)
 	coin.Position = UDim2.fromScale(0.03, 0.5)
 	Ui.make("UIAspectRatioConstraint", { AspectRatio = 1 }, coin)
-	local cost = Paint.text(chip.face, { text = "", name = "Cost", token = "heading", colour = T7.colours.ink, align = Enum.TextXAlignment.Left, size = UDim2.fromScale(0.7, 0.9), position = UDim2.fromScale(0.27, 0.05), zindex = 6 })
+	local cost = Paint.text(chip.face, { text = "", name = "Cost", token = "heading", colour = T7.colours.ink, align = Enum.TextXAlignment.Left, size = UDim2.fromScale(0.7, 0.9), position = UDim2.fromScale(0.27, 0.05), zindex = 6, scaled = true })
 	local cap = cost:FindFirstChildOfClass("UITextSizeConstraint")
 	if cap then
 		cap:Destroy()
