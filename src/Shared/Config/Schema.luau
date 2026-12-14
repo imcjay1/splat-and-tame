@@ -318,6 +318,23 @@ function Schema.validatePass4(c: Config, err: (string, ...any) -> ())
 		end
 		lastDays = tier.days
 	end
+	-- Stage Stamps (pass 9, R5): optional so an older Config still validates
+	local stamps = ret.stamps
+	if stamps ~= nil then
+		local maxRank = P4_RANK[stamps.maxRarity]
+		if maxRank == nil or maxRank > P4_RANK.Epic then
+			err("Retention.stamps.maxRarity: must be a rarity no rarer than Epic (stamps never wait on luck)")
+		end
+		if type(stamps.pointEvery) ~= "number" or stamps.pointEvery < 1 or stamps.pointEvery ~= math.floor(stamps.pointEvery) then
+			err("Retention.stamps.pointEvery: a whole number, 1 or more")
+		end
+		if type(stamps.gateFraction) ~= "number" or stamps.gateFraction < 0 or stamps.gateFraction > 0.5 then
+			err("Retention.stamps.gateFraction: 0 to 0.5")
+		end
+		if type(stamps.xp) ~= "number" or stamps.xp < 0 then
+			err("Retention.stamps.xp: 0 or more")
+		end
+	end
 	-- Unlocks and Onboarding
 	local unlockIds: { [string]: boolean } = {}
 	local lastStage = 0

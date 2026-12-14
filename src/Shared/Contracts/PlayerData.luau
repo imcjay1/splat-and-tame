@@ -165,6 +165,8 @@ export type Data = {
 	-- pass 9 retention boosts (additive, filled by fillMissing on load; no version bump)
 	bonuses: { groupPodClaimed: boolean, favouriteAsked: boolean, friendsTipSeen: boolean, comebackAt: number }, -- group pod given once; the favourite prompt and the friends tip shown once; os.time() of the last welcome-back boost (0 = never)
 	codesRedeemed: { [string]: number }, -- Config.Codes code -> os.time() redeemed (never sent to the client)
+	-- pass 9 (additive, filled by fillMissing on load; no version bump)
+	stamps: { [string]: boolean }, -- StageId -> Stage Stamp claimed (Logic/StageStamps; kept across rebirths like the Index)
 }
 
 -- Constants mirrored from Config (pure modules cannot require it); tests/design4_contract.spec.luau checks them.
@@ -263,6 +265,7 @@ function PlayerData.default(now: number): Data
 		spin = { lastFreeDay = 0, extra = 0, total = 0 },
 		bonuses = { groupPodClaimed = false, favouriteAsked = false, friendsTipSeen = false, comebackAt = 0 },
 		codesRedeemed = {},
+		stamps = {},
 	}
 end
 
@@ -738,6 +741,7 @@ export type ClientState = {
 	lastOnlineAt: number, -- for the "while you were away" line
 	spin: { lastFreeDay: number, extra: number, total: number }, -- pass 9: the daily wheel
 	bonuses: { groupPodClaimed: boolean, favouriteAsked: boolean, friendsTipSeen: boolean, comebackAt: number }, -- pass 9 (codesRedeemed stays on the server)
+	stamps: { [string]: boolean }, -- pass 9: StageId -> Stage Stamp claimed
 }
 
 export type PetBuffs = { Paint: number, Coins: number, Luck: number, Speed: number, Reach: number }
@@ -809,6 +813,7 @@ function PlayerData.toClientState(
 		lastOnlineAt = d.lastOnlineAt,
 		spin = table.clone(d.spin),
 		bonuses = table.clone(d.bonuses or { groupPodClaimed = false, favouriteAsked = false, friendsTipSeen = false, comebackAt = 0 }),
+		stamps = table.clone(d.stamps or {}),
 	}
 end
 
