@@ -14,6 +14,7 @@ local Layout = require(script.Parent.Layout)
 local Motion = require(script.Parent.Motion)
 local RewardAdapter = require(script.Parent.RewardAdapter)
 local Theme = require(script.Parent.Theme)
+local Theme7 = require(script.Parent.Theme7)
 local Ui = require(script.Parent.UiKit)
 
 local StageStrip = {}
@@ -33,6 +34,7 @@ local readyLoops: { any } = {}
 local homeMode = false
 local gateReady: boolean? = nil
 local showCountdown = false -- the chip's reward tail alternates between "what it gives" and "next pet slot in N"
+local flockText: string? = nil -- pass 7: during a golden flock the gate chip turns orange and counts it down
 
 local function currentStageId(): string?
 	local v = player:GetAttribute(Deps.World.PlayerAttributes.CurrentStage)
@@ -42,8 +44,8 @@ end
 function StageStrip.build(parent: Instance, h: { openMap: () -> (), continue: () -> () })
 	hooks = h
 	local card = Ui.button({
-		Name = "Card", label = "", variant = "surface", width = 100, height = 56, minSize = 40, radius = Theme.radius.large,
-		elevation = 2, stroke = Theme.stroke.thick, ZIndex = 2, sound = false, onClick = function()
+		Name = "Card", label = "", variant = "plate", width = 100, height = 56, minSize = 40, radius = Theme7.component.hudPlate.radius,
+		elevation = 2, stroke = Theme7.component.hudPlate.outline, ZIndex = 2, sound = false, onClick = function()
 			hooks.openMap()
 		end,
 	}, parent)
@@ -52,11 +54,11 @@ function StageStrip.build(parent: Instance, h: { openMap: () -> (), continue: ()
 	els.cardHolder.AnchorPoint = Vector2.new(0, 0)
 
 	-- stage number badge (island colour); at Home it shows the island glyph
-	local bHolder, bFace = Ui.surface({ Name = "Badge", Size = UDim2.fromOffset(38, 38), radius = Theme.radius.pill, elevation = 1, fill = C.button, stroke = Theme.stroke.normal, ZIndex = 5 }, card)
+	local bHolder, bFace = Ui.surface({ Name = "Badge", Size = UDim2.fromOffset(38, 38), radius = Theme7.radius.chip, elevation = 1, fill = "island:Meadow", stroke = Theme7.outline.normal, ZIndex = 5 }, card)
 	bHolder.AnchorPoint = Vector2.new(0, 0.5)
 	bHolder.Position = UDim2.new(0, 8, 0.5, -1)
 	els.badgeHolder, els.badgeFace = bHolder, bFace
-	els.badgeNum = Ui.text({ Name = "Num", text = "1", font = "display", size = 20, fit = true, minSize = 12, Size = UDim2.new(1, -6, 1, -4), Position = UDim2.fromOffset(3, 0), ZIndex = 7 }, bFace)
+	els.badgeNum = Ui.text({ Name = "Num", text = "1", font = "hero", size = 24, fit = true, minSize = 12, Size = UDim2.new(1, -6, 1, -4), Position = UDim2.fromOffset(3, 0), ZIndex = 7 }, bFace)
 	els.badgeIcon = Ui.icon("island", 24, C.white, bFace)
 	els.badgeIcon.AnchorPoint = Vector2.new(0.5, 0.5)
 	els.badgeIcon.Position = UDim2.fromScale(0.5, 0.5)
@@ -64,14 +66,14 @@ function StageStrip.build(parent: Instance, h: { openMap: () -> (), continue: ()
 
 	els.title = Ui.text({ Name = "Title", text = "", font = "display", size = 20, fit = true, minSize = 12, align = Enum.TextXAlignment.Left, ZIndex = 6,
 		Size = UDim2.fromOffset(100, 22), Position = UDim2.fromOffset(54, 5) }, card)
-	els.sub = Ui.text({ Name = "Sub", text = "", font = "heavy", size = 13, fit = true, minSize = 11, colour = C.muted, align = Enum.TextXAlignment.Left, outline = false, ZIndex = 6,
+	els.sub = Ui.text({ Name = "Sub", text = "", font = "heavy", size = 13, fit = true, minSize = 11, colour = Theme7.accent.grey.top, align = Enum.TextXAlignment.Left, outline = false, ZIndex = 6,
 		Size = UDim2.fromOffset(100, 16), Position = UDim2.fromOffset(54, 28) }, card)
 
 	-- 20 pips
 	els.pipRow = Ui.make("Frame", { Name = "Pips", BackgroundTransparency = 1, Position = UDim2.fromOffset(54, 32), Size = UDim2.fromOffset(100, 14), ZIndex = 6, Active = false }, card)
 	els.pips = {}
 	for i = 1, PIPS do
-		local pip = Ui.make("Frame", { Name = "Pip" .. i, BorderSizePixel = 0, BackgroundColor3 = Ui.rgb(C.sunk), Size = UDim2.fromOffset(8, 8), ZIndex = 7, Active = false }, els.pipRow)
+		local pip = Ui.make("Frame", { Name = "Pip" .. i, BorderSizePixel = 0, BackgroundColor3 = Ui.rgb(Theme7.colours.plateTop), Size = UDim2.fromOffset(8, 8), ZIndex = 7, Active = false }, els.pipRow)
 		Ui.corner(pip, 3)
 		els.pips[i] = pip
 	end
@@ -93,12 +95,13 @@ function StageStrip.build(parent: Instance, h: { openMap: () -> (), continue: ()
 	els.mapIcon.ZIndex = 9
 
 	-- the next-gate chip hangs off the bottom edge
-	local chip, label = Ui.chip({ Name = "GateChip", text = "", width = 150, height = 28, variant = "coinsPill", stroke = Theme.stroke.normal, ZIndex = 6, icon = "lock", iconSize = 18 }, parent)
+	-- pass 7: the gold next-gate chip sits under the plate (its own rect, Layout.hud().gateChip)
+	local chip, label = Ui.chip({ Name = "GateChip", text = "", width = 150, height = 28, variant = "gold", stroke = Theme7.outline.normal, ZIndex = 6, icon = "lock", iconSize = 18 }, parent)
 	els.chip, els.chipLabel = chip, label
 	els.chipFace = chip:FindFirstChild("Face")
-	chip.AnchorPoint = Vector2.new(0.5, 0)
+	chip.AnchorPoint = Vector2.new(0, 0)
 	chip.ZIndex = 6
-	label.TextColor3 = Ui.rgb(C.coin)
+	label.TextColor3 = Ui.rgb(Theme7.colours.ink)
 end
 
 -- rect: the whole strip block (card plus overhang), design px.
@@ -128,10 +131,10 @@ function StageStrip.applyLayout(info: Layout.Info, rect: Layout.Rect, cardH: num
 	els.mapHint.Position = UDim2.fromOffset(contW + 34, 0)
 	els.mapHint.Size = UDim2.fromOffset(rect.w - contW - 34 - 8, cardH)
 	els.mapIcon.Position = UDim2.fromOffset(contW + 6, math.floor((cardH - 22) / 2))
-	-- chip
-	local chipW = math.min(rect.w - 20, 300)
-	els.chip.Size = UDim2.fromOffset(chipW, 28)
-	els.chip.Position = UDim2.fromOffset(rect.w / 2, cardH - 12)
+	-- chip: the full width of the strip, under the plate
+	local chipH = math.max(20, rect.h - cardH - 4)
+	els.chip.Size = UDim2.fromOffset(rect.w, chipH)
+	els.chip.Position = UDim2.fromOffset(0, rect.h - chipH)
 	lastKey = "" -- force a repaint at the new size
 	StageStrip.refresh()
 end
@@ -149,23 +152,11 @@ local function setReady(on: boolean)
 	end
 	gateReady = on
 	stopReady()
+	-- the chip is gold either way (brand book 11); a gate that can open now pops, breathes and shines
 	if on then
-		Ui.setVariant(els.chipFace, "gold", 0.2)
-		els.chipLabel.TextColor3 = Ui.rgb(C.inkText)
-		local st = els.chipLabel:FindFirstChildOfClass("UIStroke")
-		if st then
-			st.Enabled = false
-		end
 		Motion.pop(els.chip)
-		table.insert(readyLoops, Motion.breathe(els.chip, { glow = C.gold, peak = 1.06 }))
+		table.insert(readyLoops, Motion.breathe(els.chip, { glow = Theme7.accent.gold.base, peak = 1.06 }))
 		table.insert(readyLoops, Motion.shine(els.chipFace, { period = 2.2 }))
-	else
-		Ui.setVariant(els.chipFace, "coinsPill", 0.2)
-		els.chipLabel.TextColor3 = Ui.rgb(C.coin)
-		local st = els.chipLabel:FindFirstChildOfClass("UIStroke")
-		if st then
-			st.Enabled = true
-		end
 	end
 end
 
@@ -210,6 +201,21 @@ function StageStrip.refresh()
 	else
 		chipText = Copy.stage.allOpen
 	end
+	-- a golden flock takes the chip over (orange, counting down)
+	local wantVariant = if flockText then "orange" else "gold"
+	if els.chipVariant ~= wantVariant then
+		els.chipVariant = wantVariant
+		Ui.setVariant(els.chipFace, wantVariant, 0.2)
+		els.chipLabel.TextColor3 = Ui.rgb(Theme7.labelOn(wantVariant))
+		local st = els.chipLabel:FindFirstChildOfClass("UIStroke")
+		if st then
+			st.Enabled = wantVariant ~= "gold"
+		end
+	end
+	if flockText then
+		chipText = flockText
+		ready = false
+	end
 	if els.chipLabel.Text ~= chipText then
 		els.chipLabel.Text = chipText
 	end
@@ -243,7 +249,7 @@ function StageStrip.refresh()
 	if homeMode then
 		els.title.Visible = false
 		els.pipRow.Visible = false
-		els.badgeFace.BackgroundColor3 = Ui.rgb(C.neutral)
+		Ui.setVariant(els.badgeFace, "grey")
 		local sub = if target and state.stageVisited and state.stageVisited[target.id]
 			then Copy.render(Copy.stage.continueTo, { stage = target.displayName })
 			else Copy.stage.continueFresh
@@ -259,7 +265,7 @@ function StageStrip.refresh()
 	els.title.Text = st.displayName
 	els.badgeNum.Text = tostring(st.index)
 	local col = islandColour(st.island)
-	els.badgeFace.BackgroundColor3 = Ui.rgb(col)
+	Ui.setVariant(els.badgeFace, "island:" .. tostring(st.island))
 	local pips = Model.pips(state, idx, st.island, st.id)
 	for i, p in pips do
 		local pip = els.pips[i]
@@ -271,19 +277,19 @@ function StageStrip.refresh()
 			pip.Size = UDim2.fromOffset(pip.Size.X.Offset, 8)
 			pip.Position = UDim2.fromOffset(pip.Position.X.Offset, 3)
 			if p.state == "current" then
-				pip.BackgroundColor3 = Ui.rgb(Theme.grad.gold.top)
+				pip.BackgroundColor3 = Ui.rgb(Theme7.accent.gold.base)
 				pip.Size = UDim2.fromOffset(pip.Size.X.Offset, 12)
 				pip.Position = UDim2.fromOffset(pip.Position.X.Offset, 1)
 				Ui.stroke(pip, 2, C.ink)
 			elseif p.state == "visited" then
 				pip.BackgroundColor3 = Ui.rgb(col)
 			elseif p.state == "open" then
-				pip.BackgroundColor3 = Ui.rgb(Theme.lerpHex(col, C.sunk, 0.55))
+				pip.BackgroundColor3 = Ui.rgb(Theme7.lerpHex(col, Theme7.colours.plateTop, 0.55))
 			elseif p.state == "next" then
-				pip.BackgroundColor3 = Ui.rgb(C.sunk)
-				Ui.stroke(pip, 2, Theme.grad.gold.top)
+				pip.BackgroundColor3 = Ui.rgb(Theme7.colours.plateTop)
+				Ui.stroke(pip, 2, Theme7.accent.gold.base)
 			else
-				pip.BackgroundColor3 = Ui.rgb(C.sunk)
+				pip.BackgroundColor3 = Ui.rgb(Theme7.colours.plateTop)
 			end
 		end
 	end
@@ -304,6 +310,15 @@ function StageStrip.init()
 	for _, path in { "stages", "stageVisited", "stats", "upgrades", "rebirths", "index" } do
 		ClientState.onChanged(path, StageStrip.refresh)
 	end
+end
+
+-- Pass 7: the golden flock shows in the gate chip ("Golden Flock 0:42"); nil hands the chip back to the gate.
+function StageStrip.setFlock(text: string?)
+	if text == flockText then
+		return
+	end
+	flockText = text
+	StageStrip.refresh()
 end
 
 function StageStrip.holder(): GuiObject

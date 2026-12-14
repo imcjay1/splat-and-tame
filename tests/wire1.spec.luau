@@ -82,7 +82,8 @@ t.test("reward amounts: the gate sign line and the banner line show the same exa
 	-- the banner no longer carries its own income maths
 	local banner = read("src/Client/UI/StageBanner.luau")
 	t.ok(not string.find(banner, "incomeSeconds", 1, true), "StageBanner still reads incomeSeconds")
-	t.ok(string.find(banner, "RewardAdapter.rewardLines", 1, true) ~= nil)
+	-- pass 7: the gate moment's coin tile reads the same adapter (firstEntryCoins is the number behind rewardLines)
+	t.ok(string.find(banner, "RewardAdapter.rewardLines", 1, true) ~= nil or string.find(banner, "RewardAdapter.firstEntryCoins", 1, true) ~= nil)
 	local adapter = read("src/Client/UI/RewardAdapter.luau")
 	t.ok(string.find(adapter, "Progress.firstEntryCoins", 1, true) ~= nil)
 	t.ok(string.find(adapter, "Progress.chestCoins", 1, true) ~= nil)

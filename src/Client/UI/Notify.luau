@@ -18,6 +18,7 @@ local NotifyStack = require(script.Parent.NotifyStack)
 local Present = require(script.Parent.Present)
 local Cursor = require(script.Parent.Cursor)
 local Theme = require(script.Parent.Theme)
+local Theme7 = require(script.Parent.Theme7)
 local TierStyle = require(script.Parent.TierStyle)
 local Toasts = require(script.Parent.Toasts)
 local ToastQueue = require(script.Parent.ToastQueue)
@@ -339,92 +340,19 @@ end
 
 -- A short line on the right edge (a pet levelled up, offline earnings are on). Same key merges; a key repeats at most
 -- every NotifyStack.config.sideInterval seconds. Never takes taps.
+-- Pass 7: the right-edge side notices are retired (Theme7.flow.sideRows = 0). The API stays for callers; a side
+-- notice is now a toast in the one toast row (it waits behind a centre moment like every toast).
 function Notify.side(spec: SideSpec)
-	if not sideColumn then
-		return
-	end
-	if Present.isBusy() then
-		-- a centre card or a reveal is up: wait (the newest wording per key, a few at most)
-		for i, held in sideHeld do
-			if held.key == spec.key then
-				sideHeld[i] = spec
-				return
-			end
-		end
-		table.insert(sideHeld, spec)
-		while #sideHeld > NotifyStack.config.sideMax do
-			table.remove(sideHeld, 1)
-		end
-		return
-	end
-	local tone = spec.tone or "info"
-	local item, how = NotifyStack.pushSide(stack, spec.key, spec.text, tone, os.clock(), spec.seconds, spec.icon)
-	if not item then
-		return
-	end
-	for id in sideViews do
-		local alive = false
-		for _, it in stack.side do
-			if it.id == id then
-				alive = true
-			end
-		end
-		if not alive then
-			removeSide(id)
-		end
-	end
-	if how == "merged" then
-		local v = sideViews[item.id]
-		if v then
-			v.label.Text = item.text
-			Motion.punch(v.face, 0.06)
-		end
-		return
-	end
-	local cfg = NotifyStack.config
-	local colours = (ToastQueue.TONES :: any)[tone] or ToastQueue.TONES.info
-	local holder, face = Ui.surface({
-		Name = "Side", Size = UDim2.new(1, 0, 0, cfg.sideRowH), Position = UDim2.fromOffset(0, NotifyStack.sideY(#stack.side)),
-		radius = Theme.radius.pill, elevation = 1, fill = colours[2], stroke = Theme.stroke.normal, canvas = true,
-	}, sideColumn)
-	Ui.setCanvasGradient(face, TierStyle.ensureContrast(colours[1], 0xFFFFFF, 4.5), TierStyle.ensureContrast(colours[2], 0xFFFFFF, 4.5), 90)
-	local x = 12
-	if item.icon then
-		local ic = Ui.icon(item.icon, 24, Theme.colours.white, face)
-		ic.Position = UDim2.fromOffset(10, (cfg.sideRowH - 24) / 2)
-		ic.ZIndex = 5
-		x = 40
-	end
-	local label = Ui.text({ text = item.text, type = "label", align = Enum.TextXAlignment.Left, wrapped = true, scaled = true, Size = UDim2.new(1, -(x + 10), 1, -6), Position = UDim2.fromOffset(x, 3), ZIndex = 5 }, face)
-	holder.Active = false
-	holder.Interactable = false
-	for _, d in holder:GetDescendants() do
-		if d:IsA("GuiObject") then
-			d.Active = false
-			d.Interactable = false
-		end
-	end
-	sideViews[item.id] = { holder = holder, face = face, label = label }
-	Motion.slideIn(face, "right", { distance = 28 })
-	Audio.play("toast", 0.4)
-	layoutSide()
+	Toasts.showText("side:" .. spec.key, spec.text, spec.tone or "info", spec.seconds)
 end
 
 ------------------------------------------------------------------------ ready-made
--- The welcome-back popup. With no arguments it queues the existing Offline panel (it reads the pending amount from
--- state and claims through ClaimOfflineEarnings). Pass coins and onClaim to show a card instead.
+-- The welcome-back card: brief 4's Offline panel (mock ui7_mock_welcome_*), through the Present queue. It reads the
+-- pending coins from state and pays through ClaimOfflineEarnings on Collect; `coins` and `onClaim` are ignored
+-- (kept in the signature for older callers).
 function Notify.offlineEarnings(opts: { coins: number?, body: string?, onClaim: (() -> ())?, priority: number? }?): string
 	local o = opts or {}
-	if o.coins == nil then
-		return Notify.popup({ id = "offline", panel = "offline", priority = o.priority or Notify.priority.high })
-	end
-	local h = hooks
-	return Notify.popup({
-		id = "offline", priority = o.priority or Notify.priority.high, accent = "good", icon = "clock",
-		title = Copy.panels.offlineTitle, body = o.body,
-		amount = { value = o.coins, icon = "coin", flyTo = if h and h.coinsTarget then h.coinsTarget() else nil },
-		button = { text = Copy.notify.collect, variant = "good", onClick = o.onClaim },
-	})
+	return Notify.popup({ id = "offline", panel = "offline", priority = o.priority or Notify.priority.high })
 end
 
 -- A level-up. big = true: a centre popup with the reward rows (player level, a milestone). Otherwise a side notice

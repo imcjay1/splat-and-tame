@@ -12,7 +12,8 @@
 --   slot.pulse()      -- a pop and a few seconds of glow: "look here"
 --   slot.destroy()
 --
--- Slots: Quests 10, Pets 20, Skills 30, Index 40, Map 50 (HudModel.slotOrder). A slot with a `featureId` is bound
+-- Slots (pass 7): main rail Quests, Pets, Skills, Index, Map, Shop; utility row Daily, Goals, Rebirth, Settings and the
+-- touch Players tile (HudModel.slotOrder, slotGroup). A slot with a `featureId` is bound
 -- with Locks.bind, so it shows the padlock and "Reach X to unlock" until the server's Unlock_<featureId> attribute
 -- opens it. `id` is also the panel name the panel backdrop opens when the slot is tapped over another panel.
 -- `register` works before the HUD exists: the button is made at once and seated when Hud attaches the side block.
@@ -26,6 +27,7 @@ local R = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Logic")
 local HudModel = require(script.Parent.HudModel)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
+local Theme7 = require(script.Parent.Theme7)
 local Ui: any = require(script.Parent.UiKit)
 
 local HudSlots = {}
@@ -39,6 +41,7 @@ export type SlotSpec = {
 	variant: string?, -- UiKit fill key; default "button"
 	onActivated: (() -> ())?,
 	badge: (() -> number?)?,
+	group: string?, -- pass 7: "main" (the rail) or "utility"; the known HUD ids ignore it (HudModel.slotGroup)
 }
 
 export type Slot = {
@@ -138,10 +141,15 @@ function HudSlots.register(spec: SlotSpec): Slot
 		old.handle.destroy()
 	end
 	seq += 1
-	local order = spec.order or (HudModel.slotOrder :: any)[spec.id] or 100
+	-- pass 7: the design's order, group, colour and 3D icon win for the known HUD ids (other briefs register Skills
+	-- and Goals with their own values)
+	local order = (HudModel.slotOrder :: any)[spec.id] or spec.order or 100
+	local group = HudModel.groupOf(spec.id, spec.group)
+	local variant = if Theme7.feature[spec.id] then "feature:" .. spec.id elseif spec.id == "players" then "blue" else (spec.variant or "button")
+	local iconKey = HudModel.slotIcon[spec.id] or spec.icon
 	local face = Ui.button({
-		Name = spec.id, label = spec.label, variant = spec.variant or "button", icon = spec.icon, layout = "stack",
-		width = 60, height = 60, minSize = 56, radius = Theme.radius.normal, elevation = 2,
+		Name = spec.id, label = if HudModel.captioned(group) then spec.label else "", variant = variant, icon = iconKey, layout = "stack",
+		width = 60, height = 60, minSize = 44, radius = Theme7.component.hudButton.radius, elevation = 2,
 		onClick = function()
 			local fn = spec.onActivated
 			if fn then
@@ -173,7 +181,7 @@ function HudSlots.register(spec: SlotSpec): Slot
 				e.pulseLoop:cancel(false)
 			end
 			Motion.pop(face, { peak = 1.18 })
-			local loop = Motion.breathe(face, { peak = 1.08, period = 0.6, glow = Theme.colours.gold })
+			local loop = Motion.breathe(face, { peak = 1.08, period = 0.6, glow = Theme7.accent.gold.base })
 			e.pulseLoop = loop
 			task.delay(seconds or 3.6, function()
 				if e.pulseLoop == loop then
@@ -208,14 +216,14 @@ function HudSlots.register(spec: SlotSpec): Slot
 end
 
 -- Slots in display order: { id, order, button, holder, badge, featureId }.
-function HudSlots.list(): { { id: string, order: number, button: any, holder: any, badge: any, featureId: string? } }
+function HudSlots.list(): { { id: string, order: number, button: any, holder: any, badge: any, featureId: string?, group: string } }
 	local raw = {}
 	for _, e in entries do
 		table.insert(raw, e)
 	end
 	local out = {}
 	for _, e in HudModel.sortSlots(raw) do
-		table.insert(out, { id = e.id, order = e.order, button = e.face, holder = e.holder, badge = e.badge, featureId = e.spec.featureId })
+		table.insert(out, { id = e.id, order = e.order, button = e.face, holder = e.holder, badge = e.badge, featureId = e.spec.featureId, group = HudModel.groupOf(e.id, e.spec.group) })
 	end
 	return out
 end

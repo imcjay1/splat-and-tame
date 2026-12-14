@@ -14,7 +14,8 @@ t.test("hud slots: design orders (Quests 10, Pets 20, Skills 30, Index 40, Map 5
 			maxId, maxOrder = id, o
 		end
 	end
-	t.eq(maxId, "rebirth")
+	t.eq(maxId, "players") -- pass 7: the touch Players tile ends the utility row
+	t.eq(HM.slotOrder.shop, 60)
 end)
 
 t.test("hud slots: sorted by order, ties keep registration order", function()
@@ -45,6 +46,38 @@ t.test("xp bar: desktop bottom centre; touch clear of the thumbstick and fire zo
 	local port = HM.xpRect({ viewW = 390, viewH = 844, margin = m, touch = true, side = { x = 12, y = 400, w = 60, h = 400 }, fireX = 390 * 0.62, coins = { x = 80, y = 12, w = 230, h = 70 } })
 	t.eq(port.y, 12 + 70 + 6)
 	t.ok(port.x >= 0 and port.x + port.w <= 390)
+end)
+
+t.test("pass 7: every HUD button uses its ui7 3D icon (Skills included, whatever its registrar passes)", function()
+	local Icons7 = require("../src/Shared/Ui/Icons7")
+	for _, id in { "quests", "pets", "skills", "index", "map", "shop", "daily", "goals", "rebirth", "settings" } do
+		t.eq(HM.slotIcon[id], id, id)
+		t.ok(Icons7.ids[HM.slotIcon[id]] ~= nil, id .. " has uploaded ui7 art")
+	end
+end)
+
+t.test("pass 7 slot groups: six on the main rail, the rest in the utility row, unknown ids default to utility", function()
+	local main = 0
+	for id, g in HM.slotGroup do
+		if g == "main" then
+			main += 1
+		end
+	end
+	t.eq(main, 6)
+	t.eq(HM.groupOf("skills", nil), "main")
+	t.eq(HM.groupOf("goals", "main"), "utility") -- the design wins for known ids
+	t.eq(HM.groupOf("newThing", nil), "utility")
+	t.eq(HM.groupOf("newThing", "main"), "main")
+	t.eq(HM.captioned("main"), true)
+	t.eq(HM.captioned("utility"), false)
+	-- every main rail slot sorts before every utility slot
+	for id, g in HM.slotGroup do
+		for id2, g2 in HM.slotGroup do
+			if g == "main" and g2 == "utility" then
+				t.ok(HM.slotOrder[id] < HM.slotOrder[id2], id .. " before " .. id2)
+			end
+		end
+	end
 end)
 
 return t.finish()

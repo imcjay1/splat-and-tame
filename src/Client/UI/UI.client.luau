@@ -119,6 +119,7 @@ Notify.init({
 Present.setBlockedProbe(Panels.isOpen)
 Present.onBusyChanged(function(busy: boolean)
 	Toasts.setPaused(busy, "present")
+	Hud.setCentreBusy(busy) -- pass 7: only the coin plate stays while a centre moment plays
 end)
 -- Roblox's PlayerList covered the top-right HUD column; our compact list opens on Tab under the stage strip.
 Leaderboard.init(root)
@@ -143,6 +144,9 @@ end)
 Interact.init(Panels.open)
 StageBanner.init()
 StageBanner.setBusyProbe(Cinematics.isPlaying)
+StageBanner.setCoinHooks(Hud.coinsTarget, function(n: number)
+	Hud.coinBurst(n)
+end)
 AlphaPlates.init()
 Banners.setCinematicProbe(Cinematics.isPlaying)
 
@@ -157,14 +161,16 @@ local function applyLayout()
 	Ui.setLayout(info)
 	uiScale.Scale = info.scale
 	root.Size = UDim2.fromScale(1 / info.scale, 1 / info.scale)
-	local rects = Layout.hud(info, Hud.buttonCount(), { quest = true })
+	local rects = Layout.hud(info, Hud.buttonCount(), Hud.layoutOpts())
 	Hud.applyLayout(info, rects)
 	Toasts.applyLayout(rects.toasts, rects.toastRows)
 	Banners.applyLayout(info)
 	Panels.applyLayout(info)
 	Notify.applyLayout(info, rects)
 	Leaderboard.applyLayout(function(rowCount: number)
-		return LeaderboardModel.place(info.viewW, info.viewH, info.margin.right, info.margin.bottom, rects.strip, rowCount)
+		-- pass 7: the list opens in rects.board (under the stage strip, and under the utility row on phones)
+		local anchor = { x = rects.board.x, y = rects.board.y - 8, w = rects.board.w, h = 0 }
+		return LeaderboardModel.place(info.viewW, info.viewH, info.margin.right, info.margin.bottom, anchor, rowCount)
 	end, Notify.setSideClear)
 	Offers.applyLayout(info, rects.side)
 end
@@ -174,6 +180,10 @@ require(script.Parent.HudSlots).onChanged(applyLayout)
 applyLayout()
 
 ------------------------------------------------------------------------ buttons and goal
+-- pass 7: the touch Players tile opens our compact player list (keyboards use Tab)
+Hud.onButton("players", function()
+	Leaderboard.toggle()
+end)
 for _, id in { "index", "daily", "shop", "pets", "rebirth", "settings" } do
 	Hud.onButton(id, function()
 		Panels.open(id)
@@ -334,6 +344,11 @@ Net.onEvent("Notify", function(key: string, params: any)
 		return
 	end
 	local action = NotifyPrep.prepare(key, if type(params) == "table" then params else nil, notifyCtx)
+	-- pass 7: a gate opening is the gate moment (one Present item), never a toast
+	if key == "StageUnlocked" and type(params) == "table" and type(params.stageId) == "string" then
+		StageBanner.gateOpened(params.stageId)
+		return
+	end
 	if action.kind == "toast" then
 		Toasts.show(action.key :: string, action.params)
 	elseif action.kind == "panel" then
@@ -402,7 +417,7 @@ local function seatToasts()
 		return
 	end
 	local info = Layout.compute(size.X, size.Y, UserInputService.TouchEnabled, nil)
-	local rects = Layout.hud(info, Hud.buttonCount(), { quest = true })
+	local rects = Layout.hud(info, Hud.buttonCount(), Hud.layoutOpts())
 	local bottom = Panels.bandsBottom()
 	if bottom then
 		local r, rows = Layout.toastsOverPanel(info, rects, bottom)

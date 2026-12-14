@@ -56,6 +56,11 @@ BuffModel.MIN_W = 84
 -- the side buttons. nil when there is not room for at least MIN_W, so it never overlaps another block.
 function BuffModel.place(landscape: boolean, viewW: number, marginRight: number, gap: number, r: { coins: Rect, pen: Rect, strip: Rect, side: Rect }): Rect?
 	local h = BuffModel.CHIP_H
+	-- pass 7: the Paintbox HUD has no standing buff chip (pet boosts live in the Pets panel); its layout retires the
+	-- pen chip to a zero rect, which is the signal
+	if r.pen.w <= 0 then
+		return nil
+	end
 	if landscape then
 		local right = r.pen.x - gap
 		local left = r.coins.x + r.coins.w + gap

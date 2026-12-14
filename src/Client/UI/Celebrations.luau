@@ -267,6 +267,21 @@ function Celebrations.onToast(key: string, params: { [string]: any }?)
 		end
 		local isl = islandFor(params)
 		local name = if params and type(params.island) == "string" then params.island elseif isl then isl.displayName else nil
+		-- pass 7: the island's first gate already plays its moment (NEW ISLAND); a second card would stack
+		if isl then
+			local firstStage = Deps.stages.byOrder and (function(): any
+				for _, st in Deps.Config.Stages do
+					if st.island == isl.id and st.index == 1 then
+						return st
+					end
+				end
+				return nil
+			end)()
+			local ok, SB = pcall(require, script.Parent.StageBanner)
+			if firstStage and ok and type(SB) == "table" and (SB :: any).recentGate(firstStage.id, 30) then
+				return
+			end
+		end
 		if name then
 			Celebrations.islandUnlocked(name, if isl then isl.palette else {})
 		end

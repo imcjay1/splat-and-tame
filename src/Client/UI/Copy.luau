@@ -581,6 +581,28 @@ Copy.shopBlurbs = {
 	PetSlots = "Two more pet slots, so more pets follow you and add their bonuses.",
 }
 
+-- ui7: HUD and notification flow (brief 2)
+Copy.ui7Hud = {
+	players = "Players",
+	gateOpen = "GATE OPEN",
+	newStage = "NEW STAGE",
+	newIsland = "NEW ISLAND",
+	stageOf = "{island}, Stage {n} of {total}",
+	gateReward = "GATE REWARD",
+	entryReward = "ON ENTRY",
+	unlocked = "UNLOCKED",
+	more = "+{n} more",
+	moreSub = "unlocked",
+	tapContinue = "Tap to continue",
+	tapNext = "Tap to continue. Next: {next}",
+	alsoUnlocked = "Also unlocked",
+	showMe = "Show me",
+	gotIt = "Got it",
+	nextGate = "Next gate {cost}",
+	flockChip = "Golden Flock {time}",
+	flockSoon = "Golden Flock in {time}",
+}
+
 -- ui7: kit and panels (brief 1)
 Copy.panels.dailyStreakChip = "{n}-day streak"
 Copy.ui7 = {

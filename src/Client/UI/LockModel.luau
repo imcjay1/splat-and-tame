@@ -151,6 +151,31 @@ function LockModel.what(req: Requirement?, copy: any, names: ((string, any) -> s
 	return if req.value ~= nil then tostring(req.value) else nil
 end
 
+-- Pass 7 locked bubble (mock ui7_mock_locked_*): how far the player is toward a requirement, as have / need, or nil
+-- when it is not a count. have: { level, tames, rebirths, stage (highest stage order) }; stageOrder turns a StageId
+-- into its order. have is capped at need - 1 so a bar never reads full while the lock is still on.
+function LockModel.progress(req: Requirement?, have: { [string]: number }, stageOrder: ((string) -> number?)?): (number?, number?)
+	if req == nil then
+		return nil, nil
+	end
+	local need: number? = nil
+	local cur: number? = nil
+	if req.kind == "Level" then
+		need, cur = tonumber(req.value), have.level
+	elseif req.kind == "Tames" then
+		need, cur = tonumber(req.value), have.tames
+	elseif req.kind == "Rebirth" then
+		need, cur = tonumber(req.value), have.rebirths
+	elseif req.kind == "Stage" then
+		need = if type(req.value) == "number" then req.value elseif type(req.value) == "string" and stageOrder then stageOrder(req.value) else nil
+		cur = have.stage
+	end
+	if need == nil or cur == nil or need <= 0 then
+		return nil, nil
+	end
+	return math.clamp(math.floor(cur), 0, math.max(0, need - 1)), need
+end
+
 -- "Reach Level 5 to unlock", or plain "Locked" when the server gave no requirement.
 function LockModel.text(req: Requirement?, copy: any, names: ((string, any) -> string?)?): string
 	local what = LockModel.what(req, copy, names)
