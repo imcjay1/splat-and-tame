@@ -107,13 +107,12 @@
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/H_GardenBed_A.glb",
-    "texture:hub": "assets/kit/textures/H_GardenBed_A__hub.png",
-    "preview:hub": "assets/kit/previews/H_GardenBed_A__hub.png"
+    "texture:hub": "assets/kit/textures/H_GardenBed_A__hub.png"
   },
   "timings": {
-    "build": 0.09,
-    "mesh": 0.458,
-    "bake": 0.059,
-    "render": 1.632
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.005,
+    "render": 0.0
   }
 }

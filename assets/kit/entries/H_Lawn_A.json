@@ -109,13 +109,12 @@
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/H_Lawn_A.glb",
-    "texture:hub": "assets/kit/textures/H_Lawn_A__hub.png",
-    "preview:hub": "assets/kit/previews/H_Lawn_A__hub.png"
+    "texture:hub": "assets/kit/textures/H_Lawn_A__hub.png"
   },
   "timings": {
-    "build": 0.156,
-    "mesh": 0.532,
-    "bake": 0.184,
-    "render": 0.717
+    "build": 0.003,
+    "mesh": 0.01,
+    "bake": 0.025,
+    "render": 0.0
   }
 }

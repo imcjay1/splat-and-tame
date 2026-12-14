@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 2392,
+  "sharedTris": 2276,
   "tags": [
     "terrain",
     "underside",
@@ -49,10 +49,10 @@
     "-x",
     "+z"
   ],
-  "tris": 2392,
+  "tris": 2276,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 1376624,
+  "voxelCount": 1370288,
   "roles": [
     "rock.dark",
     "rock.dark.dark",
@@ -68,7 +68,7 @@
       "name": "T_Rock_Body_Hub_R0C1",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2392,
+      "tris": 2276,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -87,8 +87,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "bd8c15729ee47b30",
-  "glbHash": "f3a4ac7016a34374",
+  "geometryHash": "29c628a02a082462",
+  "glbHash": "8a7d7f74519a6297",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -96,8 +96,8 @@
     "glb": "assets/kit/meshes/T_Rock_Body_Hub_R0C1.glb"
   },
   "timings": {
-    "build": 0.353,
-    "mesh": 0.876,
+    "build": 0.328,
+    "mesh": 0.548,
     "bake": 0.0,
     "render": 0.0
   }

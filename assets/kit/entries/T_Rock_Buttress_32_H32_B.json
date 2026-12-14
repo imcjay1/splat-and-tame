@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 688,
+  "sharedTris": 640,
   "tags": [
     "terrain",
     "cliff",
@@ -54,10 +54,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 688,
+  "tris": 640,
   "budget": 2600,
   "overBudget": false,
-  "voxelCount": 15457,
+  "voxelCount": 15505,
   "roles": [
     "cliff",
     "cliff.dark",
@@ -78,7 +78,7 @@
       "name": "T_Rock_Buttress_32_H32_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 688,
+      "tris": 640,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -97,8 +97,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "b1882ed8da5bcb1b",
-  "glbHash": "0333ce570b5ab44b",
+  "geometryHash": "d1ae8f3618ca16db",
+  "glbHash": "bc1523c8dc39d071",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -106,7 +106,7 @@
     "glb": "assets/kit/meshes/T_Rock_Buttress_32_H32_B.glb"
   },
   "timings": {
-    "build": 0.004,
+    "build": 0.003,
     "mesh": 0.005,
     "bake": 0.0,
     "render": 0.0
