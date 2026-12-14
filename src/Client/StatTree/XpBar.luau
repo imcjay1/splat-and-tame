@@ -1,5 +1,6 @@
 --!strict
--- The XP bar and level badge on the HUD (pass 4, Roblox runtime). Always on from the first tame: a gold level badge
+-- The XP bar and level badge on the HUD (pass 4, restyled for pass 7 "Paintbox": a violet striped fill on an ink
+-- track with the level as a chunky violet block; docs/ui_brand.md section 11). Always on from the first tame: the badge
 -- with the bar running out of it along the bottom edge, clear of the fire thumb and the side buttons (XpModel.rect).
 -- Gains fill with a spring, a level-up fills to the end, flashes, pops the badge and starts again from empty.
 -- Tapping it opens the Skills panel; the badge shows unspent skill points.
@@ -17,8 +18,10 @@ local Format = require(UI:WaitForChild("Format"))
 local HudSlots = require(UI:WaitForChild("HudSlots"))
 local Layout = require(UI:WaitForChild("Layout"))
 local Motion = require(UI:WaitForChild("Motion"))
-local Theme = require(UI:WaitForChild("Theme"))
+local Theme7 = require(UI:WaitForChild("Theme7"))
 local Ui: any = require(UI:WaitForChild("UiKit"))
+
+local Draw = require(script.Parent.TreeDraw)
 
 local TreeController = require(script.Parent.TreeController)
 local TreeCopy = require(script.Parent.TreeCopy)
@@ -26,7 +29,9 @@ local XpModel = require(script.Parent.XpModel)
 
 local XpBar = {}
 
-local C = Theme.colours :: any
+local T7: any = Theme7
+local C = T7.colours
+local VIOLET = T7.ramp(T7.role.skill)
 local PROGRESSION: any = Deps.Config.Progression
 
 local gui: ScreenGui? = nil
@@ -148,33 +153,39 @@ local function build(parent: Instance)
 		Name = "Bar", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, H - 14, 0.5, 0),
 		Size = UDim2.new(1, -(H - 14), 0, BH), ZIndex = 3, Active = false,
 	}, widget)
-	bar = Ui.progress(barHolder, { ratio = 0, variant = "buttonAlt", height = BH, stripes = true })
+	bar = Ui.progress(barHolder, { ratio = 0, variant = "button", height = BH, stripes = true, stroke = T7.component.progress.outline })
+	-- Paintbox colours over the kit bar: an ink track and the skill violet for the fill
+	bar.frame.BackgroundColor3 = Draw.rgb(C.plate)
+	local fillGradient = bar.fill:FindFirstChildOfClass("UIGradient")
+	if fillGradient then
+		fillGradient.Color = ColorSequence.new(Draw.rgb(VIOLET.top), Draw.rgb(VIOLET.bottom))
+	end
 	flashFrame = Ui.make("Frame", {
 		Name = "Flash", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 1,
 		BorderSizePixel = 0, ZIndex = 5, Active = false,
 	}, bar.frame)
 	Ui.pill(flashFrame)
-	xpLabel = Ui.text({
-		Name = "Xp", text = "", font = "heavy", size = 12, Size = UDim2.new(1, -24, 1, 0), Position = UDim2.fromOffset(18, 0),
-		fit = true, minSize = 10, ZIndex = 6, strokeThickness = 2,
-	}, bar.frame)
-	local holder, face = Ui.surface({
-		Name = "Level", Size = UDim2.fromOffset(H, H), fill = "gold", radius = H / 2, elevation = 1, stroke = Theme.stroke.normal, ZIndex = 4,
-	}, widget)
-	holder.AnchorPoint = Vector2.new(0, 0.5)
-	holder.Position = UDim2.fromScale(0, 0.5)
+	xpLabel = Draw.text(bar.frame, {
+		Name = "Xp", text = "", size = 12, font = "bodyBold", onColour = true, fit = 10, Size = UDim2.new(1, -24, 1, 0),
+		Position = UDim2.fromOffset(18, 0), ZIndex = 6,
+	})
+	-- the level badge: a violet block, the number white with the ink stroke
+	local holder, face = Draw.block(widget, {
+		Name = "Level", Size = UDim2.fromOffset(H, H), AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0, 0.5), ZIndex = 4,
+		ramp = VIOLET, radius = T7.radius.button, outline = T7.outline.normal, edge = T7.edge.chip + 1,
+	})
 	badgeFace = face
-	Ui.text({
-		Name = "Lv", text = TreeCopy.ui.level, font = "heavy", size = 10, colour = C.inkText, Size = UDim2.new(1, 0, 0, 11),
-		Position = UDim2.fromOffset(0, 5), outline = false, ZIndex = 6,
-	}, face)
-	levelLabel = Ui.text({
-		Name = "Number", text = "1", size = 20, colour = C.inkText, Size = UDim2.new(1, -6, 0, 22), Position = UDim2.fromOffset(3, 15),
-		fit = true, minSize = 11, outline = false, ZIndex = 6,
-	}, face)
-	pointsBadge = Ui.badge(face)
+	Draw.text(face, {
+		Name = "Lv", text = TreeCopy.ui.level, size = 10, font = "bodyBold", colour = C.paper, Size = UDim2.new(1, 0, 0, 11),
+		Position = UDim2.fromOffset(0, 3), ZIndex = 6,
+	})
+	levelLabel = Draw.text(face, {
+		Name = "Number", text = "1", size = 20, font = "display", onColour = true, fit = 11, Size = UDim2.new(1, -6, 0, 22),
+		Position = UDim2.fromOffset(3, 13), ZIndex = 6,
+	})
+	pointsBadge = Ui.badge(holder)
 	widget.Activated:Connect(function()
-		Motion.squash(face)
+		Motion.punch(badgeFace.Parent, 0.1)
 		Audio.play("uiClick", 0.5)
 		TreeController.open(nil)
 	end)
@@ -255,7 +266,7 @@ function XpBar.start()
 		end
 		lastFloat = now
 		local at = badgeFace.AbsolutePosition + Vector2.new(badgeFace.AbsoluteSize.X / 2, -6)
-		Motion.floatText(at, TreeCopy.render(TreeCopy.ui.xpGain, { amount = Format.abbreviate(math.floor(amount + 0.5), false) }), C.buttonAlt, { size = 16, hud = true })
+		Motion.floatText(at, TreeCopy.render(TreeCopy.ui.xpGain, { amount = Format.abbreviate(math.floor(amount + 0.5), false) }), VIOLET.top, { size = 16, hud = true })
 	end)
 end
 

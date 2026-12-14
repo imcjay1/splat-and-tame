@@ -4,16 +4,17 @@
 local Copy = require(script.Parent.Parent.Copy)
 local Deps = require(script.Parent.Parent.Deps)
 local Format = require(script.Parent.Parent.Format)
-local Theme = require(script.Parent.Parent.Theme)
+local Blocks7 = require(script.Parent.Parent.Blocks7)
+local Theme7 = require(script.Parent.Parent.Theme7)
 local Kit = require(script.Parent.Kit)
-local Ui: any = require(script.Parent.Parent.UiKit)
 
-local C = Theme.colours :: any
+local T = Theme7
 
 return {
 	title = Copy.stage.eggTitle,
 	accent = "pink",
-	icon = "pod",
+	feature = "eggs",
+	icon = "egg",
 	watch = { "coins", "stages" },
 	render = function(content: Instance, api: any, args: any)
 		local stage = if args and args.stageId then Deps.stages.byId[args.stageId] else nil
@@ -24,18 +25,28 @@ return {
 		end
 		local unlocked = Deps.StageModel.isUnlocked(api.state(), stage.id)
 		local afford = api.coins() >= egg.price
-		local card = Kit.card(content, 130, nil, 1)
-		local ic = Ui.icon("pod", 56, Theme.grad.pink.top, card)
-		ic.AnchorPoint = Vector2.new(0, 0.5)
-		ic.Position = UDim2.new(0, 14, 0.5, 0)
-		ic.ZIndex = 5
-		Kit.fit(card, egg.displayName, Kit.type("title"), C.white, Enum.TextXAlignment.Left, UDim2.new(1, -100, 0, 34), UDim2.fromOffset(84, 10)).ZIndex = 5
-		local body = Ui.text({ text = Copy.render(Copy.stage.eggBody, { egg = egg.displayName }), size = Kit.type("body"), wrapped = true, colour = C.muted, outline = false, align = Enum.TextXAlignment.Left, Size = UDim2.new(1, -100, 0, 44), Position = UDim2.fromOffset(84, 46), ZIndex = 5 }, card)
-		body.TextYAlignment = Enum.TextYAlignment.Top
-		local price = Ui.coin(20, card)
-		price.Position = UDim2.new(0, 84, 1, -30)
-		price.ZIndex = 5
-		Kit.fit(card, Format.coins(egg.price) .. "   " .. Copy.render(Copy.stage.eggLuck, { luck = egg.luckBonus }), Kit.type("body"), if afford then Theme.grad.good.top else C.muted, Enum.TextXAlignment.Left, UDim2.new(1, -120, 0, 22), UDim2.fromOffset(110, 98)).ZIndex = 5
+		-- the egg on a pink tile with the burst, its name and line, and the price chip (red onLight when short)
+		local form = api.form
+		local card = Kit.card(content, 136, nil, 1)
+		local tile = Blocks7.artTile(card, "pink", { Size = UDim2.fromOffset(110, 110), Position = UDim2.fromOffset(12, 12), ZIndex = 4 })
+		Blocks7.art(tile, "shop_egg", 100, { Position = UDim2.new(0.5, 0, 1, -2), ZIndex = 5 })
+		Blocks7.text(card, { text = egg.displayName, token = "heading", form = form, align = Enum.TextXAlignment.Left,
+			Size = UDim2.new(1, -150, 0, 30), Position = UDim2.fromOffset(136, 10), ZIndex = 5, fit = true })
+		Blocks7.text(card, { text = Copy.render(Copy.stage.eggBody, { egg = egg.displayName }), token = "body", form = form, colour = T.colours.inkSoft,
+			wrap = true, align = Enum.TextXAlignment.Left, yAlign = Enum.TextYAlignment.Top, Size = UDim2.new(1, -150, 0, 44), Position = UDim2.fromOffset(136, 42), ZIndex = 5 })
+		local chips = Instance.new("Frame")
+		chips.BackgroundTransparency = 1
+		chips.Position = UDim2.fromOffset(136, 92)
+		chips.Size = UDim2.new(1, -150, 0, 34)
+		chips.ZIndex = 5
+		local list = Instance.new("UIListLayout")
+		list.FillDirection = Enum.FillDirection.Horizontal
+		list.Padding = UDim.new(0, 8)
+		list.SortOrder = Enum.SortOrder.LayoutOrder
+		list.Parent = chips
+		chips.Parent = card
+		Blocks7.chip(chips, { text = Format.coins(egg.price), icon = "coin", ramp = if afford then "gold" else "paper", form = form, LayoutOrder = 1 })
+		Blocks7.chip(chips, { text = Copy.render(Copy.stage.eggLuck, { luck = egg.luckBonus }), icon = "stat_luck", ramp = "paper", form = form, LayoutOrder = 2 })
 		local row = Kit.row(content, math.max(64, api.minTouch + 8), 2)
 		local w = math.min(190, math.floor((api.contentW - 12) / 2))
 		Kit.action(row, api, Copy.stage.eggBuy, afford and unlocked, function()

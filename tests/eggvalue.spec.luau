@@ -331,7 +331,8 @@ t.test("PadNav: the first button on a pod list is the first (best) card's Buy, a
 	t.eq(PadNavModel.first(items), 1)
 	items[1].selectable = false
 	t.eq(PadNavModel.first(items), 2, "a disabled Buy (unaffordable, locked) is skipped")
-	local src = fs.readFile("src/Client/UI/Panels/Eggs.luau")
+	-- pass 7: the confirm card moved to PodBuy (shared by the pod shop panel and the shop's Eggs tab)
+	local src = fs.readFile("src/Client/UI/PodBuy.luau")
 	t.ok(string.find(src, "GuiService.SelectedObject = no", 1, true) ~= nil, "gamepad focus moves to the confirm card's safe button")
 	t.ok(string.find(src, "PadNavModel.isGamepad", 1, true) ~= nil)
 end)
