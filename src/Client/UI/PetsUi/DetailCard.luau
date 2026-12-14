@@ -31,6 +31,11 @@ local TRAITS = { "Paint", "Coins", "Luck", "Speed", "Reach" }
 export type Hooks = {
 	slotTarget: () -> GuiObject?, -- where an equipped pet flies to
 	onReleased: (uid: string) -> (), -- the pet is gone: pick another
+	-- the one-page panel (PetsUi/PageLayout.detail): the card's layout at its natural height, with a `power` rect
+	-- beside the render; nil = PetsModel.detailLayout for the rect
+	layout: any?,
+	-- a refusal (no slot, not enough coins or XP) said in the panel (Panels.notice); nil = said on the card / toast
+	notice: ((text: string) -> ())?,
 }
 
 -- UI pass 7 detail card (Paintbox). It never scrolls: PetsModel.detailLayout places everything for the card's size.
@@ -42,7 +47,7 @@ export type Hooks = {
 function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps: PetsModel.Deps, rect: PetsModel.Rect, hooks: Hooks): GuiObject
 	local touch = math.max(api.minTouch, 40)
 	local edge = T7.edge.button
-	local L = PetsModel.detailLayout(rect.w, rect.h - T7.edge.card, touch, edge)
+	local L: any = hooks.layout or PetsModel.detailLayout(rect.w, rect.h - T7.edge.card, touch, edge)
 	local holder, face = Ui.surface({
 		Name = "Detail", Position = UDim2.fromOffset(rect.x, rect.y), Size = UDim2.fromOffset(rect.w, rect.h - T7.edge.card),
 		fill = "card", radius = T7.component.card.radius, elevation = 2, edge = T7.edge.card, stroke = T7.outline.thick, gloss = false, ZIndex = 3,
@@ -76,14 +81,27 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 	local xpLabel = Kit.fit(xpBar.frame, "", Kit.type("label"), P.ink, Enum.TextXAlignment.Center, UDim2.fromScale(1, 1), UDim2.new())
 	xpLabel.ZIndex = 9
 
-	-- three facts: power, the pet's own boost, its trait share
+	-- three facts: power, the pet's own boost, its trait share. With a `power` rect (the one-page panel) power sits
+	-- beside the render as the big number, and the rows hold the other two.
 	local powerLabel: TextLabel? = nil
+	if L.power then
+		local pr = L.power
+		local row = Ui.make("Frame", { Name = "Power", BackgroundTransparency = 1, Position = UDim2.fromOffset(pr.x, pr.y), Size = UDim2.fromOffset(pr.w, pr.h), ZIndex = 6 }, face)
+		local ic = Ui.icon("stat_petpower", pr.h, nil, row)
+		ic.ZIndex = 7
+		local v = Kit.fit(row, PetsModel.short(card.power), Kit.type("bodyL"), P.ink, Enum.TextXAlignment.Left, UDim2.new(1, -(pr.h + 8), 1, 0), UDim2.fromOffset(pr.h + 8, 0))
+		v.ZIndex = 7
+		powerLabel = v
+	end
 	local facts = {
 		{ icon = "stat_petpower", label = PetsCopy.ui7.power, value = PetsModel.short(card.power), power = true },
 		{ icon = "stat_coins", label = PetsCopy.render(PetsCopy.ui7.ownBoost, { trait = PetCard.traitName(card.trait) }), value = "+" .. PetsModel.percent(card.ownBoost) },
 		{ icon = "stat_luck", label = PetsCopy.render(PetsCopy.ui7.traitLine, { trait = PetCard.traitName(card.trait) }),
 			value = if card.allShare > 0 then "+" .. PetsModel.percent(card.allShare) else "-" },
 	}
+	if L.power then
+		table.remove(facts, 1)
+	end
 	for i, r in L.stats do
 		local f = facts[i]
 		if L.statRows then
@@ -205,8 +223,12 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		if live.atCap or not live.xpReady or api.coins() < live.upgradeCost then
 			api.audio.play("denied", 0.5)
 			Motion.shake(upBtn.Parent or upBtn)
-			api.toasts.showText("PetUpgrade", if live.atCap then PetsCopy.codes.MaxLevel elseif not live.xpReady then PetsCopy.codes.NotEnoughXp
-				else PetsCopy.codes.NotEnoughCoins, "bad", 2)
+			local why = if live.atCap then PetsCopy.codes.MaxLevel elseif not live.xpReady then PetsCopy.codes.NotEnoughXp else PetsCopy.codes.NotEnoughCoins
+			if hooks.notice then
+				hooks.notice(why)
+			else
+				api.toasts.showText("PetUpgrade", why, "bad", 2)
+			end
 			return
 		end
 		holding = true
@@ -273,6 +295,10 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 			-- said right above the Equip button, inside the card: never a toast over the panel (QA ui7b N8) and never a
 			-- notice over the Level up / Release row (QA ui7c m5)
 			local reason = gate.reason or PetsCopy.codes.NoSlot
+			if hooks.notice then
+				hooks.notice(reason) -- the one-page panel: Panels.notice along the window's foot
+				return
+			end
 			local old = face:FindFirstChild("EquipReason")
 			if old then
 				old:Destroy()

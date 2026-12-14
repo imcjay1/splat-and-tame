@@ -224,7 +224,8 @@ t.test("QA ui7 m5 / m4: every pod and egg has its own art; every island tab has 
 	local index = fs.readFile("src/Client/UI/Panels/Index.luau")
 	t.ok(string.find(map, 'Icons7.key("island", isl.id', 1, true) ~= nil, "map tabs per island")
 	t.ok(string.find(index, 'Icons7.key("island", t.id', 1, true) ~= nil, "index tabs per island")
-	for _, f in { "Eggs", "Shop", "Pets" } do
+	-- (Pets has no pod shelf of its own since the one-page panel: "Get more pets" opens Shop > Eggs)
+	for _, f in { "Eggs", "Shop" } do
 		t.ok(string.find(fs.readFile("src/Client/UI/Panels/" .. f .. ".luau"), "ShopModel.eggs(podRows, ", 1, true) ~= nil, f .. " passes Icons7")
 	end
 	t.ok(string.find(fs.readFile("src/Client/UI/Panels/StageEgg.luau"), "ShopModel.eggArt(egg.id", 1, true) ~= nil, "stage egg art")
