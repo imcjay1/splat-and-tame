@@ -95,10 +95,13 @@ Icons7.ids = {
 	["pets"] = "rbxassetid://104723980500298",
 	["plus"] = "rbxassetid://93047598896320",
 	["pod_candy"] = "rbxassetid://79931828132846",
+	["pod_candy_locked"] = "rbxassetid://88169291635405",
 	["pod_crystal"] = "rbxassetid://133374165190378",
+	["pod_crystal_locked"] = "rbxassetid://134955471660161",
 	["pod_meadow"] = "rbxassetid://104328805044051",
 	["pod_prism"] = "rbxassetid://127974130985092",
 	["pod_storm"] = "rbxassetid://93463936824739",
+	["pod_storm_locked"] = "rbxassetid://82973357325174",
 	["quests"] = "rbxassetid://126805465567339",
 	["rare"] = "rbxassetid://74537270409828",
 	["rebirth"] = "rbxassetid://85030110022333",
@@ -137,7 +140,7 @@ Icons7.ids = {
 	["warning"] = "rbxassetid://127858907692334",
 	["weekly"] = "rbxassetid://120769238750076",
 }
-Icons7.SECTIONS = { "hud", "stat", "branch", "node", "product", "quest", "questTab", "toast", "milestone", "trait", "goal", "setting", "feature", "look", "egg", "island" }
+Icons7.SECTIONS = { "hud", "stat", "branch", "node", "product", "quest", "questTab", "toast", "milestone", "trait", "goal", "setting", "feature", "look", "egg", "island", "eggLocked" }
 Icons7.hud = {
 	["daily"] = "daily",
 	["goals"] = "goals",
@@ -334,6 +337,11 @@ Icons7.island = {
 	["Hub"] = "island_hub",
 	["Meadow"] = "island_meadow",
 	["Storm"] = "island_storm",
+}
+Icons7.eggLocked = {
+	["CandyPod"] = "pod_candy_locked",
+	["CrystalPod"] = "pod_crystal_locked",
+	["StormPod"] = "pod_storm_locked",
 }
 Icons7.tiles = {
 	["burst"] = "rbxassetid://74294863008750",

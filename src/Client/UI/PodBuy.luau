@@ -29,12 +29,30 @@ function PodBuy.copy(): PanelModels.PodCopy
 end
 
 -- The pod rows for the current shop state (the same maths the Eggs panel always used), one per pod: slots that rolled
--- the same pod share a card (ShopModel.mergePods, QA ui7 m4).
+-- the same pod share a card (ShopModel.mergePods, QA ui7 m4). The hub pods of islands not open yet follow as locked
+-- cards ("Opens at Sugar Shelf"), so the shelf is never one lonely card. Only when the shop has slots to show.
 function PodBuy.rows(api: any): { PanelModels.PodRow }
 	local shop = api.eggShop()
 	local cfg = api.config
-	return ShopModel.mergePods(PanelModels.podRows(shop.slots, cfg.EggById, cfg.IslandById, cfg.Stages, (api.state() :: any).highestStage or 1, api.coins(),
+	local rows = ShopModel.mergePods(PanelModels.podRows(shop.slots, cfg.EggById, cfg.IslandById, cfg.Stages, (api.state() :: any).highestStage or 1, api.coins(),
 		Deps.EggValue, PodBuy.copy(), { rate = Format.rate, render = Copy.render }))
+	if #rows == 0 then
+		return rows
+	end
+	local shown: { [string]: boolean } = {}
+	for _, r in rows do
+		shown[r.eggId] = true
+	end
+	local state = api.state()
+	local locked = ShopModel.lockedPods(if cfg.Eggs then cfg.Eggs.Eggs else {}, cfg.IslandById, function(islandId: string): boolean
+		return Deps.StageModel.isUnlocked(state, islandId .. "_01")
+	end, shown, function(island: string): string
+		return Copy.render((Copy.ui7shop :: any).opensAt, { island = island })
+	end)
+	for _, r in locked do
+		table.insert(rows, r)
+	end
+	return rows
 end
 
 local function buyNow(api: any, slot: number)

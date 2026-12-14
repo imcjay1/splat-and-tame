@@ -62,7 +62,7 @@ local function priceControl(face: GuiObject, api: any, row: ShopModel.Row, l: Sh
 	end
 	-- coin-priced pods: green with the coin; sold out or locked say so; short of coins shakes and says so
 	if row.state == "soldOut" or row.state == "locked" then
-		Blocks7.button(face, { variant = "locked", text = if row.state == "soldOut" then S.soldOut else S.locked, form = form, token = "label",
+		Blocks7.button(face, { variant = "locked", text = if row.state == "soldOut" then S.soldOut elseif row.promise and l.blurbH <= 0 then row.promise else S.locked, form = form, token = "label",
 			Size = size, Position = pos, ZIndex = 8, audio = api.audio })
 		return
 	end
@@ -81,8 +81,12 @@ end
 
 local function card(strip: Instance, api: any, row: ShopModel.Row, l: ShopModel.Layout, x: number, order: number, pod: any?, o: Opts): GuiObject
 	local form = api.form
+	-- a promise card (a pod of an island not open yet) is grey: a light grey face on the grey edge (locked = grey only)
+	local promise = row.promise ~= nil
+	local grey = T.accent.grey
 	local holder, face = Blocks7.block(strip, {
 		radius = T.component.shopCard.radius, outline = T.component.shopCard.outline, edge = T.component.shopCard.edge,
+		top = if promise then 0xE9EBF3 else nil, bottom = if promise then 0xDADDE9 else nil, edgeColour = if promise then grey.edge else nil,
 		Size = UDim2.fromOffset(l.cardW, l.cardH), Position = UDim2.fromOffset(x, l.topRoom), ZIndex = 3, Name = "Card_" .. row.id,
 		LayoutOrder = order, bevel = false,
 	})
@@ -108,11 +112,19 @@ local function card(strip: Instance, api: any, row: ShopModel.Row, l: ShopModel.
 	line.Parent = face
 	-- the art itself rides on the holder (not the clipped face) so it can break out of the card's top
 	local art = Blocks7.art(holder, row.art, l.artSize, { Position = UDim2.new(0.5, 0, 0, l.artH - 4), ZIndex = 6 })
-	if not Motion.isReduced() and Motion.effects().loops then
+	if promise then
+		-- the padlock in the tile's corner; the art is the pod's own at low saturation (manifest eggLocked) and holds still
+		local lockS = math.max(28, math.floor(l.artH * 0.3))
+		local lock = Blocks7.icon("lock", lockS, holder)
+		lock.AnchorPoint = Vector2.new(1, 0)
+		lock.Position = UDim2.new(1, -6, 0, 6)
+		lock.ZIndex = 9
+	elseif not Motion.isReduced() and Motion.effects().loops then
 		-- a slow bob, so the shelf feels alive without pulling the eye
 		Motion.loop(art, 1.6 + (order % 3) * 0.2, "sine", { Position = UDim2.new(0.5, 0, 0, l.artH - 8) }, true)
 	end
-	Blocks7.text(face, { text = row.name, token = "heading", form = form, Size = UDim2.new(1, -16, 0, l.nameH), Position = UDim2.fromOffset(8, l.nameY), ZIndex = 5, fit = true })
+	Blocks7.text(face, { text = row.name, token = "heading", form = form, colour = if promise then T.colours.inkSoft else nil,
+		Size = UDim2.new(1, -16, 0, l.nameH), Position = UDim2.fromOffset(8, l.nameY), ZIndex = 5, fit = true })
 	if l.blurbH > 0 and row.blurb ~= "" then
 		local blurb = Blocks7.text(face, { text = row.blurb, token = "body", form = form, colour = T.colours.inkSoft, wrap = l.blurbLines > 1, fit = true,
 			yAlign = Enum.TextYAlignment.Top, Size = UDim2.new(1, -16, 0, l.blurbH), Position = UDim2.fromOffset(8, l.blurbY), ZIndex = 5 })
