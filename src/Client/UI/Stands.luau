@@ -268,8 +268,12 @@ local function refresh(e: Entry, lazy: boolean?)
 	end
 	e.prompt.Enabled = not v.isMax
 	e.prompt.ActionText = Copy.prompts.stand.action
+	-- pass 9: the cost is the prompt card's own chip (PromptCost, red on the plate while short: PromptReady), not words
+	-- tacked onto the object line
 	e.prompt.ObjectText = Copy.render(Copy.prompts.stand.object, { upgrade = v.name, level = v.level })
-		.. (if v.cost then " - " .. Copy.render(Copy.stand.cost, { cost = Format.coins(v.cost) }) else "")
+	e.prompt:SetAttribute("PromptKind", "Stand")
+	e.prompt:SetAttribute("PromptCost", v.cost or 0)
+	e.prompt:SetAttribute("PromptReady", v.canAfford == true)
 	e.lastKey = key
 end
 
