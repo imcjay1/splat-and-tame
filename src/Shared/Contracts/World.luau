@@ -134,6 +134,9 @@ World.PlayerAttributes = {
 	-- pass 4
 	Level = "Level", -- integer, PlayerData.level (overhead tag, leaderboards)
 	TeamPower = "TeamPower", -- integer, summed power of the equipped pets
+	-- pass 9 retention boosts (Social sets them; the HUD boost chip reads them)
+	FriendsHere = "FriendsHere", -- integer, Roblox friends in this server counted for the Friends Together bonus (capped)
+	GroupMember = "GroupMember", -- boolean, in the Kaizen Games group (Config.Boosts.group.groupId; never set while it is 0)
 }
 -- Feature locks (ui/motion4 Locks): the server sets one player attribute per Config.Unlocks feature, named
 -- UnlockAttributePrefix .. featureId, to true (open) or the requirement text Logic/Design4.unlockAttribute builds

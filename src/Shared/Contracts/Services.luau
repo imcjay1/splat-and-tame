@@ -95,6 +95,7 @@ Services.DataService = {
 	"waitForData(player: Player) -> Data? -- yields until loaded; nil if the player left",
 	"get(player: Player) -> Data? -- READ ONLY for other roles; never mutate the returned table",
 	"getLuck(player: Player, extra: number?) -> number -- all luck sources, capped",
+	"setBonusSource(player: Player, name: string, coins: number, luck: number) -- pass 9: a standing bonus from another server service (transient, never saved). coins adds into the income bonus bracket, luck multiplies in as (1 + sum of luck). Names in use: 'Friends' (Social/FriendsService), 'Group' (Social/GroupService). 0, 0 removes it.",
 	"getUpgradeValue(player: Player, upgradeId: UpgradeId) -> number",
 	"isIslandUnlocked(player: Player, islandId: IslandId) -> boolean",
 	"grantTame(player: Player, input: { uid: CreatureUid?, creatureId: CreatureId, rarity: RarityId, finish: FinishId, islandId: IslandId, stageOrder: number?, source: string, oddsOneIn: number, luck: number }) -> TameResult",

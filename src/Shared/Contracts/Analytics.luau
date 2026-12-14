@@ -87,6 +87,17 @@ Analytics.Custom = {
 	PenFull = { value = "minutesPlayed", fields = { "capacity" }, clientReported = false },
 	StageUnlocked = { value = "stageOrder", fields = { "stageId", "minutesPlayed" }, clientReported = false,
 		notes = "Every stage unlock. minutesPlayed = stats.playSeconds / 60, rounded to 0.1, compared with Stage.reachMinutes to re-tune pacing." },
+	-- pass 9 retention boosts (docs/retention9.md R2, R4, R6, R8)
+	FriendsBonusActive = { value = "friends", fields = {}, clientReported = false,
+		notes = "Pass 9. Logged when a player's friends-in-server count changes to a non-zero value (at most once a minute per player). value = friends counted (capped at Config.Boosts.friends.maxFriends)." },
+	GroupJoined = { value = "podGranted", fields = { "source" }, clientReported = false,
+		notes = "Pass 9. First time the server sees the player in the Kaizen Games group. value = 1 when the one-time pod was granted; source = join | check." },
+	FavouritePrompted = { value = "accepted", fields = {}, clientReported = false,
+		notes = "Pass 9. The one favourite prompt was shown (logged by the server from the FavouritePrompted remote). value = 1 when the player favourited." },
+	ComebackGranted = { value = "daysAway", fields = {}, clientReported = false,
+		notes = "Pass 9. The welcome-back boost was granted. value = whole days away." },
+	CodeRedeemed = { value = "gateFraction", fields = { "code", "kind" }, clientReported = false,
+		notes = "Pass 9. A code was redeemed. value = the Coins gateFraction (0 for other kinds); kind = Coins | LuckBoost | Egg." },
 	GateStuck = { value = "coinsShortFraction", fields = { "stageId" }, clientReported = false,
 		notes = "Logged when the GateStuck offer condition fires (Economy.offers.gateStuck), whether or not the offer is shown. value = 1 - coins / gate coins." },
 }

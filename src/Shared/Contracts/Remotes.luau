@@ -307,6 +307,33 @@ local Remotes: { [string]: RemoteSpec } = {
 		owner = "World",
 		notes = "14 Dec movement: the player wants to sprint (hold LeftShift, an L3 click, the touch sprint toggle or Always sprint). The server alone writes Humanoid.WalkSpeed = Config.Movement base x (1 + Speed pet buff, capped) x sprintMultiplier while sprinting, clamped to min/max (src/Server/World/WalkSpeed). No stamina. Auto-run is client only (it moves the character with the player's own WalkSpeed).",
 	},
+	-- pass 9 retention boosts (docs/retention9.md R4, R8)
+	RedeemCode = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "code", type = "string" } },
+		limit = { perSecond = 1 / 3, burst = 2 },
+		owner = "Social",
+		returns = "{ code: string, reward: { coins: number?, luckMinutes: number?, pod: string? } }",
+		notes = "Pass 9 codes box (Settings). The server normalises the text (upper case, no spaces) and checks Config.Codes: expiry, minStage, one redeem per player (PlayerData.codesRedeemed), then pays through DataService.grantReward. Codes: Invalid, Expired, AlreadyRedeemed, TooEarly, TooManyTries (5 wrong codes in 10 min lock the box for 10 min; data.seconds = time left), NotReady.",
+	},
+	CheckGroup = {
+		kind = "Function",
+		dir = "C2S",
+		args = {},
+		limit = { perSecond = 0.1, burst = 1 },
+		owner = "Social",
+		returns = "{ member: boolean, podGranted: boolean }",
+		notes = "Pass 9 group perk: the Settings \"Check again\" button after joining the Kaizen Games group. The server re-reads Player:IsInGroup(Config.Boosts.group.groupId) (fresh, not cached), sets the GroupMember attribute and the +luck, and grants the one-time pod. Codes: Off (groupId is 0), NotReady.",
+	},
+	FavouritePrompted = {
+		kind = "Event",
+		dir = "C2S",
+		args = { { name = "accepted", type = "boolean" } },
+		limit = { perSecond = 0.2, burst = 2 },
+		owner = "Social",
+		notes = "Pass 9: the client showed the one favourite prompt (AvatarEditorService:PromptSetFavorite) and reports whether the player favourited. The server sets PlayerData.bonuses.favouriteAsked (so it is never shown again on any device) and logs FavouritePrompted. Nothing is ever granted for favouriting (Roblox rules).",
+	},
 
 	---------------------------------------------------------------- server -> client
 	StatePatch = {

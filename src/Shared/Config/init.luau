@@ -33,6 +33,9 @@ local Config = {
 	Rebalance = require(script.Rebalance),
 	-- 14 Dec movement: walk speed, sprint, auto-run (src/Server/World/WalkSpeed, src/Client/Movement)
 	Movement = require(script.Movement),
+	-- pass 9 retention boosts: friends together, group perk, favourite prompt, welcome-back boost, codes
+	Boosts = require(script.Boosts),
+	Codes = require(script.Codes),
 }
 
 -- Lookups by id (built once)
