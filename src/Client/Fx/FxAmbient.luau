@@ -1,7 +1,7 @@
 --!strict
--- Camera-local island ambience (pass 4 layers): Meadow pollen, fireflies at dusk and petals; Candy sugar
--- sparkles and floating sprinkles; Crystal snow glints and drifting ice motes; Storm rain sheets, wind
--- streaks and distant lightning. Everything spawns in one box that follows the camera, so nothing is
+-- Camera-local island ambience (pass 4 layers, pass 9 additions): Meadow pollen, fireflies at dusk and petals;
+-- Candy sugar sparkles and floating sprinkles; Crystal snow glints, drifting ice motes and floating shards; Storm
+-- rain sheets, wind streaks and distant lightning; the hub's fireflies (a few by day, the swarm at dusk). Everything spawns in one box that follows the camera, so nothing is
 -- simulated away from the player. Each layer is a standing load in the shared budget (ambient is the lowest
 -- priority and is squeezed first). Islands crossfade; Low effects drops lowOff layers and cuts the rest.
 
@@ -67,8 +67,8 @@ local function legacyRunning(): boolean
 end
 
 -- The island the CAMERA is on (shared rule with the older Ambient layer: Ambient/IslandResolve.particleIsland),
--- never a stale CurrentStage: nothing from an island leaks onto another, the hub gets none of these layers
--- and open sky between islands gets none.
+-- never a stale CurrentStage: nothing from an island leaks onto another, the hub gets only its own "Home"
+-- layers and open sky between islands gets none.
 local AmbientFolder = script.Parent.Parent:WaitForChild("Ambient")
 local IslandResolve = require(AmbientFolder:WaitForChild("IslandResolve")) :: any
 local AmbientZone = require(AmbientFolder:WaitForChild("AmbientZone")) :: any
