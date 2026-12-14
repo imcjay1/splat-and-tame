@@ -5,150 +5,6 @@
  "generator": "tools/voxel/compose/shell.py",
  "pieces": [
   {
-   "kit": "T_Rock_Body_Meadow_R0C0",
-   "p": [
-    96.1,
-    -396.4,
-    96.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.1,
-    0.1,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_Body_Meadow_R0C1",
-   "p": [
-    320.0,
-    -396.5,
-    96.05
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.0,
-    0.0,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Body_Meadow_R0C2",
-   "p": [
-    544.0,
-    -396.4,
-    96.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.0,
-    0.1,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_Body_Meadow_R1C0",
-   "p": [
-    96.0,
-    -396.45,
-    320.05
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.0,
-    0.05,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Body_Meadow_R1C1",
-   "p": [
-    320.05,
-    -396.55,
-    320.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.05,
-    -0.05,
-    0.0
-   ]
-  },
-  {
-   "kit": "T_Rock_Body_Meadow_R1C2",
-   "p": [
-    544.05,
-    -396.5,
-    319.95
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.05,
-    0.0,
-    -0.05
-   ]
-  },
-  {
-   "kit": "T_Rock_Body_Meadow_R2C0",
-   "p": [
-    96.05,
-    -396.4,
-    543.9
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.05,
-    0.1,
-    -0.1
-   ]
-  },
-  {
-   "kit": "T_Rock_Body_Meadow_R2C1",
-   "p": [
-    320.1,
-    -396.45,
-    543.9
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    0.1,
-    0.05,
-    -0.1
-   ]
-  },
-  {
-   "kit": "T_Rock_Body_Meadow_R2C2",
-   "p": [
-    543.9,
-    -396.4,
-    544.05
-   ],
-   "yaw": 0,
-   "solid": false,
-   "role": "underside",
-   "nudge": [
-    -0.1,
-    0.1,
-    0.05
-   ]
-  },
-  {
    "kit": "T_Rock_MassifTop_64_B",
    "p": [
     160.0,
@@ -4386,16 +4242,16 @@
    "kit": "T_Rock_UnderRim_64_H72_A",
    "p": [
     416.05,
-    -61.55,
-    628.1
+    -61.45,
+    627.9
    ],
    "yaw": 180,
    "solid": false,
    "role": "underside",
    "nudge": [
     0.05,
-    -0.05,
-    0.1
+    0.05,
+    -0.1
    ]
   },
   {
@@ -4418,16 +4274,16 @@
    "kit": "T_Rock_UnderRim_64_H72_C",
    "p": [
     480.0,
-    -69.45,
-    627.9
+    -69.4,
+    628.0
    ],
    "yaw": 180,
    "solid": false,
    "role": "underside",
    "nudge": [
     0.0,
-    0.05,
-    -0.1
+    0.1,
+    0.0
    ]
   },
   {
@@ -4507,6 +4363,194 @@
     -0.1,
     -0.05
    ]
+  },
+  {
+   "kit": "T_Rock_Body_Meadow_R0C0",
+   "p": [
+    97.1,
+    -426.5,
+    97.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.1,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_Body_Meadow_R0C1",
+   "p": [
+    321.1,
+    -426.45,
+    97.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.1,
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Body_Meadow_R0C2",
+   "p": [
+    543.9,
+    -426.4,
+    97.1
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    -0.1,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Rock_Body_Meadow_R1C0",
+   "p": [
+    97.05,
+    -426.4,
+    321.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.05,
+    0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Body_Meadow_R1C1",
+   "p": [
+    321.05,
+    -426.5,
+    320.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Body_Meadow_R1C2",
+   "p": [
+    543.95,
+    -426.55,
+    320.9
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    -0.05,
+    -0.05,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Rock_Body_Meadow_R2C0",
+   "p": [
+    97.1,
+    -426.45,
+    543.9
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.1,
+    0.05,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Rock_Body_Meadow_R2C1",
+   "p": [
+    321.1,
+    -426.6,
+    544.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    0.1,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Rock_Body_Meadow_R2C2",
+   "p": [
+    543.9,
+    -426.55,
+    544.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside",
+   "nudge": [
+    -0.1,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Rock_Fragment_S_A",
+   "p": [
+    504,
+    -28.5,
+    -108
+   ],
+   "yaw": 0,
+   "solid": false,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Rock_Fragment_S_B",
+   "p": [
+    729,
+    -23.5,
+    101
+   ],
+   "yaw": 270,
+   "solid": false,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Rock_Fragment_M_B",
+   "p": [
+    538,
+    -52.5,
+    732
+   ],
+   "yaw": 270,
+   "solid": false,
+   "role": "underside"
+  },
+  {
+   "kit": "T_Rock_Fragment_L_B",
+   "p": [
+    94,
+    -102.0,
+    -106
+   ],
+   "yaw": 270,
+   "solid": false,
+   "role": "underside"
   }
  ]
 }

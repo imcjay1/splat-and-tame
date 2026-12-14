@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 4934,
+  "sharedTris": 4886,
   "tags": [
     "terrain",
     "underside",
@@ -33,23 +33,23 @@
   "voxelSize": 1.0,
   "voxels": [
     224,
-    388,
+    389,
     226
   ],
-  "span": 388,
+  "span": 389,
   "footprintStuds": [
     224.0,
-    388.0,
+    389.0,
     226.0
   ],
   "meshSizeStuds": [
     210.0,
-    348.0,
+    349.0,
     207.0
   ],
   "pivotOffset": [
     7.0,
-    -193.0,
+    -193.5,
     -9.5
   ],
   "groundY": null,
@@ -58,7 +58,7 @@
     "-x",
     "+z"
   ],
-  "tris": 4934,
+  "tris": 4886,
   "budget": 10000,
   "overBudget": false,
   "voxelCount": 4871788,
@@ -80,17 +80,17 @@
       "name": "T_Rock_Body_Crystal_R0C2",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 4934,
+      "tris": 4886,
       "transparency": 0.0,
       "role": null,
       "size": [
         210.0,
-        348.0,
+        349.0,
         207.0
       ],
       "centre": [
         -7.0,
-        193.0,
+        193.5,
         9.5
       ],
       "colour": null
@@ -99,8 +99,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "239b6006de3ca147",
-  "glbHash": "ac1fe631844a53ba",
+  "geometryHash": "a06ca9f934bda313",
+  "glbHash": "63372fea5f0c4b29",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -108,8 +108,8 @@
     "glb": "assets/kit/meshes/T_Rock_Body_Crystal_R0C2.glb"
   },
   "timings": {
-    "build": 1.104,
-    "mesh": 4.341,
+    "build": 1.019,
+    "mesh": 2.595,
     "bake": 0.0,
     "render": 0.0
   }

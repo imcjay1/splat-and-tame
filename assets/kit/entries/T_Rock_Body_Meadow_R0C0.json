@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 7744,
+  "sharedTris": 7918,
   "tags": [
     "terrain",
     "underside",
@@ -33,23 +33,23 @@
   "voxelSize": 1.0,
   "voxels": [
     226,
-    454,
+    455,
     226
   ],
-  "span": 454,
+  "span": 455,
   "footprintStuds": [
     226.0,
-    454.0,
+    455.0,
     226.0
   ],
   "meshSizeStuds": [
     207.0,
-    324.0,
+    325.0,
     208.0
   ],
   "pivotOffset": [
     -9.5,
-    -267.0,
+    -267.5,
     -9.0
   ],
   "groundY": null,
@@ -58,7 +58,7 @@
     "+x",
     "+z"
   ],
-  "tris": 7744,
+  "tris": 7918,
   "budget": 10000,
   "overBudget": false,
   "voxelCount": 5550802,
@@ -85,17 +85,17 @@
       "name": "T_Rock_Body_Meadow_R0C0",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 7744,
+      "tris": 7918,
       "transparency": 0.0,
       "role": null,
       "size": [
         207.0,
-        324.0,
+        325.0,
         208.0
       ],
       "centre": [
         9.5,
-        267.0,
+        267.5,
         9.0
       ],
       "colour": null
@@ -104,8 +104,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "5bba0bd34a938844",
-  "glbHash": "15e62f9a7a12db70",
+  "geometryHash": "776c73810c7c7673",
+  "glbHash": "0eb3d6e461a7eb02",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -113,9 +113,9 @@
     "glb": "assets/kit/meshes/T_Rock_Body_Meadow_R0C0.glb"
   },
   "timings": {
-    "build": 2.337,
-    "mesh": 5.677,
-    "bake": 0.265,
+    "build": 3.345,
+    "mesh": 5.992,
+    "bake": 0.315,
     "render": 0.0
   }
 }

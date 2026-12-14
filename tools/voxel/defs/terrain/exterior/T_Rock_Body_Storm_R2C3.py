@@ -6,7 +6,7 @@ import _underside_body as U
 
 META = {
     "name": "T_Rock_Body_Storm_R2C3", "category": "cliff", "tags": ["terrain", "underside", "exterior", "floating"], "island": "storm",
-    "palettes": U.EX.island_palettes('storm'), "voxel": 1.0, "size": (168, 412, 170), "budget": 10000,
+    "palettes": U.EX.island_palettes('storm'), "voxel": 1.0, "size": (168, 413, 170), "budget": 10000,
     "texture": "shared", "collision": "none",
     "closed": ['+y', '-x', '-z', '+z'],
 }

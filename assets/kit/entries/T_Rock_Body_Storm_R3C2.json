@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 2644,
+  "sharedTris": 2684,
   "tags": [
     "terrain",
     "underside",
@@ -33,23 +33,23 @@
   "voxelSize": 1.0,
   "voxels": [
     170,
-    412,
+    413,
     168
   ],
-  "span": 412,
+  "span": 413,
   "footprintStuds": [
     170.0,
-    412.0,
+    413.0,
     168.0
   ],
   "meshSizeStuds": [
     170.0,
-    196.0,
+    197.0,
     149.0
   ],
   "pivotOffset": [
     -0.0,
-    -313.0,
+    -313.5,
     9.5
   ],
   "groundY": null,
@@ -59,10 +59,10 @@
     "+x",
     "-z"
   ],
-  "tris": 2644,
+  "tris": 2684,
   "budget": 10000,
   "overBudget": false,
-  "voxelCount": 2076532,
+  "voxelCount": 2077492,
   "roles": [
     "rock.dark",
     "rock.dark.dark",
@@ -79,17 +79,17 @@
       "name": "T_Rock_Body_Storm_R3C2",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2644,
+      "tris": 2684,
       "transparency": 0.0,
       "role": null,
       "size": [
         170.0,
-        196.0,
+        197.0,
         149.0
       ],
       "centre": [
         0.0,
-        313.0,
+        313.5,
         -9.5
       ],
       "colour": null
@@ -98,8 +98,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "e748c882b49f5c5a",
-  "glbHash": "20a1412aeec91908",
+  "geometryHash": "8e77e008389505b7",
+  "glbHash": "eed1c9476016213e",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -107,8 +107,8 @@
     "glb": "assets/kit/meshes/T_Rock_Body_Storm_R3C2.glb"
   },
   "timings": {
-    "build": 0.266,
-    "mesh": 1.107,
+    "build": 0.351,
+    "mesh": 1.336,
     "bake": 0.0,
     "render": 0.0
   }

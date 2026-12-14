@@ -119,7 +119,7 @@ class Body:
             cj = np.clip(np.floor(self.Z / 128).astype(int), 0, 4)
             for (i, j), y in tops.items():
                 m = (ci == i) & (cj == j) & (dplane < RIM_REACH)
-                top[m] = y
+                top[m] = y + 1.0      # (pass 6) a stud up into the cliff's rock: never coplanar with rim pieces
         self.top = top
         self.kind = np.zeros((N, N), np.int8)    # 0 body, 2 feature A, 3 feature B, 5 icing / tips
         self.tag = np.zeros((N, N), np.int32)

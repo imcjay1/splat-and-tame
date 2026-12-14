@@ -6,7 +6,7 @@ import _underside_body as U
 
 META = {
     "name": "T_Rock_Body_Candy_R2C0", "category": "cliff", "tags": ["terrain", "underside", "exterior", "floating"], "island": "candy",
-    "palettes": U.EX.island_palettes('candy'), "voxel": 1.0, "size": (226, 460, 224), "budget": 10000,
+    "palettes": U.EX.island_palettes('candy'), "voxel": 1.0, "size": (226, 461, 224), "budget": 10000,
     "texture": "shared", "collision": "none",
     "closed": ['+y', '+x', '-z'],
 }
