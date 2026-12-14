@@ -10,6 +10,7 @@ local Workspace = game:GetService("Workspace")
 local Cfg = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("Fx")) :: any
 local FxBudget = require(script.Parent.FxBudget)
 local FxPool = require(script.Parent.FxPool)
+local FxQuality = require(script.Parent.FxQuality)
 
 -- Settings (Low effects, reduced motion, device form) come from the blaster's reader, read-only.
 local FxSettings = require(script.Parent.Parent:WaitForChild("Blaster"):WaitForChild("FxSettings")) :: any
@@ -31,9 +32,32 @@ function FxKit.reduced(): boolean
 	return ok and v == true
 end
 
+-- The player's manual Roblox graphics quality (1..10), or nil for Automatic; re-read at most every 2 s.
+local qualityAt = -10
+local qualityLevel: number? = nil
+local function savedQuality(): number?
+	local now = os.clock()
+	if now - qualityAt > 2 then
+		qualityAt = now
+		local ok, v = pcall(function()
+			return (UserSettings():GetService("UserGameSettings") :: any).SavedQualityLevel
+		end)
+		qualityLevel = if ok and typeof(v) == "EnumItem" then FxQuality.levelOf(v.Name) else nil
+	end
+	return qualityLevel
+end
+
+-- Effect tier: the device form ("phone" | "tablet" | "desktop") stepped down by a low manual graphics quality
+-- (FxQuality). Every cap in Config.Fx is keyed by this.
 function FxKit.form(): string
 	local ok, v = pcall(FxSettings.form)
-	return if ok and type(v) == "string" then v else "phone"
+	local form = if ok and type(v) == "string" then v else "phone"
+	return FxQuality.tier(form, savedQuality(), Cfg.quality)
+end
+
+-- A per-tier count from a { desktop, tablet, phone, low? } table for this device and the Low effects setting.
+function FxKit.pick(t: any): number
+	return FxQuality.pick(t, FxKit.form(), FxKit.low())
 end
 
 function FxKit.refreshDevice()
@@ -221,7 +245,8 @@ end, function(r: Rig)
 end, Cfg.pools.burst)
 
 -- Emits `count` particles of `spec` at pos (budgeted). opts: colour, priority (default "tame"), radius
--- (emit from a sphere of this radius), cframe (orientation of the emission), scale (count multiplier).
+-- (emit from a sphere of this radius), box (a Vector3: emit from that box, downwards), cframe (orientation of the
+-- emission), scale (count multiplier).
 -- A colour list with perParticle = true splits the count across the colours so each particle has one.
 -- Returns how many particles were emitted.
 function FxKit.burst(pos: Vector3, spec: any, count: number, opts: any?): number
@@ -248,10 +273,16 @@ function FxKit.burst(pos: Vector3, spec: any, count: number, opts: any?): number
 		if n2 > 0 then
 			local rig = rigs:acquire()
 			local r = o.radius or spec.radius
-			rig.part.Size = if r then Vector3.one * (r * 2) else Vector3.one * 0.2
+			local box: Vector3? = o.box
+			rig.part.Size = if box then box elseif r then Vector3.one * (r * 2) else Vector3.one * 0.2
 			rig.part.CFrame = if o.cframe then o.cframe else CFrame.new(pos)
 			FxKit.apply(rig.emitter, spec, col)
-			if r then
+			if box then
+				-- emit from the whole box (falling confetti over a gateway), drifting down from its bottom face
+				rig.emitter.Shape = Enum.ParticleEmitterShape.Box
+				rig.emitter.ShapeStyle = Enum.ParticleEmitterShapeStyle.Volume
+				rig.emitter.EmissionDirection = Enum.NormalId.Bottom
+			elseif r then
 				rig.emitter.Shape = Enum.ParticleEmitterShape.Sphere
 			end
 			rig.emitter:Emit(n2)

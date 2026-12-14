@@ -57,6 +57,10 @@ Events.Names = {
 	StreakChanged = "StreakChanged", -- Economy.  { player, streak, grace: boolean }
 	RushFinished = "RushFinished", -- Retention. { player, def, success: boolean }
 	CopiesChanged = "CopiesChanged", -- Economy.  { player, creatureId, copies, delta }
+	-- pass 9 Team Tame (R7). Emitted after the helpers' tames are granted, only when someone else had at least
+	-- Combat.assist.share of the paint. helpers: { { player, share, creatureId, rarity } } (granted);
+	-- denied: { { userId, share, reason: "Hits" | "Paint" | "Idle" | "Away" | "Cap" } } (turned down).
+	TeamTame = "TeamTame", -- Creatures. { finisher, uid, creatureId, rarity, source, isFlock, helpers, denied }
 
 	-- client bus
 	CollectToast = "CollectToast", -- UI (pass 4). { creatureId, rarity, finish, copies } a tame shown as the small toast
@@ -65,6 +69,9 @@ Events.Names = {
 	CinematicStarted = "CinematicStarted", -- UI/Blaster. { rarity }
 	CinematicEnded = "CinematicEnded", -- UI/Blaster. { rarity, skipped: boolean }
 	AimTargetChanged = "AimTargetChanged", -- Blaster. { uid: string? }
+	-- pass 9, client bus (World VFX: cues for the audio layer; cosmetic, never a reward signal)
+	RareSpawnSeen = "RareSpawnSeen", -- Fx. { uid, creatureId, rarity, position: Vector3, distance } first sight of a Rare+ wild creature
+	GateFxBeat = "GateFxBeat", -- Fx. { stageId, beat: "shatter" | "path" | "confetti" } a beat of the gate-opening sequence
 }
 
 -- CoinReason values for CoinsChanged and analytics economy events.
@@ -94,7 +101,7 @@ Events.CoinReason = {
 
 -- Announcement kinds for the Announcement remote: data shape per kind.
 Events.Announcements = {
-	RareTame = "RareTame", -- { userId, displayName, creatureId, rarity, finish, oddsOneIn } for Legendary+
+	RareTame = "RareTame", -- { userId, displayName, creatureId, rarity, finish, oddsOneIn, helpers: { { userId, displayName } }? } for Legendary+ (helpers: pass 9 Team Tame)
 	SkyTakeover = "SkyTakeover", -- { userId, displayName, creatureId, palette: {number}, duration } for Secret
 	FlockWarning = "FlockWarning", -- { startsAt }
 	FlockStarted = "FlockStarted", -- { endsAt }
