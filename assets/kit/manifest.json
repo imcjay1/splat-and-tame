@@ -152342,6 +152342,97 @@
       "sockets": null,
       "glb": "assets/kit/meshes/T_Ground_Flat_H.glb"
     },
+    "T_Ground_Skirt_16": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "S",
+      "tags": [
+        "terrain",
+        "ground",
+        "skirt"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "meadow": null,
+        "candy": null,
+        "crystal": null,
+        "storm": null,
+        "candy_a": null,
+        "candy_b": null,
+        "candy_bb": null,
+        "candy_c": null,
+        "candy_cb": null,
+        "candy_db": null,
+        "candy_e": null,
+        "candy_eb": null
+      },
+      "variants": [
+        "meadow",
+        "candy",
+        "crystal",
+        "storm",
+        "candy_a",
+        "candy_b",
+        "candy_bb",
+        "candy_c",
+        "candy_cb",
+        "candy_db",
+        "candy_e",
+        "candy_eb"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        8,
+        2
+      ],
+      "sizeStuds": [
+        16.0,
+        4.0,
+        1.0
+      ],
+      "footprintStuds": [
+        16.0,
+        4.0,
+        1.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 10,
+      "parts": [
+        {
+          "name": "T_Ground_Skirt_16",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            4.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Ground_Skirt_16.glb"
+    },
     "T_Islet_Step_M_A": {
       "category": "rock",
       "group": "terrain",
@@ -159149,9 +159240,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "98828057153142",
-      "meshId": "91172051009441",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -159182,7 +159273,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1712,
+      "tris": 1664,
       "parts": [
         {
           "name": "T_Rock_Bastion_H48_A",
@@ -159201,7 +159292,7 @@
             36.0,
             0.0
           ],
-          "meshId": "91172051009441"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -159254,7 +159345,7 @@
         -2.0
       ],
       "groundY": null,
-      "tris": 1626,
+      "tris": 1578,
       "parts": [
         {
           "name": "T_Rock_Bastion_H48_B",
@@ -168076,9 +168167,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "122800368891640",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -168114,7 +168205,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 794,
+      "tris": 756,
       "parts": [
         {
           "name": "T_Rock_Buttress_32_H32_A",
@@ -168133,7 +168224,7 @@
             26.0,
             0.0
           ],
-          "meshId": "122800368891640"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -168153,9 +168244,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "88926237214682",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -168191,7 +168282,7 @@
         -3.0
       ],
       "groundY": null,
-      "tris": 640,
+      "tris": 604,
       "parts": [
         {
           "name": "T_Rock_Buttress_32_H32_B",
@@ -168210,7 +168301,7 @@
             30.0,
             3.0
           ],
-          "meshId": "88926237214682"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -168230,9 +168321,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "113147335803310",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -168264,7 +168355,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 992,
+      "tris": 924,
       "parts": [
         {
           "name": "T_Rock_Buttress_32_H48_A",
@@ -168283,7 +168374,7 @@
             38.0,
             0.0
           ],
-          "meshId": "113147335803310"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -168303,9 +168394,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "75296772666013",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -168336,7 +168427,7 @@
         -2.0
       ],
       "groundY": null,
-      "tris": 924,
+      "tris": 856,
       "parts": [
         {
           "name": "T_Rock_Buttress_32_H48_B",
@@ -168355,7 +168446,7 @@
             36.0,
             2.0
           ],
-          "meshId": "75296772666013"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -168374,9 +168465,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "133830205466136",
-      "meshId": "129552442999853",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -168409,7 +168500,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 324,
+      "tris": 318,
       "parts": [
         {
           "name": "T_Rock_Cliff_16_H16_A",
@@ -168428,7 +168519,7 @@
             8.0,
             0.0
           ],
-          "meshId": "129552442999853"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -168447,9 +168538,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "76073284559207",
-      "meshId": "110494990504380",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -168484,7 +168575,7 @@
         -0.5
       ],
       "groundY": null,
-      "tris": 274,
+      "tris": 278,
       "parts": [
         {
           "name": "T_Rock_Cliff_16_H16_B",
@@ -168503,7 +168594,7 @@
             8.0,
             0.5
           ],
-          "meshId": "110494990504380"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -168522,9 +168613,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "76073284559207",
-      "meshId": "126112676820162",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -168577,7 +168668,7 @@
             8.0,
             2.0
           ],
-          "meshId": "126112676820162"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -168628,7 +168719,7 @@
         -2.5
       ],
       "groundY": null,
-      "tris": 306,
+      "tris": 308,
       "parts": [
         {
           "name": "T_Rock_Cliff_16_H16_F12",
@@ -168698,7 +168789,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 392,
+      "tris": 388,
       "parts": [
         {
           "name": "T_Rock_Cliff_16_H16_F6",
@@ -168736,9 +168827,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "140298997599345",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -168788,7 +168879,7 @@
             12.0,
             1.0
           ],
-          "meshId": "140298997599345"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -168807,9 +168898,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "109189379758766",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -168840,7 +168931,7 @@
         -1.5
       ],
       "groundY": null,
-      "tris": 350,
+      "tris": 352,
       "parts": [
         {
           "name": "T_Rock_Cliff_16_H24_B",
@@ -168859,7 +168950,7 @@
             12.0,
             1.5
           ],
-          "meshId": "109189379758766"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -168878,9 +168969,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "100477376274827",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -168931,7 +169022,7 @@
             12.0,
             0.0
           ],
-          "meshId": "100477376274827"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -168950,9 +169041,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "71693555920159",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -169004,7 +169095,7 @@
             12.0,
             0.5
           ],
-          "meshId": "71693555920159"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -169023,9 +169114,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "128408474652253",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -169058,7 +169149,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 318,
+      "tris": 322,
       "parts": [
         {
           "name": "T_Rock_Cliff_16_H24_F6",
@@ -169077,7 +169168,7 @@
             12.0,
             0.0
           ],
-          "meshId": "128408474652253"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -169096,9 +169187,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "112019343978229",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -169131,7 +169222,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 340,
+      "tris": 344,
       "parts": [
         {
           "name": "T_Rock_Cliff_16_H32_A",
@@ -169150,7 +169241,7 @@
             16.0,
             0.0
           ],
-          "meshId": "112019343978229"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -169169,9 +169260,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "97265835812563",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -169203,7 +169294,7 @@
         -1.5
       ],
       "groundY": null,
-      "tris": 426,
+      "tris": 432,
       "parts": [
         {
           "name": "T_Rock_Cliff_16_H32_B",
@@ -169222,7 +169313,7 @@
             16.0,
             1.5
           ],
-          "meshId": "97265835812563"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -169241,9 +169332,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "106586783301810",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -169277,7 +169368,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 468,
+      "tris": 478,
       "parts": [
         {
           "name": "T_Rock_Cliff_16_H32_C",
@@ -169296,7 +169387,7 @@
             16.0,
             0.0
           ],
-          "meshId": "106586783301810"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -169315,9 +169406,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "117354136724829",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -169349,7 +169440,7 @@
         -1.0
       ],
       "groundY": null,
-      "tris": 344,
+      "tris": 346,
       "parts": [
         {
           "name": "T_Rock_Cliff_16_H32_F12",
@@ -169368,7 +169459,7 @@
             16.0,
             1.0
           ],
-          "meshId": "117354136724829"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -169387,9 +169478,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "121477205930811",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -169420,7 +169511,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 434,
+      "tris": 442,
       "parts": [
         {
           "name": "T_Rock_Cliff_16_H32_F6",
@@ -169439,7 +169530,7 @@
             16.0,
             0.0
           ],
-          "meshId": "121477205930811"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -169458,9 +169549,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "90671454030683",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -169492,7 +169583,7 @@
         -1.0
       ],
       "groundY": null,
-      "tris": 588,
+      "tris": 580,
       "parts": [
         {
           "name": "T_Rock_Cliff_16_H48_A",
@@ -169511,7 +169602,7 @@
             24.0,
             1.0
           ],
-          "meshId": "90671454030683"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -169530,9 +169621,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "127327545693548",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -169564,7 +169655,7 @@
         -1.5
       ],
       "groundY": null,
-      "tris": 644,
+      "tris": 650,
       "parts": [
         {
           "name": "T_Rock_Cliff_16_H48_B",
@@ -169583,7 +169674,7 @@
             24.0,
             1.5
           ],
-          "meshId": "127327545693548"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -169602,9 +169693,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "126288737073351",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -169654,7 +169745,7 @@
             24.0,
             1.5
           ],
-          "meshId": "126288737073351"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -169705,7 +169796,7 @@
         -0.5
       ],
       "groundY": null,
-      "tris": 646,
+      "tris": 652,
       "parts": [
         {
           "name": "T_Rock_Cliff_16_H48_F12",
@@ -169743,9 +169834,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "94379332100494",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -169776,7 +169867,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 568,
+      "tris": 566,
       "parts": [
         {
           "name": "T_Rock_Cliff_16_H48_F6",
@@ -169795,7 +169886,7 @@
             24.0,
             0.0
           ],
-          "meshId": "94379332100494"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -169814,9 +169905,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "76073284559207",
-      "meshId": "82047500981803",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -169856,7 +169947,7 @@
         -1.0
       ],
       "groundY": null,
-      "tris": 158,
+      "tris": 154,
       "parts": [
         {
           "name": "T_Rock_Cliff_16_H8_A",
@@ -169875,7 +169966,7 @@
             4.0,
             1.0
           ],
-          "meshId": "82047500981803"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -169894,9 +169985,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "76073284559207",
-      "meshId": "108132732297378",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -169950,7 +170041,7 @@
             4.0,
             2.0
           ],
-          "meshId": "108132732297378"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -169969,9 +170060,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "74121963612905",
-      "meshId": "83832214331852",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -170012,7 +170103,7 @@
         -3.5
       ],
       "groundY": null,
-      "tris": 104,
+      "tris": 100,
       "parts": [
         {
           "name": "T_Rock_Cliff_16_H8_C",
@@ -170031,7 +170122,7 @@
             4.0,
             3.5
           ],
-          "meshId": "83832214331852"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -170082,7 +170173,7 @@
         -2.5
       ],
       "groundY": null,
-      "tris": 154,
+      "tris": 164,
       "parts": [
         {
           "name": "T_Rock_Cliff_16_H8_F12",
@@ -170190,9 +170281,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "133830205466136",
-      "meshId": "105880119755742",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -170227,7 +170318,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 456,
+      "tris": 458,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H16_A",
@@ -170246,7 +170337,7 @@
             8.0,
             0.0
           ],
-          "meshId": "105880119755742"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -170265,9 +170356,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "133830205466136",
-      "meshId": "93670903114079",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -170302,7 +170393,7 @@
         -1.5
       ],
       "groundY": null,
-      "tris": 478,
+      "tris": 484,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H16_B",
@@ -170321,7 +170412,7 @@
             8.0,
             1.5
           ],
-          "meshId": "93670903114079"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -170340,9 +170431,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "133830205466136",
-      "meshId": "113212796198698",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -170395,7 +170486,7 @@
             8.0,
             0.0
           ],
-          "meshId": "113212796198698"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -170516,7 +170607,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 394,
+      "tris": 396,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H16_F6",
@@ -170554,9 +170645,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "110370821196842",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -170610,7 +170701,7 @@
             12.0,
             0.0
           ],
-          "meshId": "110370821196842"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -170629,9 +170720,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "92095098241749",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -170664,7 +170755,7 @@
         -1.0
       ],
       "groundY": null,
-      "tris": 460,
+      "tris": 462,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H24_B",
@@ -170683,7 +170774,7 @@
             12.0,
             1.0
           ],
-          "meshId": "92095098241749"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -170702,9 +170793,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "121928712997922",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -170736,7 +170827,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 546,
+      "tris": 542,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H24_C",
@@ -170755,7 +170846,7 @@
             12.0,
             0.0
           ],
-          "meshId": "121928712997922"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -170774,9 +170865,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "134508547359257",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -170809,7 +170900,7 @@
         -0.5
       ],
       "groundY": null,
-      "tris": 658,
+      "tris": 654,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H24_F12",
@@ -170828,7 +170919,7 @@
             12.0,
             0.5
           ],
-          "meshId": "134508547359257"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -170847,9 +170938,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "89582598600716",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -170882,7 +170973,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 514,
+      "tris": 516,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H24_F6",
@@ -170901,7 +170992,7 @@
             12.0,
             0.0
           ],
-          "meshId": "89582598600716"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -170920,9 +171011,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "140051427092802",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -170957,7 +171048,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 552,
+      "tris": 560,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H32_A",
@@ -170976,7 +171067,7 @@
             16.0,
             0.0
           ],
-          "meshId": "140051427092802"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -170995,9 +171086,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "106943241440298",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -171031,7 +171122,7 @@
         -0.5
       ],
       "groundY": null,
-      "tris": 618,
+      "tris": 624,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H32_B",
@@ -171050,7 +171141,7 @@
             16.0,
             0.5
           ],
-          "meshId": "106943241440298"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -171069,9 +171160,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "140672918382980",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -171108,7 +171199,7 @@
         -0.5
       ],
       "groundY": null,
-      "tris": 746,
+      "tris": 738,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H32_C",
@@ -171127,7 +171218,7 @@
             16.0,
             0.5
           ],
-          "meshId": "140672918382980"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -171146,9 +171237,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "91352653534094",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -171180,7 +171271,7 @@
         -1.5
       ],
       "groundY": null,
-      "tris": 662,
+      "tris": 660,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H32_F12",
@@ -171199,7 +171290,7 @@
             16.0,
             1.5
           ],
-          "meshId": "91352653534094"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -171218,9 +171309,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "88280376512661",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -171272,7 +171363,7 @@
             16.0,
             0.5
           ],
-          "meshId": "88280376512661"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -171291,9 +171382,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "86691567798956",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -171327,7 +171418,7 @@
         -0.5
       ],
       "groundY": null,
-      "tris": 954,
+      "tris": 962,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H48_A",
@@ -171346,7 +171437,7 @@
             24.0,
             0.5
           ],
-          "meshId": "86691567798956"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -171365,9 +171456,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "99895388211794",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -171400,7 +171491,7 @@
         -1.5
       ],
       "groundY": null,
-      "tris": 710,
+      "tris": 714,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H48_B",
@@ -171419,7 +171510,7 @@
             24.0,
             1.5
           ],
-          "meshId": "99895388211794"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -171438,9 +171529,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "96355767355274",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -171473,7 +171564,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 912,
+      "tris": 934,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H48_C",
@@ -171492,7 +171583,7 @@
             24.0,
             0.0
           ],
-          "meshId": "96355767355274"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -171511,9 +171602,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "119679139279319",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -171545,7 +171636,7 @@
         -1.5
       ],
       "groundY": null,
-      "tris": 866,
+      "tris": 854,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H48_F12",
@@ -171564,7 +171655,7 @@
             24.0,
             1.5
           ],
-          "meshId": "119679139279319"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -171583,9 +171674,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "122437117186264",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -171616,7 +171707,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 688,
+      "tris": 692,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H48_F6",
@@ -171635,7 +171726,7 @@
             24.0,
             0.0
           ],
-          "meshId": "122437117186264"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -171654,9 +171745,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "76073284559207",
-      "meshId": "136692947919785",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -171697,7 +171788,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 280,
+      "tris": 276,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H8_A",
@@ -171716,7 +171807,7 @@
             4.0,
             0.0
           ],
-          "meshId": "136692947919785"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -171735,9 +171826,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "76073284559207",
-      "meshId": "136723288363125",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -171773,7 +171864,7 @@
         -2.5
       ],
       "groundY": null,
-      "tris": 206,
+      "tris": 200,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H8_B",
@@ -171792,7 +171883,7 @@
             4.0,
             2.5
           ],
-          "meshId": "136723288363125"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -171811,9 +171902,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "76073284559207",
-      "meshId": "107936675380584",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -171854,7 +171945,7 @@
         -2.5
       ],
       "groundY": null,
-      "tris": 272,
+      "tris": 274,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H8_C",
@@ -171873,7 +171964,7 @@
             4.0,
             2.5
           ],
-          "meshId": "107936675380584"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -171924,7 +172015,7 @@
         -2.5
       ],
       "groundY": null,
-      "tris": 204,
+      "tris": 196,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H8_F12",
@@ -171994,7 +172085,7 @@
         -1.5
       ],
       "groundY": null,
-      "tris": 238,
+      "tris": 236,
       "parts": [
         {
           "name": "T_Rock_Cliff_32_H8_F6",
@@ -172032,9 +172123,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "108177101206666",
-      "meshId": "89400660766474",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -172067,7 +172158,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 790,
+      "tris": 796,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H16_A",
@@ -172086,7 +172177,7 @@
             8.0,
             0.0
           ],
-          "meshId": "89400660766474"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -172105,9 +172196,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "108177101206666",
-      "meshId": "74018501297349",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -172139,7 +172230,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 640,
+      "tris": 656,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H16_B",
@@ -172158,7 +172249,7 @@
             8.0,
             0.0
           ],
-          "meshId": "74018501297349"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -172177,9 +172268,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "108177101206666",
-      "meshId": "122557591768899",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -172213,7 +172304,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 746,
+      "tris": 770,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H16_C",
@@ -172232,7 +172323,7 @@
             8.0,
             0.0
           ],
-          "meshId": "122557591768899"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -172283,7 +172374,7 @@
         -0.5
       ],
       "groundY": null,
-      "tris": 790,
+      "tris": 780,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H16_D12",
@@ -172353,7 +172444,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 788,
+      "tris": 796,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H16_D6",
@@ -172423,7 +172514,7 @@
         -2.0
       ],
       "groundY": null,
-      "tris": 782,
+      "tris": 796,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H16_F12",
@@ -172493,7 +172584,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 866,
+      "tris": 864,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H16_F6",
@@ -172633,7 +172724,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 762,
+      "tris": 754,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H16_U6",
@@ -172671,9 +172762,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "129192409448429",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -172710,7 +172801,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 886,
+      "tris": 890,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H24_A",
@@ -172729,7 +172820,7 @@
             12.0,
             0.0
           ],
-          "meshId": "129192409448429"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -172748,9 +172839,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "130339910332711",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -172784,7 +172875,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 788,
+      "tris": 782,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H24_B",
@@ -172803,7 +172894,7 @@
             12.0,
             0.0
           ],
-          "meshId": "130339910332711"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -172822,9 +172913,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "119460724223560",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -172875,7 +172966,7 @@
             12.0,
             1.5
           ],
-          "meshId": "119460724223560"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -172894,9 +172985,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "135714367724717",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -172930,7 +173021,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 950,
+      "tris": 964,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H24_D12",
@@ -172949,7 +173040,7 @@
             12.0,
             0.0
           ],
-          "meshId": "135714367724717"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -173000,7 +173091,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 972,
+      "tris": 986,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H24_D6",
@@ -173038,9 +173129,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "131690169171995",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -173074,7 +173165,7 @@
         -1.5
       ],
       "groundY": null,
-      "tris": 732,
+      "tris": 738,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H24_F12",
@@ -173093,7 +173184,7 @@
             12.0,
             1.5
           ],
-          "meshId": "131690169171995"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -173112,9 +173203,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "92983169105549",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -173146,7 +173237,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 846,
+      "tris": 856,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H24_F6",
@@ -173165,7 +173256,7 @@
             12.0,
             0.0
           ],
-          "meshId": "92983169105549"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -173184,9 +173275,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "115885109005722",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -173219,7 +173310,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 904,
+      "tris": 908,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H24_U0",
@@ -173238,7 +173329,7 @@
             12.0,
             0.0
           ],
-          "meshId": "115885109005722"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -173257,9 +173348,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "120286655191034",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -173290,7 +173381,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1094,
+      "tris": 1104,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H24_U6",
@@ -173309,7 +173400,7 @@
             12.0,
             0.0
           ],
-          "meshId": "120286655191034"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -173328,9 +173419,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "91080043126231",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -173366,7 +173457,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1080,
+      "tris": 1082,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H32_A",
@@ -173385,7 +173476,7 @@
             16.0,
             0.0
           ],
-          "meshId": "91080043126231"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -173404,9 +173495,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "122820232999420",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -173440,7 +173531,7 @@
         -0.5
       ],
       "groundY": null,
-      "tris": 972,
+      "tris": 986,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H32_B",
@@ -173459,7 +173550,7 @@
             16.0,
             0.5
           ],
-          "meshId": "122820232999420"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -173478,9 +173569,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "82266340644970",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -173517,7 +173608,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1234,
+      "tris": 1242,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H32_C",
@@ -173536,7 +173627,7 @@
             16.0,
             0.0
           ],
-          "meshId": "82266340644970"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -173555,9 +173646,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "96190686695012",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -173589,7 +173680,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1290,
+      "tris": 1322,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H32_D12",
@@ -173608,7 +173699,7 @@
             16.0,
             0.0
           ],
-          "meshId": "96190686695012"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -173627,9 +173718,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "131589578886747",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -173661,7 +173752,7 @@
         -0.5
       ],
       "groundY": null,
-      "tris": 1230,
+      "tris": 1272,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H32_D6",
@@ -173680,7 +173771,7 @@
             16.0,
             0.5
           ],
-          "meshId": "131589578886747"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -173699,9 +173790,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "134021319806018",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -173734,7 +173825,7 @@
         -1.0
       ],
       "groundY": null,
-      "tris": 1154,
+      "tris": 1194,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H32_F12",
@@ -173753,7 +173844,7 @@
             16.0,
             1.0
           ],
-          "meshId": "134021319806018"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -173772,9 +173863,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "100289928487839",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -173805,7 +173896,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1160,
+      "tris": 1168,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H32_F6",
@@ -173824,7 +173915,7 @@
             16.0,
             0.0
           ],
-          "meshId": "100289928487839"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -173843,9 +173934,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "116848906581034",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -173878,7 +173969,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1160,
+      "tris": 1178,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H32_U0",
@@ -173897,7 +173988,7 @@
             16.0,
             0.0
           ],
-          "meshId": "116848906581034"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -173916,9 +174007,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "74420883808821",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -173949,7 +174040,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1016,
+      "tris": 1024,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H32_U6",
@@ -173968,7 +174059,7 @@
             16.0,
             0.0
           ],
-          "meshId": "74420883808821"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -173987,9 +174078,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "130881004014154",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -174023,7 +174114,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1238,
+      "tris": 1234,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H48_A",
@@ -174042,7 +174133,7 @@
             24.0,
             0.0
           ],
-          "meshId": "130881004014154"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -174061,9 +174152,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "86387504508892",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -174097,7 +174188,7 @@
         -2.0
       ],
       "groundY": null,
-      "tris": 1286,
+      "tris": 1294,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H48_B",
@@ -174116,7 +174207,7 @@
             24.0,
             2.0
           ],
-          "meshId": "86387504508892"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -174135,9 +174226,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "93726667058472",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -174171,7 +174262,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1142,
+      "tris": 1150,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H48_C",
@@ -174190,7 +174281,7 @@
             24.0,
             0.0
           ],
-          "meshId": "93726667058472"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -174241,7 +174332,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1660,
+      "tris": 1648,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H48_D12",
@@ -174279,9 +174370,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "119915745522094",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -174312,7 +174403,7 @@
         -1.0
       ],
       "groundY": null,
-      "tris": 1100,
+      "tris": 1132,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H48_D6",
@@ -174331,7 +174422,7 @@
             24.0,
             1.0
           ],
-          "meshId": "119915745522094"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -174350,9 +174441,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "116396414446080",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -174384,7 +174475,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1268,
+      "tris": 1280,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H48_F12",
@@ -174403,7 +174494,7 @@
             24.0,
             0.0
           ],
-          "meshId": "116396414446080"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -174454,7 +174545,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1170,
+      "tris": 1164,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H48_F6",
@@ -174492,9 +174583,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "139800950176079",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -174526,7 +174617,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1324,
+      "tris": 1352,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H48_U0",
@@ -174545,7 +174636,7 @@
             24.0,
             0.0
           ],
-          "meshId": "139800950176079"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -174564,9 +174655,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "105307549156893",
-      "meshId": "122765372780184",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -174597,7 +174688,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1490,
+      "tris": 1506,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H48_U6",
@@ -174616,7 +174707,7 @@
             24.0,
             0.0
           ],
-          "meshId": "122765372780184"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -174635,9 +174726,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "133830205466136",
-      "meshId": "92777366281980",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -174674,7 +174765,7 @@
         -2.0
       ],
       "groundY": null,
-      "tris": 448,
+      "tris": 436,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H8_A",
@@ -174693,7 +174784,7 @@
             4.0,
             2.0
           ],
-          "meshId": "92777366281980"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -174712,9 +174803,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "133830205466136",
-      "meshId": "101676974601679",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -174748,7 +174839,7 @@
         -2.0
       ],
       "groundY": null,
-      "tris": 476,
+      "tris": 462,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H8_B",
@@ -174767,7 +174858,7 @@
             4.0,
             2.0
           ],
-          "meshId": "101676974601679"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -174786,9 +174877,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "133830205466136",
-      "meshId": "115621881027895",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -174844,7 +174935,7 @@
             4.0,
             1.5
           ],
-          "meshId": "115621881027895"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -174895,7 +174986,7 @@
         -0.5
       ],
       "groundY": null,
-      "tris": 474,
+      "tris": 482,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H8_D12",
@@ -174965,7 +175056,7 @@
         -2.0
       ],
       "groundY": null,
-      "tris": 458,
+      "tris": 456,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H8_D6",
@@ -175035,7 +175126,7 @@
         -1.5
       ],
       "groundY": null,
-      "tris": 474,
+      "tris": 458,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H8_F12",
@@ -175105,7 +175196,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 538,
+      "tris": 526,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H8_F6",
@@ -175175,7 +175266,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 516,
+      "tris": 504,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H8_U0",
@@ -175245,7 +175336,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 482,
+      "tris": 486,
       "parts": [
         {
           "name": "T_Rock_Cliff_64_H8_U6",
@@ -175283,9 +175374,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "76073284559207",
-      "meshId": "103398854500227",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -175318,7 +175409,7 @@
         -1.0
       ],
       "groundY": null,
-      "tris": 254,
+      "tris": 252,
       "parts": [
         {
           "name": "T_Rock_Cliff_8_H16_A",
@@ -175337,7 +175428,7 @@
             8.0,
             1.0
           ],
-          "meshId": "103398854500227"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -175356,9 +175447,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "76073284559207",
-      "meshId": "73413888379365",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -175411,7 +175502,7 @@
             8.0,
             2.0
           ],
-          "meshId": "73413888379365"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -175430,9 +175521,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "76073284559207",
-      "meshId": "82772136538371",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -175465,7 +175556,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 188,
+      "tris": 192,
       "parts": [
         {
           "name": "T_Rock_Cliff_8_H16_C",
@@ -175484,7 +175575,7 @@
             8.0,
             0.0
           ],
-          "meshId": "82772136538371"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -175535,7 +175626,7 @@
         -2.0
       ],
       "groundY": null,
-      "tris": 256,
+      "tris": 258,
       "parts": [
         {
           "name": "T_Rock_Cliff_8_H16_F12",
@@ -175675,7 +175766,7 @@
         -1.0
       ],
       "groundY": null,
-      "tris": 268,
+      "tris": 262,
       "parts": [
         {
           "name": "T_Rock_Cliff_8_H24_A",
@@ -175815,7 +175906,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 292,
+      "tris": 290,
       "parts": [
         {
           "name": "T_Rock_Cliff_8_H24_C",
@@ -176025,7 +176116,7 @@
         -0.5
       ],
       "groundY": null,
-      "tris": 374,
+      "tris": 370,
       "parts": [
         {
           "name": "T_Rock_Cliff_8_H32_A",
@@ -176063,9 +176154,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "120027987320296",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -176096,7 +176187,7 @@
         -2.5
       ],
       "groundY": null,
-      "tris": 354,
+      "tris": 360,
       "parts": [
         {
           "name": "T_Rock_Cliff_8_H32_B",
@@ -176115,7 +176206,7 @@
             16.0,
             2.5
           ],
-          "meshId": "120027987320296"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -176236,7 +176327,7 @@
         -2.5
       ],
       "groundY": null,
-      "tris": 416,
+      "tris": 424,
       "parts": [
         {
           "name": "T_Rock_Cliff_8_H32_F12",
@@ -176306,7 +176397,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 372,
+      "tris": 366,
       "parts": [
         {
           "name": "T_Rock_Cliff_8_H32_F6",
@@ -176344,9 +176435,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "83949172836516",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -176377,7 +176468,7 @@
         -0.5
       ],
       "groundY": null,
-      "tris": 410,
+      "tris": 408,
       "parts": [
         {
           "name": "T_Rock_Cliff_8_H48_A",
@@ -176396,7 +176487,7 @@
             24.0,
             0.5
           ],
-          "meshId": "83949172836516"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -176447,7 +176538,7 @@
         -2.0
       ],
       "groundY": null,
-      "tris": 472,
+      "tris": 470,
       "parts": [
         {
           "name": "T_Rock_Cliff_8_H48_B",
@@ -176517,7 +176608,7 @@
         -1.5
       ],
       "groundY": null,
-      "tris": 508,
+      "tris": 496,
       "parts": [
         {
           "name": "T_Rock_Cliff_8_H48_C",
@@ -176587,7 +176678,7 @@
         -1.5
       ],
       "groundY": null,
-      "tris": 524,
+      "tris": 522,
       "parts": [
         {
           "name": "T_Rock_Cliff_8_H48_F12",
@@ -176657,7 +176748,7 @@
         -0.5
       ],
       "groundY": null,
-      "tris": 464,
+      "tris": 474,
       "parts": [
         {
           "name": "T_Rock_Cliff_8_H48_F6",
@@ -176695,9 +176786,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "74121963612905",
-      "meshId": "120807574011081",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -176733,7 +176824,7 @@
         -3.5
       ],
       "groundY": null,
-      "tris": 104,
+      "tris": 100,
       "parts": [
         {
           "name": "T_Rock_Cliff_8_H8_A",
@@ -176752,7 +176843,7 @@
             4.0,
             3.5
           ],
-          "meshId": "120807574011081"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -176771,9 +176862,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "76073284559207",
-      "meshId": "84481691733988",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -176808,7 +176899,7 @@
         -2.5
       ],
       "groundY": null,
-      "tris": 132,
+      "tris": 128,
       "parts": [
         {
           "name": "T_Rock_Cliff_8_H8_B",
@@ -176827,7 +176918,7 @@
             4.0,
             2.5
           ],
-          "meshId": "84481691733988"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -176846,9 +176937,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "76073284559207",
-      "meshId": "109662680440647",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -176889,7 +176980,7 @@
         -3.0
       ],
       "groundY": null,
-      "tris": 136,
+      "tris": 132,
       "parts": [
         {
           "name": "T_Rock_Cliff_8_H8_C",
@@ -176908,7 +176999,7 @@
             4.0,
             3.0
           ],
-          "meshId": "109662680440647"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -176959,7 +177050,7 @@
         -3.5
       ],
       "groundY": null,
-      "tris": 102,
+      "tris": 98,
       "parts": [
         {
           "name": "T_Rock_Cliff_8_H8_F12",
@@ -177029,7 +177120,7 @@
         -3.5
       ],
       "groundY": null,
-      "tris": 138,
+      "tris": 140,
       "parts": [
         {
           "name": "T_Rock_Cliff_8_H8_F6",
@@ -177100,7 +177191,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 2310,
+      "tris": 2036,
       "parts": [
         {
           "name": "T_Rock_Core_Centre_A",
@@ -177171,7 +177262,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 2412,
+      "tris": 1984,
       "parts": [
         {
           "name": "T_Rock_Core_Centre_B",
@@ -177242,7 +177333,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 2716,
+      "tris": 2408,
       "parts": [
         {
           "name": "T_Rock_Core_Centre_C",
@@ -177313,7 +177404,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1738,
+      "tris": 1654,
       "parts": [
         {
           "name": "T_Rock_Core_Corner_A",
@@ -177384,7 +177475,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1702,
+      "tris": 1590,
       "parts": [
         {
           "name": "T_Rock_Core_Corner_B",
@@ -177455,7 +177546,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1894,
+      "tris": 1768,
       "parts": [
         {
           "name": "T_Rock_Core_Corner_C",
@@ -177526,7 +177617,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 2198,
+      "tris": 1966,
       "parts": [
         {
           "name": "T_Rock_Core_EdgeA_A",
@@ -177597,7 +177688,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1900,
+      "tris": 1624,
       "parts": [
         {
           "name": "T_Rock_Core_EdgeA_B",
@@ -177668,7 +177759,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 2396,
+      "tris": 2084,
       "parts": [
         {
           "name": "T_Rock_Core_EdgeA_C",
@@ -177739,7 +177830,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 2056,
+      "tris": 1902,
       "parts": [
         {
           "name": "T_Rock_Core_EdgeB_A",
@@ -177810,7 +177901,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 2336,
+      "tris": 2030,
       "parts": [
         {
           "name": "T_Rock_Core_EdgeB_B",
@@ -177881,7 +177972,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 2308,
+      "tris": 2016,
       "parts": [
         {
           "name": "T_Rock_Core_EdgeB_C",
@@ -177952,7 +178043,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 490,
+      "tris": 492,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H16_A",
@@ -178023,7 +178114,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 806,
+      "tris": 800,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H16_B",
@@ -178094,7 +178185,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 668,
+      "tris": 664,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H16_C",
@@ -178165,7 +178256,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 786,
+      "tris": 768,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H16_F12",
@@ -178236,7 +178327,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 696,
+      "tris": 690,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H16_F6",
@@ -178307,7 +178398,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 676,
+      "tris": 672,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H24_A",
@@ -178378,7 +178469,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 782,
+      "tris": 768,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H24_B",
@@ -178449,7 +178540,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 952,
+      "tris": 944,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H24_C",
@@ -178520,7 +178611,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 842,
+      "tris": 858,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H24_F12",
@@ -178662,7 +178753,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1066,
+      "tris": 1074,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H32_A",
@@ -178733,7 +178824,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 994,
+      "tris": 1052,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H32_B",
@@ -178804,7 +178895,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1144,
+      "tris": 1198,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H32_C",
@@ -178875,7 +178966,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 954,
+      "tris": 948,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H32_F12",
@@ -178946,7 +179037,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 916,
+      "tris": 924,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H32_F6",
@@ -178985,9 +179076,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "80008964043927",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -179018,7 +179109,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1074,
+      "tris": 1066,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H48_A",
@@ -179037,7 +179128,7 @@
             24.0,
             0.0
           ],
-          "meshId": "80008964043927"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -179089,7 +179180,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1194,
+      "tris": 1188,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H48_B",
@@ -179160,7 +179251,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 996,
+      "tris": 992,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H48_C",
@@ -179231,7 +179322,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1110,
+      "tris": 1134,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H48_F12",
@@ -179302,7 +179393,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1222,
+      "tris": 1228,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H48_F6",
@@ -179373,7 +179464,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 502,
+      "tris": 480,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H8_A",
@@ -179444,7 +179535,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 406,
+      "tris": 366,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H8_B",
@@ -179515,7 +179606,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 458,
+      "tris": 438,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H8_C",
@@ -179586,7 +179677,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 384,
+      "tris": 342,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H8_F12",
@@ -179657,7 +179748,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 404,
+      "tris": 394,
       "parts": [
         {
           "name": "T_Rock_CornerIn_H8_F6",
@@ -179728,7 +179819,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 984,
+      "tris": 972,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H16_A",
@@ -179767,9 +179858,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "73821892994631",
-      "meshId": "101409180387422",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -179800,7 +179891,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 938,
+      "tris": 948,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H16_B",
@@ -179819,7 +179910,7 @@
             8.0,
             0.0
           ],
-          "meshId": "101409180387422"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -179839,9 +179930,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "73821892994631",
-      "meshId": "99194206213124",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -179872,7 +179963,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 974,
+      "tris": 978,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H16_C",
@@ -179891,7 +179982,7 @@
             8.0,
             0.0
           ],
-          "meshId": "99194206213124"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -179943,7 +180034,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 908,
+      "tris": 914,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H16_F12",
@@ -180014,7 +180105,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 924,
+      "tris": 932,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H16_F6",
@@ -180053,9 +180144,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "139607714920315",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -180105,7 +180196,7 @@
             12.0,
             0.0
           ],
-          "meshId": "139607714920315"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -180157,7 +180248,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1196,
+      "tris": 1176,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H24_B",
@@ -180228,7 +180319,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1036,
+      "tris": 1034,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H24_C",
@@ -180267,9 +180358,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "108482904658862",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -180300,7 +180391,7 @@
         -0.5
       ],
       "groundY": null,
-      "tris": 1102,
+      "tris": 1096,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H24_F12",
@@ -180319,7 +180410,7 @@
             12.0,
             0.5
           ],
-          "meshId": "108482904658862"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -180371,7 +180462,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 968,
+      "tris": 966,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H24_F6",
@@ -180410,9 +180501,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "103047167855270",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -180462,7 +180553,7 @@
             16.0,
             0.0
           ],
-          "meshId": "103047167855270"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -180514,7 +180605,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1334,
+      "tris": 1352,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H32_B",
@@ -180585,7 +180676,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1488,
+      "tris": 1474,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H32_C",
@@ -180656,7 +180747,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1486,
+      "tris": 1478,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H32_F12",
@@ -180727,7 +180818,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1318,
+      "tris": 1316,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H32_F6",
@@ -180766,9 +180857,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "123248305862526",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -180799,7 +180890,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1214,
+      "tris": 1218,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H48_A",
@@ -180818,7 +180909,7 @@
             24.0,
             0.0
           ],
-          "meshId": "123248305862526"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -180838,9 +180929,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "105307549156893",
-      "meshId": "111408852323284",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -180871,7 +180962,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1644,
+      "tris": 1626,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H48_B",
@@ -180890,7 +180981,7 @@
             24.0,
             0.0
           ],
-          "meshId": "111408852323284"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -180910,9 +181001,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "105307549156893",
-      "meshId": "121377037714577",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -180944,7 +181035,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1506,
+      "tris": 1530,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H48_C",
@@ -180963,7 +181054,7 @@
             24.0,
             0.0
           ],
-          "meshId": "121377037714577"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -181015,7 +181106,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1552,
+      "tris": 1528,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H48_F12",
@@ -181054,9 +181145,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "105307549156893",
-      "meshId": "126407052069222",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -181088,7 +181179,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1356,
+      "tris": 1354,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H48_F6",
@@ -181107,7 +181198,7 @@
             24.0,
             0.0
           ],
-          "meshId": "126407052069222"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -181127,9 +181218,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "108177101206666",
-      "meshId": "77820949677959",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -181163,7 +181254,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 652,
+      "tris": 636,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H8_A",
@@ -181182,7 +181273,7 @@
             4.0,
             0.0
           ],
-          "meshId": "77820949677959"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -181234,7 +181325,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 588,
+      "tris": 546,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H8_B",
@@ -181273,9 +181364,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "108177101206666",
-      "meshId": "118134068461283",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -181308,7 +181399,7 @@
         -1.0
       ],
       "groundY": null,
-      "tris": 578,
+      "tris": 564,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H8_C",
@@ -181327,7 +181418,7 @@
             4.0,
             1.0
           ],
-          "meshId": "118134068461283"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -181379,7 +181470,7 @@
         -1.5
       ],
       "groundY": null,
-      "tris": 570,
+      "tris": 558,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H8_F12",
@@ -181450,7 +181541,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 670,
+      "tris": 642,
       "parts": [
         {
           "name": "T_Rock_CornerOut_H8_F6",
@@ -182976,9 +183067,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "135001688044171",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -183011,7 +183102,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1220,
+      "tris": 1174,
       "parts": [
         {
           "name": "T_Rock_Headland_64_H32_A",
@@ -183030,7 +183121,7 @@
             26.0,
             0.0
           ],
-          "meshId": "135001688044171"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -183050,9 +183141,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "78342500175062",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -183086,7 +183177,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1282,
+      "tris": 1220,
       "parts": [
         {
           "name": "T_Rock_Headland_64_H32_B",
@@ -183105,7 +183196,7 @@
             26.0,
             0.0
           ],
-          "meshId": "78342500175062"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -183125,9 +183216,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "129241331627238",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -183162,7 +183253,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1076,
+      "tris": 1026,
       "parts": [
         {
           "name": "T_Rock_Headland_64_H32_C",
@@ -183181,7 +183272,7 @@
             28.0,
             0.0
           ],
-          "meshId": "129241331627238"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -183201,9 +183292,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "105696222471951",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -183234,7 +183325,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1236,
+      "tris": 1188,
       "parts": [
         {
           "name": "T_Rock_Headland_64_H32_D",
@@ -183253,7 +183344,7 @@
             26.0,
             0.0
           ],
-          "meshId": "105696222471951"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -183273,9 +183364,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "105307549156893",
-      "meshId": "98493223882502",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -183306,7 +183397,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1470,
+      "tris": 1364,
       "parts": [
         {
           "name": "T_Rock_Headland_64_H48_A",
@@ -183325,7 +183416,7 @@
             36.0,
             0.0
           ],
-          "meshId": "98493223882502"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -183345,9 +183436,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "105307549156893",
-      "meshId": "103449568016183",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -183379,7 +183470,7 @@
         -1.0
       ],
       "groundY": null,
-      "tris": 1424,
+      "tris": 1332,
       "parts": [
         {
           "name": "T_Rock_Headland_64_H48_B",
@@ -183398,7 +183489,7 @@
             36.0,
             1.0
           ],
-          "meshId": "103449568016183"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -183418,9 +183509,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "116462234612433",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -183452,7 +183543,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1318,
+      "tris": 1228,
       "parts": [
         {
           "name": "T_Rock_Headland_64_H48_C",
@@ -183471,7 +183562,7 @@
             36.0,
             0.0
           ],
-          "meshId": "116462234612433"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -183491,9 +183582,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "105307549156893",
-      "meshId": "100056467284170",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -183524,7 +183615,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1838,
+      "tris": 1776,
       "parts": [
         {
           "name": "T_Rock_Headland_96_H32_A",
@@ -183543,7 +183634,7 @@
             28.0,
             0.0
           ],
-          "meshId": "100056467284170"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -183596,7 +183687,7 @@
         -3.0
       ],
       "groundY": null,
-      "tris": 1728,
+      "tris": 1670,
       "parts": [
         {
           "name": "T_Rock_Headland_96_H32_B",
@@ -185198,7 +185289,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 5512,
+      "tris": 5458,
       "parts": [
         {
           "name": "T_Rock_Mass_L_A",
@@ -185270,7 +185361,7 @@
         -2.0
       ],
       "groundY": null,
-      "tris": 5670,
+      "tris": 5624,
       "parts": [
         {
           "name": "T_Rock_Mass_L_B",
@@ -185342,7 +185433,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 5642,
+      "tris": 5580,
       "parts": [
         {
           "name": "T_Rock_Mass_L_C",
@@ -185414,7 +185505,7 @@
         1.5
       ],
       "groundY": null,
-      "tris": 3512,
+      "tris": 3484,
       "parts": [
         {
           "name": "T_Rock_Mass_M_A",
@@ -185486,7 +185577,7 @@
         -2.0
       ],
       "groundY": null,
-      "tris": 3350,
+      "tris": 3306,
       "parts": [
         {
           "name": "T_Rock_Mass_M_B",
@@ -185558,7 +185649,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 3084,
+      "tris": 3046,
       "parts": [
         {
           "name": "T_Rock_Mass_M_C",
@@ -185630,7 +185721,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 8540,
+      "tris": 8422,
       "parts": [
         {
           "name": "T_Rock_Mass_XL_A",
@@ -185702,7 +185793,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 8478,
+      "tris": 8374,
       "parts": [
         {
           "name": "T_Rock_Mass_XL_B",
@@ -185774,7 +185865,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 8062,
+      "tris": 7926,
       "parts": [
         {
           "name": "T_Rock_Mass_XL_C",
@@ -187297,9 +187388,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "99883893455573",
-      "meshId": "75429094548581",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -187348,7 +187439,7 @@
             23.0,
             0.0
           ],
-          "meshId": "75429094548581"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -187439,9 +187530,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "99883893455573",
-      "meshId": "119498568682864",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -187490,7 +187581,7 @@
             23.5,
             0.0
           ],
-          "meshId": "119498568682864"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -187510,9 +187601,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "133830205466136",
-      "meshId": "91463081449897",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -187562,7 +187653,7 @@
             14.5,
             0.0
           ],
-          "meshId": "91463081449897"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -187582,9 +187673,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "133830205466136",
-      "meshId": "131709359618276",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -187634,7 +187725,7 @@
             12.5,
             0.0
           ],
-          "meshId": "131709359618276"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -187654,9 +187745,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "133830205466136",
-      "meshId": "116001560898873",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -187706,7 +187797,7 @@
             12.5,
             0.0
           ],
-          "meshId": "116001560898873"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -188442,7 +188533,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 952,
+      "tris": 942,
       "parts": [
         {
           "name": "T_Rock_UnderRimOut_H120_A",
@@ -188513,7 +188604,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 730,
+      "tris": 716,
       "parts": [
         {
           "name": "T_Rock_UnderRimOut_H120_B",
@@ -188584,7 +188675,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 928,
+      "tris": 874,
       "parts": [
         {
           "name": "T_Rock_UnderRimOut_H120_C",
@@ -188726,7 +188817,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 792,
+      "tris": 764,
       "parts": [
         {
           "name": "T_Rock_UnderRimOut_H120_F6",
@@ -188797,7 +188888,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 750,
+      "tris": 742,
       "parts": [
         {
           "name": "T_Rock_UnderRimOut_H48_A",
@@ -188868,7 +188959,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 530,
+      "tris": 540,
       "parts": [
         {
           "name": "T_Rock_UnderRimOut_H48_B",
@@ -188939,7 +189030,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 542,
+      "tris": 558,
       "parts": [
         {
           "name": "T_Rock_UnderRimOut_H48_C",
@@ -189010,7 +189101,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 466,
+      "tris": 454,
       "parts": [
         {
           "name": "T_Rock_UnderRimOut_H48_F12",
@@ -189081,7 +189172,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 854,
+      "tris": 826,
       "parts": [
         {
           "name": "T_Rock_UnderRimOut_H48_F6",
@@ -189152,7 +189243,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 654,
+      "tris": 644,
       "parts": [
         {
           "name": "T_Rock_UnderRimOut_H72_A",
@@ -189294,7 +189385,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1056,
+      "tris": 1008,
       "parts": [
         {
           "name": "T_Rock_UnderRimOut_H72_C",
@@ -189436,7 +189527,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 850,
+      "tris": 836,
       "parts": [
         {
           "name": "T_Rock_UnderRimOut_H72_F6",
@@ -189507,7 +189598,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 764,
+      "tris": 742,
       "parts": [
         {
           "name": "T_Rock_UnderRimOut_H96_A",
@@ -189578,7 +189669,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 754,
+      "tris": 744,
       "parts": [
         {
           "name": "T_Rock_UnderRimOut_H96_B",
@@ -189649,7 +189740,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 828,
+      "tris": 830,
       "parts": [
         {
           "name": "T_Rock_UnderRimOut_H96_C",
@@ -189720,7 +189811,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 722,
+      "tris": 700,
       "parts": [
         {
           "name": "T_Rock_UnderRimOut_H96_F12",
@@ -189791,7 +189882,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 902,
+      "tris": 810,
       "parts": [
         {
           "name": "T_Rock_UnderRimOut_H96_F6",
@@ -189862,7 +189953,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 896,
+      "tris": 862,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H120_A",
@@ -189933,7 +190024,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 626,
+      "tris": 586,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H120_B",
@@ -190004,7 +190095,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 876,
+      "tris": 858,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H120_C",
@@ -190075,7 +190166,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 514,
+      "tris": 502,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H120_F12",
@@ -190146,7 +190237,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 882,
+      "tris": 846,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H120_F6",
@@ -190217,7 +190308,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 506,
+      "tris": 482,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H48_A",
@@ -190288,7 +190379,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 444,
+      "tris": 422,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H48_B",
@@ -190359,7 +190450,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 604,
+      "tris": 540,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H48_C",
@@ -190430,7 +190521,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 296,
+      "tris": 274,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H48_F12",
@@ -190501,7 +190592,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 608,
+      "tris": 568,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H48_F6",
@@ -190572,7 +190663,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 698,
+      "tris": 640,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H72_A",
@@ -190643,7 +190734,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 598,
+      "tris": 532,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H72_B",
@@ -190714,7 +190805,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 680,
+      "tris": 652,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H72_C",
@@ -190785,7 +190876,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 384,
+      "tris": 376,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H72_F12",
@@ -190856,7 +190947,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 574,
+      "tris": 552,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H72_F6",
@@ -190927,7 +191018,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 628,
+      "tris": 590,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H96_A",
@@ -190998,7 +191089,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 538,
+      "tris": 510,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H96_B",
@@ -191069,7 +191160,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 894,
+      "tris": 854,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H96_C",
@@ -191140,7 +191231,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 536,
+      "tris": 512,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H96_F12",
@@ -191211,7 +191302,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 882,
+      "tris": 836,
       "parts": [
         {
           "name": "T_Rock_UnderRim_32_H96_F6",
@@ -191282,7 +191373,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1098,
+      "tris": 1058,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H120_A",
@@ -191353,7 +191444,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 848,
+      "tris": 814,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H120_B",
@@ -191424,7 +191515,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1094,
+      "tris": 1040,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H120_C",
@@ -191495,7 +191586,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1476,
+      "tris": 1382,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H120_D12",
@@ -191566,7 +191657,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 996,
+      "tris": 908,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H120_D6",
@@ -191637,7 +191728,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 844,
+      "tris": 828,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H120_F12",
@@ -191708,7 +191799,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 978,
+      "tris": 918,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H120_F6",
@@ -191779,7 +191870,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1498,
+      "tris": 1366,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H120_U0",
@@ -191850,7 +191941,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1236,
+      "tris": 1122,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H120_U6",
@@ -191921,7 +192012,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 730,
+      "tris": 708,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H48_A",
@@ -191992,7 +192083,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 598,
+      "tris": 580,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H48_B",
@@ -192063,7 +192154,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 694,
+      "tris": 658,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H48_C",
@@ -192134,7 +192225,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1122,
+      "tris": 1048,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H48_D12",
@@ -192205,7 +192296,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 740,
+      "tris": 662,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H48_D6",
@@ -192276,7 +192367,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 524,
+      "tris": 498,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H48_F12",
@@ -192347,7 +192438,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 642,
+      "tris": 602,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H48_F6",
@@ -192418,7 +192509,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 840,
+      "tris": 776,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H48_U0",
@@ -192489,7 +192580,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 716,
+      "tris": 626,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H48_U6",
@@ -192528,9 +192619,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "82344309809784",
-      "meshId": "108895366369864",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -192561,7 +192652,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 778,
+      "tris": 732,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H72_A",
@@ -192580,7 +192671,7 @@
             40.0,
             0.0
           ],
-          "meshId": "108895366369864"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -192632,7 +192723,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 744,
+      "tris": 698,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H72_B",
@@ -192671,9 +192762,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84741305981063",
-      "meshId": "133987030856873",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -192704,7 +192795,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 942,
+      "tris": 956,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H72_C",
@@ -192723,7 +192814,7 @@
             40.0,
             0.0
           ],
-          "meshId": "133987030856873"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -192775,7 +192866,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1106,
+      "tris": 1036,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H72_D12",
@@ -192846,7 +192937,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 752,
+      "tris": 680,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H72_D6",
@@ -192917,7 +193008,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 646,
+      "tris": 626,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H72_F12",
@@ -192988,7 +193079,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 906,
+      "tris": 842,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H72_F6",
@@ -193059,7 +193150,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1308,
+      "tris": 1224,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H72_U0",
@@ -193130,7 +193221,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 984,
+      "tris": 880,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H72_U6",
@@ -193201,7 +193292,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1012,
+      "tris": 962,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H96_A",
@@ -193240,9 +193331,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84271406063287",
-      "meshId": "127874568941214",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -193273,7 +193364,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 810,
+      "tris": 770,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H96_B",
@@ -193292,7 +193383,7 @@
             52.0,
             0.0
           ],
-          "meshId": "127874568941214"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -193312,9 +193403,9 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": "84271406063287",
-      "meshId": "130660598114105",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": null,
       "variants": [
         "meadow",
@@ -193345,7 +193436,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1050,
+      "tris": 1018,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H96_C",
@@ -193364,7 +193455,7 @@
             54.0,
             0.0
           ],
-          "meshId": "130660598114105"
+          "meshId": null
         }
       ],
       "collision": [],
@@ -193416,7 +193507,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1060,
+      "tris": 972,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H96_D12",
@@ -193487,7 +193578,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 856,
+      "tris": 778,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H96_D6",
@@ -193558,7 +193649,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 808,
+      "tris": 772,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H96_F12",
@@ -193629,7 +193720,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 858,
+      "tris": 808,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H96_F6",
@@ -193700,7 +193791,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1192,
+      "tris": 1092,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H96_U0",
@@ -193771,7 +193862,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1132,
+      "tris": 1044,
       "parts": [
         {
           "name": "T_Rock_UnderRim_64_H96_U6",

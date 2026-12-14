@@ -8,7 +8,8 @@
   python3 tools/voxel/compose/cli.py Meadow --views /tmp/rv       # per-stage review PNGs (top, entry, three-quarter)
   python3 tools/voxel/compose/cli.py Hub                          # the hub (islands/hub.py build())
 
-After writing, every run settles z-fighting island-wide (zfight.py fix_island: coplanar overlapping faces between
+After writing, a whole-island run skirts the tile sides holecheck.py sees through (compose/seal.py), then every run
+settles z-fighting island-wide (zfight.py fix_island: coplanar overlapping faces between
 pieces get a small `nudge`, duplicates are dropped), so the files on disk always pass validate_layout zfight.
 
 An island module lives in tools/voxel/compose/islands/<island>.py and exports PARAMS (IslandSpec params), one
@@ -106,6 +107,8 @@ def main():
     if a.island.lower() == "hub":
         from compose.islands import hub
         hub.build()
+        from compose import seal
+        seal.seal("Hub", fast=True)
         zfight.fix_island("Hub")
         if not a.no_validate:
             validate([os.path.join(os.path.dirname(HERE), "..", "..", "assets", "world", "layouts", "Hub", "hub.json")])
@@ -118,6 +121,11 @@ def main():
     paths = build_stages(mod, spec, ids) if ids else []
     if a.shell or not a.stages:
         build_shell(mod, spec, getattr(mod, "ISLAND_EXTRA", None))
+    # (pass 7, holes7) skirts on the tile sides holecheck sees through (compose/seal.py); a --stages run leaves the
+    # other stages' skirts as they are
+    if not a.stages:
+        from compose import seal
+        seal.seal(spec.island, fast=True)
     # z-fighting is settled across the whole island (bluffs meet stage rims, pieces cross into the next cell)
     zfight.fix_island(spec.island)
     if paths and not a.no_validate:

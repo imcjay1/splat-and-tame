@@ -92,6 +92,9 @@ def piece_stats(pieces: list[dict]) -> dict:
     return {"tris": tris, "meshParts": parts, "unique": len(uniq), "neon": neon, "transparent": trans}
 
 
+SLOT_BACK = 8.0   # a fall slot's rock back stands this far behind the wall's face plane (pass 7)
+
+
 class Stage:
     def __init__(self, spec: IslandSpec, sid: str, theme: dict | None = None, seed: str = ""):
         self.spec = spec
@@ -497,7 +500,10 @@ class Stage:
         from .exterior import ext_of
         ext = ext_of(self.theme)
         if ext and ext.get("walls", True):
-            return self._rock_wall(e, segs, ext)
+            out = self._rock_wall(e, segs, ext)
+            if waterfall_at is not None:
+                self._slot_back(e, waterfall_at, lv, own if own_lv is None else None, ext)
+            return out
         cl = self.theme["cliffs"]
         vs = self.theme["variants"]
         for n, (a, r, b) in enumerate(segs):
@@ -636,6 +642,33 @@ class Stage:
             else:
                 self.rects.append((-64, min(dz * 64, dz * 54), 64, max(dz * 64, dz * 54)))
         return segs
+
+    def _slot_back(self, e, at, lv, own, ext):
+        """(pass 7, holes7) A rock back for a fall slot: wall() leaves 16 studs of the wall out for the falls, and
+        behind them was nothing but the higher cell's open side (a massif quarter's closed side, a tile's): through
+        the water you saw into the island (holecheck: Meadow_01's north fall). A 16-wide stack of the wall's courses
+        stands SLOT_BACK studs back inside the higher cell, so the falls pour down a recessed chute. No rng: the
+        stage's first wall variant, so nothing else in the stage moves."""
+        from .exterior import wall_courses, JUT, BACK
+        if not hasattr(self, "_rock_ext"):
+            return
+        dx, dz = EDGES[e]
+        k = int(min(7, max(0, (at + 64) // 16)))
+        mine = self.floor if own is None else own
+        if own is None and getattr(self, "levels", None) is not None:
+            i, j = ((0 if dx < 0 else 7), k) if dx else (k, (0 if dz < 0 else 7))
+            mine = float(self.levels[i][j])
+        if lv[k] is None or lv[k] - mine <= 0.5:
+            return
+        r = lv[k] - mine
+        yaw = yaw_for((0, -1), (-dx, -dz))
+        inward = np.array([dx, dz], float)
+        v = self._rock_ext["variants"][0]
+        bp = np.array([dx * HALF, at]) if dx else np.array([at, dz * HALF])
+        p = bp + inward * (BACK - (BACK + JUT) / 2 + SLOT_BACK)
+        for hgt, ly in wall_courses(r, ext["heights"], self.theme["max_sink"]):
+            self.add(ext["cliff"].format(w=16, h=hgt, v=v), p[0], mine - self.floor + ly, p[1], yaw, cls="border",
+                     note="fall slot back (holes7)")
 
     def rim_risers(self, palette=None):
         """Exterior kit: rock risers on outer edges whose tiles stand above the floor (terraces, banks, mounds and

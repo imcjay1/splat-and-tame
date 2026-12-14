@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 1220,
+  "sharedTris": 1174,
   "tags": [
     "terrain",
     "cliff",
@@ -51,13 +51,12 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1220,
+  "tris": 1174,
   "budget": 4200,
   "overBudget": false,
   "voxelCount": 49795,
   "roles": [
     "cliff",
-    "cliff.dark",
     "cliff.light",
     "cliff.shade",
     "grass",
@@ -75,7 +74,7 @@
       "name": "T_Rock_Headland_64_H32_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1220,
+      "tris": 1174,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -94,8 +93,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "3fa37ee1f60f8c17",
-  "glbHash": "0f3cc24b449b1ea0",
+  "geometryHash": "69205d1185826697",
+  "glbHash": "ed09ad445804b33f",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -103,8 +102,8 @@
     "glb": "assets/kit/meshes/T_Rock_Headland_64_H32_A.glb"
   },
   "timings": {
-    "build": 0.007,
-    "mesh": 0.011,
+    "build": 0.008,
+    "mesh": 0.012,
     "bake": 0.0,
     "render": 0.0
   }

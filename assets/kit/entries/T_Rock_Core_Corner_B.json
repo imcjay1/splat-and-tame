@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 1702,
+  "sharedTris": 1590,
   "tags": [
     "terrain",
     "underside",
@@ -50,13 +50,12 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 1702,
+  "tris": 1590,
   "budget": 7500,
   "overBudget": false,
   "voxelCount": 839678,
   "roles": [
     "cliff.dark",
-    "cliff.dark.dark",
     "cliff.shade"
   ],
   "atlas": {
@@ -69,7 +68,7 @@
       "name": "T_Rock_Core_Corner_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1702,
+      "tris": 1590,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -88,8 +87,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "d88e96d50b677bb1",
-  "glbHash": "c8484a600b704911",
+  "geometryHash": "991066ead74e5f9b",
+  "glbHash": "c0a0feacb4fcc167",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -97,8 +96,8 @@
     "glb": "assets/kit/meshes/T_Rock_Core_Corner_B.glb"
   },
   "timings": {
-    "build": 0.174,
-    "mesh": 0.392,
+    "build": 0.413,
+    "mesh": 1.076,
     "bake": 0.0,
     "render": 0.0
   }

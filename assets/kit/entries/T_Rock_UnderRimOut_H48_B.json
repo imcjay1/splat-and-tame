@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 530,
+  "sharedTris": 540,
   "tags": [
     "terrain",
     "underside",
@@ -48,7 +48,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 530,
+  "tris": 540,
   "budget": 3550,
   "overBudget": false,
   "voxelCount": 57984,
@@ -67,7 +67,7 @@
       "name": "T_Rock_UnderRimOut_H48_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 530,
+      "tris": 540,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -86,8 +86,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "81d08d7f1a5e40a6",
-  "glbHash": "ef0a46f28594358c",
+  "geometryHash": "667270f90d575d90",
+  "glbHash": "f93033af06e8af19",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -95,8 +95,8 @@
     "glb": "assets/kit/meshes/T_Rock_UnderRimOut_H48_B.glb"
   },
   "timings": {
-    "build": 0.017,
-    "mesh": 0.019,
+    "build": 0.056,
+    "mesh": 0.06,
     "bake": 0.0,
     "render": 0.0
   }
