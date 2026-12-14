@@ -823,4 +823,50 @@ t.test("polish8 #9 and #11: Settings tiles and Daily's prize row", function()
 	end
 end)
 
+------------------------------------------------------------------------ QA round 4 (qa/ui7_report4.md)
+local TierStyle = require("../src/Client/UI/TierStyle")
+local ToastQueue = require("../src/Client/UI/ToastQueue")
+
+t.test("qa4: every toast tone reads at 4.5:1 on the ink plate, and contrast works both ways", function()
+	local plate = T.colours.plate
+	local label = (K.fill("plate") :: any).label
+	for tone in ToastQueue.TONES do
+		-- the text of every tone is the plate's label colour
+		t.ok(T.contrast(label, plate) >= 4.5, tone .. " text on the plate: " .. T.contrast(label, plate))
+	end
+	for tone, pair in ToastQueue.TONES do
+		-- and a tone colour used ON the plate (a key word, an accent) is lifted until it reads, never darkened
+		local c = TierStyle.ensureContrast(pair[1], plate, 4.5)
+		t.ok(TierStyle.contrast(plate, c) >= 4.5, tone .. " on the plate: " .. TierStyle.contrast(plate, c))
+		local deep = TierStyle.ensureContrast(pair[2], plate, 4.5)
+		t.ok(TierStyle.contrast(plate, deep) >= 4.5, tone .. " (deep) on the plate")
+	end
+	-- the old direction still holds: a light fill is darkened until white text reads on it
+	local fill = TierStyle.ensureContrast(0xFFE23A, 0xFFFFFF, 4.5)
+	t.ok(TierStyle.contrast(0xFFFFFF, fill) >= 4.5, "white on a darkened yellow")
+	t.eq(TierStyle.ensureContrast(0x1B1D42, 0xFFFFFF, 4.5), 0x1B1D42, "already fine: untouched")
+end)
+
+t.test("qa4: the toast pill hugs its text and never clips; held toasts wait out a card run", function()
+	local w, fits = ToastQueue.pillWidth(90, 50, false, 600)
+	t.eq(w, 220, "a short toast is the minimum pill")
+	t.ok(fits)
+	w, fits = ToastQueue.pillWidth(260, 50, false, 600)
+	t.eq(w, 326, "icon block + text + 16")
+	t.ok(w <= 600 and fits)
+	w = ToastQueue.pillWidth(260, 50, true, 600)
+	t.eq(w, 326 + ToastQueue.COUNT_W, "room for the count pill")
+	w, fits = ToastQueue.pillWidth(700, 50, false, 420)
+	t.eq(w, 420, "never wider than the room")
+	t.eq(fits, false, "the text shrinks then")
+	t.eq(ToastQueue.pillWidth(40, 44, false, 180), 180, "a narrow phone stack: the room wins over the minimum")
+	t.eq(Throttle.settled(10, 10.3), false, "the 0.35 s gap between two cards is not settled")
+	t.eq(Throttle.settled(10, 10.5), false)
+	t.eq(Throttle.settled(10, 11), true)
+	local toasts = fs.readFile("src/Client/UI/Toasts.luau")
+	t.ok(string.find(toasts, "NoticeThrottle.settled(lastModalAt, os.clock())", 1, true) ~= nil)
+	t.ok(string.find(toasts, "fitRow(views[item.id], item)", 1, true) ~= nil)
+	t.ok(string.find(toasts, 'flock = "flock"', 1, true) ~= nil, "the flock toast has the flock icon")
+end)
+
 return t.finish()
