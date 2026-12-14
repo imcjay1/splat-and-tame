@@ -141,6 +141,9 @@ export type Data = {
 	unlockSeen: { [string]: boolean }, -- Config.Unlocks id -> the unlock moment was shown
 	unlockBaseline: { stage: number, level: number, tames: number }, -- features open at or below this were open before pass 4: no unlock moment
 	pods: { shiny: number, goldChance: number }, -- pending special pods (streak day 7, weekly chest)
+
+	-- pass 9 (additive, filled by fillMissing on load; no version bump)
+	stamps: { [string]: boolean }, -- StageId -> Stage Stamp claimed (Logic/StageStamps; kept across rebirths like the Index)
 }
 
 -- Constants mirrored from Config (pure modules cannot require it); tests/design4_contract.spec.luau checks them.
@@ -232,6 +235,7 @@ function PlayerData.default(now: number): Data
 		unlockSeen = {},
 		unlockBaseline = { stage = 0, level = 0, tames = 0 },
 		pods = { shiny = 0, goldChance = 0 },
+		stamps = {},
 	}
 end
 
@@ -631,6 +635,7 @@ export type ClientState = {
 	unlockBaseline: { stage: number, level: number, tames: number },
 	pods: { shiny: number, goldChance: number },
 	lastOnlineAt: number, -- for the "while you were away" line
+	stamps: { [string]: boolean }, -- pass 9: StageId -> Stage Stamp claimed
 }
 
 export type PetBuffs = { Paint: number, Coins: number, Luck: number, Speed: number, Reach: number }
@@ -697,6 +702,7 @@ function PlayerData.toClientState(
 		unlockBaseline = table.clone(d.unlockBaseline),
 		pods = table.clone(d.pods),
 		lastOnlineAt = d.lastOnlineAt,
+		stamps = table.clone(d.stamps or {}),
 	}
 end
 

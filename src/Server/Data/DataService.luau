@@ -45,6 +45,7 @@ local Logic = {
 	Progress = require(LogicFolder:WaitForChild("Progress")),
 	Quests = require(LogicFolder:WaitForChild("Quests")),
 	Design4 = require(LogicFolder:WaitForChild("Design4")),
+	StageStamps = require(LogicFolder:WaitForChild("StageStamps")), -- pass 9, R5
 }
 
 local E = Engine.create({
@@ -759,6 +760,18 @@ DataService.petPaintInUpgradeValue = false
 function DataService.pityDue(player: Player): string?
 	local s = loadedSession(player)
 	return if s then E.pityDue(s) else nil
+end
+
+-- Stage Stamps (pass 9, R5): the stamp hint for a stage, for the gate approach card and anything server-side that
+-- wants to say "catch 2 species here for a stamp". { stageId, need, have, total, missing: { CreatureId }, stamped }
+-- or nil (no profile, unknown stage, or a stage with no stamp set). The client has the same answer in
+-- UI/StageStamps.nextHint (it reads the patched index and stamps).
+function DataService.stampHint(player: Player, stageId: string): { [string]: any }?
+	local s = loadedSession(player)
+	if not s or type(stageId) ~= "string" then
+		return nil
+	end
+	return E.stampHint(s, stageId)
 end
 
 -- { rate, capSeconds } of the player's offline earnings now (tree and streak included).

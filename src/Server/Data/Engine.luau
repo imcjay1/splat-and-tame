@@ -617,6 +617,74 @@ function Engine.create(deps: Deps)
 		end
 	end
 
+	------------------------------------------------------------------ Stage Stamps (pass 9, R5)
+	-- Optional like the pass 4 tables: an Engine built without Logic.StageStamps or Retention.stamps has no stamps.
+	local SS = L.StageStamps
+	local stampCfg = if Retention ~= nil then Retention.stamps else nil
+	local stampsOn = SS ~= nil and stampCfg ~= nil
+	local stampLk = if stampsOn
+		then { creatureById = Config.CreatureById, rarityById = Config.RarityById, maxRank = SS.maxRank(Config.RarityById, stampCfg.maxRarity) }
+		else nil
+
+	-- Claims every stamp the Index now completes. `backfill` (on load, for saves from before stamps or after a stage
+	-- set changed) grants the stamps and their skill points but no coins or XP, and says so in one Notify instead
+	-- of one card per stamp. Returns the stage ids claimed.
+	local function claimStamps(s: Dict, ctx: Dict, backfill: boolean): { string }
+		if not stampsOn then
+			return {}
+		end
+		local d = s.data
+		if type(d.stamps) ~= "table" then
+			d.stamps = {}
+		end
+		local fresh = SS.newlyComplete(Config.Stages, stampLk, d.index, d.stamps)
+		if #fresh == 0 then
+			return fresh
+		end
+		local before = SS.count(d.stamps, Config.StageById)
+		local every = stampCfg.pointEvery
+		local total = before
+		local points = 0
+		local base = L.Progress.indexRewardBase(Config.Stages, d.highestStage, Config.Economy)
+		for _, stageId in fresh do
+			d.stamps[stageId] = true
+			total += 1
+			local pts = SS.pointsBetween(total - 1, total, every)
+			points += pts
+			if not backfill then
+				local coins = math.floor(base * stampCfg.gateFraction)
+				if coins > 0 then
+					E.addCoins(s, ctx, coins, "IndexReward")
+				end
+				local gotXp = xp(s, ctx, stampCfg.xp * islandXp(stageIsland[stageId]), "Stamp")
+				notify(s, "StageStamp", { stageId = stageId, total = total, points = pts, coins = coins, xp = gotXp,
+					untilPoint = SS.untilNextPoint(total, every) })
+			end
+			if not backfill then
+				emit(s, "StageStampEarned", { stageId = stageId, total = total, points = pts, count = 1, source = "Tame" })
+			end
+		end
+		touch(s, "stamps")
+		if points > 0 then
+			d.bonusPoints = math.min(1000, (d.bonusPoints or 0) + points)
+			touch(s, "bonusPoints")
+		end
+		if backfill then
+			-- one event and one toast for the lot (a veteran's first load can claim dozens)
+			emit(s, "StageStampEarned", { stageId = fresh[#fresh], total = total, points = points, count = #fresh, source = "Backfill" })
+			notify(s, "StageStampBackfill", { count = #fresh, total = total, points = points })
+		end
+		return fresh
+	end
+
+	-- The stamp hint for a stage (Logic/StageStamps.hint): nil when the stage is unknown or has no stamp set.
+	function E.stampHint(s: Dict, stageId: string): Dict?
+		if not stampsOn then
+			return nil
+		end
+		return SS.hint(Config.StageById[stageId], stampLk, s.data.index, s.data.stamps)
+	end
+
 	function E.grantTame(s: Dict, ctx: Dict, input: Dict): Dict
 		local creature = Config.CreatureById[input.creatureId]
 		assert(creature, "grantTame: unknown creatureId " .. tostring(input.creatureId))
@@ -788,6 +856,10 @@ function Engine.create(deps: Deps)
 		}
 
 		indexRewards(s, ctx, owned.rarity, isNew)
+		if isNew then
+			-- only a species new to the Index can complete a stage's stamp set
+			claimStamps(s, ctx, false)
+		end
 
 		E.funnel(s, Engine.Funnel.FirstTame)
 		if d.stats.tames >= 3 then
@@ -1493,6 +1565,8 @@ function Engine.create(deps: Deps)
 		-- Slots are derived from the stages opened; this also repairs any save where they drifted (including the
 		-- saves from before UI pass 7 that opened a slot stage but never walked into it).
 		E.syncPetSlots(s, false)
+		-- Stage Stamps (pass 9): a save that already completes stage sets gets those stamps and their points now.
+		claimStamps(s, ctx, true)
 		if Q then
 			Q.onLoad(s, ctx)
 		end
@@ -1745,7 +1819,7 @@ function Engine.create(deps: Deps)
 			"settings", "petBuffs", "rebirthPerks", "indexMilestone", "quests",
 			-- pass 4
 			"copies", "level", "xp", "tree", "bonusPoints", "milestones", "rush", "weekly", "onboarding", "unlockSeen",
-			"unlockBaseline", "pods", "lastOnlineAt",
+			"unlockBaseline", "pods", "lastOnlineAt", "stamps",
 		} do
 			touch(s, path)
 		end

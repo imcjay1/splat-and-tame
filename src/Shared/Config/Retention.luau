@@ -56,6 +56,17 @@ local Retention = {
 		shinySet = { luck = 0.10 },
 		goldSet = { paintDamage = 0.25 },
 	},
+	-- Stage Stamps (pass 9, docs/retention9.md R5): catch every species of a stage's stamp set to earn its stamp.
+	-- The set is the stage's species that spawn there without luck: rarity weight above 0 on the stage and no rarer
+	-- than maxRarity (Schema refuses anything above Epic, so a stamp never waits on a Legendary). Each stamp pays
+	-- gateFraction x the current gate (the Index reward base) and xp player XP; every pointEvery stamps give one
+	-- skill point (PlayerData.bonusPoints). Stamps a save already qualifies for are claimed on load (points only).
+	stamps = {
+		maxRarity = "Epic",
+		gateFraction = 0.05,
+		xp = 60,
+		pointEvery = 5,
+	},
 	-- Timed quests, on top of the 3 daily ones.
 	-- Rush: offered every everyMinutes of play from Meadow_06; the player has seconds to finish it once accepted.
 	--   target = tames at the player's stage; reward = gateFraction x next gate + Progression.rushXp.

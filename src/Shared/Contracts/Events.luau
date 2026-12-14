@@ -58,6 +58,9 @@ Events.Names = {
 	RushFinished = "RushFinished", -- Retention. { player, def, success: boolean }
 	CopiesChanged = "CopiesChanged", -- Economy.  { player, creatureId, copies, delta }
 
+	-- pass 9, server bus
+	StageStampEarned = "StageStampEarned", -- Economy (R5). { player, stageId, total, points, count, source: "Tame" | "Backfill" }: one per stamp on a tame (count 1); one for all the stamps a load claimed (Backfill: count stamps, points summed, stageId = the last)
+
 	-- client bus
 	CollectToast = "CollectToast", -- UI (pass 4). { creatureId, rarity, finish, copies } a tame shown as the small toast
 	CelebrationQueued = "CelebrationQueued", -- UI (pass 4). { kind: "LevelUp" | "Unlock" | "Reveal" | "Milestone", id } one big moment at a time

@@ -134,6 +134,9 @@ Services.DataService = {
 	"claimQuest(player: Player, questId: string) -> ActionResult -- same rules as the ClaimQuest remote",
 	"getQuests(player: Player) -> QuestState? -- read only",
 	"markFirst(player: Player, key: string) -> boolean -- true the first time ever for this key (PlayerData.firsts); AnalyticsService uses it to log each retention-funnel step once",
+	-- pass 9 (additive)
+	"stampHint(player: Player, stageId: StageId) -> { stageId, need, have, total, missing: { CreatureId }, stamped }? -- Stage Stamps (Logic/StageStamps.hint); the client twin is UI/StageStamps.nextHint",
+	"pityDue(player: Player) -> 'Legendary'? -- the Legendary pity is due where the player stands; the client shows the meter from ClientState.pity.sinceLegendary and Logic/Rolls.pityThreshold",
 }
 
 -- ServerScriptService.Server.World.WorldService (owner: World systems)

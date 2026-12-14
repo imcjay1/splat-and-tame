@@ -87,6 +87,15 @@ Analytics.Custom = {
 	PenFull = { value = "minutesPlayed", fields = { "capacity" }, clientReported = false },
 	StageUnlocked = { value = "stageOrder", fields = { "stageId", "minutesPlayed" }, clientReported = false,
 		notes = "Every stage unlock. minutesPlayed = stats.playSeconds / 60, rounded to 0.1, compared with Stage.reachMinutes to re-tune pacing." },
+	-- pass 9: Stage Stamps (docs/retention9.md R5) and the Legendary pity meter (R3)
+	StampEarned = { value = "total", fields = { "stageId", "points" }, clientReported = false,
+		notes = "Pass 9. A Stage Stamp claimed on a tame. value = stamps owned after it; points = skill points it gave (0 or 1)." },
+	StampsBackfilled = { value = "count", fields = { "points", "total" }, clientReported = false,
+		notes = "Pass 9. Logged once on a load that claimed stamps the save already qualified for (older saves). value = stamps claimed, points = skill points given, total = stamps owned after." },
+	StampBookOpened = { value = "stamps", fields = { "source" }, clientReported = true,
+		notes = "Pass 9. The stamp book opened from the Index. value = stamps owned; source = header (the Stamps button) or card (the stage stamp card)." },
+	PityMeterSeen = { value = "left", fields = { "island" }, clientReported = true,
+		notes = "Pass 9. Once per session, the first time the Legendary pity meter shows (Index header). value = tames left to the Legendary." },
 	GateStuck = { value = "coinsShortFraction", fields = { "stageId" }, clientReported = false,
 		notes = "Logged when the GateStuck offer condition fires (Economy.offers.gateStuck), whether or not the offer is shown. value = 1 - coins / gate coins." },
 }

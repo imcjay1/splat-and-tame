@@ -412,6 +412,16 @@ local function subscribe()
 		end
 	end)
 
+	-- Pass 9: Stage Stamps (R5). A tame logs one StampEarned per stamp; a load that claims old stamps logs one
+	-- StampsBackfilled for the lot.
+	bus(N.StageStampEarned, function(p)
+		if p.source == "Backfill" then
+			AnalyticsService.custom(p.player, "StampsBackfilled", tonumber(p.count) or 0, { tostring(p.points), tostring(p.total) })
+		else
+			AnalyticsService.custom(p.player, "StampEarned", tonumber(p.total) or 0, { tostring(p.stageId), tostring(p.points) })
+		end
+	end)
+
 	bus(N.Rebirth, function(p)
 		AnalyticsService.first(p.player, "FirstRebirth")
 		rawProgression(p.player, Contract.Progression.Rebirth, p.rebirths, "Rebirth" .. tostring(p.rebirths))

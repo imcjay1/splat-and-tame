@@ -28,4 +28,14 @@ function ClientEvents.indexOpened(entries: number): string
 	return string.format("%d", math.floor(entries))
 end
 
+-- pass 9: the stamp book opened (value = stamps owned; source = header | card)
+function ClientEvents.stampBookOpened(stamps: number, source: string): string
+	return string.format("%d|%s", math.floor(stamps), clean(source))
+end
+
+-- pass 9: the Legendary meter first showed this session (value = tames left; island = where it counts)
+function ClientEvents.pityMeterSeen(left: number, island: string): string
+	return string.format("%d|%s", math.floor(left), clean(island))
+end
+
 return ClientEvents

@@ -727,7 +727,8 @@ t.test("fix3: the Index grid starts at the left edge and fills the row (m7)", fu
 	local index = fs.readFile("src/Client/UI/Panels/Index.luau")
 	t.ok(string.find(index, "HorizontalAlignment = Enum.HorizontalAlignment.Left", 1, true) ~= nil)
 	-- polish pass 8: the header leads on every tab (Rares too) and carries the next milestone, so rewards follow
-	t.ok(string.find(index, "setCard(content, api, g, 1)", 1, true) ~= nil, "the header leads on every tab")
+	-- pass 9: order 0, so the stage stamp strip (1) can sit between the header and the grid (2)
+	t.ok(string.find(index, "setCard(content, api, g, 0)", 1, true) ~= nil, "the header leads on every tab")
 	local sil = fs.readFile("src/Client/UI/Silhouette.luau")
 	t.ok(string.find(sil, "0.15", 1, true) == nil or string.find(sil, "p.transparency or 0.15", 1, true) == nil, "silhouettes are opaque")
 	t.ok(string.find(sil, "Color3.new(0, 0, 0)", 1, true) ~= nil, "and one flat colour")
