@@ -58,8 +58,9 @@ BASE = {
     "n_stalactites": 3,
     # (kit/under3) four shapes (cone, twin point, broken slab, leaning shard) in three sizes
     # (kit/under5) no C (broken slab): thin and dark, it read as loose plates in Storm's sky
-    "fragments": ["T_Rock_Fragment_S_A", "T_Rock_Fragment_M_B", "T_Rock_Fragment_M_D", "T_Rock_Fragment_S_D",
-                  "T_Rock_Fragment_M_A", "T_Rock_Fragment_L_D", "T_Rock_Fragment_S_B", "T_Rock_Fragment_L_B"],
+    # (pass 6) no D (leaning shard) either: from Meadow it read as a loose pillar under Storm
+    "fragments": ["T_Rock_Fragment_S_A", "T_Rock_Fragment_M_B", "T_Rock_Fragment_M_A", "T_Rock_Fragment_S_B",
+                  "T_Rock_Fragment_L_B", "T_Rock_Fragment_M_A", "T_Rock_Fragment_S_A", "T_Rock_Fragment_M_B"],
     "n_fragments": 8,
     # (kit/under3) the island's own belly (T_Rock_Belly_<Island>_*: family shape, its own seed) replaces the core dome,
     # the hanging masses, the pinnacles and the inner stalactites, when it is built; False keeps the old recipe

@@ -6,7 +6,7 @@ import _underside_body as U
 
 META = {
     "name": "T_Rock_Body_Crystal_R1C1", "category": "cliff", "tags": ["terrain", "underside", "exterior", "floating"], "island": "crystal",
-    "palettes": U.EX.island_palettes('crystal'), "voxel": 1.0, "size": (224, 392, 224), "budget": 10000,
+    "palettes": U.EX.island_palettes('crystal'), "voxel": 1.0, "size": (226, 389, 226), "budget": 10000,
     "texture": "shared", "collision": "none",
     "closed": ['+y', '-x', '+x', '-z', '+z'],
 }
