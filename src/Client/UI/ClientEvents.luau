@@ -55,4 +55,9 @@ function ClientEvents.equipBestUsed(changed: boolean, source: string): string
 	return string.format("%d|%s", if changed then 1 else 0, clean(source))
 end
 
+-- Pass 9: the gate approach card. value = coin progress in percent; state = ready | coins | blocked.
+function ClientEvents.gateCard(percent: number, stageId: string, state: string): string
+	return string.format("%d|%s|%s", math.clamp(math.floor(percent), 0, 100), clean(stageId), clean(state))
+end
+
 return ClientEvents

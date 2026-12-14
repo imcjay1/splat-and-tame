@@ -100,6 +100,12 @@ Analytics.Custom = {
 		notes = "Pass 9. The welcome-back boost was granted. value = whole days away." },
 	CodeRedeemed = { value = "gateFraction", fields = { "code", "kind" }, clientReported = false,
 		notes = "Pass 9. A code was redeemed. value = the Coins gateFraction (0 for other kinds); kind = Coins | LuckBoost | Egg." },
+	-- Pass 9 (prompts): the gate approach card. Shown once per gate per session; Tapped when the not-ready action is
+	-- pressed (a player trying to open a gate they cannot yet).
+	GateCardShown = { value = "coinPercent", fields = { "stageId", "state" }, clientReported = true,
+		notes = "Pass 9. The full gate approach card opened (once per gate per session). value = coins / gate coins in percent; state = ready | coins | blocked." },
+	GateCardTapped = { value = "coinPercent", fields = { "stageId", "state" }, clientReported = true,
+		notes = "Pass 9. The not-ready action on the gate card was pressed. Same fields as GateCardShown." },
 	-- Pass 9 (long-term goals and social)
 	AchievementDone = { value = "minutesPlayed", fields = { "achievementId", "tier" }, clientReported = false },
 	AchievementClaimed = { value = "coins", fields = { "achievementId", "tier" }, clientReported = false },
