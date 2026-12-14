@@ -273,7 +273,10 @@ function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean?, ut
 			railRows = math.ceil(mainN / railCols)
 			side = { x = m.left, y = m.top, w = railCols * rail + (railCols - 1) * z.railGap, h = railRows * rail + (railRows - 1) * z.railGap }
 			local gy = coins.y + coins.h + gap
-			goal = { x = (W - z.objW) / 2, y = gy, w = z.objW, h = math.max(28, math.min(z.objH, math.floor(box.y) - gy)) }
+			-- centred, unless a notch margin has pushed the rail into its way: then it starts right of the rail
+			local gx = math.max((W - z.objW) / 2, side.x + side.w + 8)
+			local gw = math.min(z.objW, W - m.right - gx)
+			goal = { x = gx, y = gy, w = gw, h = math.max(28, math.min(z.objH, math.floor(box.y) - gy)) }
 			quest = { x = goal.x, y = goal.y + goal.h, w = goal.w, h = 0 }
 			utilCols, utilRows = utilN, 1
 			-- the row must end right of the centre box: tighten the gap (never under 2) before it would cross it
@@ -290,7 +293,7 @@ function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean?, ut
 				local pt = math.min(util, z.stageH)
 				playersTile = { x = stage.x - 6 - pt, y = stage.y + (z.stageH - pt) / 2, w = pt, h = pt }
 			end
-			toasts = { x = (W - z.toastW) / 2, y = goal.y + goal.h + gap + 2, w = z.toastW, h = z.toastH }
+			toasts = { x = goal.x + (goal.w - math.min(z.toastW, goal.w)) / 2, y = goal.y + goal.h + gap + 2, w = math.min(z.toastW, goal.w), h = z.toastH }
 		else
 			-- tablet and PC: objective and quest tracker top-left, rail under them, utility bottom-right (above the
 			-- jump button on touch)
