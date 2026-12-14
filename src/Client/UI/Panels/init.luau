@@ -33,6 +33,10 @@ local Panels = {}
 local C = Theme.colours :: any
 local LOCK = "panel"
 local PAD = PanelModels.WINDOW_PAD
+local Theme7 = require(script.Parent.Theme7)
+local Kit7 = require(script.Parent.Kit7)
+local Assets = require(script.Parent.Assets)
+Kit7.use(Theme7)
 
 local modules: { [string]: any } = {
 	index = require(script.Index),
@@ -57,8 +61,6 @@ local backdrop: TextButton
 local window: CanvasGroup
 local face: any
 local headerLayer: CanvasGroup?
-local titleLabel: TextLabel
-local titleIcon: GuiObject?
 local closeHolder: GuiObject
 local tabsRow: Frame
 local content: ScrollingFrame
@@ -86,72 +88,55 @@ local overlay: Frame -- popovers (Index detail) live here, above the content and
 local api: any
 
 ------------------------------------------------------------------------ header
--- Header layer: rounded top band plus a square filler over its lower half (so only the top corners are round).
-local function buildHeaderLayer(top: number, bottom: number, h: number): CanvasGroup
-	local layer = Ui.make("CanvasGroup", { Name = "HeaderLayer", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, h), ZIndex = 2 }, face)
-	local band = Ui.frame({ Name = "Band", Size = UDim2.new(1, 0, 0, h), BackgroundColor3 = Ui.rgb(bottom) }, layer)
-	Ui.corner(band, Theme.radius.xl)
-	Ui.make("UIGradient", { Color = ColorSequence.new(Ui.rgb(top), Ui.rgb(bottom)), Rotation = 90 }, band)
-	band.BackgroundColor3 = Color3.new(1, 1, 1) -- gradients multiply the fill
-	local filler = Ui.frame({ Name = "Filler", Position = UDim2.new(0, 0, 0, math.floor(h / 2)), Size = UDim2.new(1, 0, 0, h - math.floor(h / 2)), BackgroundColor3 = Ui.rgb(bottom) }, layer)
-	Ui.make("UIGradient", { Color = ColorSequence.new(Ui.rgb(Theme.lerpHex(top, bottom, 0.5)), Ui.rgb(bottom)), Rotation = 90 }, filler)
-	filler.BackgroundColor3 = Color3.new(1, 1, 1)
-	-- paint-drip pattern tiled over the band (art only)
-	local pattern = Ui.slice("panel_header_pattern", { Name = "Pattern", Size = UDim2.new(1, 0, 0, h), ImageTransparency = 0.88, ScaleType = Enum.ScaleType.Tile, TileSize = UDim2.fromOffset(128, 32), ZIndex = 2 }, layer)
-	if pattern then
-		Ui.corner(pattern, Theme.radius.xl)
+-- UI pass 7 shell (Kit7.shell and Kit7.bands): the window is Theme7.coverage of the screen (phones 90 x 82 percent
+-- under the top bar row, tablet and PC centred), the header slab is the feature's colour with the 3D icon and the
+-- voxel teeth (Ui.header), and the close button sits INSIDE the header.
+local shell: Kit7.Shell = Kit7.shell("phone", 540, 440, 1, nil)
+local headerRight: Frame? = nil
+
+-- The variant key for a panel's header: the island's colours when the panel is about one island, else the feature's
+-- colour (Theme7.feature), else whatever accent the module still names.
+local function headerVariant(name: string?, mod: any, args: any): string
+	if mod.islandHeader and args and type(args.islandId) == "string" and Theme7.island[args.islandId] then
+		return "island:" .. args.islandId
 	end
-	-- soft highlight along the top, and an ink line under the band
-	local gl = Ui.frame({ Name = "Gloss", BackgroundColor3 = Ui.rgb(0xFFFFFF), Position = UDim2.fromOffset(6, 5), Size = UDim2.new(1, -12, 0, math.floor(h * 0.34)) }, layer)
-	Ui.corner(gl, Theme.radius.normal)
-	Ui.make("UIGradient", { Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.72), NumberSequenceKeypoint.new(1, 1) }) }, gl)
-	Ui.frame({ Name = "Line", Position = UDim2.new(0, 0, 1, -3), Size = UDim2.new(1, 0, 0, 3), BackgroundColor3 = Ui.rgb(C.ink), BackgroundTransparency = 0.35 }, layer)
-	return layer
+	if mod.feature and Theme7.feature[mod.feature] then
+		return "feature:" .. mod.feature
+	end
+	if name and Theme7.feature[name] then
+		return "feature:" .. name
+	end
+	return mod.accent or "blue"
 end
 
-local function accentColours(mod: any, args: any): (number, number)
-	if mod.islandHeader and args then
-		local island = if args.islandId then api.config.IslandById[args.islandId] else nil
-		local a, b = PanelModels.islandHeader(island)
-		if a and b then
-			return a, b
-		end
+-- The 3D icon for a panel: its own ui7 key (module.icon7), the art named after the panel, else the old glyph.
+local function headerIcon(name: string?, mod: any): string?
+	if type(mod.icon7) == "string" then
+		return mod.icon7
 	end
-	local g = Kit.grad(mod.accent or "button")
-	return g.top, g.bottom
+	if name and Assets.ui7[name] then
+		return name
+	end
+	return mod.icon
 end
 
-local function setHeader(top: number, bottom: number, animate: boolean)
-	local h = PanelModels.frame(winW, winH, layoutInfo.minTouch, false).header
+local function setHeader(mod: any, args: any, animate: boolean)
 	local old = headerLayer
-	local new = buildHeaderLayer(top, bottom, h)
-	headerLayer = new
+	local layer = Ui.make("CanvasGroup", { Name = "HeaderLayer", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, shell.header + 4), ZIndex = 2 }, face)
+	local hd = Ui.header(layer, openName or "", mod.title or "", headerIcon(openName, mod), {
+		height = shell.header, iconSize = shell.icon, closeSpace = shell.close + shell.closeInset, padding = shell.padding,
+		variant = headerVariant(openName, mod, args),
+	})
+	headerLayer = layer
+	headerRight = hd.right
+	api.headerRight = hd.right -- a panel may put one context plate here (points, coins, a streak chip)
 	if animate and old then
-		new.GroupTransparency = 1
-		Motion.tween(new, 0.18, "standard", { GroupTransparency = 0 }).finished:Once(function()
+		layer.GroupTransparency = 1
+		Motion.tween(layer, 0.18, "standard", { GroupTransparency = 0 }).finished:Once(function()
 			old:Destroy()
 		end)
 	elseif old then
 		old:Destroy()
-	end
-end
-
-local function setTitle(mod: any, dark: boolean)
-	titleLabel.Text = mod.title
-	titleLabel.TextColor3 = Ui.rgb(if dark then C.ink else C.white)
-	local stroke = titleLabel:FindFirstChildOfClass("UIStroke")
-	if stroke then
-		stroke.Enabled = not dark
-	end
-	if titleIcon then
-		titleIcon:Destroy()
-		titleIcon = nil
-	end
-	if mod.icon then
-		local ic = Ui.icon(mod.icon, 40, mod.iconTint or (if dark then C.ink else C.white), face)
-		ic.Position = UDim2.fromOffset(18, math.floor((PanelModels.frame(winW, winH, layoutInfo.minTouch, false).header - 40) / 2))
-		ic.ZIndex = 6
-		titleIcon = ic
 	end
 end
 
@@ -184,26 +169,31 @@ local function render()
 	end)
 end
 
+local railWanted = false -- the open panel asked for the phone tab rail (module.rail = true)
+local function bandsNow(hasTabs: boolean): Kit7.Bands
+	return Kit7.bands(shell, hasTabs, railWanted)
+end
+
 local function applyBands(hasTabs: boolean)
-	local b = PanelModels.frame(winW, winH, layoutInfo.minTouch, hasTabs)
-	titleLabel.Size = UDim2.fromOffset(math.max(40, b.titleW - 48), b.header)
-	titleLabel.Position = UDim2.fromOffset(66, 0)
+	local b = bandsNow(hasTabs)
 	closeHolder.Position = UDim2.fromOffset(b.closeX, b.closeY)
-	closeHolder.Size = UDim2.fromOffset(b.closeSize, b.closeSize)
+	closeHolder.Size = UDim2.fromOffset(shell.close, shell.close - Theme7.edge.button)
 	tabsRow.Visible = hasTabs
-	tabsRow.Position = UDim2.fromOffset(14, b.tabsTop)
-	tabsRow.Size = UDim2.fromOffset(winW - 28, b.tabs)
-	contentGroup.Position = UDim2.fromOffset(14, b.contentTop)
-	contentGroup.Size = UDim2.fromOffset(winW - 28, b.contentH)
+	tabsRow.Position = UDim2.fromOffset(b.tabsX, b.tabsY)
+	tabsRow.Size = UDim2.fromOffset(b.tabsW, b.tabsH)
+	contentGroup.Position = UDim2.fromOffset(b.contentX, b.contentY)
+	contentGroup.Size = UDim2.fromOffset(b.contentW, b.contentH)
 	fadeTop.Position = contentGroup.Position
-	fadeTop.Size = UDim2.fromOffset(winW - 28 - 6, 16)
-	fadeBottom.Position = UDim2.fromOffset(14, b.contentTop + b.contentH - 16)
-	fadeBottom.Size = UDim2.fromOffset(winW - 28 - 6, 16)
+	fadeTop.Size = UDim2.fromOffset(b.contentW - 6, 16)
+	fadeBottom.Position = UDim2.fromOffset(b.contentX, b.contentY + b.contentH - 16)
+	fadeBottom.Size = UDim2.fromOffset(b.contentW - 6, 16)
 	api.minTouch = layoutInfo.minTouch
 	api.contentH = b.contentH
-	api.contentW = winW - 28 - 8 -- the list's width: scroll area minus its right padding (the 5 px bar floats inside it)
+	api.contentW = b.contentW - 8 -- the list's width: scroll area minus its right padding (the 5 px bar floats inside it)
 	api.windowW, api.windowH = winW, winH
 	api.form, api.landscape = layoutInfo.form, layoutInfo.landscape
+	api.shell = shell
+	api.gap, api.padding = shell.gap, shell.padding
 	Kit.form = layoutInfo.form
 end
 
@@ -218,9 +208,14 @@ local function buildTabs(mod: any)
 	tabsFor = nil
 	selectTab, tabCount = nil, 0
 	local labels = if mod.tabs then mod.tabs(api) else nil
+	railWanted = false
 	if not labels or #labels == 0 then
 		return
 	end
+	-- a panel with many tabs asks for the icon rail on phones (module.rail = true); a `tabs` row may be a string
+	-- or { label, icon }
+	railWanted = mod.rail == true and shell.rail > 0
+	applyBands(true) -- the tab row needs its size before the tabs are built at their natural widths
 	tabsFor = openName
 	tabCount = #labels
 	selectTab = function(i: number)
@@ -248,8 +243,9 @@ local function buildTabs(mod: any)
 			render()
 		end)
 	end
-	tabsApi = Ui.tabs(tabsRow, labels, selectTab :: (number) -> ())
+	tabsApi = Ui.tabs(tabsRow, labels, selectTab :: (number) -> (), { accent = headerVariant(openName, mod, openArgs), rail = railWanted })
 	tabsApi.frame.Size = UDim2.fromScale(1, 1)
+	api.tabsRight = tabsApi.right -- the free end of the tab row, for context chips
 	tabsApi.select(tabIndex, false)
 end
 
@@ -288,9 +284,7 @@ function Panels.bandsBottom(): number?
 	if openName == nil or layoutInfo == nil then
 		return nil
 	end
-	local b = PanelModels.frame(winW, winH, layoutInfo.minTouch, tabsApi ~= nil)
-	local _, y = PanelModels.windowOrigin(layoutInfo.viewW, layoutInfo.viewH, layoutInfo.margin, winW, winH, b.closeSize)
-	return y + b.contentTop
+	return shell.y + bandsNow(tabsApi ~= nil).contentY
 end
 
 -- The open panel's window, for gamepad focus (PadNav). nil while closed.
@@ -364,6 +358,25 @@ function Panels.requestClose(source: string): boolean
 	return true
 end
 
+-- The window grows out of the HUD button that opened it: the offset (design px) from the window's resting centre
+-- towards that button, a fraction of the way. nil when the panel has no HUD button (a stand, a popup).
+local function openOrigin(name: string): Vector2?
+	if not hudHit or not layoutInfo then
+		return nil
+	end
+	local ok, rects = pcall(hudHit)
+	if not ok or type(rects) ~= "table" then
+		return nil
+	end
+	for _, r in rects do
+		if r.id == name then
+			local cx, cy = shell.x + shell.w / 2, shell.y + shell.h / 2
+			return Vector2.new((r.x + r.w / 2 - cx) * 0.3, (r.y + r.h / 2 - cy) * 0.3)
+		end
+	end
+	return nil
+end
+
 function Panels.open(name: string, args: any?)
 	local mod = modules[name]
 	if not mod then
@@ -391,26 +404,23 @@ function Panels.open(name: string, args: any?)
 	tabIndex = if args and type(args.tab) == "number" then args.tab else 1
 	pendingFirst = true
 	holdUntil = 0
-	local top, bottom = accentColours(mod, args)
-	local dark = (mod.accent == "gold")
 	buildTabs(mod)
 	applyBands(tabsApi ~= nil)
-	setTitle(mod, dark)
 	if switching then
 		-- already on screen: cross-fade header colour and content, no re-scale
-		setHeader(top, bottom, true)
+		setHeader(mod, args, true)
 		Audio.play("uiClick", 0.5)
 		content.CanvasPosition = Vector2.zero
 		render()
 	else
-		setHeader(top, bottom, false)
+		setHeader(mod, args, false)
 		rootFrame.Visible = true
 		BlasterLink.lock(LOCK)
 		Cursor.hold("panel") -- PC: the pointer is free and visible while a panel is open
 		Audio.play("uiOpen", 0.6)
 		content.CanvasPosition = Vector2.zero
 		Kit.clear(content)
-		Motion.open(window, { backdrop = backdrop, blur = true })
+		Motion.open(window, { backdrop = backdrop, blur = true, from = openOrigin(name) })
 		-- content staggers in once the window is on its way (0.10 s per the spec)
 		task.delay(0.08, function()
 			if openName == name then
@@ -450,21 +460,22 @@ function Panels.applyLayout(_hudInfo: Layout.Info?)
 	layoutInfo = info
 	rootScale.Scale = info.scale
 	rootFrame.Size = UDim2.fromScale(1 / info.scale, 1 / info.scale)
-	local sideW = math.max(info.minTouch, 56)
-	winW, winH = PanelModels.windowSize(info.form, info.landscape, info.viewW, info.viewH, info.margin, sideW)
+	shell = Kit7.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+	winW, winH = shell.w, shell.h
 	local hasTabs = tabsApi ~= nil
-	local b = PanelModels.frame(winW, winH, info.minTouch, hasTabs)
-	local x, y = PanelModels.windowOrigin(info.viewW, info.viewH, info.margin, winW, winH, b.closeSize)
 	window.Size = UDim2.fromOffset(winW + 2 * PAD, winH + 2 * PAD)
-	window.Position = UDim2.fromOffset(x + winW / 2, y + winH / 2)
+	window.Position = UDim2.fromOffset(shell.x + winW / 2, shell.y + winH / 2)
 	local holder = face.Parent :: Frame
 	holder.Size = UDim2.fromOffset(winW, winH)
 	applyBands(hasTabs)
 	if openName then
 		local mod = modules[openName]
-		local top, bottom = accentColours(mod, openArgs)
-		setHeader(top, bottom, false)
-		setTitle(mod, mod.accent == "gold")
+		buildTabs(mod) -- natural-width tabs depend on the row's width
+		if tabsApi then
+			tabsApi.select(tabIndex, false)
+		end
+		applyBands(tabsApi ~= nil)
+		setHeader(mod, openArgs, false)
 		render()
 	end
 end
@@ -501,7 +512,7 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	rootScale = Ui.make("UIScale", { Scale = 1 }, rootFrame)
 
 	backdrop = Ui.make("TextButton", {
-		Name = "PanelBackdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(C.scrim),
+		Name = "PanelBackdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(Theme7.colours.scrim),
 		BackgroundTransparency = 1, Text = "", AutoButtonColor = false, BorderSizePixel = 0, ZIndex = 1,
 	}, rootFrame)
 	-- the scale root is smaller than the screen when scale > 1; the backdrop must still cover everything
@@ -535,28 +546,25 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	}, rootFrame)
 	local holder
 	holder, face = Ui.surface({
-		Name = "Face", Size = UDim2.fromOffset(540, 440), Position = UDim2.fromOffset(PAD, PAD), fill = "surface",
-		radius = Theme.radius.xl, elevation = 3, stroke = (Theme.stroke :: any).heavy or 5, gloss = false,
+		Name = "Face", Size = UDim2.fromOffset(540, 440), Position = UDim2.fromOffset(PAD, PAD), fill = "paper",
+		radius = Theme7.component.panel.radius, elevation = 3, stroke = Theme7.component.panel.outline, gloss = false,
 	}, window)
 	-- a window tap must not fall through to the backdrop and close it (first child, so everything else draws above)
 	local sink = Ui.make("TextButton", { Name = "Sink", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 1 }, face)
 	sink.Active = true
 
-	titleLabel = Ui.text({ text = "", size = Kit.type("title"), Size = UDim2.fromOffset(300, 56), Position = UDim2.fromOffset(66, 0), align = Enum.TextXAlignment.Left, ZIndex = 6, strokeThickness = Theme.stroke.normal }, face)
-	Ui.fitLine(titleLabel, 14, 32, "display")
-
 	tabsRow = Ui.make("Frame", { Name = "TabsRow", BackgroundTransparency = 1, Visible = false, ZIndex = 4 }, face)
 	contentGroup = Ui.make("CanvasGroup", { Name = "ContentGroup", BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 3 }, face)
 	content = Ui.make("ScrollingFrame", {
 		Name = "Content", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, AutomaticCanvasSize = Enum.AutomaticSize.Y,
-		CanvasSize = UDim2.new(), ScrollBarThickness = 5, ScrollBarImageColor3 = Ui.rgb(C.faint),
+		CanvasSize = UDim2.new(), ScrollBarThickness = 5, ScrollBarImageColor3 = Ui.rgb(Theme7.colours.inkFaint),
 		ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = 3,
 	}, contentGroup)
 	Ui.make("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, content)
 	Ui.make("UIPadding", { PaddingBottom = UDim.new(0, 10), PaddingRight = UDim.new(0, 8), PaddingTop = UDim.new(0, 4) }, content)
 
 	-- edge fades hint at more content above or below
-	local mid = C.panel
+	local mid = Theme7.colours.paper
 	local function fade(name: string, reverse: boolean): Frame
 		local f = Ui.frame({ Name = name, BackgroundColor3 = Ui.rgb(mid), ZIndex = 5, Visible = false, Active = false }, face)
 		Ui.make("UIGradient", {
@@ -569,7 +577,7 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	content:GetPropertyChangedSignal("CanvasPosition"):Connect(updateFades)
 	content:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(updateFades)
 
-	-- close button hangs over the top-right corner (the window group is padded so it is not clipped)
+	-- the close button sits inside the header slab, at its right end (Kit7.bands); it never hangs off the corner
 	closeHolder = Ui.closeButton(face, function()
 		Panels.requestClose("x")
 	end).Parent :: GuiObject
