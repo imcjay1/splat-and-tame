@@ -10,6 +10,7 @@ local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
 local Format = require(script.Parent.Format)
 local Cursor = require(script.Parent.Cursor)
+local Kit7 = require(script.Parent.Kit7)
 local Motion = require(script.Parent.Motion)
 local Theme = require(script.Parent.Theme)
 local Theme7 = require(script.Parent.Theme7)
@@ -23,7 +24,7 @@ local Deps = require(script.Parent.Deps)
 local Toasts = {}
 
 -- ui7 3D icons per tone (Icons7.toast in the manifest): tick, cross, the blue info badge, the warning triangle.
-local ICON_GLYPH: { [string]: string } = { good = "check", bad = "close", info = "info", warn = "warning" }
+local ICON_GLYPH: { [string]: string } = { good = "check", bad = "close", info = "info", warn = "warning", flock = "flock" }
 
 local queue = ToastQueue.new(Theme7.flow.toastRows, Theme7.flow.toastSeconds)
 local gui: ScreenGui
@@ -150,9 +151,14 @@ local function build(item: ToastQueue.Item)
 	local fitC = label:FindFirstChildOfClass("UITextSizeConstraint") or Instance.new("UITextSizeConstraint")
 	fitC.MinTextSize = 11
 	fitC.Parent = label
-	if style.tint or item.tone ~= "info" then
-		-- the key colour on the dark plate: lifted until it reads (4.5:1 on the plate)
-		label.TextColor3 = Ui.rgb(TierStyle.ensureContrast(tone[1], Theme7.colours.plate, 4.5))
+	-- Polish 8 item 2 (brand A3, "never ink on ink"): the text colour comes from the plate fill and nothing else.
+	-- It used to be the tone or rarity colour pushed towards contrast, and "Not unlocked yet" came out dark on the
+	-- dark plate. One toast style: white on ink, no stroke; the tone lives in the icon.
+	local plateFill = Kit7.fill("plate")
+	label.TextColor3 = Ui.rgb(if plateFill then plateFill.label else Theme7.colours.white)
+	local labelStroke = label:FindFirstChildOfClass("UIStroke")
+	if labelStroke then
+		labelStroke.Enabled = false
 	end
 	local pillHolder, pill = Ui.surface({ Name = "CountPill", Size = UDim2.fromOffset(46, 28), Position = UDim2.new(1, -54, 0.5, -14), radius = Theme7.radius.chip, elevation = 1, fill = "gold", stroke = Theme7.outline.thin, ZIndex = 5 }, face)
 	pillHolder.Visible = item.count > 1

@@ -712,4 +712,115 @@ t.test("fix3: the Index grid starts at the left edge and fills the row (m7)", fu
 	t.ok(string.find(sil, "Color3.new(0, 0, 0)", 1, true) ~= nil, "and one flat colour")
 end)
 
+------------------------------------------------------------------------ polish pass 8 (docs/ui_polish8.md)
+local LockModel = require("../src/Client/UI/LockModel")
+local Curves = require("../src/Client/UI/MotionCurves")
+
+t.test("polish8 #1: unlocking restores the colour the button was built with", function()
+	-- the bug: Locks saved "" (the face had no Variant) and restored nothing, so the HUD rail stayed grey
+	t.eq(LockModel.restoreVariant({ "", nil, nil, "grey", "feature:quests" }), "feature:quests", "nothing saved: the built colour comes back")
+	t.eq(LockModel.restoreVariant({ "feature:pets", nil, nil, "grey", "feature:pets" }), "feature:pets")
+	t.eq(LockModel.restoreVariant({ "grey", "feature:map" }), "feature:map", "a saved grey is never restored; Ui.lockTile's record is used")
+	t.eq(LockModel.restoreVariant({ "", "grey", "disabled", "locked" }), nil, "no real colour known: leave it")
+	for _, v in { "grey", "disabled", "locked", "neutral" } do
+		t.ok(LockModel.isLockedLook(v), v .. " is a locked look")
+	end
+	t.ok(not LockModel.isLockedLook("feature:skills") and not LockModel.isLockedLook("green"))
+	local kit = fs.readFile("src/Client/UI/UiKit.luau")
+	local a = string.find(kit, "local function buildSurface", 1, true) :: number
+	local b = string.find(kit, "\nend\n", a, true) :: number
+	local body = string.sub(kit, a, b)
+	t.ok(string.find(body, 'face:SetAttribute("Variant", built)', 1, true) ~= nil, "buildSurface records the Variant it built")
+	t.ok(string.find(body, 'face:SetAttribute("BuiltVariant", built)', 1, true) ~= nil, "and a copy nothing overwrites")
+	local locks = fs.readFile("src/Client/UI/Locks.luau")
+	t.ok(string.find(locks, "LockModel.restoreVariant({", 1, true) ~= nil, "Locks restores through the model")
+	t.ok(string.find(locks, 'b.button:GetAttribute("BuiltVariant")', 1, true) ~= nil, "with the built colour as the last resort")
+end)
+
+t.test("polish8 #2: toast text is the plate's label colour; the flock is a toast", function()
+	local plate = K.fill("plate") :: any
+	t.eq(plate.label, T.colours.white, "white on the ink plate")
+	t.ok(T.contrast(plate.label, T.colours.plate) >= 7, "and it passes 7:1")
+	local toasts = fs.readFile("src/Client/UI/Toasts.luau")
+	t.ok(string.find(toasts, 'Kit7.fill("plate")', 1, true) ~= nil)
+	t.ok(string.find(toasts, "ensureContrast", 1, true) == nil, "no tone-coloured text any more")
+	t.ok(string.find(fs.readFile("src/Client/UI/Banners.luau"), "flockToast(text, seconds)", 1, true) ~= nil, "the flock banner goes to the toast stack")
+	t.ok(string.find(fs.readFile("src/Client/UI/UI.client.luau"), "Banners.setFlockToast(", 1, true) ~= nil)
+	t.eq(K.strokeAllowed(true, "green"), false, "ink text never has a stroke")
+	t.eq(K.strokeAllowed(false, "paper"), false)
+	t.eq(K.strokeAllowed(false, "card"), false)
+	t.eq(K.strokeAllowed(false, "plate"), false, "text on the ink plate has no stroke")
+	t.eq(K.strokeAllowed(false, "green"), true, "white on a colour face does")
+end)
+
+t.test("polish8 #6 and #15: button anatomy, press depth and the progress state (A4)", function()
+	for _, c in { { "large", "phone", 56, 7, 5 }, { "large", "desktop", 64, 7, 5 }, { "medium", "tablet", 52, 6, 4 }, { "small", "phone", 40, 4, 2 } } do
+		local b = K.buttonSpec(c[1], c[2])
+		t.eq(b.height, c[3], c[1] .. " " .. c[2] .. " height")
+		t.eq(b.edge, c[4])
+		t.eq(b.sink, c[5], c[1] .. ": the face drops by the edge less 2")
+		t.ok(b.edge - b.sink == 2, "2 px of edge always shows")
+	end
+	t.eq(Curves.press.downScale, 0.96)
+	t.eq(Curves.press.hoverLift, 2)
+	t.eq(Curves.press.idleShine, 3.5)
+	local s = K.progressState(0, 10, 200, 44)
+	t.eq(s.fillW, 0, "0 percent: an empty face, not a stub")
+	t.eq(s.complete, false)
+	s = K.progressState(1, 100, 200, 44)
+	t.eq(s.fillW, 44, "never thinner than the face is tall")
+	s = K.progressState(7, 10, 200, 44)
+	t.eq(s.fillW, 140)
+	t.near(s.ratio, 0.7, 0.0001)
+	s = K.progressState(12, 10, 200, 44)
+	t.eq(s.complete, true)
+	t.eq(s.fillW, 200)
+	t.ok(T.type("value", "desktop") == 24 and T.type("value", "phone") == 20, "the value token (A2)")
+	local kit = fs.readFile("src/Client/UI/UiKit.luau")
+	t.ok(string.find(kit, "function Ui.stateButton(", 1, true) ~= nil)
+	local goals = fs.readFile("src/Client/Retention/GoalsPanel.luau")
+	t.ok(string.find(goals, 'state = "progress"', 1, true) ~= nil, "Goals uses the progress state")
+	t.ok(string.find(goals, '"locked"', 1, true) == nil, "and has no locked Claim button")
+	local daily = fs.readFile("src/Client/UI/Panels/Daily.luau")
+	t.ok(string.find(daily, 'state = "waiting"', 1, true) ~= nil, "Daily's timer is the waiting state")
+	t.ok(string.find(daily, '"disabled"', 1, true) == nil, "no grey slab on Daily")
+end)
+
+t.test("polish8: goals sort claimable first, then nearest to done", function()
+	local rows = K.sortGoals({
+		{ id = "a", have = 0, need = 1 }, { id = "b", have = 7, need = 10 }, { id = "c", have = 5, need = 5, ready = true },
+		{ id = "d", have = 3, need = 3, claimed = true }, { id = "e", have = 7, need = 10 },
+	})
+	local order = {}
+	for i, r in rows do
+		order[i] = r.id
+	end
+	t.eq(table.concat(order, ""), "cbead")
+end)
+
+t.test("polish8 #9 and #11: Settings tiles and Daily's prize row", function()
+	local rects, h = K.settingsGrid(700, 5, "desktop")
+	t.eq(#rects, 5)
+	t.eq(rects[1].h, 96)
+	t.ok(rects[2].x >= rects[1].x + rects[1].w + 8 and rects[2].y == rects[1].y, "two across, at least 8 apart")
+	t.eq(rects[3].y, 96 + 12)
+	t.eq(h, 3 * 96 + 2 * 12)
+	t.ok(rects[2].x + rects[2].w <= 700)
+	local phone = K.settingsGrid(380, 5, "phone")
+	t.ok(phone[2].x == 0 and phone[2].y > phone[1].y, "phones: one column")
+	local settings = fs.readFile("src/Client/UI/Panels/Settings.luau")
+	t.ok(string.find(settings, "settingsOff", 1, true) == nil and string.find(settings, '"grey"', 1, true) == nil, "no Off button, no grey face")
+	t.ok(string.find(settings, "Ui.toggle(", 1, true) ~= nil)
+	for _, w in { 420, 560, 760, 1000 } do
+		local tiles, th = K.dailyPrizeRow(w, 200, 8)
+		t.eq(#tiles, 7)
+		t.near(tiles[7].w / tiles[1].w, 1.4, 0.12, "day 7 is about 1.4 times as wide at " .. w)
+		t.ok(tiles[7].x + tiles[7].w <= w, "inside the row")
+		for i = 2, 7 do
+			t.eq(tiles[i].x - (tiles[i - 1].x + tiles[i - 1].w), 8, "8 px apart")
+		end
+		t.ok(th >= 72)
+	end
+end)
+
 return t.finish()

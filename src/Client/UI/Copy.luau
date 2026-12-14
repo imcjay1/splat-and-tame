@@ -326,6 +326,7 @@ Copy.panels = {
 	dailyClaimDay = "Claim day {day}",
 	dailyNext = "Next gift in {time}",
 	dailyStreakStart = "Claim every day to build a streak",
+	dailyToday = "Today",
 	dailyLuckShort = "{minutes}m", -- tile text: short so it fits one line on the 60 px tiles
 	eggsSoldOut = "Sold out",
 	offlineAway = "You were away for {away}",
