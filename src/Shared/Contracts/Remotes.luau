@@ -112,7 +112,16 @@ local Remotes: { [string]: RemoteSpec } = {
 		limit = { perSecond = 2, burst = 3 },
 		owner = "Economy",
 		returns = "TameResult",
-		notes = "Codes: OutOfStock, NotEnoughCoins, PenFull, Invalid. The reveal plays the paint-splat tame cinematic, not an egg hatch.",
+		notes = "Codes: OutOfStock, NotEnoughCoins, PenFull, Invalid. Pass 9: the client plays the egg hatch (UI Hatch) for the result.",
+	},
+	BuyEggs = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "slot", type = "integer" }, { name = "count", type = "integer" } },
+		limit = { perSecond = 1, burst = 3 },
+		owner = "Economy",
+		returns = "{ tames: { TameResult }, stopped: ResultCode? }",
+		notes = "Pass 9 multi-open: up to count (1..Config.Eggs.Hatch.maxPerBuy) pods of the kind in slot, from that slot and then any other slot that rolled the same pod. Stops at the first refusal (stopped = its code); refused (OutOfStock, NotEnoughCoins, PenFull, TooFar, Invalid) only when nothing was bought. Rolls are the server's; the client plays the egg hatch afterwards.",
 	},
 	ReleaseCreature = {
 		kind = "Function",
@@ -398,7 +407,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		dir = "S2C",
 		args = { { name = "slots", type = "table" }, { name = "restockAt", type = "number" } },
 		owner = "Economy",
-		notes = "slots: {{eggId: string, stock: integer, price: number, poolIsland: IslandId?, incomeEach: number?}}. poolIsland (the island whose creatures the pod rolls; differs from the egg's own island on the rare slot) and incomeEach (expected coins per second of one creature from this pod with the player's current multipliers, Logic/EggValue) are additive and optional for old clients. Per player (stock is personal). restockAt is os.time() epoch seconds (the restock clock is global), not GetServerTimeNow.",
+		notes = "slots: {{eggId: string, stock: integer, price: number, poolIsland: IslandId?, incomeEach: number?, odds: {{r: RarityId, p: number, s: {CreatureId}}}?}}. odds (pass 9) is the pod's drop table: chance p of each rarity r on one open at the player's steady luck and the species s it can be (Logic/PodOdds). poolIsland (the island whose creatures the pod rolls; differs from the egg's own island on the rare slot) and incomeEach (expected coins per second of one creature from this pod with the player's current multipliers, Logic/EggValue) are additive and optional for old clients. Per player (stock is personal). restockAt is os.time() epoch seconds (the restock clock is global), not GetServerTimeNow.",
 	},
 	ComboState = {
 		kind = "Event",

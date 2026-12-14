@@ -1,6 +1,7 @@
 --!strict
 -- Buying a pod from the pod shop, shared by the Eggs panel and the shop's Eggs tab. Roblox runtime.
--- The server checks price, stock and the pen (BuyEgg) and answers with a TameResult that plays the normal reveal.
+-- The server checks price, stock and the pen (BuyEgg, BuyEggs) and answers with TameResults; the egg hatch (Hatch,
+-- through api.playTame) plays them. Pass 9: Open 3 and Open all (BuyEggs), Auto open, and the drop table (DropTable).
 -- A pod far worse than the best one, or one that takes most of the player's coins, asks for a second tap first
 -- (PanelModels.podRows puts the reasons in row.confirm); that card is drawn in the panel overlay, Paintbox style.
 local GuiService = game:GetService("GuiService")
@@ -13,6 +14,7 @@ local PadNavModel = require(script.Parent.PadNavModel)
 local PanelModels = require(script.Parent.PanelModels)
 local ShopModel = require(script.Parent.ShopModel)
 local Deps = require(script.Parent.Deps)
+local DropTable = require(script.Parent.DropTable)
 local Theme7 = require(script.Parent.Theme7)
 
 local PodBuy = {}
@@ -55,14 +57,48 @@ function PodBuy.rows(api: any): { PanelModels.PodRow }
 	return rows
 end
 
-local function buyNow(api: any, slot: number)
+local function artOf(row: any): string
+	return ShopModel.eggArt(row.eggId, Blocks7.Icons7)
+end
+
+local function buyNow(api: any, slot: number, row: any?)
 	local res = api.net.invoke("BuyEgg", slot)
 	if res.ok then
 		api.close()
-		api.playTame(res.data)
+		api.playTame(res.data, { mode = "one", eggId = if row then row.eggId else nil, art = if row then artOf(row) else nil })
 	else
 		api.toasts.showCode(res.code)
 	end
+end
+
+-- Several of one pod in one call (pass 9): Open 3, or Open all, which shows only Epic and better one by one.
+function PodBuy.buyMany(api: any, row: PanelModels.PodRow, count: number, mode: string)
+	if count <= 1 and mode ~= "all" then
+		buyNow(api, row.slot, row)
+		return
+	end
+	local res = api.net.invoke("BuyEggs", row.slot, math.max(1, count))
+	if res.ok and type(res.data) == "table" and type(res.data.tames) == "table" then
+		api.close()
+		api.playTame(res.data.tames, { mode = mode, eggId = row.eggId, art = artOf(row) })
+	else
+		api.toasts.showCode(res.code or "Busy")
+	end
+end
+
+-- Auto open (pass 9): the hatch keeps buying this pod while the player can pay (Hatch.startAuto).
+function PodBuy.autoOpen(api: any, row: PanelModels.PodRow)
+	api.close()
+	api.autoHatch(row.eggId, artOf(row))
+end
+
+-- The pod's drop table, with Open 1 / 3 / all and the Auto open switch.
+function PodBuy.odds(api: any, row: PanelModels.PodRow)
+	DropTable.open(api, row, function(count: number, mode: string)
+		PodBuy.buyMany(api, row, count, mode)
+	end, function()
+		PodBuy.autoOpen(api, row)
+	end)
 end
 
 -- Second tap: a white card over the panel with the reasons, "Buy anyway" (primary) and "Not now" (quiet).
@@ -103,7 +139,7 @@ local function askFirst(api: any, row: PanelModels.PodRow)
 	Blocks7.button(face, { variant = "primary", text = panels.eggsConfirmBuy, form = form, Size = UDim2.fromOffset(bw, btnH),
 		Position = UDim2.new(1, -12, 1, -12), AnchorPoint = Vector2.new(1, 1), ZIndex = 6, audio = api.audio, onClick = function()
 			close()
-			buyNow(api, row.slot)
+			buyNow(api, row.slot, row)
 		end })
 	local _, no = Blocks7.button(face, { variant = "quiet", text = panels.unlockLater, form = form, Size = UDim2.fromOffset(bw, btnH),
 		Position = UDim2.new(0, 12, 1, -12), AnchorPoint = Vector2.new(0, 1), ZIndex = 6, audio = api.audio, onClick = close })
@@ -120,7 +156,7 @@ function PodBuy.buy(api: any, row: PanelModels.PodRow)
 	if #row.confirm > 0 then
 		askFirst(api, row)
 	else
-		buyNow(api, row.slot)
+		buyNow(api, row.slot, row)
 	end
 end
 

@@ -107,6 +107,17 @@ Analytics.Custom = {
 		notes = "Logged for each helper who got an assist tame. sharePercent = their share of the paint at the tame, 0..100." },
 	AssistDenied = { value = "sharePercent", fields = { "reason", "rarity" }, clientReported = false,
 		notes = "A player had at least Combat.assist.share of the paint but did not qualify. reason: Hits | Paint | Idle | Away | Cap. For tuning the anti-AFK rules." },
+	-- Pass 9 egg hatch (client-reported through ClientEvent)
+	HatchShown = { value = "seconds", fields = { "rarity", "mode", "count" }, clientReported = true,
+		notes = "One per hatch presentation. rarity = the best result; mode = one, three, all, auto, nest; count = pods opened; seconds = time on screen." },
+	HatchSkipped = { value = "secondsWatched", fields = { "rarity", "mode" }, clientReported = true,
+		notes = "The player tapped through a hatch before it ended." },
+	AutoOpenStopped = { value = "hatches", fields = { "reason" }, clientReported = true,
+		notes = "Auto open ended. reason = Rare (Legendary or better), NewSpecies, Coins, Stock, PenFull, Player, Error; hatches = pods opened in the run." },
+	PodOddsOpened = { value = "bestRank", fields = { "eggId" }, clientReported = true,
+		notes = "The pod's drop table was opened from the shelf. bestRank = rank of the best rarity it can give." },
+	EquipBestUsed = { value = "changed", fields = { "source" }, clientReported = true,
+		notes = "Equip best on the Pets team strip. changed = 1 when the team changed, else 0." },
 }
 
 -- Progression: island reached (index = island order), stage reached (index = Stage.order, logged on
