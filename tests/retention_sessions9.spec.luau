@@ -239,7 +239,6 @@ t.test("the client side has words, icons and a colour for everything", function(
 	for _, k in { "chest", "clock", "arrow_right", "flock" } do
 		t.ok(Icons7.ids[k] ~= nil, "icon " .. k)
 	end
-	t.ok(Theme7.feature.gifts ~= nil, "the Gifts header colour")
 	-- plain words: no "bot", no emoji-range bytes
 	local function walk(v: any)
 		if type(v) == "string" then
@@ -254,39 +253,14 @@ t.test("the client side has words, icons and a colour for everything", function(
 	walk(SC)
 end)
 
-t.test("the Gift tile fits every HUD: five utility tiles plus Players, 44 pt, clear of the centre and the toasts", function()
-	local L = require("../src/Client/UI/Layout") :: any
-	local sizes = {
-		{ 844, 390, true }, { 932, 430, true }, { 667, 375, true }, { 750, 330, true }, { 838, 372, true },
-		{ 1180, 820, true }, { 1024, 768, true }, { 1366, 1024, true }, { 2048, 1536, true },
-		{ 1920, 1080, false }, { 1366, 768, false },
-	}
-	for _, v in sizes do
-		local name = v[1] .. "x" .. v[2]
-		local info = L.compute(v[1], v[2], v[3], nil)
-		local hud = L.hud(info, 6, { quest = true, utility = 5, players = v[3] })
-		t.ok(hud.utilSize * info.scale >= 44 - 1e-9, name .. ": tile under 44 pt")
-		local cells = hud.utilCols * hud.utilRows
-		local need = 5 + (if v[3] and hud.players.w > 0 and L.overlaps(hud.players, hud.utility) then 1 else 0)
-		t.ok(cells >= need, name .. ": the utility block holds every tile")
-		if not hud.compact then
-			-- the fan on compact phones is tap-only and opens under the stage pill (ui_phone_hud); elsewhere the
-			-- block stands, so it keeps clear of the centre box and the toast lane
-			t.ok(not L.overlaps(hud.utility, hud.centre), name .. ": utility in the centre box")
-			t.ok(not L.overlaps(hud.utility, hud.toasts), name .. ": utility on the toasts")
-			if hud.players.w > 0 then
-				t.ok(not L.overlaps(hud.players, hud.centre), name .. ": Players in the centre box")
-				t.ok(not L.overlaps(hud.players, hud.stage) and not L.overlaps(hud.players, hud.coins), name .. ": Players on a plate")
-			end
-		end
+t.test("one Gift entry: the gift tabs live in the Daily Gift panel, no new HUD tile", function()
+	local fs = require("@lune/fs")
+	local daily = fs.readFile("src/Client/UI/Panels/Daily.luau")
+	t.ok(string.find(daily, "GiftsPanel", 1, true) ~= nil, "Panels/Daily loads the gift tabs")
+	t.ok(string.find(daily, '"spin"', 1, true) ~= nil, "Panels/Daily watches the spin")
+	for _, f in { "src/Client/Retention/Sessions.luau", "src/Client/Retention/GiftsPanel.luau" } do
+		t.ok(string.find(fs.readFile(f), "HudSlots.register", 1, true) == nil, f .. " adds a HUD tile")
 	end
-	-- gridRight: a short last row sits at the right
-	local c, r = L.gridCellRight(6, 6, 5)
-	t.eq(c, 4)
-	t.eq(r, 1)
-	c, r = L.gridCellRight(2, 6, 5)
-	t.eq(c, 1)
-	t.eq(r, 0)
 end)
 
 return t.finish()

@@ -147,11 +147,9 @@ RetentionCopy.streak = {
 -- Pass 9: playtime gifts, the daily spin and server events (one Gift entry, design review docs/retention9.md 3.2
 -- and 3.3). Plain words for a young player; the odds are shown as they are.
 RetentionCopy.sessions = {
-	slot = "Gifts",
-	title = "Gifts",
-	tabs = { "Spin", "Playtime" },
+	tabs = { "Spin", "Playtime" }, -- after the Daily tab, in the Gifts panel (Panels/Daily)
 	-- the first-time intro (one toast, never a card): with the first playtime gift
-	intro = "Free gifts while you play, and a free spin every day. Tap Gifts to spin.",
+	intro = "Gifts arrive while you play. Open Gifts for a free spin every day.",
 	-- the spin tab
 	spin = "Spin",
 	spinning = "Spinning",
@@ -195,7 +193,7 @@ RetentionCopy.sessions = {
 	},
 	-- come back next time (the welcome back toast and the bottom of the Gifts panel)
 	comeBack = {
-		spinReady = "Your free spin is ready. Tap Gifts to spin.",
+		spinReady = "Your free spin is ready. Open Gifts to spin.",
 		spinLater = "Next time: a free spin in {time}, and your playtime gifts start again.",
 		event = "Next event: {name} in {time}",
 	},

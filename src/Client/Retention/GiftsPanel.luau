@@ -1,9 +1,9 @@
 --!strict
--- The Gifts panel (pass 9, design review docs/retention9.md 3.2): the one Gift entry. Tab 1 is the daily spin wheel
--- (free only, the chances always shown), tab 2 the playtime gift ladder (each gift pays itself when it comes due, so
--- the rows only show what came and what is next), with the come-back line under both. The server rolls the wheel
--- and pays; the client only turns it to the slice it was told. A Panels module ("gifts") registered on first use,
--- like Goals. Roblox runtime; the maths is Logic/Sessions9 (Lune-tested).
+-- The gift tabs (pass 9, design review docs/retention9.md 3.2): the one Gift entry is the Daily Gift tile, and its
+-- panel gains two tabs after the daily gift. Spin: the daily wheel (free only, the chances always shown). Playtime:
+-- the gift ladder (each gift pays itself when it comes due, so the rows only show what came and what is next). The
+-- come-back line closes both. The server rolls the wheel and pays; the client only turns it to the slice it was
+-- told. Panels/Daily calls renderTab. Roblox runtime; the maths is Logic/Sessions9 (Lune-tested).
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -345,47 +345,44 @@ local function playtimeTab(content: Instance, api: any): { GuiObject }
 	return items
 end
 
------------------------------------------------------------------------- build and render
+------------------------------------------------------------------------ the tabs in the Daily Gift panel
+-- Design review 3.2: "the one Gift HUD entry". The existing Daily Gift tile is that entry, so its panel (Panels/Daily,
+-- panel name "daily") gains these two tabs after its own and keeps its one red dot (UI.client adds a waiting spin).
+GiftsPanel.PANEL = "daily"
+GiftsPanel.tabs = { { label = SC.tabs[1], icon = "chest" }, { label = SC.tabs[2], icon = "clock" } }
+
+-- Renders gift tab `tab` (1 Spin, 2 Playtime) into the Daily panel's list, with the come-back line under it.
+function GiftsPanel.renderTab(tab: number, content: Instance, api: any)
+	liveLabels = {}
+	local items = if tab == 1 then spinTab(content, api) else playtimeTab(content, api)
+	local cb = Kit.row(content, 52, 40)
+	local cbl = Kit.label(cb, "", Kit.type("body"), P.inkSoft, Enum.TextXAlignment.Center, true)
+	live(cbl, GiftsPanel.comeBackLine)
+	table.insert(items, cb)
+	Kit.enter(items, api)
+end
+
 local panels: any = nil
 local function host(): any
 	if panels then
 		return panels
 	end
 	local ok, Pn = pcall(require, UI:WaitForChild("Panels"))
-	if not ok or type(Pn) ~= "table" or not (Pn :: any).register then
-		return nil
+	if ok and type(Pn) == "table" and (Pn :: any).open then
+		panels = Pn
 	end
-	panels = Pn
-	local specs = { { label = SC.tabs[1], icon = "chest" }, { label = SC.tabs[2], icon = "clock" } }
-	panels.register("gifts", {
-		title = SC.title,
-		feature = "gifts",
-		accent = "violet",
-		icon = "chest",
-		icon7 = "chest",
-		watch = { "spin" },
-		tabs = function(_api: any): { any }
-			return specs
-		end,
-		render = function(content: Instance, api: any, _args: any)
-			liveLabels = {}
-			local tab = math.clamp(api.tab or 1, 1, #specs)
-			local items = if tab == 1 then spinTab(content, api) else playtimeTab(content, api)
-			-- the come-back line closes both tabs
-			local cb = Kit.row(content, 52, 40)
-			local cbl = Kit.label(cb, "", Kit.type("body"), P.inkSoft, Enum.TextXAlignment.Center, true)
-			live(cbl, GiftsPanel.comeBackLine)
-			table.insert(items, cb)
-			Kit.enter(items, api)
-		end,
-	})
-	-- the timers tick while the panel is open (text only; nothing re-renders)
+	return panels
+end
+
+-- The timers tick while a gift tab is open (text only; nothing re-renders). Started once by the Sessions client.
+function GiftsPanel.startTimers()
 	task.spawn(function()
 		while true do
 			task.wait(1)
-			if panels.current() == "gifts" then
+			local Pn = host()
+			if Pn and Pn.current() == GiftsPanel.PANEL and not spinningNow then
 				for _, l in liveLabels do
-					if l.label.Parent and not spinningNow then
+					if l.label.Parent then
 						local okT, text = pcall(l.fn)
 						if okT and l.label.Text ~= text then
 							l.label.Text = text
@@ -395,33 +392,39 @@ local function host(): any
 			end
 		end
 	end)
-	return panels
 end
 
--- Opens the panel: the Spin tab when a spin is waiting, else Playtime (or the tab asked for).
+-- The Daily panel's tab index of gift tab `tab` (its own Daily tab is first).
+local function panelTab(tab: number): number
+	return tab + 1
+end
+
+-- Opens the Daily Gift panel on a gift tab: Spin when a spin is waiting, else Playtime (or the gift tab asked for).
 function GiftsPanel.open(tabIndex: number?)
 	local Pn = host()
 	if not Pn then
 		return
 	end
-	local tab = tabIndex or (if GiftsPanel.spinReady() then 1 else 2)
-	if Pn.current() == "gifts" then
+	local tab = panelTab(tabIndex or (if GiftsPanel.spinReady() then 1 else 2))
+	if Pn.current() == GiftsPanel.PANEL then
 		if Pn.setTab then
 			Pn.setTab(tab)
 		end
 		return
 	end
-	Pn.open("gifts", { tab = tab })
+	Pn.open(GiftsPanel.PANEL, { tab = tab })
 end
 
 function GiftsPanel.isOpen(): boolean
-	return panels ~= nil and panels.current() == "gifts"
+	local Pn = host()
+	return Pn ~= nil and Pn.current() == GiftsPanel.PANEL
 end
 
 -- Re-render after new gift state (the ladder's paid marks).
 function GiftsPanel.render()
-	if GiftsPanel.isOpen() and not spinningNow and panels.refresh then
-		panels.refresh()
+	local Pn = host()
+	if GiftsPanel.isOpen() and not spinningNow and Pn.refresh then
+		Pn.refresh()
 	end
 end
 

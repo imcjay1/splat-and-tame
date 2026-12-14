@@ -877,9 +877,6 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 			if rects.utilDir == "grid" then
 				local col, row = Layout.gridCell(utilI, rects.utilCols)
 				dx, dy = col * step, row * stepV
-			elseif rects.utilDir == "gridRight" then
-				local col, row = Layout.gridCellRight(utilI, rects.utilCount or utilI, rects.utilCols)
-				dx, dy = col * step, row * stepV
 			end
 			centre(holder, dx, dy, rects.utilSize, rects.utilSize)
 			fitTile(sl.button, rects.utilSize, false)

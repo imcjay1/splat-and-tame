@@ -1,7 +1,8 @@
 --!strict
--- Session retention on the client (pass 9; design review docs/retention9.md 3.2 and 3.3): the one Gift entry in the
--- HUD (utility group, so it folds into the "more" fan on compact phones) with its countdown ring and one red dot
--- for a waiting spin; toasts when a playtime gift pays itself; the server event banner and toasts; the event line
+-- Session retention on the client (pass 9; design review docs/retention9.md 3.2 and 3.3): the one Gift entry is
+-- the Daily Gift tile (no new HUD tile: the phone fan stays as it was), which gains a countdown ring to the next
+-- playtime gift (UI.client adds a waiting spin to its one red dot, Panels/Daily shows the gift tabs); toasts when
+-- a playtime gift pays itself; the server event banner and toasts; the event line
 -- in the stage strip's chip ("Lucky Hour 4:12", "Golden Flock in 2:10"); and the come-back toast on join. Only
 -- draws: the server times the gifts, rolls the wheel and runs the events. Roblox runtime; the maths is
 -- Logic/Sessions9 (Lune-tested). Started by Retention.client.
@@ -16,7 +17,6 @@ local Deps = require(UI:WaitForChild("Deps"))
 local Format = require(UI:WaitForChild("Format"))
 local Hud = require(UI:WaitForChild("Hud")) :: any
 local HudSlots = require(UI:WaitForChild("HudSlots"))
-local Motion = require(UI:WaitForChild("Motion"))
 local StageStrip = require(UI:WaitForChild("StageStrip")) :: any
 local Theme7 = require(UI:WaitForChild("Theme7"))
 local Toasts = require(UI:WaitForChild("Toasts"))
@@ -59,27 +59,31 @@ local function report(feature: string)
 	Net.send("ClientEvent", "SessionIntroShown", "1|" .. feature)
 end
 
------------------------------------------------------------------------- the Gift slot and its ring
+------------------------------------------------------------------------ the Gift tile's ring
 local ring: { Frame } = {}
 local ringLit = -1
+local SLOT_ID = "daily"
 
-local slot = HudSlots.register({
-	id = "gifts", icon = "chest", label = SC.slot, order = 72, group = "utility",
-	onActivated = function()
-		GiftsPanel.open()
-	end,
-	-- one red dot: a spin is waiting (gifts pay themselves, so they never need a tap)
-	badge = function(): number?
-		if not ClientState.get() then
-			return 0
-		end
-		return if GiftsPanel.spinReady() then 1 else 0
-	end,
-})
+local function slot(): any
+	return HudSlots.get(SLOT_ID)
+end
 
--- Twelve dots round the tile: lit ones show how close the next playtime gift is. Hidden once the ladder is done.
-local function buildRing()
-	local face = slot.button
+-- Pulses the Gift tile, unless it is still locked (the gifts pay all the same).
+local function pulse(seconds: number)
+	local sl = slot()
+	if sl and HudSlots.isOpen(SLOT_ID) then
+		sl.pulse(seconds)
+	end
+end
+
+-- Twelve dots round the tile: lit ones show how close the next playtime gift is. Hidden once the ladder is done,
+-- and while the tile is locked.
+local function buildRing(): boolean
+	local sl = slot()
+	if not sl then
+		return false
+	end
+	local face = sl.button
 	for i = 1, RING_DOTS do
 		local a = math.rad((i - 0.5) * 360 / RING_DOTS)
 		local dot = Ui.make("Frame", {
@@ -90,6 +94,7 @@ local function buildRing()
 		Ui.corner(dot, 99)
 		ring[i] = dot
 	end
+	return true
 end
 
 local function refreshRing()
@@ -100,7 +105,7 @@ local function refreshRing()
 	local now = ClientState.serverNow()
 	local _, nextUp = S.giftSummary(Cfg, startedAt, now, claimed)
 	local lit = -1 -- hidden
-	if known and nextUp then
+	if known and nextUp and HudSlots.isOpen(SLOT_ID) then
 		lit = math.floor(S.ringFraction(Cfg, startedAt, now, nextUp) * RING_DOTS + 1e-9)
 	end
 	if lit == ringLit then
@@ -138,18 +143,13 @@ local function onGifts(startedAt: any, claimed: any, granted: any)
 		Toasts.showText("playtimeGift", Copy.render(SC.giftToast, { what = what }), "good", 4)
 	end
 	if type(granted.coins) == "number" and granted.coins > 0 then
-		local target = Hud.coinsTarget()
-		if target then
-			Motion.flyFrom(slot.button, target, "coin", 8, {})
-		else
-			Hud.coinBurst(8)
-		end
+		Hud.coinBurst(8)
 	end
-	slot.pulse(3)
-	-- the first-time intro: one toast with the first gift, until the player has spun the wheel once
+	pulse(3)
+	-- the first-time intro: one toast with the first gift once the Gift tile is open, until the player has spun once
 	local s = ClientState.get()
 	local spun = s and type(s.spin) == "table" and (s.spin.total or 0) > 0
-	if not introShown and not spun then
+	if not introShown and not spun and HudSlots.isOpen(SLOT_ID) then
 		introShown = true
 		task.delay(4.5, function()
 			Toasts.showText("sessionsIntro", SC.intro, "info", 7)
@@ -236,23 +236,28 @@ local function comeBack()
 	end
 	comeBackShown = true
 	task.delay(10, function()
-		if GiftsPanel.spinReady() then
+		if GiftsPanel.spinReady() and HudSlots.isOpen(SLOT_ID) then
 			Toasts.showText("comeBack", SC.comeBack.spinReady, "info", 6)
-			slot.pulse(4)
+			pulse(4)
 		end
 	end)
 end
 
 ------------------------------------------------------------------------ start
 function Sessions.start()
-	buildRing()
 	Net.onEvent("GiftsState", onGifts)
 	Net.onEvent("ServerEvent", onEvent)
+	GiftsPanel.startTimers()
 	task.spawn(function()
 		ClientState.waitForReady()
 		comeBack()
+		local ringBuilt = false
 		while true do
 			local ok, err = pcall(function()
+				-- the HUD makes the Daily Gift tile; it may come after this script starts
+				if not ringBuilt then
+					ringBuilt = buildRing()
+				end
 				refreshRing()
 				refreshChip()
 			end)

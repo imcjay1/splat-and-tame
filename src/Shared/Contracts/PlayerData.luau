@@ -51,6 +51,10 @@ local PlayerData = {}
 -- v4 (14 Dec movement): settings.alwaysSprint and settings.autoRun (both off). Nothing is removed.
 -- Pass 9 (additive, filled by fillMissing on load; no version bump): spin { lastFreeDay, extra, total } for the
 -- daily wheel.
+-- Pass 9 (14 Dec, long-term goals and social) is additive and has NO version bump: achievements { claimed, told },
+-- title (the equipped title id, "" for none), weekBoard (the weekly hub board's baseline) and stats.bestCombo are
+-- filled by fillMissing on load and checked by normaliseSocial. Every achievement is worked out from what was
+-- already saved, so an old save shows what it has earned as ready to claim.
 -- Pass 9 devices (no version bump: additive, filled by fillMissing on every load): settings.uiSmall and
 --    settings.uiLarge (both off = Normal), the Settings "UI size" option. Two booleans, so they travel through the
 --    existing SetSetting remote; the server keeps them from both being on.
@@ -129,7 +133,13 @@ export type Data = {
 		mythics: number,
 		secrets: number,
 		robuxSpent: number,
+		bestCombo: number, -- pass 9: the longest combo ever (0 until a combo system reports one)
 	},
+
+	-- pass 9 (additive, filled by fillMissing on load; no version bump)
+	achievements: { claimed: { [string]: boolean }, told: { [string]: boolean } }, -- Config.Achievements id -> reward claimed; -> its completion was announced (toast, badge)
+	title: string, -- equipped Config.Achievements.titles id, "" = none
+	weekBoard: { week: number, tamesAt: number }, -- the weekly hub board: stats.tames when this week (Retention4.weekOf) was first seen; this week's tames = stats.tames - tamesAt
 
 	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean, uiSmall: boolean, uiLarge: boolean },
 
@@ -223,7 +233,11 @@ function PlayerData.default(now: number): Data
 			mythics = 0,
 			secrets = 0,
 			robuxSpent = 0,
+			bestCombo = 0,
 		},
+		achievements = { claimed = {}, told = {} },
+		title = "",
+		weekBoard = { week = 0, tamesAt = 0 },
 		-- v4 (14 Dec movement): alwaysSprint is the sprint toggle (touch tile and Settings); autoRun means the player uses
 		-- auto-run (the tile is highlighted). It never starts a run on join: running starts with a tap or R each session.
 		settings = { lowEffects = false, music = true, sfx = true, skipCinematics = false, reducedMotion = false, alwaysSprint = false, autoRun = false, uiSmall = false, uiLarge = false },
@@ -335,6 +349,36 @@ local MIGRATIONS: { [number]: (any, number) -> () } = {
 		end
 	end,
 }
+
+-- Pass 9: a hand-edited or corrupt save must never crash the achievements reader. Keys are short strings, values
+-- true; the title is a short string (whether it is OWNED is checked against Config when it is shown or equipped).
+function PlayerData.normaliseSocial(data: any)
+	local ach = if type(data.achievements) == "table" then data.achievements else {}
+	local function flags(t: any): { [string]: boolean }
+		local out: { [string]: boolean } = {}
+		if type(t) == "table" then
+			for k, v in t do
+				if type(k) == "string" and #k <= 40 and v == true then
+					out[k] = true
+				end
+			end
+		end
+		return out
+	end
+	data.achievements = { claimed = flags(ach.claimed), told = flags(ach.told) }
+	if type(data.title) ~= "string" or #data.title > 40 then
+		data.title = ""
+	end
+	local wb = if type(data.weekBoard) == "table" then data.weekBoard else {}
+	local function whole(v: any): number
+		return if type(v) == "number" and v == v and v >= 0 and v < 1e15 then math.floor(v) else 0
+	end
+	data.weekBoard = { week = whole(wb.week), tamesAt = whole(wb.tamesAt) }
+	if type(data.stats) == "table" then
+		local c = data.stats.bestCombo
+		data.stats.bestCombo = if type(c) == "number" and c == c and c > 0 and c < 1e6 then math.floor(c) else 0
+	end
+end
 
 
 -- Quests (12 Dec). A hand-edited or corrupt save must never block the quest system or crash a reader, so every
@@ -567,6 +611,7 @@ local function normalise(data: any)
 	sp.lastFreeDay = wholeNumber(sp.lastFreeDay, 0, 1e7) or 0
 	sp.extra = wholeNumber(sp.extra, 0, 1000) or 0
 	sp.total = wholeNumber(sp.total, 0, 1e9) or 0
+	PlayerData.normaliseSocial(data)
 end
 
 -- Accepts nil (new player), an older version or the current version. Returns a valid Data.
@@ -628,8 +673,12 @@ export type ClientState = {
 	daily: { streak: number, lastClaimDay: number, best: number, graceDay: number },
 	boosts: { luckUntil: number, doubleCoinsUntil: number, inviteUntil: number },
 	offline: { pendingCoins: number, pendingSeconds: number },
-	stats: { tames: number, mythics: number, secrets: number },
+	stats: { tames: number, mythics: number, secrets: number, playSeconds: number, bestCombo: number }, -- pass 9: the last two, for achievement bars
 	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean, uiSmall: boolean, uiLarge: boolean },
+	-- pass 9: achievements claimed, the equipped title, and the alphas tamed (an achievement counts them)
+	achievements: { claimed: { [string]: boolean } },
+	title: string,
+	alphasTamed: { [string]: boolean },
 	-- derived by Economy, not saved:
 	incomePerSecond: number,
 	penCapacity: number,
@@ -697,7 +746,10 @@ function PlayerData.toClientState(
 		daily = table.clone(d.daily),
 		boosts = table.clone(d.boosts),
 		offline = table.clone(d.offline),
-		stats = { tames = d.stats.tames, mythics = d.stats.mythics, secrets = d.stats.secrets },
+		stats = { tames = d.stats.tames, mythics = d.stats.mythics, secrets = d.stats.secrets, playSeconds = d.stats.playSeconds, bestCombo = d.stats.bestCombo or 0 },
+		achievements = { claimed = table.clone(if d.achievements then d.achievements.claimed else {}) },
+		title = d.title or "",
+		alphasTamed = table.clone(d.alphasTamed or {}),
 		settings = table.clone(d.settings),
 		incomePerSecond = incomePerSecond,
 		penCapacity = penCapacity,

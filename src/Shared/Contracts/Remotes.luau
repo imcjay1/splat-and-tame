@@ -168,6 +168,34 @@ local Remotes: { [string]: RemoteSpec } = {
 		returns = "{ questId: string, coins: number, bonus: { kind: string, minutes: number?, amount: number? }?, claimedToday: integer, remaining: integer }",
 		notes = "12 Dec quests. Claims a finished quest in PlayerData.quests.active: pays coins (a fraction of the next gate, Logic/Quests) plus the occasional LuckBoost or PetXp bonus, then draws the slot's replacement while the daily claim cap (Config.Quests.dailyClaimCap) allows. Codes: Invalid (unknown quest id), NotReady (not finished yet), AlreadyClaimed (already paid; the id is gone).",
 	},
+	-- pass 9: long-term goals and social (owner: Social)
+	ClaimAchievement = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "achievementId", type = "string" } },
+		limit = { perSecond = 3, burst = 6 },
+		owner = "Social",
+		returns = "{ achievementId: string, coins: number, xp: number, points: integer, luckMinutes: number, title: string? }",
+		notes = "Pass 9. Pays a finished achievement (Config.Achievements; the server re-checks the metric on the saved profile). Coins are a share of the next gate by tier. Codes: Invalid (unknown id), MaxLevel (already claimed), Locked (not finished), NotReady (profile loading).",
+	},
+	EquipTitle = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "titleId", type = "string" } },
+		limit = { perSecond = 2, burst = 4 },
+		owner = "Social",
+		returns = "{ title: string }",
+		notes = "Pass 9. Wears a title the player owns (the title of a claimed achievement), or \"\" for none. The server sets the Title player attribute and redraws the nameplate. Codes: Invalid, Locked (not owned), NotReady.",
+	},
+	GetProfile = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "userId", type = "number" } },
+		limit = { perSecond = 2, burst = 4 },
+		owner = "Social",
+		returns = "{ userId: number, name: string, title: string, rebirths: integer, level: integer, indexPercent: integer, species: integer, tames: integer, claimed: integer, pets: { { creatureId, rarity, finish, petLevel, star } } }",
+		notes = "Pass 9 profile card. Only for a player in this server (never a DataStore read); never coins or purchases. Codes: Invalid (not in this server), NotReady (their profile is loading).",
+	},
 	RequestSnapshot = {
 		kind = "Function",
 		dir = "C2S",
@@ -473,6 +501,13 @@ local Remotes: { [string]: RemoteSpec } = {
 		args = { { name = "id", type = "string" }, { name = "endsAt", type = "number" }, { name = "nextId", type = "string" }, { name = "nextAt", type = "number" }, { name = "source", type = "string" } },
 		owner = "Retention",
 		notes = "The server event now (id \"\" = none, endsAt os.time()), the next one this server will run, global or its own pre-rolled mini event (nextAt os.time()), and the source of the current one (Global | Mini | None). On join, at every change, and once a minute. The Golden Flock keeps its own FlockState.",
+	},
+	AchievementDone = {
+		kind = "Event",
+		dir = "S2C",
+		args = { { name = "achievementId", type = "string" } },
+		owner = "Social",
+		notes = "Pass 9. An achievement has just been completed (its reward is waiting in the Achievements panel). Sent once per achievement, ever. The client shows one toast through ToastQueue.",
 	},
 	TreeState = {
 		kind = "Event",

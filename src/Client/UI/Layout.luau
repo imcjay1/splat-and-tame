@@ -176,8 +176,7 @@ export type Hud = {
 	utilSize: number,
 	utilGap: number,
 	utilGapV: number,
-	utilDir: string, -- "row" | "column" | "grid" | "gridRight" (pass 9: a wrapped tablet row, its last row right-aligned)
-	utilCount: number?, -- tiles in the utility block (gridRight places the last row by it)
+	utilDir: string, -- "row" | "column"
 	players: Rect, -- the touch Players tile (zero size without it)
 	xp: Rect,
 	tip: Rect,
@@ -591,49 +590,12 @@ function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean?, ut
 				-- tablet (QA ui7b N2: on an iPad the row sat on Roblox's jump button and fire touched Daily): the row
 				-- hangs under the gate chip, right-aligned, far above the jump and fire zone
 				utility = { x = W - m.right - uw, y = gateChip.y + gateChip.h + gvg, w = uw, h = if utilTotal > 0 then util else 0 }
-				-- pass 9 (the Gift tile makes six): a row that would reach the toast lane first moves the Players tile
-				-- beside the stage plate (as on phones), then, if it still does not fit, wraps right-aligned
-				local toastR = (W + math.min(z.toastW, W * 0.5)) / 2
-				local room = W - m.right - (toastR + ghg)
-				local playersBeside = false
-				if players and uw > room then
-					local pt = math.min(util, z.stageH)
-					local px = stage.x - ghg - pt
-					if px >= coins.x + coins.w + ghg then
-						playersBeside = true
-						playersTile = { x = px, y = stage.y + (z.stageH - pt) / 2, w = pt, h = pt }
-						utilTotal -= 1
-						utilCols = utilTotal
-						uw = math.max(0, utilTotal * util + (utilTotal - 1) * tg)
-						utility = { x = W - m.right - uw, y = utility.y, w = uw, h = if utilTotal > 0 then util else 0 }
-					end
-				end
-				local cols = utilTotal
-				while cols > 1 and cols * util + (cols - 1) * tg > room do
-					cols -= 1
-				end
-				if cols < utilTotal then
-					utilDir = "gridRight"
-					utilCols, utilRows = cols, math.ceil(utilTotal / cols)
-					uw = cols * util + (cols - 1) * tg
-					utility = { x = W - m.right - uw, y = utility.y, w = uw, h = utilRows * util + (utilRows - 1) * tgv }
-				end
-				if not playersBeside then
-					playersTile = { x = utility.x + uw, y = utility.y, w = 0, h = 0 }
-					if players then
-						playersTile = { x = utility.x + uw - util, y = utility.y, w = util, h = util }
-						if utilDir == "gridRight" then
-							local c, r = Layout.gridCellRight(utilTotal, utilTotal, utilCols)
-							playersTile = { x = utility.x + c * (util + tg), y = utility.y + r * (util + tgv), w = util, h = util }
-						end
-					end
-				end
 			else
 				utility = { x = W - m.right - uw, y = H - m.bottom - util, w = uw, h = if utilTotal > 0 then util else 0 }
-				playersTile = { x = utility.x + uw, y = utility.y, w = 0, h = 0 }
-				if players then
-					playersTile = { x = utility.x + uw - util, y = utility.y, w = util, h = util }
-				end
+			end
+			playersTile = { x = utility.x + uw, y = utility.y, w = 0, h = 0 }
+			if players then
+				playersTile = { x = utility.x + uw - util, y = utility.y, w = util, h = util }
 			end
 			toasts = { x = (W - math.min(z.toastW, W * 0.5)) / 2, y = coins.y + coins.h + gvg, w = math.min(z.toastW, W * 0.5), h = z.toastH }
 		end
@@ -673,7 +635,6 @@ function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean?, ut
 		strip = strip, stage = stage, gateChip = gateChip,
 		side = side, rail = side, sideCols = railCols, sideRows = railRows, sideSize = rail, sideGap = tg, sideGapV = tgv,
 		utility = utility, utilCols = utilCols, utilRows = utilRows, utilSize = util, utilGap = utilGapUsed, utilGapV = tgv, utilDir = utilDir,
-		utilCount = utilTotal,
 		players = playersTile, xp = xp, tip = tip, board = board,
 		paint = paint, toasts = toasts, toastRows = 1, fireZone = fireZone,
 		-- QA ui7b N2: tablets keep the phone's thumbstick and jump zones clear too (the stock keep-outs were too small)
@@ -730,18 +691,6 @@ end
 function Layout.gridCell(i: number, cols: number): (number, number)
 	local c = math.max(1, cols)
 	return (i - 1) % c, (i - 1) // c
-end
-
--- Pass 9: like gridCell, but a short last row sits at the right (a right-aligned block wrapping at the screen edge
--- keeps its spill clear of the centre box).
-function Layout.gridCellRight(i: number, total: number, cols: number): (number, number)
-	local c = math.max(1, cols)
-	local col, row = Layout.gridCell(i, c)
-	local rows = math.max(1, math.ceil(total / c))
-	if row == rows - 1 then
-		col += c - (total - (rows - 1) * c)
-	end
-	return col, row
 end
 
 -- Safe area for celebrations (tier card, unlock ribbon): the design-px y below which they may draw. Clears the coins
