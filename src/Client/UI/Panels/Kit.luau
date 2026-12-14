@@ -148,8 +148,10 @@ function Kit.action(parent: Instance, api: any, text: string, enabled: boolean, 
 	if enabled and o.breathe then
 		Motion.breathe(btn.Parent or btn, { glow = (Kit.grad(variant)).bottom, glowScale = o.glowScale })
 	end
-	if enabled and o.shine then
-		Motion.shine(btn, { period = 3.3 })
+	-- A4: the idle shine belongs to the screen's one primary (green) button, one sweep every 3.5 s. A caller can
+	-- still ask for it on another button (a premium offer) or turn it off with shine = false.
+	if enabled and (o.shine == true or (o.shine == nil and (variant == "green" or variant == "primary"))) then
+		Motion.shine(btn, { period = 3.5 })
 	end
 	return btn
 end

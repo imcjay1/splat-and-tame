@@ -181,6 +181,13 @@ end
 
 -- Anything shown here is queued by priority; a higher priority replaces the one showing.
 -- A second call with the same text within 2 s is dropped (UI.client and an announcement may both ask for the flock).
+-- Where a flock announcement goes: UI wiring hands this the toast stack (Banners cannot require Toasts: Toasts
+-- loads Celebrations, which loads this). nil = the old banner.
+local flockToast: ((text: string, seconds: number) -> ())? = nil
+function Banners.setFlockToast(fn: ((text: string, seconds: number) -> ())?)
+	flockToast = fn
+end
+
 function Banners.showText(text: string, colour: number, seconds: number, priority: number?, sky: any?, waitForCinematic: boolean?, creatureId: string?, style: string?, rarity: string?)
 	for _, p in pending do
 		if p.text == text then
@@ -188,6 +195,12 @@ function Banners.showText(text: string, colour: number, seconds: number, priorit
 		end
 	end
 	local st = style or (if text == Copy.hud.flockBanner then "flock" else "info")
+	if st == "flock" and flockToast then
+		-- Polish 8 item 2: one toast style. The Golden Flock is an ordinary toast now (the ink plate, the flock
+		-- icon), so it waits while a panel is open like every other toast instead of drawing over it.
+		flockToast(text, seconds)
+		return
+	end
 	table.insert(pending, { text = text, colour = colour, seconds = seconds, priority = priority or 1, sky = sky, waitForCinematic = waitForCinematic == true, creatureId = creatureId, style = st, rarity = rarity })
 	table.sort(pending, function(a, b)
 		return a.priority > b.priority
