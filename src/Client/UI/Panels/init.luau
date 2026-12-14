@@ -43,6 +43,7 @@ local modules: { [string]: any } = {
 	rebirth = require(script.Rebirth),
 	daily = require(script.Daily),
 	eggs = require(script.Eggs),
+	nest = require(script.Nest), -- pass 9 R9 Paint Nest
 	offline = require(script.Offline),
 	settings = require(script.Settings),
 	shop = require(script.Shop),

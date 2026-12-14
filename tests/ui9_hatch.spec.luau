@@ -214,7 +214,7 @@ t.test("the drop table card: nothing touches, inside the window, touch targets, 
 		local where = v.name .. " window " .. s.w .. "x" .. s.h
 		t.ok(O.card.x >= 0 and O.card.y >= 0 and O.card.x + O.card.w <= s.w and O.card.y + O.card.h <= s.h, where .. ": card inside the window")
 		local items: { any } = {
-			{ name = "Title", rect = O.title }, { name = "AutoLabel", rect = O.autoLabel }, { name = "Auto", rect = O.auto, bleed = K.bleedOf(3, 0) },
+			{ name = "Title", rect = O.title }, { name = "Nest", rect = O.nest, bleed = K.bleed("button") }, { name = "AutoLabel", rect = O.autoLabel }, { name = "Auto", rect = O.auto, bleed = K.bleedOf(3, 0) },
 			{ name = "Close", rect = O.close, bleed = K.bleed("button") }, { name = "List", rect = O.list, bleed = K.bleed("well") },
 			{ name = "Best", rect = O.best, bleed = K.bleedOf(3, 0) },
 			{ name = "One", rect = O.one, bleed = K.bleed("button") }, { name = "Three", rect = O.three, bleed = K.bleed("button") },
@@ -228,7 +228,7 @@ t.test("the drop table card: nothing touches, inside the window, touch targets, 
 		local bestKids: { any } = { { name = "BestLabel", rect = O.bestLabel }, { name = "BestIcon", rect = O.bestIcon }, { name = "BestName", rect = O.bestName },
 			{ name = "BestChip", rect = O.bestChip, bleed = K.bleed("chip") } }
 		Spacing.check(t, where .. " best", bestKids, 4)
-		for _, b in { O.one, O.three, O.all, O.close } do
+		for _, b in { O.one, O.three, O.all, O.close, O.nest } do
 			t.ok(b.h >= 44 and b.w >= 44, where .. ": touch target")
 		end
 	end

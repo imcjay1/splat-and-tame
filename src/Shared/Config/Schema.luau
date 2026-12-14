@@ -336,6 +336,30 @@ function Schema.validatePass4(c: Config, err: (string, ...any) -> ())
 			err("Retention.stamps.xp: 0 or more")
 		end
 	end
+	-- Paint Nest (pass 9, R9): optional so an older Config still validates. Longer tiers never have less luck.
+	local nest = ret.nest
+	if nest ~= nil then
+		local lastMin, lastLuck = 0, 1
+		local ids: { [string]: boolean } = {}
+		for _, tier in nest.tiers or {} do
+			if type(tier.id) ~= "string" or ids[tier.id] then
+				err("Retention.nest.tiers: ids must be unique strings")
+			end
+			ids[tier.id] = true
+			if type(tier.minutes) ~= "number" or tier.minutes <= lastMin or type(tier.luck) ~= "number" or tier.luck < lastLuck or tier.luck > 10 then
+				err("Retention.nest.tiers.%s: minutes rise, luck never falls (1 to 10)", tostring(tier.id))
+			else
+				lastMin, lastLuck = tier.minutes, tier.luck
+			end
+			if tier.minRarity ~= nil and P4_RANK[tier.minRarity] == nil then
+				err("Retention.nest.tiers.%s: unknown minRarity", tostring(tier.id))
+			end
+		end
+		local slots = nest.slotStages or {}
+		if #slots < 1 or #slots > 3 or slots[1] ~= 1 then
+			err("Retention.nest.slotStages: 1 to 3 slots, the first open from stage 1")
+		end
+	end
 	-- Unlocks and Onboarding
 	local unlockIds: { [string]: boolean } = {}
 	local lastStage = 0

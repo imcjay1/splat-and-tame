@@ -279,6 +279,34 @@ function Handlers.start()
 		return { ok = true, code = "Ok", data = cs }
 	end)
 
+	-- Pass 9 egg hatch: a NEW pet looked at, or a one-time intro shown (saved so they stay seen).
+	Net.onEvent("HatchSeen", function(player: Player, kind: string, id: string)
+		DataService.act(player, function(s)
+			return E.hatchSeen(s, kind, id)
+		end)
+	end)
+
+	-- Pass 9 Paint Nest (R9): buy a pod and nest it; collect it once its time is up. Same stand check as BuyEgg for
+	-- the nesting buy; collecting happens at the nest (anywhere: the timer is the only gate, nothing can skip it).
+	Net.onInvoke("NestPod", function(player: Player, slot: number, tierId: string)
+		if not nearEggStand(player, slot) then
+			return { ok = false, code = "TooFar" }
+		end
+		return DataService.act(player, function(s, ctx)
+			return E.nestPod(s, ctx, slot, tierId)
+		end)
+	end)
+
+	Net.onInvoke("CollectNest", function(player: Player, nestSlot: number)
+		local result = DataService.act(player, function(s, ctx)
+			return E.collectNest(s, ctx, nestSlot)
+		end)
+		if result.ok then
+			withTameAnnounce(player, result.data)
+		end
+		return result
+	end)
+
 	Net.onEvent("SetSetting", function(player: Player, key: string, value: boolean)
 		DataService.act(player, function(s)
 			E.setSetting(s, key, value)

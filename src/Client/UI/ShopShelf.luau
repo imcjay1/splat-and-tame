@@ -227,9 +227,14 @@ function ShopShelf.render(content: Instance, api: any, rows: { ShopModel.Row }, 
 	if api.firstRender and #cardsList > 0 then
 		Motion.entrance(cardsList, { step = 0.05 })
 	end
-	-- pass 9 first-time intro (one coach line, once per session): where the odds and the multi-open live
-	if o.pods and next(o.pods) ~= nil and not oddsTipShown then
+	-- pass 9 first-time intro (one coach line, once ever): where the odds and the multi-open live
+	local st = api.state()
+	local seenTip = type(st.hatch) == "table" and type(st.hatch.intros) == "table" and st.hatch.intros.podOdds == true
+	if o.pods and next(o.pods) ~= nil and not oddsTipShown and not seenTip then
 		oddsTipShown = true
+		pcall(function()
+			api.net.send("HatchSeen", "intro", "podOdds") -- once ever: saved
+		end)
 		task.delay(0.6, function()
 			local ok, P = pcall(function(): any
 				return require(script.Parent.Panels :: any)
