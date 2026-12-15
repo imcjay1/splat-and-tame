@@ -119,13 +119,13 @@ t.test("m5: every gate opens with a hold, and its card says so", function()
 end)
 
 ---------------------------------------------------------------- m1
-t.test("m1: no Open nest prompt until a pod is nested", function()
+t.test("m1/M3: no Open nest prompt unless a nested pod is ready", function()
 	local cfg = { slotStages = { 1, 3, 6 }, tiers = { { id = "Short", minutes = 10 } } }
 	local now = 10_000
 	t.ok(not NestModel.promptOn(NestModel.slots(nil, cfg :: any, 1, now)), "a new player: nothing to open")
 	t.ok(not NestModel.promptOn(NestModel.slots({ slots = {} }, cfg :: any, 8, now)), "empty slots only")
 	local growing = { slots = { ["1"] = { eggId = "Meadow", poolIsland = "Meadow", stageOrder = 1, luckBonus = 0, tierId = "Short", startedAt = now - 60 } } }
-	t.ok(NestModel.promptOn(NestModel.slots(growing, cfg :: any, 1, now)), "a growing pod")
+	t.ok(not NestModel.promptOn(NestModel.slots(growing, cfg :: any, 1, now)), "a growing pod: nothing to open yet (M3)")
 	t.ok(NestModel.promptOn(NestModel.slots(growing, cfg :: any, 1, now + 3600)), "a ready pod")
 	local spot = read("src/Client/UI/NestSpot.luau")
 	t.ok(string.find(spot, "prompt.Enabled = false", 1, true) ~= nil, "the prompt starts off")
@@ -247,6 +247,63 @@ t.test("m7: the gate card's stage beat cannot hold its dots for long", function(
 	-- the dots move with the drawn beat: paintPips is called from draw(), after renderBeat
 	local draw = string.match(sb, "local function draw%(%).-\n\t\tend\n")
 	t.ok(draw ~= nil and string.find(draw, "renderBeat", 1, true) ~= nil and string.find(draw, "paintPips()", 1, true) ~= nil, "dots follow the drawn beat")
+end)
+
+---------------------------------------------------------------- part 2 (phone)
+t.test("m11: the fan keeps clear of the fire button and the jump zone on phone frames; Layout mirrors MovementLayout", function()
+	local ML = require("../src/Client/Movement/MovementLayout")
+	for _, v in { { 750, 330 }, { 844, 332 }, { 838, 372 }, { 844, 390 }, { 932, 430 }, { 667, 375 } } do
+		local info = L.compute(v[1], v[2], true, nil)
+		local hud = L.hud(info, 6, { quest = true, utility = 5, players = true })
+		local name = v[1] .. "x" .. v[2]
+		t.ok(L.fanClear(info, hud.utility), name .. ": six-tile fan clear of the fire button and jump zone")
+		-- the fire button matches MovementLayout's model of Reticle (and its 22 pt higher place)
+		local s = info.scale
+		local fire = ML.reticleFire(ML.robloxJump(info.viewW * s, info.viewH * s + 58))
+		local f = L.fireButton(info)
+		t.near(f.x * s, fire.x, 1e-6, name)
+		t.near(f.y * s + 58, fire.y - 22, 1e-6, name)
+		t.near(f.h * s, fire.h + 22, 1e-6, name)
+		if hud.fanOverStage then
+			t.ok(hud.more.x + hud.more.w <= hud.utility.x, name .. ": more stays left of the fan")
+		end
+	end
+	local tb = read("src/Client/Movement/TouchButtons.luau")
+	t.ok(string.find(tb, "dropDownBusy(0.35)", 1, true) ~= nil, "a tap meant for the fan never toggles sprint")
+	t.ok(string.find(tb, "not dropDownBusy(0)", 1, true) ~= nil, "the tiles stand down while a drop-down is open")
+	local hud = read("src/Client/UI/Hud.luau")
+	t.ok(string.find(hud, "function Hud.dropDownOpen", 1, true) ~= nil and string.find(hud, "stripUnderFan", 1, true) ~= nil)
+end)
+
+t.test("m10: no dots on the phone: Continue strip, Pets buttons, the gifts toast", function()
+	local ss = read("src/Client/UI/StageStrip.luau")
+	t.ok(string.find(ss, "els.mapHint.Visible = homeMode and not compact", 1, true) ~= nil, "no zero-size Map label")
+	t.ok(string.find(ss, "els.contSub.Visible = not compact", 1, true) ~= nil, "no zero-size sub-line")
+	local RC = require("../src/Client/Retention/RetentionCopy") :: any
+	t.ok(#RC.sessions.intro <= 30, "the gifts intro toast is one short line")
+	local dc = read("src/Client/UI/PetsUi/DetailCard.luau")
+	t.ok(string.find(dc, "if card.atCap or L.compact then nil", 1, true) ~= nil, "the compact Lv up button has its whole face")
+	local PC = require("../src/Client/UI/PetsUi/PetsCopy") :: any
+	t.ok(#PC.render(PC.fuse.needCopiesShort, { have = 2, need = 5 }) <= 5, "the compact copies count is short")
+	local pets = read("src/Client/UI/Panels/Pets.luau")
+	t.ok(string.find(pets, "FilterIcon", 1, true) ~= nil, "the filter button draws its icon on the face (no blank tile)")
+end)
+
+t.test("m12: the phone tab rail fits its band (Stage Map, four islands)", function()
+	for _, v in { { 844, 390 }, { 667, 375 }, { 932, 430 } } do -- whole screens, under the 58 pt top bar
+		local info = L.compute(v[1], v[2], true, { top = 58, left = 0, bottom = 0, right = 0 })
+		for _, large in { false, true } do
+			local sh = Kit7.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, nil, false, nil, large)
+			if sh.rail > 0 then
+				local b = Kit7.bands(sh, true, true, 0)
+				local gap = Kit7.pad(Kit7.space("sibling"), Kit7.bleed("tab"), Kit7.bleed("tab"), "x")
+				local side = Kit7.railSide(b.tabsW, b.tabsH, 4, gap, math.ceil(44 / info.scale))
+				t.ok(4 * side + 3 * gap <= b.tabsH + 1e-6, string.format("%dx%d: four tabs fit the rail (%d of %d)", v[1], v[2], 4 * side + 3 * gap, b.tabsH))
+				t.ok(side * info.scale >= 44 - 1e-6, string.format("%dx%d: rail tabs stay touch size", v[1], v[2]))
+			end
+		end
+	end
+	t.ok(string.find(read("src/Client/UI/UiKit.luau"), "Kit7.railSide(", 1, true) ~= nil)
 end)
 
 return t.finish()

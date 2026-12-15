@@ -62,12 +62,13 @@ function NestModel.counts(list: { Slot }): (number, number)
 	return free, ready
 end
 
--- Whether the pedestal offers its "Open nest" prompt: only once a pod sits in it (growing or ready). With nothing
--- nested there is nothing to open, and the prompt was the loudest thing in a new player's spawn view (QA pass 9 m1);
--- pods are nested from the pod shop's "Nest it", and the pedestal's billboard still names the nest.
+-- Whether the pedestal offers its "Open nest" prompt: only while a nested pod is ready to open. Otherwise there is
+-- nothing to do there, and the prompt card was the loudest thing in the spawn view: on an iPhone 14 it took the phone
+-- HUD to 20.7 % and the centre box to 11 % (QA pass 9 m1, M3). Pods are nested from the pod shop's "Nest it"; the
+-- pedestal's billboard still names the nest and counts a growing pod down.
 function NestModel.promptOn(list: { Slot }): boolean
 	for _, s in list do
-		if s.status == "growing" or s.status == "ready" then
+		if s.status == "ready" then
 			return true
 		end
 	end

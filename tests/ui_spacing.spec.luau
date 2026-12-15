@@ -90,12 +90,16 @@ end
 
 -- Pairs that never show together: on a compact phone the gate detail and the fan are one drop-down at a time, and a
 -- toast or a tip takes the objective's place while it shows.
-local function exclusive(compact: boolean, a: string, b: string): boolean
+local function exclusive(compact: boolean, a: string, b: string, overStage: boolean?): boolean
 	local function pair(x: string, y: string): boolean
 		return (a == x and b == y) or (a == y and b == x)
 	end
 	if compact then
 		if pair("gateChip", "utility") or pair("gateChip", "players") then
+			return true
+		end
+		-- QA pass 9 m11: on a short frame the fan opens over the stage pill, which hides while it is open
+		if overStage and (pair("stage", "utility") or pair("stage", "players")) then
 			return true
 		end
 		-- the tap-only drop-downs are drawn over the movement tiles while open (HUD gui 10 over the tiles' gui 9)
@@ -127,7 +131,7 @@ local function minGaps(info: any, hud: any, touch: boolean?): (number, number, n
 	for i = 1, #items do
 		for j = i + 1, #items do
 			local a, b = items[i], items[j]
-			if not exclusive(hud.compact, a.group, b.group) then
+			if not exclusive(hud.compact, a.group, b.group, hud.fanOverStage) then
 				local d = gap(a.rect, b.rect) * s -- pt
 				if a.group == b.group then
 					minTile = math.min(minTile, d)

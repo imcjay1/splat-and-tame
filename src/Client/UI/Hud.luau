@@ -198,6 +198,7 @@ local goalCollapsed = false
 local goalExpandUntil = 0
 local goalFoldAt = 0
 local fanOpen = false
+local stripUnderFan = false -- the stage pill stepped aside for a fan that opens over it (QA pass 9 m11)
 local fanCloseAt = 0
 local fanToggledAt = 0
 local FAN_DEBOUNCE = 0.3 -- one tap, one toggle, whichever input path reports it first
@@ -301,6 +302,28 @@ local function setFan(open: boolean)
 	end
 	fanOpen = open
 	fanToggledAt = os.clock()
+	-- QA pass 9 m11: on a short phone frame the fan opens over the stage pill (Layout.fanClear); the pill steps aside
+	local sb = els.stripBlock
+	local overStage = (hudRects :: any) ~= nil and (hudRects :: any).fanOverStage == true
+	if sb and ((open and overStage) or (not open and stripUnderFan)) then
+		local sg = sb.group
+		Motion.cancelAll(sg)
+		stripUnderFan = open
+		if open then
+			sb.off = true
+			Motion.tween(sg, Motion.dur.fast, "exit", { GroupTransparency = 1 }):onDone(function()
+				if fanOpen then
+					sg.Visible = false
+				end
+			end)
+		else
+			sb.off = false
+			if not hudHidden then
+				sg.Visible = true
+				Motion.tween(sg, Motion.dur.base, "decel", { GroupTransparency = 0 })
+			end
+		end
+	end
 	fanCloseAt = os.clock() + FAN_SECONDS
 	blk.movedAt = os.clock()
 	local g = blk.group
@@ -970,6 +993,12 @@ local function refreshIndexBadge()
 end
 
 -- Tiles on the main rail (Layout.hud's buttonCount).
+-- Is a tap-only drop-down (the fan or the gate detail) open, or did the fan close in the last `within` seconds?
+-- The touch movement tiles sit under them and stand down meanwhile (QA pass 9: taps meant for the fan hit Sprint).
+function Hud.dropDownOpen(within: number?): boolean
+	return fanOpen or os.clock() - fanToggledAt < (within or 0) or StageStrip.detailShown()
+end
+
 function Hud.buttonCount(): number
 	local n = 0
 	for _, sl in HudSlots.list() do

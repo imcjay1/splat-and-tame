@@ -151,8 +151,17 @@ local function check(name: string, w: number, h: number, centreChecks: boolean, 
 	-- the two drop-downs under the stage pill clear the standing pieces
 	for _, d in { "gateDetail", "fan" } do
 		for _, n in names do
-			t.ok(not L.overlaps(all[d], all[n]), name .. ": " .. d .. " over " .. n)
+			-- QA pass 9 m11: where the fan opens over the stage pill, the pill hides while it is open
+			if not (d == "fan" and n == "stage" and hud.fanOverStage) then
+				t.ok(not L.overlaps(all[d], all[n]), name .. ": " .. d .. " over " .. n)
+			end
 		end
+	end
+	-- QA pass 9 m11: the fan (and its Players tile) keep 8 pt clear of the jump and fire zone and the fire button
+	t.ok(L.fanClear(info, hud.utility), name .. ": the fan reaches the jump zone or the fire button")
+	t.ok(L.fanClear(info, hud.players), name .. ": the Players tile reaches the jump zone or the fire button")
+	if hud.fanOverStage then
+		t.ok(hud.more.x + hud.more.w <= hud.utility.x, name .. ": more left of the fan")
 	end
 
 	-- every touch target is at least 44 pt (rail tiles, fan tiles, more, stage pill, objective pill and its tab)
