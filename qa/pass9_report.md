@@ -112,3 +112,67 @@ A second session of about 60 minutes on the n/e rows. Priority:
 5. The phone HUD coverage on iPhone 14, with the round-4 rect method.
 
 Also check whether firing can be driven with the fire button on the phone simulator, which avoids the PC mouse-hold limit.
+
+---
+
+# Part 2 (pass 9b): phone, iPad, hatch, Pets, achievements, codes
+
+Tester: the same agent, 15 Dec 2026. Build: `main` bd5e396c. The code is identical to ff1a42b6, and Studio sources still match.
+
+## Setup and method
+- **Devices.** Set in Edit with `StudioDeviceSimulatorService:SetDeviceAsync`, before Play. The device ids are `iphone_14` (game viewport 749 x 388) and `ipad_10th_generation`; `default` restores 1199 x 655.
+- **Phone input.**
+  - Tap x is the device x, which is the GUI x plus the 47 pt left inset.
+  - Tap y is the GUI y.
+  - Taps in the right-hand inset band (about the last 47 pt) land on Sprint, not on the target.
+  - As in round 4, the Achievements tile at the far right of the More fan could not be tapped.
+- **Tames.** Synthetic holds do not fire, so the first tame used `passes AutoTag` for about 5 s, then `passes none`. Then `unlock Meadow_08` and `grant 500000`. I waited out the card chain (50 s).
+- **Remotes.** Codes and achievements were exercised through their remotes from the client: `RedeemCode`, `EquipTitle`, `ClaimAchievement`.
+- **Harness.** A compact port of the round 4 / ui8 harness (`qa.rects`, `qa.audit`, `qa.touch`). Coverage comes from `/tmp/qa7b/cov.py` on the rect dump. Rect files are in `/tmp/qa9b/`.
+- **End state.** Play stopped, simulator back to `default` (1199 x 655), Studio in Edit. Nothing saved or published.
+- **Captures.** `qa9_phone_*.jpg` and `qa9_ipad_spawn_hud.jpg`.
+- **Proof sheets.** `qa9_proof_{phone,hatch,pets,achievements}.png`.
+
+## Phone HUD coverage (iPhone 14 landscape, same method as round 4 and ui8)
+
+| Measure | r4 spawn | ui8 spawn | **9b spawn** | 9b spawn without the nest prompt | 9b mid (stage 8, hub) |
+|---|---|---|---|---|---|
+| Union, share of 749 x 388 | 10.5% | 16.7% | **20.7%** | 15.7% | 20.1% |
+| Centre box (x 25 to 75%, y 30 to 80%) | 0.06% | 4.6% | **11.04%** | 0.14% | 11.04% |
+
+The rise in both measures comes from one element: the "Open nest / Paint Nest [Tap]" prompt card, 247 x 58 pt, docked at the bottom centre. It shows at spawn for a player with no pods. Without it, the centre box is clear (0.14%).
+
+## Part 2 PASS / FAIL
+
+| # | Check | Result | Evidence |
+|---|---|---|---|
+| 15 | Phone HUD coverage, centre clear | FAIL | 20.7% union, 11.0% centre at spawn (table above). The cause is the nest prompt (M3) |
+| 16 | Phone: nothing touches | FAIL | The checker finds no touching pairs at spawn; the rail tiles are 7 pt apart, borderline. But the More fan's second row (Rebirth, Settings, Boards) sits over the right move stick ring (`phone_more_fan`) |
+| 17 | Phone: no "..." | FAIL | HUD: TEXT-DOTS on "Cross the bridge" and "Map" in the Continue strip. Pets detail: "Lv up 84" shows as "Lv...", and "2/5 COPIES" as "2...". A toast "Gifts arrive while you play. Open Gifts for a free" is cut mid-sentence (`phone_toast_clipped`) |
+| 18 | iPad HUD | PASS (visual) | `ipad_spawn_hud`: rail, coin plate, strip and utility row readable, no overlaps seen. The nest prompt is also there at the bottom centre |
+| 19 | Hatch: open 1 | PASS | Meadow Pod bought at the egg shop on phone (coins 504K to 434K). The egg plays with "Tap to skip", and a second Puff Bun appears in Pets. Missed: the reveal frame. Note: the egg is drawn over the coin plate. The shelf buy button does nothing until you stand at the shop; a far tap gives no feedback (m9) |
+| 20 | Hatch: open 3, open all, auto open, odds | n/e | The Info buttons for odds are present on each pod card, but were not opened |
+| 21 | Pets on one page (phone) | FAIL | Fuse and stars row "Add star, Stars 0/5" sits below the fold. There is an empty white tile right of the team row, and the truncations in row 17 (`phone_pets`) |
+| 22 | Achievements and titles (server) | PASS (remotes) | `EquipTitle("Tamer")` returns Locked, and `ClaimAchievement("Tames10")` at 1 tame returns Locked. The panel itself was not reached on phone |
+| 23 | Nameplate by properties | PASS (code) | No title means no plate: the character has no `TitlePlate`, and the `Title` attribute is "". `AchievementService.drawNameplate` builds a 200 x 30 BillboardGui on Head, 3.2 studs up, in the rarity colour with an ink stroke. Not seen with a title equipped |
+| 24 | Codes | PASS | `RedeemCode("splatlaunch")` succeeds (case-normalised, 50,000 coins). A second SPLATLAUNCH returns AlreadyRedeemed, and a third call inside 3 s returns RateLimited. The Settings code row UI was not exercised |
+| 25 | Map on phone (seen in passing) | FAIL (minor) | The Stage Map window runs off the bottom of the screen: the island tab column's last lock tile is cut (`phone_map_cut`) |
+| - | Player card, Stamps book, pity meter, Settings (UI size, reduce motion, volumes), combos, Team Tame, spin animation | n/e | Out of time. Team Tame needs 2 players |
+
+## Bugs added in part 2
+- **M3 (major, phone). The Paint Nest prompt fills the bottom centre for players with nothing to nest.**
+  - Phone HUD 20.7% (up from 16.7% in ui8) and the centre box 11.0% (up from 4.6%), at spawn and whenever you stand near your plot.
+  - This is m1 again, promoted: on phone it is the biggest HUD regression this pass.
+  - Fix: show the nest prompt only with a pod in hand or a nest ready. Files: `src/Client/UI/NestSpot.luau` and the nest kind in `src/Client/UI/PromptUi.luau`.
+- **m9. Shop pod Buy gives no feedback when you are away from the egg shop.** The button looks live. Files: `src/Client/UI/PodBuy.luau` and the Shop panel.
+- **m10. Truncations on phone.** Continue strip sub-line and "Map"; the Pets detail level-up button and the fuse chip; the gifts tip toast cut mid-sentence. Files: `StageStrip`, `Panels/Pets.luau` (or `PetsUi`), `ToastQueue` / Retention copy.
+- **m11. The More fan's second row overlaps the right move stick on phone.** File: `src/Client/UI/Hud.luau` (More fan layout).
+- **m12. The Stage Map window is taller than the phone screen.** File: `src/Client/UI/Panels/Map.luau`.
+- **m13. Pets panel blank tile on phone** (right of the team row), and the fuse and stars rows below the fold. File: `src/Client/UI/Panels/Pets.luau`.
+
+## Combined score
+- **Part 1:** 9 PASS, 5 FAIL.
+- **Part 2:** 7 PASS, 6 FAIL, about 7 n/e (player card, Stamps book, pity meter, Settings, combos, Team Tame, hatch multi-open and odds).
+- **Total:** 16 PASS, 11 FAIL.
+- **Blockers:** none.
+- **Majors:** M1 (Gifts render error), M2 (gate card spent in 0.4 s), M3 (nest prompt on phone).
