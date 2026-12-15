@@ -52,6 +52,8 @@ local Config = {
 	Blasters = require(script.Blasters),
 	-- pass 10 first session: arrival, sparkle first tame, starter nest, tomorrow preview (docs/first_session10.md)
 	FirstSession = require(script.FirstSession),
+	-- pass 10 empty servers: busier-server offer, life signs from other servers, global board tops (Logic/Alone)
+	Alone = require(script.Alone),
 }
 
 -- Lookups by id (built once)

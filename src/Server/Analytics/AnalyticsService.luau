@@ -72,6 +72,20 @@ local function getData(): any
 	return dataService
 end
 
+-- Pass 10: how long the player was the only one here (Social/AloneState). Nil-safe: a missing module logs zeros.
+local aloneState: any = nil
+local function getAlone(): any
+	if aloneState == nil then
+		local ok, res = pcall(function()
+			return require(script.Parent.Parent.Social.AloneState)
+		end)
+		if ok then
+			aloneState = res
+		end
+	end
+	return aloneState
+end
+
 local function sessionMinutes(player: Player): number
 	local t0 = sessionStart[player.UserId]
 	return if t0 then Logic.minutes(os.clock() - t0) else 0
@@ -241,6 +255,18 @@ local function endSession(player: Player)
 	AnalyticsService.custom(player, "SessionEnd", minutes, {
 		tostring(sessionTames[uid] or 0),
 		tostring(funnelStep),
+		Logic.bucketLabel(Logic.bucketFor(minutes, Contract.SessionBuckets)),
+	})
+	-- pass 10: SessionEnd has no custom field left (three is the platform limit), so the empty-server numbers ride on
+	-- a twin event logged with it: seconds alone this session, players in the server now, the same bucket label
+	local alone = getAlone()
+	local secondsAlone = 0
+	if alone ~= nil then
+		local okA, v = pcall(alone.secondsAlone, player)
+		secondsAlone = if okA and type(v) == "number" then math.floor(v) else 0
+	end
+	AnalyticsService.custom(player, "SessionAlone", secondsAlone, {
+		tostring(#Players:GetPlayers()),
 		Logic.bucketLabel(Logic.bucketFor(minutes, Contract.SessionBuckets)),
 	})
 end

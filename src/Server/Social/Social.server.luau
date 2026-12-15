@@ -9,6 +9,7 @@ local HubBoards = require(script.Parent.HubBoards)
 local FriendsService = require(script.Parent.FriendsService)
 local GroupPerkService = require(script.Parent.GroupPerkService)
 local CodesService = require(script.Parent.CodesService)
+local AloneService = require(script.Parent.AloneService)
 
 LeaderboardService.start()
 InviteService.start()
@@ -17,3 +18,4 @@ HubBoards.start()
 FriendsService.start()
 GroupPerkService.start()
 CodesService.start()
+AloneService.start() -- pass 10: busier-server offer, server registry, life signs, alone clock

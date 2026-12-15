@@ -598,6 +598,14 @@ Copy.celebrate = {
 	flockEnded = "You tagged {count} golden creatures",
 }
 
+-- Pass 10 empty servers: the one card offered to a player who has been alone a while (BusierOffer.luau).
+Copy.busier = {
+	title = "Join a busier island?",
+	body = "More players to tame with. Your progress is saved.",
+	join = "Join",
+	stay = "Stay",
+}
+
 -- Offer card kicker per OfferTrigger reason (Offers.show). Unknown reasons use Copy.panels.offerTitle.
 Copy.offerKickers = {
 	GateStuck = "Stuck at a gate?",

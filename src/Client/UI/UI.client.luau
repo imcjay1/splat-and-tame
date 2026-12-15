@@ -39,6 +39,7 @@ local Layout = require(UI.Layout)
 local Motion = require(UI.Motion)
 local NotifyPrep = require(UI.NotifyPrep)
 local Offers = require(UI.Offers)
+local BusierOffer = require(UI.BusierOffer)
 local PanelModels = require(UI.PanelModels)
 local Panels = require(UI.Panels)
 local GateSigns = require(UI.GateSigns)
@@ -55,6 +56,7 @@ local Theme = require(UI.Theme)
 local Ui = require(UI.UiKit)
 
 local Net = Deps.Net
+local AloneLogic = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("Alone")) :: any
 local player = Players.LocalPlayer
 
 local gui = Ui.make("ScreenGui", {
@@ -105,6 +107,7 @@ Hud.init(root)
 Toasts.init(root)
 Banners.init(root)
 Offers.init(root)
+BusierOffer.init(root)
 Panels.init(root, {
 	-- pass 9: a pod the player just bought plays the egg hatch (the rolls are already the server's)
 	playTame = function(r: any, ctx: any?)
@@ -209,6 +212,7 @@ local function applyLayout()
 		return LeaderboardModel.place(info.viewW, info.viewH, info.margin.right, info.margin.bottom, anchor, rowCount)
 	end, Notify.setSideClear)
 	Offers.applyLayout(info, rects.side)
+	BusierOffer.applyLayout(info)
 end
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(applyLayout)
 -- Pass 9: the player's "UI size" (Settings: Small, Normal, Large) is a factor on every UIScale (Layout.setUiSize),
@@ -629,6 +633,19 @@ NestSpot.init({
 
 Net.onEvent("EggShopState", function(slots: any, restockAt: number)
 	Panels.setEggShop(slots, restockAt)
+end)
+
+-- pass 10 empty servers: the busier-island card, and the ticker line about other servers (a low-priority info toast)
+Net.onEvent("BusierOffer", function(players: any)
+	BusierOffer.show(if type(players) == "number" then players else 0)
+end)
+local lastLifeSign = -math.huge
+Net.onEvent("LifeSign", function(text: any)
+	local now = os.clock()
+	if type(text) == "string" and #text <= 80 and AloneLogic.tickerAllow(lastLifeSign, now, #Players:GetPlayers(), Deps.Config.Alone) then
+		lastLifeSign = now
+		Toasts.showText("lifesign", text, "info", Deps.Config.Alone.life.seconds)
+	end
 end)
 
 Net.onEvent("OfferTrigger", function(offerId: string, reason: string)

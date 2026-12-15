@@ -406,6 +406,28 @@ local Remotes: { [string]: RemoteSpec } = {
 		returns = "{ member: boolean, podGranted: boolean }",
 		notes = "Pass 9 group perk: the Settings \"Check again\" button after joining the Kaizen Games group. The server re-reads Player:IsInGroup(Config.Boosts.group.groupId) (fresh, not cached), sets the GroupMember attribute and the +luck, and grants the one-time pod. Codes: Off (groupId is 0), NotReady.",
 	},
+	BusierOffer = {
+		kind = "Event",
+		dir = "S2C",
+		args = { { name = "players", type = "integer" } }, -- players in the server the card would send them to (0 = unknown)
+		owner = "Social",
+		notes = "Pass 10 empty servers: the player has been alone for Config.Alone.offer.aloneSeconds and a busier server (3 to 7 players) exists; the client queues one small dismissible card (Join a busier island?) through Present. It leaves by itself after offer.answerSeconds.",
+	},
+	BusierReply = {
+		kind = "Event",
+		dir = "C2S",
+		args = { { name = "choice", type = "string" } }, -- "Join" | "Stay" | "Gone" (the card timed out or was dropped; counts as nothing)
+		limit = { perSecond = 0.5, burst = 2 },
+		owner = "Social",
+		notes = "Pass 10: the answer to BusierOffer. Join: the server flushes the save, then TeleportService:TeleportToPlaceInstance to a registry server (it re-checks the pick; the client names none). Stay: counts toward the two-Stay limit (PlayerData.bonuses.busierStays). Unknown choices and replies with no offer pending are ignored.",
+	},
+	LifeSign = {
+		kind = "Event",
+		dir = "S2C",
+		args = { { name = "text", type = "string" } },
+		owner = "Social",
+		notes = "Pass 10: one ticker line about something that happened on another server (a Rare+ tame, a rebirth, a Thunderhead stage reached). Built on the server from fixed templates (Logic/Alone.TEXT) with a display name only; at most one per Config.Alone.life.tickerGapSeconds and only while the server has Config.Alone.life.maxPlayers players or fewer. The client shows it as a low-priority info toast.",
+	},
 	BoostSeen = {
 		kind = "Event",
 		dir = "C2S",
