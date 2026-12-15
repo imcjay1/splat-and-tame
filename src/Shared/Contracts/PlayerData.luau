@@ -168,7 +168,7 @@ export type Data = {
 	spin: { lastFreeDay: number, extra: number, total: number }, -- the daily wheel: UTC day of the last free spin, banked extra spins, lifetime spins
 
 	-- pass 9 retention boosts (additive, filled by fillMissing on load; no version bump)
-	bonuses: { groupPodClaimed: boolean, favouriteAsked: boolean, friendsTipSeen: boolean, comebackAt: number }, -- group pod given once; the favourite prompt and the friends tip shown once; os.time() of the last welcome-back boost (0 = never)
+	bonuses: { groupPodClaimed: boolean, favouriteAsked: boolean, friendsTipSeen: boolean, comebackAt: number, busierStays: number, busierOfferAt: number }, -- group pod given once; the favourite prompt and the friends tip shown once; os.time() of the last welcome-back boost (0 = never); pass 10 busier-server offer: Stay answers so far and os.time() of the last offer (0 = never)
 	codesRedeemed: { [string]: number }, -- Config.Codes code -> os.time() redeemed (never sent to the client)
 	-- pass 9 (additive, filled by fillMissing on load; no version bump)
 	stamps: { [string]: boolean }, -- StageId -> Stage Stamp claimed (Logic/StageStamps; kept across rebirths like the Index)
@@ -287,7 +287,7 @@ function PlayerData.default(now: number): Data
 		unlockBaseline = { stage = 0, level = 0, tames = 0 },
 		pods = { shiny = 0, goldChance = 0 },
 		spin = { lastFreeDay = 0, extra = 0, total = 0 },
-		bonuses = { groupPodClaimed = false, favouriteAsked = false, friendsTipSeen = false, comebackAt = 0 },
+		bonuses = { groupPodClaimed = false, favouriteAsked = false, friendsTipSeen = false, comebackAt = 0, busierStays = 0, busierOfferAt = 0 },
 		codesRedeemed = {},
 		stamps = {},
 		hatch = { opened = 0, intros = {}, newUids = {} },
@@ -724,6 +724,11 @@ function PlayerData.normaliseBonuses(data: any)
 	if type(b.comebackAt) ~= "number" or b.comebackAt ~= b.comebackAt then
 		b.comebackAt = 0
 	end
+	for _, k in { "busierStays", "busierOfferAt" } do
+		if type(b[k]) ~= "number" or b[k] ~= b[k] or b[k] < 0 then
+			b[k] = 0
+		end
+	end
 	if type(data.boosts) == "table" and (type(data.boosts.comebackUntil) ~= "number" or data.boosts.comebackUntil ~= data.boosts.comebackUntil) then
 		data.boosts.comebackUntil = 0
 	end
@@ -824,7 +829,7 @@ export type ClientState = {
 	pods: { shiny: number, goldChance: number },
 	lastOnlineAt: number, -- for the "while you were away" line
 	spin: { lastFreeDay: number, extra: number, total: number }, -- pass 9: the daily wheel
-	bonuses: { groupPodClaimed: boolean, favouriteAsked: boolean, friendsTipSeen: boolean, comebackAt: number }, -- pass 9 (codesRedeemed stays on the server)
+	bonuses: { groupPodClaimed: boolean, favouriteAsked: boolean, friendsTipSeen: boolean, comebackAt: number, busierStays: number, busierOfferAt: number }, -- pass 9 (codesRedeemed stays on the server); pass 10 busier-server offer counters
 	stamps: { [string]: boolean }, -- pass 9: StageId -> Stage Stamp claimed
 	hatch: HatchState, -- pass 9 egg hatch: pods opened, intros seen, NEW pets
 	nest: NestState, -- pass 9 Paint Nest
@@ -899,7 +904,7 @@ function PlayerData.toClientState(
 		pods = table.clone(d.pods),
 		lastOnlineAt = d.lastOnlineAt,
 		spin = table.clone(d.spin),
-		bonuses = table.clone(d.bonuses or { groupPodClaimed = false, favouriteAsked = false, friendsTipSeen = false, comebackAt = 0 }),
+		bonuses = table.clone(d.bonuses or { groupPodClaimed = false, favouriteAsked = false, friendsTipSeen = false, comebackAt = 0, busierStays = 0, busierOfferAt = 0 }),
 		stamps = table.clone(d.stamps or {}),
 		hatch = PlayerData.hatchForClient(d.hatch),
 		nest = PlayerData.nestForClient(d.nest),

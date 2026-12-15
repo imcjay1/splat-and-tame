@@ -16,6 +16,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Client = script.Parent.Parent
 local UI = Client:WaitForChild("UI")
+local AloneHints = require(UI:WaitForChild("AloneHints"))
 local BoostCopy = require(UI:WaitForChild("BoostCopy"))
 local ClientState = require(UI:WaitForChild("ClientState"))
 local Deps = require(UI:WaitForChild("Deps"))
@@ -135,6 +136,7 @@ local function friendsTip()
 	if not Coach then
 		return
 	end
+	AloneHints.waitVisible() -- pass 10: "play with friends" needs someone here; it waits until a second player joins
 	waitQuiet(3)
 	Coach.set(BoostCopy.friendsTip, "heart")
 	Net.send("BoostSeen", "FriendsTip", nil)

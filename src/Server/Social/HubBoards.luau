@@ -25,6 +25,7 @@ local Rules = require(Shared:WaitForChild("Logic"):WaitForChild("Achievements"))
 
 local Bridge = require(script.Parent.SocialBridge)
 local Logic = require(script.Parent.HubBoardLogic)
+local AloneLogic = require(Shared:WaitForChild("Logic"):WaitForChild("Alone"))
 
 local HubBoards = {}
 
@@ -502,9 +503,12 @@ end
 
 local function drawAll()
 	local clock = os.clock()
+	-- pass 10: a server of three or fewer shows only the all-time global tops (the ordered stores, cached), so the
+	-- boards are never a short list of the one or two players here
+	local mode = AloneLogic.boardMode(#Players:GetPlayers(), Config.Alone)
 	for _, face in faces do
 		-- with no DataStore (Studio) the board stays on "This server", drawn from the players here
-		local pages = Logic.pagesShown(face.board.pages, offline)
+		local pages = AloneLogic.pagesFor(Logic.pagesShown(face.board.pages, offline), mode)
 		local ok, err = pcall(draw, face, Logic.pageAt(pages, clock, A.boardPageSeconds))
 		if not ok then
 			warnOnce("draw", "hub board draw failed: " .. tostring(err))
@@ -684,7 +688,11 @@ function HubBoards.start()
 			if next(faces) ~= nil then
 				failures = if readAll() then 0 else failures + 1
 			end
-			task.wait(Logic.nextDelay(A.boardRefreshSeconds, failures))
+			local every = A.boardRefreshSeconds
+			if AloneLogic.boardMode(#Players:GetPlayers(), Config.Alone) == "Global" then
+				every = math.max(every, Config.Alone.boards.refreshSeconds) -- small server: read the tops every 5 minutes
+			end
+			task.wait(Logic.nextDelay(every, failures))
 		end
 	end)
 end
