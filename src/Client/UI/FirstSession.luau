@@ -156,8 +156,34 @@ local function tomorrow(joinedAt: number)
 	end)
 end
 
+-- Studio only: Players.LocalPlayer.DevHooks.Call (a client BindableFunction, the client twin of the server's
+-- ServerStorage.DevHooks.Call), action "present" -> Present.devState() (current item, drawn, holds, queued, whether
+-- the HUD is hidden for it and for how long). The tester logs it from a client-context script.
+local function devHooks()
+	if not game:GetService("RunService"):IsStudio() then
+		return
+	end
+	local player = Players.LocalPlayer
+	if player:FindFirstChild("DevHooks") then
+		return
+	end
+	local folder = Instance.new("Folder")
+	folder.Name = "DevHooks"
+	local call = Instance.new("BindableFunction")
+	call.Name = "Call"
+	call.OnInvoke = function(action: string)
+		if action == "present" then
+			return (Present :: any).devState()
+		end
+		return { ok = false, error = "unknown action " .. tostring(action) }
+	end
+	call.Parent = folder
+	folder.Parent = player
+end
+
 function FirstSession.start()
 	local joinedAt = os.clock()
+	devHooks()
 	task.spawn(function()
 		ClientState.waitForReady()
 		local s = ClientState.get()
