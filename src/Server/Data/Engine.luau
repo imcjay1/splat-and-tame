@@ -2082,6 +2082,8 @@ function Engine.create(deps: Deps)
 			-- pass 4
 			"copies", "level", "xp", "tree", "bonusPoints", "milestones", "rush", "weekly", "onboarding", "unlockSeen",
 			"unlockBaseline", "pods", "lastOnlineAt", "stamps",
+			-- pass 9 (QA pass 9, v144: the blaster state stayed stale on the client after a reset)
+			"achievements", "title", "alphasTamed", "spin", "bonuses", "hatch", "nest", "blasters", "passes",
 		} do
 			touch(s, path)
 		end

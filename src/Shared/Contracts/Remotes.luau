@@ -222,6 +222,15 @@ local Remotes: { [string]: RemoteSpec } = {
 		returns = "{ title: string }",
 		notes = "Pass 9. Wears a title the player owns (the title of a claimed achievement), or \"\" for none. The server sets the Title player attribute and redraws the nameplate. Codes: Invalid, Locked (not owned), NotReady.",
 	},
+	BlasterAction = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "action", type = "string" }, { name = "tierId", type = "string" } },
+		limit = { perSecond = 3, burst = 6 },
+		owner = "Creatures",
+		returns = "{ blasters: PlayerData.BlasterState, price: number? }",
+		notes = "Pass 9 blasters. action = buy (coins; Config.Blasters, Logic/BlasterTiers.canBuy: the tier must be open at the player's highest stage), equip (an owned tier) or seen (the new-tier moment was shown). Buying also equips. The server sets the BlasterTier player attribute and swaps the held model. Codes: Invalid, Locked, Owned, NotEnoughCoins, NotReady.",
+	},
 	GetProfile = {
 		kind = "Function",
 		dir = "C2S",

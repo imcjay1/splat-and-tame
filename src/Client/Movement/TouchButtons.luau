@@ -37,6 +37,22 @@ local rootScale: UIScale
 local buttons: { [string]: Button } = {}
 local hudModule: any = nil
 
+-- The HUD's tap-only drop-downs (Hud.dropDownOpen), false while the HUD is not loaded.
+local function dropDownBusy(within: number): boolean
+	if hudModule == nil then
+		local mod = UI:FindFirstChild("Hud")
+		if mod and mod:IsA("ModuleScript") then
+			local ok, m = pcall(require, mod)
+			hudModule = if ok then m else false
+		end
+	end
+	if hudModule and type((hudModule :: any).dropDownOpen) == "function" then
+		local ok, v = pcall((hudModule :: any).dropDownOpen, within)
+		return ok and v == true
+	end
+	return false
+end
+
 local function draw(b: Button)
 	if b.breathe then
 		pcall(function()
@@ -75,6 +91,10 @@ local function draw(b: Button)
 	hit.Parent = b.frame
 	Blocks7.pressable(hit, face)
 	hit.Activated:Connect(function()
+		-- a tap meant for the HUD's fan or gate detail (drawn over the tiles) never toggles sprint or auto-run
+		if dropDownBusy(0.35) then
+			return
+		end
 		b.onTap()
 	end)
 	if b.on then
@@ -185,7 +205,7 @@ local function autoAvailable(): boolean
 	return walked >= AUTO_AFTER or (b ~= nil and (b.lit or b.on))
 end
 
--- Called a few times a second: place above the jump keep-out, or hide.
+-- Called a few times a second: place above the jump keep-out, or hide (also while a HUD drop-down is open over them).
 function TouchButtons.update(allowed: boolean)
 	if not gui then
 		return
@@ -194,7 +214,7 @@ function TouchButtons.update(allowed: boolean)
 	local tg = pg and pg:FindFirstChild("TouchGui")
 	local jump = tg and tg:FindFirstChild("JumpButton", true)
 	local size = gui.AbsoluteSize
-	local show = allowed and UserInputService.TouchEnabled and tg ~= nil and tg:IsA("ScreenGui") and tg.Enabled
+	local show = allowed and not dropDownBusy(0) and UserInputService.TouchEnabled and tg ~= nil and tg:IsA("ScreenGui") and tg.Enabled
 		and jump ~= nil and jump:IsA("GuiObject") and jump.AbsoluteSize.X > 0 and visibleChain(jump, tg)
 		and size.X >= 10 and size.Y >= 10
 	if not show then

@@ -279,21 +279,21 @@ local function updateEdge(pos: Vector3?)
 			insetsAt = now
 			pcall(refreshInsets, vp.X, vp.Y)
 		end
-		shown, x, y, rot = GuideMath.edgeArrow(v.X, v.Y, v.Z > 0, vp.X, vp.Y, nil, insets)
-		if shown then
-			-- then slide along the edge off every HUD button and the coach bubble, read live (QA ui7b N7: the disc
-			-- sat on the rail tiles and peeked over the tip pill). HUD rects are in the inset space; this gui is not.
-			local dy = GuiService:GetGuiInset().Y
-			local avoid = {}
-			for _, r in HudRects.list() do
-				table.insert(avoid, { x = r.x, y = r.y + dy, w = r.w, h = r.h })
-			end
-			local okC, cr = pcall(Coach.rect)
-			if okC and cr then
-				table.insert(avoid, { x = cr.x, y = cr.y + dy, w = cr.w, h = cr.h })
-			end
-			x, y = GuideMath.clearAlongEdge(x, y, holder.AbsoluteSize.X, avoid, vp.X, vp.Y)
+		-- clear of every HUD button, the coach bubble and the touch controls (HudRects: the stick, jump and fire zones,
+		-- the fire button and Sprint), read live, and below Roblox's top bar (QA ui7b N7; QA pass 9, v144). HUD rects
+		-- are in the inset space; this gui is not.
+		local dy = GuiService:GetGuiInset().Y
+		local avoid = {}
+		for _, r in HudRects.list() do
+			table.insert(avoid, { x = r.x, y = r.y + dy, w = r.w, h = r.h })
 		end
+		local okC, cr = pcall(Coach.rect)
+		if okC and cr then
+			table.insert(avoid, { x = cr.x, y = cr.y + dy, w = cr.w, h = cr.h })
+		end
+		shown, x, y, rot = GuideMath.placeEdge(v.X, v.Y, v.Z > 0, vp.X, vp.Y, {
+			insets = insets, avoid = avoid, size = math.max(holder.AbsoluteSize.X, 40), topBar = dy,
+		})
 	end
 	if shown then
 		holder.Position = UDim2.fromOffset(x, y)

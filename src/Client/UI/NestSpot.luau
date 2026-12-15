@@ -2,7 +2,7 @@
 -- Paint Nest on the plot (pass 9, R9). Roblox runtime. Finds the nest pedestal (CollectionService tag
 -- World.Tags.PaintNest, placed by the hub builder within about 20 studs of the plot spawn) inside the local player's
 -- own plot, and draws on it, locally: a billboard with the nest's state ("Ready!" with the pod wobbling, or the time
--- left) and an "Open nest" prompt that opens the Nest panel. A pedestal outside every plot (a shared hub one) shows
+-- left) and, once a pod is nested, an "Open nest" prompt that opens the Nest panel. A pedestal outside every plot (a shared hub one) shows
 -- for everyone. Also says once, as a toast, when a nested pod becomes ready (and on join if one already is).
 -- Everything here only reads the saved state; CollectNest on the server is the only gate.
 
@@ -117,6 +117,7 @@ local function build(inst: Instance)
 	prompt.HoldDuration = 0
 	prompt.MaxActivationDistance = 12
 	prompt.RequiresLineOfSight = false
+	prompt.Enabled = false -- on once a pod is nested (tick, NestModel.promptOn)
 	prompt.Parent = part
 	PromptUi.style(prompt) -- the shared Paintbox prompt card, like every other prompt
 	prompt.Triggered:Connect(function()
@@ -157,8 +158,12 @@ local function tick()
 		end
 	end
 	local text = if ready > 0 then N.ready elseif soon then NestModel.timeText(soon.left or 0) else N.title
+	local promptOn = NestModel.promptOn(list)
 	for _, spot in spots do
 		spot.line.Text = text
+		if spot.prompt.Enabled ~= promptOn then
+			spot.prompt.Enabled = promptOn
+		end
 		spot.icon.Image = if podFor then Blocks7.Icons7.get(ShopModel.eggArt(podFor, Blocks7.Icons7)) else Blocks7.Icons7.get("egg")
 		local want = ready > 0 and not Motion.isReduced()
 		if want ~= spot.wobbling then

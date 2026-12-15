@@ -195,7 +195,7 @@ GiftsPanel.setNextEvent(function(): (string?, number?)
 	if event.nextId ~= "" and event.nextAt > ClientState.serverNow() then
 		return event.nextId, event.nextAt
 	end
-	local g = S.nextGlobal(EV, ClientState.serverNow())
+	local g = S.nextGlobal(Cfg, ClientState.serverNow())
 	if g then
 		return g.id, g.startsAt
 	end

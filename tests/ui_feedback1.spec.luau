@@ -58,7 +58,7 @@ t.test("rewards: next pet slot countdown", function()
 	-- Meadow_03 is the first PetSlot stage: from Meadow_02 it is 2 gates away
 	t.eq(RM.stagesToNextSlot(s, StageList :: any, next2, 5), 2)
 	t.eq(RM.stagesToNextSlot(s, StageList :: any, idx.byId.Meadow_03, 5), 1)
-	t.eq(RM.slotCountdownText(2, Copy.stage, render), "Next pet slot in 2 stages")
+	t.eq(RM.slotCountdownText(2, Copy.stage, render), "Pet slot in 2 stages")
 	t.eq(RM.slotCountdownText(1, Copy.stage, render), nil, "the gives line already says it")
 	t.eq(RM.slotCountdownText(nil, Copy.stage, render), nil)
 	-- from stage 4 the next slot stage is Meadow_08

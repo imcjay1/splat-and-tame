@@ -1,0 +1,144 @@
+{
+  "name": "W_Sprinkler",
+  "kitId": "W_Sprinkler",
+  "def": "tools/voxel/defs/weapons/W_Sprinkler.py",
+  "variant": null,
+  "group": "weapons",
+  "category": "weapon",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 580,
+  "tags": [
+    "weapon",
+    "held",
+    "blaster"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    10,
+    15,
+    20
+  ],
+  "span": 20,
+  "footprintStuds": [
+    2.5,
+    3.75,
+    5.0
+  ],
+  "meshSizeStuds": [
+    2.5,
+    3.75,
+    4.75
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.875,
+    0.125
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 580,
+  "budget": 1800,
+  "overBudget": false,
+  "voxelCount": 975,
+  "roles": [
+    "accent2",
+    "cloth2",
+    "glow",
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "ink",
+    "ink.light",
+    "orange",
+    "orange.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "W_Sprinkler",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 510,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.5,
+        3.75,
+        4.75
+      ],
+      "centre": [
+        0.0,
+        1.875,
+        -0.125
+      ],
+      "colour": null
+    },
+    {
+      "name": "W_Sprinkler_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 70,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        1.5,
+        2.75,
+        3.75
+      ],
+      "centre": [
+        0.0,
+        2.125,
+        -0.625
+      ],
+      "colour": {
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "eae16d0ca0365b5b",
+  "glbHash": "12bbc5f1836aaab8",
+  "textureHash": {},
+  "spec": "",
+  "sockets": {
+    "grip": {
+      "centreStuds": [
+        0.0,
+        0.5,
+        1.125
+      ],
+      "note": "centre of the hand on the grip"
+    },
+    "muzzle": {
+      "centreStuds": [
+        0.0,
+        1.625,
+        -2.5
+      ],
+      "note": "nozzle mouth: paint shots leave here, along -Z"
+    }
+  },
+  "files": {
+    "glb": "assets/kit/meshes/W_Sprinkler.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

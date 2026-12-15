@@ -44,8 +44,8 @@ TIERS = {"F": 0.25, "S": 0.5, "T": 1.0}
 TIER_OF = {v: k for k, v in TIERS.items()}
 PREFIXES = {"T": "terrain", "K": "sky", "N": "nature", "C": "candy", "X": "crystal", "St": "storm", "G": "structures",
             "F": "structures", "O": "structures", "B": "structures", "H": "hub", "P": "hub", "L": "landmarks",
-            "D": "decor"}
-KITID = re.compile(r"^(St|T|N|C|X|G|F|O|H|P|L|K|B|D)_[A-Z][A-Za-z0-9]*(_[A-Za-z0-9]+)*$")
+            "D": "decor", "W": "weapons"}
+KITID = re.compile(r"^(St|T|N|C|X|G|F|O|H|P|L|K|B|D|W)_[A-Z][A-Za-z0-9]*(_[A-Za-z0-9]+)*$")
 
 
 class DefRef(str):

@@ -117,6 +117,11 @@ function StageStrip.showDetail(seconds: number?)
 	task.delay((seconds or DETAIL_SECONDS) + 0.05, applyDetail)
 end
 
+-- Is the compact gate detail (a tap-only drop-down) open?
+function StageStrip.detailShown(): boolean
+	return detailShowing()
+end
+
 function StageStrip.hideDetail()
 	detailUntil = 0
 	applyDetail()
@@ -422,7 +427,10 @@ function StageStrip.refresh()
 	els.sub.Visible = false
 	els.contHolder.Visible = homeMode
 	els.contHit.Visible = homeMode
-	els.mapHint.Visible = homeMode
+	-- the compact pill has no room for the Map word or the sub-line (they are 0 x 0 there): hidden, not cut to "..."
+	-- (QA pass 9, phone: TEXT-DOTS on "Cross the bridge" and "Map")
+	els.mapHint.Visible = homeMode and not compact
+	els.contSub.Visible = not compact
 	els.mapIcon.Visible = homeMode
 	els.badgeNum.Visible = not homeMode
 	els.badgeIcon.Visible = homeMode

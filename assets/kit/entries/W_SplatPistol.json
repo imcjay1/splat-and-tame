@@ -1,0 +1,143 @@
+{
+  "name": "W_SplatPistol",
+  "kitId": "W_SplatPistol",
+  "def": "tools/voxel/defs/weapons/W_SplatPistol.py",
+  "variant": null,
+  "group": "weapons",
+  "category": "weapon",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 434,
+  "tags": [
+    "weapon",
+    "held",
+    "blaster"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    8,
+    13,
+    18
+  ],
+  "span": 18,
+  "footprintStuds": [
+    2.0,
+    3.25,
+    4.5
+  ],
+  "meshSizeStuds": [
+    1.5,
+    3.0,
+    4.25
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.5,
+    0.125
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 434,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 551,
+  "roles": [
+    "accent2",
+    "accent2.light",
+    "accent2.shade",
+    "cloth2",
+    "glow",
+    "ink",
+    "ink.light",
+    "orange",
+    "orange.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "W_SplatPistol",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 386,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        1.5,
+        3.0,
+        4.25
+      ],
+      "centre": [
+        0.0,
+        1.5,
+        -0.125
+      ],
+      "colour": null
+    },
+    {
+      "name": "W_SplatPistol_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 48,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        1.0,
+        2.5,
+        3.25
+      ],
+      "centre": [
+        0.0,
+        1.75,
+        -0.625
+      ],
+      "colour": {
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "7169b7a05c63e284",
+  "glbHash": "98be5067e1eb6af7",
+  "textureHash": {},
+  "spec": "",
+  "sockets": {
+    "grip": {
+      "centreStuds": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "note": "centre of the hand on the grip"
+    },
+    "muzzle": {
+      "centreStuds": [
+        0.0,
+        1.5,
+        -2.25
+      ],
+      "note": "nozzle mouth: paint shots leave here, along -Z"
+    }
+  },
+  "files": {
+    "glb": "assets/kit/meshes/W_SplatPistol.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

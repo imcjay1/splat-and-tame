@@ -1798,6 +1798,11 @@ function Schema.validate(c: Config): { string }
 		Schema.validateSounds(c.Sounds, err)
 	end
 
+	-- Pass 9 blasters (absent in configs built before them)
+	if (c :: any).Blasters ~= nil then
+		Schema.validateBlasters((c :: any).Blasters, #(c.Stages or {}), c.Combat, err)
+	end
+
 	-- Pass 9 boosts and codes (absent in configs built before them)
 	if c.Boosts ~= nil then
 		local eggIds: { [string]: boolean } = {}
@@ -1808,6 +1813,73 @@ function Schema.validate(c: Config): { string }
 	end
 
 	return errors
+end
+
+-- Blasters (pass 9, blasters9): ids unique, orders 1..n, W_ kit pieces, unlock stages rising inside the stage
+-- list, each tier painting faster than the last, splash within the combat cap, the starter free at stage 1.
+-- (Logic/BlasterTiers.check holds the same rules for tests; Schema cannot require it.)
+function Schema.validateBlasters(b: any, stageCount: number, combat: any, err: (string, ...any) -> ())
+	if type(b) ~= "table" or type(b.tiers) ~= "table" or #b.tiers == 0 then
+		err("Blasters: tiers missing")
+		return
+	end
+	local function n(v: any): number
+		return if type(v) == "number" and v == v then v else -1
+	end
+	local ids: { [string]: boolean } = {}
+	local byOrder: { [number]: any } = {}
+	for _, t in b.tiers do
+		if type(t.id) ~= "string" or ids[t.id] then
+			err("Blasters: tier id missing or repeated: %s", tostring(t.id))
+		else
+			ids[t.id] = true
+		end
+		byOrder[n(t.order)] = t
+		if type(t.kitId) ~= "string" or string.sub(t.kitId, 1, 2) ~= "W_" then
+			err("Blasters.%s: kitId must be a W_ piece", tostring(t.id))
+		end
+		if type(t.name) ~= "string" or t.name == "" then
+			err("Blasters.%s: name missing", tostring(t.id))
+		end
+		if not (n(t.paintColour) >= 0 and n(t.paintColour) <= 0xFFFFFF) then
+			err("Blasters.%s: paintColour must be 0xRRGGBB", tostring(t.id))
+		end
+		if not (n(t.unlockStage) >= 1 and n(t.unlockStage) <= stageCount) then
+			err("Blasters.%s: unlockStage out of range", tostring(t.id))
+		end
+		if not (n(t.priceGateShare) >= 0 and n(t.priceGateShare) <= 2) then
+			err("Blasters.%s: priceGateShare must be 0..2", tostring(t.id))
+		end
+		for _, k in { "damage", "fireRate", "splash" } do
+			if not (n(t[k]) >= 0 and n(t[k]) <= 3) then
+				err("Blasters.%s: %s must be 0..3", tostring(t.id), k)
+			end
+		end
+		local cap = combat and combat.blaster and combat.blaster.targetCaps and combat.blaster.targetCaps.splash
+		if type(cap) == "number" and n(t.splash) > cap then
+			err("Blasters.%s: splash over Combat.blaster.targetCaps.splash", tostring(t.id))
+		end
+	end
+	for i = 1, #b.tiers do
+		local t, p = byOrder[i], byOrder[i - 1]
+		if t == nil then
+			err("Blasters: orders must run 1..%d", #b.tiers)
+		elseif p ~= nil then
+			if n(t.unlockStage) <= n(p.unlockStage) then
+				err("Blasters.%s: unlockStage must rise tier by tier", tostring(t.id))
+			end
+			if (1 + n(t.damage)) * (1 + n(t.fireRate)) <= (1 + n(p.damage)) * (1 + n(p.fireRate)) then
+				err("Blasters.%s: each tier must paint faster than the last", tostring(t.id))
+			end
+		end
+	end
+	local s = byOrder[1]
+	if s == nil or s.id ~= b.starter or s.priceGateShare ~= 0 or s.unlockStage ~= 1 then
+		err("Blasters.starter must be the free tier 1, open at stage 1")
+	end
+	if not (n(b.holdScale) > 0 and n(b.holdScale) <= 2) then
+		err("Blasters.holdScale must be 0..2")
+	end
 end
 
 -- Sounds (pass 9): every key has a playable id or a fallback that has one, a known group, sane mix numbers, and

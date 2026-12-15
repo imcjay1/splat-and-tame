@@ -227,6 +227,21 @@ function PromptModel.gateVariant(seen: { [string]: boolean }, stageId: string): 
 	return if seen[stageId] then "compact" else "full"
 end
 
+-- A gate prompt's hold: every gate opens with the same hold once it is ready (QA pass 9 m5); while it is not ready
+-- a press is an instant "not yet" (Gates reads PromptReady and shakes the card).
+PromptModel.GATE_HOLD = 0.6
+function PromptModel.gateHold(state: string): number
+	return if state == "ready" then PromptModel.GATE_HOLD else 0
+end
+
+-- A full card only counts as seen once the player could read it (QA pass 9 M2: walking past the prompt's range
+-- showed it for 0.4 s and burned the one showing): it must stay on screen for at least GATE_FULL_MIN_READ seconds,
+-- or the player must interact with it (start the hold, or trigger the prompt).
+PromptModel.GATE_FULL_MIN_READ = 2.5
+function PromptModel.gateFullCounts(shownSeconds: number, interacted: boolean, minSeconds: number?): boolean
+	return interacted or shownSeconds >= (minSeconds or PromptModel.GATE_FULL_MIN_READ)
+end
+
 -- The reward strip: up to `max` tiles, the best creatures first (silhouettes with their rarity), then the features the
 -- gate unlocks, then the pet slot. creatures: { { id, rarity } } best first; features: { featureId }.
 export type RewardTile = { kind: string, id: string, rarity: string? }

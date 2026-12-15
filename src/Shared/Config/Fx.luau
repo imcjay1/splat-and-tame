@@ -358,6 +358,9 @@ Fx.gateOpen = {
 	confettiSpec = { tex = "fx_confetti", size = { 0.55, 0.45 }, life = { 3.2, 4.4 }, speed = { 1, 4 }, accel = { 0, -7, 0 },
 		drag = 0.7, rot = { 0, 360 }, rotSpeed = { -300, 300 }, shape = "Box" },
 	fallbackDelay = 1.2, -- the StageUnlocked notify plays the old burst only if no barrier opened by then
+	-- the beats' spacing (QA pass 9 m4: shatter, path and confetti landed within 0.2 s and read as one hit): the path
+	-- starts at least pathAfter s after the shatter (and once the gate card is up), the confetti confettiAfter s later
+	beats = { pathAfter = 0.7, confettiAfter = 0.6 },
 }
 
 ---------------------------------------------------------------- pass 9: coin numbers and income ticks

@@ -1,0 +1,143 @@
+{
+  "name": "W_PrismLauncher",
+  "kitId": "W_PrismLauncher",
+  "def": "tools/voxel/defs/weapons/W_PrismLauncher.py",
+  "variant": null,
+  "group": "weapons",
+  "category": "weapon",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1052,
+  "tags": [
+    "weapon",
+    "held",
+    "blaster"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    16,
+    26,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    4.0,
+    6.5,
+    8.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    6.25,
+    7.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.125,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1052,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 2939,
+  "roles": [
+    "accent",
+    "accent2",
+    "accent2.light",
+    "cloud",
+    "glass",
+    "glow",
+    "gold",
+    "ink",
+    "ink.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "W_PrismLauncher",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 722,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        4.75,
+        7.5
+      ],
+      "centre": [
+        0.0,
+        2.375,
+        -0.25
+      ],
+      "colour": null
+    },
+    {
+      "name": "W_PrismLauncher_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 330,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        3.5,
+        5.25,
+        5.75
+      ],
+      "centre": [
+        0.0,
+        3.625,
+        -1.125
+      ],
+      "colour": {
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "71759e37d8c0aff2",
+  "glbHash": "24ea312df5958678",
+  "textureHash": {},
+  "spec": "",
+  "sockets": {
+    "grip": {
+      "centreStuds": [
+        0.0,
+        0.5,
+        2.375
+      ],
+      "note": "centre of the hand on the grip"
+    },
+    "muzzle": {
+      "centreStuds": [
+        0.0,
+        2.375,
+        -4.0
+      ],
+      "note": "nozzle mouth: paint shots leave here, along -Z"
+    }
+  },
+  "files": {
+    "glb": "assets/kit/meshes/W_PrismLauncher.glb"
+  },
+  "timings": {
+    "build": 0.043,
+    "mesh": 0.017,
+    "bake": 0.103,
+    "render": 0.0
+  }
+}

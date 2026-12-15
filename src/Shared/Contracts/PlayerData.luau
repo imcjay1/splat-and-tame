@@ -175,7 +175,14 @@ export type Data = {
 	-- pass 9 egg hatch and Paint Nest (additive, filled by fillMissing on load; no version bump)
 	hatch: HatchState,
 	nest: NestState,
+	-- pass 9 blasters (additive, filled by fillMissing on load; no version bump)
+	blasters: BlasterState,
 }
+
+-- Pass 9 paint blaster tiers (Config.Blasters, Logic/BlasterTiers): the tiers bought (kept across rebirths), the one
+-- in the hand, and the tiers whose opening moment the player has been shown. The starter is always owned.
+export type BlasterState = { owned: { [string]: boolean }, equipped: string, seen: { [string]: boolean } }
+PlayerData.STARTER_BLASTER = "SplatPistol" -- Config.Blasters.starter; tests/blasters9_tiers.spec.luau checks it
 
 -- Pass 9 egg hatch: pods opened (the Faster option unlocks after 10), the one-time intros seen, and the pets hatched
 -- and not looked at yet (their NEW tag; newest last, at most HATCH_NEW_MAX).
@@ -285,6 +292,7 @@ function PlayerData.default(now: number): Data
 		stamps = {},
 		hatch = { opened = 0, intros = {}, newUids = {} },
 		nest = { slots = {} },
+		blasters = { owned = { [PlayerData.STARTER_BLASTER] = true }, equipped = PlayerData.STARTER_BLASTER, seen = { [PlayerData.STARTER_BLASTER] = true } },
 	}
 end
 
@@ -820,6 +828,7 @@ export type ClientState = {
 	stamps: { [string]: boolean }, -- pass 9: StageId -> Stage Stamp claimed
 	hatch: HatchState, -- pass 9 egg hatch: pods opened, intros seen, NEW pets
 	nest: NestState, -- pass 9 Paint Nest
+	blasters: BlasterState, -- pass 9 paint blaster tiers
 }
 
 export type PetBuffs = { Paint: number, Coins: number, Luck: number, Speed: number, Reach: number }
@@ -894,7 +903,30 @@ function PlayerData.toClientState(
 		stamps = table.clone(d.stamps or {}),
 		hatch = PlayerData.hatchForClient(d.hatch),
 		nest = PlayerData.nestForClient(d.nest),
+		blasters = PlayerData.blastersForClient(d.blasters),
 	}
+end
+
+-- Copy of the blaster state with its shape checked (a damaged save never reaches the client as a bad table). Which
+-- ids exist is Config's business: the server normalises against Config.Blasters (Logic/BlasterTiers.normalise).
+function PlayerData.blastersForClient(b: any): BlasterState
+	local out: BlasterState = { owned = {}, equipped = PlayerData.STARTER_BLASTER, seen = {} }
+	if type(b) == "table" then
+		for _, key in { "owned", "seen" } do
+			if type(b[key]) == "table" then
+				for id, v in b[key] do
+					if type(id) == "string" and v == true then
+						(out :: any)[key][id] = true
+					end
+				end
+			end
+		end
+		if type(b.equipped) == "string" and out.owned[b.equipped] then
+			out.equipped = b.equipped
+		end
+	end
+	out.owned[PlayerData.STARTER_BLASTER] = true
+	return out
 end
 
 function PlayerData.hatchForClient(h: HatchState?): HatchState

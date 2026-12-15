@@ -156,6 +156,7 @@ World.PlayerAttributes = {
 	GroupMember = "GroupMember", -- boolean, in the Kaizen Games group (Config.Boosts.group.groupId; never set while it is 0)
 	-- pass 9
 	Title = "Title", -- string, Config.Achievements.titles id the player wears ("" = none); Social sets it, the nameplate and profile card read it
+	BlasterTier = "BlasterTier", -- string, Config.Blasters tier id in the player's hand; Creatures (BlasterTierService) sets it, BlasterRig builds the held model from it
 }
 -- Feature locks (ui/motion4 Locks): the server sets one player attribute per Config.Unlocks feature, named
 -- UnlockAttributePrefix .. featureId, to true (open) or the requirement text Logic/Design4.unlockAttribute builds

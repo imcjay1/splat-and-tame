@@ -132,7 +132,12 @@ t.test("everything at once: PC and tablet get three columns that never scroll; p
 			local ladderBottom = (d.ladder :: any).button.y + (d.ladder :: any).button.h + 6
 			t.ok(ladderBottom <= p.detailCol.h and d.first <= p.detailCol.h,
 				string.format("%s: Equip, Level up and the ladder strip on the first screen (%d of %d)", v.name, ladderBottom, p.detailCol.h))
-			t.ok(d.equip.y == d.levelUp.y and d.levelUp.y == d.release.y, v.name .. ": the three actions in one row")
+			-- QA pass 9: Equip, Level up and the fuse button in one row; Release (the rarest action) under the fold, so the
+			-- ladder's step title and line are on the first screen too
+			local lb = (d.ladder :: any).button
+			t.ok(d.equip.y == d.levelUp.y and d.levelUp.y == lb.y, v.name .. ": the three actions in one row")
+			local ex = d.extra :: any
+			t.ok(ex.result.y + ex.result.h <= d.first and d.first <= p.detailCol.h, v.name .. ": the step title and line on the first screen")
 			-- the strip heads the grid column only, so the detail column has the full height
 			t.ok(p.strip.rect.w <= p.gridCol.w and p.detailCol.y == 0, v.name)
 			-- QA ui8: Sort and Show left the strip for one filter button, so the team slots are touch targets

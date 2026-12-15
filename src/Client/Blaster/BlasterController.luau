@@ -35,6 +35,9 @@ local Combat = require(Shared:WaitForChild("Config"):WaitForChild("Combat")) :: 
 
 local AimAssist = require(script.Parent.AimAssist)
 local StateView = require(script.Parent.StateView)
+local HoldPose = require(script.Parent.HoldPose)
+local FirstPersonBlaster = require(script.Parent.FirstPersonBlaster)
+local BlasterTiers = require(Shared:WaitForChild("Logic"):WaitForChild("BlasterTiers")) :: any
 local Effects = require(script.Parent.Effects)
 local PoseSmoother = require(script.Parent.PoseSmoother)
 local Sfx = require(script.Parent.Sfx)
@@ -132,7 +135,10 @@ end
 
 local function fireRateNow(): number
 	local u = Config.UpgradeById.FireRate
-	return math.min(BL.caps.fireRate, AimAssist.upgradeValue(u.base, u.perLevel, StateView.upgradeLevel("FireRate")))
+	-- pass 9: the equipped blaster tier's fire rate percent (the server's Blasters stat provider adds the same)
+	local tier = Config.Blasters and BlasterTiers.tier(Config.Blasters, StateView.blasterTier())
+	local pct = if tier then tier.fireRate else 0
+	return math.min(BL.caps.fireRate, AimAssist.upgradeValue(u.base, u.perLevel, StateView.upgradeLevel("FireRate")) * (1 + pct))
 end
 
 local function charRoot(): BasePart?
@@ -846,6 +852,8 @@ function BlasterController.start()
 	Effects.start()
 	Effects.setTargetResolver(aimPointOf)
 	PoseSmoother.start()
+	HoldPose.start() -- pass 9: right arm raised forward while a blaster is held (every character)
+	FirstPersonBlaster.start() -- QA pass 9: the held blaster stays visible in first person
 	RingPulse.start()
 	FlockFx.start()
 	CreatureFx.start()
