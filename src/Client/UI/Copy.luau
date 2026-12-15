@@ -67,6 +67,10 @@ Copy.toasts = {
 	InviteFriendJoined = { text = "{friend} joined. Double coins started.", tone = "good", seconds = 4 },
 	InviteWelcome = { text = "{friend} invited you. Double coins started.", tone = "good", seconds = 4 },
 	InviteUnavailable = { text = "Invites are not available right now", tone = "info", seconds = 2.5 },
+	-- pass 9 retention boosts (Notify keys from Social and Retention; the rest of their text is BoostCopy)
+	FriendsBonusUp = { text = "{friend} is here. Friends bonus +{percent}% coins.", tone = "good", seconds = 4 },
+	GroupPerk = { text = "Thanks for joining the group: +{percent}% luck and a free pod", tone = "good", seconds = 4.5 },
+	ComebackBoost = { text = "Welcome back! Double coins for {minutes} minutes and a free pod", tone = "good", seconds = 5 },
 	PetNoSlot = { text = "No free pet slot", tone = "bad", seconds = 2.5 },
 	PetSlotLocked = { text = "Reach {stage} to open this slot", tone = "info", seconds = 3 },
 	PetSlotHint = { text = "Tap a creature below to equip it", tone = "info", seconds = 2.5 },
@@ -78,6 +82,15 @@ Copy.toasts = {
 	QuestComplete = { text = "Quest complete. Tap Quests to claim.", tone = "good", seconds = 3 },
 	QuestClaimed = { text = "Quest reward: {coins} coins", tone = "good", seconds = 3 },
 	QuestsRefreshed = { text = "New daily quests are ready", tone = "info", seconds = 3 },
+	-- pass 9 Team Tame (Notify TeamTame { creatureId, names, assist }): NotifyPrep joins names with Copy.teamTame
+	TeamTame = { text = "Team tame with {names}!", tone = "good", seconds = 3 },
+	TeamTameAssist = { text = "Team tame! {creature} is yours too, with {names}", tone = "good", seconds = 3.5 },
+}
+
+-- Joining words for a list of player names ("Sam", "Sam and Alex", "Sam, Alex and Jo").
+Copy.teamTame = {
+	sep = ", ",
+	andWord = " and ",
 }
 
 -- Rotating quests (12 Dec). defs: one line per Config.Quests pool id; {n} is the target, {island} the island name.
@@ -293,6 +306,10 @@ Copy.panels = {
 	offlineClaim = "Collect",
 	settingsTitle = "Settings",
 	settingsLowEffects = "Low effects",
+	settingsUiSize = "UI size",
+	settingsUiSmall = "Small",
+	settingsUiNormal = "Normal",
+	settingsUiLarge = "Large",
 	settingsMusic = "Music",
 	settingsSfx = "Sound effects",
 	settingsSkip = "Skip tame cinematics",

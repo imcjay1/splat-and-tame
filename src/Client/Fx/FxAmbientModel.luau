@@ -49,7 +49,7 @@ function FxAmbientModel.layerRate(amb: any, layer: any, form: string, low: boole
 		r *= lowAmbient
 	end
 	if layer.dusk then
-		r *= dusk
+		r *= math.max(dusk, layer.duskFloor or 0)
 	end
 	return r * math.clamp(weight, 0, 1)
 end
@@ -93,6 +93,54 @@ function FxAmbientModel.boxCentre(px: number, py: number, pz: number, lx: number
 		lx, lz, m = 0, -1, 1
 	end
 	return px + lx / m * box.ahead, py + box.up, pz + lz / m * box.ahead
+end
+
+---------------------------------------------------------------- pass 9: waterfalls and under-island clouds
+-- The look for a kit piece ("water" | "ice" | "toffee"), or nil when it is not a waterfall. styles is
+-- Config.Fx.waterfalls.styles: the first entry whose `match` is in the KitId wins.
+function FxAmbientModel.fallStyle(kitId: any, styles: { any }): string?
+	if type(kitId) ~= "string" then
+		return nil
+	end
+	for _, s in styles do
+		if string.find(kitId, s.match, 1, true) then
+			return s.style
+		end
+	end
+	return nil
+end
+
+-- Keys of the `cap` nearest candidates within `range` (each { key, d }), nearest first.
+function FxAmbientModel.nearest(cands: { { key: any, d: number } }, range: number, cap: number): { any }
+	local list = {}
+	for _, c in cands do
+		if c.d <= range then
+			table.insert(list, c)
+		end
+	end
+	table.sort(list, function(a, b)
+		return a.d < b.d
+	end)
+	local out = {}
+	for i = 1, math.min(cap, #list) do
+		table.insert(out, list[i].key)
+	end
+	return out
+end
+
+-- Where the under-island cloud puffs float for an island: centre x, y, z and the box's x and z size.
+-- isl: { origin, bounds }; hub: the hub island (its footprint is its bounds, not the 640 grid).
+function FxAmbientModel.underCloudBox(isl: any, uc: any, isHub: boolean): (number, number, number, number, number)
+	local b = isl.bounds
+	local cx, cz = (b.min.x + b.max.x) * 0.5, (b.min.z + b.max.z) * 0.5
+	local spread = if isHub then uc.hub.spread else uc.spread
+	local depth = if isHub then uc.hub.depth else uc.depth
+	return cx, isl.origin.y - depth, cz, (b.max.x - b.min.x) * spread, (b.max.z - b.min.z) * spread
+end
+
+-- Live particles a standing layer holds at full rate (rate x mean lifetime).
+function FxAmbientModel.liveOf(rate: number, life: { number }): number
+	return rate * (life[1] + life[2]) * 0.5
 end
 
 return FxAmbientModel

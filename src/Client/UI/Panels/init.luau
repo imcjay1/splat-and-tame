@@ -80,7 +80,8 @@ local winW, winH = 540, 440
 local openName: string? = nil
 local openArgs: any = nil
 local eggShop = { slots = {} :: any, restockAt = 0 }
-local playTame: (any) -> () = function() end
+local playTame: (any, any?) -> () = function() end
+local autoHatch: (string, string?) -> () = function() end
 local coinBurst: (number) -> () = function() end
 local coinsTargetHook: (() -> GuiObject?)? = nil
 local dirty = false
@@ -414,6 +415,14 @@ function Panels.setTab(i: number): boolean
 	return true
 end
 
+-- The open panel's tab and how many it has (0 when it has none): the gamepad's LB / RB step through them.
+function Panels.tabInfo(): (number, number)
+	if not openName or not tabsApi then
+		return 1, 0
+	end
+	return tabIndex, tabCount
+end
+
 function Panels.current(): string?
 	return openName
 end
@@ -640,6 +649,11 @@ function Panels.setEggShop(slots: any, restockAt: number)
 	end
 end
 
+-- The pod shop's slots as the server last sent them (pass 9: Auto open picks its next pod from these).
+function Panels.eggShopSlots(): { any }
+	return if type(eggShop.slots) == "table" then eggShop.slots else {}
+end
+
 -- The host reads its own view size: the panels gui ignores the GUI inset (the backdrop dims the whole screen), so
 -- the HUD's Info is only a trigger. The window still sits inside the safe area, using the real insets as margins.
 -- UI.client hands over the coin plate's bottom edge in screen px (the panel's top stays below it).
@@ -698,8 +712,11 @@ local function applySettingsToMotion()
 	Motion.setLowEffects(s.lowEffects == true)
 end
 
-function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst: (number) -> (), coinsTarget: (() -> GuiObject?)? })
+function Panels.init(_root: Instance, hooks: { playTame: (any, any?) -> (), autoHatch: ((string, string?) -> ())?, coinBurst: (number) -> (), coinsTarget: (() -> GuiObject?)? })
 	playTame, coinBurst = hooks.playTame, hooks.coinBurst
+	if hooks.autoHatch then
+		autoHatch = hooks.autoHatch
+	end
 	coinsTargetHook = hooks.coinsTarget
 
 	gui = Ui.make("ScreenGui", {
@@ -713,6 +730,7 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 		Name = "PanelBackdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(Theme7.colours.scrim),
 		BackgroundTransparency = 1, Text = "", AutoButtonColor = false, BorderSizePixel = 0, ZIndex = 1,
 	}, rootFrame)
+	backdrop.Selectable = false -- the gamepad closes with B, never by selecting the scrim
 	-- the scale root is smaller than the screen when scale > 1; the backdrop must still cover everything
 	backdrop.AnchorPoint = Vector2.new(0.5, 0.5)
 	backdrop.Position = UDim2.fromScale(0.5, 0.5)
@@ -750,6 +768,7 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 	-- a window tap must not fall through to the backdrop and close it (first child, so everything else draws above)
 	local sink = Ui.make("TextButton", { Name = "Sink", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 1 }, face)
 	sink.Active = true
+	sink.Selectable = false -- never a gamepad stop: it is only there to swallow taps
 
 	tabsRow = Ui.make("Frame", { Name = "TabsRow", BackgroundTransparency = 1, Visible = false, ZIndex = 4 }, face)
 	contentGroup = Ui.make("CanvasGroup", { Name = "ContentGroup", BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 3 }, face)
@@ -836,8 +855,12 @@ function Panels.init(_root: Instance, hooks: { playTame: (any) -> (), coinBurst:
 		pauseRender = Panels.pauseRender,
 		resumeRender = Panels.resumeRender,
 		coinsTarget = Panels.coinsTarget,
-		playTame = function(r: any)
-			playTame(r)
+		-- pass 9: the egg hatch. r is one TameResult or a list (BuyEggs); ctx { mode, eggId, art }
+		playTame = function(r: any, ctx: any?)
+			playTame(r, ctx)
+		end,
+		autoHatch = function(eggId: string, art: string?)
+			autoHatch(eggId, art)
 		end,
 		coinBurst = function(n: number)
 			coinBurst(n)

@@ -112,7 +112,16 @@ local Remotes: { [string]: RemoteSpec } = {
 		limit = { perSecond = 2, burst = 3 },
 		owner = "Economy",
 		returns = "TameResult",
-		notes = "Codes: OutOfStock, NotEnoughCoins, PenFull, Invalid. The reveal plays the paint-splat tame cinematic, not an egg hatch.",
+		notes = "Codes: OutOfStock, NotEnoughCoins, PenFull, Invalid. Pass 9: the client plays the egg hatch (UI Hatch) for the result.",
+	},
+	BuyEggs = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "slot", type = "integer" }, { name = "count", type = "integer" } },
+		limit = { perSecond = 1, burst = 3 },
+		owner = "Economy",
+		returns = "{ tames: { TameResult }, stopped: ResultCode? }",
+		notes = "Pass 9 multi-open: up to count (1..Config.Eggs.Hatch.maxPerBuy) pods of the kind in slot, from that slot and then any other slot that rolled the same pod. Stops at the first refusal (stopped = its code); refused (OutOfStock, NotEnoughCoins, PenFull, TooFar, Invalid) only when nothing was bought. Rolls are the server's; the client plays the egg hatch afterwards.",
 	},
 	ReleaseCreature = {
 		kind = "Function",
@@ -168,6 +177,34 @@ local Remotes: { [string]: RemoteSpec } = {
 		returns = "{ questId: string, coins: number, bonus: { kind: string, minutes: number?, amount: number? }?, claimedToday: integer, remaining: integer }",
 		notes = "12 Dec quests. Claims a finished quest in PlayerData.quests.active: pays coins (a fraction of the next gate, Logic/Quests) plus the occasional LuckBoost or PetXp bonus, then draws the slot's replacement while the daily claim cap (Config.Quests.dailyClaimCap) allows. Codes: Invalid (unknown quest id), NotReady (not finished yet), AlreadyClaimed (already paid; the id is gone).",
 	},
+	-- pass 9: long-term goals and social (owner: Social)
+	ClaimAchievement = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "achievementId", type = "string" } },
+		limit = { perSecond = 3, burst = 6 },
+		owner = "Social",
+		returns = "{ achievementId: string, coins: number, xp: number, points: integer, luckMinutes: number, title: string? }",
+		notes = "Pass 9. Pays a finished achievement (Config.Achievements; the server re-checks the metric on the saved profile). Coins are a share of the next gate by tier. Codes: Invalid (unknown id), MaxLevel (already claimed), Locked (not finished), NotReady (profile loading).",
+	},
+	EquipTitle = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "titleId", type = "string" } },
+		limit = { perSecond = 2, burst = 4 },
+		owner = "Social",
+		returns = "{ title: string }",
+		notes = "Pass 9. Wears a title the player owns (the title of a claimed achievement), or \"\" for none. The server sets the Title player attribute and redraws the nameplate. Codes: Invalid, Locked (not owned), NotReady.",
+	},
+	GetProfile = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "userId", type = "number" } },
+		limit = { perSecond = 2, burst = 4 },
+		owner = "Social",
+		returns = "{ userId: number, name: string, title: string, rebirths: integer, level: integer, indexPercent: integer, species: integer, tames: integer, claimed: integer, pets: { { creatureId, rarity, finish, petLevel, star } } }",
+		notes = "Pass 9 profile card. Only for a player in this server (never a DataStore read); never coins or purchases. Codes: Invalid (not in this server), NotReady (their profile is loading).",
+	},
 	RequestSnapshot = {
 		kind = "Function",
 		dir = "C2S",
@@ -183,7 +220,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		args = { { name = "key", type = "string" }, { name = "value", type = "boolean" } },
 		limit = { perSecond = 2, burst = 4 },
 		owner = "Economy",
-		notes = "Keys: lowEffects, music, sfx, skipCinematics, reducedMotion, alwaysSprint, autoRun (v4, 14 Dec movement: the sprint toggle, and whether the player uses auto-run, which highlights its tile; a join never starts a run). The value must be a boolean (Net checks it); unknown keys are ignored.",
+		notes = "Keys: lowEffects, music, sfx, skipCinematics, reducedMotion, uiSmall, uiLarge (pass 9, additive: the UI size option; both off is Normal and the server never leaves both on), alwaysSprint, autoRun (v4, 14 Dec movement: the sprint toggle, and whether the player uses auto-run, which highlights its tile; a join never starts a run). The value must be a boolean (Net checks it); unknown keys are ignored.",
 	},
 	TutorialStep = {
 		kind = "Event",
@@ -199,7 +236,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		args = { { name = "name", type = "string" }, { name = "value", type = "string?" } },
 		limit = { perSecond = 2, burst = 5 },
 		owner = "Analytics",
-		notes = "UI-only analytics (OfferShown, OfferClicked, CinematicShown, CinematicSkipped, IndexOpened, ShopOpened). Server whitelists names flagged clientReported in Analytics.Custom. value format: '<number>|<field1>|<field2>|<field3>' = the event's numeric value then its fields in Analytics.Custom order, e.g. '7.0|Mythic' or '9.5|DoubleCoins|PenFull'. Server parses with Analytics.parseClientValue and drops anything malformed.",
+		notes = "UI-only analytics (OfferShown, OfferClicked, CinematicShown, CinematicSkipped, IndexOpened, ShopOpened, UiSizeChanged). Server whitelists names flagged clientReported in Analytics.Custom. value format: '<number>|<field1>|<field2>|<field3>' = the event's numeric value then its fields in Analytics.Custom order, e.g. '7.0|Mythic' or '9.5|DoubleCoins|PenFull'. Server parses with Analytics.parseClientValue and drops anything malformed.",
 	},
 
 	---------------------------------------------------------------- pass 4, client -> server (docs/pass4_design.md)
@@ -307,6 +344,33 @@ local Remotes: { [string]: RemoteSpec } = {
 		owner = "World",
 		notes = "14 Dec movement: the player wants to sprint (hold LeftShift, an L3 click, the touch sprint toggle or Always sprint). The server alone writes Humanoid.WalkSpeed = Config.Movement base x (1 + Speed pet buff, capped) x sprintMultiplier while sprinting, clamped to min/max (src/Server/World/WalkSpeed). No stamina. Auto-run is client only (it moves the character with the player's own WalkSpeed).",
 	},
+	-- pass 9 retention boosts (docs/retention9.md R4, R8)
+	RedeemCode = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "code", type = "string" } },
+		limit = { perSecond = 1 / 3, burst = 2 },
+		owner = "Social",
+		returns = "{ code: string, reward: { coins: number?, luckMinutes: number?, pod: string? } }",
+		notes = "Pass 9 codes box (Settings). The server normalises the text (upper case, no spaces) and checks Config.Codes: expiry, minStage, one redeem per player (PlayerData.codesRedeemed), then pays through DataService.grantReward. Codes: Invalid, Expired, AlreadyRedeemed, TooEarly, TooManyTries (5 wrong codes in 10 min lock the box for 10 min; data.seconds = time left), NotReady.",
+	},
+	CheckGroup = {
+		kind = "Function",
+		dir = "C2S",
+		args = {},
+		limit = { perSecond = 0.1, burst = 1 },
+		owner = "Social",
+		returns = "{ member: boolean, podGranted: boolean }",
+		notes = "Pass 9 group perk: the Settings \"Check again\" button after joining the Kaizen Games group. The server re-reads Player:IsInGroup(Config.Boosts.group.groupId) (fresh, not cached), sets the GroupMember attribute and the +luck, and grants the one-time pod. Codes: Off (groupId is 0), NotReady.",
+	},
+	BoostSeen = {
+		kind = "Event",
+		dir = "C2S",
+		args = { { name = "key", type = "string" }, { name = "accepted", type = "boolean?" } },
+		limit = { perSecond = 0.2, burst = 2 },
+		owner = "Social",
+		notes = "Pass 9 one-time moments, saved so no device shows them again. key \"Favourite\": the client showed the one favourite prompt (AvatarEditorService:PromptSetFavorite); accepted = the player favourited; the server sets PlayerData.bonuses.favouriteAsked and logs FavouritePrompted. Nothing is ever granted for favouriting (Roblox rules). key \"FriendsTip\": the \"Play with friends for bonus coins\" coach tip was shown; sets bonuses.friendsTipSeen. Other keys are ignored.",
+	},
 
 	---------------------------------------------------------------- server -> client
 	StatePatch = {
@@ -370,14 +434,14 @@ local Remotes: { [string]: RemoteSpec } = {
 		dir = "S2C",
 		args = { { name = "slots", type = "table" }, { name = "restockAt", type = "number" } },
 		owner = "Economy",
-		notes = "slots: {{eggId: string, stock: integer, price: number, poolIsland: IslandId?, incomeEach: number?}}. poolIsland (the island whose creatures the pod rolls; differs from the egg's own island on the rare slot) and incomeEach (expected coins per second of one creature from this pod with the player's current multipliers, Logic/EggValue) are additive and optional for old clients. Per player (stock is personal). restockAt is os.time() epoch seconds (the restock clock is global), not GetServerTimeNow.",
+		notes = "slots: {{eggId: string, stock: integer, price: number, poolIsland: IslandId?, incomeEach: number?, odds: {{r: RarityId, p: number, s: {CreatureId}}}?}}. odds (pass 9) is the pod's drop table: chance p of each rarity r on one open at the player's steady luck and the species s it can be (Logic/PodOdds). poolIsland (the island whose creatures the pod rolls; differs from the egg's own island on the rare slot) and incomeEach (expected coins per second of one creature from this pod with the player's current multipliers, Logic/EggValue) are additive and optional for old clients. Per player (stock is personal). restockAt is os.time() epoch seconds (the restock clock is global), not GetServerTimeNow.",
 	},
 	Notify = {
 		kind = "Event",
 		dir = "S2C",
 		args = { { name = "key", type = "string" }, { name = "params", type = "table?" } },
 		owner = "any server role",
-		notes = "Toast. key is a string id in UI's copy table (e.g. PenFull, IslandUnlocked, OfflineEarnings). No raw text from the server. World spec keys (params): StageUnlocked { stageId }, StageFirstEntry { stageId }, ChestFound { stageId, coins }, PetSlotGained { slots } (slots = number the pass adds, not the new total), GateStuckOffer { stageId }, PetLevelUp { uid, level }, AlphaAppeared { stageId, creatureId }, IslandOpensSoon { islandId, opensAt }, IndexMilestone { milestone, species, reward: { kind, coins? | minutes? | amount? } }. Pass 4 keys: Collected { creatureId, rarity, finish, count, copies } (the small collect toast; count = merged tames), PetUpgraded { uid, level }, PetFused { uid, action, star }, StreakKept { streak, grace: boolean }, StreakTier { days }, MilestoneReady { milestoneId }, RushDone { def }, RushFailed { def }, WeeklyReady { objectiveId }, OfflineReminder { hours }, FeatureLocked { featureId } (a locked surface was used). 12 Dec quest keys: QuestComplete { questId, kind } (a quest just finished and is ready to claim), QuestsRefreshed { } (the daily set rotated at 00:00 UTC), QuestClaimed { coins, bonusKind? } (sent after a claim, so a claim from any surface shows one toast).",
+		notes = "Toast. key is a string id in UI's copy table (e.g. PenFull, IslandUnlocked, OfflineEarnings). No raw text from the server. World spec keys (params): StageUnlocked { stageId }, StageFirstEntry { stageId }, ChestFound { stageId, coins }, PetSlotGained { slots } (slots = number the pass adds, not the new total), GateStuckOffer { stageId }, PetLevelUp { uid, level }, AlphaAppeared { stageId, creatureId }, IslandOpensSoon { islandId, opensAt }, IndexMilestone { milestone, species, reward: { kind, coins? | minutes? | amount? } }. Pass 4 keys: Collected { creatureId, rarity, finish, count, copies } (the small collect toast; count = merged tames), PetUpgraded { uid, level }, PetFused { uid, action, star }, StreakKept { streak, grace: boolean }, StreakTier { days }, MilestoneReady { milestoneId }, RushDone { def }, RushFailed { def }, WeeklyReady { objectiveId }, OfflineReminder { hours }, FeatureLocked { featureId } (a locked surface was used). 12 Dec quest keys: QuestComplete { questId, kind } (a quest just finished and is ready to claim), QuestsRefreshed { } (the daily set rotated at 00:00 UTC), QuestClaimed { coins, bonusKind? } (sent after a claim, so a claim from any surface shows one toast). Pass 9 Team Tame: TeamTame { creatureId, rarity, names: {string} (the other players' display names), assist: boolean } to every player on a team tame.",
 	},
 	BounceLaunch = {
 		kind = "Event",
@@ -449,6 +513,13 @@ local Remotes: { [string]: RemoteSpec } = {
 		args = { { name = "def", type = "string" }, { name = "target", type = "number" }, { name = "seconds", type = "integer" }, { name = "offerEndsAt", type = "number" }, { name = "coins", type = "number" } },
 		owner = "Retention",
 		notes = "A rush quest is on offer until offerEndsAt (os.time()). RushQuest('Accept') starts it; progress then arrives in StatePatch (rush).",
+	},
+	AchievementDone = {
+		kind = "Event",
+		dir = "S2C",
+		args = { { name = "achievementId", type = "string" } },
+		owner = "Social",
+		notes = "Pass 9. An achievement has just been completed (its reward is waiting in the Achievements panel). Sent once per achievement, ever. The client shows one toast through ToastQueue.",
 	},
 	TreeState = {
 		kind = "Event",

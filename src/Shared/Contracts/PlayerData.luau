@@ -49,6 +49,16 @@ local PlayerData = {}
 -- v3 (pass 4, 13 Dec): pet levels and stars on pen entries, copies, player level and XP, the stat tree, streak
 -- grace, milestones, rush and weekly quests, onboarding, unlock baseline, pods. Nothing is removed.
 -- v4 (14 Dec movement): settings.alwaysSprint and settings.autoRun (both off). Nothing is removed.
+-- Pass 9 retention boosts (14 Dec, docs/retention9.md R4, R6, R8) are additive with NO version bump: boosts.comebackUntil,
+-- bonuses { groupPodClaimed, favouriteAsked, friendsTipSeen, comebackAt } and codesRedeemed are filled by fillMissing on load and
+-- checked by normaliseBonuses.
+-- Pass 9 (14 Dec, long-term goals and social) is additive and has NO version bump: achievements { claimed, told },
+-- title (the equipped title id, "" for none), weekBoard (the weekly hub board's baseline) and stats.bestCombo are
+-- filled by fillMissing on load and checked by normaliseSocial. Every achievement is worked out from what was
+-- already saved, so an old save shows what it has earned as ready to claim.
+-- Pass 9 devices (no version bump: additive, filled by fillMissing on every load): settings.uiSmall and
+--    settings.uiLarge (both off = Normal), the Settings "UI size" option. Two booleans, so they travel through the
+--    existing SetSetting remote; the server keeps them from both being on.
 PlayerData.VERSION = 4
 -- The DataStore name stays "PlayerData_v1": profiles carry their own version and migrate on load.
 PlayerData.DATASTORE_NAME = "PlayerData_v1" -- Economy: one key per player, "u_<userId>"
@@ -103,7 +113,7 @@ export type Data = {
 
 	-- time-based
 	daily: { streak: number, lastClaimDay: number, best: number, graceDay: number }, -- lastClaimDay = floor(os.time()/86400) UTC; v3: best streak, UTC day the grace was last used (0 = never)
-	boosts: { luckUntil: number, doubleCoinsUntil: number, inviteUntil: number }, -- os.time()
+	boosts: { luckUntil: number, doubleCoinsUntil: number, inviteUntil: number, comebackUntil: number }, -- os.time(); comebackUntil: pass 9 welcome-back double coins
 	eggShop: { restockId: number, bought: { [string]: number } }, -- slot index (as string) -> bought count
 	offline: { pendingCoins: number, pendingSeconds: number },
 	lastOnlineAt: number, -- os.time() at last save while online; 0 = never
@@ -124,9 +134,15 @@ export type Data = {
 		mythics: number,
 		secrets: number,
 		robuxSpent: number,
+		bestCombo: number, -- pass 9: the longest combo ever (0 until a combo system reports one)
 	},
 
-	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean },
+	-- pass 9 (additive, filled by fillMissing on load; no version bump)
+	achievements: { claimed: { [string]: boolean }, told: { [string]: boolean } }, -- Config.Achievements id -> reward claimed; -> its completion was announced (toast, badge)
+	title: string, -- equipped Config.Achievements.titles id, "" = none
+	weekBoard: { week: number, tamesAt: number }, -- the weekly hub board: stats.tames when this week (Retention4.weekOf) was first seen; this week's tames = stats.tames - tamesAt
+
+	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean, uiSmall: boolean, uiLarge: boolean },
 
 	-- pass 4 (v3)
 	copies: { [string]: number }, -- CreatureId -> unspent copies (Config.PetPower: what fusion spends)
@@ -141,6 +157,10 @@ export type Data = {
 	unlockSeen: { [string]: boolean }, -- Config.Unlocks id -> the unlock moment was shown
 	unlockBaseline: { stage: number, level: number, tames: number }, -- features open at or below this were open before pass 4: no unlock moment
 	pods: { shiny: number, goldChance: number }, -- pending special pods (streak day 7, weekly chest)
+
+	-- pass 9 retention boosts (additive, filled by fillMissing on load; no version bump)
+	bonuses: { groupPodClaimed: boolean, favouriteAsked: boolean, friendsTipSeen: boolean, comebackAt: number }, -- group pod given once; the favourite prompt and the friends tip shown once; os.time() of the last welcome-back boost (0 = never)
+	codesRedeemed: { [string]: number }, -- Config.Codes code -> os.time() redeemed (never sent to the client)
 }
 
 -- Constants mirrored from Config (pure modules cannot require it); tests/design4_contract.spec.luau checks them.
@@ -199,7 +219,7 @@ function PlayerData.default(now: number): Data
 		index = {},
 		pity = { sinceLegendary = 0, sinceMythic = 0 },
 		daily = { streak = 0, lastClaimDay = 0, best = 0, graceDay = 0 },
-		boosts = { luckUntil = 0, doubleCoinsUntil = 0, inviteUntil = 0 },
+		boosts = { luckUntil = 0, doubleCoinsUntil = 0, inviteUntil = 0, comebackUntil = 0 },
 		eggShop = { restockId = 0, bought = {} },
 		offline = { pendingCoins = 0, pendingSeconds = 0 },
 		lastOnlineAt = 0,
@@ -216,10 +236,14 @@ function PlayerData.default(now: number): Data
 			mythics = 0,
 			secrets = 0,
 			robuxSpent = 0,
+			bestCombo = 0,
 		},
+		achievements = { claimed = {}, told = {} },
+		title = "",
+		weekBoard = { week = 0, tamesAt = 0 },
 		-- v4 (14 Dec movement): alwaysSprint is the sprint toggle (touch tile and Settings); autoRun means the player uses
 		-- auto-run (the tile is highlighted). It never starts a run on join: running starts with a tap or R each session.
-		settings = { lowEffects = false, music = true, sfx = true, skipCinematics = false, reducedMotion = false, alwaysSprint = false, autoRun = false },
+		settings = { lowEffects = false, music = true, sfx = true, skipCinematics = false, reducedMotion = false, alwaysSprint = false, autoRun = false, uiSmall = false, uiLarge = false },
 		copies = {},
 		level = 1,
 		xp = 0,
@@ -232,6 +256,8 @@ function PlayerData.default(now: number): Data
 		unlockSeen = {},
 		unlockBaseline = { stage = 0, level = 0, tames = 0 },
 		pods = { shiny = 0, goldChance = 0 },
+		bonuses = { groupPodClaimed = false, favouriteAsked = false, friendsTipSeen = false, comebackAt = 0 },
+		codesRedeemed = {},
 	}
 end
 
@@ -327,6 +353,36 @@ local MIGRATIONS: { [number]: (any, number) -> () } = {
 		end
 	end,
 }
+
+-- Pass 9: a hand-edited or corrupt save must never crash the achievements reader. Keys are short strings, values
+-- true; the title is a short string (whether it is OWNED is checked against Config when it is shown or equipped).
+function PlayerData.normaliseSocial(data: any)
+	local ach = if type(data.achievements) == "table" then data.achievements else {}
+	local function flags(t: any): { [string]: boolean }
+		local out: { [string]: boolean } = {}
+		if type(t) == "table" then
+			for k, v in t do
+				if type(k) == "string" and #k <= 40 and v == true then
+					out[k] = true
+				end
+			end
+		end
+		return out
+	end
+	data.achievements = { claimed = flags(ach.claimed), told = flags(ach.told) }
+	if type(data.title) ~= "string" or #data.title > 40 then
+		data.title = ""
+	end
+	local wb = if type(data.weekBoard) == "table" then data.weekBoard else {}
+	local function whole(v: any): number
+		return if type(v) == "number" and v == v and v >= 0 and v < 1e15 then math.floor(v) else 0
+	end
+	data.weekBoard = { week = whole(wb.week), tamesAt = whole(wb.tamesAt) }
+	if type(data.stats) == "table" then
+		local c = data.stats.bestCombo
+		data.stats.bestCombo = if type(c) == "number" and c == c and c > 0 and c < 1e6 then math.floor(c) else 0
+	end
+end
 
 
 -- Quests (12 Dec). A hand-edited or corrupt save must never block the quest system or crash a reader, so every
@@ -549,6 +605,35 @@ local function normalise(data: any)
 	end
 	PlayerData.normaliseQuests(data)
 	PlayerData.normalisePass4(data)
+	PlayerData.normaliseSocial(data)
+end
+
+-- Pass 9: a hand-edited or corrupt save must never crash the boosts readers: wrong types fall back to the defaults,
+-- codesRedeemed keeps only short string keys with number values.
+function PlayerData.normaliseBonuses(data: any)
+	local b = data.bonuses
+	if type(b) ~= "table" then
+		b = {}
+		data.bonuses = b
+	end
+	b.groupPodClaimed = b.groupPodClaimed == true
+	b.favouriteAsked = b.favouriteAsked == true
+	b.friendsTipSeen = b.friendsTipSeen == true
+	if type(b.comebackAt) ~= "number" or b.comebackAt ~= b.comebackAt then
+		b.comebackAt = 0
+	end
+	if type(data.boosts) == "table" and (type(data.boosts.comebackUntil) ~= "number" or data.boosts.comebackUntil ~= data.boosts.comebackUntil) then
+		data.boosts.comebackUntil = 0
+	end
+	local codes: { [string]: number } = {}
+	if type(data.codesRedeemed) == "table" then
+		for k, v in data.codesRedeemed do
+			if type(k) == "string" and #k <= 40 and type(v) == "number" then
+				codes[k] = v
+			end
+		end
+	end
+	data.codesRedeemed = codes
 end
 
 -- Accepts nil (new player), an older version or the current version. Returns a valid Data.
@@ -572,6 +657,7 @@ function PlayerData.migrate(stored: any, now: number): Data
 	end
 	fillMissing(data, PlayerData.default(now))
 	normalise(data)
+	PlayerData.normaliseBonuses(data)
 	return data :: Data
 end
 
@@ -608,10 +694,14 @@ export type ClientState = {
 	index: { [string]: IndexEntry },
 	pity: { sinceLegendary: number, sinceMythic: number },
 	daily: { streak: number, lastClaimDay: number, best: number, graceDay: number },
-	boosts: { luckUntil: number, doubleCoinsUntil: number, inviteUntil: number },
+	boosts: { luckUntil: number, doubleCoinsUntil: number, inviteUntil: number, comebackUntil: number },
 	offline: { pendingCoins: number, pendingSeconds: number },
-	stats: { tames: number, mythics: number, secrets: number },
-	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean },
+	stats: { tames: number, mythics: number, secrets: number, playSeconds: number, bestCombo: number }, -- pass 9: the last two, for achievement bars
+	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean, uiSmall: boolean, uiLarge: boolean },
+	-- pass 9: achievements claimed, the equipped title, and the alphas tamed (an achievement counts them)
+	achievements: { claimed: { [string]: boolean } },
+	title: string,
+	alphasTamed: { [string]: boolean },
 	-- derived by Economy, not saved:
 	incomePerSecond: number,
 	penCapacity: number,
@@ -631,6 +721,7 @@ export type ClientState = {
 	unlockBaseline: { stage: number, level: number, tames: number },
 	pods: { shiny: number, goldChance: number },
 	lastOnlineAt: number, -- for the "while you were away" line
+	bonuses: { groupPodClaimed: boolean, favouriteAsked: boolean, friendsTipSeen: boolean, comebackAt: number }, -- pass 9 (codesRedeemed stays on the server)
 }
 
 export type PetBuffs = { Paint: number, Coins: number, Luck: number, Speed: number, Reach: number }
@@ -678,7 +769,10 @@ function PlayerData.toClientState(
 		daily = table.clone(d.daily),
 		boosts = table.clone(d.boosts),
 		offline = table.clone(d.offline),
-		stats = { tames = d.stats.tames, mythics = d.stats.mythics, secrets = d.stats.secrets },
+		stats = { tames = d.stats.tames, mythics = d.stats.mythics, secrets = d.stats.secrets, playSeconds = d.stats.playSeconds, bestCombo = d.stats.bestCombo or 0 },
+		achievements = { claimed = table.clone(if d.achievements then d.achievements.claimed else {}) },
+		title = d.title or "",
+		alphasTamed = table.clone(d.alphasTamed or {}),
 		settings = table.clone(d.settings),
 		incomePerSecond = incomePerSecond,
 		penCapacity = penCapacity,
@@ -697,6 +791,7 @@ function PlayerData.toClientState(
 		unlockBaseline = table.clone(d.unlockBaseline),
 		pods = table.clone(d.pods),
 		lastOnlineAt = d.lastOnlineAt,
+		bonuses = table.clone(d.bonuses or { groupPodClaimed = false, favouriteAsked = false, friendsTipSeen = false, comebackAt = 0 }),
 	}
 end
 

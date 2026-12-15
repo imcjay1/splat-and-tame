@@ -1,6 +1,6 @@
 --!strict
 -- Egg altar confirm card (Outpost and Summit stages): the stage egg, its price against your coins, and Buy. The server
--- checks distance, stock and the pen, and answers with a TameResult that plays the normal reveal.
+-- checks distance, stock and the pen, and answers with a TameResult that plays the egg hatch (pass 9).
 local Copy = require(script.Parent.Parent.Copy)
 local Deps = require(script.Parent.Parent.Deps)
 local Format = require(script.Parent.Parent.Format)
@@ -54,7 +54,7 @@ return {
 			local res = api.net.invoke("BuyStageEgg", stage.id)
 			if res.ok then
 				api.close()
-				api.playTame(res.data)
+				api.playTame(res.data, { mode = "one", eggId = egg.id, art = ShopModel.eggArt(egg.id, Blocks7.Icons7) })
 			else
 				api.toasts.show((Copy.stageEggCodeToKey :: any)[res.code] or "Busy")
 			end

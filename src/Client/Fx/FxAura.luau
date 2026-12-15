@@ -1,6 +1,7 @@
 --!strict
 -- Rarity auras on wild creatures, so rare ones read from afar (Rare up): a subtle breathing ground ring,
--- slow sparkles round the body, and for Mythic and Secret a light column to the sky. Nearest first, capped
+-- slow sparkles round the body, and (pass 9) a rarity-coloured light column to the sky for every Rare+, scaled by
+-- the aura's beamScale (a thin hint for Rare, the full column for Mythic and Secret). Nearest first, capped
 -- per device (Config.Fx.caps). Works beside Blaster/RarityAura (close-up Epic-plus extras on 6 creatures);
 -- this layer is the long-range "spot it" read.
 -- Also the Shiny and Gold variant looks: Fx.applyVariant(model, "Shiny" | "Gold"), used on wild creatures,
@@ -145,7 +146,9 @@ local function rerank()
 							ColorSequenceKeypoint.new(1, FxKit.c3(p.colours[3])),
 						}) else ColorSequence.new(FxKit.c3(p.colours[2]))
 						local base = a.centre.Position
-						a.beam = FxKit.beam(base, base + Vector3.new(0, Cfg.beam.height, 0), "fx_sky_beam", col, Cfg.beam.width, Cfg.beam.widthTop, 1)
+						local k = a.spec.beamScale or 1
+						a.beam = FxKit.beam(base, base + Vector3.new(0, Cfg.beam.height * k, 0), "fx_sky_beam", col,
+							Cfg.beam.width * k, Cfg.beam.widthTop * k, 1)
 						a.beam.beam.FaceCamera = true
 						a.beam.beam.TextureSpeed = Cfg.beam.textureSpeed
 					end
@@ -184,10 +187,11 @@ local function step(_dt: number, age: number): boolean
 				a.decal.Transparency = 1 - (1 - a.spec.ringAlpha) * (0.6 + 0.4 * breathe)
 			end
 			if a.beam then
+				local k = a.spec.beamScale or 1
 				a.beam.a.CFrame = CFrame.new(pos)
-				a.beam.b.CFrame = CFrame.new(pos + Vector3.new(0, Cfg.beam.height, 0))
+				a.beam.b.CFrame = CFrame.new(pos + Vector3.new(0, Cfg.beam.height * k, 0))
 				local pulse = 0.5 + 0.5 * math.sin((age + a.phase) * math.pi * 2 / Cfg.beam.pulse)
-				local alpha = 1 - Cfg.beam.alpha * (0.7 + 0.3 * pulse)
+				local alpha = 1 - Cfg.beam.alpha * math.min(1, 0.5 + 0.5 * k) * (0.7 + 0.3 * pulse)
 				a.beam.beam.Transparency = NumberSequence.new({
 					NumberSequenceKeypoint.new(0, alpha),
 					NumberSequenceKeypoint.new(0.7, alpha + (1 - alpha) * 0.4),

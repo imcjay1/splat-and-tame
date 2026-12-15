@@ -25,6 +25,8 @@ local PanelModels = require(script.Parent.PanelModels)
 local PenRest = require(script.Parent.PenRest)
 local RewardAdapter = require(script.Parent.RewardAdapter)
 local BuffChip = require(script.Parent.BuffChip)
+local BoostChip = require(script.Parent.BoostChip)
+local BoostModel = require(script.Parent.BoostModel)
 local QuestChip = require(script.Parent.QuestChip)
 local BuffModel = require(script.Parent.BuffModel)
 local Sounds = require(script.Parent.Sounds)
@@ -818,6 +820,23 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	els.buffBlock.off = buffRect == nil
 	BuffChip.applyLayout(buffRect)
 
+	-- pass 9 boosts (BoostChip): a chip beside the coin plate on tablets and PCs; on a compact phone a tile in the free
+	-- cell of the "more" fan (it opens and closes with the fan, so the standing phone HUD is unchanged)
+	if els.boostBlock then
+		local boostRect = BoostModel.place(rects, info, Layout, BoostChip.MAX_W)
+		if boostRect then
+			setBlock(els.boostBlock, boostRect)
+		end
+		els.boostBlock.group.Visible = boostRect ~= nil
+		els.boostBlock.off = boostRect == nil
+		local m = Layout.hudMargins(info)
+		local alignRight = boostRect ~= nil and (boostRect.x < rects.coins.x or boostRect.x + boostRect.w >= info.viewW - m.right - 1)
+		local o = Hud.layoutOpts()
+		local cell = if rects.compact then BoostModel.fanCell(rects, o.utility + (if o.players then 1 else 0)) else nil
+		BoostChip.applyLayout(if boostRect then { x = 0, y = 0, w = boostRect.w, h = boostRect.h } else nil, alignRight,
+			if cell then els.utilBlock.inner else nil, cell)
+	end
+
 	-- the stat tree's XP bar (StatTree/XpBar mounted into this block): clear of the thumbstick and the fire zone
 	if els.xpBlock then
 		setBlock(els.xpBlock, rects.xp) -- pass 7: bottom centre (portrait: under the objective), tested clear of every keep-out
@@ -988,6 +1007,11 @@ end
 -- On-screen rects of the side buttons (AbsolutePosition space), for Panels' backdrop: a tap on a side button while
 -- another panel is open must switch to that panel (spec 4.1), but the panel backdrop sits above the HUD and takes the tap.
 -- The side button block, for gamepad focus (PadNav).
+-- The utility row's block (Daily, Goals, Rebirth, Settings): the gamepad's D-pad right lands here (pass 9).
+function Hud.utilityGroup(): GuiObject?
+	return if els.utilBlock then els.utilBlock.group else nil
+end
+
 function Hud.sideGroup(): GuiObject?
 	return if els.sideBlock then els.sideBlock.group else nil
 end
@@ -2061,6 +2085,14 @@ function Hud.init(root: Instance)
 				end
 			end
 			task.wait(0.5)
+		end
+	end)
+	local boostBlk = newBlock("Boosts", root, 12, 3)
+	els.boostBlock = boostBlk
+	BoostChip.build(boostBlk.inner, function()
+		local h = buttonHandlers.settings
+		if h then
+			h()
 		end
 	end)
 	local buffBlk = newBlock("Buffs", root, 12, 3)

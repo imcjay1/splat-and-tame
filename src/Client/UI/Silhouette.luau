@@ -40,14 +40,15 @@ local function template(modelKey: string): Model?
 	return m
 end
 
-export type Props = { Size: UDim2, Position: UDim2?, AnchorPoint: Vector2?, ZIndex: number?, transparency: number? }
+-- lit (pass 9 hatch reveal): the creature in its own colours instead of the black shape (same icon / model lookup).
+export type Props = { Size: UDim2, Position: UDim2?, AnchorPoint: Vector2?, ZIndex: number?, transparency: number?, lit: boolean? }
 
 function Silhouette.draw(parent: Instance, icons: { [string]: string }?, def: any, p: Props): GuiObject?
 	-- QA ui7 round 3, m7: an ink tint at 0.15 transparency let the creature's colours and the tile show through. A
 	-- tint multiplies, so only black gives one flat shape whatever the art underneath: black, fully opaque.
-	local tint = Color3.new(0, 0, 0)
+	local tint = if p.lit then Color3.new(1, 1, 1) else Color3.new(0, 0, 0)
 	local _ = rgb(INK)
-	local icon = CreatureIcon.iconFor(icons, def and def.id, false)
+	local icon = CreatureIcon.iconFor(icons, def and def.id, p.lit == true)
 	if icon then
 		local img = Instance.new("ImageLabel")
 		img.Name = "Silhouette"
@@ -76,8 +77,11 @@ function Silhouette.draw(parent: Instance, icons: { [string]: string }?, def: an
 	vp.AnchorPoint = p.AnchorPoint or Vector2.zero
 	vp.ZIndex = p.ZIndex or 3
 	-- full white light and then an ink tint: every pixel of the model comes out the same flat ink
-	vp.Ambient = Color3.new(1, 1, 1)
+	vp.Ambient = if p.lit then Color3.fromRGB(170, 170, 170) else Color3.new(1, 1, 1)
 	vp.LightColor = Color3.new(1, 1, 1)
+	if p.lit then
+		vp.LightDirection = Vector3.new(-0.4, -1, -0.6)
+	end
 	vp.ImageColor3 = tint
 	vp.ImageTransparency = p.transparency or 0
 	local model = tpl:Clone()

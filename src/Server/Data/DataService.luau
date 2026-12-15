@@ -39,6 +39,7 @@ local Logic = {
 	IndexSets = require(LogicFolder:WaitForChild("IndexSets")),
 	EggShop = require(LogicFolder:WaitForChild("EggShop")),
 	EggValue = require(LogicFolder:WaitForChild("EggValue")),
+	PodOdds = require(LogicFolder:WaitForChild("PodOdds")),
 	Prng = require(LogicFolder:WaitForChild("Prng")),
 	Gates = require(LogicFolder:WaitForChild("Gates")),
 	PetMath = require(LogicFolder:WaitForChild("PetMath")),
@@ -597,12 +598,17 @@ function DataService.start()
 		onPlayerAdded(p)
 	end
 
-	-- Patches: batched to once per frame per player.
+	-- Patches: batched per player, at most one send every Config.Perf.statePatchMinInterval (pass 9 perf; it was
+	-- once per frame). The first change after a quiet spell still goes on the next frame, so a purchase is instant;
+	-- a burst of tames, XP, quests and pen changes inside the window is merged into one send of the latest values.
+	local patchInterval = if Config.Perf then Config.Perf.statePatchMinInterval else 0
 	RunService.Heartbeat:Connect(function()
+		local clock = os.clock()
 		for player, s in sessions do
-			if s.loaded and next(s.queue.dirty) ~= nil then
+			if s.loaded and next(s.queue.dirty) ~= nil and clock - (s.lastPatchAt or -math.huge) >= patchInterval then
 				local patches = E.takePatches(s, os.time())
 				if #patches > 0 then
+					s.lastPatchAt = clock
 					Net.fire("StatePatch", player, patches)
 				end
 			end
@@ -964,6 +970,15 @@ function DataService.setPetBuffs(player: Player, buffs: { [string]: number })
 	if s then
 		DataService.act(player, function(sess)
 			E.setPetBuffs(sess, buffs)
+		end)
+	end
+end
+
+-- Pass 9: a standing bonus from another service (transient, never saved); 0, 0 removes it. See Contracts/Services.
+function DataService.setBonusSource(player: Player, name: string, coins: number, luck: number)
+	if loadedSession(player) then
+		DataService.act(player, function(sess)
+			E.setBonusSource(sess, name, coins, luck)
 		end)
 	end
 end

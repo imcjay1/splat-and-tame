@@ -19,7 +19,8 @@ OfflineModel.MIN_SCENE = 56
 OfflineModel.CLEAR = 12 -- px kept clear each side of the amount
 OfflineModel.GLYPH = 0.64 -- average width of a hero digit, as a share of its size (kept generous)
 
-export type Rows = { scene: number, body: number, amount: number, chips: number, button: number, btnH: number, chipH: number, total: number }
+-- boost: pass 9, the welcome-back boost row (a chip-height row under the chips; 0 when there is no boost)
+export type Rows = { scene: number, body: number, amount: number, chips: number, boost: number, button: number, btnH: number, chipH: number, total: number }
 
 local function fixed(T: any, form: string): (number, number, number, number, number, number)
 	local btnH: number = pick(T.component.button.height.large, form)
@@ -30,17 +31,24 @@ local function fixed(T: any, form: string): (number, number, number, number, num
 	return amount, body, chipH + T.component.chip.edge + 1, btnH + T.component.button.outline, btnH, chipH
 end
 
--- The body height the card asks its window for: every row, scene included.
-function OfflineModel.want(T: any, form: string): number
+-- The body height the card asks its window for: every row, scene included. boost (pass 9): the welcome-back boost
+-- row is on the card too.
+function OfflineModel.want(T: any, form: string, boost: boolean?): number
 	local amount, body, chips, button = fixed(T, form)
-	return OfflineModel.TOP + pick(OfflineModel.scene, form) + body + amount + chips + button + 4 * OfflineModel.GAP + 6
+	local extra = if boost then chips + OfflineModel.GAP else 0
+	return OfflineModel.TOP + pick(OfflineModel.scene, form) + body + amount + chips + button + 4 * OfflineModel.GAP + 6 + extra
 end
 
--- The rows for a body of h. scene and body are 0 when they do not fit.
-function OfflineModel.layout(T: any, form: string, h: number): Rows
+-- The rows for a body of h. scene and body are 0 when they do not fit. With boost (pass 9) the boost row is kept
+-- like the amount and the button: the scene and the line give way first.
+function OfflineModel.layout(T: any, form: string, h: number, boost: boolean?): Rows
 	local amount, body, chips, button, btnH, chipH = fixed(T, form)
 	local g = OfflineModel.GAP
+	local boostH = if boost then chips else 0
 	local need = OfflineModel.TOP + amount + chips + button + 2 * g + 6 -- + the last row's own outline room
+	if boostH > 0 then
+		need += boostH + g
+	end
 	local bodyH = if h - need >= body + g then body else 0
 	if bodyH > 0 then
 		need += bodyH + g
@@ -51,7 +59,7 @@ function OfflineModel.layout(T: any, form: string, h: number): Rows
 	else
 		need += scene + g
 	end
-	return { scene = scene, body = bodyH, amount = amount, chips = chips, button = button, btnH = btnH, chipH = chipH, total = need }
+	return { scene = scene, body = bodyH, amount = amount, chips = chips, boost = boostH, button = button, btnH = btnH, chipH = chipH, total = need }
 end
 
 -- Text size for the amount ("+2,192,471") beside its coin, so the pair fits the row with CLEAR px each side.
