@@ -79,4 +79,14 @@ function ClientEvents.nestCollected(rank: number, tier: string, rarity: string):
 	return string.format("%d|%s|%s", math.floor(rank), clean(tier), clean(rarity))
 end
 
+-- pass 9 blasters: the Blasters tab opened (value = tiers owned; source = shop | reveal) and the new-tier moment
+-- (value = the tier's order; form = card | toast)
+function ClientEvents.blastersOpened(owned: number, source: string): string
+	return string.format("%d|%s", math.floor(owned), clean(source))
+end
+
+function ClientEvents.blasterReveal(order: number, tierId: string, form: string): string
+	return string.format("%d|%s|%s", math.floor(order), clean(tierId), clean(form))
+end
+
 return ClientEvents

@@ -106,6 +106,7 @@ Events.CoinReason = {
 	Spin = "Spin", -- source (pass 9: the daily spin wheel); never counts toward an earn-coins quest
 	Combo = "Combo", -- source (pass 9): the tame combo bonus (Config.Combat.combo), paid by Feel/ComboService
 	Code = "Code", -- source (pass 9: a redeemed code); never counts toward an earn-coins quest
+	Blaster = "Blaster", -- sink (pass 9: a paint blaster tier, Config.Blasters)
 }
 
 -- Announcement kinds for the Announcement remote: data shape per kind.

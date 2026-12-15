@@ -265,6 +265,33 @@ for lapsed players only, and code rewards are one-off.
 The landed code still multiplies `gateFraction` by the gate. The fractions above are the budgeted values. When
 those files are next touched, `EconBudget.rewardFor` is the cleaner call.
 
+### Blaster tiers (blasters9): a sink, not a reward source
+
+`Config.Blasters` (rules in `Logic/BlasterTiers`): six paint blasters that open at a stage and are bought once with
+coins (kept through rebirth). They pay nothing, so they are outside the reward budget above (`EconBudget.check` is
+unchanged); the price is `priceGateShare` x the gate after the unlock stage (`EconBudget.nextGate`, two significant
+figures), so it follows the stage, never the player's income (rule 4).
+
+| Tier | Opens at | Price | Minutes of progress | Paint speed | Splash |
+| --- | --- | --- | --- | --- | --- |
+| Splat Pistol | Meadow_01 | free | - | x1.00 | - |
+| Sprinkler | Meadow_05 | 14,000 (0.5 gate) | 1.9 | x1.08 | - |
+| Bubble Blaster | Meadow_12 | 380,000 (0.5) | 3.2 | x1.12 | 4% |
+| Rainbow Repeater | Candy_01 | 2.6M (0.5) | 2.8 | x1.16 | 6% |
+| Storm Cannon | Candy_16 | 740M (0.8) | 9.7 | x1.29 | 8% |
+| Prism Launcher | Crystal_12 | 690B (1.0) | 25.8 | x1.38 | 10% |
+
+Paint speed = (1 + damage) x (1 + fire rate), added to the tree's percents through CombatService's one combiner.
+The pacing model (`tests/lib/pacing.luau`, `Pacing.blasters`) buys the next tier from the 40% of the sink pot the
+stands leave alone, once it is open, and leaves splash out (so it errs slow). Typical player, mean of 4 seeds, blasters
+off -> on: Candy_01 1.33 -> 1.29 h, Crystal_01 3.78 -> 3.76 h, Storm_20 27.5 -> 26.7 h (inside the 25 to 30 hour
+target); the first hour is unchanged, every `econ9_pacing` pin holds, and every stage's recorded `reachMinutes` stays
+inside 70% of the `contracts_stages` tolerance, so Stages.luau needs no re-tune. The model buys the Sprinkler at about
+38 minutes and the Prism Launcher about 2.3 hours after it opens. Stronger cuts (x1.48 and x1.92 at the top) put
+Storm_20 at 25.3 and 23.8 hours, moved Candy_14 out of its recorded reach and pushed Candy_10 past the 17-minute
+income cap (the Bubble Blaster and Rainbow Repeater bumps are what that pin is sensitive to), which is why the bumps
+are modest: the tiers are a visible progression first and a stat second.
+
 ## 6. Open points
 
 - **Length.** Storm_20 now comes at about 28 hours of play for the typical player (20 for the engaged one), as

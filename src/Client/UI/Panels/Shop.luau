@@ -8,6 +8,7 @@
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 
+local BlasterShelf = require(script.Parent.Parent.BlasterShelf)
 local Blocks7 = require(script.Parent.Parent.Blocks7)
 local ClientEvents = require(script.Parent.Parent.ClientEvents)
 local Copy = require(script.Parent.Parent.Copy)
@@ -143,7 +144,7 @@ return {
 	accent = "gold",
 	feature = "shop",
 	icon = "shop",
-	watch = { "passes" },
+	watch = { "passes", "blasters", "highestStage" },
 	tabs = function(_api: any): { any }
 		local out = {}
 		for _, t in ShopModel.TABS do
@@ -151,13 +152,16 @@ return {
 		end
 		return out
 	end,
-	render = function(content: Instance, api: any, _args: any)
+	render = function(content: Instance, api: any, args: any)
 		hook()
 		currentApi = api
 		table.clear(cards)
 		local form = api.form
 		local tab = ShopModel.TABS[api.tab or 1] or "Passes"
-		local rows, pods = rowsFor(api, tab)
+		local rows: { ShopModel.Row }, pods: { [number]: any } = {}, {}
+		if tab ~= "Blasters" then
+			rows, pods = rowsFor(api, tab)
+		end
 		local gap = 10 -- the panel content list's own padding
 		local capH = T.type("label", form) + 14
 		local items: { GuiObject } = {}
@@ -196,6 +200,12 @@ return {
 			end)
 		end
 
+		if tab == "Blasters" then
+			-- pass 9: the blaster tiers (BlasterShelf draws its own cards with 3D previews)
+			table.insert(items, BlasterShelf.render(content, api, { wellH = wellH, order = 2, source = if type(args) == "table" and args.source == "reveal" then "reveal" else "shop" }))
+			Kit.enter(items, api)
+			return
+		end
 		local well = ShopShelf.render(content, api, rows, {
 			pods = pods, key = tab, wellH = wellH, order = 2, cards = cards, justBought = justBought,
 			prompt = function(row: ShopModel.Row)

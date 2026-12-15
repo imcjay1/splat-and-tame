@@ -45,6 +45,8 @@ local BudgetCfg = require("../../src/Shared/Config/EconBudget") :: any
 local EconBudget = require("../../src/Shared/Logic/EconBudget")
 local UnlocksCfg = require("../../src/Shared/Config/Unlocks") :: { any }
 local SessionsCfg = require("../../src/Shared/Config/Sessions") :: any
+local BlastersCfg = require("../../src/Shared/Config/Blasters") :: any
+local BlasterTiers = require("../../src/Shared/Logic/BlasterTiers")
 
 local Pacing = {}
 Pacing.SEEDS = 6
@@ -175,6 +177,7 @@ function Pacing.newState(seed: number, profile: Profile?): any
 		rs = bit32.band(seed * 7919 + 17, 0xFFFFFFFF), p = p,
 		bank = 0, sink = 0, pen = {} :: { any }, s = 1, tm = 0, reb = 0, perks = {} :: { [string]: number },
 		stand = { FireRate = 1, PaintStrength = 1, PenSpace = 1, BlasterRange = 1 } :: { [string]: number },
+		blaster = 1, -- pass 9: the blaster tier in hand (Config.Blasters order); bought from the sink pot
 		level = 1, xp = 0, tames = 0, luckUntil = 0,
 		index = {} :: { [string]: { count: number } }, species = 0, milestones = 0,
 		sessionLeft = p.firstSessionMinutes * 60, session = 1, day = 1,
@@ -325,11 +328,11 @@ end
 
 local function hitDamage(state: any, stages: { any }): number
 	local petDamage = teamBoosts(state, stages)
-	return standValue(state, "PaintStrength") * (1 + treeDamage(state) + petDamage + perk(state, "Paint"))
+	return standValue(state, "PaintStrength") * (1 + treeDamage(state) + petDamage + perk(state, "Paint") + Pacing.blasterTier(state).damage)
 end
 
 local function fireRate(state: any): number
-	return math.min(Combat.blaster.caps.fireRate, standValue(state, "FireRate") * (1 + treeFire(state)))
+	return math.min(Combat.blaster.caps.fireRate, standValue(state, "FireRate") * (1 + treeFire(state) + Pacing.blasterTier(state).fireRate))
 end
 
 local function dps(state: any, stages: { any }): number
@@ -429,11 +432,38 @@ local function buyStands(state: any)
 	end
 end
 
+-- Pass 9 blasters (Config.Blasters): the next tier is bought from the sink pot once its stage is reached and the pot
+-- holds its price (the pot is otherwise the stands' and the unmodelled pets'). Its damage and fire rate percents add
+-- to the tree's (CombatService's one combiner); splash is left out, so the model is a little slow, never fast.
+local BLASTER_LIST = BlasterTiers.list(BlastersCfg)
+local BLASTER_CONFIG = { Blasters = BlastersCfg, Stages = require("../../src/Shared/Config/Stages") :: { any }, Economy = Economy }
+Pacing.blasters = true
+function Pacing.blasterTier(state: any): any
+	return BLASTER_LIST[state.blaster or 1] or BLASTER_LIST[1]
+end
+local function buyBlaster(state: any)
+	if not Pacing.blasters then
+		return
+	end
+	local nxt = BLASTER_LIST[(state.blaster or 1) + 1]
+	if nxt == nil or state.s < nxt.unlockStage then
+		return
+	end
+	local price = BlasterTiers.price(BLASTER_CONFIG, nxt)
+	if price > state.sink * (1 - STAND_SHARE) then
+		return -- from the part of the pot the stands leave alone (the pets, fusion and pods share)
+	end
+	state.sink -= price
+	state.blaster = nxt.order
+	logEvent(state, "Blaster", nxt.id, price)
+end
+
 local function earn(state: any, coins: number)
 	state.earned += coins
 	state.bank += coins * (1 - state.p.sink)
 	state.sink += coins * state.p.sink
 	buyStands(state)
+	buyBlaster(state)
 end
 
 -- A reward is paid whole into the bank (it is aimed at the gate). source: for the share table (timeline only).

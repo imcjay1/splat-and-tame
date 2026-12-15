@@ -1,0 +1,143 @@
+{
+  "name": "W_BubbleBlaster",
+  "kitId": "W_BubbleBlaster",
+  "def": "tools/voxel/defs/weapons/W_BubbleBlaster.py",
+  "variant": null,
+  "group": "weapons",
+  "category": "weapon",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 870,
+  "tags": [
+    "weapon",
+    "held",
+    "blaster"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    12,
+    18,
+    22
+  ],
+  "span": 22,
+  "footprintStuds": [
+    3.0,
+    4.5,
+    5.5
+  ],
+  "meshSizeStuds": [
+    2.5,
+    4.5,
+    5.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 870,
+  "budget": 2200,
+  "overBudget": false,
+  "voxelCount": 1276,
+  "roles": [
+    "accent",
+    "accent.light",
+    "accent.shade",
+    "accent2",
+    "accent2.light",
+    "glow",
+    "gold",
+    "ink",
+    "ink.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "W_BubbleBlaster",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 712,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.5,
+        3.75,
+        5.5
+      ],
+      "centre": [
+        0.0,
+        1.875,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "W_BubbleBlaster_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 158,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        1.5,
+        4.5,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        -0.75
+      ],
+      "colour": {
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "4778dcd23542190c",
+  "glbHash": "a7aae2f2f7505d44",
+  "textureHash": {},
+  "spec": "",
+  "sockets": {
+    "grip": {
+      "centreStuds": [
+        0.0,
+        0.5,
+        1.125
+      ],
+      "note": "centre of the hand on the grip"
+    },
+    "muzzle": {
+      "centreStuds": [
+        0.0,
+        1.875,
+        -2.75
+      ],
+      "note": "nozzle mouth: paint shots leave here, along -Z"
+    }
+  },
+  "files": {
+    "glb": "assets/kit/meshes/W_BubbleBlaster.glb"
+  },
+  "timings": {
+    "build": 0.059,
+    "mesh": 0.006,
+    "bake": 0.051,
+    "render": 0.0
+  }
+}

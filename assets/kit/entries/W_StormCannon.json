@@ -1,0 +1,142 @@
+{
+  "name": "W_StormCannon",
+  "kitId": "W_StormCannon",
+  "def": "tools/voxel/defs/weapons/W_StormCannon.py",
+  "variant": null,
+  "group": "weapons",
+  "category": "weapon",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1248,
+  "tags": [
+    "weapon",
+    "held",
+    "blaster"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    14,
+    22,
+    28
+  ],
+  "span": 28,
+  "footprintStuds": [
+    3.5,
+    5.5,
+    7.0
+  ],
+  "meshSizeStuds": [
+    3.5,
+    5.25,
+    6.25
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.625,
+    0.375
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1248,
+  "budget": 2500,
+  "overBudget": false,
+  "voxelCount": 2379,
+  "roles": [
+    "glow",
+    "gold",
+    "ink",
+    "ink.light",
+    "metal",
+    "metal.light",
+    "sky",
+    "sky.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "W_StormCannon",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1194,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.5,
+        4.75,
+        6.25
+      ],
+      "centre": [
+        0.0,
+        2.375,
+        -0.375
+      ],
+      "colour": null
+    },
+    {
+      "name": "W_StormCannon_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 54,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        2.5,
+        5.0,
+        6.25
+      ],
+      "centre": [
+        0.0,
+        2.75,
+        -0.375
+      ],
+      "colour": {
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "d20c86b2340143eb",
+  "glbHash": "feb9a50c1418e8aa",
+  "textureHash": {},
+  "spec": "",
+  "sockets": {
+    "grip": {
+      "centreStuds": [
+        0.0,
+        0.5,
+        1.875
+      ],
+      "note": "centre of the hand on the grip"
+    },
+    "muzzle": {
+      "centreStuds": [
+        0.0,
+        2.125,
+        -3.5
+      ],
+      "note": "nozzle mouth: paint shots leave here, along -Z"
+    }
+  },
+  "files": {
+    "glb": "assets/kit/meshes/W_StormCannon.glb"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.007,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

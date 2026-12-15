@@ -387,6 +387,7 @@ local notifyCtx: NotifyPrep.Ctx = {
 }
 
 StageStamps.start() -- the Legendary meter's toast nudges while playing
+require(UI.BlasterReveal).start() -- pass 9: the new-blaster moment when a stage opens a blaster tier
 Net.onEvent("Notify", function(key: string, params: any)
 	if type(key) ~= "string" then
 		return

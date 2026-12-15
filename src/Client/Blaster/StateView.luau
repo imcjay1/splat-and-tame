@@ -116,6 +116,13 @@ function StateView.reducedMotion(): boolean
 	return s ~= nil and s.settings ~= nil and s.settings.reducedMotion == true
 end
 
+-- Pass 9: the blaster tier in the player's hand (Config.Blasters id; nil before the state arrives).
+function StateView.blasterTier(): string?
+	local s = current()
+	local b = s and s.blasters
+	return if type(b) == "table" and type(b.equipped) == "string" then b.equipped else nil
+end
+
 -- Unknown state counts as unlocked: the server is the real gate, this only hides pointless aiming.
 function StateView.islandUnlocked(id: string): boolean
 	local s = current()

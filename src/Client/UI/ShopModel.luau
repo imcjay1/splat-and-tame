@@ -9,10 +9,10 @@
 
 local ShopModel = {}
 
-ShopModel.TABS = { "Passes", "Boosts", "Eggs" }
+ShopModel.TABS = { "Passes", "Boosts", "Eggs", "Blasters" } -- pass 9: Blasters (BlasterShelf, the blaster tiers)
 ShopModel.TAB_KIND = { Passes = "Pass", Boosts = "Product", Eggs = "Egg" } :: { [string]: string }
 -- 3D icon per tab (assets/ui7/icons keys): a treasure chest, a potion, an egg.
-ShopModel.TAB_ICON = { Passes = "chest", Boosts = "shop_luckboost", Eggs = "egg" } :: { [string]: string }
+ShopModel.TAB_ICON = { Passes = "chest", Boosts = "shop_luckboost", Eggs = "egg", Blasters = "stat_paint" } :: { [string]: string }
 
 ShopModel.MOST_POPULAR = "DoubleCoins"
 ShopModel.BEST_VALUE = "VIP"
