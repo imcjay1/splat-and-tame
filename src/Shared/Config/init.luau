@@ -48,6 +48,8 @@ local Config = {
 	Achievements = require(script.Achievements),
 	-- pass 9 performance budgets (docs/perf9.md): patch batching, creature update rate by distance
 	Perf = require(script.Perf),
+	-- pass 9 blasters: the six paint blaster tiers (Logic/BlasterTiers, src/Server/Creatures/BlasterTierService)
+	Blasters = require(script.Blasters),
 }
 
 -- Lookups by id (built once)
@@ -71,6 +73,7 @@ Config.StageById = byId(Config.Stages)
 Config.BadgeById = byId(Config.Badges)
 Config.NodeById = byId(Config.StatTree.nodes)
 Config.UnlockById = byId(Config.Unlocks)
+Config.BlasterById = byId(Config.Blasters.tiers)
 -- Config.Stages[order] is the stage with that order (Schema checks the list is sorted).
 -- First stage of each island, e.g. IslandFirstStage.Candy = Candy_01's Stage.
 Config.IslandFirstStage = {} :: { [string]: any }

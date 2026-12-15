@@ -47,6 +47,9 @@ export type PopupSpec = {
 	rowsTitle: string?, -- a small heading over the reward lines
 	onShow: (() -> ())?, onClose: (() -> ())?,
 	downgrade: (() -> ())?, -- R1 first-session budget: the toast form shown instead of the card (FirstSession)
+	-- pass 9 (blasters9): a picture under the header, drawn by the caller into a transparent frame artH tall (the
+	-- new-blaster reveal puts a spinning ViewportFrame there)
+	art: ((frame: Frame) -> ())?, artH: number?,
 }
 export type SideSpec = { key: string, text: string, tone: string?, icon: string?, seconds: number? }
 
@@ -206,6 +209,16 @@ local function buildCard(spec: PopupSpec)
 	local titleColour = TierStyle.readableOn(accent[1], { surface.top, surface.bottom }, NotifyStack.TITLE_CONTRAST)
 	local staged: { GuiObject } = {}
 	local _ = titleColour -- the title lives in the header slab now
+	if spec.art then
+		local artH = spec.artH or 150
+		local artFrame = Ui.make("Frame", { Name = "Art", BackgroundTransparency = 1, Size = UDim2.new(1, -pad * 2, 0, artH), Position = UDim2.fromOffset(pad, y), ZIndex = 5 }, face)
+		local okArt, errArt = pcall(spec.art, artFrame)
+		if not okArt then
+			warn("Notify: popup art failed: " .. tostring(errArt))
+		end
+		table.insert(staged, artFrame)
+		y += artH + 8
+	end
 	local amountLabel: TextLabel? = nil
 	local am = spec.amount
 	if am then

@@ -754,8 +754,9 @@ Copy.ui7 = {
 -- ui7: shop and remaining panels (brief 4). Shop card lines follow the mock (ui7_mock_shop_*): one benefit line on
 -- PC (two at most), a shorter one on phones.
 Copy.ui7shop = {
-	tabs = { Passes = "Passes", Boosts = "Boosts", Eggs = "Eggs" },
+	tabs = { Passes = "Passes", Boosts = "Boosts", Eggs = "Eggs", Blasters = "Blasters" },
 	caption = {
+		Blasters = "Bigger blasters paint faster",
 		Passes = "Passes are yours for good",
 		Boosts = "Boosts stack with your passes",
 		Eggs = "Pods restock in {time}",
@@ -873,6 +874,33 @@ Copy.pity = {
 	meter = "Legendary in {n} tames",
 	meterOne = "Legendary in 1 tame",
 	due = "Legendary waiting nearby",
+}
+
+-- pass 9 blasters (blasters9): the Blasters shop tab and the new-blaster moment. {mult}, {pct}, {stage}, {name}.
+Copy.blasters = {
+	names = { -- the same names as Config.Blasters (tests/blasters9_ui pins them)
+		SplatPistol = "Splat Pistol", Sprinkler = "Sprinkler", BubbleBlaster = "Bubble Blaster",
+		RainbowRepeater = "Rainbow Repeater", StormCannon = "Storm Cannon", PrismLauncher = "Prism Launcher",
+	},
+	starterStat = "Your first blaster",
+	paint = "Paint x{mult}",
+	splash = "+{pct}% splash",
+	ownedLine = "Yours for good",
+	buyLine = "Buy once, keep forever",
+	opensAt = "Reach {stage}",
+	equip = "Equip",
+	equipped = "Equipped",
+	locked = "Locked",
+	newTag = "NEW",
+	intro = "Bigger blasters paint faster. Buy one once and it stays yours, even after a rebirth.",
+	boughtToast = "{name} in your hand!",
+	equippedToast = "{name} equipped",
+	lockedToast = "Reach {stage} to open this blaster",
+	revealTitle = "New blaster!",
+	revealBody = "The {name} is ready in the shop. It paints x{mult} faster.",
+	revealButton = "See blasters",
+	revealLater = "Later",
+	revealToast = "New blaster in the shop: {name}",
 }
 
 return Copy
