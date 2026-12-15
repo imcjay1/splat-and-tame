@@ -7,7 +7,7 @@ t.test("hud slots: design orders (Quests 10, Pets 20, Skills 30, Index 40, Map 5
 	t.eq(HM.slotOrder.pets, 20)
 	t.eq(HM.slotOrder.skills, 30)
 	t.eq(HM.slotOrder.index, 40)
-	t.eq(HM.slotOrder.map, 50)
+	t.eq(HM.slotOrder.map, 65) -- pass 10: Map fans out of More, after the main rail
 	local maxId, maxOrder = "", -1
 	for id, o in HM.slotOrder do
 		if o > maxOrder then
@@ -56,14 +56,14 @@ t.test("pass 7: every HUD button uses its ui7 3D icon (Skills included, whatever
 	end
 end)
 
-t.test("pass 7 slot groups: six on the main rail, the rest in the utility row, unknown ids default to utility", function()
+t.test("pass 7 slot groups (pass 10: five on the main rail, Map in the More fan), the rest in the utility row, unknown ids default to utility", function()
 	local main = 0
 	for id, g in HM.slotGroup do
 		if g == "main" then
 			main += 1
 		end
 	end
-	t.eq(main, 6)
+	t.eq(main, 5)
 	t.eq(HM.groupOf("skills", nil), "main")
 	t.eq(HM.groupOf("goals", "main"), "utility") -- the design wins for known ids
 	t.eq(HM.groupOf("newThing", nil), "utility")
