@@ -232,7 +232,12 @@ t.test("compact gate detail and fan drop under the stage pill, right-aligned", f
 		local info = L.compute(v[2], v[3], true, nil)
 		local hud = L.hud(info, 5, OPTS)
 		local right = info.viewW - L.hudMargins(info).right
-		t.near(hud.gateChip.x + hud.gateChip.w, right, 1e-6)
+		-- QA pass 9, v145: a gate chip narrowed clear of the touch tiles' column ends left of it
+		if hud.gateIcon ~= false then
+			t.near(hud.gateChip.x + hud.gateChip.w, right, 1e-6)
+		else
+			t.ok(hud.gateChip.x + hud.gateChip.w < right, v[1] .. ": the narrowed chip ends left of the tiles")
+		end
 		t.near(hud.utility.x + hud.utility.w, right, 1e-6)
 		t.ok(hud.gateChip.y >= hud.stage.y + hud.stage.h, v[1] .. ": detail under the pill")
 		t.ok(hud.utility.y >= hud.stage.y + hud.stage.h, v[1] .. ": fan under the pill")

@@ -807,7 +807,7 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 		StageStrip.applyLayout(info, span, st.h, {
 			card = { x = st.x - x0, y = 0, w = st.w, h = st.h },
 			chip = { x = gc.x - x0, y = gc.y - y0, w = gc.w, h = gc.h },
-			compact = true,
+			compact = true, noIcon = rects.gateIcon == false,
 		})
 	else
 		-- the plate and the gate chip at Layout's rects, the spacing token apart (owner, 15 Dec)

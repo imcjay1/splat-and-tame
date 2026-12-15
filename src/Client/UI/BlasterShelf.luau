@@ -28,6 +28,9 @@ local C = Copy.blasters :: any
 local scrollX = 0
 local introShown = false
 local busy = false
+-- when the shelf last appeared or moved on screen (a render, a tab swap, the panel opening): Buy ignores taps for
+-- BlasterShopModel.BUY_GUARD after it (QA pass 9, v145: switching tabs did not rebuild the cards)
+local shownAt = 0
 
 local function stageName(config: any): (number) -> string
 	return function(order: number): string
@@ -128,36 +131,52 @@ local function card(strip: Instance, api: any, row: BlasterShopModel.Row, rect: 
 			end })
 	else
 		local short = row.state == "short"
-		local builtAt, armedUntil = os.clock(), 0
+		local armedAt = 0
 		local buyBtn: TextButton? = nil
-		local function setLabel(text: string)
-			local l = if buyBtn then buyBtn:FindFirstChild("Label", true) else nil
+		local function setArmed(on: boolean)
+			local b = buyBtn
+			if not b then
+				return
+			end
+			local text, coin = row.buttonText, true
+			if on then
+				text, coin = BlasterShopModel.confirmText(bs.X.Offset, row.buttonText, C)
+			end
+			local l = b:FindFirstChild("Label", true)
 			if l and l:IsA("TextLabel") then
 				l.Text = text
+			end
+			local fit = b:FindFirstChild("Fit", true)
+			if fit then
+				for _, c in fit:GetChildren() do
+					if c:IsA("GuiObject") and c.Name ~= "Label" then
+						c.Visible = coin -- the coin glyph steps aside for the short "Confirm?"
+					end
+				end
 			end
 		end
 		local _, btn = Blocks7.button(face, { variant = if short then "locked" else "coin", coin = true, text = row.buttonText, form = form,
 			Size = bs, Position = bp, ZIndex = 8, audio = api.audio,
 			onClick = function()
-				-- two taps, never a stray one (BlasterShopModel.buyStep; QA pass 9, v144)
+				-- two taps, never a stray one (BlasterShopModel.buyStep; QA pass 9, v144 and v145)
 				local now = os.clock()
-				local step = BlasterShopModel.buyStep(now, builtAt, armedUntil)
+				local step = BlasterShopModel.buyStep(now, shownAt, armedAt)
 				if step == "ignore" then
 					return
 				elseif step == "arm" then
-					armedUntil = now + BlasterShopModel.BUY_ARM
-					setLabel(fill(C.confirmBuy, { price = row.buttonText }))
-					local mine = armedUntil
+					armedAt = now
+					setArmed(true)
+					local mine = armedAt
 					task.delay(BlasterShopModel.BUY_ARM, function()
-						if armedUntil == mine then
-							armedUntil = 0
-							setLabel(row.buttonText)
+						if armedAt == mine then
+							armedAt = 0
+							setArmed(false)
 						end
 					end)
 					return
 				end
-				armedUntil = 0
-				setLabel(row.buttonText)
+				armedAt = 0
+				setArmed(false)
 				act(api, "buy", row)
 			end,
 			onRefused = function()
@@ -186,6 +205,12 @@ function BlasterShelf.render(content: Instance, api: any, o: { wellH: number, or
 		cardSide = cardBleed.side, cardBottom = cardBleed.bottom, phone = api.form == "phone",
 	})
 	local well = Blocks7.well(content, { Size = UDim2.new(1, 0, 0, l.wellH), LayoutOrder = o.order, ZIndex = 2, Name = "BlasterShelf" })
+	shownAt = os.clock()
+	local function moved()
+		shownAt = os.clock()
+	end
+	well:GetPropertyChangedSignal("AbsolutePosition"):Connect(moved)
+	well.AncestryChanged:Connect(moved)
 	local strip: GuiObject
 	if l.mode == "carousel" then
 		local sf = Instance.new("ScrollingFrame")
