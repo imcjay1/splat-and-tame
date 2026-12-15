@@ -184,6 +184,11 @@ then download each Model's .rbxm into one folder and run `upload.py rbxm-batch <
 `images.<palette>` (`imageId`, `atlasHash`) per area atlas; the manifest drops any id whose art has changed, and
 `batch` queues it again. `upload.py record <palette> atlas <assetId>` records one atlas by hand.
 
+Gate: validate_layout `kit-uploaded` fails a stage (and the hub) when a KitId it places, or for an island's first
+stage any piece of its `_island.json`, is stale in `manifest.json` or has no meshId: a rebuilt piece nobody uploaded
+spawns as a grey box (172 T_Rock and St_ rim pieces on main 2116a0ff, rebuilt by the holes7 exterior paint fix and
+never uploaded). Upload them, run `record-pack`, then validate again.
+
 ## Into Studio
 
 Rojo (`default.project.json`) maps `ServerStorage.Kit`: `KitLoader` (`tools/voxel/studio/KitLoader.luau`),
