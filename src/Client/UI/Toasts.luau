@@ -17,6 +17,8 @@ local Theme7 = require(script.Parent.Theme7)
 local TierStyle = require(script.Parent.TierStyle)
 local NoticeThrottle = require(script.Parent.NoticeThrottle)
 local ToastQueue = require(script.Parent.ToastQueue)
+local PanelNav = require(script.Parent.PanelNav)
+local ShopModel = require(script.Parent.ShopModel)
 local Ui = require(script.Parent.UiKit)
 local Audio = require(script.Parent.Audio)
 local Deps = require(script.Parent.Deps)
@@ -123,7 +125,7 @@ local function fitRow(v: View, item: ToastQueue.Item)
 	if room < 40 then
 		room = 300
 	end
-	local counted = item.count > 1
+	local counted = item.count > 1 or PanelNav.toastGo(item.key) ~= nil -- a shortcut row carries its "Open" chip
 	local w = ToastQueue.pillWidth(textW, textX, counted, room)
 	v.holder.Size = UDim2.fromOffset(w, rowH)
 	v.label.Size = UDim2.new(1, -(textX + (if counted then ToastQueue.COUNT_W else 16)), 1, -6)
@@ -202,6 +204,32 @@ local function build(item: ToastQueue.Item)
 		end
 	end
 	holder.Interactable = false
+	-- nav10: the few toasts that are about a panel carry an "Open" chip and take one tap to go there ("New blaster in
+	-- the shop" opens the Blasters tab). Only these rows take clicks; every other toast still lets taps through.
+	local go = PanelNav.toastGo(item.key)
+	if go then
+		count.Text = "Open"
+		pill.Visible = true
+		local tap = Instance.new("TextButton")
+		tap.Name = "GoTap"
+		tap.Text = ""
+		tap.BackgroundTransparency = 1
+		tap.Size = UDim2.fromScale(1, 1)
+		tap.ZIndex = 9
+		tap.AutoButtonColor = false
+		tap.Active = true
+		tap.Interactable = true
+		tap.Parent = holder
+		tap.Activated:Connect(function()
+			local ok, Panels = pcall(function(): any
+				return require(script.Parent.Panels :: any)
+			end)
+			if ok and Panels then
+				Audio.play("uiClick", 0.5)
+				Panels.open(go.panel, { tab = go.tab or PanelNav.tabIndex(ShopModel.TABS, go.tabName), source = "toast" })
+			end
+		end)
+	end
 	views[item.id] = { holder = holder, face = face, shadows = shadows, count = count, countPill = pill, label = label }
 	fitRow(views[item.id], item)
 	-- slides down 16 px and fades in (brand book 7)

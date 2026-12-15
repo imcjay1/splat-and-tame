@@ -19,6 +19,7 @@ local ClientState = require(script.Parent.ClientState)
 local Deps = require(script.Parent.Deps)
 local Layout = require(script.Parent.Layout)
 local PanelClose = require(script.Parent.PanelClose)
+local PanelNav = require(script.Parent.PanelNav)
 local PanelModels = require(script.Parent.PanelModels)
 local Theme = require(script.Parent.Theme)
 local Toasts = require(script.Parent.Toasts)
@@ -90,6 +91,7 @@ local holdUntil = 0 -- a celebration is playing: watched re-renders wait until i
 local pendingFirst = false
 local closeToken = 0
 local tabIndex = 1
+local tabMemory = PanelNav.newMemory() -- the tab each panel was last left on (nav10)
 local tabsApi: any = nil
 local tabsFor: string? = nil
 local tabToken = 0
@@ -283,6 +285,9 @@ local function buildTabs(mod: any)
 	selectTab = function(i: number)
 		local dir = if i > tabIndex then -1 elseif i < tabIndex then 1 else 0 -- a later tab pushes the content left
 		tabIndex = i
+		if openName then
+			PanelNav.remember(tabMemory, openName, i)
+		end
 		pendingFirst = true
 		Audio.play("uiTab", 0.45) -- pass 9: a tab has its own small sound
 		overlay:ClearAllChildren()
@@ -587,8 +592,9 @@ function Panels.open(name: string, args: any?)
 	if not mod then
 		return
 	end
-	if openName == name and name ~= "eggs" then
-		Panels.close() -- tapping the same button again closes it
+	-- one panel at a time (PanelNav.openDecision): the same button again closes it, another panel swaps in place
+	if PanelNav.openDecision(openName, name, name == "eggs") == "toggle" then
+		Panels.close()
 		return
 	end
 	local switching = openName ~= nil
@@ -609,7 +615,17 @@ function Panels.open(name: string, args: any?)
 	overlay:ClearAllChildren()
 	Motion.cancelAll(contentGroup)
 	contentGroup.GroupTransparency = 0
-	tabIndex = if args and type(args.tab) == "number" then args.tab else 1
+	-- nav10: a caller's tab wins (a toast shortcut, the Map's island); else the tab this panel was last left on
+	local tabLabels = if mod.tabs then mod.tabs(api) else nil
+	local lockedTabs: { [number]: boolean } = {}
+	if tabLabels then
+		for i, l in tabLabels do
+			if type(l) == "table" and l.locked == true then
+				lockedTabs[i] = true
+			end
+		end
+	end
+	tabIndex = PanelNav.startTab(tabMemory, name, if args and type(args.tab) == "number" then args.tab else nil, if tabLabels then #tabLabels else 0, lockedTabs)
 	pendingFirst = true
 	holdUntil = 0
 	buildTabs(mod)
@@ -884,7 +900,7 @@ function Panels.init(_root: Instance, hooks: { playTame: (any, any?) -> (), auto
 			return Enum.ContextActionResult.Sink
 		end
 		return Enum.ContextActionResult.Pass
-	end, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.Escape, Enum.KeyCode.ButtonB)
+	end, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.Escape, Enum.KeyCode.ButtonB, Enum.KeyCode.ButtonSelect)
 	GuiService.MenuOpened:Connect(function()
 		Panels.requestClose("menu")
 	end)

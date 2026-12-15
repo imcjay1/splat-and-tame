@@ -141,7 +141,7 @@ function BlasterShopModel.layout(W: number, H: number, n: number, sz: Sizes): La
 		-- a short phone band: side cards that fit it, so Buy shows without scrolling
 		local S = BlasterShopModel.SIDE
 		local sTop = S.pad + sz.cardSide
-		nameH, lineH = sz.heading + 2, sz.label + 2 -- the text rows fit their glyphs tightly (fitted labels)
+		nameH, lineH = sz.heading + 1, sz.label + 1 -- the text rows fit their glyphs tightly (fitted labels); nav10: 3 px back for the 44 pt tab row
 		local cardH = math.max(S.top + nameH + 4 + lineH + 4 + lineH + S.inner + btnH + S.inner, H - sTop - S.pad - sz.cardBottom)
 		local art = math.max(BlasterShopModel.MIN_ART, math.min(cardH - S.inner * 2, 120)) -- 120: the third card peeks in
 		local cw = S.inner + art + S.textGap + S.textW + S.inner
