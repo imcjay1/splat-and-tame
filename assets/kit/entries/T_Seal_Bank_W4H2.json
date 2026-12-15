@@ -21,14 +21,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "candy_eb",
-    "crystal_ab",
-    "crystal_e",
-    "crystal_eb",
-    "meadow_eb",
-    "storm_b",
-    "storm_d"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -100,9 +93,9 @@
     "glb": "assets/kit/meshes/T_Seal_Bank_W4H2.glb"
   },
   "timings": {
-    "build": 0.048,
+    "build": 0.068,
     "mesh": 0.002,
-    "bake": 0.847,
+    "bake": 0.24,
     "render": 0.0
   }
 }

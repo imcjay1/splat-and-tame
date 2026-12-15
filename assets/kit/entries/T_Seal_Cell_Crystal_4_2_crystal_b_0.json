@@ -21,11 +21,11 @@
  ],
  "voxelSize": 1.0,
  "voxels": [
-  17,
+  16,
   8,
   2
  ],
- "span": 17,
+ "span": 16,
  "footprintStuds": [
   16.0,
   8.0,
@@ -37,13 +37,13 @@
   2.0
  ],
  "pivotOffset": [
-  60.05,
+  61.0,
   -99.95,
-  17.05
+  16.05
  ],
  "groundY": null,
  "closedSides": [],
- "tris": 144,
+ "tris": 72,
  "budget": 19000,
  "overBudget": false,
  "voxelCount": 0,
@@ -58,7 +58,7 @@
    "name": "T_Seal_Cell_Crystal_4_2_crystal_b_0",
    "material": "SmoothPlastic",
    "textured": true,
-   "tris": 144,
+   "tris": 72,
    "transparency": 0.0,
    "role": null,
    "size": [
@@ -67,9 +67,9 @@
     2.0
    ],
    "centre": [
-    -60.05,
+    -61.0,
     99.95,
-    -17.05
+    -16.05
    ],
    "colour": null
   }
@@ -82,6 +82,6 @@
  "files": {
   "glb": "assets/kit/meshes/T_Seal_Cell_Crystal_4_2_crystal_b_0.glb"
  },
- "glbHash": "cea20a1cffcdd586",
- "geometryHash": "c82318478edc05cd"
+ "glbHash": "a69f406d199b5fe6",
+ "geometryHash": "40ea78260731dc65"
 }

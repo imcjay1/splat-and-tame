@@ -21,29 +21,29 @@
  ],
  "voxelSize": 1.0,
  "voxels": [
-  96,
+  97,
   34,
   3
  ],
- "span": 96,
+ "span": 97,
  "footprintStuds": [
-  96.0,
+  96.05,
   33.1,
   2.1
  ],
  "meshSizeStuds": [
-  96.0,
+  96.05,
   33.1,
   2.1
  ],
  "pivotOffset": [
-  0.05,
+  -0.025,
   -66.45,
   -62.95
  ],
  "groundY": null,
  "closedSides": [],
- "tris": 3456,
+ "tris": 1776,
  "budget": 19000,
  "overBudget": false,
  "voxelCount": 0,
@@ -58,16 +58,16 @@
    "name": "T_Seal_Cell_Candy_1_0_candy_a_0",
    "material": "SmoothPlastic",
    "textured": true,
-   "tris": 3456,
+   "tris": 1776,
    "transparency": 0.0,
    "role": null,
    "size": [
-    96.0,
+    96.05,
     33.1,
     2.1
    ],
    "centre": [
-    -0.05,
+    0.025,
     66.45,
     62.95
    ],
@@ -82,6 +82,6 @@
  "files": {
   "glb": "assets/kit/meshes/T_Seal_Cell_Candy_1_0_candy_a_0.glb"
  },
- "glbHash": "a1ccba5a2cdbb6a0",
- "geometryHash": "570f6fe6d3d7c9c2"
+ "glbHash": "74173ef99823634a",
+ "geometryHash": "1f3ed0cecf7f7a87"
 }

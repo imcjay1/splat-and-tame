@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 576,
+  "sharedTris": 288,
   "tags": [
     "terrain",
     "cliff",
@@ -22,11 +22,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "candy_a",
-    "crystal_b",
-    "meadow_a",
-    "storm_c"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -52,7 +48,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 576,
+  "tris": 288,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 512,
@@ -70,7 +66,7 @@
       "name": "T_Seal_Rock_W64H8L",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 576,
+      "tris": 288,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -89,8 +85,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "f5efd1cdc2a0a290",
-  "glbHash": "6c05c0fd7928e4d7",
+  "geometryHash": "ed57cee9b000077f",
+  "glbHash": "f315adbdb3ccd688",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -98,7 +94,7 @@
     "glb": "assets/kit/meshes/T_Seal_Rock_W64H8L.glb"
   },
   "timings": {
-    "build": 0.0,
+    "build": 0.001,
     "mesh": 0.001,
     "bake": 0.0,
     "render": 0.0

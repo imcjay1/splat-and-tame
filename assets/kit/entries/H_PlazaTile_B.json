@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "over budget with the area atlas",
-  "sharedTris": 666,
+  "sharedTris": 668,
   "tags": [
     "plaza",
     "walkable"
@@ -50,10 +50,10 @@
     "+z",
     "-z"
   ],
-  "tris": 112,
+  "tris": 124,
   "budget": 450,
   "overBudget": false,
-  "voxelCount": 4448,
+  "voxelCount": 4462,
   "roles": [
     "path",
     "path.light",
@@ -72,7 +72,7 @@
       "name": "H_PlazaTile_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 112,
+      "tris": 124,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -104,13 +104,13 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "6c4dd461f7703998",
-  "glbHash": "f1fc477058be1a9f",
+  "geometryHash": "1ef90bd2d4e06bcc",
+  "glbHash": "53c16f12f792303e",
   "textureHash": {
-    "meadow": "30fd4eb7fcb8db0b",
-    "candy": "2f63a49587692e51",
-    "crystal": "96792fc8d6a6d8fc",
-    "storm": "73277ac90f8a203e"
+    "meadow": "096b1a1cd33dbd00",
+    "candy": "aafe4fca4abf08f1",
+    "crystal": "f1b44273b4a72aa4",
+    "storm": "90b8a3f87179efa8"
   },
   "spec": {},
   "sockets": null,
@@ -122,10 +122,10 @@
     "texture:storm": "assets/kit/textures/H_PlazaTile_B__storm.png"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.007,
-    "bake": 0.047,
-    "render": 0.065
+    "build": 0.054,
+    "mesh": 0.008,
+    "bake": 0.032,
+    "render": 0.027
   },
   "roblox": {
     "model": null,

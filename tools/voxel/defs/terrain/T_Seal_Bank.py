@@ -52,12 +52,12 @@ def build(g, ctx):
     g.grass_cap("grass", depth=1, drip=0, under=("rock",), light_chance=0.0, shade_chance=0.0)
     strata_from_top(g, H, [(2, "soil"), (H // 2 + 1, "stone"), (10 ** 4, "rock")], seed=ctx.seed, dither=0.0)
     # the back (on the tile's side plane) shows where the tile is open on its far side too: rows at least 2 deep get a
-    # 1-stud checker of 4 by 3 recesses there, so it is no flat panel (flatwall.py) and the bank still closes the side
+    # 1-stud checker of 8 by 3 recesses there, so it is no flat panel (flatwall.py) and the bank still closes the side
     # (cut after the paint, so no turf inside a recess)
     y, k = H - 2, 0
     while y > 0:
         y0 = max(0, y - 3)
         if width_of_row(H - 1 - (y - 1), H, D) >= 2:
-            for x in range(4 * (k % 2), W, 8):
-                g.box(x, y0, D - 1, min(W, x + 4), y, D, None)
+            for x in range(8 * (k % 2), W, 16):
+                g.box(x, y0, D - 1, min(W, x + 8), y, D, None)
         y, k = y0, k + 1

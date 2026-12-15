@@ -57338,7 +57338,7 @@
         -320.125
       ],
       "groundY": null,
-      "tris": 19866,
+      "tris": 19900,
       "parts": [
         {
           "name": "FarLod_Candy",
@@ -57405,7 +57405,7 @@
         -320.125
       ],
       "groundY": null,
-      "tris": 20030,
+      "tris": 19992,
       "parts": [
         {
           "name": "FarLod_Crystal",
@@ -57472,7 +57472,7 @@
         -320.125
       ],
       "groundY": null,
-      "tris": 19494,
+      "tris": 19518,
       "parts": [
         {
           "name": "FarLod_Meadow",
@@ -57539,7 +57539,7 @@
         -320.125
       ],
       "groundY": null,
-      "tris": 19608,
+      "tris": 19778,
       "parts": [
         {
           "name": "FarLod_Storm",
@@ -62993,15 +62993,15 @@
       "solid": false,
       "island": "meadow",
       "texture": "unique",
-      "modelAssetId": "73284718424028",
-      "meshId": "73888351775612",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": {
-        "meadow": "112009066259965",
+        "meadow": null,
         "candy": null,
         "crystal": null,
         "storm": null,
-        "meadow_eb": "85292056475966"
+        "meadow_eb": null
       },
       "variants": [
         "meadow",
@@ -63032,7 +63032,7 @@
         -0.0
       ],
       "groundY": 2.0,
-      "tris": 120,
+      "tris": 118,
       "parts": [
         {
           "name": "H_PlazaTile_A",
@@ -63051,7 +63051,7 @@
             1.0,
             0.0
           ],
-          "meshId": "73888351775612"
+          "meshId": null
         }
       ],
       "collision": [
@@ -63119,7 +63119,7 @@
         -0.0
       ],
       "groundY": 2.0,
-      "tris": 112,
+      "tris": 124,
       "parts": [
         {
           "name": "H_PlazaTile_B",
@@ -63169,15 +63169,15 @@
       "solid": false,
       "island": "meadow",
       "texture": "unique",
-      "modelAssetId": "103428245954050",
-      "meshId": "121646978701485",
-      "stale": false,
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": true,
       "textures": {
-        "meadow": "87855702523262",
+        "meadow": null,
         "candy": null,
         "crystal": null,
         "storm": null,
-        "meadow_eb": "113525009869529"
+        "meadow_eb": null
       },
       "variants": [
         "meadow",
@@ -63208,7 +63208,7 @@
         -0.0
       ],
       "groundY": 2.0,
-      "tris": 126,
+      "tris": 148,
       "parts": [
         {
           "name": "H_PlazaTile_C",
@@ -63227,7 +63227,7 @@
             1.0,
             0.0
           ],
-          "meshId": "121646978701485"
+          "meshId": null
         }
       ],
       "collision": [
@@ -196440,34 +196440,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "crystal_a",
-        "crystal_ab",
-        "crystal_b",
-        "crystal_bb",
-        "crystal_c",
-        "crystal_cb",
-        "crystal_d",
-        "crystal_db",
-        "crystal_e",
-        "crystal_eb",
-        "meadow_a",
-        "meadow_ab",
-        "meadow_b",
-        "meadow_c",
-        "meadow_d",
-        "meadow_db",
-        "meadow_e",
-        "storm_a",
-        "storm_ab",
-        "storm_b",
-        "storm_bb",
-        "storm_c",
-        "storm_cb",
-        "storm_d",
-        "storm_db",
-        "storm_e",
-        "storm_eb"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -196537,19 +196510,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "crystal_ab",
-        "crystal_b",
-        "crystal_bb",
-        "crystal_db",
-        "meadow_ab",
-        "storm_a",
-        "storm_bb",
-        "storm_c",
-        "storm_cb",
-        "storm_db",
-        "storm_e",
-        "storm_eb"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -196619,28 +196580,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_a",
-        "candy_ab",
-        "candy_b",
-        "candy_bb",
-        "candy_c",
-        "candy_cb",
-        "candy_db",
-        "candy_e",
-        "crystal_a",
-        "crystal_ab",
-        "crystal_db",
-        "crystal_e",
-        "crystal_eb",
-        "meadow_ab",
-        "meadow_c",
-        "storm_ab",
-        "storm_b",
-        "storm_cb",
-        "storm_d",
-        "storm_db",
-        "storm_e"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -196664,7 +196604,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 92,
+      "tris": 72,
       "parts": [
         {
           "name": "T_Seal_Bank_W16H5",
@@ -196710,31 +196650,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_b",
-        "candy_db",
-        "candy_e",
-        "candy_eb",
-        "crystal_a",
-        "crystal_ab",
-        "crystal_b",
-        "crystal_bb",
-        "crystal_c",
-        "crystal_cb",
-        "crystal_d",
-        "crystal_db",
-        "crystal_e",
-        "crystal_eb",
-        "meadow_ab",
-        "meadow_b",
-        "meadow_c",
-        "meadow_db",
-        "meadow_e",
-        "meadow_eb",
-        "storm_bb",
-        "storm_cb",
-        "storm_e",
-        "storm_eb"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -196758,7 +196674,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 134,
+      "tris": 108,
       "parts": [
         {
           "name": "T_Seal_Bank_W16H8",
@@ -196804,33 +196720,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "crystal_a",
-        "crystal_ab",
-        "crystal_b",
-        "crystal_bb",
-        "crystal_c",
-        "crystal_cb",
-        "crystal_d",
-        "crystal_db",
-        "crystal_e",
-        "crystal_eb",
-        "meadow_a",
-        "meadow_ab",
-        "meadow_b",
-        "meadow_cb",
-        "meadow_db",
-        "meadow_e",
-        "storm_a",
-        "storm_ab",
-        "storm_b",
-        "storm_bb",
-        "storm_c",
-        "storm_cb",
-        "storm_d",
-        "storm_db",
-        "storm_e",
-        "storm_eb"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -196900,15 +196790,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_bb",
-        "meadow_eb",
-        "storm_a",
-        "storm_ab",
-        "storm_b",
-        "storm_bb",
-        "storm_e",
-        "storm_eb"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -196978,23 +196860,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_a",
-        "candy_bb",
-        "candy_c",
-        "candy_cb",
-        "candy_db",
-        "candy_e",
-        "crystal_a",
-        "crystal_ab",
-        "crystal_b",
-        "crystal_db",
-        "crystal_e",
-        "storm_ab",
-        "storm_b",
-        "storm_cb",
-        "storm_db",
-        "storm_e"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -197018,7 +196884,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 158,
+      "tris": 118,
       "parts": [
         {
           "name": "T_Seal_Bank_W32H5",
@@ -197064,17 +196930,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_c",
-        "candy_e",
-        "candy_eb",
-        "crystal_a",
-        "crystal_e",
-        "crystal_eb",
-        "meadow_db",
-        "storm_b",
-        "storm_cb",
-        "storm_e"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -197098,7 +196954,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 222,
+      "tris": 170,
       "parts": [
         {
           "name": "T_Seal_Bank_W32H8",
@@ -197144,39 +197000,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_a",
-        "candy_b",
-        "candy_c",
-        "candy_cb",
-        "candy_e",
-        "candy_eb",
-        "crystal_a",
-        "crystal_ab",
-        "crystal_b",
-        "crystal_bb",
-        "crystal_c",
-        "crystal_cb",
-        "crystal_d",
-        "crystal_db",
-        "crystal_e",
-        "crystal_eb",
-        "meadow_ab",
-        "meadow_c",
-        "meadow_cb",
-        "meadow_d",
-        "meadow_db",
-        "meadow_e",
-        "storm_a",
-        "storm_ab",
-        "storm_b",
-        "storm_bb",
-        "storm_c",
-        "storm_cb",
-        "storm_d",
-        "storm_db",
-        "storm_e",
-        "storm_eb"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -197246,14 +197070,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_eb",
-        "crystal_ab",
-        "crystal_e",
-        "crystal_eb",
-        "meadow_eb",
-        "storm_b",
-        "storm_d"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -197323,23 +197140,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_a",
-        "candy_ab",
-        "candy_b",
-        "candy_bb",
-        "candy_cb",
-        "candy_db",
-        "candy_e",
-        "crystal_e",
-        "meadow_ab",
-        "meadow_b",
-        "meadow_d",
-        "meadow_db",
-        "meadow_eb",
-        "storm_ab",
-        "storm_b",
-        "storm_d"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -197409,24 +197210,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_bb",
-        "candy_cb",
-        "candy_e",
-        "candy_eb",
-        "crystal_a",
-        "crystal_bb",
-        "crystal_c",
-        "crystal_db",
-        "crystal_e",
-        "crystal_eb",
-        "meadow_ab",
-        "meadow_b",
-        "meadow_d",
-        "meadow_db",
-        "storm_cb",
-        "storm_db",
-        "storm_e"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -197496,23 +197280,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "crystal_b",
-        "crystal_c",
-        "crystal_cb",
-        "crystal_db",
-        "crystal_eb",
-        "meadow_a",
-        "meadow_ab",
-        "meadow_b",
-        "meadow_bb",
-        "meadow_c",
-        "meadow_cb",
-        "meadow_d",
-        "storm_a",
-        "storm_c",
-        "storm_e",
-        "storm_eb"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -197582,9 +197350,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_eb",
-        "storm_eb"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -197654,10 +197420,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_e",
-        "crystal_e",
-        "crystal_eb"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -197681,7 +197444,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 290,
+      "tris": 210,
       "parts": [
         {
           "name": "T_Seal_Bank_W64H5",
@@ -197727,9 +197490,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "storm_cb",
-        "storm_e"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -197753,7 +197514,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 398,
+      "tris": 294,
       "parts": [
         {
           "name": "T_Seal_Bank_W64H8",
@@ -197799,42 +197560,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_b",
-        "candy_c",
-        "candy_cb",
-        "candy_d",
-        "candy_db",
-        "candy_e",
-        "candy_eb",
-        "crystal_a",
-        "crystal_ab",
-        "crystal_b",
-        "crystal_bb",
-        "crystal_c",
-        "crystal_cb",
-        "crystal_d",
-        "crystal_db",
-        "crystal_e",
-        "crystal_eb",
-        "meadow_a",
-        "meadow_ab",
-        "meadow_c",
-        "meadow_cb",
-        "meadow_d",
-        "meadow_db",
-        "meadow_e",
-        "meadow_eb",
-        "storm_a",
-        "storm_ab",
-        "storm_b",
-        "storm_bb",
-        "storm_c",
-        "storm_cb",
-        "storm_d",
-        "storm_db",
-        "storm_e",
-        "storm_eb"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -197904,26 +197630,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_cb",
-        "candy_eb",
-        "crystal_ab",
-        "crystal_b",
-        "crystal_bb",
-        "crystal_c",
-        "crystal_cb",
-        "crystal_d",
-        "crystal_db",
-        "crystal_e",
-        "crystal_eb",
-        "meadow_ab",
-        "storm_a",
-        "storm_bb",
-        "storm_c",
-        "storm_cb",
-        "storm_db",
-        "storm_e",
-        "storm_eb"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -197993,27 +197700,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_a",
-        "candy_b",
-        "candy_bb",
-        "candy_e",
-        "crystal_a",
-        "crystal_ab",
-        "crystal_b",
-        "crystal_c",
-        "crystal_cb",
-        "crystal_d",
-        "crystal_db",
-        "crystal_e",
-        "meadow_ab",
-        "meadow_b",
-        "meadow_d",
-        "meadow_db",
-        "storm_b",
-        "storm_cb",
-        "storm_d",
-        "storm_e"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -198037,7 +197724,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 72,
+      "tris": 60,
       "parts": [
         {
           "name": "T_Seal_Bank_W8H5",
@@ -198083,16 +197770,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "crystal_a",
-        "crystal_db",
-        "crystal_e",
-        "crystal_eb",
-        "meadow_d",
-        "meadow_db",
-        "storm_cb",
-        "storm_db",
-        "storm_e"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -198116,7 +197794,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 108,
+      "tris": 94,
       "parts": [
         {
           "name": "T_Seal_Bank_W8H8",
@@ -198183,7 +197861,7 @@
         -0.05
       ],
       "groundY": null,
-      "tris": 1658,
+      "tris": 1442,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_0_0_candy_b_0",
@@ -198250,7 +197928,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 762,
+      "tris": 558,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_0_0_candy_bb_0",
@@ -198275,6 +197953,73 @@
       "collision": [],
       "sockets": null,
       "glb": "assets/kit/meshes/T_Seal_Cell_Candy_0_0_candy_bb_0.glb"
+    },
+    "T_Seal_Cell_Candy_0_1_candy_a_0": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "seal",
+        "merged"
+      ],
+      "solid": false,
+      "island": "Candy",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        8,
+        2
+      ],
+      "sizeStuds": [
+        8.0,
+        8.0,
+        2.0
+      ],
+      "footprintStuds": [
+        8.0,
+        8.0,
+        2.0
+      ],
+      "pivotOffset": [
+        6.0,
+        -21.95,
+        -60.95
+      ],
+      "groundY": null,
+      "tris": 36,
+      "parts": [
+        {
+          "name": "T_Seal_Cell_Candy_0_1_candy_a_0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            8.0,
+            2.0
+          ],
+          "centre": [
+            -6.0,
+            21.95,
+            60.95
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Cell_Candy_0_1_candy_a_0.glb"
     },
     "T_Seal_Cell_Candy_0_1_candy_bb_0": {
       "category": "trim",
@@ -198303,21 +198048,21 @@
       ],
       "sizeStuds": [
         64.0,
-        5.15,
+        5.1,
         104.0
       ],
       "footprintStuds": [
         64.0,
-        5.15,
+        5.1,
         104.0
       ],
       "pivotOffset": [
         -28.0,
-        -26.525,
+        -26.5,
         -0.0
       ],
       "groundY": null,
-      "tris": 524,
+      "tris": 452,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_0_1_candy_bb_0",
@@ -198328,12 +198073,12 @@
           "colour": null,
           "size": [
             64.0,
-            5.15,
+            5.1,
             104.0
           ],
           "centre": [
             28.0,
-            26.525,
+            26.5,
             0.0
           ],
           "meshId": null
@@ -198364,27 +198109,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        70,
-        54,
-        114
+        71,
+        55,
+        119
       ],
       "sizeStuds": [
-        69.1,
-        53.0,
-        113.05
+        70.1,
+        54.1,
+        118.95
       ],
       "footprintStuds": [
-        69.1,
-        53.0,
-        113.05
+        70.1,
+        54.1,
+        118.95
       ],
       "pivotOffset": [
-        -29.55,
-        -40.55,
-        8.475
+        -29.05,
+        -40.0,
+        11.525
       ],
       "groundY": null,
-      "tris": 4284,
+      "tris": 2270,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_0_2_candy_a_0",
@@ -198394,14 +198139,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            69.1,
-            53.0,
-            113.05
+            70.1,
+            54.1,
+            118.95
           ],
           "centre": [
-            29.55,
-            40.55,
-            -8.475
+            29.05,
+            40.0,
+            -11.525
           ],
           "meshId": null
         }
@@ -198437,21 +198182,21 @@
       ],
       "sizeStuds": [
         60.05,
-        16.9,
+        16.95,
         112.05
       ],
       "footprintStuds": [
         60.05,
-        16.9,
+        16.95,
         112.05
       ],
       "pivotOffset": [
         -22.025,
-        -23.55,
+        -23.525,
         -1.975
       ],
       "groundY": null,
-      "tris": 1728,
+      "tris": 1470,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_0_2_candy_b_0",
@@ -198462,12 +198207,12 @@
           "colour": null,
           "size": [
             60.05,
-            16.9,
+            16.95,
             112.05
           ],
           "centre": [
             22.025,
-            23.55,
+            23.525,
             1.975
           ],
           "meshId": null
@@ -198498,27 +198243,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        3,
+        16,
         33,
         112
       ],
       "sizeStuds": [
-        2.15,
+        16.0,
         32.15,
         111.9
       ],
       "footprintStuds": [
-        2.15,
+        16.0,
         32.15,
         111.9
       ],
       "pivotOffset": [
-        -62.975,
+        -63.9,
         -19.025,
         -8.0
       ],
       "groundY": null,
-      "tris": 4068,
+      "tris": 2234,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_0_3_candy_a_0",
@@ -198528,12 +198273,12 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            2.15,
+            16.0,
             32.15,
             111.9
           ],
           "centre": [
-            62.975,
+            63.9,
             19.025,
             8.0
           ],
@@ -198567,25 +198312,25 @@
       "voxels": [
         48,
         14,
-        73
+        72
       ],
       "sizeStuds": [
         48.0,
-        13.05,
-        72.05
+        13.1,
+        71.95
       ],
       "footprintStuds": [
         48.0,
-        13.05,
-        72.05
+        13.1,
+        71.95
       ],
       "pivotOffset": [
         8.0,
-        -15.475,
-        -28.025
+        -15.45,
+        -27.975
       ],
       "groundY": null,
-      "tris": 1076,
+      "tris": 952,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_0_4_candy_a_0",
@@ -198596,13 +198341,13 @@
           "colour": null,
           "size": [
             48.0,
-            13.05,
-            72.05
+            13.1,
+            71.95
           ],
           "centre": [
             -8.0,
-            15.475,
-            28.025
+            15.45,
+            27.975
           ],
           "meshId": null
         }
@@ -198638,17 +198383,17 @@
       ],
       "sizeStuds": [
         54.1,
-        12.15,
+        12.1,
         2.0
       ],
       "footprintStuds": [
         54.1,
-        12.15,
+        12.1,
         2.0
       ],
       "pivotOffset": [
         9.0,
-        -15.975,
+        -16.0,
         62.95
       ],
       "groundY": null,
@@ -198663,12 +198408,12 @@
           "colour": null,
           "size": [
             54.1,
-            12.15,
+            12.1,
             2.0
           ],
           "centre": [
             -9.0,
-            15.975,
+            16.0,
             -62.95
           ],
           "meshId": null
@@ -198699,27 +198444,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        8,
-        9,
-        16
+        4,
+        14,
+        64
       ],
       "sizeStuds": [
-        8.0,
-        8.1,
-        16.0
+        3.95,
+        13.95,
+        64.0
       ],
       "footprintStuds": [
-        8.0,
-        8.1,
-        16.0
+        3.95,
+        13.95,
+        64.0
       ],
       "pivotOffset": [
-        -14.1,
-        -29.95,
-        -60.95
+        -11.975,
+        -28.925,
+        -63.0
       ],
       "groundY": null,
-      "tris": 216,
+      "tris": 360,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_0_m1_candy_a_0",
@@ -198729,14 +198474,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            8.0,
-            8.1,
-            16.0
+            3.95,
+            13.95,
+            64.0
           ],
           "centre": [
-            14.1,
-            29.95,
-            60.95
+            11.975,
+            28.925,
+            63.0
           ],
           "meshId": null
         }
@@ -198767,7 +198512,7 @@
       "voxelSize": 1.0,
       "voxels": [
         4,
-        5,
+        4,
         2
       ],
       "sizeStuds": [
@@ -198782,7 +198527,7 @@
       ],
       "pivotOffset": [
         -16.0,
-        -31.9,
+        -31.95,
         -62.95
       ],
       "groundY": null,
@@ -198802,7 +198547,7 @@
           ],
           "centre": [
             16.0,
-            31.9,
+            31.95,
             62.95
           ],
           "meshId": null
@@ -198833,27 +198578,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        96,
+        97,
         34,
         3
       ],
       "sizeStuds": [
-        96.0,
+        96.05,
         33.1,
         2.1
       ],
       "footprintStuds": [
-        96.0,
+        96.05,
         33.1,
         2.1
       ],
       "pivotOffset": [
-        0.05,
+        -0.025,
         -66.45,
         -62.95
       ],
       "groundY": null,
-      "tris": 3456,
+      "tris": 1776,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_1_0_candy_a_0",
@@ -198863,12 +198608,12 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            96.0,
+            96.05,
             33.1,
             2.1
           ],
           "centre": [
-            -0.05,
+            0.025,
             66.45,
             62.95
           ],
@@ -198906,17 +198651,17 @@
       ],
       "sizeStuds": [
         2.0,
-        4.0,
+        4.05,
         84.05
       ],
       "footprintStuds": [
         2.0,
-        4.0,
+        4.05,
         84.05
       ],
       "pivotOffset": [
         62.95,
-        -31.9,
+        -31.925,
         -5.975
       ],
       "groundY": null,
@@ -198931,12 +198676,12 @@
           "colour": null,
           "size": [
             2.0,
-            4.0,
+            4.05,
             84.05
           ],
           "centre": [
             -62.95,
-            31.9,
+            31.925,
             5.975
           ],
           "meshId": null
@@ -198973,21 +198718,21 @@
       ],
       "sizeStuds": [
         112.05,
-        12.1,
+        12.05,
         26.05
       ],
       "footprintStuds": [
         112.05,
-        12.1,
+        12.05,
         26.05
       ],
       "pivotOffset": [
         7.975,
-        -37.05,
+        -37.025,
         24.975
       ],
       "groundY": null,
-      "tris": 1302,
+      "tris": 1130,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_1_0_candy_bb_0",
@@ -198998,12 +198743,12 @@
           "colour": null,
           "size": [
             112.05,
-            12.1,
+            12.05,
             26.05
           ],
           "centre": [
             -7.975,
-            37.05,
+            37.025,
             -24.975
           ],
           "meshId": null
@@ -199188,7 +198933,7 @@
         0.025
       ],
       "groundY": null,
-      "tris": 2304,
+      "tris": 1184,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_1_2_candy_a_0",
@@ -199369,27 +199114,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        135,
-        50,
+        65,
+        48,
         128
       ],
       "sizeStuds": [
-        135.0,
-        49.05,
-        127.95
+        64.15,
+        47.95,
+        128.0
       ],
       "footprintStuds": [
-        135.0,
-        49.05,
-        127.95
+        64.15,
+        47.95,
+        128.0
       ],
       "pivotOffset": [
-        3.55,
-        -41.425,
-        0.075
+        -32.025,
+        -41.975,
+        0.05
       ],
       "groundY": null,
-      "tris": 4932,
+      "tris": 2386,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_1_3_candy_a_0",
@@ -199399,14 +199144,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            135.0,
-            49.05,
-            127.95
+            64.15,
+            47.95,
+            128.0
           ],
           "centre": [
-            -3.55,
-            41.425,
-            -0.075
+            32.025,
+            41.975,
+            -0.05
           ],
           "meshId": null
         }
@@ -199503,27 +199248,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        103,
+        104,
         36,
         49
       ],
       "sizeStuds": [
-        103.0,
-        35.15,
-        48.05
+        103.1,
+        35.1,
+        48.0
       ],
       "footprintStuds": [
-        103.0,
-        35.15,
-        48.05
+        103.1,
+        35.1,
+        48.0
       ],
       "pivotOffset": [
-        -19.55,
-        -17.525,
-        40.075
+        -19.5,
+        -17.5,
+        40.05
       ],
       "groundY": null,
-      "tris": 3710,
+      "tris": 1940,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_1_4_candy_a_0",
@@ -199533,14 +199278,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            103.0,
-            35.15,
-            48.05
+            103.1,
+            35.1,
+            48.0
           ],
           "centre": [
-            19.55,
-            17.525,
-            -40.075
+            19.5,
+            17.5,
+            -40.05
           ],
           "meshId": null
         }
@@ -199570,27 +199315,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        70,
+        71,
         10,
         61
       ],
       "sizeStuds": [
-        70.0,
-        9.1,
+        70.05,
+        9.15,
         60.05
       ],
       "footprintStuds": [
-        70.0,
-        9.1,
+        70.05,
+        9.15,
         60.05
       ],
       "pivotOffset": [
-        1.0,
-        -8.5,
+        1.025,
+        -8.525,
         25.975
       ],
       "groundY": null,
-      "tris": 1112,
+      "tris": 960,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_1_4_candy_ab_0",
@@ -199600,13 +199345,13 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            70.0,
-            9.1,
+            70.05,
+            9.15,
             60.05
           ],
           "centre": [
-            -1.0,
-            8.5,
+            -1.025,
+            8.525,
             -25.975
           ],
           "meshId": null
@@ -199925,7 +199670,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 134,
+      "tris": 108,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_2_1_candy_e_0",
@@ -200240,27 +199985,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        111,
-        81,
-        142
+        114,
+        86,
+        147
       ],
       "sizeStuds": [
-        110.05,
-        80.95,
-        141.15
+        113.05,
+        85.15,
+        146.15
       ],
       "footprintStuds": [
-        110.05,
-        80.95,
-        141.15
+        113.05,
+        85.15,
+        146.15
       ],
       "pivotOffset": [
-        -7.025,
-        -35.425,
-        4.475
+        -8.525,
+        -37.525,
+        2.975
       ],
       "groundY": null,
-      "tris": 5214,
+      "tris": 2878,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_2_4_candy_a_0",
@@ -200270,14 +200015,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            110.05,
-            80.95,
-            141.15
+            113.05,
+            85.15,
+            146.15
           ],
           "centre": [
-            7.025,
-            35.425,
-            -4.475
+            8.525,
+            37.525,
+            -2.975
           ],
           "meshId": null
         }
@@ -200327,7 +200072,7 @@
         -31.0
       ],
       "groundY": null,
-      "tris": 214,
+      "tris": 174,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_2_4_candy_db_0",
@@ -200353,73 +200098,6 @@
       "sockets": null,
       "glb": "assets/kit/meshes/T_Seal_Cell_Candy_2_4_candy_db_0.glb"
     },
-    "T_Seal_Cell_Candy_2_5_candy_a_0": {
-      "category": "trim",
-      "group": "terrain",
-      "tier": "T",
-      "tags": [
-        "terrain",
-        "seal",
-        "merged"
-      ],
-      "solid": false,
-      "island": "Candy",
-      "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
-      "stale": false,
-      "textures": null,
-      "variants": [
-        "candy_a"
-      ],
-      "voxelSize": 1.0,
-      "voxels": [
-        17,
-        8,
-        2
-      ],
-      "sizeStuds": [
-        16.0,
-        8.0,
-        2.0
-      ],
-      "footprintStuds": [
-        16.0,
-        8.0,
-        2.0
-      ],
-      "pivotOffset": [
-        -60.05,
-        -75.95,
-        60.05
-      ],
-      "groundY": null,
-      "tris": 144,
-      "parts": [
-        {
-          "name": "T_Seal_Cell_Candy_2_5_candy_a_0",
-          "material": "SmoothPlastic",
-          "textured": true,
-          "role": null,
-          "transparency": 0.0,
-          "colour": null,
-          "size": [
-            16.0,
-            8.0,
-            2.0
-          ],
-          "centre": [
-            60.05,
-            75.95,
-            -60.05
-          ],
-          "meshId": null
-        }
-      ],
-      "collision": [],
-      "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Cell_Candy_2_5_candy_a_0.glb"
-    },
     "T_Seal_Cell_Candy_3_0_candy_a_0": {
       "category": "trim",
       "group": "terrain",
@@ -200441,27 +200119,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        8,
-        16,
-        2
+        9,
+        21,
+        16
       ],
       "sizeStuds": [
         8.0,
-        16.0,
-        2.0
+        20.95,
+        16.0
       ],
       "footprintStuds": [
         8.0,
-        16.0,
-        2.0
+        20.95,
+        16.0
       ],
       "pivotOffset": [
-        -62.1,
-        -47.1,
-        34.9
+        -62.05,
+        -48.425,
+        30.05
       ],
       "groundY": null,
-      "tris": 144,
+      "tris": 216,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_3_0_candy_a_0",
@@ -200472,13 +200150,13 @@
           "colour": null,
           "size": [
             8.0,
-            16.0,
-            2.0
+            20.95,
+            16.0
           ],
           "centre": [
-            62.1,
-            47.1,
-            -34.9
+            62.05,
+            48.425,
+            -30.05
           ],
           "meshId": null
         }
@@ -200528,7 +200206,7 @@
         0.025
       ],
       "groundY": null,
-      "tris": 1548,
+      "tris": 968,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_3_0_candy_c_0",
@@ -200662,7 +200340,7 @@
         -60.975
       ],
       "groundY": null,
-      "tris": 1006,
+      "tris": 698,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_3_0_candy_e_0",
@@ -200709,27 +200387,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        63,
         17,
-        45
+        20,
+        3
       ],
       "sizeStuds": [
-        62.95,
         17.0,
-        44.05
+        19.15,
+        2.15
       ],
       "footprintStuds": [
-        62.95,
         17.0,
-        44.05
+        19.15,
+        2.15
       ],
       "pivotOffset": [
-        -38.425,
-        -110.4,
-        42.025
+        -14.55,
+        -109.475,
+        62.975
       ],
       "groundY": null,
-      "tris": 576,
+      "tris": 288,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_3_1_candy_a_0",
@@ -200739,14 +200417,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            62.95,
             17.0,
-            44.05
+            19.15,
+            2.15
           ],
           "centre": [
-            38.425,
-            110.4,
-            -42.025
+            14.55,
+            109.475,
+            -62.975
           ],
           "meshId": null
         }
@@ -200796,7 +200474,7 @@
         2.975
       ],
       "groundY": null,
-      "tris": 1330,
+      "tris": 1234,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_3_1_candy_e_0",
@@ -200863,7 +200541,7 @@
         0.5
       ],
       "groundY": null,
-      "tris": 162,
+      "tris": 136,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_3_1_candy_eb_0",
@@ -200910,27 +200588,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        80,
-        32,
-        64
+        66,
+        27,
+        48
       ],
       "sizeStuds": [
-        79.95,
-        31.05,
-        63.95
+        66.0,
+        26.05,
+        47.05
       ],
       "footprintStuds": [
-        79.95,
-        31.05,
-        63.95
+        66.0,
+        26.05,
+        47.05
       ],
       "pivotOffset": [
-        -51.925,
-        -95.525,
-        29.975
+        -52.0,
+        -90.025,
+        27.475
       ],
       "groundY": null,
-      "tris": 4032,
+      "tris": 1368,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_3_2_candy_a_0",
@@ -200940,14 +200618,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            79.95,
-            31.05,
-            63.95
+            66.0,
+            26.05,
+            47.05
           ],
           "centre": [
-            51.925,
-            95.525,
-            -29.975
+            52.0,
+            90.025,
+            -27.475
           ],
           "meshId": null
         }
@@ -200997,7 +200675,7 @@
         -61.0
       ],
       "groundY": null,
-      "tris": 134,
+      "tris": 108,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_3_2_candy_e_0",
@@ -201064,7 +200742,7 @@
         -4.5
       ],
       "groundY": null,
-      "tris": 2156,
+      "tris": 1640,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_3_2_candy_eb_0",
@@ -201126,12 +200804,12 @@
         2.0
       ],
       "pivotOffset": [
-        -17.05,
+        -18.0,
         -91.0,
-        -59.05
+        -61.95
       ],
       "groundY": null,
-      "tris": 144,
+      "tris": 72,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_3_3_candy_a_0",
@@ -201146,9 +200824,9 @@
             2.0
           ],
           "centre": [
-            17.05,
+            18.0,
             91.0,
-            59.05
+            61.95
           ],
           "meshId": null
         }
@@ -201198,7 +200876,7 @@
         -61.0
       ],
       "groundY": null,
-      "tris": 134,
+      "tris": 108,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_3_3_candy_db_0",
@@ -201251,21 +200929,21 @@
       ],
       "sizeStuds": [
         100.05,
-        5.15,
+        5.1,
         68.05
       ],
       "footprintStuds": [
         100.05,
-        5.15,
+        5.1,
         68.05
       ],
       "pivotOffset": [
         2.025,
-        -91.525,
+        -91.5,
         2.025
       ],
       "groundY": null,
-      "tris": 684,
+      "tris": 584,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_3_3_candy_e_0",
@@ -201276,12 +200954,12 @@
           "colour": null,
           "size": [
             100.05,
-            5.15,
+            5.1,
             68.05
           ],
           "centre": [
             -2.025,
-            91.525,
+            91.5,
             -2.025
           ],
           "meshId": null
@@ -201332,7 +201010,7 @@
         -13.95
       ],
       "groundY": null,
-      "tris": 92,
+      "tris": 72,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_3_4_candy_db_0",
@@ -201380,26 +201058,26 @@
       "voxelSize": 1.0,
       "voxels": [
         50,
-        6,
+        5,
         5
       ],
       "sizeStuds": [
         49.95,
-        5.15,
+        5.0,
         4.05
       ],
       "footprintStuds": [
         49.95,
-        5.15,
+        5.0,
         4.05
       ],
       "pivotOffset": [
         -38.975,
-        -91.475,
+        -91.55,
         62.075
       ],
       "groundY": null,
-      "tris": 306,
+      "tris": 246,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_3_4_candy_e_0",
@@ -201410,12 +201088,12 @@
           "colour": null,
           "size": [
             49.95,
-            5.15,
+            5.0,
             4.05
           ],
           "centre": [
             38.975,
-            91.475,
+            91.55,
             -62.075
           ],
           "meshId": null
@@ -201462,7 +201140,7 @@
       ],
       "pivotOffset": [
         -0.05,
-        -76.9,
+        -76.95,
         62.95
       ],
       "groundY": null,
@@ -201482,7 +201160,7 @@
           ],
           "centre": [
             0.05,
-            76.9,
+            76.95,
             -62.95
           ],
           "meshId": null
@@ -201491,6 +201169,73 @@
       "collision": [],
       "sockets": null,
       "glb": "assets/kit/meshes/T_Seal_Cell_Candy_3_5_candy_db_0.glb"
+    },
+    "T_Seal_Cell_Candy_4_0_candy_a_0": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "seal",
+        "merged"
+      ],
+      "solid": false,
+      "island": "Candy",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        8,
+        16,
+        2
+      ],
+      "sizeStuds": [
+        8.0,
+        16.0,
+        2.0
+      ],
+      "footprintStuds": [
+        8.0,
+        16.0,
+        2.0
+      ],
+      "pivotOffset": [
+        61.9,
+        -51.1,
+        33.95
+      ],
+      "groundY": null,
+      "tris": 72,
+      "parts": [
+        {
+          "name": "T_Seal_Cell_Candy_4_0_candy_a_0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            16.0,
+            2.0
+          ],
+          "centre": [
+            -61.9,
+            51.1,
+            -33.95
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Cell_Candy_4_0_candy_a_0.glb"
     },
     "T_Seal_Cell_Candy_4_0_candy_c_0": {
       "category": "trim",
@@ -201515,25 +201260,25 @@
       "voxels": [
         110,
         37,
-        40
+        41
       ],
       "sizeStuds": [
         110.0,
         36.05,
-        40.0
+        40.05
       ],
       "footprintStuds": [
         110.0,
         36.05,
-        40.0
+        40.05
       ],
       "pivotOffset": [
         3.0,
         -44.025,
-        16.0
+        16.025
       ],
       "groundY": null,
-      "tris": 1770,
+      "tris": 974,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_4_0_candy_c_0",
@@ -201545,12 +201290,12 @@
           "size": [
             110.0,
             36.05,
-            40.0
+            40.05
           ],
           "centre": [
             -3.0,
             44.025,
-            -16.0
+            -16.025
           ],
           "meshId": null
         }
@@ -201600,7 +201345,7 @@
         -62.025
       ],
       "groundY": null,
-      "tris": 756,
+      "tris": 480,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_4_0_candy_cb_0",
@@ -201625,6 +201370,73 @@
       "collision": [],
       "sockets": null,
       "glb": "assets/kit/meshes/T_Seal_Cell_Candy_4_0_candy_cb_0.glb"
+    },
+    "T_Seal_Cell_Candy_4_1_candy_a_0": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "seal",
+        "merged"
+      ],
+      "solid": false,
+      "island": "Candy",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        17,
+        16,
+        2
+      ],
+      "sizeStuds": [
+        16.0,
+        16.0,
+        2.0
+      ],
+      "footprintStuds": [
+        16.0,
+        16.0,
+        2.0
+      ],
+      "pivotOffset": [
+        62.05,
+        -112.05,
+        17.1
+      ],
+      "groundY": null,
+      "tris": 144,
+      "parts": [
+        {
+          "name": "T_Seal_Cell_Candy_4_1_candy_a_0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            16.0,
+            2.0
+          ],
+          "centre": [
+            -62.05,
+            112.05,
+            -17.1
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Cell_Candy_4_1_candy_a_0.glb"
     },
     "T_Seal_Cell_Candy_4_1_candy_cb_0": {
       "category": "trim",
@@ -201652,22 +201464,22 @@
         108
       ],
       "sizeStuds": [
-        120.9,
+        120.85,
         40.05,
         108.0
       ],
       "footprintStuds": [
-        120.9,
+        120.85,
         40.05,
         108.0
       ],
       "pivotOffset": [
-        -5.45,
+        -5.475,
         -51.025,
         10.0
       ],
       "groundY": null,
-      "tris": 1936,
+      "tris": 1308,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_4_1_candy_cb_0",
@@ -201677,12 +201489,12 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            120.9,
+            120.85,
             40.05,
             108.0
           ],
           "centre": [
-            5.45,
+            5.475,
             51.025,
             -10.0
           ],
@@ -201734,7 +201546,7 @@
         31.025
       ],
       "groundY": null,
-      "tris": 1006,
+      "tris": 698,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_4_1_candy_e_0",
@@ -201781,27 +201593,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        16,
-        8,
-        2
+        19,
+        22,
+        112
       ],
       "sizeStuds": [
-        16.0,
-        8.0,
-        2.0
+        18.1,
+        22.0,
+        112.0
       ],
       "footprintStuds": [
-        16.0,
-        8.0,
-        2.0
+        18.1,
+        22.0,
+        112.0
       ],
       "pivotOffset": [
-        59.0,
-        -86.0,
-        -58.0
+        61.05,
+        -93.0,
+        -3.0
       ],
       "groundY": null,
-      "tris": 144,
+      "tris": 432,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_4_2_candy_a_0",
@@ -201811,14 +201623,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            16.0,
-            8.0,
-            2.0
+            18.1,
+            22.0,
+            112.0
           ],
           "centre": [
-            -59.0,
-            86.0,
-            58.0
+            -61.05,
+            93.0,
+            3.0
           ],
           "meshId": null
         }
@@ -201935,7 +201747,7 @@
         24.0
       ],
       "groundY": null,
-      "tris": 950,
+      "tris": 728,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_4_2_candy_eb_0",
@@ -201988,21 +201800,21 @@
       ],
       "sizeStuds": [
         67.9,
-        25.05,
+        25.1,
         110.05
       ],
       "footprintStuds": [
         67.9,
-        25.05,
+        25.1,
         110.05
       ],
       "pivotOffset": [
         -29.95,
-        -64.575,
+        -64.55,
         2.975
       ],
       "groundY": null,
-      "tris": 3216,
+      "tris": 2620,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_4_3_candy_db_0",
@@ -202013,12 +201825,12 @@
           "colour": null,
           "size": [
             67.9,
-            25.05,
+            25.1,
             110.05
           ],
           "centre": [
             29.95,
-            64.575,
+            64.55,
             -2.975
           ],
           "meshId": null
@@ -202069,7 +201881,7 @@
         -30.975
       ],
       "groundY": null,
-      "tris": 346,
+      "tris": 266,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_4_3_candy_e_0",
@@ -202256,17 +202068,17 @@
       ],
       "sizeStuds": [
         2.0,
-        7.95,
+        8.0,
         98.0
       ],
       "footprintStuds": [
         2.0,
-        7.95,
+        8.0,
         98.0
       ],
       "pivotOffset": [
         62.95,
-        -68.925,
+        -68.95,
         -1.05
       ],
       "groundY": null,
@@ -202281,12 +202093,12 @@
           "colour": null,
           "size": [
             2.0,
-            7.95,
+            8.0,
             98.0
           ],
           "centre": [
             -62.95,
-            68.925,
+            68.95,
             1.05
           ],
           "meshId": null
@@ -202323,18 +202135,18 @@
       ],
       "sizeStuds": [
         2.0,
-        4.15,
-        97.9
+        4.1,
+        97.95
       ],
       "footprintStuds": [
         2.0,
-        4.15,
-        97.9
+        4.1,
+        97.95
       ],
       "pivotOffset": [
         -62.95,
-        -31.975,
-        -1.05
+        -32.0,
+        -1.025
       ],
       "groundY": null,
       "tris": 224,
@@ -202348,13 +202160,13 @@
           "colour": null,
           "size": [
             2.0,
-            4.15,
-            97.9
+            4.1,
+            97.95
           ],
           "centre": [
             62.95,
-            31.975,
-            1.05
+            32.0,
+            1.025
           ],
           "meshId": null
         }
@@ -202384,27 +202196,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
+        6,
         16,
-        12,
         36
       ],
       "sizeStuds": [
-        16.0,
-        12.0,
+        5.95,
+        15.95,
         36.0
       ],
       "footprintStuds": [
-        16.0,
-        12.0,
+        5.95,
+        15.95,
         36.0
       ],
       "pivotOffset": [
-        -59.9,
-        -15.9,
+        -60.975,
+        -13.975,
         -16.0
       ],
       "groundY": null,
-      "tris": 384,
+      "tris": 240,
       "parts": [
         {
           "name": "T_Seal_Cell_Candy_m1_4_candy_a_0",
@@ -202414,13 +202226,13 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            16.0,
-            12.0,
+            5.95,
+            15.95,
             36.0
           ],
           "centre": [
-            59.9,
-            15.9,
+            60.975,
+            13.975,
             16.0
           ],
           "meshId": null
@@ -202452,26 +202264,26 @@
       "voxelSize": 1.0,
       "voxels": [
         126,
-        47,
+        46,
         125
       ],
       "sizeStuds": [
         126.0,
-        46.1,
+        45.05,
         124.05
       ],
       "footprintStuds": [
         126.0,
-        46.1,
+        45.05,
         124.05
       ],
       "pivotOffset": [
         -3.0,
-        -44.95,
+        -44.425,
         -2.025
       ],
       "groundY": null,
-      "tris": 796,
+      "tris": 760,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_0_0_crystal_b_0",
@@ -202482,12 +202294,12 @@
           "colour": null,
           "size": [
             126.0,
-            46.1,
+            45.05,
             124.05
           ],
           "centre": [
             3.0,
-            44.95,
+            44.425,
             2.025
           ],
           "meshId": null
@@ -202590,22 +202402,22 @@
         96
       ],
       "sizeStuds": [
-        52.05,
+        52.1,
         63.0,
         95.9
       ],
       "footprintStuds": [
-        52.05,
+        52.1,
         63.0,
         95.9
       ],
       "pivotOffset": [
-        -38.025,
+        -38.05,
         -51.45,
         -16.0
       ],
       "groundY": null,
-      "tris": 1484,
+      "tris": 848,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_0_1_crystal_b_0",
@@ -202615,12 +202427,12 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            52.05,
+            52.1,
             63.0,
             95.9
           ],
           "centre": [
-            38.025,
+            38.05,
             51.45,
             16.0
           ],
@@ -202672,7 +202484,7 @@
         -4.025
       ],
       "groundY": null,
-      "tris": 640,
+      "tris": 568,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_0_1_crystal_bb_0",
@@ -202739,7 +202551,7 @@
         2.0
       ],
       "groundY": null,
-      "tris": 4950,
+      "tris": 2862,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_0_2_crystal_b_0",
@@ -202873,7 +202685,7 @@
         -61.975
       ],
       "groundY": null,
-      "tris": 812,
+      "tris": 536,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_0_3_crystal_a_0",
@@ -202940,7 +202752,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 968,
+      "tris": 824,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_0_3_crystal_ab_0",
@@ -203007,7 +202819,7 @@
         16.025
       ],
       "groundY": null,
-      "tris": 2984,
+      "tris": 1566,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_0_3_crystal_b_0",
@@ -203074,7 +202886,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 968,
+      "tris": 726,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_0_4_crystal_a_0",
@@ -203141,7 +202953,7 @@
         38.0
       ],
       "groundY": null,
-      "tris": 262,
+      "tris": 242,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_0_4_crystal_ab_0",
@@ -203255,27 +203067,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        112,
+        113,
         34,
         3
       ],
       "sizeStuds": [
-        112.0,
+        112.15,
         33.05,
         2.05
       ],
       "footprintStuds": [
-        112.0,
+        112.15,
         33.05,
         2.05
       ],
       "pivotOffset": [
-        -8.1,
+        -8.025,
         -66.475,
         -62.925
       ],
       "groundY": null,
-      "tris": 4068,
+      "tris": 2090,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_1_0_crystal_b_0",
@@ -203285,12 +203097,12 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            112.0,
+            112.15,
             33.05,
             2.05
           ],
           "centre": [
-            8.1,
+            8.025,
             66.475,
             62.925
           ],
@@ -203342,7 +203154,7 @@
         4.0
       ],
       "groundY": null,
-      "tris": 900,
+      "tris": 828,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_1_0_crystal_bb_0",
@@ -203471,12 +203283,12 @@
         2.0
       ],
       "pivotOffset": [
-        58.9,
-        -58.95,
+        60.05,
+        -57.1,
         64.0
       ],
       "groundY": null,
-      "tris": 576,
+      "tris": 288,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_1_1_crystal_b_0",
@@ -203491,8 +203303,8 @@
             2.0
           ],
           "centre": [
-            -58.9,
-            58.95,
+            -60.05,
+            57.1,
             -64.0
           ],
           "meshId": null
@@ -203543,7 +203355,7 @@
         16.0
       ],
       "groundY": null,
-      "tris": 278,
+      "tris": 180,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_1_1_crystal_bb_0",
@@ -203677,7 +203489,7 @@
         30.025
       ],
       "groundY": null,
-      "tris": 650,
+      "tris": 370,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_1_2_crystal_b_0",
@@ -203793,22 +203605,22 @@
       "voxels": [
         100,
         5,
-        2
+        3
       ],
       "sizeStuds": [
         100.0,
-        4.1,
-        2.0
+        4.05,
+        2.05
       ],
       "footprintStuds": [
         100.0,
-        4.1,
-        2.0
+        4.05,
+        2.05
       ],
       "pivotOffset": [
         -0.0,
-        -14.95,
-        -63.0
+        -14.975,
+        -62.975
       ],
       "groundY": null,
       "tris": 112,
@@ -203822,13 +203634,13 @@
           "colour": null,
           "size": [
             100.0,
-            4.1,
-            2.0
+            4.05,
+            2.05
           ],
           "centre": [
             0.0,
-            14.95,
-            63.0
+            14.975,
+            62.975
           ],
           "meshId": null
         }
@@ -203878,7 +203690,7 @@
         63.05
       ],
       "groundY": null,
-      "tris": 1152,
+      "tris": 592,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_1_3_crystal_b_0",
@@ -203930,22 +203742,22 @@
         56
       ],
       "sizeStuds": [
-        6.05,
+        6.15,
         16.05,
         55.95
       ],
       "footprintStuds": [
-        6.05,
+        6.15,
         16.05,
         55.95
       ],
       "pivotOffset": [
-        60.975,
+        61.025,
         -13.975,
         36.025
       ],
       "groundY": null,
-      "tris": 964,
+      "tris": 670,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_1_4_crystal_a_0",
@@ -203955,12 +203767,12 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            6.05,
+            6.15,
             16.05,
             55.95
           ],
           "centre": [
-            -60.975,
+            -61.025,
             13.975,
             -36.025
           ],
@@ -203997,22 +203809,22 @@
         116
       ],
       "sizeStuds": [
-        113.95,
+        114.0,
         17.45,
         116.0
       ],
       "footprintStuds": [
-        113.95,
+        114.0,
         17.45,
         116.0
       ],
       "pivotOffset": [
-        6.975,
+        7.0,
         -8.825,
         -2.0
       ],
       "groundY": null,
-      "tris": 1412,
+      "tris": 1318,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_1_4_crystal_ab_0",
@@ -204022,12 +203834,12 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            113.95,
+            114.0,
             17.45,
             116.0
           ],
           "centre": [
-            -6.975,
+            -7.0,
             8.825,
             2.0
           ],
@@ -204128,7 +203940,7 @@
       "voxels": [
         2,
         16,
-        17
+        16
       ],
       "sizeStuds": [
         2.0,
@@ -204141,12 +203953,12 @@
         16.0
       ],
       "pivotOffset": [
-        61.95,
+        58.0,
         -78.0,
-        -58.05
+        -59.0
       ],
       "groundY": null,
-      "tris": 288,
+      "tris": 144,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_2_0_crystal_b_0",
@@ -204161,9 +203973,9 @@
             16.0
           ],
           "centre": [
-            -61.95,
+            -58.0,
             78.0,
-            58.05
+            59.0
           ],
           "meshId": null
         }
@@ -204213,7 +204025,7 @@
         2.025
       ],
       "groundY": null,
-      "tris": 1344,
+      "tris": 1260,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_2_0_crystal_c_0",
@@ -204414,7 +204226,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 134,
+      "tris": 108,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_2_1_crystal_e_0",
@@ -204682,7 +204494,7 @@
         61.05
       ],
       "groundY": null,
-      "tris": 190,
+      "tris": 164,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_2_3_crystal_eb_0",
@@ -204749,7 +204561,7 @@
         18.0
       ],
       "groundY": null,
-      "tris": 470,
+      "tris": 378,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_2_4_crystal_a_0",
@@ -204816,7 +204628,7 @@
         38.0
       ],
       "groundY": null,
-      "tris": 756,
+      "tris": 480,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_2_4_crystal_ab_0",
@@ -204883,7 +204695,7 @@
         63.025
       ],
       "groundY": null,
-      "tris": 3456,
+      "tris": 1776,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_2_4_crystal_b_0",
@@ -205017,7 +204829,7 @@
         1.95
       ],
       "groundY": null,
-      "tris": 644,
+      "tris": 572,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_3_0_crystal_cb_0",
@@ -205151,7 +204963,7 @@
         -2.025
       ],
       "groundY": null,
-      "tris": 3764,
+      "tris": 2666,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_3_1_crystal_e_0",
@@ -205218,7 +205030,7 @@
         0.5
       ],
       "groundY": null,
-      "tris": 330,
+      "tris": 302,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_3_1_crystal_eb_0",
@@ -205285,7 +205097,7 @@
         -0.025
       ],
       "groundY": null,
-      "tris": 336,
+      "tris": 310,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_3_2_crystal_e_0",
@@ -205352,7 +205164,7 @@
         -4.475
       ],
       "groundY": null,
-      "tris": 1974,
+      "tris": 1654,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_3_2_crystal_eb_0",
@@ -205419,7 +205231,7 @@
         -61.0
       ],
       "groundY": null,
-      "tris": 504,
+      "tris": 332,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_3_3_crystal_db_0",
@@ -205468,25 +205280,25 @@
       "voxels": [
         126,
         33,
-        99
+        98
       ],
       "sizeStuds": [
         125.9,
         32.6,
-        98.05
+        98.0
       ],
       "footprintStuds": [
         125.9,
         32.6,
-        98.05
+        98.0
       ],
       "pivotOffset": [
         -2.95,
         -85.8,
-        17.025
+        17.0
       ],
       "groundY": null,
-      "tris": 3556,
+      "tris": 2842,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_3_3_crystal_e_0",
@@ -205498,12 +205310,12 @@
           "size": [
             125.9,
             32.6,
-            98.05
+            98.0
           ],
           "centre": [
             2.95,
             85.8,
-            -17.025
+            -17.0
           ],
           "meshId": null
         }
@@ -205540,20 +205352,20 @@
       "sizeStuds": [
         36.0,
         13.45,
-        4.1
+        4.15
       ],
       "footprintStuds": [
         36.0,
         13.45,
-        4.1
+        4.15
       ],
       "pivotOffset": [
         -46.0,
         -101.775,
-        61.95
+        61.975
       ],
       "groundY": null,
-      "tris": 546,
+      "tris": 362,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_3_3_crystal_eb_0",
@@ -205565,12 +205377,12 @@
           "size": [
             36.0,
             13.45,
-            4.1
+            4.15
           ],
           "centre": [
             46.0,
             101.775,
-            -61.95
+            -61.975
           ],
           "meshId": null
         }
@@ -205687,7 +205499,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 866,
+      "tris": 782,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_3_4_crystal_db_0",
@@ -205821,7 +205633,7 @@
         37.0
       ],
       "groundY": null,
-      "tris": 144,
+      "tris": 72,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_4_0_crystal_b_0",
@@ -205888,7 +205700,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1124,
+      "tris": 1026,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_4_0_crystal_c_0",
@@ -206022,7 +205834,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1298,
+      "tris": 1198,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_4_1_crystal_cb_0",
@@ -206156,7 +205968,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1460,
+      "tris": 908,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_4_1_crystal_e_0",
@@ -206203,7 +206015,7 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        17,
+        16,
         8,
         2
       ],
@@ -206218,12 +206030,12 @@
         2.0
       ],
       "pivotOffset": [
-        60.05,
+        61.0,
         -99.95,
-        17.05
+        16.05
       ],
       "groundY": null,
-      "tris": 144,
+      "tris": 72,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_4_2_crystal_b_0",
@@ -206238,9 +206050,9 @@
             2.0
           ],
           "centre": [
-            -60.05,
+            -61.0,
             99.95,
-            -17.05
+            -16.05
           ],
           "meshId": null
         }
@@ -206290,7 +206102,7 @@
         4.025
       ],
       "groundY": null,
-      "tris": 500,
+      "tris": 428,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_4_2_crystal_d_0",
@@ -206342,22 +206154,22 @@
         5
       ],
       "sizeStuds": [
-        80.15,
+        80.1,
         13.55,
-        4.05
+        4.1
       ],
       "footprintStuds": [
-        80.15,
+        80.1,
         13.55,
-        4.05
+        4.1
       ],
       "pivotOffset": [
-        23.975,
+        23.95,
         -66.725,
-        -61.975
+        -62.0
       ],
       "groundY": null,
-      "tris": 824,
+      "tris": 548,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_4_2_crystal_db_0",
@@ -206367,14 +206179,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            80.15,
+            80.1,
             13.55,
-            4.05
+            4.1
           ],
           "centre": [
-            -23.975,
+            -23.95,
             66.725,
-            61.975
+            62.0
           ],
           "meshId": null
         }
@@ -206424,7 +206236,7 @@
         -22.0
       ],
       "groundY": null,
-      "tris": 1176,
+      "tris": 716,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_4_2_crystal_eb_0",
@@ -206471,27 +206283,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        85,
-        46,
-        114
+        86,
+        41,
+        111
       ],
       "sizeStuds": [
-        84.05,
-        45.05,
-        113.95
+        85.1,
+        41.0,
+        111.0
       ],
       "footprintStuds": [
-        84.05,
-        45.05,
-        113.95
+        85.1,
+        41.0,
+        111.0
       ],
       "pivotOffset": [
-        26.025,
-        -69.525,
-        -4.975
+        26.55,
+        -67.5,
+        -3.5
       ],
       "groundY": null,
-      "tris": 1584,
+      "tris": 792,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_4_3_crystal_b_0",
@@ -206501,14 +206313,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            84.05,
-            45.05,
-            113.95
+            85.1,
+            41.0,
+            111.0
           ],
           "centre": [
-            -26.025,
-            69.525,
-            4.975
+            -26.55,
+            67.5,
+            3.5
           ],
           "meshId": null
         }
@@ -206558,7 +206370,7 @@
         -0.05
       ],
       "groundY": null,
-      "tris": 700,
+      "tris": 674,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_4_3_crystal_db_0",
@@ -206607,25 +206419,25 @@
       "voxels": [
         7,
         17,
-        99
+        98
       ],
       "sizeStuds": [
         6.1,
         17.0,
-        98.05
+        98.0
       ],
       "footprintStuds": [
         6.1,
         17.0,
-        98.05
+        98.0
       ],
       "pivotOffset": [
         61.0,
         -93.5,
-        15.025
+        15.0
       ],
       "groundY": null,
-      "tris": 1282,
+      "tris": 862,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_4_3_crystal_e_0",
@@ -206637,12 +206449,12 @@
           "size": [
             6.1,
             17.0,
-            98.05
+            98.0
           ],
           "centre": [
             -61.0,
             93.5,
-            -15.025
+            -15.0
           ],
           "meshId": null
         }
@@ -206650,6 +206462,73 @@
       "collision": [],
       "sockets": null,
       "glb": "assets/kit/meshes/T_Seal_Cell_Crystal_4_3_crystal_e_0.glb"
+    },
+    "T_Seal_Cell_Crystal_4_4_crystal_b_0": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "seal",
+        "merged"
+      ],
+      "solid": false,
+      "island": "Crystal",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_b"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        16,
+        2
+      ],
+      "sizeStuds": [
+        16.0,
+        16.0,
+        2.0
+      ],
+      "footprintStuds": [
+        16.0,
+        16.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -47.0,
+        -44.0,
+        -62.0
+      ],
+      "groundY": null,
+      "tris": 144,
+      "parts": [
+        {
+          "name": "T_Seal_Cell_Crystal_4_4_crystal_b_0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            16.0,
+            2.0
+          ],
+          "centre": [
+            47.0,
+            44.0,
+            62.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Cell_Crystal_4_4_crystal_b_0.glb"
     },
     "T_Seal_Cell_Crystal_4_4_crystal_d_0": {
       "category": "trim",
@@ -206692,7 +206571,7 @@
         -1.0
       ],
       "groundY": null,
-      "tris": 1504,
+      "tris": 1430,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_4_4_crystal_d_0",
@@ -206759,7 +206638,7 @@
         28.0
       ],
       "groundY": null,
-      "tris": 272,
+      "tris": 232,
       "parts": [
         {
           "name": "T_Seal_Cell_Crystal_4_4_crystal_db_0",
@@ -206784,73 +206663,6 @@
       "collision": [],
       "sockets": null,
       "glb": "assets/kit/meshes/T_Seal_Cell_Crystal_4_4_crystal_db_0.glb"
-    },
-    "T_Seal_Cell_Crystal_4_5_crystal_b_0": {
-      "category": "trim",
-      "group": "terrain",
-      "tier": "T",
-      "tags": [
-        "terrain",
-        "seal",
-        "merged"
-      ],
-      "solid": false,
-      "island": "Crystal",
-      "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
-      "stale": false,
-      "textures": null,
-      "variants": [
-        "crystal_b"
-      ],
-      "voxelSize": 1.0,
-      "voxels": [
-        16,
-        16,
-        3
-      ],
-      "sizeStuds": [
-        16.0,
-        16.0,
-        2.0
-      ],
-      "footprintStuds": [
-        16.0,
-        16.0,
-        2.0
-      ],
-      "pivotOffset": [
-        -50.95,
-        -44.0,
-        63.05
-      ],
-      "groundY": null,
-      "tris": 288,
-      "parts": [
-        {
-          "name": "T_Seal_Cell_Crystal_4_5_crystal_b_0",
-          "material": "SmoothPlastic",
-          "textured": true,
-          "role": null,
-          "transparency": 0.0,
-          "colour": null,
-          "size": [
-            16.0,
-            16.0,
-            2.0
-          ],
-          "centre": [
-            50.95,
-            44.0,
-            -63.05
-          ],
-          "meshId": null
-        }
-      ],
-      "collision": [],
-      "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Cell_Crystal_4_5_crystal_b_0.glb"
     },
     "T_Seal_Cell_Crystal_5_1_crystal_cb_0": {
       "category": "trim",
@@ -206955,12 +206767,12 @@
         2.0
       ],
       "pivotOffset": [
-        -59.0,
+        -60.0,
         -24.0,
         57.0
       ],
       "groundY": null,
-      "tris": 144,
+      "tris": 72,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_0_0_meadow_a_0",
@@ -206975,7 +206787,7 @@
             2.0
           ],
           "centre": [
-            59.0,
+            60.0,
             24.0,
             -57.0
           ],
@@ -207014,20 +206826,20 @@
       "sizeStuds": [
         2.15,
         32.15,
-        112.0
+        111.9
       ],
       "footprintStuds": [
         2.15,
         32.15,
-        112.0
+        111.9
       ],
       "pivotOffset": [
         -63.025,
         -50.975,
-        7.95
+        8.0
       ],
       "groundY": null,
-      "tris": 4068,
+      "tris": 2090,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_0_2_meadow_a_0",
@@ -207039,12 +206851,12 @@
           "size": [
             2.15,
             32.15,
-            112.0
+            111.9
           ],
           "centre": [
             63.025,
             50.975,
-            -7.95
+            -8.0
           ],
           "meshId": null
         }
@@ -207094,7 +206906,7 @@
         -61.95
       ],
       "groundY": null,
-      "tris": 322,
+      "tris": 290,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_0_2_meadow_ab_0",
@@ -207161,7 +206973,7 @@
         22.0
       ],
       "groundY": null,
-      "tris": 642,
+      "tris": 532,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_0_2_meadow_b_0",
@@ -207208,27 +207020,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        145,
+        146,
         39,
         80
       ],
       "sizeStuds": [
-        144.95,
+        145.95,
         38.1,
-        80.0
+        79.85
       ],
       "footprintStuds": [
-        144.95,
+        145.95,
         38.1,
-        80.0
+        79.85
       ],
       "pivotOffset": [
-        8.525,
+        9.025,
         -16.05,
-        -23.9
+        -24.025
       ],
       "groundY": null,
-      "tris": 4068,
+      "tris": 2074,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_0_3_meadow_a_0",
@@ -207238,14 +207050,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            144.95,
+            145.95,
             38.1,
-            80.0
+            79.85
           ],
           "centre": [
-            -8.525,
+            -9.025,
             16.05,
-            23.9
+            24.025
           ],
           "meshId": null
         }
@@ -207277,25 +207089,25 @@
       "voxels": [
         124,
         33,
-        67
+        66
       ],
       "sizeStuds": [
         123.9,
         32.5,
-        66.05
+        66.0
       ],
       "footprintStuds": [
         123.9,
         32.5,
-        66.05
+        66.0
       ],
       "pivotOffset": [
         1.95,
         -7.25,
-        31.025
+        31.0
       ],
       "groundY": null,
-      "tris": 990,
+      "tris": 854,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_0_3_meadow_ab_0",
@@ -207307,12 +207119,12 @@
           "size": [
             123.9,
             32.5,
-            66.05
+            66.0
           ],
           "centre": [
             -1.95,
             7.25,
-            -31.025
+            -31.0
           ],
           "meshId": null
         }
@@ -207342,27 +207154,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        101,
-        75,
-        99
+        104,
+        68,
+        95
       ],
       "sizeStuds": [
-        101.0,
-        74.45,
-        99.0
+        104.0,
+        67.45,
+        95.0
       ],
       "footprintStuds": [
-        101.0,
-        74.45,
-        99.0
+        104.0,
+        67.45,
+        95.0
       ],
       "pivotOffset": [
-        -7.5,
-        26.725,
-        -45.5
+        -6.0,
+        23.225,
+        -43.5
       ],
       "groundY": null,
-      "tris": 1812,
+      "tris": 624,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_0_4_meadow_a_0",
@@ -207372,14 +207184,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            101.0,
-            74.45,
-            99.0
+            104.0,
+            67.45,
+            95.0
           ],
           "centre": [
-            7.5,
-            -26.725,
-            45.5
+            6.0,
+            -23.225,
+            43.5
           ],
           "meshId": null
         }
@@ -207630,7 +207442,7 @@
         -63.025
       ],
       "groundY": null,
-      "tris": 2880,
+      "tris": 1480,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_1_0_meadow_a_0",
@@ -207812,26 +207624,26 @@
       "voxelSize": 1.0,
       "voxels": [
         99,
-        72,
-        135
+        70,
+        136
       ],
       "sizeStuds": [
         98.05,
-        72.0,
-        135.0
+        69.1,
+        135.95
       ],
       "footprintStuds": [
         98.05,
-        72.0,
-        135.0
+        69.1,
+        135.95
       ],
       "pivotOffset": [
         -16.975,
-        -84.0,
-        -3.45
+        -85.45,
+        -3.925
       ],
       "groundY": null,
-      "tris": 960,
+      "tris": 428,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_1_2_meadow_a_0",
@@ -207842,13 +207654,13 @@
           "colour": null,
           "size": [
             98.05,
-            72.0,
-            135.0
+            69.1,
+            135.95
           ],
           "centre": [
             16.975,
-            84.0,
-            3.45
+            85.45,
+            3.925
           ],
           "meshId": null
         }
@@ -207945,27 +207757,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        96,
+        97,
         50,
-        97
+        123
       ],
       "sizeStuds": [
-        95.85,
-        49.1,
-        96.1
+        96.1,
+        49.15,
+        123.0
       ],
       "footprintStuds": [
-        95.85,
-        49.1,
-        96.1
+        96.1,
+        49.15,
+        123.0
       ],
       "pivotOffset": [
-        -16.025,
-        -42.5,
-        16.0
+        -16.0,
+        -42.475,
+        29.5
       ],
       "groundY": null,
-      "tris": 3600,
+      "tris": 2496,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_1_3_meadow_a_0",
@@ -207975,14 +207787,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            95.85,
-            49.1,
-            96.1
+            96.1,
+            49.15,
+            123.0
           ],
           "centre": [
-            16.025,
-            42.5,
-            -16.0
+            16.0,
+            42.475,
+            -29.5
           ],
           "meshId": null
         }
@@ -208099,7 +207911,7 @@
         40.075
       ],
       "groundY": null,
-      "tris": 2416,
+      "tris": 1296,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_1_4_meadow_a_0",
@@ -208152,21 +207964,21 @@
       ],
       "sizeStuds": [
         62.0,
-        9.15,
+        9.1,
         44.0
       ],
       "footprintStuds": [
         62.0,
-        9.15,
+        9.1,
         44.0
       ],
       "pivotOffset": [
         29.0,
-        -8.525,
+        -8.5,
         26.0
       ],
       "groundY": null,
-      "tris": 496,
+      "tris": 456,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_1_4_meadow_ab_0",
@@ -208177,12 +207989,12 @@
           "colour": null,
           "size": [
             62.0,
-            9.15,
+            9.1,
             44.0
           ],
           "centre": [
             -29.0,
-            8.525,
+            8.5,
             -26.0
           ],
           "meshId": null
@@ -208280,27 +208092,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        3,
+        4,
         11,
         17
       ],
       "sizeStuds": [
-        2.95,
+        3.05,
         10.95,
-        16.15
+        16.05
       ],
       "footprintStuds": [
-        2.95,
+        3.05,
         10.95,
-        16.15
+        16.05
       ],
       "pivotOffset": [
-        -54.475,
+        -53.525,
         -30.475,
-        -57.025
+        -58.075
       ],
       "groundY": null,
-      "tris": 288,
+      "tris": 144,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_1_m1_meadow_a_0",
@@ -208310,14 +208122,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            2.95,
+            3.05,
             10.95,
-            16.15
+            16.05
           ],
           "centre": [
-            54.475,
+            53.525,
             30.475,
-            57.025
+            58.075
           ],
           "meshId": null
         }
@@ -208414,27 +208226,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        104,
+        100,
         44,
-        64
+        17
       ],
       "sizeStuds": [
-        103.05,
+        99.05,
         43.9,
-        64.0
+        17.0
       ],
       "footprintStuds": [
-        103.05,
+        99.05,
         43.9,
-        64.0
+        17.0
       ],
       "pivotOffset": [
-        7.475,
+        5.475,
         -61.05,
-        -55.0
+        -58.5
       ],
       "groundY": null,
-      "tris": 1584,
+      "tris": 144,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_2_0_meadow_a_0",
@@ -208444,14 +208256,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            103.05,
+            99.05,
             43.9,
-            64.0
+            17.0
           ],
           "centre": [
-            -7.475,
+            -5.475,
             61.05,
-            55.0
+            58.5
           ],
           "meshId": null
         }
@@ -208635,7 +208447,7 @@
         61.0
       ],
       "groundY": null,
-      "tris": 422,
+      "tris": 252,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_2_1_meadow_c_0",
@@ -208702,7 +208514,7 @@
         27.975
       ],
       "groundY": null,
-      "tris": 268,
+      "tris": 216,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_2_1_meadow_e_0",
@@ -208816,27 +208628,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        64,
-        46,
-        113
+        16,
+        8,
+        2
       ],
       "sizeStuds": [
-        64.0,
-        46.0,
-        113.0
+        16.0,
+        8.0,
+        2.0
       ],
       "footprintStuds": [
-        64.0,
-        46.0,
-        113.0
+        16.0,
+        8.0,
+        2.0
       ],
       "pivotOffset": [
-        3.0,
-        -98.0,
-        1.5
+        -11.0,
+        -79.0,
+        -51.95
       ],
       "groundY": null,
-      "tris": 864,
+      "tris": 72,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_2_2_meadow_a_0",
@@ -208846,14 +208658,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            64.0,
-            46.0,
-            113.0
+            16.0,
+            8.0,
+            2.0
           ],
           "centre": [
-            -3.0,
-            98.0,
-            -1.5
+            11.0,
+            79.0,
+            51.95
           ],
           "meshId": null
         }
@@ -208884,26 +208696,26 @@
       "voxelSize": 1.0,
       "voxels": [
         64,
-        5,
-        98
+        2,
+        5
       ],
       "sizeStuds": [
         64.0,
-        4.95,
-        97.05
+        2.0,
+        4.05
       ],
       "footprintStuds": [
         64.0,
-        4.95,
-        97.05
+        2.0,
+        4.05
       ],
       "pivotOffset": [
         -0.0,
-        -125.525,
-        -16.525
+        -127.0,
+        -63.025
       ],
       "groundY": null,
-      "tris": 100,
+      "tris": 56,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_2_2_meadow_eb_0",
@@ -208914,13 +208726,13 @@
           "colour": null,
           "size": [
             64.0,
-            4.95,
-            97.05
+            2.0,
+            4.05
           ],
           "centre": [
             0.0,
-            125.525,
-            16.525
+            127.0,
+            63.025
           ],
           "meshId": null
         }
@@ -208952,25 +208764,25 @@
       "voxels": [
         114,
         89,
-        116
+        111
       ],
       "sizeStuds": [
         114.0,
         89.0,
-        115.95
+        111.0
       ],
       "footprintStuds": [
         114.0,
         89.0,
-        115.95
+        111.0
       ],
       "pivotOffset": [
         -7.0,
         -40.5,
-        -1.975
+        0.5
       ],
       "groundY": null,
-      "tris": 636,
+      "tris": 348,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_2_3_meadow_a_0",
@@ -208982,12 +208794,12 @@
           "size": [
             114.0,
             89.0,
-            115.95
+            111.0
           ],
           "centre": [
             7.0,
             40.5,
-            1.975
+            -0.5
           ],
           "meshId": null
         }
@@ -209037,7 +208849,7 @@
         61.05
       ],
       "groundY": null,
-      "tris": 190,
+      "tris": 164,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_2_3_meadow_eb_0",
@@ -209104,7 +208916,7 @@
         40.05
       ],
       "groundY": null,
-      "tris": 4180,
+      "tris": 2202,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_2_4_meadow_a_0",
@@ -209171,7 +208983,7 @@
         38.975
       ],
       "groundY": null,
-      "tris": 332,
+      "tris": 272,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_2_4_meadow_ab_0",
@@ -209439,7 +209251,7 @@
         0.5
       ],
       "groundY": null,
-      "tris": 162,
+      "tris": 136,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_3_1_meadow_eb_0",
@@ -209707,7 +209519,7 @@
         7.475
       ],
       "groundY": null,
-      "tris": 1152,
+      "tris": 584,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_3_3_meadow_a_0",
@@ -209774,7 +209586,7 @@
         -60.95
       ],
       "groundY": null,
-      "tris": 362,
+      "tris": 310,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_3_3_meadow_db_0",
@@ -209841,7 +209653,7 @@
         22.025
       ],
       "groundY": null,
-      "tris": 342,
+      "tris": 316,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_3_3_meadow_e_0",
@@ -209908,7 +209720,7 @@
         16.0
       ],
       "groundY": null,
-      "tris": 184,
+      "tris": 148,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_3_4_meadow_a_0",
@@ -209975,7 +209787,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1230,
+      "tris": 1194,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_3_4_meadow_db_0",
@@ -210042,7 +209854,7 @@
         56.025
       ],
       "groundY": null,
-      "tris": 494,
+      "tris": 360,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_3_5_meadow_db_0",
@@ -210176,7 +209988,7 @@
         30.0
       ],
       "groundY": null,
-      "tris": 922,
+      "tris": 830,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_4_0_meadow_c_0",
@@ -210238,12 +210050,12 @@
         2.0
       ],
       "pivotOffset": [
-        59.95,
-        -104.05,
-        -54.95
+        61.0,
+        -101.0,
+        -55.0
       ],
       "groundY": null,
-      "tris": 144,
+      "tris": 72,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_4_1_meadow_a_0",
@@ -210258,9 +210070,9 @@
             2.0
           ],
           "centre": [
-            -59.95,
-            104.05,
-            54.95
+            -61.0,
+            101.0,
+            55.0
           ],
           "meshId": null
         }
@@ -210305,12 +210117,12 @@
         2.0
       ],
       "pivotOffset": [
-        59.95,
-        -90.0,
+        60.0,
+        -88.0,
         -57.05
       ],
       "groundY": null,
-      "tris": 288,
+      "tris": 144,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_4_2_meadow_a_0",
@@ -210325,8 +210137,8 @@
             2.0
           ],
           "centre": [
-            -59.95,
-            90.0,
+            -60.0,
+            88.0,
             57.05
           ],
           "meshId": null
@@ -210511,7 +210323,7 @@
         -55.95
       ],
       "groundY": null,
-      "tris": 288,
+      "tris": 144,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_4_3_meadow_e_0",
@@ -210558,27 +210370,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        20,
+        21,
         19,
-        13
+        8
       ],
       "sizeStuds": [
-        20.0,
+        21.0,
         19.0,
-        13.0
+        8.0
       ],
       "footprintStuds": [
-        20.0,
+        21.0,
         19.0,
-        13.0
+        8.0
       ],
       "pivotOffset": [
-        -55.0,
+        -55.5,
         -25.5,
-        -3.5
+        -6.0
       ],
       "groundY": null,
-      "tris": 288,
+      "tris": 108,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_4_4_meadow_a_0",
@@ -210588,14 +210400,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            20.0,
+            21.0,
             19.0,
-            13.0
+            8.0
           ],
           "centre": [
-            55.0,
+            55.5,
             25.5,
-            3.5
+            6.0
           ],
           "meshId": null
         }
@@ -210645,7 +210457,7 @@
         -1.0
       ],
       "groundY": null,
-      "tris": 674,
+      "tris": 504,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_4_4_meadow_d_0",
@@ -210712,7 +210524,7 @@
         -0.05
       ],
       "groundY": null,
-      "tris": 488,
+      "tris": 424,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_4_4_meadow_db_0",
@@ -210774,12 +210586,12 @@
         8.0
       ],
       "pivotOffset": [
-        16.05,
+        20.0,
         -12.0,
         46.0
       ],
       "groundY": null,
-      "tris": 72,
+      "tris": 36,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_4_5_meadow_a_0",
@@ -210794,7 +210606,7 @@
             8.0
           ],
           "centre": [
-            -16.05,
+            -20.0,
             12.0,
             -46.0
           ],
@@ -210846,7 +210658,7 @@
         56.0
       ],
       "groundY": null,
-      "tris": 336,
+      "tris": 238,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_4_5_meadow_d_0",
@@ -210913,7 +210725,7 @@
         55.975
       ],
       "groundY": null,
-      "tris": 192,
+      "tris": 180,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_4_5_meadow_db_0",
@@ -211230,25 +211042,25 @@
       "voxels": [
         18,
         22,
-        7
+        6
       ],
       "sizeStuds": [
         18.0,
         21.05,
-        6.05
+        6.0
       ],
       "footprintStuds": [
         18.0,
         21.05,
-        6.05
+        6.0
       ],
       "pivotOffset": [
         57.0,
         -27.525,
-        -60.975
+        -61.0
       ],
       "groundY": null,
-      "tris": 406,
+      "tris": 320,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_5_3_meadow_d_0",
@@ -211260,12 +211072,12 @@
           "size": [
             18.0,
             21.05,
-            6.05
+            6.0
           ],
           "centre": [
             -57.0,
             27.525,
-            60.975
+            61.0
           ],
           "meshId": null
         }
@@ -211382,7 +211194,7 @@
         22.0
       ],
       "groundY": null,
-      "tris": 336,
+      "tris": 238,
       "parts": [
         {
           "name": "T_Seal_Cell_Meadow_5_4_meadow_d_0",
@@ -211784,7 +211596,7 @@
         -37.0
       ],
       "groundY": null,
-      "tris": 846,
+      "tris": 506,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_0_0_storm_b_0",
@@ -211898,27 +211710,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        9,
         8,
-        4
+        8,
+        3
       ],
       "sizeStuds": [
-        8.95,
         8.0,
-        3.95
+        8.0,
+        2.0
       ],
       "footprintStuds": [
-        8.95,
         8.0,
-        3.95
+        8.0,
+        2.0
       ],
       "pivotOffset": [
-        14.525,
-        -26.95,
-        -60.975
+        13.0,
+        -26.9,
+        -63.05
       ],
       "groundY": null,
-      "tris": 144,
+      "tris": 36,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_0_0_storm_c_0",
@@ -211928,14 +211740,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            8.95,
             8.0,
-            3.95
+            8.0,
+            2.0
           ],
           "centre": [
-            -14.525,
-            26.95,
-            60.975
+            -13.0,
+            26.9,
+            63.05
           ],
           "meshId": null
         }
@@ -211971,21 +211783,21 @@
       ],
       "sizeStuds": [
         128.05,
-        14.1,
+        14.05,
         128.05
       ],
       "footprintStuds": [
         128.05,
-        14.1,
+        14.05,
         128.05
       ],
       "pivotOffset": [
         -0.025,
-        -26.95,
+        -26.975,
         0.025
       ],
       "groundY": null,
-      "tris": 744,
+      "tris": 652,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_0_1_storm_b_0",
@@ -211996,12 +211808,12 @@
           "colour": null,
           "size": [
             128.05,
-            14.1,
+            14.05,
             128.05
           ],
           "centre": [
             0.025,
-            26.95,
+            26.975,
             -0.025
           ],
           "meshId": null
@@ -212052,7 +211864,7 @@
         -15.0
       ],
       "groundY": null,
-      "tris": 884,
+      "tris": 812,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_0_1_storm_bb_0",
@@ -212186,7 +211998,7 @@
         -16.0
       ],
       "groundY": null,
-      "tris": 240,
+      "tris": 220,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_0_2_storm_b_0",
@@ -212372,22 +212184,22 @@
         7
       ],
       "sizeStuds": [
-        127.9,
+        127.95,
         16.1,
         6.1
       ],
       "footprintStuds": [
-        127.9,
+        127.95,
         16.1,
         6.1
       ],
       "pivotOffset": [
-        -0.0,
+        0.025,
         -20.0,
         61.0
       ],
       "groundY": null,
-      "tris": 676,
+      "tris": 480,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_0_3_storm_b_0",
@@ -212397,12 +212209,12 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            127.9,
+            127.95,
             16.1,
             6.1
           ],
           "centre": [
-            0.0,
+            -0.025,
             20.0,
             -61.0
           ],
@@ -212454,7 +212266,7 @@
         15.95
       ],
       "groundY": null,
-      "tris": 2916,
+      "tris": 1490,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_0_3_storm_c_0",
@@ -212521,7 +212333,7 @@
         -13.0
       ],
       "groundY": null,
-      "tris": 296,
+      "tris": 224,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_0_4_storm_a_0",
@@ -212574,17 +212386,17 @@
       ],
       "sizeStuds": [
         128.0,
-        10.6,
+        10.55,
         49.95
       ],
       "footprintStuds": [
         128.0,
-        10.6,
+        10.55,
         49.95
       ],
       "pivotOffset": [
         -0.05,
-        -10.2,
+        -10.225,
         39.025
       ],
       "groundY": null,
@@ -212599,12 +212411,12 @@
           "colour": null,
           "size": [
             128.0,
-            10.6,
+            10.55,
             49.95
           ],
           "centre": [
             0.05,
-            10.2,
+            10.225,
             -39.025
           ],
           "meshId": null
@@ -212635,27 +212447,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        16,
-        12,
-        3
+        8,
+        8,
+        2
       ],
       "sizeStuds": [
-        16.0,
-        12.0,
-        2.05
+        8.0,
+        8.0,
+        2.0
       ],
       "footprintStuds": [
-        16.0,
-        12.0,
-        2.05
+        8.0,
+        8.0,
+        2.0
       ],
       "pivotOffset": [
-        31.0,
-        42.0,
-        -49.025
+        34.0,
+        40.0,
+        -58.0
       ],
       "groundY": null,
-      "tris": 216,
+      "tris": 36,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_0_4_storm_c_0",
@@ -212665,14 +212477,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            16.0,
-            12.0,
-            2.05
+            8.0,
+            8.0,
+            2.0
           ],
           "centre": [
-            -31.0,
-            -42.0,
-            49.025
+            -34.0,
+            -40.0,
+            58.0
           ],
           "meshId": null
         }
@@ -212856,7 +212668,7 @@
         40.0
       ],
       "groundY": null,
-      "tris": 422,
+      "tris": 252,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_1_1_storm_bb_0",
@@ -213038,26 +212850,26 @@
       "voxelSize": 1.0,
       "voxels": [
         65,
-        42,
-        132
+        41,
+        135
       ],
       "sizeStuds": [
         64.05,
-        41.85,
-        131.15
+        40.05,
+        134.1
       ],
       "footprintStuds": [
         64.05,
-        41.85,
-        131.15
+        40.05,
+        134.1
       ],
       "pivotOffset": [
         -0.025,
-        -89.025,
-        -1.475
+        -89.925,
+        -2.95
       ],
       "groundY": null,
-      "tris": 2304,
+      "tris": 1096,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_1_2_storm_c_0",
@@ -213068,13 +212880,13 @@
           "colour": null,
           "size": [
             64.05,
-            41.85,
-            131.15
+            40.05,
+            134.1
           ],
           "centre": [
             0.025,
-            89.025,
-            1.475
+            89.925,
+            2.95
           ],
           "meshId": null
         }
@@ -213240,25 +213052,25 @@
       "voxels": [
         129,
         69,
-        134
+        135
       ],
       "sizeStuds": [
-        128.05,
+        128.15,
         68.05,
-        134.0
+        134.1
       ],
       "footprintStuds": [
-        128.05,
+        128.15,
         68.05,
-        134.0
+        134.1
       ],
       "pivotOffset": [
-        -0.075,
+        -0.025,
         -55.925,
-        -2.9
+        -2.95
       ],
       "groundY": null,
-      "tris": 6192,
+      "tris": 3160,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_1_3_storm_c_0",
@@ -213268,14 +213080,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            128.05,
+            128.15,
             68.05,
-            134.0
+            134.1
           ],
           "centre": [
-            0.075,
+            0.025,
             55.925,
-            2.9
+            2.95
           ],
           "meshId": null
         }
@@ -213373,26 +213185,26 @@
       "voxelSize": 1.0,
       "voxels": [
         82,
-        9,
+        10,
         94
       ],
       "sizeStuds": [
         82.0,
-        9.0,
+        9.1,
         94.0
       ],
       "footprintStuds": [
         82.0,
-        9.0,
+        9.1,
         94.0
       ],
       "pivotOffset": [
         7.0,
-        -8.45,
+        -8.5,
         -13.0
       ],
       "groundY": null,
-      "tris": 480,
+      "tris": 420,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_1_4_storm_ab_0",
@@ -213403,12 +213215,12 @@
           "colour": null,
           "size": [
             82.0,
-            9.0,
+            9.1,
             94.0
           ],
           "centre": [
             -7.0,
-            8.45,
+            8.5,
             13.0
           ],
           "meshId": null
@@ -213459,7 +213271,7 @@
         63.025
       ],
       "groundY": null,
-      "tris": 2880,
+      "tris": 1472,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_1_4_storm_c_0",
@@ -213512,17 +213324,17 @@
       ],
       "sizeStuds": [
         124.0,
-        8.7,
+        8.55,
         112.1
       ],
       "footprintStuds": [
         124.0,
-        8.7,
+        8.55,
         112.1
       ],
       "pivotOffset": [
         2.0,
-        -36.25,
+        -36.325,
         3.95
       ],
       "groundY": null,
@@ -213537,12 +213349,12 @@
           "colour": null,
           "size": [
             124.0,
-            8.7,
+            8.55,
             112.1
           ],
           "centre": [
             -2.0,
-            36.25,
+            36.325,
             -3.95
           ],
           "meshId": null
@@ -213727,7 +213539,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 134,
+      "tris": 108,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_2_1_storm_e_0",
@@ -213861,7 +213673,7 @@
         55.975
       ],
       "groundY": null,
-      "tris": 720,
+      "tris": 368,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_2_2_storm_c_0",
@@ -214062,7 +213874,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 382,
+      "tris": 322,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_2_3_storm_e_0",
@@ -214176,23 +213988,23 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        74,
+        75,
         5,
         77
       ],
       "sizeStuds": [
-        74.0,
-        4.4,
+        74.1,
+        4.6,
         76.1
       ],
       "footprintStuds": [
-        74.0,
-        4.4,
+        74.1,
+        4.6,
         76.1
       ],
       "pivotOffset": [
-        19.0,
-        -1.7,
+        18.95,
+        -1.8,
         -21.95
       ],
       "groundY": null,
@@ -214206,13 +214018,13 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            74.0,
-            4.4,
+            74.1,
+            4.6,
             76.1
           ],
           "centre": [
-            -19.0,
-            1.7,
+            -18.95,
+            1.8,
             21.95
           ],
           "meshId": null
@@ -214263,7 +214075,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 362,
+      "tris": 302,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_2_4_storm_ab_0",
@@ -214310,27 +214122,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        112,
-        49,
+        111,
+        47,
         56
       ],
       "sizeStuds": [
-        111.85,
-        48.1,
-        55.15
+        110.05,
+        46.95,
+        55.1
       ],
       "footprintStuds": [
-        111.85,
-        48.1,
-        55.15
+        110.05,
+        46.95,
+        55.1
       ],
       "pivotOffset": [
-        -7.975,
-        -54.0,
-        36.525
+        -7.075,
+        -53.425,
+        36.55
       ],
       "groundY": null,
-      "tris": 3924,
+      "tris": 1930,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_2_4_storm_c_0",
@@ -214340,14 +214152,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            111.85,
-            48.1,
-            55.15
+            110.05,
+            46.95,
+            55.1
           ],
           "centre": [
-            7.975,
-            54.0,
-            -36.525
+            7.075,
+            53.425,
+            -36.55
           ],
           "meshId": null
         }
@@ -214397,7 +214209,7 @@
         8.0
       ],
       "groundY": null,
-      "tris": 366,
+      "tris": 306,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_2_4_storm_db_0",
@@ -214444,27 +214256,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        8,
-        66,
-        129
+        7,
+        69,
+        131
       ],
       "sizeStuds": [
-        7.1,
-        65.05,
-        128.9
+        6.05,
+        68.05,
+        131.0
       ],
       "footprintStuds": [
-        7.1,
-        65.05,
-        128.9
+        6.05,
+        68.05,
+        131.0
       ],
       "pivotOffset": [
-        -60.5,
-        -81.525,
-        -0.5
+        -61.025,
+        -83.025,
+        -1.55
       ],
       "groundY": null,
-      "tris": 376,
+      "tris": 232,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_3_0_storm_c_0",
@@ -214474,14 +214286,14 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            7.1,
-            65.05,
-            128.9
+            6.05,
+            68.05,
+            131.0
           ],
           "centre": [
-            60.5,
-            81.525,
-            0.5
+            61.025,
+            83.025,
+            1.55
           ],
           "meshId": null
         }
@@ -214531,7 +214343,7 @@
         2.0
       ],
       "groundY": null,
-      "tris": 3444,
+      "tris": 2414,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_3_0_storm_cb_0",
@@ -214598,7 +214410,7 @@
         -61.0
       ],
       "groundY": null,
-      "tris": 966,
+      "tris": 672,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_3_0_storm_e_0",
@@ -214665,7 +214477,7 @@
         8.0
       ],
       "groundY": null,
-      "tris": 640,
+      "tris": 352,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_3_1_storm_cb_0",
@@ -214732,7 +214544,7 @@
         -15.025
       ],
       "groundY": null,
-      "tris": 812,
+      "tris": 654,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_3_1_storm_e_0",
@@ -214799,7 +214611,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 434,
+      "tris": 336,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_3_1_storm_eb_0",
@@ -214866,7 +214678,7 @@
         0.025
       ],
       "groundY": null,
-      "tris": 372,
+      "tris": 346,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_3_2_storm_e_0",
@@ -214914,26 +214726,26 @@
       "voxelSize": 1.0,
       "voxels": [
         129,
-        30,
+        31,
         129
       ],
       "sizeStuds": [
         128.1,
-        30.0,
+        30.5,
         128.05
       ],
       "footprintStuds": [
         128.1,
-        30.0,
+        30.5,
         128.05
       ],
       "pivotOffset": [
         -0.0,
-        -110.5,
+        -110.25,
         -0.025
       ],
       "groundY": null,
-      "tris": 624,
+      "tris": 680,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_3_2_storm_eb_0",
@@ -214944,12 +214756,12 @@
           "colour": null,
           "size": [
             128.1,
-            30.0,
+            30.5,
             128.05
           ],
           "centre": [
             0.0,
-            110.5,
+            110.25,
             0.025
           ],
           "meshId": null
@@ -214958,73 +214770,6 @@
       "collision": [],
       "sockets": null,
       "glb": "assets/kit/meshes/T_Seal_Cell_Storm_3_2_storm_eb_0.glb"
-    },
-    "T_Seal_Cell_Storm_3_3_storm_c_0": {
-      "category": "trim",
-      "group": "terrain",
-      "tier": "T",
-      "tags": [
-        "terrain",
-        "seal",
-        "merged"
-      ],
-      "solid": false,
-      "island": "Storm",
-      "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
-      "stale": false,
-      "textures": null,
-      "variants": [
-        "storm_c"
-      ],
-      "voxelSize": 1.0,
-      "voxels": [
-        17,
-        12,
-        4
-      ],
-      "sizeStuds": [
-        16.95,
-        12.0,
-        4.0
-      ],
-      "footprintStuds": [
-        16.95,
-        12.0,
-        4.0
-      ],
-      "pivotOffset": [
-        -16.525,
-        -88.95,
-        -61.95
-      ],
-      "groundY": null,
-      "tris": 288,
-      "parts": [
-        {
-          "name": "T_Seal_Cell_Storm_3_3_storm_c_0",
-          "material": "SmoothPlastic",
-          "textured": true,
-          "role": null,
-          "transparency": 0.0,
-          "colour": null,
-          "size": [
-            16.95,
-            12.0,
-            4.0
-          ],
-          "centre": [
-            16.525,
-            88.95,
-            61.95
-          ],
-          "meshId": null
-        }
-      ],
-      "collision": [],
-      "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Cell_Storm_3_3_storm_c_0.glb"
     },
     "T_Seal_Cell_Storm_3_3_storm_db_0": {
       "category": "trim",
@@ -215067,7 +214812,7 @@
         -60.975
       ],
       "groundY": null,
-      "tris": 272,
+      "tris": 244,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_3_3_storm_db_0",
@@ -215134,7 +214879,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 956,
+      "tris": 806,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_3_3_storm_e_0",
@@ -215201,7 +214946,7 @@
         63.05
       ],
       "groundY": null,
-      "tris": 256,
+      "tris": 184,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_3_3_storm_eb_0",
@@ -215268,7 +215013,7 @@
         -23.05
       ],
       "groundY": null,
-      "tris": 920,
+      "tris": 496,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_3_4_storm_a_0",
@@ -215293,6 +215038,73 @@
       "collision": [],
       "sockets": null,
       "glb": "assets/kit/meshes/T_Seal_Cell_Storm_3_4_storm_a_0.glb"
+    },
+    "T_Seal_Cell_Storm_3_4_storm_c_0": {
+      "category": "trim",
+      "group": "terrain",
+      "tier": "T",
+      "tags": [
+        "terrain",
+        "seal",
+        "merged"
+      ],
+      "solid": false,
+      "island": "Storm",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_c"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        8,
+        2
+      ],
+      "sizeStuds": [
+        16.0,
+        8.0,
+        2.0
+      ],
+      "footprintStuds": [
+        16.0,
+        8.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -13.95,
+        -91.05,
+        62.05
+      ],
+      "groundY": null,
+      "tris": 72,
+      "parts": [
+        {
+          "name": "T_Seal_Cell_Storm_3_4_storm_c_0",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            8.0,
+            2.0
+          ],
+          "centre": [
+            13.95,
+            91.05,
+            -62.05
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/T_Seal_Cell_Storm_3_4_storm_c_0.glb"
     },
     "T_Seal_Cell_Storm_3_4_storm_d_0": {
       "category": "trim",
@@ -215320,22 +215132,22 @@
         50
       ],
       "sizeStuds": [
-        4.1,
+        4.05,
         8.1,
         50.0
       ],
       "footprintStuds": [
-        4.1,
+        4.05,
         8.1,
         50.0
       ],
       "pivotOffset": [
-        -61.95,
-        -73.95,
+        -61.975,
+        -74.0,
         -39.0
       ],
       "groundY": null,
-      "tris": 364,
+      "tris": 332,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_3_4_storm_d_0",
@@ -215345,13 +215157,13 @@
           "transparency": 0.0,
           "colour": null,
           "size": [
-            4.1,
+            4.05,
             8.1,
             50.0
           ],
           "centre": [
-            61.95,
-            73.95,
+            61.975,
+            74.0,
             39.0
           ],
           "meshId": null
@@ -215469,7 +215281,7 @@
         62.025
       ],
       "groundY": null,
-      "tris": 1140,
+      "tris": 768,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_3_4_storm_e_0",
@@ -215531,12 +215343,12 @@
         2.0
       ],
       "pivotOffset": [
-        -22.05,
+        -22.0,
         -47.0,
-        -58.05
+        -57.0
       ],
       "groundY": null,
-      "tris": 72,
+      "tris": 36,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_3_m1_storm_c_0",
@@ -215551,9 +215363,9 @@
             2.0
           ],
           "centre": [
-            22.05,
+            22.0,
             47.0,
-            58.05
+            57.0
           ],
           "meshId": null
         }
@@ -215670,7 +215482,7 @@
         -62.0
       ],
       "groundY": null,
-      "tris": 406,
+      "tris": 346,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_4_0_storm_cb_0",
@@ -215737,7 +215549,7 @@
         0.025
       ],
       "groundY": null,
-      "tris": 364,
+      "tris": 344,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_4_1_storm_cb_0",
@@ -215871,7 +215683,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1726,
+      "tris": 1138,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_4_1_storm_e_0",
@@ -215934,7 +215746,7 @@
       ],
       "pivotOffset": [
         -16.0,
-        -56.9,
+        -56.95,
         62.95
       ],
       "groundY": null,
@@ -215954,7 +215766,7 @@
           ],
           "centre": [
             16.0,
-            56.9,
+            56.95,
             -62.95
           ],
           "meshId": null
@@ -216186,27 +215998,27 @@
       ],
       "voxelSize": 1.0,
       "voxels": [
-        16,
-        9,
-        35
+        17,
+        12,
+        39
       ],
       "sizeStuds": [
         16.0,
-        9.0,
-        34.9
+        12.0,
+        39.0
       ],
       "footprintStuds": [
         16.0,
-        9.0,
-        34.9
+        12.0,
+        39.0
       ],
       "pivotOffset": [
-        58.9,
-        -88.45,
-        1.5
+        60.05,
+        -89.95,
+        -1.45
       ],
       "groundY": null,
-      "tris": 288,
+      "tris": 144,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_4_3_storm_c_0",
@@ -216217,13 +216029,13 @@
           "colour": null,
           "size": [
             16.0,
-            9.0,
-            34.9
+            12.0,
+            39.0
           ],
           "centre": [
-            -58.9,
-            88.45,
-            -1.5
+            -60.05,
+            89.95,
+            1.45
           ],
           "meshId": null
         }
@@ -216407,7 +216219,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1476,
+      "tris": 978,
       "parts": [
         {
           "name": "T_Seal_Cell_Storm_4_3_storm_e_0",
@@ -216594,17 +216406,17 @@
       ],
       "sizeStuds": [
         20.05,
-        8.1,
+        8.05,
         2.05
       ],
       "footprintStuds": [
         20.05,
-        8.1,
+        8.05,
         2.05
       ],
       "pivotOffset": [
         8.025,
-        -73.95,
+        -73.975,
         62.925
       ],
       "groundY": null,
@@ -216619,12 +216431,12 @@
           "colour": null,
           "size": [
             20.05,
-            8.1,
+            8.05,
             2.05
           ],
           "centre": [
             -8.025,
-            73.95,
+            73.975,
             -62.925
           ],
           "meshId": null
@@ -216789,12 +216601,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_a",
-        "crystal_b",
-        "meadow_a",
-        "storm_a",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -216818,7 +216625,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 288,
+      "tris": 144,
       "parts": [
         {
           "name": "T_Seal_Rock_W16H16L",
@@ -216865,10 +216672,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_cb",
-        "crystal_e",
-        "storm_cb"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -216892,7 +216696,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 298,
+      "tris": 154,
       "parts": [
         {
           "name": "T_Seal_Rock_W16H16T",
@@ -216963,7 +216767,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 560,
+      "tris": 280,
       "parts": [
         {
           "name": "T_Seal_Rock_W16H32L",
@@ -217010,12 +216814,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_a",
-        "crystal_b",
-        "meadow_a",
-        "storm_a",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -217039,7 +216838,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 576,
+      "tris": 296,
       "parts": [
         {
           "name": "T_Seal_Rock_W16H32T",
@@ -217086,11 +216885,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_a",
-        "crystal_b",
-        "meadow_a",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -217114,7 +216909,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 144,
+      "tris": 72,
       "parts": [
         {
           "name": "T_Seal_Rock_W16H8L",
@@ -217161,11 +216956,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "crystal_e",
-        "crystal_eb",
-        "storm_cb",
-        "storm_e"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -217189,7 +216980,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 160,
+      "tris": 88,
       "parts": [
         {
           "name": "T_Seal_Rock_W16H8T",
@@ -217236,10 +217027,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_a",
-        "crystal_b",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -217263,7 +217051,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1152,
+      "tris": 576,
       "parts": [
         {
           "name": "T_Seal_Rock_W64H16L",
@@ -217334,7 +217122,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 1232,
+      "tris": 640,
       "parts": [
         {
           "name": "T_Seal_Rock_W64H16T",
@@ -217405,7 +217193,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 2240,
+      "tris": 1120,
       "parts": [
         {
           "name": "T_Seal_Rock_W64H32L",
@@ -217452,11 +217240,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_a",
-        "crystal_b",
-        "meadow_a",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -217480,7 +217264,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 2340,
+      "tris": 1202,
       "parts": [
         {
           "name": "T_Seal_Rock_W64H32T",
@@ -217527,11 +217311,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_a",
-        "crystal_b",
-        "meadow_a",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -217555,7 +217335,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 576,
+      "tris": 288,
       "parts": [
         {
           "name": "T_Seal_Rock_W64H8L",
@@ -217626,7 +217406,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 634,
+      "tris": 338,
       "parts": [
         {
           "name": "T_Seal_Rock_W64H8T",
@@ -217673,8 +217453,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -217698,7 +217477,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 144,
+      "tris": 72,
       "parts": [
         {
           "name": "T_Seal_Rock_W8H16L",
@@ -217745,9 +217524,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_c",
-        "candy_cb"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -217771,7 +217548,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 154,
+      "tris": 82,
       "parts": [
         {
           "name": "T_Seal_Rock_W8H16T",
@@ -217842,7 +217619,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 280,
+      "tris": 140,
       "parts": [
         {
           "name": "T_Seal_Rock_W8H32L",
@@ -217913,7 +217690,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 298,
+      "tris": 160,
       "parts": [
         {
           "name": "T_Seal_Rock_W8H32T",
@@ -217960,12 +217737,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "candy_a",
-        "candy_c",
-        "crystal_b",
-        "meadow_a",
-        "storm_c"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -217989,7 +217761,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 72,
+      "tris": 36,
       "parts": [
         {
           "name": "T_Seal_Rock_W8H8L",
@@ -218036,8 +217808,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "crystal_b"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -218061,7 +217832,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 82,
+      "tris": 46,
       "parts": [
         {
           "name": "T_Seal_Rock_W8H8T",

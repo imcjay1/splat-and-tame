@@ -2,20 +2,64 @@
  "Meadow": [
   {
    "centre": [
-    26.0,
-    -42.0,
-    638.0
+    246.0,
+    38.0,
+    0.0
    ],
    "kinds": [
     "slit-sky"
    ],
-   "area": 3.3,
+   "area": 9.4,
+   "player": true,
+   "pieces": [
+    "T_Rock_Cliff_32_H8_A@Meadow_08_Meadow_A",
+    "T_Rock_Headland_64_H32_B@shell_Meadow_A_0",
+    "T_Rock_Lip_32_A@Meadow_08_Meadow_C",
+    "T_Rock_Lip_64_A@shell_Meadow_Bb_3",
+    "T_Rock_Lip_64_A@shell_Meadow_C_4",
+    "T_Seal_Cell_Meadow_1_m1_meadow_a_0@shell_Meadow_A_0"
+   ],
+   "acceptVisible": "silhouette, not a hole: sky under the overhanging grass lip of the north-rim headland at the island's outer edge, seen along the rim from inland; from 12 studs no pixel of it reads as a hole (outputs/s/holes7_accept_meadow_north_rim_246.jpg). Accepted by the coordinator, pass 7."
+  },
+  {
+   "centre": [
+    334.0,
+    82.0,
+    380.0
+   ],
+   "kinds": [
+    "slit"
+   ],
+   "area": 9.1,
    "player": false,
    "pieces": [
-    "T_Rock_Bastion_H32_B@shell_Meadow_A_0",
-    "T_Rock_Body_Meadow_R2C0@shell_Meadow_A_0",
-    "T_Seal_Cell_Meadow_0_4_meadow_a_0@shell_Meadow_A_0"
+    "T_Ground_Flat_32_C@Meadow_18",
+    "T_Rock_Cliff_16_H32_A@shell_Meadow_A_0",
+    "T_Rock_Cliff_16_H48_A@shell_Meadow_A_0",
+    "T_Rock_Cliff_32_H32_A@Meadow_10_Meadow_A",
+    "T_Rock_Cliff_32_H48_A@shell_Meadow_A_0",
+    "T_Seal_Cell_Meadow_2_2_meadow_a_0@shell_Meadow_A_0"
    ]
+  },
+  {
+   "centre": [
+    124.0,
+    32.0,
+    8.0
+   ],
+   "kinds": [
+    "slit-sky"
+   ],
+   "area": 5.1,
+   "player": true,
+   "pieces": [
+    "T_Ground_Flat_32_C@Meadow_07",
+    "T_Ground_Flat_32_D@Meadow_07",
+    "T_Path_Straight_B@Meadow_07",
+    "T_Rock_Cliff_32_H8_A@Meadow_07_Meadow_A",
+    "T_Rock_Lip_32_A@Meadow_07_Meadow_Bb"
+   ],
+   "acceptVisible": "silhouette, not a hole: sky under the overhanging grass lip of the north-rim headland at the island's outer edge, seen along the rim from inland; from 12 studs no pixel of it reads as a hole (outputs/s/holes7_accept_meadow_north_rim_124.jpg). Accepted by the coordinator, pass 7."
   },
   {
    "centre": [
@@ -39,23 +83,6 @@
   },
   {
    "centre": [
-    638.0,
-    22.0,
-    582.0
-   ],
-   "kinds": [
-    "slit-sky"
-   ],
-   "area": 1.5,
-   "player": false,
-   "pieces": [
-    "T_Rock_Buttress_32_H48_A@shell_Meadow_A_0",
-    "T_Rock_CornerOut_H48_C@shell_Meadow_A_0",
-    "T_Seal_Cell_Meadow_4_4_meadow_a_0@shell_Meadow_A_0"
-   ]
-  },
-  {
-   "centre": [
     636.0,
     -4.0,
     28.0
@@ -75,6 +102,24 @@
  "Crystal": [
   {
    "centre": [
+    618.0,
+    38.0,
+    634.0
+   ],
+   "kinds": [
+    "slit-sky"
+   ],
+   "area": 6.9,
+   "player": false,
+   "pieces": [
+    "T_Rock_Body_Crystal_R2C2@shell_Crystal_B_2",
+    "T_Rock_Cliff_16_H24_F12@shell_Crystal_B_2",
+    "T_Rock_Cliff_32_H24_F12@shell_Crystal_B_2",
+    "T_Seal_Cell_Crystal_4_4_crystal_b_0@shell_Crystal_B_2"
+   ]
+  },
+  {
+   "centre": [
     516.0,
     110.0,
     142.0
@@ -88,6 +133,23 @@
     "T_Rock_Cliff_64_H8_C@Crystal_12",
     "T_Rock_Lip_64_C@Crystal_12",
     "T_Seal_Cell_Crystal_4_1_crystal_e_0@shell_Crystal_E_8"
+   ]
+  },
+  {
+   "centre": [
+    628.0,
+    44.0,
+    642.0
+   ],
+   "kinds": [
+    "slit-sky"
+   ],
+   "area": 1.7,
+   "player": false,
+   "pieces": [
+    "T_Rock_Cliff_16_H24_F12@shell_Crystal_B_2",
+    "T_Rock_CornerOut_H24_F12@shell_Crystal_B_2",
+    "T_Seal_Cell_Crystal_4_4_crystal_b_0@shell_Crystal_B_2"
    ]
   }
  ],

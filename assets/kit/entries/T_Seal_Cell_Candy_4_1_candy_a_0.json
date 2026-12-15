@@ -1,6 +1,6 @@
 {
- "name": "T_Seal_Cell_Candy_2_5_candy_a_0",
- "kitId": "T_Seal_Cell_Candy_2_5_candy_a_0",
+ "name": "T_Seal_Cell_Candy_4_1_candy_a_0",
+ "kitId": "T_Seal_Cell_Candy_4_1_candy_a_0",
  "def": "tools/voxel/compose/sealmerge.py",
  "variant": null,
  "group": "terrain",
@@ -22,24 +22,24 @@
  "voxelSize": 1.0,
  "voxels": [
   17,
-  8,
+  16,
   2
  ],
  "span": 17,
  "footprintStuds": [
   16.0,
-  8.0,
+  16.0,
   2.0
  ],
  "meshSizeStuds": [
   16.0,
-  8.0,
+  16.0,
   2.0
  ],
  "pivotOffset": [
-  -60.05,
-  -75.95,
-  60.05
+  62.05,
+  -112.05,
+  17.1
  ],
  "groundY": null,
  "closedSides": [],
@@ -55,7 +55,7 @@
  },
  "parts": [
   {
-   "name": "T_Seal_Cell_Candy_2_5_candy_a_0",
+   "name": "T_Seal_Cell_Candy_4_1_candy_a_0",
    "material": "SmoothPlastic",
    "textured": true,
    "tris": 144,
@@ -63,13 +63,13 @@
    "role": null,
    "size": [
     16.0,
-    8.0,
+    16.0,
     2.0
    ],
    "centre": [
-    60.05,
-    75.95,
-    -60.05
+    -62.05,
+    112.05,
+    -17.1
    ],
    "colour": null
   }
@@ -80,8 +80,8 @@
  "sockets": null,
  "seals": 1,
  "files": {
-  "glb": "assets/kit/meshes/T_Seal_Cell_Candy_2_5_candy_a_0.glb"
+  "glb": "assets/kit/meshes/T_Seal_Cell_Candy_4_1_candy_a_0.glb"
  },
- "glbHash": "7019e9ec117fae0d",
- "geometryHash": "e8f8f76618fb7af4"
+ "glbHash": "2bc66507ce4b2e5e",
+ "geometryHash": "055ac10c2c1cf959"
 }

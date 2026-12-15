@@ -5,7 +5,7 @@ Massif quarters (T_Rock_MassifTop_64) leave their sides to the rock walls, basal
 ground behind them, canyon walls and cave mouths leave their ends to the next piece; where none comes, the side reads
 as a hole into the piece. compose/seal.py stacks these against such sides, face out (-Z), back (+Z) on the side plane:
 a T course at the top (turf lip, soil, stone, then the light cliff band) and L courses under it (the deeper bands).
-Both faces are rough-cut: blocks 4 wide and 3 high in a brick bond, each in the front or the back layer by turns, so no
+Both faces are rough-cut: blocks 8 wide and 3 high in a brick bond, each in the front or the back layer by turns, so no
 plane of either face is bigger than a block and it never reads as a slab (flatwall.py).
 Variants: W8, W16, W64 by H8, H16, H32, each T or L."""
 import os, sys
@@ -37,17 +37,18 @@ def build(g, ctx):
     W, H, D = g.shape
     v = VARIANTS[ctx.params.get("variant", "W16H16T")]
     rng = np.random.default_rng(ctx.seed)
-    # rough-cut courses, both faces: blocks 4 wide and 3 high in a brick bond, each block in the front layer (z 0) or
+    # rough-cut courses, both faces: blocks 8 wide and 3 high (24 studs2, the flatwall limit; 4 wide doubled the
+    # triangles, pass 7 phone cost) in a brick bond, each block in the front layer (z 0) or
     # the back layer (z 1) by turns, the next course offset by one block. Every block covers its own patch, so the piece
-    # still closes the whole side, yet no plane of either face is bigger than one block (12 studs2): flatwall.py counts
+    # still closes the whole side, yet no plane of either face is bigger than one block (24 studs2): flatwall.py counts
     # any side face of one material over 24 studs2 and 3 high as a flat wall, and the back shows wherever the sealed
     # piece is open on its far side too (a solid back read as a slab from across the island)
     y, k = H, 0
     while y > 0:
         y0 = max(0, y - 3)
-        for j, x in enumerate(range(0, W, 4)):
+        for j, x in enumerate(range(0, W, 8)):
             z = (j + k) % 2
-            g.box(x, y0, z, min(W, x + 4), y, z + 1, "rock")
+            g.box(x, y0, z, min(W, x + 8), y, z + 1, "rock")
         y, k = y0, k + 1
     top = H
     if v["m"] == "T":

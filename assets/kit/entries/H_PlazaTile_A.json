@@ -52,10 +52,10 @@
     "+z",
     "-z"
   ],
-  "tris": 120,
+  "tris": 118,
   "budget": 450,
   "overBudget": false,
-  "voxelCount": 3904,
+  "voxelCount": 3916,
   "roles": [
     "path",
     "path.light",
@@ -73,7 +73,7 @@
       "name": "H_PlazaTile_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 120,
+      "tris": 118,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -105,14 +105,14 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "61f60115d43a6dc8",
-  "glbHash": "d042aef62b8d97c0",
+  "geometryHash": "c996de3058686f77",
+  "glbHash": "5523a2acb96fedb9",
   "textureHash": {
-    "meadow": "190c322f2166e531",
-    "candy": "f11ade999a03ccc1",
-    "crystal": "72130b28cee9b745",
-    "storm": "d55391d668346c3b",
-    "meadow_eb": "c5ed4d20d1c2e2ea"
+    "meadow": "3feeabb10410c0e4",
+    "candy": "28992609da317d5e",
+    "crystal": "f5a040fe687dc30f",
+    "storm": "a83c14abb4b953fc",
+    "meadow_eb": "e038149f844b624b"
   },
   "spec": {},
   "sockets": null,
@@ -125,10 +125,10 @@
     "texture:meadow_eb": "assets/kit/textures/H_PlazaTile_A__meadow_eb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.003,
-    "bake": 0.057,
-    "render": 0.057
+    "build": 0.046,
+    "mesh": 0.014,
+    "bake": 0.061,
+    "render": 0.05
   },
   "roblox": {
     "model": null,

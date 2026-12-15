@@ -57,7 +57,7 @@ def flat_kits(index) -> dict:
             hgt = t[:, :, 1].max(1) - t[:, :, 1].min(1)
             wid = np.maximum(np.ptp(t[:, :, 0], axis=1), np.ptp(t[:, :, 2], axis=1))
             area = np.linalg.norm(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]), axis=1)   # a quad: 2 halves
-            ok = (hgt >= PANEL_H - 1e-6) & (wid >= PANEL_H - 1e-6) & (n[side][:, 2] < -0.5)   # the front (-Z): what faces out
+            ok = (hgt >= PANEL_H - 1e-6) & (wid >= PANEL_H - 1e-6) & (n[side][:, 2] < -0.5) & (area > PANEL + 0.01)   # the front (-Z): what faces out
             if ok.any():
                 best = max(best, float(area[ok].max()))
         if best > PANEL:
@@ -86,7 +86,7 @@ def run(island, a, log=print):
     hgt = tris[:, :, 1].max(1) - tris[:, :, 1].min(1)
     tarea = np.linalg.norm(np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0]), axis=1)  # its quad's area
     wid = np.maximum(np.ptp(tris[:, :, 0], axis=1), np.ptp(tris[:, :, 2], axis=1))
-    flat_tri = seal[pid] & (np.abs(nrm[:, 1]) < 0.5) & (hgt >= PANEL_H - 1e-6) & (wid >= PANEL_H - 1e-6) & (tarea > PANEL)
+    flat_tri = seal[pid] & (np.abs(nrm[:, 1]) < 0.5) & (hgt >= PANEL_H - 1e-6) & (wid >= PANEL_H - 1e-6) & (tarea > PANEL + 0.01)   # exactly 24 (an 8 x 3 rock block) is not over it, float32 or not
     eyes = eyes_for(island, table, a.step)
     W = H = a.size
     best = {}

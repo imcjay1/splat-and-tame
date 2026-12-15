@@ -1,6 +1,6 @@
 {
- "name": "T_Seal_Cell_Crystal_4_5_crystal_b_0",
- "kitId": "T_Seal_Cell_Crystal_4_5_crystal_b_0",
+ "name": "T_Seal_Cell_Candy_0_1_candy_a_0",
+ "kitId": "T_Seal_Cell_Candy_0_1_candy_a_0",
  "def": "tools/voxel/compose/sealmerge.py",
  "variant": null,
  "group": "terrain",
@@ -15,35 +15,35 @@
   "merged"
  ],
  "solid": false,
- "island": "Crystal",
+ "island": "Candy",
  "palettes": [
-  "crystal_b"
+  "candy_a"
  ],
  "voxelSize": 1.0,
  "voxels": [
-  16,
-  16,
-  3
+  8,
+  8,
+  2
  ],
- "span": 16,
+ "span": 8,
  "footprintStuds": [
-  16.0,
-  16.0,
+  8.0,
+  8.0,
   2.0
  ],
  "meshSizeStuds": [
-  16.0,
-  16.0,
+  8.0,
+  8.0,
   2.0
  ],
  "pivotOffset": [
-  -50.95,
-  -44.0,
-  63.05
+  6.0,
+  -21.95,
+  -60.95
  ],
  "groundY": null,
  "closedSides": [],
- "tris": 288,
+ "tris": 36,
  "budget": 19000,
  "overBudget": false,
  "voxelCount": 0,
@@ -55,21 +55,21 @@
  },
  "parts": [
   {
-   "name": "T_Seal_Cell_Crystal_4_5_crystal_b_0",
+   "name": "T_Seal_Cell_Candy_0_1_candy_a_0",
    "material": "SmoothPlastic",
    "textured": true,
-   "tris": 288,
+   "tris": 36,
    "transparency": 0.0,
    "role": null,
    "size": [
-    16.0,
-    16.0,
+    8.0,
+    8.0,
     2.0
    ],
    "centre": [
-    50.95,
-    44.0,
-    -63.05
+    -6.0,
+    21.95,
+    60.95
    ],
    "colour": null
   }
@@ -80,8 +80,8 @@
  "sockets": null,
  "seals": 1,
  "files": {
-  "glb": "assets/kit/meshes/T_Seal_Cell_Crystal_4_5_crystal_b_0.glb"
+  "glb": "assets/kit/meshes/T_Seal_Cell_Candy_0_1_candy_a_0.glb"
  },
- "glbHash": "16e3a055a8876c4c",
- "geometryHash": "9f0e1d2703e6342b"
+ "glbHash": "d0d5e5af36c2c0db",
+ "geometryHash": "a2134ddb1fff03d0"
 }

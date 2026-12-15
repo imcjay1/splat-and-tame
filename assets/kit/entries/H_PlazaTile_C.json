@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "unique",
   "textureReason": "over budget with the area atlas",
-  "sharedTris": 512,
+  "sharedTris": 576,
   "tags": [
     "plaza",
     "walkable"
@@ -52,10 +52,10 @@
     "+z",
     "-z"
   ],
-  "tris": 126,
+  "tris": 148,
   "budget": 450,
   "overBudget": false,
-  "voxelCount": 3616,
+  "voxelCount": 3682,
   "roles": [
     "gold",
     "gold.light",
@@ -75,7 +75,7 @@
       "name": "H_PlazaTile_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 126,
+      "tris": 148,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -107,14 +107,14 @@
   ],
   "collisionMode": "kit",
   "collisionLimit": 12,
-  "geometryHash": "8e18c44c925c0fd8",
-  "glbHash": "a6bb8e5208b59b3f",
+  "geometryHash": "8a99fc0c16e7b2ec",
+  "glbHash": "7cf03d628e42403b",
   "textureHash": {
-    "meadow": "b543e7451cc5274e",
-    "candy": "5d598b033d0bf110",
-    "crystal": "ebcc784e42fb006a",
-    "storm": "7ff02192cfbf943f",
-    "meadow_eb": "2b31d6eb09f9b625"
+    "meadow": "eaf02f5e58266f03",
+    "candy": "bc7ce2a6ad1a27c6",
+    "crystal": "d44bd71c919d350b",
+    "storm": "93f3c4e7ff97747c",
+    "meadow_eb": "577c09e4e13a86e2"
   },
   "spec": {},
   "sockets": null,
@@ -127,10 +127,10 @@
     "texture:meadow_eb": "assets/kit/textures/H_PlazaTile_C__meadow_eb.png"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.018,
-    "render": 0.022
+    "build": 0.002,
+    "mesh": 0.004,
+    "bake": 0.032,
+    "render": 0.07
   },
   "roblox": {
     "model": null,

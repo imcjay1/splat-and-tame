@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 280,
+  "sharedTris": 140,
   "tags": [
     "terrain",
     "cliff",
@@ -48,7 +48,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 280,
+  "tris": 140,
   "budget": 900,
   "overBudget": false,
   "voxelCount": 256,
@@ -67,7 +67,7 @@
       "name": "T_Seal_Rock_W8H32L",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 280,
+      "tris": 140,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -86,8 +86,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "ef76bc95c0e5f212",
-  "glbHash": "962999bd86f6f615",
+  "geometryHash": "d6548940577d5764",
+  "glbHash": "f2b700fc1e383e0d",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -95,7 +95,7 @@
     "glb": "assets/kit/meshes/T_Seal_Rock_W8H32L.glb"
   },
   "timings": {
-    "build": 0.0,
+    "build": 0.001,
     "mesh": 0.001,
     "bake": 0.0,
     "render": 0.0

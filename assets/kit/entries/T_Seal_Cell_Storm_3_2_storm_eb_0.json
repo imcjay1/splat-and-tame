@@ -22,28 +22,28 @@
  "voxelSize": 1.0,
  "voxels": [
   129,
-  30,
+  31,
   129
  ],
  "span": 129,
  "footprintStuds": [
   128.1,
-  30.0,
+  30.5,
   128.05
  ],
  "meshSizeStuds": [
   128.1,
-  30.0,
+  30.5,
   128.05
  ],
  "pivotOffset": [
   -0.0,
-  -110.5,
+  -110.25,
   -0.025
  ],
  "groundY": null,
  "closedSides": [],
- "tris": 624,
+ "tris": 680,
  "budget": 19000,
  "overBudget": false,
  "voxelCount": 0,
@@ -58,17 +58,17 @@
    "name": "T_Seal_Cell_Storm_3_2_storm_eb_0",
    "material": "SmoothPlastic",
    "textured": true,
-   "tris": 624,
+   "tris": 680,
    "transparency": 0.0,
    "role": null,
    "size": [
     128.1,
-    30.0,
+    30.5,
     128.05
    ],
    "centre": [
     0.0,
-    110.5,
+    110.25,
     0.025
    ],
    "colour": null
@@ -78,10 +78,10 @@
  "collisionMode": "none",
  "collisionLimit": 0,
  "sockets": null,
- "seals": 19,
+ "seals": 20,
  "files": {
   "glb": "assets/kit/meshes/T_Seal_Cell_Storm_3_2_storm_eb_0.glb"
  },
- "glbHash": "815a0a07f6d12505",
- "geometryHash": "f4fe87322d01df4a"
+ "glbHash": "baf55aab79d034bc",
+ "geometryHash": "2758fe922ce36a67"
 }

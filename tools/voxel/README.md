@@ -461,15 +461,15 @@ for `voxkit/csrc/idbuf.c`, scipy). Without `--fast` it uses about four times the
 image per hole (red: see-through, yellow: slit); `--json` the clusters with the pieces round them.
 
 Residuals (pass 7, 16 Dec 2026; before, on main a98582b9 with this detector: Meadow 66 (51 visible from a player's
-eye), Candy 49, Crystal 55, Storm 76, Hub 0): Meadow 9, Candy 2, Crystal 4, Storm 4, Hub 0, slits and specks of 1 to 12
-square studs at rim lip, cliff and corner joints, a terrace corner against a cliff (the same spot on Meadow_02 and
-Storm_02), plaza tile edges and one ice tile seam. `--player` (always on with `--baseline`) tests every hole from a
-player's eye, 5 studs over the walkable tops within 180 studs and along the Puff Bridge deck. Visible: Meadow 5, Candy 2,
-Crystal 3, Storm 2 (open work). Only the hidden ones are in `holecheck_residuals.json`, so the gate reports the visible
-ones; a residual a player can see fails the gate unless it carries an `acceptVisible` reason (none does). Two of
-Meadow's (north rim, 246,38,0 and 124,32,8) are sky under an overhanging lip at the island's edge and show no hole from
-12 studs. holecheck also draws the Puff Bridge deck, which BuildStages builds from the hub's `functional.puffBridge` and
-no layout holds.
+eye), Candy 49, Crystal 55, Storm 76, Hub 0): Meadow 8, Candy 3, Crystal 6, Storm 5, Hub 0, slits and specks of 1 to 12
+square studs at rim lip, cliff and corner joints, terrace corners and stair sides. `--player` (always on with
+`--baseline`) tests every hole from a player's eye, 5 studs over the walkable tops within 180 studs and along the Puff
+Bridge deck. Visible: Meadow 5, Candy 3, Crystal 3, Storm 3 (open work, except two). Two of Meadow's (north rim,
+246,38,0 and 124,32,8) are sky under the overhanging lip of the rim headland at the island's edge, show no hole from 12
+studs, and carry an `acceptVisible` reason; the other visible ones are not in `holecheck_residuals.json`, so the gate
+reports them. holecheck also draws the Puff Bridge deck, which BuildStages builds from the hub's `functional.puffBridge`
+and no layout holds. Fixed at the source in this pass: terrace banks never rise in zfight (a raised bank showed its
+closed back over the tile, zfight.TERRACE_KIT), plaza tiles keep their outer voxel ring at full height (H_PlazaTile).
 
 What it counts: an id buffer of the structural pieces only (terrain, rims, walls, cliffs, massif, underside; props,
 trees, water, falls and clouds are left out, so a bush never hides a hole), all faces and front faces only. A pixel

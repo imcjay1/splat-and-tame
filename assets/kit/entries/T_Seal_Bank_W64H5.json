@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 290,
+  "sharedTris": 210,
   "tags": [
     "terrain",
     "terrace",
@@ -21,10 +21,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "candy_e",
-    "crystal_e",
-    "crystal_eb"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -50,7 +47,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 290,
+  "tris": 210,
   "budget": 400,
   "overBudget": false,
   "voxelCount": 608,
@@ -70,7 +67,7 @@
       "name": "T_Seal_Bank_W64H5",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 290,
+      "tris": 210,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -89,8 +86,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "3d2e2bd10e2cd99b",
-  "glbHash": "64fd4ea2a7a244c3",
+  "geometryHash": "6b5988c9fd01ed4d",
+  "glbHash": "84a7ffbadebad819",
   "textureHash": {},
   "spec": {},
   "sockets": null,

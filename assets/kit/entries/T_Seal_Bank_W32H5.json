@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 158,
+  "sharedTris": 118,
   "tags": [
     "terrain",
     "terrace",
@@ -21,23 +21,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "candy_a",
-    "candy_bb",
-    "candy_c",
-    "candy_cb",
-    "candy_db",
-    "candy_e",
-    "crystal_a",
-    "crystal_ab",
-    "crystal_b",
-    "crystal_db",
-    "crystal_e",
-    "storm_ab",
-    "storm_b",
-    "storm_cb",
-    "storm_db",
-    "storm_e"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -63,7 +47,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 158,
+  "tris": 118,
   "budget": 400,
   "overBudget": false,
   "voxelCount": 304,
@@ -83,7 +67,7 @@
       "name": "T_Seal_Bank_W32H5",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 158,
+      "tris": 118,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -102,8 +86,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "4608d2558a36e601",
-  "glbHash": "2b1c37c540516999",
+  "geometryHash": "fc0b83096e4afdbc",
+  "glbHash": "2a099c5ad290d895",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -111,7 +95,7 @@
     "glb": "assets/kit/meshes/T_Seal_Bank_W32H5.glb"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.0,
     "mesh": 0.001,
     "bake": 0.0,
     "render": 0.0

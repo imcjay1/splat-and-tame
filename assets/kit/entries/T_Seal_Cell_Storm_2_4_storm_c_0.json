@@ -21,29 +21,29 @@
  ],
  "voxelSize": 1.0,
  "voxels": [
-  112,
-  49,
+  111,
+  47,
   56
  ],
- "span": 112,
+ "span": 111,
  "footprintStuds": [
-  111.85,
-  48.1,
-  55.15
+  110.05,
+  46.95,
+  55.1
  ],
  "meshSizeStuds": [
-  111.85,
-  48.1,
-  55.15
+  110.05,
+  46.95,
+  55.1
  ],
  "pivotOffset": [
-  -7.975,
-  -54.0,
-  36.525
+  -7.075,
+  -53.425,
+  36.55
  ],
  "groundY": null,
  "closedSides": [],
- "tris": 3924,
+ "tris": 1930,
  "budget": 19000,
  "overBudget": false,
  "voxelCount": 0,
@@ -58,18 +58,18 @@
    "name": "T_Seal_Cell_Storm_2_4_storm_c_0",
    "material": "SmoothPlastic",
    "textured": true,
-   "tris": 3924,
+   "tris": 1930,
    "transparency": 0.0,
    "role": null,
    "size": [
-    111.85,
-    48.1,
-    55.15
+    110.05,
+    46.95,
+    55.1
    ],
    "centre": [
-    7.975,
-    54.0,
-    -36.525
+    7.075,
+    53.425,
+    -36.55
    ],
    "colour": null
   }
@@ -78,10 +78,10 @@
  "collisionMode": "none",
  "collisionLimit": 0,
  "sockets": null,
- "seals": 6,
+ "seals": 5,
  "files": {
   "glb": "assets/kit/meshes/T_Seal_Cell_Storm_2_4_storm_c_0.glb"
  },
- "glbHash": "3475f6c61c30f41f",
- "geometryHash": "434f415897170359"
+ "glbHash": "4c44993ad6c109de",
+ "geometryHash": "3b03f8b1da78132f"
 }

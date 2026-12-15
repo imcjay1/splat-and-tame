@@ -21,29 +21,29 @@
  ],
  "voxelSize": 1.0,
  "voxels": [
-  64,
-  46,
-  113
+  16,
+  8,
+  2
  ],
- "span": 113,
+ "span": 16,
  "footprintStuds": [
-  64.0,
-  46.0,
-  113.0
+  16.0,
+  8.0,
+  2.0
  ],
  "meshSizeStuds": [
-  64.0,
-  46.0,
-  113.0
+  16.0,
+  8.0,
+  2.0
  ],
  "pivotOffset": [
-  3.0,
-  -98.0,
-  1.5
+  -11.0,
+  -79.0,
+  -51.95
  ],
  "groundY": null,
  "closedSides": [],
- "tris": 864,
+ "tris": 72,
  "budget": 19000,
  "overBudget": false,
  "voxelCount": 0,
@@ -58,18 +58,18 @@
    "name": "T_Seal_Cell_Meadow_2_2_meadow_a_0",
    "material": "SmoothPlastic",
    "textured": true,
-   "tris": 864,
+   "tris": 72,
    "transparency": 0.0,
    "role": null,
    "size": [
-    64.0,
-    46.0,
-    113.0
+    16.0,
+    8.0,
+    2.0
    ],
    "centre": [
-    -3.0,
-    98.0,
-    -1.5
+    11.0,
+    79.0,
+    51.95
    ],
    "colour": null
   }
@@ -78,10 +78,10 @@
  "collisionMode": "none",
  "collisionLimit": 0,
  "sockets": null,
- "seals": 3,
+ "seals": 1,
  "files": {
   "glb": "assets/kit/meshes/T_Seal_Cell_Meadow_2_2_meadow_a_0.glb"
  },
- "glbHash": "91604c93e3e4900f",
- "geometryHash": "4dff6e3cf853dc03"
+ "glbHash": "d3f68ebc14be2bb3",
+ "geometryHash": "60e583408ce2f8e0"
 }

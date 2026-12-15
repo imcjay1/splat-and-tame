@@ -21,39 +21,7 @@
     "meadow",
     "candy",
     "crystal",
-    "storm",
-    "candy_a",
-    "candy_b",
-    "candy_c",
-    "candy_cb",
-    "candy_e",
-    "candy_eb",
-    "crystal_a",
-    "crystal_ab",
-    "crystal_b",
-    "crystal_bb",
-    "crystal_c",
-    "crystal_cb",
-    "crystal_d",
-    "crystal_db",
-    "crystal_e",
-    "crystal_eb",
-    "meadow_ab",
-    "meadow_c",
-    "meadow_cb",
-    "meadow_d",
-    "meadow_db",
-    "meadow_e",
-    "storm_a",
-    "storm_ab",
-    "storm_b",
-    "storm_bb",
-    "storm_c",
-    "storm_cb",
-    "storm_d",
-    "storm_db",
-    "storm_e",
-    "storm_eb"
+    "storm"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -124,9 +92,9 @@
     "glb": "assets/kit/meshes/T_Seal_Bank_W4H1.glb"
   },
   "timings": {
-    "build": 0.059,
+    "build": 0.02,
     "mesh": 0.002,
-    "bake": 2.151,
+    "bake": 0.24,
     "render": 0.0
   }
 }
