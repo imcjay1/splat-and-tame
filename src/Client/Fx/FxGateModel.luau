@@ -65,4 +65,10 @@ function FxGateModel.cardReady(current: string?, stageId: string, waited: number
 	return current == "gate:" .. stageId or waited >= wait
 end
 
+-- The path beat (and the confetti after it): the card rule above, but never sooner than `minGap` seconds after the
+-- shatter, so the beats stay apart and each sound lands on its own (Config.Fx.gateOpen.beats).
+function FxGateModel.pathReady(current: string?, stageId: string, waited: number, wait: number, minGap: number): boolean
+	return waited >= minGap and FxGateModel.cardReady(current, stageId, waited, wait)
+end
+
 return FxGateModel

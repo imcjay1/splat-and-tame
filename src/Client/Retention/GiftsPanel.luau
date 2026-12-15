@@ -16,12 +16,17 @@ local Motion = require(UI:WaitForChild("Motion"))
 local Theme7 = require(UI:WaitForChild("Theme7"))
 local Ui: any = require(UI:WaitForChild("UiKit"))
 local Kit = require(UI:WaitForChild("Panels"):WaitForChild("Kit")) :: any
+local Kit7 = require(UI:WaitForChild("Kit7")) :: any
+local PanelModels = require(UI:WaitForChild("PanelModels")) :: any
 
 local S = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("Sessions9")) :: any
 local EconBudget = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("EconBudget")) :: any
 local RC = require(script.Parent.RetentionCopy)
 
 local GiftsPanel = {}
+
+local LIST_TOP = 4 -- Panels' list top padding (Panels/init LIST_PAD.top)
+local FADE_H = 40 -- Panels' bottom fade over a list that scrolls (Panels/init)
 
 local Cfg = Deps.Config.Sessions
 local SC = RC.sessions
@@ -112,7 +117,7 @@ end
 -- The come-back line: what is ready next time (the free spin, the next event, the gifts starting again).
 function GiftsPanel.comeBackLine(): string
 	local now = ClientState.serverNow()
-	local cb = S.comeBack(Cfg.events, spinState(), now)
+	local cb = S.comeBack(Cfg, spinState(), now)
 	local line: string
 	if cb.spinIn <= 0 then
 		line = SC.comeBack.spinReady
@@ -136,13 +141,12 @@ local function live(label: TextLabel, fn: () -> string)
 end
 
 ------------------------------------------------------------------------ the wheel
-local function wheel(content: Instance, api: any, order: number): (Frame, Frame, { GuiObject })
+-- The wheel, `d` px, in `row` at `pos` (top-left, or top-centre with anchor).
+local function wheel(row: Frame, d: number, pos: UDim2, anchor: Vector2): (Frame, { GuiObject })
 	local segs = Cfg.spin.segments
 	local n = #segs
-	local d = math.floor(math.clamp(math.min(api.contentW or 300, (api.contentH or 360) - (api.minTouch or 56) - 56), 170, 300))
-	local row = Kit.row(content, d, order)
 	local disc = Ui.make("Frame", {
-		Name = "Wheel", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), Size = UDim2.fromOffset(d, d),
+		Name = "Wheel", AnchorPoint = anchor, Position = pos, Size = UDim2.fromOffset(d, d),
 		BackgroundColor3 = Ui.rgb(Theme7.accent.violet.top), ZIndex = 3,
 	}, row)
 	Ui.corner(disc, d)
@@ -188,19 +192,39 @@ local function wheel(content: Instance, api: any, order: number): (Frame, Frame,
 	pointer.Position = UDim2.new(0.5, 0, 0, 2)
 	pointer.Rotation = 90 -- the arrow points down at the top slice
 	pointer.ZIndex = 9
-	return row, spinner, tiles
+	return spinner, tiles
 end
 
 local function spinTab(content: Instance, api: any): { GuiObject }
 	local items: { GuiObject } = {}
 	local segs = Cfg.spin.segments
 	local n = #segs
-	local row, spinner, tiles = wheel(content, api, 1)
+	-- the wheel, its status line and the Spin button all show without scrolling (PanelModels.spinLayout; QA pass 9
+	-- m6): beside the wheel on a wide list, under it on a narrow one; the chances follow below
+	local minTouch = api.minTouch or 56
+	local btnW = math.min(260, api.contentW or 260)
+	local lay = PanelModels.spinLayout(api.contentW or 300, api.contentH or 340, minTouch, btnW, LIST_TOP, Kit7.bleed("row").top,
+		Kit7.space("card"), FADE_H)
+	local row = Kit.row(content, lay.rowH, 1)
 	table.insert(items, row)
+	local side = lay.mode == "side"
+	local spinner, tiles
+	if side then
+		spinner, tiles = wheel(row, lay.d, UDim2.fromOffset(lay.status.x - PanelModels.SPIN.sideGap - lay.d, 0), Vector2.zero)
+	else
+		spinner, tiles = wheel(row, lay.d, UDim2.fromScale(0.5, 0), Vector2.new(0.5, 0))
+	end
+	local rowTop = LIST_TOP + Kit7.bleed("row").top -- the row's content top, in list coordinates
 
 	local st = spinState()
 	local ready, kind = S.spinAvailable(st, api.serverNow())
-	local status = Kit.row(content, 28, 2)
+	local status: Frame
+	if side then
+		status = Ui.make("Frame", { Name = "Status", BackgroundTransparency = 1, Size = UDim2.fromOffset(lay.status.w, lay.status.h),
+			Position = UDim2.fromOffset(lay.status.x, lay.status.y - rowTop) }, row)
+	else
+		status = Kit.row(content, PanelModels.SPIN.statusH, 2)
+	end
 	local statusLabel = Kit.fit(status, "", Kit.type("bodyL"), P.inkSoft, Enum.TextXAlignment.Center, UDim2.fromScale(1, 1), UDim2.new())
 	live(statusLabel, function(): string
 		local s = spinState()
@@ -212,9 +236,17 @@ local function spinTab(content: Instance, api: any): { GuiObject }
 		end
 		return Copy.render(SC.spinNext, { time = Format.clock(S.nextFreeIn(s, ClientState.serverNow())) })
 	end)
-	table.insert(items, status)
+	if not side then
+		table.insert(items, status)
+	end
 
-	local btnRow = Kit.row(content, api.minTouch, 3)
+	local btnRow: Frame
+	if side then
+		btnRow = Ui.make("Frame", { Name = "SpinAction", BackgroundTransparency = 1, Size = UDim2.fromOffset(lay.colW, lay.button.h),
+			Position = UDim2.fromOffset(lay.status.x, lay.button.y - rowTop) }, row)
+	else
+		btnRow = Kit.row(content, minTouch, 3)
+	end
 	local function onSpin()
 		if spinningNow then
 			return
@@ -281,10 +313,12 @@ local function spinTab(content: Instance, api: any): { GuiObject }
 		task.delay(4.6, finish)
 	end
 	Kit.action(btnRow, api, SC.spin, ready and not spinningNow, onSpin, {
-		variant = "green", width = math.min(260, api.contentW or 260), breathe = ready and kind ~= nil,
+		variant = "green", width = btnW, breathe = ready and kind ~= nil,
 		Position = UDim2.fromScale(0.5, 0), AnchorPoint = Vector2.new(0.5, 0),
 	})
-	table.insert(items, btnRow)
+	if not side then
+		table.insert(items, btnRow)
+	end
 
 	-- the chances, always on show (kid-safe: every slice wins something)
 	table.insert(items, Kit.section(content, SC.chances, 4))

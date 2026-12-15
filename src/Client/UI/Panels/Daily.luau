@@ -91,24 +91,28 @@ local function buildTile(canvas: Instance, api: any, d: any, t: any, onTap: (() 
 		local burst = Ui.burst(face)
 		burst.ZIndex = 4
 	end
+	-- the "Day N" label sits under today's ribbon, apart from it (PanelModels.dailyTodayLabel; QA pass 9 m6)
+	local labelTop = 6
 	if today then
 		local tag = Ui.tag(holder, Copy.panels.dailyToday, "red")
 		tag.ZIndex = 12
+		local tagSpec = T7.component.tag
+		labelTop = PanelModels.dailyTodayLabel(tag.Size.X.Offset, tag.Size.Y.Offset, tagSpec.outline, Kit7.block(1).edge, tagSpec.rotate, Kit7.space("sibling"))
 	end
 	local ink = if claimed then T7.colours.inkFaint else T7.colours.ink
 	local pad = if t.w < 70 then 2 else 6
 	local labelH = 20
-	local lab = Kit.fit(face, Copy.render(Copy.panels.dailyDay, { day = d.day }), Kit.type("label"), ink, Enum.TextXAlignment.Center, UDim2.new(1, -2 * pad, 0, labelH), UDim2.fromOffset(pad, 6))
+	local lab = Kit.fit(face, Copy.render(Copy.panels.dailyDay, { day = d.day }), Kit.type("label"), ink, Enum.TextXAlignment.Center, UDim2.new(1, -2 * pad, 0, labelH), UDim2.fromOffset(pad, labelTop))
 	lab.ZIndex = 6
 	-- reward text: sized here (PanelModels.dailyAmountFit), never cut with dots; two lines when one cannot fit
 	local boxW = t.w - 2 * pad
 	local fit = PanelModels.dailyAmountFit(amountText(d, api), boxW, Kit.type("heading"), math.max(PanelModels.DAILY_MIN_SIZE, Theme.readableFloor(Ui.scale())))
 	local lineH = fit.size + 4
 	local amountH = lineH * #fit.lines
-	local isz = math.max(20, math.min(if prize then 96 else 60, t.w - 16, t.h - labelH - amountH - 22))
+	local isz = math.max(20, math.min(if prize then 96 else 60, t.w - 16, t.h - labelTop - labelH - amountH - 16))
 	local icon = Ui.icon(iconKey(d), isz, nil, face)
 	icon.AnchorPoint = Vector2.new(0.5, 0.5)
-	icon.Position = UDim2.new(0.5, 0, 0, 6 + labelH + (t.h - labelH - amountH - 18) / 2)
+	icon.Position = UDim2.new(0.5, 0, 0, labelTop + labelH + (t.h - labelTop - labelH - amountH - 12) / 2)
 	icon.ZIndex = 6
 	local amt = Ui.text({
 		text = table.concat(fit.lines, "\n"), size = fit.size, colour = ink, wrapped = false, font = "display",

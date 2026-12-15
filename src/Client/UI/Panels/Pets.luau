@@ -327,13 +327,24 @@ local function openFilterMenu(api: any)
 end
 
 local function filterButton(parent: Instance, api: any, r: PageLayout.Rect): GuiObject
-	local holder = Blocks7.button(parent, {
-		variant = "quiet", text = "", icon = "leaderboard", form = api.form, Name = "Filter",
+	local holder, face = Blocks7.button(parent, {
+		variant = "quiet", text = "", form = api.form, Name = "Filter",
 		Size = UDim2.fromOffset(r.w, r.h), Position = UDim2.fromOffset(r.x, r.y), ZIndex = 6, audio = api.audio,
 		onClick = function()
 			openFilterMenu(api)
 		end,
 	})
+	-- QA pass 9 (phone): through the empty label row the icon came out blank, a white tile beside the team row. The
+	-- icon is drawn straight on the face, centred, at most 70 % of the face.
+	local content = face:FindFirstChild("Content")
+	if content then
+		content:Destroy()
+	end
+	local ic = Blocks7.icon("leaderboard", math.floor(math.min(r.w, r.h - T7.component.button.edge) * 0.7), face)
+	ic.Name = "FilterIcon"
+	ic.AnchorPoint = Vector2.new(0.5, 0.5)
+	ic.Position = UDim2.fromScale(0.5, 0.5)
+	ic.ZIndex = 8
 	return holder
 end
 

@@ -170,7 +170,8 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 	end
 
 	upBtn = Ui.button({
-		text = PetsCopy.ui7.levelUp, label = PetsCopy.ui7.levelUp, icon = if card.atCap then nil elseif L.compact then "level_up" else "coin", iconSize = math.min(26, L.levelUp.h - 12),
+		text = PetsCopy.ui7.levelUp, label = PetsCopy.ui7.levelUp, -- the compact phone button has no icon: "Lv up 84" needs the whole face (QA pass 9: it showed as "Lv...")
+		icon = if card.atCap or L.compact then nil else "coin", iconSize = math.min(26, L.levelUp.h - 12),
 		width = L.levelUp.w, height = L.levelUp.h, minSize = 1, size = Kit.type("label") + 2,
 		variant = "blue", Position = UDim2.fromOffset(L.levelUp.x, L.levelUp.y), ZIndex = 8, sound = false,
 	}, face)
@@ -372,7 +373,7 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		end
 		local CL: any
 		if L.confirm then
-			-- the compact card: the confirm covers its first screen (the render, the actions and the ladder strip)
+			-- the compact card: the confirm is one screen tall and ends under Release (PageLayout.compact)
 			local box = L.confirm
 			local bh = math.max(math.min(touch, 56), 40)
 			local by = box.h - 8 - edge - bh

@@ -128,7 +128,8 @@ end
 local gui: ScreenGui? = nil
 local root: Frame? = nil
 local scaleObj: UIScale? = nil
-local view: { holder: GuiObject, prompt: ProximityPrompt, kind: string, full: boolean, refresh: (() -> ())?, hold: () -> Frame?, key: string, conns: { RBXScriptConnection } }? = nil
+local view: { holder: GuiObject, prompt: ProximityPrompt, kind: string, full: boolean, refresh: (() -> ())?, hold: () -> Frame?, key: string,
+	conns: { RBXScriptConnection }, stageId: any, openedAt: number, holds: boolean }? = nil
 local showingFns: { (boolean) -> () } = {}
 
 local OPTS = { quest = true, utility = 4, players = true }
@@ -438,7 +439,9 @@ local function syncGatePrompt(prompt: ProximityPrompt, stageId: string)
 	end
 	prompt:SetAttribute("PromptReady", d.state == "ready")
 	prompt:SetAttribute("PromptCost", d.gate.cost)
-	prompt.HoldDuration = if d.state == "ready" then 0.6 else 0
+	prompt.HoldDuration = PromptModel.gateHold(d.state)
+	-- the compact card says so too (QA pass 9 m5: it read "Open gate" with a bare E, so a hold looked like a tap)
+	prompt.ActionText = if d.state == "ready" then CP.holdToOpen else CP.gateAction
 end
 
 local function rewardTile(parent: Instance, t: PromptModel.RewardTile, size: number, order: number)
@@ -613,7 +616,7 @@ local function buildGate(parent: Frame, prompt: ProximityPrompt, stageId: string
 		end
 		-- the prompt holds only when it can open; otherwise a press is an instant "not yet" (Gates reads PromptReady)
 		prompt:SetAttribute("PromptReady", dd.state == "ready")
-		prompt.HoldDuration = if dd.state == "ready" then 0.6 else 0
+		prompt.HoldDuration = PromptModel.gateHold(dd.state)
 	end
 	refresh()
 	if d and not loggedGate[stageId] then
@@ -630,11 +633,19 @@ local function buildGate(parent: Frame, prompt: ProximityPrompt, stageId: string
 end
 
 ------------------------------------------------------------------------ show and hide
+-- The full gate card counts as seen (and turns compact next time) only after a real read or an interaction (M2).
+local function commitFullSeen(v: any, interacted: boolean)
+	if v.full and type(v.stageId) == "string" and PromptModel.gateFullCounts(os.clock() - v.openedAt, interacted) then
+		fullSeen[v.stageId] = true
+	end
+end
+
 local function closeView(animate: boolean)
 	local v = view
 	if not v then
 		return
 	end
+	commitFullSeen(v, false)
 	view = nil
 	for _, c in v.conns do
 		c:Disconnect()
@@ -659,7 +670,7 @@ local function closeView(animate: boolean)
 	end
 end
 
-local function openView(prompt: ProximityPrompt, keepFull: boolean?)
+local function openView(prompt: ProximityPrompt, keepFull: boolean?, openedAt: number?)
 	local _, r = ensure()
 	local kind, icon = lookOf(prompt)
 	local stageId = prompt:GetAttribute("StageId")
@@ -669,7 +680,6 @@ local function openView(prompt: ProximityPrompt, keepFull: boolean?)
 		syncGatePrompt(prompt, stageId)
 	end
 	if kind == "Gate" and type(stageId) == "string" and (keepFull or PromptModel.gateVariant(fullSeen, stageId) == "full") then
-		fullSeen[stageId] = true
 		full = true
 		holder, hold, refresh = buildGate(r, prompt, stageId)
 	else
@@ -679,11 +689,23 @@ local function openView(prompt: ProximityPrompt, keepFull: boolean?)
 			return fill
 		end
 	end
-	local v = { holder = holder, prompt = prompt, kind = kind, full = full, refresh = refresh, hold = hold, key = inputKind(), conns = {} }
+	local v = {
+		holder = holder, prompt = prompt, kind = kind, full = full, refresh = refresh, hold = hold, key = inputKind(), conns = {},
+		stageId = stageId, openedAt = openedAt or os.clock(), holds = prompt.HoldDuration > 0.05,
+	}
 	view = v
+	if full then
+		-- still on screen after the read time: it counts now, whatever ends the view later
+		task.delay(math.max(PromptModel.GATE_FULL_MIN_READ - (os.clock() - v.openedAt), 0) + 0.05, function()
+			if view == v then
+				commitFullSeen(v, false)
+			end
+		end)
+	end
 	-- A8 popup in: from 0.6, bouncy
 	pcall(Motion.popIn, holder, { from = 0.6 })
 	table.insert(v.conns, prompt.PromptButtonHoldBegan:Connect(function()
+		commitFullSeen(v, true)
 		local f = v.hold()
 		if f and f.Parent then
 			f.Size = UDim2.fromScale(0, 1)
@@ -698,6 +720,7 @@ local function openView(prompt: ProximityPrompt, keepFull: boolean?)
 		end
 	end))
 	table.insert(v.conns, prompt.Triggered:Connect(function()
+		commitFullSeen(v, true)
 		if holder.Parent then
 			pcall(Motion.punch, holder, 0.1)
 		end
@@ -774,9 +797,9 @@ local function choose()
 		end
 	elseif view and view.key ~= inputKind() and current then
 		-- the player switched between keyboard, gamepad and touch: redraw with the right glyph
-		local wasFull = view.full
+		local wasFull, wasOpenedAt = view.full, view.openedAt
 		closeView(false)
-		openView(current, wasFull)
+		openView(current, wasFull, wasOpenedAt)
 	end
 end
 
@@ -813,6 +836,12 @@ local function start()
 						local sid = v.prompt:GetAttribute("StageId")
 						if type(sid) == "string" then
 							syncGatePrompt(v.prompt, sid)
+							-- the gate turned ready (or stopped being ready) under the compact card: redraw it so the
+							-- card shows the hold bar and "Hold to open" (m5)
+							if view == v and (v.prompt.HoldDuration > 0.05) ~= v.holds then
+								closeView(false)
+								openView(v.prompt, false, v.openedAt)
+							end
 						end
 					end
 				end)

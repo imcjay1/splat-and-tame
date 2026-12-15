@@ -128,6 +128,7 @@ PetsCopy.fuse = {
 	ShinyBody = "Shiny: power x{mult}, earns x{income} in the pen",
 	GoldBody = "Gold: power x{mult}, earns x{income} in the pen",
 	needCopies = "{have}/{need} copies",
+	needCopiesShort = "{have}/{need}", -- the compact phone fuse button, beside its padlock (QA pass 9: "2/5 COPIES" showed as "2...")
 	needCoins = "{coins} coins",
 	maxStars = "All 5 stars",
 	alreadyShiny = "Already Shiny",

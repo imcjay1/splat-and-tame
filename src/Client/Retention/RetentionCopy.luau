@@ -149,7 +149,7 @@ RetentionCopy.streak = {
 RetentionCopy.sessions = {
 	tabs = { "Spin", "Playtime" }, -- after the Daily tab, in the Gifts panel (Panels/Daily)
 	-- the first-time intro (one toast, never a card): with the first playtime gift
-	intro = "Gifts arrive while you play. Open Gifts for a free spin every day.",
+	intro = "Free spin every day in Gifts", -- one short line: the long one was cut on a phone toast (QA pass 9)
 	-- the spin tab
 	spin = "Spin",
 	spinning = "Spinning",

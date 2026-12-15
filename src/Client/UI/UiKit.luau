@@ -1516,8 +1516,12 @@ function Ui.tabs(parent: Instance, labels: { TabSpec }, onSelect: (number) -> ()
 	if rail then
 		cells = {}
 		local side = if available > 0 then available else rowH
+		-- the column fits its band (QA pass 9, phone Stage Map: the fourth island tab ran off the bottom): the tiles
+		-- shrink to share the height, never under the touch minimum, centred in the rail
+		local tall = if parent:IsA("GuiObject") then (parent :: GuiObject).Size.Y.Offset else 0
+		side = Kit7.railSide(side, tall, n, gap, math.ceil(44 / Ui.scale())) -- 44 pt, the platform touch floor
 		for i = 1, n do
-			cells[i] = { x = 0, w = side }
+			cells[i] = { x = math.max(0, math.floor((available - side) / 2)), w = side }
 		end
 	else
 		local withIcon = false
@@ -1556,7 +1560,7 @@ function Ui.tabs(parent: Instance, labels: { TabSpec }, onSelect: (number) -> ()
 	for i, sp in specs do
 		local c = cells[i]
 		local side = c.w
-		local rest = if rail then UDim2.fromOffset(0, (i - 1) * (side + gap)) else UDim2.fromOffset(c.x, 0)
+		local rest = if rail then UDim2.fromOffset(c.x, (i - 1) * (side + gap)) else UDim2.fromOffset(c.x, 0)
 		local holder, face = buildSurface({
 			Name = "Tab" .. i, Size = UDim2.fromOffset(c.w, if rail then side - edge else faceH), Position = rest,
 			radius = Theme7.radius.button, elevation = 2, edge = edge, fill = "well", stroke = Theme7.outline.normal, ZIndex = 3,
