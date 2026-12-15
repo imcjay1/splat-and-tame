@@ -70,6 +70,15 @@ local function collect(): { Rect }
 			end
 		end
 	end
+	-- the touch Sprint and Auto-run tiles (Movement/TouchButtons: the HUD's own inset space and scale)
+	local move = pg:FindFirstChild("SplatMovement")
+	if move then
+		for _, d in move:GetDescendants() do
+			if d:IsA("Frame") and (d.Name == "SprintTile" or d.Name == "AutoRunTile") and shown(d) then
+				table.insert(out, rectOf(d))
+			end
+		end
+	end
 	local xp = pg:FindFirstChild("XpBar", true)
 	if xp and xp:IsA("GuiObject") and shown(xp) then
 		table.insert(out, rectOf(xp))
@@ -106,6 +115,22 @@ local function collect(): { Rect }
 		end
 	end
 	return out
+end
+
+-- A rect in the HUD's design px (Layout.hud) in this module's screen space: through the HUD root's position and
+-- UIScale, as the centre box above. nil while the HUD is not built. (QA pass 9, v144: the coach's tip lane was
+-- placed from Layout's design px straight into the coach layer, whose scale differs, and ran off a 667x375 screen.)
+function HudRects.fromHud(r: Rect): Rect?
+	local pg = Players.LocalPlayer:FindFirstChild("PlayerGui")
+	local hud = pg and pg:FindFirstChild(HUD_GUI)
+	local root = hud and hud:FindFirstChild("Root")
+	if not (root and root:IsA("GuiObject")) then
+		return nil
+	end
+	local sc = root:FindFirstChildOfClass("UIScale")
+	local k = if sc then sc.Scale else 1
+	local o = root.AbsolutePosition
+	return { x = o.X + r.x * k, y = o.Y + r.y * k, w = r.w * k, h = r.h * k }
 end
 
 -- HUD rects in screen px (CoreUISafeInsets space).

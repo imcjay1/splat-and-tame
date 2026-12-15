@@ -9,6 +9,7 @@ local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 
 local BlasterShelf = require(script.Parent.Parent.BlasterShelf)
+local BlasterShopModel = require(script.Parent.Parent.BlasterShopModel)
 local Blocks7 = require(script.Parent.Parent.Blocks7)
 local ClientEvents = require(script.Parent.Parent.ClientEvents)
 local Copy = require(script.Parent.Parent.Copy)
@@ -174,6 +175,10 @@ return {
 		local plateInHeader = typeof(headerSlot) == "Instance" and (headerSlot :: Instance).Parent ~= nil
 		local needRow = not (captionInTabs and plateInHeader)
 		local wellH = math.max(220, (api.contentH or 320) - (if needRow then capH + gap else 0) - 16)
+		if tab == "Blasters" then
+			-- the blaster cards fit the band on a phone, Buy in view (BlasterShopModel.wellFor; QA pass 9, v144)
+			wellH = BlasterShopModel.wellFor(api.contentH or 320, if needRow then capH + gap else 0, form == "phone")
+		end
 		if captionInTabs then
 			(tabsRight :: Instance):ClearAllChildren()
 		end

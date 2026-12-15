@@ -137,6 +137,15 @@ local function onPlayer(player: Player)
 	end)
 end
 
+-- Re-reads the saved blaster state and sends it on (the hand, the attribute, the client's StatePatch): used after a
+-- dev reset, which replaced the save under this service (QA pass 9, v144).
+function BlasterTierService.resync(player: Player)
+	local equipped = mutate(player, function(d: any): any
+		return d.blasters.equipped
+	end)
+	publish(player, if type(equipped) == "string" then equipped else CFG.starter)
+end
+
 function BlasterTierService.equipped(player: Player): string
 	return equippedOf[player] or CFG.starter
 end

@@ -7,34 +7,31 @@
 -- the shoulder Motor6D's Transform in Stepped (after the Animator has applied the frame's animation, before the
 -- frame is drawn), eased in and out over EASE seconds when a blaster appears or goes. One Stepped handler for all
 -- characters (registered in tests/perf_budget.spec.luau); characters are found by events, never by a scan.
--- R15: RightUpperArm.RightShoulder, raised about the torso's X axis. R6: Torso["Right Shoulder"], whose joint
+-- The shoulder is a Motor6D or an AnimationConstraint (HoldPoseLogic). R15: RightUpperArm.RightShoulder, raised about the torso's X axis. R6: Torso["Right Shoulder"], whose joint
 -- frame is turned 90 degrees, so the same raise is about its Z axis (what the old toolnone pose did).
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
+
+local HoldPoseLogic = require(script.Parent.HoldPoseLogic)
 
 local HoldPose = {}
 
 local RAISE = math.rad(88) -- arm out level with the shoulder (a touch under, so it reads as relaxed)
 local EASE = 0.15
 
-type Entry = { character: Model, motor: Motor6D?, r6: boolean, weight: number }
+type Entry = { character: Model, motor: any?, r6: boolean, weight: number }
 
 local entries: { [Model]: Entry } = {}
 local started = false
 
-local function shoulderOf(character: Model): (Motor6D?, boolean)
-	local upper = character:FindFirstChild("RightUpperArm")
-	local m = upper and upper:FindFirstChild("RightShoulder")
-	if m and m:IsA("Motor6D") then
-		return m, false
-	end
-	local torso = character:FindFirstChild("Torso")
-	local m6 = torso and torso:FindFirstChild("Right Shoulder")
-	if m6 and m6:IsA("Motor6D") then
-		return m6, true
-	end
-	return nil, false
+-- Motor6D or AnimationConstraint (HoldPoseLogic): both carry the Transform the hold writes.
+local function shoulderOf(character: Model): (any?, boolean)
+	return HoldPoseLogic.shoulderOf(character, function(parent: any, name: string): any?
+		return parent:FindFirstChild(name)
+	end, function(inst: any): string
+		return inst.ClassName
+	end)
 end
 
 local function track(character: Model)
@@ -75,10 +72,10 @@ local function step(dt: number)
 		local s = math.min(1, dt / EASE)
 		e.weight = if target > e.weight then math.min(1, e.weight + s) else math.max(0, e.weight - s)
 		local a = RAISE * e.weight
-		local raise = if e.r6 then CFrame.Angles(0, 0, a) else CFrame.Angles(a, 0, 0)
-		-- the animation's shoulder swing fades out as the hold fades in
-		local m = motor :: Motor6D
-		m.Transform = m.Transform:Lerp(CFrame.identity, e.weight) * raise
+		local raise = CFrame.Angles(HoldPoseLogic.raiseAngles(e.r6, a))
+		-- the animation's shoulder swing fades out as the hold fades in (a Motor6D or an AnimationConstraint)
+		local m = motor :: any
+		m.Transform = (m.Transform :: CFrame):Lerp(CFrame.identity, e.weight) * raise
 	end
 end
 

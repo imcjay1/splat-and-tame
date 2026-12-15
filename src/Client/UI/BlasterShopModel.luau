@@ -31,7 +31,7 @@ export type Row = {
 
 export type Rect = { x: number, y: number, w: number, h: number }
 export type CardRects = { card: Rect, art: Rect, name: Rect, stat: Rect, info: Rect, button: Rect }
-export type Layout = { mode: string, canvasW: number, viewW: number, wellH: number, cardW: number, cardH: number, gap: number, cards: { CardRects } }
+export type Layout = { mode: string, canvasW: number, viewW: number, wellH: number, cardW: number, cardH: number, gap: number, cards: { CardRects }, side: boolean? }
 export type Sizes = { heading: number, label: number, button: number, touch: number, cardSide: number, cardBottom: number, phone: boolean }
 
 local function render(template: string, params: { [string]: any }): string
@@ -101,6 +101,20 @@ function BlasterShopModel.focus(rows: { Row }): number
 	return best
 end
 
+-- The well height the Blasters tab asks for: the content band less the list's top padding (and the caption row
+-- when it has one). QA pass 9, v144: the old floor of 220 made the phone shelf taller than its band at 844x390, so
+-- Buy and Equip sat under the fold; a phone card now fits the band instead (layout's "side" cards).
+function BlasterShopModel.wellFor(contentH: number, captionH: number, phone: boolean): number
+	if phone then
+		return math.max(0, contentH - 4 - captionH)
+	end
+	return math.max(220, contentH - captionH - 16)
+end
+
+-- The phone card when the band is short (QA pass 9, v144): the preview on the left, the name, the two lines and
+-- Buy / Equip stacked on its right, tighter padding, the carousel's bar drawn over the well's bottom padding.
+BlasterShopModel.SIDE = { pad = 12, top = 8, inner = 11, textGap = 12, textW = 150 } -- inner: 8 past the button's outline
+
 -- The shelf inside a well W x H (design px). Card rects are in strip space (the carousel's canvas, or the well).
 function BlasterShopModel.layout(W: number, H: number, n: number, sz: Sizes): Layout
 	local count = math.max(1, n)
@@ -123,6 +137,40 @@ function BlasterShopModel.layout(W: number, H: number, n: number, sz: Sizes): La
 	local nameH = sz.heading + 4
 	local lineH = sz.label + 4
 	local fixed = inner + 8 + nameH + 4 + lineH + 4 + lineH + 12 + btnH + inner -- 12: 8 drawn above the button's outline
+	if sz.phone and H < top + fixed + BlasterShopModel.MIN_ART + pad + sz.cardBottom + scrollBar then
+		-- a short phone band: side cards that fit it, so Buy shows without scrolling
+		local S = BlasterShopModel.SIDE
+		local sTop = S.pad + sz.cardSide
+		nameH, lineH = sz.heading + 2, sz.label + 2 -- the text rows fit their glyphs tightly (fitted labels)
+		local cardH = math.max(S.top + nameH + 4 + lineH + 4 + lineH + S.inner + btnH + S.inner, H - sTop - S.pad - sz.cardBottom)
+		local art = math.max(BlasterShopModel.MIN_ART, math.min(cardH - S.inner * 2, 120)) -- 120: the third card peeks in
+		local cw = S.inner + art + S.textGap + S.textW + S.inner
+		local sgap = 12 + sz.cardSide * 2
+		local sx0 = S.pad + sz.cardSide
+		local cards: { CardRects } = {}
+		for i = 1, count do
+			local x = sx0 + (i - 1) * (cw + sgap)
+			local y = sTop
+			local tx = x + S.inner + art + S.textGap
+			local ny = y + S.top
+			local sy = ny + nameH + 4
+			local iy = sy + lineH + 4
+			cards[i] = {
+				card = { x = x, y = y, w = cw, h = cardH },
+				art = { x = x + S.inner, y = y + math.floor((cardH - art) / 2), w = art, h = art },
+				name = { x = tx, y = ny, w = S.textW, h = nameH },
+				stat = { x = tx, y = sy, w = S.textW, h = lineH },
+				info = { x = tx, y = iy, w = S.textW, h = lineH },
+				button = { x = tx, y = y + cardH - S.inner - btnH, w = S.textW, h = btnH },
+			}
+		end
+		local stripW = count * cw + (count - 1) * sgap
+		return {
+			mode = "carousel", side = true, viewW = W, cardW = cw, cardH = cardH, gap = sgap, cards = cards,
+			wellH = math.max(H, sTop + cardH + sz.cardBottom + S.pad),
+			canvasW = stripW + sx0 * 2,
+		}
+	end
 	-- the card grows the well when the panel is short (a landscape phone): the list scrolls, nothing squashes
 	local cardH = math.max(fixed + BlasterShopModel.MIN_ART, H - top - pad - sz.cardBottom - scrollBar)
 	local artH = cardH - fixed
@@ -150,6 +198,21 @@ function BlasterShopModel.layout(W: number, H: number, n: number, sz: Sizes): La
 		wellH = math.max(H, top + cardH + sz.cardBottom + pad + scrollBar),
 		canvasW = if mode == "carousel" then stripW + (pad + sz.cardSide) * 2 else W,
 	}
+end
+
+-- Buy is two taps (QA pass 9, v144: the Sprinkler, 13.7K, was bought by the two clicks that opened the Shop and its
+-- Blasters tab, the second landing on a Buy drawn under the pointer). A tap within GUARD s of the card being drawn is
+-- ignored; the first real tap arms it ("Buy for 13.7K?") for ARM s; a second tap while armed buys.
+BlasterShopModel.BUY_GUARD = 0.4
+BlasterShopModel.BUY_ARM = 3
+function BlasterShopModel.buyStep(now: number, builtAt: number, armedUntil: number): string
+	if now - builtAt < BlasterShopModel.BUY_GUARD then
+		return "ignore"
+	end
+	if now <= armedUntil then
+		return "buy"
+	end
+	return "arm"
 end
 
 -- Which tiers changed affordability since the last look (the shelf re-renders only then, not on every coin).

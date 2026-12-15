@@ -111,6 +111,7 @@ end)
 ------------------------------------------------------------------------ layout at every device
 local DEVICES = {
 	{ name = "iPhone 14 844x390", w = 844, h = 390, touch = true },
+	{ name = "iPhone SE 667x375", w = 667, h = 375, touch = true },
 	{ name = "iPad 1180x820", w = 1180, h = 820, touch = true },
 	{ name = "PC 1280x720", w = 1280, h = 720, touch = false },
 	{ name = "PC 1199x655", w = 1199, h = 655, touch = false },
@@ -130,7 +131,7 @@ t.test("the shelf: nothing touches, everything inside its card and the well, thu
 		local sh = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
 		local b = K.bands(sh, true, false, 0)
 		local W = b.contentW - 12 -- the panel list's own padding (Panels LIST_PAD 4 + 8)
-		local H = math.max(220, b.contentH - 16) -- Shop's well height with the caption in the tab row
+		local H = M.wellFor(b.contentH, 0, info.form == "phone") -- Shop's well height with the caption in the tab row
 		local sz = { heading = T.type("heading", info.form), label = T.type("label", info.form),
 			button = math.max(T.pick(T.component.shopCard.priceHeight, info.form), T.touchSize(nil)), touch = T.touchSize(nil),
 			cardSide = bleedCard.side, cardBottom = bleedCard.bottom, phone = info.form == "phone" }
@@ -155,10 +156,17 @@ t.test("the shelf: nothing touches, everything inside its card and the well, thu
 		end
 		Spacing.check(t, where, cards, 12)
 		-- inside the well: top and bottom always (the carousel scrolls sideways), sides too in a row
-		local well = { x = 0, y = 0, w = if l.mode == "carousel" then l.canvasW else W, h = l.wellH - (if l.mode == "carousel" then 10 else 0) }
+		local well = { x = 0, y = 0, w = if l.mode == "carousel" then l.canvasW else W, h = l.wellH - (if l.mode == "carousel" and not l.side then 10 else 0) }
 		Spacing.inside(t, where .. " well", cards, well, 12, { "left", "right", "top", "bottom" })
 		if info.form == "phone" then
 			t.eq(l.mode, "carousel", where .. ": phones scroll the shelf")
+			-- QA pass 9, v144: Buy / Equip in view without scrolling the list (the well fits the band)
+			if v.h < v.w then
+				t.ok(4 + l.wellH <= b.contentH + 1e-6, string.format("%s: the shelf fits the band (%d of %d)", where, 4 + l.wellH, b.contentH))
+				for i, c in l.cards do
+					t.ok(4 + c.button.y + c.button.h + 3 <= b.contentH, where .. ": card " .. i .. " Buy in view")
+				end
+			end
 			-- the next card peeks in, so the strip reads as scrollable
 			local peeks = false
 			for _, c in l.cards do

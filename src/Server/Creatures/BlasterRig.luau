@@ -29,7 +29,8 @@ local GRIP_NAME = "BlasterGrip"
 local HUB_PALETTE = "hub" -- every W_ piece is painted from the hub atlas
 -- R15 rigs without a RightGripAttachment (custom avatars): the attachment Roblox ships, in RightHand space
 local R15_GRIP = CFrame.new(0, -0.15, 0) * CFrame.Angles(-math.pi / 2, 0, 0)
-local R6_GRIP = CFrame.new(0, -1, 0) * CFrame.Angles(-math.pi / 2, 0, 0)
+local R6_TURN = CFrame.Angles(-math.pi / 2, 0, 0)
+local R6_GRIP = CFrame.new(0, -1, 0) * R6_TURN
 
 local kit: { loader: any, manifest: any }? = nil
 local kitTried = false
@@ -128,7 +129,9 @@ local function handPart(character: Model): (BasePart?, CFrame)
 	end
 	local att = hand:FindFirstChild("RightGripAttachment")
 	if att and att:IsA("Attachment") then
-		return hand, att.CFrame
+		-- R6's grip attachment points down the arm, so the nozzle pointed straight up (QA pass 9, v144: +87.9 degrees);
+		-- the same turn R6_GRIP carries lays it forward
+		return hand, if r15 then att.CFrame else att.CFrame * R6_TURN
 	end
 	return hand, if r15 then R15_GRIP else R6_GRIP
 end

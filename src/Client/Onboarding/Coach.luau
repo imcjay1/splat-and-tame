@@ -238,6 +238,15 @@ local function place(b: Bubble)
 	else
 		local lane = compactLane()
 		if lane then
+			-- the lane is in the HUD's design px: through the HUD's own position and scale into this layer (QA pass 9,
+			-- v144: it ran 20 pt past the bottom of a 667x375 screen), then kept inside the view
+			local sr = HudRects.fromHud(lane)
+			if sr then
+				lane = { x = sr.x / scale, y = sr.y / scale, w = sr.w / scale, h = sr.h / scale }
+			end
+			lane = PaintLayout.insideView(lane, v.w, v.h, 4)
+		end
+		if lane then
 			-- QA ui8: a compact phone's tip has its own lane under the centre box (Layout.hudCompact tip), one line
 			-- that shrinks to fit; the XP bar and the objective step aside while it shows (Hud.setTipShowing)
 			local need = textWidth(text) + 64
