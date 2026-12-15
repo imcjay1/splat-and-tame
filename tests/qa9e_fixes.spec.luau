@@ -17,33 +17,47 @@ local function apart(a: any, b: any): boolean
 	return a.x + a.w <= b.x or b.x + b.w <= a.x or a.y + a.h <= b.y or b.y + b.h <= a.y
 end
 
-t.test("1: the viewmodel stays lower right, at most 18 % wide, clear of the centre box, at any pitch", function()
+t.test("1: the viewmodel stays lower right, at most 18 % wide, 12 px clear of the centre box, at any pitch", function()
+	local serde = require("@lune/serde")
+	local Blasters = require("../src/Shared/Config/Blasters") :: any
+	-- the real held sizes: every W_ blaster's mesh bounds (the kit entries) at the hold scale, as diagonals
+	local extents: { number } = {}
+	for _, name in fs.readDir("assets/kit/entries") do
+		if string.sub(name, 1, 2) == "W_" then
+			local e = serde.decode("json", fs.readFile("assets/kit/entries/" .. name)) :: any
+			local sz = e.meshSizeStuds
+			local k = Blasters.holdScale
+			table.insert(extents, math.sqrt((sz[1] * k) ^ 2 + (sz[2] * k) ^ 2 + (sz[3] * k) ^ 2))
+		end
+	end
+	t.ok(#extents >= 6, "read the six blaster meshes")
 	local views = { { 1199, 655 }, { 1920, 1080 }, { 844, 390 }, { 1482, 655 }, { 2560, 1080 }, { 667, 375 } }
 	for _, v in views do
-		for _, pitch in { -45, 0, 45 } do
-			-- the viewmodel is fixed to the camera: its place is worked out in camera space, so pitch never enters
-			local _ = pitch
-			for _, extent in { 1.5, 3, 5 } do
-				local p = VM.place(v[1], v[2], 70, extent)
-				local where = string.format("%dx%d pitch %d extent %.1f", v[1], v[2], pitch, extent)
-				t.ok(p.rect.w <= 0.18 * v[1] + 1e-6, where .. ": at most 18 % of the width")
-				-- QA pass 10, v150: 12 px clear of the centre box, not just outside it
-				local c = VM.centreBox(v[1], v[2])
-				local grown = { x = c.x - VM.MARGIN, y = c.y - VM.MARGIN, w = c.w + 2 * VM.MARGIN, h = c.h + 2 * VM.MARGIN }
-				t.ok(apart(p.rect, grown), where .. ": 12 px clear of the centre box")
-				t.ok(inside(p.rect, { x = 0, y = 0, w = v[1], h = v[2] }), where .. ": on screen")
-				t.ok(p.rect.x > v[1] / 2 and p.rect.y > v[2] / 2, where .. ": lower right")
-				-- the camera-space point projects back to the rect's centre
-				local tv = math.tan(math.rad(70) / 2)
-				local th = tv * v[1] / v[2]
-				t.near((p.x / (p.depth * th) + 1) / 2 * v[1], p.rect.x + p.rect.w / 2, 1e-6, where)
-				t.near((1 - p.y / (p.depth * tv)) / 2 * v[2], p.rect.y + p.rect.h / 2, 1e-6, where)
+		for _, fov in { 70, 80 } do
+			for _, pitch in { -45, 0, 45 } do
+				local _ = pitch -- fixed to the camera: pitch never enters
+				for _, extent in extents do
+					local p = VM.place(v[1], v[2], fov, extent)
+					local where = string.format("%dx%d fov %d extent %.2f", v[1], v[2], fov, extent)
+					t.ok(p.rect.w <= 0.18 * v[1] + 1e-6, where .. ": at most 18 % of the width")
+					local c = VM.centreBox(v[1], v[2])
+					local grown = { x = c.x - VM.MARGIN, y = c.y - VM.MARGIN, w = c.w + 2 * VM.MARGIN, h = c.h + 2 * VM.MARGIN }
+					t.ok(apart(p.rect, grown), where .. ": 12 px clear of the centre box")
+					t.ok(inside(p.rect, { x = 0, y = 0, w = v[1], h = v[2] }), where .. ": on screen")
+					t.ok(p.rect.x > v[1] / 2 and p.rect.y > v[2] / 2, where .. ": lower right")
+					-- the rect is the bound of the whole sphere: its corners are farther out than the flat estimate
+					local tv = math.tan(math.rad(fov) / 2)
+					local th = tv * v[1] / v[2]
+					local r2 = VM.sphereRect(v[1], v[2], tv, th, p.x, p.y, p.depth, extent / 2)
+					t.near(r2.x, p.rect.x, 1e-6, where)
+				end
 			end
 		end
 	end
 	local fp = fs.readFile("src/Client/Blaster/FirstPersonBlaster.luau")
 	t.ok(string.find(fp, "ViewmodelMath.place(", 1, true) ~= nil and string.find(fp, "Workspace.CurrentCamera", 1, true) ~= nil,
 		"a local copy under the camera, placed by ViewmodelMath")
+	t.ok(string.find(fp, "size.Magnitude", 1, true) ~= nil, "from the real bounds' diagonal")
 	t.ok(string.find(fp, "UnbindFromRenderStep", 1, true) ~= nil, "the bind goes with first person")
 end)
 

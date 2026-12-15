@@ -73,7 +73,8 @@ local function build(character: Model): boolean
 	boxToPivot = boxCf:ToObjectSpace(src:GetPivot())
 	-- the held orientation (HoldPose: arm forward), relative to the character, nozzle ahead
 	boxRot = (root.CFrame:ToObjectSpace(boxCf)).Rotation
-	extent = math.max(size.X, size.Y, size.Z, 0.5)
+	-- the real bounds' diagonal: whatever way the copy is turned, it stays inside that sphere (ViewmodelMath)
+	extent = math.max(size.Magnitude, 0.5)
 	m.Name = "BlasterViewmodel"
 	m.Parent = Workspace.CurrentCamera
 	view = m

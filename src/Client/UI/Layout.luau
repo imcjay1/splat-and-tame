@@ -802,6 +802,25 @@ function Layout.fanCell(i: number, n: number, cols: number): (number, number)
 	return col, row
 end
 
+-- Where utility tile i sits inside the utility block (design px offsets), exactly as Hud places it. One function for
+-- Hud and the tests (QA pass 10, v155: Hud split this across an if-expression, which keeps only ONE value in Luau,
+-- so the row came back nil and the fan opened as one row off the screen).
+function Layout.utilOffset(rects: any, i: number): (number, number)
+	local step, stepV = rects.utilSize + rects.utilGap, rects.utilSize + rects.utilGapV
+	if rects.utilDir == "column" then
+		return 0, (i - 1) * stepV
+	elseif rects.utilDir == "grid" then
+		local col, row
+		if rects.utilCount then
+			col, row = Layout.fanCell(i, rects.utilCount, rects.utilCols)
+		else
+			col, row = Layout.gridCell(i, rects.utilCols)
+		end
+		return col * step, row * stepV
+	end
+	return (i - 1) * step, 0
+end
+
 -- The fan's tile rects (design px) for a fan rect laid out with fanCell.
 function Layout.fanTiles(hud: any): { Rect }
 	local out: { Rect } = {}
