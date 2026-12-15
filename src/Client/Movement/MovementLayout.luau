@@ -95,16 +95,39 @@ function MovementLayout.place(view: View, keep: Rect, avoid: { Rect }, tok: Toke
 		end
 		pt -= 4
 	end
+	-- QA pass 9, v145 (667x375 and the iPhone 14 frames): with the gate chip standing under the stage pill there is no
+	-- room above the 180 pt keep-out. The keep-out is wider than what it guards: the tiles then stand in its right
+	-- column, a column right above Roblox's own jump button and right of the Blaster's fire button ("low"), clear of
+	-- both by the jump gap.
+	if jump then
+		local js = jump.w
+		local fsz = math.floor(js * 1.05)
+		local fcx, fcy = jump.x + js / 2 - js * 1.2, jump.y + jump.h / 2 - js * 0.75
+		local fire: Rect = { x = fcx - fsz / 2, y = fcy - fsz / 2 - 22 / s, w = fsz, h = fsz + 22 / s }
+		local size = tok.minPt / s
+		local x = view.viewW - view.margin.right - size
+		local sprint: Rect = { x = x, y = jump.y - tok.jumpGapPt / s - b.bottom - size, w = size, h = size }
+		local column: Rect = { x = x, y = sprint.y - (tok.tileGapPt / s + b.bottom + b.top) - size, w = size, h = size }
+		local guard = table.clone(avoid)
+		table.insert(guard, fire)
+		local fireClear = MovementLayout.clearance(MovementLayout.drawn(sprint, b), fire) * s >= tok.jumpGapPt - 1e-9
+			and MovementLayout.clearance(MovementLayout.drawn(column, b), fire) * s >= tok.jumpGapPt - 1e-9
+		if fireClear and clearOf({ sprint, column }, view, tok, guard) then
+			return { sprint = sprint, autoRun = column, size = size, arrangement = "low", fits = true }
+		end
+	end
 	return first :: Placed -- nothing fits (a tiny screen): full size in a row, still above the keep-out
 end
 
--- The HUD rects that stand while the tiles show. On compact phones the gate detail and the utility fan are tap-only
--- drop-downs drawn above the tiles' gui (the HUD is DisplayOrder 10, the tiles 9), so they are left out there.
+-- The HUD rects that stand while the tiles show. On compact phones the utility fan is a tap-only drop-down drawn
+-- above the tiles' gui (the HUD is DisplayOrder 10, the tiles 9), so it is left out there. The gate chip is not: it
+-- also stands on its own (the golden flock countdown, the next pet slot), and at 667x375 it sat over Sprint (QA
+-- pass 9, v145).
 function MovementLayout.avoidFrom(hud: any): { Rect }
 	local out: { Rect } = {}
-	local names = { "coins", "goal", "stage", "rail", "xp", "more", "toasts", "tip", "paint" }
+	local names = { "coins", "goal", "stage", "rail", "xp", "more", "toasts", "tip", "paint", "gateChip" }
 	if not hud.compact then
-		for _, n in { "gateChip", "utility", "players", "quest" } do
+		for _, n in { "utility", "players", "quest" } do
 			table.insert(names, n)
 		end
 	end

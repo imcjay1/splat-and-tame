@@ -29,7 +29,7 @@ end
 -- Pairs that never show together on a compact phone: the gate detail and the fan are tap-only drop-downs from the
 -- HUD gui (DisplayOrder 10), drawn over the tiles' gui (9) while open.
 function M.dropDowns(hud: any): { [string]: boolean }
-	return if hud.compact then { gateChip = true, utility = true, players = true } else {}
+	return if hud.compact then { utility = true, players = true } else {} -- the gate chip also stands (QA pass 9, v145)
 end
 
 local function gapPt(a: any, b: any, s: number): number
@@ -52,10 +52,17 @@ function M.check(t: any, name: string, info: any, hud: any): any
 		t.ok(r.w * s >= 44 - 1e-9 and r.h * s >= 44 - 1e-9, who .. " under 44 pt")
 		t.ok(math.abs(r.w - r.h) < 1e-9, who .. " is not square")
 		t.ok(L.inside(r, info.viewW, info.viewH, info.margin), who .. " outside the safe area")
-		t.ok(not L.overlaps(r, keep), who .. " in the jump keep-out")
 		t.ok(not L.overlaps(r, M.jumpIn(info)), who .. " on Roblox's jump button")
-		-- design note: 12 pt between the drawn tile and the jump keep-out (the keep-out itself draws nothing)
-		t.ok(ML.clearance(ML.drawn(r, L.SPACING.hudBleed), keep) * s >= 12 - 1e-6, who .. " closer than 12 pt to the jump keep-out")
+		if p.arrangement == "low" then
+			-- QA pass 9, v145: the low column stands in the keep-out's right column, 12 pt clear of the jump button
+			-- itself and of the fire button
+			t.ok(ML.clearance(ML.drawn(r, L.SPACING.hudBleed), M.jumpIn(info)) * s >= 12 - 1e-6, who .. " closer than 12 pt to the jump button")
+			t.ok(ML.clearance(ML.drawn(r, L.SPACING.hudBleed), L.fireButton(info)) * s >= 12 - 1e-6, who .. " closer than 12 pt to the fire button")
+		else
+			t.ok(not L.overlaps(r, keep), who .. " in the jump keep-out")
+			-- design note: 12 pt between the drawn tile and the jump keep-out (the keep-out itself draws nothing)
+			t.ok(ML.clearance(ML.drawn(r, L.SPACING.hudBleed), keep) * s >= 12 - 1e-6, who .. " closer than 12 pt to the jump keep-out")
+		end
 		t.ok(not L.overlaps(r, zones.stick), who .. " in the thumbstick zone")
 		t.ok(not L.overlaps(r, hud.centre), who .. " in the centre box")
 		for _, n in { "coins", "goal", "quest", "stage", "gateChip", "rail", "utility", "players", "xp", "more", "toasts", "tip", "paint", "goalTab" } do

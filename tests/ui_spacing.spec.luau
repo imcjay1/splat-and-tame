@@ -103,7 +103,7 @@ local function exclusive(compact: boolean, a: string, b: string, overStage: bool
 			return true
 		end
 		-- the tap-only drop-downs are drawn over the movement tiles while open (HUD gui 10 over the tiles' gui 9)
-		if pair("move", "gateChip") or pair("move", "utility") or pair("move", "players") then
+		if pair("move", "utility") or pair("move", "players") then
 			return true
 		end
 	end

@@ -186,6 +186,7 @@ export type Hud = {
 	-- compact phones (Layout.hudCompact); elsewhere compact is false, more and goalTab are zero and xpScale is 1
 	compact: boolean,
 	more: Rect, -- the "more" button the utility tiles fan out of
+	gateIcon: boolean?, -- compact: false where the gate chip is narrowed clear of the touch tiles (no icon)
 	fanOverStage: boolean?, -- compact: the fan opens over the stage pill (which hides meanwhile), see Layout.fanClear
 	fire: Rect?, -- compact: the Blaster's fire button (Layout.fireButton), a keep-out for the edge arrow and the coach
 	goalTab: Rect, -- the objective collapsed to its icon tab
@@ -454,6 +455,17 @@ function Layout.hudCompact(info: Info, buttonCount: number, opts: { quest: boole
 		chipW = math.max(stage.w, math.min(chipW, W - m.right - (zones.centre.x + zones.centre.w) - 1))
 	end
 	local gateChip = { x = W - m.right - chipW, y = chipY, w = chipW, h = chipH }
+	local gateIcon = true
+	if chipY + chipH > zones.centre.y then
+		-- QA pass 9, v145 (667x375): here the chip sat over Sprint. Between the centre box and the touch tiles' column
+		-- (one 44 pt tile and an 8 pt drawn gap from the right margin); the icon gives way so the line keeps its room
+		local x0 = zones.centre.x + zones.centre.w + 1
+		local x1 = W - m.right - T - 2 * BLEED.side - p(8)
+		if x1 - x0 < chipW then
+			gateChip = { x = x0, y = chipY, w = math.max(0, x1 - x0), h = chipH }
+			gateIcon = false
+		end
+	end
 
 	-- the fan: a grid right-aligned under the stage pill (it never shows with the gate detail)
 	local fanCols = math.max(1, math.min(K.fanCols, utilTotal))
@@ -512,7 +524,7 @@ function Layout.hudCompact(info: Info, buttonCount: number, opts: { quest: boole
 
 	return {
 		coins = coins, pill = coins, income = income, goal = goal, objective = goal, quest = quest, flock = zero, pen = zero,
-		strip = stage, stage = stage, gateChip = gateChip,
+		strip = stage, stage = stage, gateChip = gateChip, gateIcon = gateIcon,
 		side = side, rail = side, sideCols = railCols, sideRows = railRows, sideSize = T, sideGap = g, sideGapV = gv,
 		utility = utility, utilCols = fanCols, utilRows = fanRows, utilSize = T, utilGap = g, utilGapV = gv, utilDir = "grid",
 		players = playersTile, xp = xp, tip = tip, board = board,
