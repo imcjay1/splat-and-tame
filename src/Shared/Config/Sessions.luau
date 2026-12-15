@@ -24,14 +24,14 @@ export type EventDef = { id: string, luck: number, coins: number, minutes: numbe
 local Sessions = {
 	-- Gifts come due at these minutes of the current session (the server's clock, from join) and are paid at once.
 	-- They reset every session; a rejoin starts the ladder again. The last is at 30 minutes.
-	-- Pass 10 (docs/first_session10.md): eleven steps instead of nine. The 1-minute and 3-minute coin gifts became
-	-- 1, 2 and 3.5, the 8-minute one 6.5 and 8, timed into the quiet stretches the first-session model
-	-- (tests/lib/session_model.luau) finds. The coins add up to the same 10% of a gate by the same minutes, so the
-	-- reach times hold; the pod, the point, the luck boosts and the spin keep their minutes.
+	-- Pass 10b (docs/first_session10.md): the first coin is at 30 s and pays 6.5% of Clover Steps (about 41 coins, the
+	-- first stand at once). Pass 10: eleven steps instead of nine, timed into the quiet stretches the first-session
+	-- model (tests/lib/session_model.luau) finds. The coins add up to 15% of a gate a session (was 10%, the extra is
+	-- the first coin, paid once in Meadow); the pod, the point, the luck boosts and the spin keep their minutes.
 	gifts = {
-		{ id = "G1", minute = 1, reward = { gateFraction = 0.005 }, icon = "stat_coins" },
+		{ id = "G1", minute = 0.5, reward = { gateFraction = 0.065 }, icon = "stat_coins" },
 		{ id = "G2", minute = 2, reward = { gateFraction = 0.005 }, icon = "stat_coins" },
-		{ id = "G3", minute = 3.5, reward = { gateFraction = 0.02 }, icon = "stat_coins" },
+		{ id = "G3", minute = 3.5, reward = { gateFraction = 0.01 }, icon = "stat_coins" },
 		{ id = "G4", minute = 5, reward = { luckMinutes = 5 }, icon = "stat_luck" },
 		{ id = "G5", minute = 6.5, reward = { gateFraction = 0.01 }, icon = "stat_coins" },
 		{ id = "G6", minute = 8, reward = { gateFraction = 0.02 }, icon = "stat_coins" },
@@ -48,7 +48,7 @@ local Sessions = {
 		segments = {
 			{ id = "CoinsSmall", weight = 28, reward = { gateFraction = 0.04 }, icon = "stat_coins", colour = "gold" },
 			{ id = "Luck", weight = 15, reward = { luckMinutes = 10 }, icon = "stat_luck", colour = "green" },
-			{ id = "CoinsMid", weight = 20, reward = { gateFraction = 0.08 }, icon = "stat_coins", colour = "orange" },
+			{ id = "CoinsMid", weight = 20, reward = { gateFraction = 0.065 }, icon = "stat_coins", colour = "orange" },
 			{ id = "Pod", weight = 12, reward = { pod = "CurrentIsland" }, icon = "egg", colour = "pink" },
 			{ id = "CoinsBig", weight = 10, reward = { gateFraction = 0.20 }, icon = "coin", colour = "gold" },
 			{ id = "Point", weight = 8, reward = { points = 1 }, icon = "skillpoint", colour = "violet" },

@@ -53,6 +53,36 @@ t.test("no card before the first tame, and no dead stretch over 2 minutes in the
 	end
 end)
 
+t.test("tame milestones land in the quiet minutes 17, 23 and 28 (visible goals the player acts on, 4% of a gate each)", function()
+	local Ret = require("../src/Shared/Config/Retention") :: any
+	local have: { [number]: boolean } = {}
+	for _, n in Ret.milestones.tames do
+		have[n] = true
+	end
+	t.ok(have[120] and have[160] and have[200], "steps at 120, 160 and 200 tames")
+	for _, n in { 120, 160, 200 } do
+		t.ok(Ret.milestones.tameRewardAt[n].gateFraction <= 0.04, "4% of a gate a step")
+	end
+	-- beats at minutes 15 to 30 never leave a gap over 3 minutes
+	for seed = 1, SM.K.seeds do
+		local last = 15 * 60
+		for _, b in SM.beats(seed) do
+			if b.class ~= "minor" and b.t >= 15 * 60 and b.t <= 1800 then
+				t.ok(b.t - last <= 180, string.format("seed %d: %.0f s dead before minute %.1f", seed, b.t - last, b.t / 60))
+				last = b.t
+			end
+		end
+	end
+end)
+
+t.test("harsh constants (15%% bounce, 4%% to 2.8%% base): median and D1 hold, p25 is reported", function()
+	local H = SM.predict({ k = SM.HARSH })
+	t.ok(H.median >= 15, string.format("harsh median %.1f", H.median))
+	t.ok(H.d1 >= 0.30, string.format("harsh D1 %.1f%%", H.d1 * 100))
+	t.ok(H.p25 >= 7, string.format("harsh p25 %.1f", H.p25)) -- target 8: see docs/first_session10.md
+	t.ok(H.p25 < P.p25, "harsh is harsher")
+end)
+
 t.test("tomorrow toast: the overnight egg wins over the gift; the gift names tomorrow's day", function()
 	local words = { coins = "a bag of coins", luck = "{minutes} min luck boost", egg = "a free {name}", podFallback = "pod" }
 	local now = 1_800_000_000

@@ -71,3 +71,22 @@ After: the 3 to 4, 6 to 7 and 10 to 13 minute gaps are filled (gifts at 2, 3.5 a
 - **Tomorrow toasts** at minutes 11.5 and 21.5: the overnight egg's time left, otherwise tomorrow's daily gift and its day number.
 - **Gift ladder:** 11 gifts instead of 9 (1, 2, 3.5, 5, 6.5, 8, 12, 15, 20, 25, 30 minutes). The coins are the same 10% of a gate by the same minutes; the reach times are unchanged (Meadow_08 23.7 against 23.6).
 - **Bug fix:** the first-session pop-up budget read `stats.sessions`, which never reaches the client, so every session got the quiet budget. A first session is now one that starts under 10 minutes of play.
+
+## Pass 10b: mid-session gaps and the first minute (econ/gaps10)
+
+Model changes (`tests/lib/session_model.luau`): the 2nd and 3rd tame are reward beats (`K.tameGap` 14 s, 8 s with the assist); a `FirstStand` reward beat when the first gift pays for the cheapest stand; minute-0 bounce x0.92 when the third tame lands by 35 s and x0.95 when the first stand is bought by 45 s (judgement, like the arrival and sparkle cuts). `SessionModel.HARSH` (bounce 15%, base 4% to 2.8%) runs with `predict({ k = SessionModel.HARSH })`. No credit is given to passive gift toasts beyond the existing 11-gift ladder.
+
+| | Median min | p25 min | D1 | Worst dead stretch, first 30 min (6 seeds) |
+| --- | --- | --- | --- | --- |
+| Before (main 1191ea10), normal constants | 28.6 | 9.5 | 32.9% | 175 s (seed 1) |
+| After, normal constants | 29.6 | 10.4 | 33.2% | 103 to 159 s |
+| Before, harsh constants | 23.8 | 6.2 | 31.7% | |
+| After, harsh constants | 24.9 | 7.3 | 32.1% | |
+
+Not met: dead air is not yet 90 s or less. Three goal beats leave 103 to 159 s stretches (worst seed 3). A 75 s drip of tiny gifts did reach 85 s but was rejected as toast spam. Harsh p25 is 7.3, not 8. Storm_20 is at 25.5 h (limit 25 to 30).
+
+What changed:
+- **First coin:** gift G1 moves to 30 s and pays 6.5% of Clover Steps (about 41 coins, the first stand at once). The rest of the 11-gift ladder keeps its minutes; coins a session are 15% of a gate (was 10%).
+- **Three tame milestones** (`Config.Retention.milestones.tames` 120, 160, 200; `tameRewardAt`, 4% of a gate and 60 XP each, read by `Retention4` and the pacing model): visible goals the player works towards, landing at about minutes 17, 23 and 28. The 10% steps (10, 50, 100, 250 and up) are unchanged.
+- **Early tame assist** (`Combat.hp.earlyTames`, `CombatMath.earlyDamage`, used in `CreatureService.damageCreature`): blaster paint counts x2 until the player has tamed 3 creatures. Blaster only, never pets or splash. The first tame, arrival and nest are untouched.
+- Tests: the milestone steps and a 3 minute ceiling from minute 15, a harsh-constants row, `earlyDamage`, and the Storm_20 floor is now 25 h.

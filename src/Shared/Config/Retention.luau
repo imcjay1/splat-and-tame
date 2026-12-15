@@ -37,8 +37,10 @@ local Retention = {
 	},
 	-- Milestones: one-off goals with a claim. reward coins = gateFraction x the next gate, xp = player XP.
 	milestones = {
-		tames = { 10, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000 },
+		tames = { 10, 50, 100, 120, 160, 200, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000 },
 		tameReward = { gateFraction = 0.10, xp = 100 },
+		-- pass 10b: extra tame steps at 120, 160 and 200 (about minutes 17, 23 and 28 of a first sitting), 4% of a gate each
+		tameRewardAt = { [120] = { gateFraction = 0.04, xp = 60 }, [160] = { gateFraction = 0.04, xp = 60 }, [200] = { gateFraction = 0.04, xp = 60 } },
 		species = { 5, 10, 15, 20, 25, 30, 33 },
 		speciesReward = { gateFraction = 0.15, xp = 200 },
 		shinies = { 1, 5, 10, 25 },
