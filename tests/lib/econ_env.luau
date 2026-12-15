@@ -36,6 +36,7 @@ local Config: any = {
 	Retention = require("../../src/Shared/Config/Retention"),
 	Unlocks = require("../../src/Shared/Config/Unlocks"),
 	EconBudget = require("../../src/Shared/Config/EconBudget"),
+	FirstSession = require("../../src/Shared/Config/FirstSession"), -- pass 10 (the first tame variant)
 }
 Config.RarityById = byId(Config.Rarities)
 Config.FinishById = byId(Config.Finishes)

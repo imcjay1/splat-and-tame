@@ -4,9 +4,16 @@
 -- ten minutes (never two within 20 s in the first three), and every other interrupting card plays its toast form
 -- (item.downgrade) or, with none, waits until the ten minutes are up. Roblox runtime.
 
+local Players = game:GetService("Players")
+
 local ClientState = require(script.Parent.ClientState)
+local Copy = require(script.Parent.Copy)
+local Deps = require(script.Parent.Deps)
+local FirstSessionArrival = require(script.Parent.FirstSessionArrival)
 local FirstSessionModel = require(script.Parent.FirstSessionModel)
+local FirstSessionPlan = require(script.Parent.FirstSessionPlan)
 local Present = require(script.Parent.Present)
+local Toasts = require(script.Parent.Toasts)
 
 local FirstSession = {}
 
@@ -84,12 +91,106 @@ function FirstSession.count(): number
 	return if st then FirstSessionModel.count(st) else 0
 end
 
+local function report(name: string, value: number, field: string)
+	pcall(function()
+		Deps.Net.send("ClientEvent", name, string.format("%.1f|%s", value, field))
+	end)
+end
+
+-- Pass 10 (docs/first_session10.md): the arrival moment as the join cover lifts, for a player who never tamed.
+local function arrival(joinedAt: number)
+	local cfg = Deps.Config.FirstSession
+	if not cfg then
+		return
+	end
+	local intro = script.Parent.Parent:FindFirstChild("Intro")
+	local sig = intro and intro:FindFirstChild("IntroSignal")
+	if sig then
+		(require(sig :: ModuleScript) :: any).waitDone(30)
+	end
+	local s = ClientState.get()
+	if not s or not s.stats or (s.stats.tames or 0) > 0 then
+		return
+	end
+	local c = Players.LocalPlayer:GetAttribute("PaintColour")
+	local colour = if type(c) == "number" then Color3.fromHex(string.format("%06X", c)) else Color3.fromRGB(0xFF, 0x4F, 0x6D)
+	local mode = FirstSessionArrival.play(cfg.arrival, s.settings, colour)
+	if mode then
+		report("ArrivalShown", os.clock() - joinedAt, mode)
+	end
+end
+
+-- Pass 10: the tomorrow toasts at their minutes of the first session, and the starter nest toasts when the server
+-- nests a free pod. Toasts only (ToastQueue), never a card.
+local function tomorrow(joinedAt: number)
+	local cfg = Deps.Config.FirstSession
+	local Ret = Deps.Config.Retention
+	if not cfg or not Ret or not Ret.nest then
+		return
+	end
+	local tiers = Ret.nest.tiers
+	local eggNames: { [string]: string } = {}
+	for _, e in Deps.Config.Eggs.Eggs do
+		eggNames[e.id] = e.displayName
+	end
+	local words = (Copy :: any).firstSession.giftWords
+	for _, m in cfg.tomorrow.minutes do
+		task.delay(math.max(0, m * 60 - (os.clock() - joinedAt)), function()
+			local key, params = FirstSessionPlan.tomorrow(ClientState.get(), tiers, Deps.Config.Economy.dailyGift, eggNames, os.time(), words)
+			Toasts.show(key, params)
+			report("TomorrowPreview", m, if key == "TomorrowNest" then "Nest" else "Gift")
+		end)
+	end
+	local s0 = ClientState.get()
+	local last = if s0 and s0.milestones then table.clone(s0.milestones) else {}
+	ClientState.onChanged("milestones", function(now: any)
+		local key, params = FirstSessionPlan.nestNews(last, now, ClientState.get(), tiers, os.time())
+		last = if type(now) == "table" then table.clone(now) else {}
+		if key then
+			-- the nest patch may land a beat after the milestone: read the timer once it is there
+			task.delay(0.5, function()
+				local k2, p2 = FirstSessionPlan.nestNews({}, { [if key == "StarterNestOvernight" then FirstSessionPlan.OVERNIGHT else FirstSessionPlan.STARTER] = true }, ClientState.get(), tiers, os.time())
+				Toasts.show(k2 or key, p2 or params)
+			end)
+		end
+	end)
+end
+
+-- Studio only: Players.LocalPlayer.DevHooks.Call (a client BindableFunction, the client twin of the server's
+-- ServerStorage.DevHooks.Call), action "present" -> Present.devState() (current item, drawn, holds, queued, whether
+-- the HUD is hidden for it and for how long). The tester logs it from a client-context script.
+local function devHooks()
+	if not game:GetService("RunService"):IsStudio() then
+		return
+	end
+	local player = Players.LocalPlayer
+	if player:FindFirstChild("DevHooks") then
+		return
+	end
+	local folder = Instance.new("Folder")
+	folder.Name = "DevHooks"
+	local call = Instance.new("BindableFunction")
+	call.Name = "Call"
+	call.OnInvoke = function(action: string)
+		if action == "present" then
+			return (Present :: any).devState()
+		end
+		return { ok = false, error = "unknown action " .. tostring(action) }
+	end
+	call.Parent = folder
+	folder.Parent = player
+end
+
 function FirstSession.start()
+	local joinedAt = os.clock()
+	devHooks()
 	task.spawn(function()
 		ClientState.waitForReady()
 		local s = ClientState.get()
-		local sessions = if s and s.stats then s.stats.sessions or 1 else 1
-		st = FirstSessionModel.new(sessions <= 1, os.clock())
+		-- stats.sessions never reaches the client (PlayerData.toClientState), so it always read 1 and every session
+		-- got the quiet budget: a first session is now one that starts inside the budget window of play
+		local first = FirstSessionPlan.isFirst(s, FirstSessionModel.config.windowSeconds)
+		st = FirstSessionModel.new(first, os.clock())
 		Present.setBudget(hook)
 		Present.onCancel(function(id: string): boolean
 			if waiting[id] then
@@ -98,6 +199,10 @@ function FirstSession.start()
 			end
 			return false
 		end)
+		if first then
+			task.spawn(arrival, joinedAt)
+			task.spawn(tomorrow, joinedAt)
+		end
 	end)
 end
 

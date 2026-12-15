@@ -44,6 +44,8 @@ type Marker = { target: Instance, arrow: WorldArrow.Arrow }
 
 local folder: Folder? = nil
 local edgeHolder: Frame? = nil
+local EDGE_SIZE, EDGE_MIN = 56, 44 -- the edge arrow disc, pt (44: the touch-target floor)
+local lastPlace = { at = -math.huge, shown = false, x = 0, y = 0, rot = 0, size = EDGE_SIZE }
 local edgeShown = false
 local chevrons: { { left: Part, right: Part } } = {}
 local strip: { Part } = {}
@@ -270,7 +272,7 @@ local function updateEdge(pos: Vector3?)
 		return
 	end
 	local cam = Workspace.CurrentCamera
-	local shown, x, y, rot = false, 0, 0, 0
+	local shown, x, y, rot, size = false, 0, 0, 0, EDGE_SIZE
 	if pos and cam then
 		local v = cam:WorldToViewportPoint(pos)
 		local vp = cam.ViewportSize
@@ -291,13 +293,23 @@ local function updateEdge(pos: Vector3?)
 		if okC and cr then
 			table.insert(avoid, { x = cr.x, y = cr.y + dy, w = cr.w, h = cr.h })
 		end
-		shown, x, y, rot = GuideMath.placeEdge(v.X, v.Y, v.Z > 0, vp.X, vp.Y, {
-			insets = insets, avoid = avoid, size = math.max(holder.AbsoluteSize.X, 40), topBar = dy,
-		})
+		-- v145: 56 pt, shrinking to 44 when nothing is free at 56 (GuideMath.placeEdge returns the size it fits at)
+		-- the free-pocket search can be a few thousand checks on a crowded phone: re-place at most every 0.1 s
+		if now - lastPlace.at >= 0.1 then
+			shown, x, y, rot, size = GuideMath.placeEdge(v.X, v.Y, v.Z > 0, vp.X, vp.Y, {
+				insets = insets, avoid = avoid, size = EDGE_SIZE, minSize = EDGE_MIN, topBar = dy,
+			})
+			lastPlace = { at = now, shown = shown, x = x, y = y, rot = rot, size = size }
+		else
+			shown, x, y, rot, size = lastPlace.shown, lastPlace.x, lastPlace.y, lastPlace.rot, lastPlace.size
+		end
 	end
 	if shown then
 		holder.Position = UDim2.fromOffset(x, y)
 		holder.Rotation = rot
+		if holder.Size.X.Offset ~= size then
+			holder.Size = UDim2.fromOffset(size, size)
+		end
 	end
 	if shown ~= edgeShown then
 		edgeShown = shown

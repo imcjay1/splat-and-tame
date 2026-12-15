@@ -1607,6 +1607,7 @@ local function tame(player: Player, live: Live)
 		source = source,
 		oddsOneIn = plan.oddsOneIn,
 		luck = luck,
+		firstEver = live.source == "FirstTame", -- pass 10: Economy may make the very first tame sparkle (Config.FirstSession)
 	})
 	if not ok2 or type(result) ~= "table" then
 		warn("CreatureService: grantTame failed: " .. tostring(result))

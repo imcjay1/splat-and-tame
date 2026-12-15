@@ -200,7 +200,7 @@ end
 
 -- rect: the whole strip block (card plus overhang), design px. Compact phones pass opts: the card's and the gate
 -- detail's rects inside the block (the block spans both so the detail is never clipped by its CanvasGroup).
-function StageStrip.applyLayout(info: Layout.Info, rect: Layout.Rect, cardH: number, opts: { card: Layout.Rect, chip: Layout.Rect, compact: boolean? }?)
+function StageStrip.applyLayout(info: Layout.Info, rect: Layout.Rect, cardH: number, opts: { card: Layout.Rect, chip: Layout.Rect, compact: boolean?, noIcon: boolean? }?)
 	compact = opts ~= nil and opts.compact == true
 	local cardX, cardY, cardW = 0, 0, rect.w
 	if opts then
@@ -278,12 +278,17 @@ function StageStrip.applyLayout(info: Layout.Info, rect: Layout.Rect, cardH: num
 	els.chip.Position = UDim2.fromOffset(chipX, chipY)
 	-- QA ui7b N20: the gate icon is at least 20 pt on screen (it measured 14)
 	els.chipIconSize = math.min(math.ceil(21 / info.scale), chipH - 4)
+	-- a chip narrowed clear of the touch tiles drops its icon so the line keeps its room (Layout gateIcon; QA pass 9)
+	els.chipNoIcon = opts ~= nil and (opts :: any).noIcon == true
 	if els.chipIcon then
 		local is = els.chipIconSize
 		els.chipIcon.Size = UDim2.fromOffset(is, is)
+		els.chipIcon.Visible = not els.chipNoIcon
 		local label = els.chipLabel
-		label.Position = UDim2.fromOffset(10 + is + 6, 0)
-		label.Size = UDim2.new(1, -(10 + is + 6 + 10), 1, 0)
+		local lead = if els.chipNoIcon then 6 else 10 + is + 6
+		local tail = if els.chipNoIcon then 6 else 10
+		label.Position = UDim2.fromOffset(lead, 0)
+		label.Size = UDim2.new(1, -(lead + tail), 1, 0)
 	end
 	applyDetail()
 	lastKey = "" -- force a repaint at the new size
@@ -392,6 +397,7 @@ function StageStrip.refresh()
 		icon.AnchorPoint = Vector2.new(0, 0.5)
 		icon.Position = UDim2.new(0, 10, 0.5, 0)
 		icon.ZIndex = 5
+		icon.Visible = not els.chipNoIcon
 		els.chipIcon = icon
 		if old then
 			old:Destroy()

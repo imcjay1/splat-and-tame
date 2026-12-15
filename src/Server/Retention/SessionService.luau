@@ -20,6 +20,7 @@ local Config = require(Shared:WaitForChild("Config")) :: any
 local S = require(Shared:WaitForChild("Logic"):WaitForChild("Sessions9")) :: any
 
 local DataBridge = require(script.Parent.DataBridge)
+local StarterNestLogic = require(script.Parent.StarterNestLogic)
 
 local SessionService = {}
 
@@ -121,6 +122,29 @@ local function giftTick(player: Player)
 		given.id = v.id
 		sendGifts(player, given)
 		logCustom(player, "GiftClaimed", math.floor((now - s.startedAt) / 60), { v.id, rewardKind(g.reward) })
+	end
+end
+
+-- Pass 10 starter nest (Config.FirstSession.starterNest): the free Quick egg at minute 3 of the first session, then
+-- the free Overnight egg once that one is collected. Once per account (milestones); the client toasts it.
+local function starterNestTick(player: Player)
+	local fs = Config.FirstSession
+	local cfg = if fs then fs.starterNest else nil
+	local s = sessions[player]
+	local d = DataBridge.view(player)
+	if not cfg or not cfg.enabled or not s or not d then
+		return
+	end
+	local first = (if d.stats then d.stats.sessions or 0 else 0) <= 1
+	local which = StarterNestLogic.due(d, cfg, (Workspace:GetServerTimeNow() - s.startedAt) / 60, first)
+	if which == nil then
+		return
+	end
+	local tier = DataBridge.mutate(player, { "nest", "milestones" }, function(data: any, _s: any, ctx: any)
+		return StarterNestLogic.place(data, cfg, which, ctx.now)
+	end)
+	if type(tier) == "string" then
+		logCustom(player, "StarterNestPlaced", math.floor((Workspace:GetServerTimeNow() - s.startedAt) / 60), { which, tier })
 	end
 end
 
@@ -286,6 +310,10 @@ function SessionService.start()
 				local okG, errG = pcall(giftTick, player)
 				if not okG then
 					warn("Retention: gift tick failed: " .. tostring(errG))
+				end
+				local okN, errN = pcall(starterNestTick, player)
+				if not okN then
+					warn("Retention: starter nest tick failed: " .. tostring(errN))
 				end
 			end
 		end

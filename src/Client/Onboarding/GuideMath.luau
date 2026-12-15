@@ -184,62 +184,104 @@ end
 -- starts below the top bar; clearAlongEdge slides it off the HUD; when that still leaves it on something (or
 -- outside the box), the nearest free spot on the whole box wins. avoid: HUD rects and the touch keep-outs (stick,
 -- jump and fire zones, the fire button, Sprint), all in this screen space. Returns shown, x, y, rotation.
-export type EdgeOpts = { insets: Insets?, avoid: { { x: number, y: number, w: number, h: number } }, size: number, topBar: number, margin: number?, gap: number? }
-function GuideMath.placeEdge(sx: number, sy: number, inFront: boolean, viewW: number, viewH: number, o: EdgeOpts): (boolean, number, number, number)
+-- v145 (Studio, ftue/first10): the arrow showed at 9 of 48 angles at 844x390 and 0 of 144 at 667x375, because the
+-- fallback only walked the safe box (inside the HUD insets), which on a phone sits almost wholly on the touch zones and
+-- the centre box. Now, when the ideal spot is taken: the safe box, then the screen's own edges (left, bottom, right,
+-- and just under the top bar) are walked, then any free pocket off the HUD; if nothing is free at the full size the arrow shrinks to minSize
+-- (44 pt, still a touch target) and walks them again. Returns shown, x, y, rotation, and the size it fits at.
+export type EdgeOpts = { insets: Insets?, avoid: { { x: number, y: number, w: number, h: number } }, size: number, topBar: number, margin: number?, gap: number?, minSize: number? }
+function GuideMath.placeEdge(sx: number, sy: number, inFront: boolean, viewW: number, viewH: number, o: EdgeOpts): (boolean, number, number, number, number)
 	local m = o.margin or GuideMath.look.edgeMargin
-	local half = o.size / 2
 	local g = o.gap or 6
-	local ins = table.clone(o.insets or { left = 0, top = 0, right = 0, bottom = 0 })
-	-- the arrow centre stays a half size plus a gap under the top bar, whatever the HUD insets say
-	ins.top = math.max(ins.top, o.topBar + half + g - m)
-	local shown, x, y, rot = GuideMath.edgeArrow(sx, sy, inFront, viewW, viewH, m, ins)
-	if not shown then
-		return false, 0, 0, 0
+	local sizes = { o.size }
+	local minSize = o.minSize or 44
+	if minSize < o.size then
+		table.insert(sizes, minSize)
 	end
-	local x0, x1 = math.min(ins.left + m, viewW / 2 - 1), math.max(viewW - ins.right - m, viewW / 2 + 1)
-	local y0, y1 = math.min(ins.top + m, viewH / 2 - 1), math.max(viewH - ins.bottom - m, viewH / 2 + 1)
-	local function free(cx: number, cy: number): boolean
-		if cx - half < 0 or cx + half > viewW or cy - half < o.topBar or cy + half > viewH then
-			return false
+	for _, size in sizes do
+		local half = size / 2
+		local ins = table.clone(o.insets or { left = 0, top = 0, right = 0, bottom = 0 })
+		-- the arrow centre stays a half size plus a gap under the top bar, whatever the HUD insets say
+		ins.top = math.max(ins.top, o.topBar + half + g - m)
+		local shown, x, y, rot = GuideMath.edgeArrow(sx, sy, inFront, viewW, viewH, m, ins)
+		if not shown then
+			return false, 0, 0, 0, size
 		end
-		for _, r in o.avoid do
-			if cx + half + g > r.x and cx - half - g < r.x + r.w and cy + half + g > r.y and cy - half - g < r.y + r.h then
+		local function free(cx: number, cy: number): boolean
+			if cx - half < 0 or cx + half > viewW or cy - half < o.topBar or cy + half > viewH then
 				return false
 			end
-		end
-		return true
-	end
-	local nx, ny = GuideMath.clearAlongEdge(x, y, o.size, o.avoid, viewW, viewH, g)
-	if not free(nx, ny) then
-		-- every spot on the safe box's perimeter, 8 px apart: the free one nearest the ideal spot
-		local best, bd = nil :: { number }?, math.huge
-		local function try(px: number, py: number)
-			if free(px, py) then
-				local d = (px - x) ^ 2 + (py - y) ^ 2
-				if d < bd then
-					bd, best = d, { px, py }
+			for _, r in o.avoid do
+				if cx + half + g > r.x and cx - half - g < r.x + r.w and cy + half + g > r.y and cy - half - g < r.y + r.h then
+					return false
 				end
 			end
+			return true
 		end
-		local steps = 8
-		for px = x0, x1, steps do
-			try(px, y0)
-			try(px, y1)
+		local nx, ny = GuideMath.clearAlongEdge(x, y, size, o.avoid, viewW, viewH, g)
+		local ok = free(nx, ny)
+		if not ok then
+			local best, bd = nil :: { number }?, math.huge
+			local function try(px: number, py: number)
+				if free(px, py) then
+					local d = (px - x) ^ 2 + (py - y) ^ 2
+					if d < bd then
+						bd, best = d, { px, py }
+					end
+				end
+			end
+			local function ring(x0: number, x1: number, y0: number, y1: number)
+				for px = x0, x1, 8 do
+					try(px, y0)
+					try(px, y1)
+				end
+				for py = y0, y1, 8 do
+					try(x0, py)
+					try(x1, py)
+				end
+			end
+			-- the safe box first (nearest the ideal spot), then the screen's own edges
+			ring(math.min(ins.left + m, viewW / 2 - 1), math.max(viewW - ins.right - m, viewW / 2 + 1),
+				math.min(ins.top + m, viewH / 2 - 1), math.max(viewH - ins.bottom - m, viewH / 2 + 1))
+			if not best then
+				ring(half + 2, viewW - half - 2, o.topBar + half + g, viewH - half - 2)
+			end
+			if not best then
+				-- a phone's edges can be all controls (667x375: rail, stick, jump zone, Sprint): the nearest free pocket
+				-- anywhere off the HUD, still never on a control or in the centre box (a few thousand checks, only here; GuidePath re-places at most every 0.1 s)
+				-- candidates: a 12 px grid plus the spots just clear of each rect's sides (a pocket between two controls
+				-- can be only a few px wide, narrower than the grid)
+				local xs, ys = {}, {}
+				for px = half + 2, viewW - half - 2, 12 do
+					table.insert(xs, px)
+				end
+				for py = o.topBar + half + g, viewH - half - 2, 12 do
+					table.insert(ys, py)
+				end
+				for _, r in o.avoid do
+					table.insert(xs, r.x - half - g - 0.5)
+					table.insert(xs, r.x + r.w + half + g + 0.5)
+					table.insert(ys, r.y - half - g - 0.5)
+					table.insert(ys, r.y + r.h + half + g + 0.5)
+				end
+				for _, py in ys do
+					for _, px in xs do
+						try(px, py)
+					end
+				end
+			end
+			if best then
+				nx, ny, ok = best[1], best[2], true
+			end
 		end
-		for py = y0, y1, steps do
-			try(x0, py)
-			try(x1, py)
-		end
-		if best then
-			nx, ny = best[1], best[2]
-		else
-			return false, 0, 0, 0 -- nowhere free: no arrow rather than one on a control
+		if ok then
+			if inFront and (nx ~= x or ny ~= y) then
+				rot = math.deg(math.atan2(sx - nx, -(sy - ny)))
+			end
+			return true, nx, ny, rot, size
 		end
 	end
-	if inFront and (nx ~= x or ny ~= y) then
-		rot = math.deg(math.atan2(sx - nx, -(sy - ny)))
-	end
-	return true, nx, ny, rot
+	return false, 0, 0, 0, o.size -- nowhere free even at the small size: no arrow rather than one on a control
 end
 
 -- The nearest few of a list of candidate positions (for the "Creatures" guide): indices sorted by distance.

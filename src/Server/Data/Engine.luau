@@ -786,6 +786,14 @@ function Engine.create(deps: Deps)
 			end
 		end
 
+		-- Pass 10 (Config.FirstSession.firstTameFinish): the reserved first creature of a brand-new player lands in
+		-- that variant, so the first reveal sparkles. Only the account's first tame, never anything later.
+		local fsCfg = (Config :: any).FirstSession
+		if input.firstEver == true and d.stats.tames == 0 and fsCfg and type(fsCfg.firstTameFinish) == "string"
+			and Config.FinishById[fsCfg.firstTameFinish] then
+			finish = fsCfg.firstTameFinish
+		end
+
 		local owned = {
 			uid = input.uid or ctx.nextUid(),
 			creatureId = creatureId,

@@ -60,7 +60,7 @@ t.test("2 and 3: the R6 grip lays the nozzle forward; the blaster stays visible 
 	t.ok(string.find(rig, "local R6_TURN = CFrame.Angles(-math.pi / 2, 0, 0)", 1, true) ~= nil)
 	local fp = read("src/Client/Blaster/FirstPersonBlaster.luau")
 	t.ok(string.find(fp, "LocalTransparencyModifier", 1, true) ~= nil and not string.find(fp, "RenderStepped", 1, true)
-		and not string.find(fp, "Heartbeat", 1, true), "event-driven: no per-frame handler")
+		and not string.find(fp, "Heartbeat", 1, true), "first person is noticed by an event; the bind is transient (qa9e)")
 	t.ok(string.find(read("src/Client/Blaster/BlasterController.luau"), "FirstPersonBlaster.start()", 1, true) ~= nil)
 end)
 
@@ -68,11 +68,11 @@ end)
 t.test("4: Buy is two taps, and a tap right after the card draws is ignored", function()
 	t.eq(BSM.buyStep(10.2, 10, 0), "ignore", "the click that opened the tab")
 	t.eq(BSM.buyStep(11, 10, 0), "arm", "first tap: Buy for X?")
-	t.eq(BSM.buyStep(12, 10, 11 + BSM.BUY_ARM), "buy", "second tap inside the window")
-	t.eq(BSM.buyStep(15, 10, 11 + BSM.BUY_ARM), "arm", "after 3 s it asks again")
+	t.eq(BSM.buyStep(12, 10, 11), "buy", "second tap inside the window")
+	t.eq(BSM.buyStep(15, 10, 11), "arm", "after 3 s it asks again")
 	t.eq(BSM.BUY_ARM, 3)
 	local shelf = read("src/Client/UI/BlasterShelf.luau")
-	t.ok(string.find(shelf, "BlasterShopModel.buyStep(", 1, true) ~= nil and string.find(shelf, "C.confirmBuy", 1, true) ~= nil)
+	t.ok(string.find(shelf, "BlasterShopModel.buyStep(", 1, true) ~= nil and string.find(shelf, "BlasterShopModel.confirmText(", 1, true) ~= nil)
 end)
 
 t.test("6: a dev reset sends every client path, the blasters too, and the equipped blaster", function()
@@ -122,8 +122,13 @@ t.test("7: the edge arrow, swept round 48 angles, never sits on a control or beh
 		add("jump zone", hud.keepOuts[2])
 		add("fire button", hud.fire)
 		add("centre box", hud.centre)
+		add("GateChip", (hud :: any).gateChip)
 		local p = MoveTiles.place(info, hud)
 		add("Sprint", p.sprint)
+		add("auto-run", (p :: any).autoRun)
+		-- Roblox's top bar band (v145 sweep: nothing may sit on it)
+		table.insert(avoid, { x = 0, y = 0, w = w, h = TOP })
+		table.insert(named, { name = "top bar", r = { x = 0, y = 0, w = w, h = TOP } })
 		-- Roblox's own buttons, screen pt
 		local jump = ML.robloxJump(w, h)
 		local fire = ML.reticleFire(jump)
@@ -132,13 +137,14 @@ t.test("7: the edge arrow, swept round 48 angles, never sits on a control or beh
 		table.insert(named, { name = "fire (real)", r = fire })
 		table.insert(avoid, fire)
 		local ins = G.insetsFrom({ screenRect(hud.rail, s), screenRect(hud.coins, s), screenRect(hud.xp, s) }, w, h)
-		local size = 56
 		local shownN = 0
 		for k = 0, 47 do
 			local a = k / 48 * math.pi * 2
 			local tx, ty = w / 2 + math.sin(a) * w * 2, h / 2 - math.cos(a) * h * 2
-			local shown, x, y = G.placeEdge(tx, ty, true, w, h, { insets = ins, avoid = avoid, size = size, topBar = TOP })
+			-- v145: 56 pt, allowed to shrink to 44 (the runtime's EDGE_SIZE and EDGE_MIN)
+			local shown, x, y, _, size = G.placeEdge(tx, ty, true, w, h, { insets = ins, avoid = avoid, size = 56, minSize = 44, topBar = TOP })
 			if shown then
+				t.ok(size >= 44, "the arrow never shrinks under 44 pt")
 				shownN += 1
 				local box = { x = x - size / 2, y = y - size / 2, w = size, h = size }
 				t.ok(box.y >= TOP and box.x >= 0 and box.x + box.w <= w and box.y + box.h <= h,
@@ -183,7 +189,8 @@ t.test("9: the pet-slot line fits the phone gate chip whole", function()
 		local hud = L.hud(info, 6, { quest = true, utility = 4, players = true })
 		local chip = hud.gateChip
 		local is = math.min(math.ceil(21 / info.scale), chip.h - 4)
-		local room = chip.w - (10 + is + 6 + 10) -- StageStrip: the icon and the label's sides
+		-- StageStrip: the icon and the label's sides; a chip narrowed clear of the touch tiles drops the icon (qa9e)
+		local room = if hud.gateIcon == false then chip.w - 12 else chip.w - (10 + is + 6 + 10)
 		for _, n in { 2, 7, 19 } do
 			local text = string.gsub(string.gsub(Copy.stage.slotIn, "{n|stage|stages}", if n == 1 then "stage" else "stages"), "{n}", tostring(n))
 			local need = #text * 10 * Theme.glyphWidth.bodyBold -- at the chip's smallest size (fitLine min 10)

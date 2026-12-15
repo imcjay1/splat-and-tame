@@ -50,6 +50,8 @@ local Config = {
 	Perf = require(script.Perf),
 	-- pass 9 blasters: the six paint blaster tiers (Logic/BlasterTiers, src/Server/Creatures/BlasterTierService)
 	Blasters = require(script.Blasters),
+	-- pass 10 first session: arrival, sparkle first tame, starter nest, tomorrow preview (docs/first_session10.md)
+	FirstSession = require(script.FirstSession),
 }
 
 -- Lookups by id (built once)

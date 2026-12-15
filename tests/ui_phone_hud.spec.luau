@@ -23,7 +23,7 @@ local FRAMES = {
 	{ "iPhone 14 under the top bar 844x332", 844, 332 },
 	{ "iPhone 14 Plus HUD frame 838x372", 838, 372 },
 }
-local OPTS = { quest = true, utility = 4, players = true }
+local OPTS = { quest = true, utility = 5, players = true }
 local TOUCH_PT = 44
 
 -- Area of the union of rects (coordinate compression; the rects are few).
@@ -96,7 +96,7 @@ end
 local function check(name: string, w: number, h: number, centreChecks: boolean, underTopBar: boolean?)
 	local info = L.compute(w, h, true, nil)
 	t.ok(info.compact == true, name .. ": compact")
-	local hud = L.hud(info, 6, OPTS)
+	local hud = L.hud(info, 5, OPTS)
 	t.ok(hud.compact, name .. ": compact layout")
 	local z = L.phoneZones(info)
 	local W, H = info.viewW, info.viewH
@@ -230,9 +230,14 @@ end)
 t.test("compact gate detail and fan drop under the stage pill, right-aligned", function()
 	for _, v in BRIEF do
 		local info = L.compute(v[2], v[3], true, nil)
-		local hud = L.hud(info, 6, OPTS)
+		local hud = L.hud(info, 5, OPTS)
 		local right = info.viewW - L.hudMargins(info).right
-		t.near(hud.gateChip.x + hud.gateChip.w, right, 1e-6)
+		-- QA pass 9, v145: a gate chip narrowed clear of the touch tiles' column ends left of it
+		if hud.gateIcon ~= false then
+			t.near(hud.gateChip.x + hud.gateChip.w, right, 1e-6)
+		else
+			t.ok(hud.gateChip.x + hud.gateChip.w < right, v[1] .. ": the narrowed chip ends left of the tiles")
+		end
 		t.near(hud.utility.x + hud.utility.w, right, 1e-6)
 		t.ok(hud.gateChip.y >= hud.stage.y + hud.stage.h, v[1] .. ": detail under the pill")
 		t.ok(hud.utility.y >= hud.stage.y + hud.stage.h, v[1] .. ": fan under the pill")
@@ -263,19 +268,19 @@ end)
 for _, v in BRIEF do
 	t.test("movement tiles on the compact phone HUD at " .. v[1], function()
 		local info = L.compute(v[2], v[3], true, nil)
-		MoveTiles.check(t, v[1], info, L.hud(info, 6, OPTS))
+		MoveTiles.check(t, v[1], info, L.hud(info, 5, OPTS))
 	end)
 end
 for _, v in FRAMES do
 	t.test("movement tiles in the real frame " .. v[1], function()
 		local info = L.compute(v[2], v[3], true, nil)
-		MoveTiles.check(t, v[1], info, L.hud(info, 6, OPTS))
+		MoveTiles.check(t, v[1], info, L.hud(info, 5, OPTS))
 	end)
 end
 t.test("movement tiles on a big phone (pass 7 layout) 1000x500 and 1000x442", function()
 	for _, v in { { 1000, 500 }, { 1000, 442 } } do
 		local info = L.compute(v[1], v[2], true, nil)
-		MoveTiles.check(t, v[1] .. "x" .. v[2], info, L.hud(info, 6, OPTS))
+		MoveTiles.check(t, v[1] .. "x" .. v[2], info, L.hud(info, 5, OPTS))
 	end
 end)
 t.test("movement tiles clear Roblox's jump button and the fire button on phone screens", function()
@@ -289,7 +294,7 @@ t.test("QA ui8: the coach tip never enters the centre box on tablet and PC eithe
 	local Theme7 = require("../src/Client/UI/Theme7")
 	for _, v in { { 1180, 820, true }, { 1024, 768, true }, { 1280, 720, false }, { 1199, 597, false }, { 1920, 1080, false } } do
 		local info = L.compute(v[1], v[2], v[3], nil)
-		local hud = L.hud(info, 6, OPTS)
+		local hud = L.hud(info, 5, OPTS)
 		local view = { w = info.viewW, h = info.viewH, form = info.form, touch = v[3], topClear = L.TOP_CLEAR, xpTop = hud.xp.y }
 		for _, want in { 200, 420, 560 } do
 			local r = PaintLayout.tip(view, want, 52, Theme7.keepOut, info.scale, { hud.centre, hud.xp })

@@ -113,7 +113,7 @@ Copy.quests = {
 	allDoneSubMinutes = "New quests in {m}m",
 	rotates = "New quests every day at 00:00 UTC. A claimed quest is replaced right away.",
 	loading = "Loading your quests",
-	empty = "No quests right now. Keep playing and new ones appear.",
+	empty = "New quests are on the way. Keep playing and they appear.",
 	expand = "Show quests",
 	collapse = "Hide quests",
 	defs = {
@@ -325,7 +325,7 @@ Copy.panels = {
 	eggsTitle = "Pod Shop",
 	eggsRestock = "Restock in {time}",
 	eggsStock = "{stock} left",
-	eggsEmpty = "No pods right now",
+	eggsEmpty = "Fresh pods are on the way. Check back in a moment.",
 	eggsBest = "Best for you",
 	eggsEarlierLow = "Earlier island: lower value",
 	eggsLocked = "Opens with {island}",
@@ -523,7 +523,7 @@ Copy.stage = {
 	kindName = { Egg = "Free egg", PetSlot = "Pet slot", Alpha = "An Alpha", LuckBoost = "Luck boost", Badge = "New badge", PetXp = "Pet XP" },
 	gives = "Gives: ",
 	givesTail = "Gives {what}", -- the strip chip and goal card tail: "Next gate: 250  -  Gives 106 coins"
-	slotIn = "Pet slot in {n} {n|stage|stages}", -- short: it shows on the phone gate chip (QA pass 9, v144: "Next pet slot in 7...")
+	slotIn = "Pet slot: {n} {n|stage|stages}", -- short: it fits the narrowed phone gate chip (QA pass 9, v144 and v145)
 	-- gate sign
 	signOpen = "Tap to open",
 	signReady = "Ready to open",
@@ -582,7 +582,7 @@ Copy.pets = {
 	level = "Lv {level}",
 	levelMax = "Lv MAX",
 	gridTitle = "Your creatures",
-	empty = "Tame a creature to get your first pet.",
+	empty = "Tame your first creature on Puffmeadow to get a pet.",
 	passTitle = "+2 Pet Slots",
 	passBody = "Two more pets following you, for good.",
 	passOwned = "Owned",
@@ -847,6 +847,14 @@ Copy.toasts.StageStampBackfill = { text = "{count} stage stamps added to your st
 Copy.toasts.StageStampBackfillPoints = { text = "{count} stage stamps added to your book. +{points} skill points", tone = "good", seconds = 4.5 }
 Copy.toasts.PityNear = { text = "Legendary in {n} tames", tone = "info", seconds = 3 }
 Copy.toasts.PityDue = { text = "A Legendary is waiting nearby. Find it!", tone = "good", seconds = 4 }
+-- pass 10 first session (FirstSession, docs/first_session10.md): the starter nest and the tomorrow preview
+Copy.toasts.StarterNestStarter = { text = "A free egg is warming in your nest. Ready in {time}", tone = "good", seconds = 4.5 }
+Copy.toasts.StarterNestOvernight = { text = "Overnight egg nested: Rare or better, ready in {time}", tone = "good", seconds = 4.5 }
+Copy.toasts.TomorrowGift = { text = "Come back tomorrow for your day {day} gift: {gift}", tone = "info", seconds = 4.5 }
+Copy.toasts.TomorrowNest = { text = "Your overnight egg hatches in {time}. See you tomorrow!", tone = "info", seconds = 4.5 }
+Copy.firstSession = {
+	giftWords = { coins = "a bag of coins", luck = "{minutes} min luck boost", egg = "a free {name}", podFallback = "pod" },
+}
 Copy.stamps = {
 	-- the stamp row folded into the Index header
 	headerLine = "{stage}: {have} of {total}",
@@ -891,6 +899,7 @@ Copy.blasters = {
 	opensAt = "Reach {stage}",
 	equip = "Equip",
 	confirmBuy = "Buy for {price}?", -- the second tap buys (BlasterShopModel.buyStep)
+	confirmShort = "Confirm?", -- the same on a narrow button, without the coin (BlasterShopModel.confirmText)
 	equipped = "Equipped",
 	locked = "Locked",
 	newTag = "NEW",

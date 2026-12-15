@@ -807,7 +807,7 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 		StageStrip.applyLayout(info, span, st.h, {
 			card = { x = st.x - x0, y = 0, w = st.w, h = st.h },
 			chip = { x = gc.x - x0, y = gc.y - y0, w = gc.w, h = gc.h },
-			compact = true,
+			compact = true, noIcon = rects.gateIcon == false,
 		})
 	else
 		-- the plate and the gate chip at Layout's rects, the spacing token apart (owner, 15 Dec)
@@ -1006,7 +1006,7 @@ function Hud.buttonCount(): number
 			n += 1
 		end
 	end
-	return math.max(6, n)
+	return math.max(5, n)
 end
 
 -- Everything else Layout.hud needs from the HUD: the quest tracker, the utility tile count, the Players tile.
@@ -1021,7 +1021,7 @@ function Hud.layoutOpts(): { quest: boolean, utility: number, players: boolean }
 			end
 		end
 	end
-	return { quest = true, utility = math.max(4, util), players = players }
+	return { quest = true, utility = math.max(5, util), players = players }
 end
 
 -- Re-flow after a slot is added or removed. UI.client also re-runs its whole layout on size changes; this keeps the
