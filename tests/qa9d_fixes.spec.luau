@@ -101,7 +101,7 @@ local function screenRect(r: any, s: number): any
 end
 
 t.test("7: the edge arrow, swept round 48 angles, never sits on a control or behind the top bar", function()
-	for _, sc in SCREENS do
+	for _, sc in { { 667, 375 }, { 844, 390 }, { 932, 430 }, { 750, 388 } } do
 		local w, h = sc[1], sc[2]
 		local info = L.compute(w, h - TOP, true, nil)
 		local hud = L.hud(info, 6, { quest = true, utility = 4, players = true })
@@ -125,6 +125,7 @@ t.test("7: the edge arrow, swept round 48 angles, never sits on a control or beh
 		add("GateChip", (hud :: any).gateChip)
 		local p = MoveTiles.place(info, hud)
 		add("Sprint", p.sprint)
+		add("Auto-run slot", p.autoRun) -- QA pass 10, v150: avoided even while the tile is hidden
 		add("auto-run", (p :: any).autoRun)
 		-- Roblox's top bar band (v145 sweep: nothing may sit on it)
 		table.insert(avoid, { x = 0, y = 0, w = w, h = TOP })

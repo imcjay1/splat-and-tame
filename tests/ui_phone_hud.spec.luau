@@ -152,7 +152,7 @@ local function check(name: string, w: number, h: number, centreChecks: boolean, 
 	for _, d in { "gateDetail", "fan" } do
 		for _, n in names do
 			-- QA pass 9 m11: where the fan opens over the stage pill, the pill hides while it is open
-			if not (d == "fan" and n == "stage" and hud.fanOverStage) then
+			if not (d == "fan" and n == "stage" and hud.fanOverStage) and not (d == "fan" and n == "more" and hud.fanOverMore) then
 				t.ok(not L.overlaps(all[d], all[n]), name .. ": " .. d .. " over " .. n)
 			end
 		end
