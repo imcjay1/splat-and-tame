@@ -18,7 +18,7 @@ local function apart(a: any, b: any): boolean
 end
 
 t.test("1: the viewmodel stays lower right, at most 18 % wide, clear of the centre box, at any pitch", function()
-	local views = { { 1199, 655 }, { 1920, 1080 }, { 844, 390 } }
+	local views = { { 1199, 655 }, { 1920, 1080 }, { 844, 390 }, { 1482, 655 }, { 2560, 1080 }, { 667, 375 } }
 	for _, v in views do
 		for _, pitch in { -45, 0, 45 } do
 			-- the viewmodel is fixed to the camera: its place is worked out in camera space, so pitch never enters
@@ -27,7 +27,10 @@ t.test("1: the viewmodel stays lower right, at most 18 % wide, clear of the cent
 				local p = VM.place(v[1], v[2], 70, extent)
 				local where = string.format("%dx%d pitch %d extent %.1f", v[1], v[2], pitch, extent)
 				t.ok(p.rect.w <= 0.18 * v[1] + 1e-6, where .. ": at most 18 % of the width")
-				t.ok(apart(p.rect, VM.centreBox(v[1], v[2])), where .. ": clear of the centre box")
+				-- QA pass 10, v150: 12 px clear of the centre box, not just outside it
+				local c = VM.centreBox(v[1], v[2])
+				local grown = { x = c.x - VM.MARGIN, y = c.y - VM.MARGIN, w = c.w + 2 * VM.MARGIN, h = c.h + 2 * VM.MARGIN }
+				t.ok(apart(p.rect, grown), where .. ": 12 px clear of the centre box")
 				t.ok(inside(p.rect, { x = 0, y = 0, w = v[1], h = v[2] }), where .. ": on screen")
 				t.ok(p.rect.x > v[1] / 2 and p.rect.y > v[2] / 2, where .. ": lower right")
 				-- the camera-space point projects back to the rect's centre
@@ -85,6 +88,64 @@ t.test("4: the gate chip, Sprint and Auto-run never overlap on a phone", functio
 	t.ok(string.find(fs.readFile("src/Client/Movement/MovementLayout.luau"), '"paint", "gateChip" }', 1, true) ~= nil,
 		"the tiles avoid the gate chip on compact phones too")
 	local _ = ML
+end)
+
+-- the fan holds Map, Daily, Goals, Rebirth, Settings, Achievements and Players today (HudModel): 7, checked from 5
+t.test("v150 4: the more fan, every tile clear of fire, jump, stick and the centre box, with up to 7 tiles", function()
+	local frames = { { 667, 317 }, { 750, 330 }, { 844, 332 }, { 838, 372 }, { 667, 375 }, { 844, 390 }, { 932, 430 } }
+	for _, v in frames do
+		for _, util in { 4, 5, 6 } do
+			local info = L.compute(v[1], v[2], true, nil)
+			local hud = L.hud(info, 5, { quest = true, utility = util, players = true })
+			local z = L.phoneZones(info)
+			local where = string.format("%dx%d, %d tiles", v[1], v[2], util + 1)
+			local tiles = L.fanTiles(hud)
+			t.eq(#tiles, util + 1, where)
+			for i, tr in tiles do
+				t.ok(L.fanClear(info, tr), where .. ": tile " .. i .. " reaches the fire button or the jump zone")
+				t.ok(apart(tr, z.stick), where .. ": tile " .. i .. " in the thumbstick zone")
+				t.ok(apart(tr, z.centre), where .. ": tile " .. i .. " in the centre box")
+				if not hud.fanOverMore then
+					t.ok(apart(tr, hud.more), where .. ": tile " .. i .. " under the more button")
+				end
+				t.ok(apart(tr, hud.coins), where .. ": tile " .. i .. " over the coin plate")
+			end
+			-- the Players tile is the fan's last cell
+			local last = tiles[#tiles]
+			t.near(hud.players.x, last.x, 1e-6, where)
+			t.near(hud.players.y, last.y, 1e-6, where)
+		end
+	end
+end)
+
+t.test("v150 2: every unlock toast says unlocked once", function()
+	local LockModel = require("../src/Client/UI/LockModel")
+	local OM = require("../src/Client/Onboarding/OnboardingModel")
+	local OC = require("../src/Client/Onboarding/OnboardingCopy") :: any
+	local Unlocks = require("../src/Shared/Config/Unlocks") :: any
+	local function count(text: string): number
+		local _, n = string.gsub(string.lower(text), "unlocked", "")
+		return n
+	end
+	local n = 0
+	for _, f in Unlocks do
+		local c = OM.beatCopy(OC, f.id)
+		for _, name in { if c then c.title else f.id, f.id } do
+			n += 1
+			local line = LockModel.unlockedLine(Copy.locks.unlocked, name)
+			t.eq(count(line), 1, f.id .. ": " .. line)
+		end
+	end
+	t.ok(n >= 10, "read the unlock keys")
+	t.eq(LockModel.unlockedLine(Copy.locks.unlocked, "Pods unlocked"), "Pods unlocked")
+	t.eq(LockModel.unlockedLine(Copy.locks.unlocked, "Map"), "Map unlocked")
+end)
+
+t.test("v150 5: Present forgets the drawn item when it ends", function()
+	local src = fs.readFile("src/Client/UI/Present.luau")
+	local fin = string.match(src, "local function finish.-\nend") or ""
+	t.ok(string.find(fin, "drawnId = nil", 1, true) ~= nil, "finish clears drawn")
+	t.ok(string.find(src, "drawn = if state.current and state.current.id == drawnId then drawnId else nil", 1, true) ~= nil)
 end)
 
 return t.finish()

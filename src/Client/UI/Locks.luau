@@ -402,7 +402,7 @@ local function evaluate(featureId: string)
 				end
 				Audio.play(LockModel.config.sound, 0.8)
 				if name then
-					Toasts.showText("Unlocked:" .. featureId, Copy.render(Copy.locks.unlocked, { feature = name }), "good", 3)
+					Toasts.showText("Unlocked:" .. featureId, LockModel.unlockedLine(Copy.locks.unlocked, name), "good", 3)
 				end
 			end)
 		end)

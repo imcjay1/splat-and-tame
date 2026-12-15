@@ -83,6 +83,11 @@ local function notify()
 end
 
 local function finish(id: string)
+	-- the item has ended: it is no longer drawn (QA pass 10, v150: the debug read kept "onboard_PenIntro" as drawn
+	-- after the queue had moved on)
+	if drawnId == id then
+		drawnId = nil
+	end
 	if PresentQueue.finish(state, id, os.clock()) then
 		notify()
 	end
@@ -260,7 +265,7 @@ function Present.devState(): { [string]: any }
 		table.insert(queued, q.id)
 	end
 	return {
-		current = if state.current then state.current.id else nil, drawn = drawnId, holds = holds, queued = queued,
+		current = if state.current then state.current.id else nil, drawn = if state.current and state.current.id == drawnId then drawnId else nil, holds = holds, queued = queued,
 		hudHidden = wasBusy, busyFor = if busySince > 0 then os.clock() - busySince else 0,
 	}
 end

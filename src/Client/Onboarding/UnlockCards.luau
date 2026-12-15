@@ -156,8 +156,10 @@ function UnlockCards.show(featureId: string, onClose: (() -> ())?): boolean
 		downgrade = function()
 			local okT, Toasts = pcall(require, UI:WaitForChild("Toasts"))
 			local okC, UICopy = pcall(require, UI:WaitForChild("Copy"))
-			if okT and okC then
-				(Toasts :: any).showText("Unlocked:" .. featureId, (UICopy :: any).render((UICopy :: any).locks.unlocked, { feature = c.title }), "good", 3)
+			local okL, LockModel = pcall(require, UI:WaitForChild("LockModel"))
+			if okT and okC and okL then
+				-- the card's title may already say "unlocked" (QA pass 10, v150: "Pods unlocked unlocked")
+				(Toasts :: any).showText("Unlocked:" .. featureId, (LockModel :: any).unlockedLine((UICopy :: any).locks.unlocked, c.title), "good", 3)
 			end
 		end,
 	})

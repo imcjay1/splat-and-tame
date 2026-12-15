@@ -187,7 +187,9 @@ export type Hud = {
 	compact: boolean,
 	more: Rect, -- the "more" button the utility tiles fan out of
 	gateIcon: boolean?, -- compact: false where the gate chip is narrowed clear of the touch tiles (no icon)
-	fanOverStage: boolean?, -- compact: the fan opens over the stage pill (which hides meanwhile), see Layout.fanClear
+	fanOverStage: boolean?,
+	fanOverMore: boolean?, -- compact: the fan also covers the "more" button, which hides while the fan is open
+	utilCount: number?, -- compact: tiles in the fan (Layout.fanCell lays them out, the short last row at the right) -- compact: the fan opens over the stage pill (which hides meanwhile), see Layout.fanClear
 	fire: Rect?, -- compact: the Blaster's fire button (Layout.fireButton), a keep-out for the edge arrow and the coach
 	goalTab: Rect, -- the objective collapsed to its icon tab
 	xpScale: number, -- UIScale on the mounted XP widget (the compact bar is drawn at half its own size)
@@ -480,15 +482,53 @@ function Layout.hudCompact(info: Info, buttonCount: number, opts: { quest: boole
 	-- QA pass 9 m11: on a short frame (iPhone 14) the grid's lower row reached the fire button. There the fan opens
 	-- over the stage pill instead (the pill hides while the fan is open; the "more" button moves left of the fan).
 	local fanOverStage = false
+	local fanOverMore = false
 	local fire = Layout.fireButton(info)
-	if utilTotal > 0 and not Layout.fanClear(info, utility) then
+	-- QA pass 10, v150 (844x390): with more tiles in the fan its third row reached the fire button. Every tile must
+	-- clear the touch zones and the fire button (fanClear) and the centre box; the fan tries, in order: the grid under
+	-- the pill, the grid over the pill, then two rows over the pill growing to the left (the short row at the right)
+	local function tilesOk(u: Rect, cols: number): boolean
+		local probe = { utility = u, utilCount = utilTotal, utilCols = cols, utilSize = T, utilGap = g, utilGapV = gv }
+		for _, tr in Layout.fanTiles(probe) do
+			if not Layout.fanClear(info, tr) then
+				return false
+			end
+			local cz = zones.centre
+			local d = tr
+			if not (d.x + d.w <= cz.x or d.x >= cz.x + cz.w or d.y + d.h <= cz.y or d.y >= cz.y + cz.h) then
+				return false
+			end
+		end
+		return true
+	end
+	if utilTotal > 0 and not tilesOk(utility, fanCols) then
 		utility.y = stage.y
 		fanOverStage = true
-		more = { x = math.min(stage.x, utility.x) - Layout.groupHGap(info) - T, y = m.top, w = T, h = T }
+		if not tilesOk(utility, fanCols) then
+			for cols = fanCols + 1, utilTotal do
+				local rows = math.ceil(utilTotal / cols)
+				local w = cols * T + (cols - 1) * g
+				local u = { x = W - m.right - w, y = stage.y, w = w, h = rows * T + (rows - 1) * gv }
+				-- the top row keeps clear of the coin plate; it may cover the "more" button, which steps aside while the
+				-- fan is open (any tap closes the fan)
+				local coinRight = coins.x + coins.w + BLEED.side + Layout.groupHGap(info) + BLEED.side
+				if rows <= 2 and u.x >= coinRight and tilesOk(u, cols) then
+					utility, fanCols, fanRows, fanW = u, cols, rows, w
+					break
+				end
+			end
+		end
+		local moreAt = math.min(stage.x, utility.x) - Layout.groupHGap(info) - T
+		local coinRight = coins.x + coins.w + BLEED.side + Layout.groupHGap(info) + BLEED.side
+		if moreAt >= coinRight then
+			more = { x = moreAt, y = m.top, w = T, h = T }
+		else
+			fanOverMore = true -- "more" keeps its place beside the stage pill and hides while the fan is open
+		end
 	end
 	local playersTile = { x = utility.x, y = utility.y, w = 0, h = 0 }
 	if players then
-		local c, r = Layout.gridCell(utilTotal, fanCols)
+		local c, r = Layout.fanCell(utilTotal, utilTotal, fanCols)
 		playersTile = { x = utility.x + c * (T + g), y = utility.y + r * (T + gv), w = T, h = T }
 	end
 
@@ -526,11 +566,11 @@ function Layout.hudCompact(info: Info, buttonCount: number, opts: { quest: boole
 		coins = coins, pill = coins, income = income, goal = goal, objective = goal, quest = quest, flock = zero, pen = zero,
 		strip = stage, stage = stage, gateChip = gateChip, gateIcon = gateIcon,
 		side = side, rail = side, sideCols = railCols, sideRows = railRows, sideSize = T, sideGap = g, sideGapV = gv,
-		utility = utility, utilCols = fanCols, utilRows = fanRows, utilSize = T, utilGap = g, utilGapV = gv, utilDir = "grid",
+		utility = utility, utilCols = fanCols, utilRows = fanRows, utilSize = T, utilGap = g, utilGapV = gv, utilDir = "grid", utilCount = utilTotal,
 		players = playersTile, xp = xp, tip = tip, board = board,
 		paint = paint, toasts = toasts, toastRows = 1, fireZone = fireZone,
 		keepOuts = { zones.stick, zones.jump }, centre = zones.centre,
-		compact = true, more = more, goalTab = goalTab, xpScale = K.xpDrawn / s, fanOverStage = fanOverStage, fire = fire,
+		compact = true, more = more, goalTab = goalTab, xpScale = K.xpDrawn / s, fanOverStage = fanOverStage, fanOverMore = fanOverMore, fire = fire,
 	}
 end
 
@@ -746,6 +786,31 @@ end
 function Layout.gridCell(i: number, cols: number): (number, number)
 	local c = math.max(1, cols)
 	return (i - 1) % c, (i - 1) // c
+end
+
+-- The fan's cell for tile i of n in `cols` columns: like gridCell, but a last row that is not full sits at the right
+-- (the fan is right-aligned under the stage pill, so a short last row stays clear of what is to its left: the
+-- centre box, QA pass 10, v150).
+function Layout.fanCell(i: number, n: number, cols: number): (number, number)
+	local c = math.max(1, cols)
+	local col, row = (i - 1) % c, (i - 1) // c
+	local rows = math.max(1, math.ceil(n / c))
+	if row == rows - 1 then
+		local inLast = n - (rows - 1) * c
+		col += c - inLast
+	end
+	return col, row
+end
+
+-- The fan's tile rects (design px) for a fan rect laid out with fanCell.
+function Layout.fanTiles(hud: any): { Rect }
+	local out: { Rect } = {}
+	local n = hud.utilCount or 0
+	for i = 1, n do
+		local c, r = Layout.fanCell(i, n, hud.utilCols)
+		table.insert(out, { x = hud.utility.x + c * (hud.utilSize + hud.utilGap), y = hud.utility.y + r * (hud.utilSize + hud.utilGapV), w = hud.utilSize, h = hud.utilSize })
+	end
+	return out
 end
 
 -- Safe area for celebrations (tier card, unlock ribbon): the design-px y below which they may draw. Clears the coins

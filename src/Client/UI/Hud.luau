@@ -198,6 +198,7 @@ local goalCollapsed = false
 local goalExpandUntil = 0
 local goalFoldAt = 0
 local fanOpen = false
+local moreUnderFan = false -- the "more" button stepped aside for a fan that grows over it (QA pass 10)
 local stripUnderFan = false -- the stage pill stepped aside for a fan that opens over it (QA pass 9 m11)
 local fanCloseAt = 0
 local fanToggledAt = 0
@@ -304,6 +305,14 @@ local function setFan(open: boolean)
 	fanToggledAt = os.clock()
 	-- QA pass 9 m11: on a short phone frame the fan opens over the stage pill (Layout.fanClear); the pill steps aside
 	local sb = els.stripBlock
+	-- QA pass 10, v150: a fan with many tiles grows left over the "more" button too; it steps aside the same way
+	local mb = els.moreBlock
+	local overMore = (hudRects :: any) ~= nil and (hudRects :: any).fanOverMore == true
+	if mb and ((open and overMore) or (not open and moreUnderFan)) then
+		moreUnderFan = open
+		Motion.cancelAll(mb.group)
+		mb.group.Visible = not open -- hidden, so a tap there lands on the fan tile above it
+	end
 	local overStage = (hudRects :: any) ~= nil and (hudRects :: any).fanOverStage == true
 	if sb and ((open and overStage) or (not open and stripUnderFan)) then
 		local sg = sb.group
@@ -917,7 +926,7 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 			local step, stepV = rects.utilSize + rects.utilGap, rects.utilSize + rects.utilGapV
 			local dx, dy = if rects.utilDir == "column" then 0 else (utilI - 1) * step, if rects.utilDir == "column" then (utilI - 1) * stepV else 0
 			if rects.utilDir == "grid" then
-				local col, row = Layout.gridCell(utilI, rects.utilCols)
+				local col, row = if rects.utilCount then Layout.fanCell(utilI, rects.utilCount, rects.utilCols) else Layout.gridCell(utilI, rects.utilCols)
 				dx, dy = col * step, row * stepV
 			end
 			centre(holder, dx, dy, rects.utilSize, rects.utilSize)
