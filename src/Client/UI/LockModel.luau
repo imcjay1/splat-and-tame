@@ -22,6 +22,19 @@ export type Model = { entries: { [string]: Entry }, lastToast: { [string]: numbe
 -- when it greyed the face, what Ui.lockTile saved, an explicit variant from the caller, the face's current colour
 -- and the colour it was built with. The first one that is a real colour wins: never "" and never a locked look,
 -- because "restoring" grey is exactly the bug (the HUD rail stayed grey after unlocking).
+-- The "<feature> unlocked" toast. A name that already ends in "unlocked" (a card title such as "Pods unlocked")
+-- loses that word first, so the line never says it twice (QA pass 10, v150: "Pods unlocked unlocked").
+-- template: the locks copy table's unlocked line ("{feature} unlocked").
+function LockModel.unlockedLine(template: string, name: string): string
+	local base = string.gsub(name, "[%s%p]*[Uu][Nn][Ll][Oo][Cc][Kk][Ee][Dd][%s%p]*$", "")
+	if base == "" then
+		base = name
+	end
+	return (string.gsub(template, "{feature}", function()
+		return base
+	end))
+end
+
 function LockModel.isLockedLook(variant: any): boolean
 	return variant == "grey" or variant == "disabled" or variant == "locked" or variant == "neutral"
 end

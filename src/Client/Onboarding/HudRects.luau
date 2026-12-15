@@ -5,6 +5,7 @@
 -- CoreUISafeInsets space (the HUD's own AbsolutePosition space). Refreshed at most twice a second.
 
 local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
 
 local UI = script.Parent.Parent:WaitForChild("UI")
 
@@ -71,10 +72,13 @@ local function collect(): { Rect }
 		end
 	end
 	-- the touch Sprint and Auto-run tiles (Movement/TouchButtons: the HUD's own inset space and scale)
+	-- QA pass 10, v150: their SLOTS, shown or not. Auto-run appears only after a few seconds of walking, and the edge
+	-- arrow had settled on its empty slot. TouchButtons places both tiles before it decides which show; on a device
+	-- without touch they are never placed, so they are skipped there.
 	local move = pg:FindFirstChild("SplatMovement")
-	if move then
+	if move and UserInputService.TouchEnabled then
 		for _, d in move:GetDescendants() do
-			if d:IsA("Frame") and (d.Name == "SprintTile" or d.Name == "AutoRunTile") and shown(d) then
+			if d:IsA("Frame") and (d.Name == "SprintTile" or d.Name == "AutoRunTile") and d.AbsoluteSize.X > 12 then
 				table.insert(out, rectOf(d))
 			end
 		end
