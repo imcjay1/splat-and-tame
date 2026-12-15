@@ -494,7 +494,10 @@ def all_entries(include_examples: bool = False) -> dict[str, dict]:
             continue
         for f in sorted(os.listdir(d)):
             if f.endswith(".json"):
-                e = json.load(open(os.path.join(d, f)))
+                try:
+                    e = json.load(open(os.path.join(d, f)))
+                except (FileNotFoundError, json.JSONDecodeError):
+                    continue  # taken out or half written by another run as we listed (sealmerge cell meshes)
                 e.setdefault("kitId", e.get("name"))
                 if e["kitId"] in out and e.get("example"):
                     continue  # a production piece wins over the reference example with the same KitId

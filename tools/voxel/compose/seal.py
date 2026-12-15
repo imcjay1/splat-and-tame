@@ -194,7 +194,7 @@ def plan(island: str, rows: list[dict], scene_pcs, index: dict, log=print, raws=
     out = list(singles)
     for (pal, fam, axis, line, o, top, bot), v in runs.items():
         cls = int(bot) if fam == "ground" else 0
-        gh, solid, short = (cls % 100) // 10, bool(cls % 10), cls >= 100
+        gh, solid, short = (cls % 100) // 10, bool(cls % 10), cls // 100   # short: 8 (1) or 16 (2) studs of rock under
         iv = sorted(v["iv"])
         merged = []
         for a, b in iv:
@@ -211,8 +211,8 @@ def plan(island: str, rows: list[dict], scene_pcs, index: dict, log=print, raws=
                     q = np.zeros(3)
                     q[axis], q[2 - axis] = a + off + w / 2, line
                     q = q + o * ROCK_DEPTH / 2
-                    q[1] = top - gh - 8
-                    out.append((v["pc"], {"kit": f"T_Seal_Rock_W{w}H8L", "p": q, "yaw": yaw}))
+                    q[1] = top - gh - 8 * short
+                    out.append((v["pc"], {"kit": f"T_Seal_Rock_W{w}H{8 * short}L", "p": q, "yaw": yaw}))
             for off, w in _cut(b - a, widths):
                 c = a + off + w / 2
                 pt = np.zeros(3)
@@ -360,7 +360,9 @@ class Prober:
             # a bank that reaches a floor someone walks on is solid (its steps take feet); over air it is art only.
             # 100: the bank stops short of the surface under it (5 kept because something stands 5 to 8 down): the
             # gap under its foot looked under the tile and out of the island, so a rock course closes it (plan)
-            short = deep < GROUND_HS[-1] and drop > deep + 0.05
+            # (and an 8-high bank over a drop of up to 24 more: Candy_10/11, the canyon slit under the bank)
+            gap = drop - deep
+            short = 0 if gap <= 0.05 or (deep == GROUND_HS[-1] and gap > 24) else (1 if gap <= 8.05 else 2)
             deep = deep * 10 + int(drop <= deep + 0.05 and self.walkable(fq)) + 100 * short
             if out and out[-1][2] == deep:
                 out[-1] = (out[-1][0], a0 + step * (i + 1), deep)
@@ -395,11 +397,20 @@ class Prober:
         return out
 
     def end_open(self, q, side) -> bool:
-        """A terrace end: its top back corner (the bank's highest step, where a gap shows) against nothing."""
+        """A terrace end not carried on by the next bank: its top back corner (the bank's highest step) is not in
+        another terrace, corner or stair. Rim lips, cliffs and tiles do not count: their boxes are wider than their
+        meshes, and a terrace end run into a rim lip left a slit of sky beside it (Candy_03, pass 7); a cap buried
+        in a tile is harmless (drop_buried takes out one whose top lies in the tile's top)."""
         R, P, lo, hi = self.local[q]
         ax, sg = SIDES[side]
-        pt = np.array([(hi[ax] if sg > 0 else lo[ax]) + sg * 0.5, hi[1] - 0.5, hi[2] - 0.5])
-        return not self.covered(R @ pt + P, q)
+        pt = R @ np.array([(hi[ax] if sg > 0 else lo[ax]) + sg * 0.5, hi[1] - 0.5, hi[2] - 0.5]) + P
+        for o in self.grid.get((int(np.floor(pt[0] / self.G)), int(np.floor(pt[2] / self.G))), ()):
+            if o == q or not self.table[o][1].startswith(("T_Terrace", "O_Stairs", "T_Ramp")):
+                continue
+            a, b = self.boxes[o]
+            if (a - 1e-3 <= pt).all() and (pt <= b + 1e-3).all():
+                return False
+        return True
 
 
 def open_rows(island: str, render_rows: list[dict], index: dict, log=print, boxes=True) -> list[dict]:
@@ -496,6 +507,9 @@ def seal(island: str, dry=False, fast=True, rows=None, rounds=ROUNDS, keep=False
     if "T_Seal_Bank_W16H5" not in index or "T_Seal_Rock_W16H16T" not in index:
         log("seal: the seal kit is not built; run build.py T_Seal_Bank T_Seal_Terrace T_Seal_Rock")
         return 0
+    if island != "Hub" and not dry:
+        from compose import sealmerge
+        sealmerge.unmerge(island, log=log)   # single seals back (the composer merges them again at the end)
     raws: dict = {}
     pcs0 = _scene(island, raws)
     removed = 0 if keep else strip(raws)
@@ -659,44 +673,53 @@ def bank_collision(island: str, log=print) -> int:
 
 def settle(island: str, index: dict | None = None, log=print) -> int:
     """After zfight.fix_island: a seal it could not separate from a neighbour (every offset it may take lands on
-    another face; Meadow_16, Candy_01 in pass 7) gives way: a plug steps 1 stud out along the shared plane's axis, any
-    other seal is taken out (what it sealed shows in the next holecheck). Then zfight runs again. Returns how many
-    seals moved or went."""
+    another face; Meadow_16, Candy_01 in pass 7) steps 1 stud off the shared plane, a plug before a seal, and zfight
+    runs again (up to 6 rounds). A plug still in a conflict then goes; a seal never does (taking seals out reopened
+    the Candy canyon, pass 7): validate_layout zfight reports it. Returns how many seals moved or went."""
     index = index or kit.all_entries(include_examples=True)
     n = 0
-    for _ in range(3):
+    for _ in range(6):
         raws: dict = {}
         sc = _scene(island, raws)
         bad = {}
         for c in zfight.conflicts(sc, index):
-            for x, y in ((c["a"], c["b"]), (c["b"], c["a"])):
-                if x.raw is not None and x.kid.startswith("T_Seal_") and id(x.raw) not in bad:
-                    bad[id(x.raw)] = (x, c["axis"], c["plane"] - x.p["XYZ".index(c["axis"])])
-                    break
+            pair = sorted(((c["a"], c["b"]), (c["b"], c["a"])),
+                          key=lambda xy: not (xy[0].raw is not None and xy[0].raw.get("plug")))
+            for x, y in pair:
+                if x.raw is None or not x.kid.startswith("T_Seal_") or id(x.raw) in bad:
+                    continue
+                if not x.raw.get("plug") and y.raw is not None and y.raw.get("plug"):
+                    continue
+                bad[id(x.raw)] = (x, c["axis"], c["plane"] - x.p["XYZ".index(c["axis"])])
+                break
         if not bad:
             break
-        gone = set()
         for x, axis, rel in bad.values():
             raw = x.raw
-            if raw.get("plug"):
-                i = "XYZ".index(axis)
-                nd = raw.pop("nudge", None) or [0.0, 0.0, 0.0]
-                raw["p"] = [round(float(v) - float(d), 3) for v, d in zip(raw["p"], nd)]
-                raw["p"][i] = float(raw["p"][i] - (np.sign(rel) or 1.0))
-            else:
-                gone.add(id(raw))
+            i = "XYZ".index(axis)
+            nd = raw.pop("nudge", None) or [0.0, 0.0, 0.0]
+            raw["p"] = [round(float(v) - float(d), 3) for v, d in zip(raw["p"], nd)]
+            raw["p"][i] = float(raw["p"][i] - (np.sign(rel) or 1.0))
             n += 1
+        zfight.write_raws(raws)
+        zfight.fix_island(island, index, log=lambda *_: None)
+    raws = {}
+    sc = _scene(island, raws)
+    gone = {id(x.raw) for c in zfight.conflicts(sc, index) for x in (c["a"], c["b"])
+            if x.raw is not None and x.raw.get("plug")}
+    if gone:
         for data in raws.values():
             if isinstance(data.get("pieces"), list):
                 data["pieces"] = [q for q in data["pieces"] if id(q) not in gone]
         zfight.write_raws(raws)
         zfight.fix_island(island, index, log=lambda *_: None)
+        n += len(gone)
     if n:
         log(f"seal {island}: {n} seals moved or taken out where zfight could not separate them")
     return n
 
 
-PLUG_ROUNDS = 2
+PLUG_ROUNDS = 4
 PLUG_W = (8, 16, 64)
 PLUG_H = (8, 16)
 
@@ -712,8 +735,9 @@ stands above the ground or the rim; a longer crack is left to be fixed at its so
     alone: the underside's lobes and roots part on purpose. Returns the number of plugs added."""
     if holes is None:
         import holecheck
-        a = holecheck.parser().parse_args([island, "--fast"])
-        hs, *_ = holecheck.run_island(island, a, log=lambda *x: None)
+        a = holecheck.parser().parse_args([island, "--fast", "--player"])
+        hs, _items, sc, _sides, table = holecheck.run_island(island, a, log=lambda *x: None)
+        holecheck.player_check(island, hs, sc, table, a, log=lambda *x: None)
         holes = [h | {"bestView": [h["best"][1][0], list(map(float, h["best"][1][1])),
                                    list(map(float, h["best"][1][2]))]} for h in hs]
     raws: dict = {}
@@ -728,10 +752,14 @@ stands above the ground or the rim; a longer crack is left to be fixed at its so
             sz = np.asarray(e.get("meshSizeStuds") or [0, 0, 0], float)
             hh = np.abs(scene._rot(pc.yaw)) @ (sz / 2)
             walk.append((pc.p - hh, pc.p[1] + sz[1], pc.p + hh))
+    mid = (np.mean([(a[0] + b[0]) / 2 for a, _t, b in walk]), np.mean([(a[2] + b[2]) / 2 for a, _t, b in walk])) \
+        if walk else (0.0, 0.0)
     n = 0
     for h in holes:
         c = np.asarray(h["centre"], float)
-        eye = np.asarray(h["bestView"][1], float)
+        # across the line a player sees it along when one does (a plug turned to a far detector view missed the
+        # player's line of sight, pass 7), else across the detector's best view
+        eye = np.asarray(h.get("playerEye") or h["bestView"][1], float)
         d = c - eye
         d /= np.linalg.norm(d)
         if abs(d[1]) > 0.77:
@@ -746,16 +774,39 @@ stands above the ground or the rim; a longer crack is left to be fixed at its so
         if w is None or ht is None:
             continue      # a long crack is a seam to fix at its source, not a slab to stand in front of it
         back = 2.0 if "backface" not in h["kinds"] else -1.5
+        if "slit-sky" in h["kinds"] and "backface" not in h["kinds"]:
+            back = 0.5    # sky behind: in the crack itself, not floating out past the rim
         p = c + d * back
         p[1] = hi[1] - ht     # never above the crack's top: a plug must not stand proud of the ground or the rim
         yaw = _yaw_facing(o)
-        q = _snap(p, yaw)
         half = np.abs(scene._rot(yaw)) @ np.array([w / 2, 0, 1.0])
-        floors = [top for a, top, b in walk if q[0] - half[0] < b[0] - 0.5 and q[0] + half[0] > a[0] + 0.5 and
-                  q[2] - half[2] < b[2] - 0.5 and q[2] + half[2] > a[2] + 0.5 and q[1] < top < q[1] + ht - 0.3]
+
+        # a crack at the rim may take a plug over the outer 3 studs of a floor tile, where the rim lips stand anyway
+        # and nobody walks; a see-through spot keeps the old half-stud margin
+        edge = 3.0 if "backface" not in h["kinds"] else 0.5
+
+        def floors_at(q):
+            return [top for a, top, b in walk if q[0] - half[0] < b[0] - edge and q[0] + half[0] > a[0] + edge and
+                    q[2] - half[2] < b[2] - edge and q[2] + half[2] > a[2] + edge and q[1] < top < q[1] + ht - 0.3]
+        q = _snap(p, yaw)
+        if floors_at(q):
+            # on a floor someone walks on: first try it off the floor, outward from the island's middle (a rim crack
+            # seen along the rim put the plug across the rim tiles, where it was sunk under the crack: pass 7)
+            out = np.array([q[0] - mid[0], 0.0, q[2] - mid[1]])
+            out = out / (np.linalg.norm(out) or 1.0)
+            for k in range(1, 7):
+                q2 = _snap(p + out * k, yaw)
+                if not floors_at(q2):
+                    q = q2
+                    break
+        floors = floors_at(q)
         if floors:        # never proud of a floor someone walks on (the Puff Bridge deck, a plaza): sink it flush
             q[1] = float(np.floor((min(floors) - ht) * 2) / 2)
-        target.append({"kit": f"T_Seal_Rock_W{w}H{ht}L", "p": q, "yaw": yaw, "solid": False,
+        kid = f"T_Seal_Rock_W{w}H{ht}L"
+        if any(x.get("plug") and x["kit"] == kid and np.abs(np.asarray(x["p"], float) - q).max() <= 2.0
+               for x in target):
+            continue      # a plug stands there already: another round's copy only z-fights it
+        target.append({"kit": kid, "p": q, "yaw": yaw, "solid": False,
                        "class": "border", "role": "seal", "note": SEAL_NOTE, "plug": True})
         n += 1
     zfight.write_raws(raws)
@@ -865,13 +916,19 @@ def main():
     ap.add_argument("--plug", default=None, help="only plug: the holes of a holecheck --json file (all islands in it)")
     a = ap.parse_args()
     pre = json.load(open(a.sides)) if a.sides else {}
-    if a.plug:
-        hs = json.load(open(a.plug))
-        for isl in a.islands:
-            plug(isl, hs.get(isl) or [])
-        return
+    from compose import sealmerge
     for isl in a.islands:
-        seal(isl, dry=a.dry, fast=not a.full, rows=pre.get(isl), rounds=a.rounds, keep=a.keep)
+        if a.plug:
+            sealmerge.unmerge(isl)
+            plug(isl, json.load(open(a.plug)).get(isl) or [])
+        else:
+            seal(isl, dry=a.dry, fast=not a.full, rows=pre.get(isl), rounds=a.rounds, keep=a.keep)
+        if not a.dry and isl != "Hub":   # as the composer ends: z-fighting settled, then one mesh per cell
+            zfight.fix_island(isl)
+            settle(isl)
+            sealmerge.merge(isl)
+    if not a.dry:
+        kit.manifest()
 
 
 if __name__ == "__main__":

@@ -1089,17 +1089,17 @@
   {
    "kit": "T_Rock_HangIcicles_A",
    "p": [
-    503.9,
+    503.95,
     60.1,
-    641.9
+    641.95
    ],
    "yaw": 180,
    "solid": false,
    "role": "bluff",
    "nudge": [
-    -0.1,
+    -0.05,
     0.1,
-    -0.1
+    -0.05
    ]
   },
   {
@@ -2634,18 +2634,13 @@
    "p": [
     324.0,
     93.0,
-    388.05
+    388.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
    "note": "Frozen falls (upper)",
-   "role": "massif",
-   "nudge": [
-    0.0,
-    0.0,
-    0.05
-   ]
+   "role": "massif"
   },
   {
    "kit": "X_IceFall_B",
@@ -3426,19 +3421,14 @@
   {
    "kit": "T_Rock_Cliff_32_H48_A",
    "p": [
-    258.05,
-    68.05,
-    239.95
+    258.0,
+    68.0,
+    240.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
-   "role": "massif",
-   "nudge": [
-    0.05,
-    0.05,
-    -0.05
-   ]
+   "role": "massif"
   },
   {
    "kit": "T_Rock_Cliff_32_H8_A",
@@ -3541,6 +3531,937 @@
    "class": "L",
    "role": "massif"
   },
+  {
+   "kit": "T_Seal_Cell_Crystal_0_m1_crystal_b_0",
+   "p": [
+    64.0,
+    0.0,
+    -64.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_B"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_0_0_crystal_b_0",
+   "p": [
+    64.0,
+    0.0,
+    64.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_B"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_0_0_crystal_bb_0",
+   "p": [
+    64.0,
+    0.0,
+    64.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Bb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_0_1_crystal_b_0",
+   "p": [
+    64.0,
+    0.0,
+    192.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_B"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_0_1_crystal_bb_0",
+   "p": [
+    64.0,
+    0.0,
+    192.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Bb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_0_2_crystal_b_0",
+   "p": [
+    64.0,
+    0.0,
+    320.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_B"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_0_2_crystal_bb_0",
+   "p": [
+    64.0,
+    0.0,
+    320.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Bb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_0_3_crystal_a_0",
+   "p": [
+    64.0,
+    0.0,
+    448.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_A"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_0_3_crystal_ab_0",
+   "p": [
+    64.0,
+    0.0,
+    448.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Ab"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_0_3_crystal_b_0",
+   "p": [
+    64.0,
+    0.0,
+    448.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_B"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_0_4_crystal_a_0",
+   "p": [
+    64.0,
+    0.0,
+    576.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_A"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_0_4_crystal_ab_0",
+   "p": [
+    64.0,
+    0.0,
+    576.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Ab"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_1_m1_crystal_bb_0",
+   "p": [
+    192.0,
+    0.0,
+    -64.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Bb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_1_0_crystal_b_0",
+   "p": [
+    192.0,
+    0.0,
+    64.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_1_0_crystal_bb_0",
+   "p": [
+    192.0,
+    0.0,
+    64.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Bb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_1_0_crystal_c_0",
+   "p": [
+    192.0,
+    0.0,
+    64.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_C"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_1_1_crystal_b_0",
+   "p": [
+    192.0,
+    0.0,
+    192.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_1_1_crystal_bb_0",
+   "p": [
+    192.0,
+    0.0,
+    192.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Bb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_1_1_crystal_eb_0",
+   "p": [
+    192.0,
+    0.0,
+    192.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Eb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_1_2_crystal_b_0",
+   "p": [
+    192.0,
+    0.0,
+    320.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_B"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_1_2_crystal_eb_0",
+   "p": [
+    192.0,
+    0.0,
+    320.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Eb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_1_3_crystal_ab_0",
+   "p": [
+    192.0,
+    0.0,
+    448.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Ab"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_1_3_crystal_b_0",
+   "p": [
+    192.0,
+    0.0,
+    448.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_1_4_crystal_a_0",
+   "p": [
+    192.0,
+    0.0,
+    576.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_A"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_1_4_crystal_ab_0",
+   "p": [
+    192.0,
+    0.0,
+    576.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Ab"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_2_0_crystal_b_0",
+   "p": [
+    320.0,
+    0.0,
+    64.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_2_0_crystal_c_0",
+   "p": [
+    320.0,
+    0.0,
+    64.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_C"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_2_0_crystal_cb_0",
+   "p": [
+    320.0,
+    0.0,
+    64.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Cb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_2_0_crystal_eb_0",
+   "p": [
+    320.0,
+    0.0,
+    64.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Eb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_2_1_crystal_e_0",
+   "p": [
+    320.0,
+    0.0,
+    192.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_E"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_2_1_crystal_eb_0",
+   "p": [
+    320.0,
+    0.0,
+    192.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Eb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_2_2_crystal_eb_0",
+   "p": [
+    320.0,
+    0.0,
+    320.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Eb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_2_3_crystal_a_0",
+   "p": [
+    320.0,
+    0.0,
+    448.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_A"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_2_3_crystal_eb_0",
+   "p": [
+    320.0,
+    0.0,
+    448.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Eb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_2_4_crystal_a_0",
+   "p": [
+    320.0,
+    0.0,
+    576.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_A"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_2_4_crystal_ab_0",
+   "p": [
+    320.0,
+    0.0,
+    576.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Ab"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_2_4_crystal_b_0",
+   "p": [
+    320.0,
+    0.0,
+    576.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_3_0_crystal_c_0",
+   "p": [
+    448.0,
+    0.0,
+    64.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_C"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_3_0_crystal_cb_0",
+   "p": [
+    448.0,
+    0.0,
+    64.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Cb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_3_1_crystal_cb_0",
+   "p": [
+    448.0,
+    0.0,
+    192.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Cb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_3_1_crystal_e_0",
+   "p": [
+    448.0,
+    0.0,
+    192.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_E"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_3_1_crystal_eb_0",
+   "p": [
+    448.0,
+    0.0,
+    192.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Eb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_3_2_crystal_e_0",
+   "p": [
+    448.0,
+    0.0,
+    320.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_E"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_3_2_crystal_eb_0",
+   "p": [
+    448.0,
+    0.0,
+    320.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Eb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_3_3_crystal_db_0",
+   "p": [
+    448.0,
+    0.0,
+    448.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Db"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_3_3_crystal_e_0",
+   "p": [
+    448.0,
+    0.0,
+    448.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_E"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_3_3_crystal_eb_0",
+   "p": [
+    448.0,
+    0.0,
+    448.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Eb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_3_4_crystal_a_0",
+   "p": [
+    448.0,
+    0.0,
+    576.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_A"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_3_4_crystal_db_0",
+   "p": [
+    448.0,
+    0.0,
+    576.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Db"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_3_4_crystal_e_0",
+   "p": [
+    448.0,
+    0.0,
+    576.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_E"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_4_0_crystal_b_0",
+   "p": [
+    576.0,
+    0.0,
+    64.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_4_0_crystal_c_0",
+   "p": [
+    576.0,
+    0.0,
+    64.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_C"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_4_0_crystal_cb_0",
+   "p": [
+    576.0,
+    0.0,
+    64.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Cb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_4_1_crystal_cb_0",
+   "p": [
+    576.0,
+    0.0,
+    192.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Cb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_4_1_crystal_d_0",
+   "p": [
+    576.0,
+    0.0,
+    192.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_D"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_4_1_crystal_e_0",
+   "p": [
+    576.0,
+    0.0,
+    192.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_E"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_4_2_crystal_b_0",
+   "p": [
+    576.0,
+    0.0,
+    320.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_4_2_crystal_d_0",
+   "p": [
+    576.0,
+    0.0,
+    320.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_D"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_4_2_crystal_db_0",
+   "p": [
+    576.0,
+    0.0,
+    320.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Db"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_4_2_crystal_eb_0",
+   "p": [
+    576.0,
+    0.0,
+    320.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Eb"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_4_3_crystal_b_0",
+   "p": [
+    576.0,
+    0.0,
+    448.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_4_3_crystal_db_0",
+   "p": [
+    576.0,
+    0.0,
+    448.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Db"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_4_3_crystal_e_0",
+   "p": [
+    576.0,
+    0.0,
+    448.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_E"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_4_4_crystal_d_0",
+   "p": [
+    576.0,
+    0.0,
+    576.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_D"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_4_4_crystal_db_0",
+   "p": [
+    576.0,
+    0.0,
+    576.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Db"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_4_5_crystal_b_0",
+   "p": [
+    576.0,
+    0.0,
+    704.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)"
+  },
+  {
+   "kit": "T_Seal_Cell_Crystal_5_1_crystal_cb_0",
+   "p": [
+    704.0,
+    0.0,
+    192.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal cell (holes7)",
+   "palette": "Crystal_Cb"
+  }
+ ],
+ "sealPieces": [
   {
    "kit": "T_Seal_Terrace_H8",
    "p": [
@@ -4250,6 +5171,77 @@
   {
    "kit": "T_Seal_Terrace_H8",
    "p": [
+    336.0,
+    0.0,
+    510.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_A",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    351.0,
+    -0.05,
+    556.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_A",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    369.0,
+    -0.1,
+    556.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_A",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    385.0,
+    0.0,
+    560.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_A"
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
     126.9,
     4.95,
     560.0
@@ -4262,6 +5254,822 @@
    "palette": "Crystal_Ab",
    "nudge": [
     -0.1,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    144.0,
+    13.0,
+    511.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Ab"
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    159.0,
+    4.9,
+    556.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Ab",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    177.0,
+    4.9,
+    556.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Ab",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    175.0,
+    13.1,
+    542.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Ab",
+   "nudge": [
+    0.0,
+    0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    207.0,
+    4.9,
+    556.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Ab",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    225.0,
+    5.05,
+    556.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Ab",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H4",
+   "p": [
+    240.0,
+    12.9,
+    511.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Ab",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    129.0,
+    20.0,
+    320.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_B"
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    16.1,
+    22.0,
+    -1.1
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_B",
+   "nudge": [
+    0.1,
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    16.0,
+    21.95,
+    49.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_B",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    15.0,
+    21.9,
+    48.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_B",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    49.0,
+    21.95,
+    48.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_B",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    47.95,
+    22.0,
+    -1.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_B",
+   "nudge": [
+    -0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    48.0,
+    21.9,
+    49.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_B",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    144.1,
+    34.9,
+    -0.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Bb",
+   "nudge": [
+    0.1,
+    -0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    176.0,
+    35.0,
+    -1.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Bb",
+   "nudge": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    159.0,
+    35.1,
+    44.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Bb",
+   "nudge": [
+    0.0,
+    0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    208.1,
+    34.9,
+    -0.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Bb",
+   "nudge": [
+    0.1,
+    -0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    225.0,
+    34.95,
+    44.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Bb",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    292.0,
+    39.95,
+    97.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_C",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    348.0,
+    39.95,
+    97.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_C",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    596.0,
+    49.95,
+    79.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_C",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    596.0,
+    49.95,
+    97.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_C",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    511.0,
+    55.0,
+    144.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Cb"
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    511.0,
+    55.0,
+    240.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Cb"
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    540.0,
+    54.9,
+    193.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Cb",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    540.0,
+    54.9,
+    175.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Cb",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    612.0,
+    54.9,
+    175.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Cb",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    612.0,
+    54.9,
+    193.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Cb",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    640.95,
+    54.9,
+    144.1
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Cb",
+   "nudge": [
+    -0.05,
+    -0.1,
+    0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    640.95,
+    54.95,
+    239.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Cb",
+   "nudge": [
+    -0.05,
+    -0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    556.0,
+    64.9,
+    465.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Db",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    556.0,
+    64.9,
+    447.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Db",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    592.0,
+    61.95,
+    575.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_D",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    588.0,
+    61.9,
+    609.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_D",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    588.0,
+    61.9,
+    591.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_D",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    592.0,
+    61.95,
+    625.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_D",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    591.0,
+    61.9,
+    576.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_D",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    591.0,
+    61.9,
+    624.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_D",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    625.0,
+    61.95,
+    576.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_D",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    625.05,
+    61.95,
+    624.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_D",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    624.0,
+    62.05,
+    575.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_D",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    624.0,
+    61.9,
+    625.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_D",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    460.0,
+    74.95,
+    577.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Db",
+   "nudge": [
+    0.0,
     -0.05,
     0.0
    ]
@@ -4283,6 +6091,120 @@
     -0.05,
     0.05,
     0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    383.0,
+    100.1,
+    336.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Eb",
+   "nudge": [
+    0.0,
+    0.1,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    416.0,
+    99.95,
+    254.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Eb",
+   "nudge": [
+    0.0,
+    -0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    412.0,
+    99.9,
+    305.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Eb",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    412.0,
+    99.9,
+    287.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Eb",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    468.0,
+    109.9,
+    191.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_E",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Terrace_H8",
+   "p": [
+    468.0,
+    109.9,
+    209.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_E",
+   "nudge": [
+    0.0,
+    -0.1,
+    0.0
    ]
   },
   {
@@ -4699,6 +6621,39 @@
    "palette": "Crystal_A"
   },
   {
+   "kit": "T_Seal_Rock_W16H16L",
+   "p": [
+    104.0,
+    -14.0,
+    559.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_A"
+  },
+  {
+   "kit": "T_Seal_Rock_W8H16L",
+   "p": [
+    114.0,
+    -13.95,
+    558.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_A",
+   "nudge": [
+    0.0,
+    0.05,
+    -0.05
+   ]
+  },
+  {
    "kit": "T_Seal_Bank_W16H8",
    "p": [
     104.0,
@@ -4758,6 +6713,63 @@
    "role": "seal",
    "note": "seal (holes7)",
    "palette": "Crystal_A"
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    129.1,
+    5.95,
+    528.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_A",
+   "nudge": [
+    0.1,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    129.05,
+    5.95,
+    544.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_A",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W8H8L",
+   "p": [
+    129.1,
+    5.95,
+    556.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_A",
+   "nudge": [
+    0.1,
+    -0.05,
+    0.05
+   ]
   },
   {
    "kit": "T_Seal_Bank_W32H8",
@@ -4838,6 +6850,20 @@
    "role": "seal",
    "note": "seal (holes7)",
    "palette": "Crystal_A"
+  },
+  {
+   "kit": "T_Seal_Rock_W16H16L",
+   "p": [
+    120.0,
+    -8.5,
+    463.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Ab"
   },
   {
    "kit": "T_Seal_Bank_W8H2",
@@ -5096,6 +7122,20 @@
    ]
   },
   {
+   "kit": "T_Seal_Rock_W8H16L",
+   "p": [
+    62.0,
+    1.5,
+    249.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Bb"
+  },
+  {
    "kit": "T_Seal_Bank_W4H1",
    "p": [
     66.0,
@@ -5176,6 +7216,25 @@
    ]
   },
   {
+   "kit": "T_Seal_Rock_W8H8L",
+   "p": [
+    161.95,
+    27.45,
+    49.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Bb",
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.0
+   ]
+  },
+  {
    "kit": "T_Seal_Bank_W4H8",
    "p": [
     162.0,
@@ -5192,6 +7251,25 @@
     0.0,
     -0.05,
     0.1
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W8H8L",
+   "p": [
+    222.0,
+    27.5,
+    49.05
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Bb",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
    ]
   },
   {
@@ -5332,9 +7410,28 @@
    ]
   },
   {
+   "kit": "T_Seal_Rock_W8H8L",
+   "p": [
+    287.05,
+    32.55,
+    94.05
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_C",
+   "nudge": [
+    0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
    "kit": "T_Seal_Bank_W4H8",
    "p": [
-    285.05,
+    284.95,
     40.5,
     93.95
    ],
@@ -5345,7 +7442,7 @@
    "note": "seal (holes7)",
    "palette": "Crystal_C",
    "nudge": [
-    0.05,
+    -0.05,
     0.0,
     -0.05
    ]
@@ -5422,6 +7519,20 @@
    ]
   },
   {
+   "kit": "T_Seal_Rock_W8H16L",
+   "p": [
+    391.0,
+    21.5,
+    66.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Cb"
+  },
+  {
    "kit": "T_Seal_Bank_W4H1",
    "p": [
     391.0,
@@ -5474,6 +7585,25 @@
     510.95,
     48.5,
     75.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_C",
+   "nudge": [
+    -0.05,
+    0.0,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    590.95,
+    42.5,
+    87.95
    ],
    "yaw": 90,
    "solid": false,
@@ -5695,6 +7825,20 @@
     0.05,
     0.0
    ]
+  },
+  {
+   "kit": "T_Seal_Rock_W8H16L",
+   "p": [
+    574.0,
+    36.5,
+    263.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_D"
   },
   {
    "kit": "T_Seal_Bank_W4H1",
@@ -6024,6 +8168,25 @@
    "palette": "Crystal_D"
   },
   {
+   "kit": "T_Seal_Rock_W8H8L",
+   "p": [
+    465.0,
+    67.5,
+    574.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Db",
+   "nudge": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
    "kit": "T_Seal_Bank_W4H8",
    "p": [
     466.95,
@@ -6046,7 +8209,7 @@
    "kit": "T_Seal_Rock_W8H8L",
    "p": [
     465.05,
-    70.5,
+    70.55,
     568.0
    ],
    "yaw": 270,
@@ -6057,7 +8220,7 @@
    "palette": "Crystal_Db",
    "nudge": [
     0.05,
-    0.0,
+    0.05,
     0.0
    ]
   },
@@ -6066,7 +8229,7 @@
    "p": [
     466.1,
     78.45,
-    568.0
+    568.05
    ],
    "yaw": 270,
    "solid": false,
@@ -6077,7 +8240,7 @@
    "nudge": [
     0.1,
     -0.05,
-    0.0
+    0.05
    ]
   },
   {
@@ -6213,10 +8376,10 @@
    "palette": "Crystal_E"
   },
   {
-   "kit": "T_Seal_Rock_W8H8L",
+   "kit": "T_Seal_Rock_W8H16L",
    "p": [
     465.0,
-    77.5,
+    69.5,
     385.95
    ],
    "yaw": 270,
@@ -6397,23 +8560,9 @@
    "palette": "Crystal_E"
   },
   {
-   "kit": "T_Seal_Bank_W8H8",
-   "p": [
-    500.0,
-    90.0,
-    413.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "border",
-   "role": "seal",
-   "note": "seal (holes7)",
-   "palette": "Crystal_E"
-  },
-  {
    "kit": "T_Seal_Bank_W4H8",
    "p": [
-    506.0,
+    498.0,
     90.0,
     413.0
    ],
@@ -6463,6 +8612,44 @@
    ]
   },
   {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    512.95,
+    85.95,
+    391.95
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_E",
+   "nudge": [
+    -0.05,
+    -0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    512.95,
+    85.95,
+    408.05
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_E",
+   "nudge": [
+    -0.05,
+    -0.05,
+    0.05
+   ]
+  },
+  {
    "kit": "T_Seal_Bank_W32H8",
    "p": [
     515.05,
@@ -6484,8 +8671,8 @@
   {
    "kit": "T_Seal_Rock_W8H8L",
    "p": [
-    510.0,
-    85.05,
+    509.9,
+    85.0,
     414.95
    ],
    "yaw": 0,
@@ -6495,8 +8682,8 @@
    "note": "seal (holes7)",
    "palette": "Crystal_E",
    "nudge": [
+    -0.1,
     0.0,
-    0.05,
     -0.05
    ]
   },
@@ -6513,6 +8700,44 @@
    "role": "seal",
    "note": "seal (holes7)",
    "palette": "Crystal_E"
+  },
+  {
+   "kit": "T_Seal_Rock_W8H8L",
+   "p": [
+    504.05,
+    81.95,
+    415.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_E",
+   "nudge": [
+    0.05,
+    -0.05,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Bank_W8H8",
+   "p": [
+    504.0,
+    90.05,
+    412.9
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_E",
+   "nudge": [
+    0.0,
+    0.05,
+    -0.1
+   ]
   },
   {
    "kit": "T_Seal_Rock_W16H8L",
@@ -7008,30 +9233,40 @@
   {
    "kit": "T_Seal_Bank_W16H8",
    "p": [
-    467.0,
+    467.05,
     102.5,
-    216.0
+    216.05
    ],
    "yaw": 270,
    "solid": false,
    "class": "border",
    "role": "seal",
    "note": "seal (holes7)",
-   "palette": "Crystal_E"
+   "palette": "Crystal_E",
+   "nudge": [
+    0.05,
+    0.0,
+    0.05
+   ]
   },
   {
    "kit": "T_Seal_Bank_W32H8",
    "p": [
-    467.0,
+    467.05,
     102.0,
-    176.0
+    175.95
    ],
    "yaw": 270,
    "solid": false,
    "class": "border",
    "role": "seal",
    "note": "seal (holes7)",
-   "palette": "Crystal_E"
+   "palette": "Crystal_E",
+   "nudge": [
+    0.05,
+    0.0,
+    -0.05
+   ]
   },
   {
    "kit": "T_Seal_Bank_W16H8",
@@ -7251,7 +9486,7 @@
    "p": [
     488.0,
     109.9,
-    149.05
+    148.95
    ],
    "yaw": 180,
    "solid": false,
@@ -7262,7 +9497,7 @@
    "nudge": [
     0.0,
     -0.1,
-    0.05
+    -0.05
    ]
   },
   {
@@ -7325,9 +9560,9 @@
   {
    "kit": "T_Seal_Rock_W16H8T",
    "p": [
-    469.0,
-    109.95,
-    184.0
+    468.95,
+    110.05,
+    183.95
    ],
    "yaw": 270,
    "solid": false,
@@ -7336,17 +9571,17 @@
    "note": "seal (holes7)",
    "palette": "Crystal_E",
    "nudge": [
-    0.0,
     -0.05,
-    0.0
+    0.05,
+    -0.05
    ]
   },
   {
    "kit": "T_Seal_Rock_W16H8T",
    "p": [
     469.0,
-    109.9,
-    216.0
+    110.05,
+    216.05
    ],
    "yaw": 270,
    "solid": false,
@@ -7356,8 +9591,8 @@
    "palette": "Crystal_E",
    "nudge": [
     0.0,
-    -0.1,
-    0.0
+    0.05,
+    0.05
    ]
   },
   {
@@ -7558,7 +9793,7 @@
    "p": [
     126.95,
     3.05,
-    432.05
+    431.95
    ],
    "yaw": 90,
    "solid": false,
@@ -7568,14 +9803,14 @@
    "nudge": [
     -0.05,
     0.05,
-    0.05
+    -0.05
    ]
   },
   {
    "kit": "T_Seal_Rock_W16H32T",
    "p": [
-    127.05,
-    3.1,
+    126.95,
+    3.05,
     471.95
    ],
    "yaw": 90,
@@ -7584,8 +9819,8 @@
    "role": "seal",
    "note": "seal (holes7)",
    "nudge": [
+    -0.05,
     0.05,
-    0.1,
     -0.05
    ]
   },
@@ -7773,7 +10008,7 @@
    "kit": "T_Seal_Rock_W16H32T",
    "p": [
     199.95,
-    33.9,
+    33.95,
     384.95
    ],
    "yaw": 180,
@@ -7783,7 +10018,7 @@
    "note": "seal (holes7)",
    "nudge": [
     -0.05,
-    -0.1,
+    -0.05,
     -0.05
    ]
   },
@@ -8113,22 +10348,27 @@
   {
    "kit": "T_Seal_Bank_W8H1",
    "p": [
-    132.0,
+    132.1,
     12.5,
-    543.0
+    542.95
    ],
    "yaw": 0,
    "solid": false,
    "class": "border",
    "role": "seal",
    "note": "seal (holes7)",
-   "palette": "Crystal_Ab"
+   "palette": "Crystal_Ab",
+   "nudge": [
+    0.1,
+    0.0,
+    -0.05
+   ]
   },
   {
    "kit": "T_Seal_Bank_W4H1",
    "p": [
     138.0,
-    12.5,
+    12.55,
     543.0
    ],
    "yaw": 0,
@@ -8136,7 +10376,12 @@
    "class": "border",
    "role": "seal",
    "note": "seal (holes7)",
-   "palette": "Crystal_Ab"
+   "palette": "Crystal_Ab",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Seal_Bank_W16H1",
@@ -8170,8 +10415,8 @@
    "kit": "T_Seal_Bank_W16H1",
    "p": [
     168.0,
-    16.55,
-    545.05
+    16.5,
+    544.95
    ],
    "yaw": 180,
    "solid": false,
@@ -8181,8 +10426,8 @@
    "palette": "Crystal_Ab",
    "nudge": [
     0.0,
-    0.05,
-    0.05
+    0.0,
+    -0.05
    ]
   },
   {
@@ -9563,7 +11808,7 @@
    "p": [
     63.95,
     19.55,
-    351.05
+    351.0
    ],
    "yaw": 0,
    "solid": false,
@@ -9574,7 +11819,7 @@
    "nudge": [
     -0.05,
     0.05,
-    0.05
+    0.0
    ]
   },
   {
@@ -10543,6 +12788,20 @@
    ]
   },
   {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    129.0,
+    9.0,
+    176.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Bb"
+  },
+  {
    "kit": "T_Seal_Bank_W16H8",
    "p": [
     131.0,
@@ -10578,7 +12837,7 @@
   {
    "kit": "T_Seal_Bank_W16H1",
    "p": [
-    33.05,
+    33.0,
     29.55,
     104.0
    ],
@@ -10589,7 +12848,7 @@
    "note": "seal (holes7)",
    "palette": "Crystal_B",
    "nudge": [
-    0.05,
+    0.0,
     0.05,
     0.0
    ]
@@ -10686,7 +12945,7 @@
   {
    "kit": "T_Seal_Bank_W64H1",
    "p": [
-    64.1,
+    64.05,
     29.6,
     97.05
    ],
@@ -10697,7 +12956,7 @@
    "note": "seal (holes7)",
    "palette": "Crystal_B",
    "nudge": [
-    0.1,
+    0.05,
     0.1,
     0.05
    ]
@@ -11044,7 +13303,7 @@
   {
    "kit": "T_Seal_Bank_W16H1",
    "p": [
-    55.95,
+    56.1,
     29.6,
     49.05
    ],
@@ -11055,7 +13314,7 @@
    "note": "seal (holes7)",
    "palette": "Crystal_B",
    "nudge": [
-    -0.05,
+    0.1,
     0.1,
     0.05
    ]
@@ -11124,16 +13383,21 @@
   {
    "kit": "T_Seal_Bank_W8H1",
    "p": [
-    223.0,
-    34.5,
-    52.0
+    223.05,
+    34.55,
+    52.05
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
    "role": "seal",
    "note": "seal (holes7)",
-   "palette": "Crystal_Bb"
+   "palette": "Crystal_Bb",
+   "nudge": [
+    0.05,
+    0.05,
+    0.05
+   ]
   },
   {
    "kit": "T_Seal_Bank_W4H1",
@@ -14864,7 +17128,7 @@
   {
    "kit": "T_Seal_Bank_W8H1",
    "p": [
-    628.0,
+    628.05,
     69.5,
     577.0
    ],
@@ -14873,13 +17137,18 @@
    "class": "border",
    "role": "seal",
    "note": "seal (holes7)",
-   "palette": "Crystal_D"
+   "palette": "Crystal_D",
+   "nudge": [
+    0.05,
+    0.0,
+    0.0
+   ]
   },
   {
    "kit": "T_Seal_Bank_W4H1",
    "p": [
     634.0,
-    69.5,
+    69.55,
     577.0
    ],
    "yaw": 180,
@@ -14887,7 +17156,12 @@
    "class": "border",
    "role": "seal",
    "note": "seal (holes7)",
-   "palette": "Crystal_D"
+   "palette": "Crystal_D",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Seal_Bank_W16H1",
@@ -14930,7 +17204,7 @@
   {
    "kit": "T_Seal_Bank_W16H1",
    "p": [
-    584.05,
+    583.95,
     69.55,
     625.05
    ],
@@ -14941,7 +17215,7 @@
    "note": "seal (holes7)",
    "palette": "Crystal_D",
    "nudge": [
-    0.05,
+    -0.05,
     0.05,
     0.05
    ]
@@ -14968,7 +17242,7 @@
   {
    "kit": "T_Seal_Bank_W8H1",
    "p": [
-    628.0,
+    628.1,
     69.5,
     623.0
    ],
@@ -14977,21 +17251,31 @@
    "class": "border",
    "role": "seal",
    "note": "seal (holes7)",
-   "palette": "Crystal_D"
+   "palette": "Crystal_D",
+   "nudge": [
+    0.1,
+    0.0,
+    0.0
+   ]
   },
   {
    "kit": "T_Seal_Bank_W4H1",
    "p": [
     634.0,
-    69.5,
-    623.0
+    69.55,
+    623.05
    ],
    "yaw": 0,
    "solid": false,
    "class": "border",
    "role": "seal",
    "note": "seal (holes7)",
-   "palette": "Crystal_D"
+   "palette": "Crystal_D",
+   "nudge": [
+    0.0,
+    0.05,
+    0.05
+   ]
   },
   {
    "kit": "T_Seal_Bank_W8H1",
@@ -15024,7 +17308,7 @@
   {
    "kit": "T_Seal_Bank_W8H1",
    "p": [
-    590.95,
+    591.05,
     69.6,
     628.1
    ],
@@ -15035,7 +17319,7 @@
    "note": "seal (holes7)",
    "palette": "Crystal_D",
    "nudge": [
-    -0.05,
+    0.05,
     0.1,
     0.1
    ]
@@ -15059,20 +17343,25 @@
    "p": [
     623.0,
     69.5,
-    628.0
+    628.1
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
    "role": "seal",
    "note": "seal (holes7)",
-   "palette": "Crystal_D"
+   "palette": "Crystal_D",
+   "nudge": [
+    0.0,
+    0.0,
+    0.1
+   ]
   },
   {
    "kit": "T_Seal_Bank_W4H1",
    "p": [
-    623.0,
-    69.5,
+    623.05,
+    69.55,
     634.0
    ],
    "yaw": 90,
@@ -15080,7 +17369,12 @@
    "class": "border",
    "role": "seal",
    "note": "seal (holes7)",
-   "palette": "Crystal_D"
+   "palette": "Crystal_D",
+   "nudge": [
+    0.05,
+    0.05,
+    0.0
+   ]
   },
   {
    "kit": "T_Seal_Bank_W8H1",
@@ -15228,6 +17522,20 @@
    ]
   },
   {
+   "kit": "T_Seal_Rock_W8H16L",
+   "p": [
+    444.0,
+    51.5,
+    511.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Db"
+  },
+  {
    "kit": "T_Seal_Bank_W8H8",
    "p": [
     444.0,
@@ -15259,6 +17567,20 @@
     0.05,
     0.05
    ]
+  },
+  {
+   "kit": "T_Seal_Rock_W8H16L",
+   "p": [
+    452.0,
+    51.0,
+    511.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_Db"
   },
   {
    "kit": "T_Seal_Bank_W8H8",
@@ -15541,9 +17863,9 @@
   {
    "kit": "T_Seal_Bank_W8H1",
    "p": [
-    468.0,
-    74.5,
-    575.05
+    468.05,
+    74.55,
+    575.1
    ],
    "yaw": 0,
    "solid": false,
@@ -15552,9 +17874,9 @@
    "note": "seal (holes7)",
    "palette": "Crystal_Db",
    "nudge": [
-    0.0,
-    0.0,
-    0.05
+    0.05,
+    0.05,
+    0.1
    ]
   },
   {
@@ -15791,7 +18113,7 @@
    "kit": "T_Seal_Bank_W16H5",
    "p": [
     461.95,
-    88.9,
+    88.95,
     455.95
    ],
    "yaw": 90,
@@ -15802,7 +18124,7 @@
    "palette": "Crystal_E",
    "nudge": [
     -0.05,
-    -0.1,
+    -0.05,
     -0.05
    ]
   },
@@ -16793,6 +19115,25 @@
     0.1,
     0.0,
     0.0
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    462.95,
+    102.45,
+    199.95
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "palette": "Crystal_E",
+   "nudge": [
+    -0.05,
+    -0.05,
+    -0.05
    ]
   },
   {
@@ -19568,44 +21909,6 @@
    ]
   },
   {
-   "kit": "T_Seal_Bank_W16H5",
-   "p": [
-    514.1,
-    93.05,
-    424.05
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border",
-   "role": "seal",
-   "note": "seal (holes7)",
-   "palette": "Crystal_E",
-   "nudge": [
-    0.1,
-    0.05,
-    0.05
-   ]
-  },
-  {
-   "kit": "T_Seal_Rock_W64H16L",
-   "p": [
-    511.05,
-    82.05,
-    399.1
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "border",
-   "role": "seal",
-   "note": "seal (holes7)",
-   "plug": true,
-   "nudge": [
-    0.05,
-    0.05,
-    0.1
-   ]
-  },
-  {
    "kit": "T_Seal_Rock_W64H16L",
    "p": [
     560.0,
@@ -19622,9 +21925,9 @@
   {
    "kit": "T_Seal_Rock_W16H16L",
    "p": [
-    255.95,
-    70.1,
-    123.05
+    258.05,
+    70.0,
+    122.05
    ],
    "yaw": 270,
    "solid": false,
@@ -19633,59 +21936,17 @@
    "note": "seal (holes7)",
    "plug": true,
    "nudge": [
-    -0.05,
-    0.1,
+    0.05,
+    0.0,
     0.05
    ]
   },
   {
    "kit": "T_Seal_Rock_W8H8L",
    "p": [
-    127.0,
-    64.0,
-    126.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border",
-   "role": "seal",
-   "note": "seal (holes7)",
-   "plug": true
-  },
-  {
-   "kit": "T_Seal_Rock_W16H8L",
-   "p": [
-    513.0,
-    82.5,
-    506.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "border",
-   "role": "seal",
-   "note": "seal (holes7)",
-   "plug": true
-  },
-  {
-   "kit": "T_Seal_Rock_W8H8L",
-   "p": [
-    123.0,
-    67.0,
-    208.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "border",
-   "role": "seal",
-   "note": "seal (holes7)",
-   "plug": true
-  },
-  {
-   "kit": "T_Seal_Rock_W16H8L",
-   "p": [
-    515.05,
-    92.5,
-    302.0
+    126.0,
+    60.0,
+    127.05
    ],
    "yaw": 180,
    "solid": false,
@@ -19694,9 +21955,61 @@
    "note": "seal (holes7)",
    "plug": true,
    "nudge": [
-    0.05,
     0.0,
-    0.0
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    515.95,
+    84.05,
+    508.95
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true,
+   "nudge": [
+    -0.05,
+    0.05,
+    -0.05
+   ]
+  },
+  {
+   "kit": "T_Seal_Rock_W8H8L",
+   "p": [
+    122.0,
+    67.0,
+    209.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true
+  },
+  {
+   "kit": "T_Seal_Rock_W16H8L",
+   "p": [
+    515.95,
+    95.95,
+    302.95
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "role": "seal",
+   "note": "seal (holes7)",
+   "plug": true,
+   "nudge": [
+    -0.05,
+    -0.05,
+    -0.05
    ]
   },
   {
@@ -19716,7 +22029,7 @@
   {
    "kit": "T_Seal_Rock_W16H16L",
    "p": [
-    628.05,
+    626.95,
     36.0,
     640.95
    ],
@@ -19727,7 +22040,7 @@
    "note": "seal (holes7)",
    "plug": true,
    "nudge": [
-    0.05,
+    -0.05,
     0.0,
     -0.05
    ]
@@ -19736,7 +22049,7 @@
    "kit": "T_Seal_Rock_W16H16L",
    "p": [
     559.0,
-    48.05,
+    47.0,
     399.0
    ],
    "yaw": 180,
@@ -19744,19 +22057,14 @@
    "class": "border",
    "role": "seal",
    "note": "seal (holes7)",
-   "plug": true,
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "plug": true
   },
   {
-   "kit": "T_Seal_Rock_W16H8L",
+   "kit": "T_Seal_Rock_W64H8L",
    "p": [
-    515.95,
-    92.55,
-    302.05
+    133.1,
+    54.95,
+    128.0
    ],
    "yaw": 180,
    "solid": false,
@@ -19765,9 +22073,9 @@
    "note": "seal (holes7)",
    "plug": true,
    "nudge": [
+    0.1,
     -0.05,
-    0.05,
-    0.05
+    0.0
    ]
   }
  ]

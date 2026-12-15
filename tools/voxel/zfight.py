@@ -239,8 +239,8 @@ def conflicts(scene: list[Placed], index: dict | None = None) -> list[dict]:
                 _pairs(Rs[s0:s1], Ps[s0:s1], Gs[s0:s1], a, sg, found)
     out = []
     for (i, j, a, sg, pl), (area, cu, cv, best) in found.items():
-        if area < MIN_AREA:
-            continue
+        if area <= MIN_AREA + 1e-3:   # "more than": a 0.05 overlap from a nudge, read from float32 meshes (merged
+            continue                    # seals, compose/sealmerge.py), must not flip between runs
         c = [0.0, 0.0, 0.0]
         oth = [x for x in range(3) if x != a]
         c[a], c[oth[0]], c[oth[1]] = pl, cu, cv

@@ -1084,6 +1084,10 @@ def main():
     seal.seal(spec.island, fast=True)
     zfight.fix_island(spec.island)
     seal.settle(spec.island)   # a seal zfight could not separate gives way
+    from compose import sealmerge
+    sealmerge.merge(spec.island)   # one mesh per cell and palette (phone cost)
+    from voxkit import kit as _kit
+    _kit.manifest()
     if "--no-validate" not in sys.argv:
         validate(paths)
 

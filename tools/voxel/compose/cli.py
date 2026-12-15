@@ -130,6 +130,9 @@ def main():
     zfight.fix_island(spec.island)
     if not a.stages:
         seal.settle(spec.island)   # a seal zfight could not separate gives way
+        from compose import sealmerge
+        sealmerge.merge(spec.island)   # one mesh per cell and palette (phone cost)
+        sealmerge.kit.manifest()
     if paths and not a.no_validate:
         validate(paths)
     if a.exterior_views:

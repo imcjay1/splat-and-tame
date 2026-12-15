@@ -31,6 +31,7 @@ batch`). Add new sheet families to the `!previews/...` lines there, or they will
 | `zfight.py [islands] [--list N] [--json f] [--fix]` | z-fighting audit (coplanar, same-facing, overlapping faces of different placed pieces, real meshes) per island and stage, and the hub; `--fix` settles them in the layout files with `nudge` offsets ("Z-fighting" below) |
 | `holecheck.py [islands] [--fast] [--json f] [--shots dir] [--sides f]` | map holes: renders each island and the hub from rings, edge close-ups, below and a player's eye on every cell, and flags see-through pixels (a culled back face with the far side showing) and slits (sky or a third piece in a narrow gap between two pieces); exit 1 on any hole. **Required gate** with `--fast` ("Holes" below) |
 | `compose/seal.py <islands> [--sides f]` | closes the open piece sides holecheck sees through, and every open ground-tile side and terrace end, with stepped banks, terrace ends and rough rock in `_island.json` (the composer runs it) |
+| `compose/sealmerge.py <islands> [--undo]` | bakes an island's seals into one mesh per massif cell and palette (the composer runs it) |
 | `flatwall.py [islands] [--json f]` | flat seal faces over 24 studs2 a player can see; exit 1 on any ("Holes" below) |
 | `preview.py --stage <layout.json ...>` | overhead and entry-gate views of stages; `preview.py <names> --palette <p>` for piece sheets |
 | `upload.py batch / record-batch / rbxm-batch / record / status` | upload bookkeeping (below) |
@@ -459,16 +460,16 @@ after a fix, rewrite it with `--write-baseline tools/voxel/holecheck_residuals.j
 for `voxkit/csrc/idbuf.c`, scipy). Without `--fast` it uses about four times the views. `--shots <dir>` writes one
 image per hole (red: see-through, yellow: slit); `--json` the clusters with the pieces round them.
 
-Residuals (pass 7, 15 Dec 2026; before, on main a98582b9 with this detector: Meadow 66 (51 visible from a player's
-eye), Candy 49, Crystal 55, Storm 76, Hub 0): Meadow 15, Candy 12, Crystal 4, Storm 7, Hub 0, slits of 1 to 35 square
-studs where rim cliffs, lips, corner caps, headlands, canyon walls and the underside bodies meet, and a few see-through
-specks at terrace ends and corners. `--player` (always on with `--baseline`) tests every hole from a player's eye, 5
-studs over the walkable tops within 180 studs and along the Puff Bridge deck. Visible: Meadow 8, Candy 11, Crystal 3,
-Storm 5 (open work: to close at their source, in compose and the exterior kit, not with more plugs). Only the 11 hidden
-ones are in `holecheck_residuals.json`, so the gate reports the visible ones. A residual a player can see fails the gate
-unless it carries an `acceptVisible` reason (none does now: the Meadow south-west bastion silhouette no longer shows).
-holecheck also draws the Puff Bridge deck, which BuildStages builds from the hub's `functional.puffBridge` and no layout
-holds.
+Residuals (pass 7, 16 Dec 2026; before, on main a98582b9 with this detector: Meadow 66 (51 visible from a player's
+eye), Candy 49, Crystal 55, Storm 76, Hub 0): Meadow 9, Candy 2, Crystal 4, Storm 4, Hub 0, slits and specks of 1 to 12
+square studs at rim lip, cliff and corner joints, a terrace corner against a cliff (the same spot on Meadow_02 and
+Storm_02), plaza tile edges and one ice tile seam. `--player` (always on with `--baseline`) tests every hole from a
+player's eye, 5 studs over the walkable tops within 180 studs and along the Puff Bridge deck. Visible: Meadow 5, Candy 2,
+Crystal 3, Storm 2 (open work). Only the hidden ones are in `holecheck_residuals.json`, so the gate reports the visible
+ones; a residual a player can see fails the gate unless it carries an `acceptVisible` reason (none does). Two of
+Meadow's (north rim, 246,38,0 and 124,32,8) are sky under an overhanging lip at the island's edge and show no hole from
+12 studs. holecheck also draws the Puff Bridge deck, which BuildStages builds from the hub's `functional.puffBridge` and
+no layout holds.
 
 What it counts: an id buffer of the structural pieces only (terrain, rims, walls, cliffs, massif, underside; props,
 trees, water, falls and clouds are left out, so a bush never hides a hole), all faces and front faces only. A pixel
@@ -487,7 +488,10 @@ top flush with the upper floor (`note: bank`), so feet stand on the steps instea
 Then `compose/seal.py`, which the composer (`cli.py`, `meadow_ext.py`) runs after writing the layouts and
 before `zfight.fix_island`: every side holecheck sees through, plus every open ground-tile side and terrace end found
 from the piece boxes, gets a seal (and what seals cannot reach, a slit or the odd see-through spot, gets a plug: a
-rough rock course across the view through it, below the crack's top; `seal.plug`): `T_Seal_Bank_W<w>H<h>` (a stepped
+rough rock course across the view through it, below the crack's top, turned across the line a player sees it along,
+in the crack itself when the sky shows behind it and off the walked floor; `seal.plug`). A terrace end not carried on by
+another bank or a stair gets its end cap even against a rim lip, and a bank that stops short of the ground under it
+gets a rough rock course beneath it (`seal.plan`): `T_Seal_Bank_W<w>H<h>` (a stepped
 turf bank, 1, 2, 5 or 8 high to reach the ground outside, steps 2 to 6 deep, 8 only over open air, top flush with it;
 solid where it stands on a walkable floor, tagged walkable so zfight never nudges its height), the terrace's own end
 profile `T_Seal_Terrace_H<rise>`, or rough-cut rock courses in the island's cliff palette `T_Seal_Rock_W<w>H<h><T|L>`
@@ -496,6 +500,13 @@ palette), class `border`, role `seal`, in `_island.json` top-level pieces (strea
 carrying the sealed piece's palette; they stay out of the stage files because many stages sit at the 50 unique-mesh
 budget. validate_layout's entry, gate and reach checks include the solid ones, so a bank never blocks a spawn, gate or
 quest path. Seal again after a `--stages` compose (`python3 tools/voxel/compose/seal.py <Island>`).
+
+Phone cost (`compose/sealmerge.py`): the seals are hundreds of small shared-atlas pieces with no collision (Crystal
+980, +37% MeshParts over main), so the composer bakes them, as placed, into one mesh per 128-stud massif cell and
+palette, `T_Seal_Cell_<Island>_<cx>_<cz>_<palette>_<k>` (at most 19,000 triangles a mesh, the palette's area atlas as
+its texture, streamed with its cell). The single seals stay in `_island.json` under `sealPieces` (not spawned);
+`seal.seal()` puts them back first (`sealmerge.unmerge`), and the composer merges again after `zfight` and
+`seal.settle`. After a hand edit of the single seals: `python3 tools/voxel/compose/sealmerge.py <Island>`.
 
 Flat walls (`flatwall.py [islands] [--json f] [--max-area 24]`, Cameron rejected a flat brown soil wall over the
 stepped blossom terrace): from a player's eye (every second walkable top, and the Puff Bridge) it renders the seals
