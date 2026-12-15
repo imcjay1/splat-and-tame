@@ -417,7 +417,7 @@ t.test("pacing on Config reproduces reachMinutes and the design targets (typical
 	end
 	-- pass 9 (docs/economy9.md): the design review's 15-minute gate cap to Candy_10 and the 1.07 growth after it
 	-- coordinator, 14 Dec: keep the first two hours, restore the whole game to 25 to 30 hours to Storm_20
-	t.ok(reachTypical[80] / 60 >= 24 and reachTypical[80] / 60 <= 30, string.format("Storm_20 at %.1f hours (25 to 30)", reachTypical[80] / 60))
+	t.ok(reachTypical[80] / 60 >= 25 and reachTypical[80] / 60 <= 30, string.format("Storm_20 at %.1f hours (25 to 30)", reachTypical[80] / 60))
 end)
 
 t.test("pacing: every seed finishes, level gates never stop a typical player, the level curve is the design's", function()

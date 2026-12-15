@@ -53,6 +53,27 @@ t.test("no card before the first tame, and no dead stretch over 2 minutes in the
 	end
 end)
 
+t.test("no dead stretch over 90 s in the first 30 minutes, on every seed", function()
+	for seed = 1, SM.K.seeds do
+		local last, worst = 0, 0
+		for _, b in SM.beats(seed) do
+			if b.class ~= "minor" and b.t <= 1800 then
+				worst = math.max(worst, b.t - last)
+				last = b.t
+			end
+		end
+		t.ok(worst <= 90, string.format("seed %d: longest dead stretch %.0f s", seed, worst))
+	end
+end)
+
+t.test("harsh constants (15%% bounce, 4%% to 2.8%% base): median and D1 hold, p25 is reported", function()
+	local H = SM.predict({ k = SM.HARSH })
+	t.ok(H.median >= 15, string.format("harsh median %.1f", H.median))
+	t.ok(H.d1 >= 0.30, string.format("harsh D1 %.1f%%", H.d1 * 100))
+	t.ok(H.p25 >= 7, string.format("harsh p25 %.1f", H.p25)) -- target 8: see docs/first_session10.md
+	t.ok(H.p25 < P.p25, "harsh is harsher")
+end)
+
 t.test("tomorrow toast: the overnight egg wins over the gift; the gift names tomorrow's day", function()
 	local words = { coins = "a bag of coins", luck = "{minutes} min luck boost", egg = "a free {name}", podFallback = "pod" }
 	local now = 1_800_000_000

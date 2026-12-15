@@ -1804,6 +1804,13 @@ end
 -- from. Returns the paint drops shown, the new paint and whether this hit tamed it.
 local function damageCreature(player: Player, live: Live, damage: number, crit: boolean, kind: string, fromPos: Vector3?, ts: CombatMath.TargetStats?): (number, number, boolean)
 	local now = os.clock()
+	if kind == "blaster" then
+		-- pass 10: the first three tames take half the shots (Combat.hp.earlyTames)
+		local pd = DataService.get(player)
+		if pd then
+			damage = CombatMath.earlyDamage(damage, pd.stats.tames, HP.earlyTames)
+		end
+	end
 	if kind ~= "splash" then
 		-- Tame Power (Rare and above) and Alpha Damage from the stat tree
 		local rank = (Config.RarityById[live.speciesRarity] or { rank = 1 }).rank

@@ -62,6 +62,9 @@ Combat.hp = {
 	},
 	speciesMultiplier = {} :: { [string]: number }, -- [creatureId] = extra multiplier (tankier species)
 	firstTameHits = 2, -- the reserved first-ever tame: quick, but teaches "hold to keep painting"
+	-- Pass 10 (docs/first_session10.md): while a player has tamed fewer than `tames` creatures, their blaster paint
+	-- counts x`damageMul` (the 2nd and 3rd tame take half the shots), so the first minute is three quick wins.
+	earlyTames = { tames = 3, damageMul = 2 },
 	-- Paint wears off when nobody hits a creature for a while, so tag-and-walk-away does not work.
 	decayDelay = 4, -- seconds without a hit before the paint starts to fade
 	decayPerSecond = 0.1, -- fraction of the full bar lost per second after that

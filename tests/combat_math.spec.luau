@@ -188,4 +188,12 @@ t.test("per-target stats (4b): hold, slow, dodge factors and splash targets", fu
 	t.eq(pick[2], 2)
 end)
 
+t.test("early tame assist: paint counts double for the first three tames, never after", function()
+	local cfg = { tames = 3, damageMul = 2 }
+	t.eq(CombatMath.earlyDamage(1, 0, cfg), 2)
+	t.eq(CombatMath.earlyDamage(1.5, 2, cfg), 3)
+	t.eq(CombatMath.earlyDamage(1, 3, cfg), 1)
+	t.eq(CombatMath.earlyDamage(1, 50, cfg), 1)
+end)
+
 return t.finish()

@@ -305,4 +305,13 @@ function CombatMath.gate(nextAt: number?, now: number, interval: number): (boole
 	return true, now + interval
 end
 
+-- Pass 10 first-minute assist (Combat.hp.earlyTames): a player's own blaster paint counts x damageMul until they
+-- have tamed `tames` creatures. Never applies to pets or splash, and never afterwards.
+function CombatMath.earlyDamage(damage: number, tamed: number, cfg: { tames: number, damageMul: number }): number
+	if tamed < cfg.tames then
+		return damage * cfg.damageMul
+	end
+	return damage
+end
+
 return CombatMath

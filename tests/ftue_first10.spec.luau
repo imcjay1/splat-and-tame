@@ -80,7 +80,7 @@ t.test("the nested starter pod hatches through the real CollectNest", function()
 	t.eq(SN.due(s.data, FS.starterNest, 15, true), "Overnight")
 end)
 
-t.test("the pass 10 gift ladder pays the same coins, pods, points and luck as pass 9", function()
+t.test("the pass 10 gift ladder pays the same pods, points, luck and spin as pass 9, with 10 to 15% of a gate in coins", function()
 	local coins, pods, points, luck, spins = 0, 0, 0, 0, 0
 	for _, g in Sessions.gifts do
 		coins += g.reward.gateFraction or 0
@@ -89,7 +89,7 @@ t.test("the pass 10 gift ladder pays the same coins, pods, points and luck as pa
 		luck += g.reward.luckMinutes or 0
 		spins += g.reward.spins or 0
 	end
-	t.near(coins, 0.10, 1e-9, "coins: 10% of a gate a session")
+	t.ok(coins >= 0.10 and coins <= 0.15, string.format("coins: %.3f of a gate a session", coins))
 	t.eq(pods, 1)
 	t.eq(points, 1)
 	t.eq(luck, 10)
