@@ -508,6 +508,40 @@
    "class": "border"
   },
   {
+   "kit": "St_BasaltCliff_16_H48_B",
+   "p": [
+    -24.0,
+    0.05,
+    74.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "note": "fall slot back (holes7)",
+   "nudge": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "kit": "St_BasaltCliff_16_H16_B",
+   "p": [
+    -23.95,
+    48.05,
+    74.05
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "border",
+   "note": "fall slot back (holes7)",
+   "nudge": [
+    0.05,
+    0.05,
+    0.05
+   ]
+  },
+  {
    "kit": "St_BasaltCliff_32_H8_B",
    "p": [
     66.0,
@@ -1492,6 +1526,118 @@
     16.0
    ],
    "note": "floor"
+  },
+  {
+   "tag": "ground",
+   "shape": "box",
+   "c": [
+    -33.0,
+    -0.5,
+    18.0
+   ],
+   "s": [
+    28.0,
+    1.0,
+    2.0
+   ],
+   "yaw": 90,
+   "note": "bank seal"
+  },
+  {
+   "tag": "ground",
+   "shape": "box",
+   "c": [
+    -1.0,
+    -0.5,
+    -46.0
+   ],
+   "s": [
+    28.0,
+    1.0,
+    2.0
+   ],
+   "yaw": 90,
+   "note": "bank seal"
+  },
+  {
+   "tag": "ground",
+   "shape": "box",
+   "c": [
+    16.0,
+    -0.5,
+    -31.0
+   ],
+   "s": [
+    32.0,
+    1.0,
+    2.0
+   ],
+   "yaw": 180,
+   "note": "bank seal"
+  },
+  {
+   "tag": "ground",
+   "shape": "box",
+   "c": [
+    -60.0,
+    -0.5,
+    1.0
+   ],
+   "s": [
+    8.0,
+    1.0,
+    2.0
+   ],
+   "yaw": 180,
+   "note": "bank seal"
+  },
+  {
+   "tag": "ground",
+   "shape": "box",
+   "c": [
+    -31.0,
+    -0.5,
+    -32.0
+   ],
+   "s": [
+    56.0,
+    1.0,
+    2.0
+   ],
+   "yaw": 270,
+   "note": "bank seal"
+  },
+  {
+   "tag": "ground",
+   "shape": "box",
+   "c": [
+    1.0,
+    -0.5,
+    18.0
+   ],
+   "s": [
+    28.0,
+    1.0,
+    2.0
+   ],
+   "yaw": 270,
+   "note": "bank seal"
+  },
+  {
+   "tag": "ground",
+   "shape": "box",
+   "c": [
+    33.0,
+    -0.5,
+    -46.0
+   ],
+   "s": [
+    28.0,
+    1.0,
+    2.0
+   ],
+   "yaw": 270,
+   "note": "bank seal"
   }
  ],
  "functional": {

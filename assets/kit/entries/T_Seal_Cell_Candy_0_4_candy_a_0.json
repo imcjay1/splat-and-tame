@@ -1,0 +1,87 @@
+{
+ "name": "T_Seal_Cell_Candy_0_4_candy_a_0",
+ "kitId": "T_Seal_Cell_Candy_0_4_candy_a_0",
+ "def": "tools/voxel/compose/sealmerge.py",
+ "variant": null,
+ "group": "terrain",
+ "category": "trim",
+ "example": false,
+ "tier": "T",
+ "texture": "shared",
+ "textureReason": "merged seals (shared area atlas)",
+ "tags": [
+  "terrain",
+  "seal",
+  "merged"
+ ],
+ "solid": false,
+ "island": "Candy",
+ "palettes": [
+  "candy_a"
+ ],
+ "voxelSize": 1.0,
+ "voxels": [
+  48,
+  14,
+  72
+ ],
+ "span": 72,
+ "footprintStuds": [
+  48.0,
+  13.1,
+  71.95
+ ],
+ "meshSizeStuds": [
+  48.0,
+  13.1,
+  71.95
+ ],
+ "pivotOffset": [
+  8.0,
+  -15.45,
+  -27.975
+ ],
+ "groundY": null,
+ "closedSides": [],
+ "tris": 952,
+ "budget": 19000,
+ "overBudget": false,
+ "voxelCount": 0,
+ "roles": [],
+ "atlas": {
+  "width": 1024,
+  "height": 1024,
+  "texelsPerVoxel": 4
+ },
+ "parts": [
+  {
+   "name": "T_Seal_Cell_Candy_0_4_candy_a_0",
+   "material": "SmoothPlastic",
+   "textured": true,
+   "tris": 952,
+   "transparency": 0.0,
+   "role": null,
+   "size": [
+    48.0,
+    13.1,
+    71.95
+   ],
+   "centre": [
+    -8.0,
+    15.45,
+    27.975
+   ],
+   "colour": null
+  }
+ ],
+ "collision": [],
+ "collisionMode": "none",
+ "collisionLimit": 0,
+ "sockets": null,
+ "seals": 15,
+ "files": {
+  "glb": "assets/kit/meshes/T_Seal_Cell_Candy_0_4_candy_a_0.glb"
+ },
+ "glbHash": "ca7a2830f432593e",
+ "geometryHash": "e5ec47a3e832651a"
+}

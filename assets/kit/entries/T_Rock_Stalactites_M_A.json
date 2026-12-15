@@ -55,7 +55,7 @@
   "overBudget": false,
   "voxelCount": 4388,
   "roles": [
-    "cliff.dark.dark"
+    "cliff.dark"
   ],
   "atlas": {
     "width": 1024,
@@ -86,8 +86,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "f81e9a2d1ae9b039",
-  "glbHash": "8948ee17a1025f26",
+  "geometryHash": "228de0f5de8e81ab",
+  "glbHash": "e3911cefeb67d6eb",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -95,8 +95,8 @@
     "glb": "assets/kit/meshes/T_Rock_Stalactites_M_A.glb"
   },
   "timings": {
-    "build": 0.003,
-    "mesh": 0.003,
+    "build": 0.005,
+    "mesh": 0.012,
     "bake": 0.0,
     "render": 0.0
   }

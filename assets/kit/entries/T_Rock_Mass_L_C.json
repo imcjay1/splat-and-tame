@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 5642,
+  "sharedTris": 5580,
   "tags": [
     "terrain",
     "underside",
@@ -51,13 +51,13 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 5642,
+  "tris": 5580,
   "budget": 9300,
   "overBudget": false,
   "voxelCount": 616082,
   "roles": [
     "cliff.dark",
-    "cliff.dark.dark"
+    "cliff.shade"
   ],
   "atlas": {
     "width": 1024,
@@ -69,7 +69,7 @@
       "name": "T_Rock_Mass_L_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 5642,
+      "tris": 5580,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -88,8 +88,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "5609004772b9496c",
-  "glbHash": "93409fa823e5d747",
+  "geometryHash": "a9be7c8b202af669",
+  "glbHash": "e04e4a7f3926c8a8",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -97,8 +97,8 @@
     "glb": "assets/kit/meshes/T_Rock_Mass_L_C.glb"
   },
   "timings": {
-    "build": 1.121,
-    "mesh": 0.905,
+    "build": 0.431,
+    "mesh": 0.494,
     "bake": 0.0,
     "render": 0.0
   }

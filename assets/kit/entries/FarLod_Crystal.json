@@ -41,7 +41,7 @@
  ],
  "groundY": null,
  "closedSides": [],
- "tris": 19862,
+ "tris": 19992,
  "budget": 20000,
  "overBudget": false,
  "voxelCount": 0,
@@ -51,14 +51,14 @@
   "height": 1024,
   "texelsPerVoxel": 0,
   "cellStuds": 4,
-  "facingBand": 128
+  "facingBand": 0
  },
  "parts": [
   {
    "name": "FarLod_Crystal",
    "material": "SmoothPlastic",
    "textured": true,
-   "tris": 19862,
+   "tris": 19992,
    "transparency": 0,
    "role": null,
    "size": [
@@ -79,7 +79,7 @@
  "collisionLimit": 0,
  "spec": {
   "cellStuds": 4,
-  "facingBand": 128,
+  "facingBand": 0,
   "pxStuds": 1.0,
   "heightStep": 1.0,
   "silhouette": 90,
@@ -132,9 +132,9 @@
   "glb": "assets/kit/meshes/FarLod_Crystal.glb",
   "texture:crystal_b": "assets/kit/textures/FarLod_Crystal__crystal_b.png"
  },
- "glbHash": "f34c4bf8e5dfba9e",
- "geometryHash": "79eb3693e215e980",
+ "glbHash": "07c3546e8cb55cb6",
+ "geometryHash": "66cd9e7f92c3f592",
  "textureHash": {
-  "crystal_b": "449bffea9318a841"
+  "crystal_b": "e7b72231cc6eee83"
  }
 }

@@ -1,0 +1,87 @@
+{
+ "name": "T_Seal_Cell_Storm_3_3_storm_db_0",
+ "kitId": "T_Seal_Cell_Storm_3_3_storm_db_0",
+ "def": "tools/voxel/compose/sealmerge.py",
+ "variant": null,
+ "group": "terrain",
+ "category": "trim",
+ "example": false,
+ "tier": "T",
+ "texture": "shared",
+ "textureReason": "merged seals (shared area atlas)",
+ "tags": [
+  "terrain",
+  "seal",
+  "merged"
+ ],
+ "solid": false,
+ "island": "Storm",
+ "palettes": [
+  "storm_db"
+ ],
+ "voxelSize": 1.0,
+ "voxels": [
+  17,
+  12,
+  7
+ ],
+ "span": 17,
+ "footprintStuds": [
+  16.05,
+  12.0,
+  6.05
+ ],
+ "meshSizeStuds": [
+  16.05,
+  12.0,
+  6.05
+ ],
+ "pivotOffset": [
+  0.025,
+  -73.0,
+  -60.975
+ ],
+ "groundY": null,
+ "closedSides": [],
+ "tris": 244,
+ "budget": 19000,
+ "overBudget": false,
+ "voxelCount": 0,
+ "roles": [],
+ "atlas": {
+  "width": 1024,
+  "height": 1024,
+  "texelsPerVoxel": 4
+ },
+ "parts": [
+  {
+   "name": "T_Seal_Cell_Storm_3_3_storm_db_0",
+   "material": "SmoothPlastic",
+   "textured": true,
+   "tris": 244,
+   "transparency": 0.0,
+   "role": null,
+   "size": [
+    16.05,
+    12.0,
+    6.05
+   ],
+   "centre": [
+    -0.025,
+    73.0,
+    60.975
+   ],
+   "colour": null
+  }
+ ],
+ "collision": [],
+ "collisionMode": "none",
+ "collisionLimit": 0,
+ "sockets": null,
+ "seals": 3,
+ "files": {
+  "glb": "assets/kit/meshes/T_Seal_Cell_Storm_3_3_storm_db_0.glb"
+ },
+ "glbHash": "f8deea1767f6cb6c",
+ "geometryHash": "0f00f734b171ef88"
+}

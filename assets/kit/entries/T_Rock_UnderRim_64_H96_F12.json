@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 808,
+  "sharedTris": 772,
   "tags": [
     "terrain",
     "underside",
@@ -48,14 +48,13 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 808,
+  "tris": 772,
   "budget": 4100,
   "overBudget": false,
   "voxelCount": 176128,
   "roles": [
     "cliff",
     "cliff.dark",
-    "cliff.dark.dark",
     "cliff.shade"
   ],
   "atlas": {
@@ -68,7 +67,7 @@
       "name": "T_Rock_UnderRim_64_H96_F12",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 808,
+      "tris": 772,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -87,8 +86,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "cf7d2805c01e798d",
-  "glbHash": "4e83d2f92c60f7cb",
+  "geometryHash": "9458329857720512",
+  "glbHash": "40831b4d991d9106",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -96,8 +95,8 @@
     "glb": "assets/kit/meshes/T_Rock_UnderRim_64_H96_F12.glb"
   },
   "timings": {
-    "build": 0.031,
-    "mesh": 0.036,
+    "build": 0.094,
+    "mesh": 0.12,
     "bake": 0.0,
     "render": 0.0
   }

@@ -737,34 +737,36 @@
   {
    "kit": "T_Terrace8_Edge_Straight_B",
    "p": [
-    20.0,
+    16.0,
     -0.05,
-    -56.0
+    -55.95
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
    "terrace": true,
+   "shift": 4,
    "nudge": [
     0.0,
     -0.05,
-    0.0
+    0.05
    ]
   },
   {
    "kit": "T_Terrace8_Edge_Straight_B",
    "p": [
-    20.0,
-    -0.05,
+    16.05,
+    -0.1,
     -40.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
    "terrace": true,
+   "shift": 4,
    "nudge": [
-    0.0,
-    -0.05,
+    0.05,
+    -0.1,
     0.0
    ]
   },
@@ -788,18 +790,19 @@
   {
    "kit": "T_Terrace8_Edge_Straight_B",
    "p": [
-    20.05,
+    16.0,
     0.05,
-    -24.1
+    -24.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "border",
    "terrace": true,
+   "shift": 4,
    "nudge": [
+    0.0,
     0.05,
-    0.05,
-    -0.1
+    0.0
    ]
   },
   {
@@ -823,12 +826,13 @@
    "p": [
     40.0,
     -0.05,
-    -20.0
+    -16.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "border",
    "terrace": true,
+   "shift": 4,
    "nudge": [
     0.0,
     -0.05,
@@ -1860,6 +1864,94 @@
     80.0
    ],
    "note": "floor"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    16.0,
+    4.0,
+    -56.0
+   ],
+   "s": [
+    8.0,
+    8.0,
+    16.0
+   ],
+   "note": "bank"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    16.0,
+    4.0,
+    -40.0
+   ],
+   "s": [
+    8.0,
+    8.0,
+    16.0
+   ],
+   "note": "bank"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    16.0,
+    4.0,
+    -24.0
+   ],
+   "s": [
+    8.0,
+    8.0,
+    16.0
+   ],
+   "note": "bank"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    40.0,
+    4.0,
+    -16.0
+   ],
+   "s": [
+    16.0,
+    8.0,
+    8.0
+   ],
+   "note": "bank"
+  },
+  {
+   "tag": "ground",
+   "shape": "wedge",
+   "c": [
+    24.0,
+    4.5,
+    -13.0
+   ],
+   "s": [
+    16.0,
+    7.0,
+    6.0
+   ],
+   "yaw": 180,
+   "note": "bank seal"
+  },
+  {
+   "tag": "ground",
+   "shape": "wedge",
+   "c": [
+    54.0,
+    4.5,
+    -13.0
+   ],
+   "s": [
+    12.0,
+    7.0,
+    6.0
+   ],
+   "yaw": 180,
+   "note": "bank seal"
   }
  ],
  "functional": {

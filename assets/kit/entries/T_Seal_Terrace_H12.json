@@ -1,0 +1,111 @@
+{
+  "name": "T_Seal_Terrace_H12",
+  "kitId": "T_Seal_Terrace_H12",
+  "def": "tools/voxel/defs/terrain/T_Seal_Terrace.py",
+  "variant": "H12",
+  "group": "terrain",
+  "category": "trim",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 130,
+  "tags": [
+    "terrain",
+    "terrace",
+    "seal"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm",
+    "candy_c",
+    "candy_db",
+    "candy_eb",
+    "crystal_a",
+    "crystal_e",
+    "meadow_d"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    2,
+    12,
+    12
+  ],
+  "span": 12,
+  "footprintStuds": [
+    2.0,
+    12.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    2.0,
+    12.0,
+    12.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 130,
+  "budget": 200,
+  "overBudget": false,
+  "voxelCount": 238,
+  "roles": [
+    "grass",
+    "grass.light",
+    "grass.shade",
+    "rock",
+    "soil",
+    "stone"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Seal_Terrace_H12",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 130,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.0,
+        12.0,
+        12.0
+      ],
+      "centre": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "7e837e7cd9c3edb6",
+  "glbHash": "7c347da86aee2c22",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Seal_Terrace_H12.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

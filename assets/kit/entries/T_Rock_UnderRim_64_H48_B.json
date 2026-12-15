@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 598,
+  "sharedTris": 580,
   "tags": [
     "terrain",
     "underside",
@@ -48,7 +48,7 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 598,
+  "tris": 580,
   "budget": 3100,
   "overBudget": false,
   "voxelCount": 89077,
@@ -67,7 +67,7 @@
       "name": "T_Rock_UnderRim_64_H48_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 598,
+      "tris": 580,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -86,8 +86,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "4f793493ec111ff2",
-  "glbHash": "90bb5b52e5b42048",
+  "geometryHash": "2270c80cc7e45b4f",
+  "glbHash": "e18b945470750fa9",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -95,8 +95,8 @@
     "glb": "assets/kit/meshes/T_Rock_UnderRim_64_H48_B.glb"
   },
   "timings": {
-    "build": 0.023,
-    "mesh": 0.023,
+    "build": 0.046,
+    "mesh": 0.061,
     "bake": 0.0,
     "render": 0.0
   }
