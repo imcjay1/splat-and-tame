@@ -1408,6 +1408,14 @@ function Ui.stateButton(parent: Instance, props: { [string]: any }): StateButton
 	face.ClipsDescendants = true
 	local z = (props.ZIndex or 5) + 1
 	local iconSize = math.floor(math.min(h - 14, 30))
+	-- a narrow button (the phone Pets fuse button, QA pass 9: "1/5" got 9 pt and showed "1..."): a smaller padlock and
+	-- tighter sides, so the count keeps at least LABEL_MIN px
+	local padL, gapL, padR = 10, 6, 10
+	local LABEL_MIN = 40
+	if w - iconSize - padL - gapL - padR < LABEL_MIN then
+		padL, gapL, padR = 6, 4, 6
+		iconSize = math.max(16, math.min(iconSize, w - padL - gapL - padR - LABEL_MIN))
+	end
 	local fillFrame: Frame? = nil
 	if not waiting then
 		local f = Ui.make("Frame", { Name = "Fill", BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, Size = UDim2.fromOffset(0, h), ZIndex = z, Active = false, Visible = false }, face)
@@ -1418,12 +1426,14 @@ function Ui.stateButton(parent: Instance, props: { [string]: any }): StateButton
 	local icon = Ui.icon(if waiting then (props.icon or "clock") else "lock", iconSize, if waiting then nil else P.white, face)
 	icon.Name = "StateIcon"
 	icon.AnchorPoint = Vector2.new(0, 0.5)
-	icon.Position = UDim2.new(0, 10, 0.5, 0)
+	icon.Position = UDim2.new(0, padL, 0.5, 0)
 	icon.ZIndex = z + 1
 	local label = Ui.text({
 		Name = "Label", text = props.text or "", type = "value", colour = if waiting then P.ink else P.white, ink = waiting or nil,
-		align = Enum.TextXAlignment.Center, Size = UDim2.new(1, -(iconSize + 26), 1, -4), Position = UDim2.fromOffset(iconSize + 16, 2), fit = true, ZIndex = z + 1,
+		align = Enum.TextXAlignment.Center, Size = UDim2.new(1, -(padL + iconSize + gapL + padR), 1, -4), Position = UDim2.fromOffset(padL + iconSize + gapL, 2),
+		fit = true, ZIndex = z + 1,
 	}, face)
+	label.TextTruncate = Enum.TextTruncate.None -- a count never shows dots; the fit shrinks it instead
 	local st = label:FindFirstChildOfClass("UIStroke")
 	if waiting and st then
 		st.Enabled = false -- A3: ink text on paper never has a stroke
@@ -1516,8 +1526,12 @@ function Ui.tabs(parent: Instance, labels: { TabSpec }, onSelect: (number) -> ()
 	if rail then
 		cells = {}
 		local side = if available > 0 then available else rowH
+		-- the column fits its band (QA pass 9, phone Stage Map: the fourth island tab ran off the bottom): the tiles
+		-- shrink to share the height, never under the touch minimum, centred in the rail
+		local tall = if parent:IsA("GuiObject") then (parent :: GuiObject).Size.Y.Offset else 0
+		side = Kit7.railSide(side, tall, n, gap, math.ceil(44 / Ui.scale())) -- 44 pt, the platform touch floor
 		for i = 1, n do
-			cells[i] = { x = 0, w = side }
+			cells[i] = { x = math.max(0, math.floor((available - side) / 2)), w = side }
 		end
 	else
 		local withIcon = false
@@ -1556,7 +1570,7 @@ function Ui.tabs(parent: Instance, labels: { TabSpec }, onSelect: (number) -> ()
 	for i, sp in specs do
 		local c = cells[i]
 		local side = c.w
-		local rest = if rail then UDim2.fromOffset(0, (i - 1) * (side + gap)) else UDim2.fromOffset(c.x, 0)
+		local rest = if rail then UDim2.fromOffset(c.x, (i - 1) * (side + gap)) else UDim2.fromOffset(c.x, 0)
 		local holder, face = buildSurface({
 			Name = "Tab" .. i, Size = UDim2.fromOffset(c.w, if rail then side - edge else faceH), Position = rest,
 			radius = Theme7.radius.button, elevation = 2, edge = edge, fill = "well", stroke = Theme7.outline.normal, ZIndex = 3,

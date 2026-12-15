@@ -186,7 +186,7 @@ local function ensureGui()
 	-- parented into a layout container becomes a list row and inflates it (QA 10 Dec issue 1).
 	local content = Ui.make("Frame", { Name = "Content", BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.fromScale(1, 1), Active = false }, card)
 	Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Vertical, HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, content)
-	Ui.make("UIPadding", { PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 14), PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }, content)
+	Ui.make("UIPadding", { PaddingTop = UDim.new(0, CardLayout.PAD_TOP), PaddingBottom = UDim.new(0, CardLayout.PAD_BOTTOM), PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }, content)
 	ui.cardContent = content
 	local function row(name: string, order: number, h: number, size: number): TextLabel
 		-- ink on the paper card: no outline (brand 2.3)
@@ -657,7 +657,16 @@ local function runOne(item: CinematicQueue.Item)
 			return
 		end
 		coinsFired = true
-		Hud.coinBurst(count, nil, creatureScreen())
+		-- QA pass 9 m3: coins rising from a creature behind the card crossed its last line ("+2/s"). While the card
+		-- shows, they start beside it (the side nearer the creature), level with its middle, clear of the text
+		local from = creatureScreen()
+		local holder = ui.cardHolder
+		if holder and holder.Visible and holder.AbsoluteSize.X > 1 then
+			local p, sz = holder.AbsolutePosition, holder.AbsoluteSize
+			local c = CardLayout.coinStart(if from then { x = from.X, y = from.Y } else nil, { x = p.X, y = p.Y, w = sz.X, h = sz.Y }, 48)
+			from = Vector2.new(c.x, c.y)
+		end
+		Hud.coinBurst(count, nil, from)
 	end
 
 	local function setTimeScale(k: number)

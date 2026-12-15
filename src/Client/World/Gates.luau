@@ -30,6 +30,7 @@ local Gates = {}
 local BARRIER_NAME = "Barrier" -- the anchor Part inside the Gate Model (contract request: name it in World.luau)
 local BARRIER_COLOUR = Color3.fromRGB(255, 120, 190)
 local BARRIER_TRANSPARENCY = 0.4
+local GATE_HOLD = 0.6 -- same as PromptModel.GATE_HOLD: every gate opens with this hold (tests/qa9_fixes)
 
 type Entry = {
 	stageId: string,
@@ -101,7 +102,9 @@ local function buildPrompt(entry: Entry, parent: Part)
 	prompt.ObjectText = if stage then stage.displayName else ""
 	-- Same distance the server enforces for UnlockStage (Economy.stage.gateRadius).
 	prompt.MaxActivationDistance = Config.Economy.stage.gateRadius
-	prompt.HoldDuration = 0 -- PromptUi sets 0.6 ("Hold to open") once the gate is ready
+	-- a hold until PromptUi has worked the gate out (it then sets 0 for an instant "not yet", or keeps the hold once
+	-- ready): a fresh prompt never opens on a tap (QA pass 9 m5)
+	prompt.HoldDuration = GATE_HOLD
 	prompt.RequiresLineOfSight = false
 	prompt.KeyboardKeyCode = Enum.KeyCode.E
 	prompt.GamepadKeyCode = Enum.KeyCode.ButtonX
@@ -130,6 +133,11 @@ local function buildPrompt(entry: Entry, parent: Part)
 			if PromptUi and PromptUi.deny then
 				pcall(PromptUi.deny, prompt)
 			end
+			return
+		end
+		-- every gate opens with a hold: a tap that got through (the prompt had no hold) only arms it
+		if prompt.HoldDuration < GATE_HOLD - 0.05 then
+			prompt.HoldDuration = GATE_HOLD
 			return
 		end
 		entry.busy = true

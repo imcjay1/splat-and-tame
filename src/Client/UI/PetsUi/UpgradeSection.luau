@@ -118,6 +118,7 @@ end
 
 -- The `progress` button (A4, the kit's Ui.stateButton): grey, filling pink with the copies (own and substitutes) and
 -- a padlock on the left until there are enough; then the green coin button with the price.
+local COPIES_FULL_W = 150 -- narrower than this (the compact phone ladder), the count drops the word "copies"
 local function progressButton(face: Instance, api: any, a: FuseModel.Action, rr: PageLayout.Rect, notice: (string) -> (), onFuse: () -> ())
 	if a.enoughCopies then
 		local holder = Blocks7.button(face, {
@@ -141,7 +142,8 @@ local function progressButton(face: Instance, api: any, a: FuseModel.Action, rr:
 	end
 	local sb = Ui.stateButton(face, {
 		state = "progress", ramp = "pink", size = "medium", width = rr.w, height = rr.h, Name = "Fuse",
-		ratio = math.clamp(a.have / math.max(1, a.need), 0, 1), text = PetsCopy.render(PetsCopy.fuse.needCopies, { have = a.have, need = a.need }),
+		ratio = math.clamp(a.have / math.max(1, a.need), 0, 1),
+		text = PetsCopy.render(if rr.w < COPIES_FULL_W then PetsCopy.fuse.needCopiesShort else PetsCopy.fuse.needCopies, { have = a.have, need = a.need }),
 		Position = UDim2.fromOffset(rr.x, rr.y), ZIndex = 6,
 		onClick = function(_done: boolean)
 			api.audio.play("denied", 0.5)
@@ -203,8 +205,11 @@ local function drawLadder(face: Instance, api: any, state: any, deps: any, card:
 		end
 	end
 	-- the compact strip has no labels under its steps, so its title carries the star count
-	local starNote = if a and a.action == "Star" and R.stepLabels == nil then "  " .. stepLabel("Star", card, deps) else ""
-	local titleText = if a then (PetsCopy.fuse :: any)[a.action] .. starNote else PetsCopy.fuse.allDone
+	-- (QA pass 9: on the phone the title sits beside the steps, about 100 pt wide, so the Star step says its count alone)
+	local compactTitle = R.stepLabels == nil and R.stepTitle.w < 140
+	local starNote = if a and a.action == "Star" and R.stepLabels == nil and not compactTitle then "  " .. stepLabel("Star", card, deps) else ""
+	local titleText = if a and compactTitle and a.action == "Star" then stepLabel("Star", card, deps)
+		elseif a then (PetsCopy.fuse :: any)[a.action] .. starNote else PetsCopy.fuse.allDone
 	local line = if not a then PetsCopy.fuse.allDoneLine
 		elseif stepState == "locked" then Locks.text(a.featureId)
 		elseif stepState == "open" then resultText(a, card, deps)

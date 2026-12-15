@@ -258,12 +258,13 @@ function FxGate.onBarrierOpening(barrier: Part, stageId: string, _secs: number)
 	pcall(shatter, ghost, stageId, dx, dz)
 	task.spawn(function()
 		local waited = 0
-		while not FxGateModel.cardReady(if Present then Present.current() else nil, stageId, waited, G.presentWait) do
+		local B = G.beats or { pathAfter = 0.7, confettiAfter = 0.6 }
+		while not FxGateModel.pathReady(if Present then Present.current() else nil, stageId, waited, G.presentWait, B.pathAfter) do
 			waited += task.wait(0.05)
 		end
 		beat(stageId, "path")
 		pcall(lightPath, ghost, stageId, dx, dz)
-		task.wait(0.15)
+		task.wait(B.confettiAfter)
 		beat(stageId, "confetti")
 		pcall(confetti, ghost, dx, dz)
 	end)

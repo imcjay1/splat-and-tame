@@ -41,11 +41,14 @@ end)
 local CardLayout = require("../src/Client/UI/CardLayout")
 
 t.test("card height is the sum of its visible rows, independent of any overlay", function()
-	-- Common: tier plate 40, name 44, meta 22 -> 40 + 44 + 22 + 2 gaps of 2 + padding 26 = 136
-	t.eq(CardLayout.height({ 40, 44, 22 }), 136)
+	-- Common: tier plate 40, name 44, meta 22 -> 40 + 44 + 22 + 2 gaps of 2 + padding 30 = 140 (QA pass 9 m3: the
+	-- bottom padding went from 14 to 18 so the last line clears the card edge)
+	local pad = CardLayout.PAD_TOP + CardLayout.PAD_BOTTOM
+	t.eq(pad, 30)
+	t.eq(CardLayout.height({ 40, 44, 22 }), 106 + 4 + pad)
 	-- Rare with icon: 120 + 40 + 44 + 22
-	t.eq(CardLayout.height({ 120, 40, 44, 22 }), 120 + 40 + 44 + 22 + 6 + 26)
-	t.eq(CardLayout.height({}), 26)
+	t.eq(CardLayout.height({ 120, 40, 44, 22 }), 120 + 40 + 44 + 22 + 6 + pad)
+	t.eq(CardLayout.height({}), pad)
 	-- the same rows always give the same height, so a Common after a tall card cannot stay 328 tall
 	t.eq(CardLayout.height({ 40, 44, 22 }), CardLayout.height({ 40, 44, 22 }))
 end)

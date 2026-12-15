@@ -62,6 +62,19 @@ function NestModel.counts(list: { Slot }): (number, number)
 	return free, ready
 end
 
+-- Whether the pedestal offers its "Open nest" prompt: only while a nested pod is ready to open. Otherwise there is
+-- nothing to do there, and the prompt card was the loudest thing in the spawn view: on an iPhone 14 it took the phone
+-- HUD to 20.7 % and the centre box to 11 % (QA pass 9 m1, M3). Pods are nested from the pod shop's "Nest it"; the
+-- pedestal's billboard still names the nest and counts a growing pod down.
+function NestModel.promptOn(list: { Slot }): boolean
+	for _, s in list do
+		if s.status == "ready" then
+			return true
+		end
+	end
+	return false
+end
+
 -- The slot that is ready first among the growing ones (for the pedestal's one line), or nil.
 function NestModel.soonest(list: { Slot }): Slot?
 	local best: Slot? = nil

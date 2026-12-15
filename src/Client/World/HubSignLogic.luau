@@ -63,4 +63,31 @@ function HubSignLogic.coinRate(income: number): number
 	return math.clamp(0.6 + 0.4 * math.log10(1 + income), 0.6, 3)
 end
 
+-- Where the pen sign stands, as an { x, z } offset from the pen's centre (QA pass 9 m2: over the pen's centre it sat
+-- straight ahead of the spawn pad and covered the "Puff Bridge" waypost on the spur out of the pen's far gate). It
+-- moves onto the middle of the pen's side fence, the side away from the Paint Nest (so it does not crowd the nest's
+-- own board); with no nest, the left side as seen from the pad. No spawn pad known: the centre, as before.
+-- spawn, pen and nest are { x, z } positions; halfWidth is half the pen's side.
+function HubSignLogic.signSpot(spawn: { number }?, pen: { number }, halfWidth: number, nest: { number }?): { number }
+	if not spawn then
+		return { 0, 0 }
+	end
+	local fx, fz = pen[1] - spawn[1], pen[2] - spawn[2]
+	local len = math.sqrt(fx * fx + fz * fz)
+	if len < 1e-6 then
+		return { 0, 0 }
+	end
+	fx, fz = fx / len, fz / len
+	-- right of the view from the pad (y up): (-fz, fx) rotated so that facing -z, right is +x
+	local rx, rz = -fz, fx
+	local sx, sz = -rx, -rz -- left by default
+	if nest then
+		local nx, nz = nest[1] - spawn[1], nest[2] - spawn[2]
+		if nx * rx + nz * rz < 0 then
+			sx, sz = rx, rz -- the nest is on the left: the sign goes right
+		end
+	end
+	return { sx * halfWidth, sz * halfWidth }
+end
+
 return HubSignLogic

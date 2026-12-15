@@ -309,7 +309,8 @@ end
 -- rarity and power on the next beside it; Equip, Level up and Release in one row; the ladder strip (the three
 -- 40 pt steps, then the fuse button). That is the first screen. Below it: the chosen step's name and result line,
 -- the Substitutes switch, and the two boost rows. confirm: where the Release confirm covers the first screen.
-function PageLayout.compact(w: number, minTouch: number, edge: number, form: string?): Detail
+PageLayout.RELEASE_CLEAR = 32
+function PageLayout.compact(w: number, minTouch: number, edge: number, form: string?, colH: number?): Detail
 	local pad = 8
 	local inner = w - pad * 2
 	local art = 60
@@ -327,30 +328,40 @@ function PageLayout.compact(w: number, minTouch: number, edge: number, form: str
 	y += art + 16 -- a 5 pt frame | a 3 pt button outline: 8 + 5 + 3
 	local b = math.max(PageLayout.buttonH("medium", form), minTouch + edge) - edge
 	local g = 14 -- button | button: 8 + 3 + 3
-	local equipW = math.floor((inner - g * 2) * 0.3)
-	local releaseW = math.floor((inner - g * 2) * 0.27)
-	local levelW2 = inner - equipW - releaseW - g * 2
+	-- QA pass 9 (phone): the step's title and line sat under the fold. The first screen is now the render, one action
+	-- row (Equip, Level up, the fuse button) and the ladder strip with the step's title and line beside its steps;
+	-- Release, the rarest action, moves under the fold with the Substitutes switch.
+	local equipW = math.floor((inner - g * 2) * 0.28)
+	local fuseW = math.floor((inner - g * 2) * 0.33) -- room for the padlock and "1/5" (QA pass 9 phone re-test)
+	local levelW2 = inner - equipW - fuseW - g * 2
 	local equip = r(pad, y, equipW, b)
 	local levelUp = r(pad + equipW + g, y, levelW2, b)
-	local release = r(pad + inner - releaseW, y, releaseW, b)
+	local fuseButton = r(pad + inner - fuseW, y, fuseW, b)
 	y += b + edge + CTRL_GAP
-	-- the ladder strip: three 40 pt steps (5 pt edge), then the fuse button
+	-- the ladder strip: three 40 pt steps (5 pt edge), then the step's title over its line
 	local step = 40
-	local rowH = b + edge
+	local rowH = math.max(step + 5, 24 + 4 + labelH * 2) -- the line may take two lines beside the steps
 	local steps: { Rect } = {}
 	for i = 1, 3 do
 		steps[i] = r(pad + (i - 1) * (step + 16), y + math.floor((rowH - step - 5) / 2), step, step + 5)
 	end
-	local bx = pad + 3 * step + 2 * 16 + 16
-	local ladder = { steps = steps, button = r(bx, y, pad + inner - bx, b) }
-	y += rowH + pad
+	local tx2 = pad + 3 * step + 2 * 16 + 12 -- the step's 3 pt outline (its 5 pt edge is below) | text: 8 + 3, rounded up
+	local textW = pad + inner - tx2
+	local stepTitle = r(tx2, y, textW, 24)
+	local result = r(tx2, y + 24 + 4, textW, labelH * 2)
+	local ladder = { steps = steps, button = fuseButton }
+	y += rowH + 4 -- text ends the first screen: 4 of air (the card's 8 pt padding sits under the fold)
 	local first = y
-	-- below the first screen
-	y += 4
-	local stepTitle = r(pad, y, inner, 24)
-	y += 24 + 4
-	local result = r(pad, y, inner, labelH)
-	y += labelH + 12
+	-- below the first screen: Release, then the Substitutes switch and the two boost rows
+	y += 10
+	-- QA pass 9 phone re-test: Release started just under the fold and its top peeked out, cut by the panel edge. It
+	-- starts a clear scroll below the column's first screen instead (RELEASE_CLEAR past the column height)
+	if colH then
+		y = math.max(y, colH + PageLayout.RELEASE_CLEAR)
+	end
+	local releaseW = math.max(minTouch, math.floor(inner * 0.4))
+	local release = r(pad, y, releaseW, b)
+	y += b + edge + 12
 	local switchLabelH = labelH * 2
 	local switch = r(pad, y + math.floor((switchLabelH - 36) / 2), 64, 36)
 	local switchLabel = r(pad + 64 + 12, y, inner - 64 - 12, switchLabelH)
@@ -365,7 +376,8 @@ function PageLayout.compact(w: number, minTouch: number, edge: number, form: str
 		tall = false, compact = true, art = artR, name = name, rarity = rarity, level = level, power = power, xp = nil, stats = stats, statRows = true,
 		equip = equip, levelUp = levelUp, release = release, h = y, first = first, edge = edge,
 		ladder = ladder, extra = { stepTitle = stepTitle, result = result, switch = switch, switchLabel = switchLabel },
-		confirm = r(4, 4, w - 8, first - 8),
+		-- one screen tall, ending under Release (now under the fold), so it shows where the player tapped Release
+		confirm = r(4, math.max(4, release.y + b + edge + 4 - (first - 8)), w - 8, first - 8),
 	}
 end
 
@@ -406,7 +418,7 @@ function PageLayout.page(w: number, h: number, form: string?, minTouch: number, 
 		local gridCol = r(0, stripH + G, gw, h - stripH - G)
 		local detailCol = r(gw + G, 0, w - gw - G, h)
 		local grid = PageLayout.grid(gridCol, tiles, true, cEdge)
-		local detail = PageLayout.compact(detailCol.w - 8, minTouch, bEdge, form)
+		local detail = PageLayout.compact(detailCol.w - 8, minTouch, bEdge, form, detailCol.h)
 		return {
 			mode = mode, stacked = false, phone = true, strip = strip, chips = chips, filter = filter, gridCol = gridCol, grid = grid,
 			detailCol = detailCol, detail = detail, upgradeCol = nil, upgrade = nil, detailContentH = detail.h + cEdge,

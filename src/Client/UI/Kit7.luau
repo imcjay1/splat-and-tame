@@ -481,6 +481,15 @@ function Kit7.bands(s: Shell, hasTabs: boolean, rail: boolean?, sideW: number?):
 	}
 end
 
+-- The phone tab rail's square tiles: as wide as the rail, but shrunk so `n` of them, `gap` apart, fit the rail's
+-- height `tall` (QA pass 9: the Stage Map's fourth island tab ran off a phone screen); never under `minTouch`.
+function Kit7.railSide(rail: number, tall: number, n: number, gap: number, minTouch: number): number
+	if tall <= 0 or n <= 0 then
+		return rail
+	end
+	return math.max(minTouch, math.min(rail, math.floor((tall - (n - 1) * gap) / n)))
+end
+
 -- Tab rows: natural width, left-aligned, never stretched (brand book 4.3). Returns x and width per tab and whether
 -- they fit; when they do not, every tab is narrowed evenly to fit.
 function Kit7.tabRow(labelWidths: { number }, available: number, gap: number, padX: number, iconW: number): { { x: number, w: number } }

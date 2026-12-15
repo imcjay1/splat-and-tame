@@ -563,24 +563,43 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 			return
 		end
 		local leavingStage = beats[index] and beats[index].kind == "stage" and i > index
-		index = i
-		beatStart = os.clock()
-		paintPips()
 		if leavingStage then
 			payCoins()
 		end
-		Motion.swap(beatHost, 1, function()
+		-- the dots and the "Next" line move only when the beat is actually on the card (QA pass 9 m7), and a swap
+		-- that never gets to draw (cancelled under it) draws the beat directly
+		local drawn = false
+		local function draw()
+			if drawn or mine ~= token or finished then
+				return
+			end
+			drawn = true
 			for _, c in beatHost:GetChildren() do
 				if c:IsA("GuiObject") then
 					Motion.cancelAll(c)
 					c:Destroy()
 				end
 			end
-			renderBeat(beats[i])
+			index = i
+			beatStart = os.clock()
+			local ok, err = pcall(renderBeat, beats[i])
+			if not ok then
+				warn("StageBanner beat: " .. tostring(err))
+			end
+			paintPips()
+		end
+		Motion.swap(beatHost, 1, draw)
+		task.delay(0.6, function()
+			if not drawn and mine == token and not finished then
+				Motion.cancelAll(beatHost)
+				beatHost.Position = UDim2.fromScale(0, 0);
+				(beatHost :: any).GroupTransparency = 0
+				draw()
+			end
 		end)
-		task.delay(GateMoment.autoSeconds(CFG, beats[i]), function()
+		task.delay(GateMoment.autoSeconds(CFG, beats[i]) + 0.1, function()
 			if mine == token and not finished then
-				goTo(index + 1)
+				goTo(i + 1)
 			end
 		end)
 	end
@@ -613,12 +632,13 @@ local function runMoment(stage: any, opts: { gate: boolean, coinsPaid: boolean }
 	Motion.confetti(Vector2.new(g.AbsoluteSize.X / 2, g.AbsoluteSize.Y * 0.46), 40, { isl.primary, isl.secondary, Theme7.accent.gold.base, C7.white })
 	token += 1
 	local first = token
+	local openedAt = os.clock()
 	local function leaveStage()
 		if first ~= token or finished then
 			return
 		end
-		-- still collecting this gate's unlocks: hold the stage beat until the window closes
-		local wait = collectUntil - os.clock()
+		-- still collecting this gate's unlocks: hold the stage beat until the window closes (never past COLLECT_MAX)
+		local wait = GateMoment.stageHold(openedAt, os.clock(), collectUntil)
 		if wait > 0 then
 			task.delay(wait, leaveStage)
 			return

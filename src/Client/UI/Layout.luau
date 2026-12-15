@@ -186,6 +186,8 @@ export type Hud = {
 	-- compact phones (Layout.hudCompact); elsewhere compact is false, more and goalTab are zero and xpScale is 1
 	compact: boolean,
 	more: Rect, -- the "more" button the utility tiles fan out of
+	fanOverStage: boolean?, -- compact: the fan opens over the stage pill (which hides meanwhile), see Layout.fanClear
+	fire: Rect?, -- compact: the Blaster's fire button (Layout.fireButton), a keep-out for the edge arrow and the coach
 	goalTab: Rect, -- the objective collapsed to its icon tab
 	xpScale: number, -- UIScale on the mounted XP widget (the compact bar is drawn at half its own size)
 }
@@ -370,6 +372,38 @@ function Layout.phoneZones(info: Info): { stick: Rect, jump: Rect, centre: Rect 
 	}
 end
 
+-- The Blaster's fire button on a touch phone, in the HUD frame's design px (the frame is the screen under Roblox's
+-- 58 pt top bar). Mirrors MovementLayout.robloxJump / reticleFire (Layout stays require-free; tests/qa9_fixes pins
+-- them), and spans the button's two possible heights (Reticle may sit 22 pt higher). QA pass 9 m11: the fan's second
+-- row sat over this button on an iPhone 14.
+Layout.TOP_BAR_PT = 58
+function Layout.fireButton(info: Info): Rect
+	local s = info.scale
+	local w, h = info.viewW * s, info.viewH * s + Layout.TOP_BAR_PT
+	local jx, jy, js
+	if math.min(w, h) <= 500 then
+		jx, jy, js = w - 95, h - 90, 70
+	else
+		jx, jy, js = w - 170, h - 210, 120
+	end
+	local size = math.floor(js * 1.05)
+	local cx, cy = jx + js / 2 - js * 1.2, jy + js / 2 - js * 0.75
+	local top = cy - size / 2 - 22
+	return { x = (cx - size / 2) / s, y = (top - Layout.TOP_BAR_PT) / s, w = size / s, h = (size + 22) / s }
+end
+
+-- Is the fan's drawn rect `r` clear (8 pt and more) of the jump and fire zone and the fire button?
+function Layout.fanClear(info: Info, r: Rect): boolean
+	local d = Layout.drawn(r)
+	local c = 8 / info.scale
+	local z = Layout.phoneZones(info).jump
+	local f = Layout.fireButton(info)
+	local function apart(b: Rect): boolean
+		return d.x + d.w + c <= b.x or b.x + b.w + c <= d.x or d.y + d.h + c <= b.y or b.y + b.h + c <= d.y
+	end
+	return apart(z) and apart(f)
+end
+
 function Layout.hudCompact(info: Info, buttonCount: number, opts: { quest: boolean?, utility: number?, players: boolean? }?): Hud
 	local o = opts or {}
 	local W, H, m, s = info.viewW, info.viewH, Layout.hudMargins(info), info.scale
@@ -431,6 +465,15 @@ function Layout.hudCompact(info: Info, buttonCount: number, opts: { quest: boole
 		fanY = stage.y + stage.h + Layout.groupVGap(info, true)
 	end
 	local utility = { x = W - m.right - fanW, y = fanY, w = fanW, h = if utilTotal > 0 then fanRows * T + (fanRows - 1) * gv else 0 }
+	-- QA pass 9 m11: on a short frame (iPhone 14) the grid's lower row reached the fire button. There the fan opens
+	-- over the stage pill instead (the pill hides while the fan is open; the "more" button moves left of the fan).
+	local fanOverStage = false
+	local fire = Layout.fireButton(info)
+	if utilTotal > 0 and not Layout.fanClear(info, utility) then
+		utility.y = stage.y
+		fanOverStage = true
+		more = { x = math.min(stage.x, utility.x) - Layout.groupHGap(info) - T, y = m.top, w = T, h = T }
+	end
 	local playersTile = { x = utility.x, y = utility.y, w = 0, h = 0 }
 	if players then
 		local c, r = Layout.gridCell(utilTotal, fanCols)
@@ -475,7 +518,7 @@ function Layout.hudCompact(info: Info, buttonCount: number, opts: { quest: boole
 		players = playersTile, xp = xp, tip = tip, board = board,
 		paint = paint, toasts = toasts, toastRows = 1, fireZone = fireZone,
 		keepOuts = { zones.stick, zones.jump }, centre = zones.centre,
-		compact = true, more = more, goalTab = goalTab, xpScale = K.xpDrawn / s,
+		compact = true, more = more, goalTab = goalTab, xpScale = K.xpDrawn / s, fanOverStage = fanOverStage, fire = fire,
 	}
 end
 

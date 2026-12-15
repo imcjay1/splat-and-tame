@@ -18,6 +18,13 @@ export type Tile = { kind: string, unlock: Unlock?, more: number?, text: string?
 GateMoment.COLLECT_BEFORE = 1.5 -- unlocks this many seconds before the gate opened still belong to it
 GateMoment.COLLECT_AFTER = 1.2 -- and this long after
 
+-- The stage beat waits for the collection window, but never longer than COLLECT_MAX seconds after the card opened
+-- (QA pass 9 m7: the card sat on its stage beat for 21 s with four dots up, and the beats they promised never came).
+GateMoment.COLLECT_MAX = 3
+function GateMoment.stageHold(openedAt: number, now: number, collectUntil: number): number
+	return math.max(0, math.min(collectUntil, openedAt + GateMoment.COLLECT_MAX) - now)
+end
+
 -- The beats for a gate that unlocked `unlocks` (in arrival order).
 function GateMoment.beats(cfg: any, unlocks: { Unlock }): { Beat }
 	local out: { Beat } = { { kind = "stage" } }
