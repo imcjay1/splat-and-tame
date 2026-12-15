@@ -847,6 +847,14 @@ Copy.toasts.StageStampBackfill = { text = "{count} stage stamps added to your st
 Copy.toasts.StageStampBackfillPoints = { text = "{count} stage stamps added to your book. +{points} skill points", tone = "good", seconds = 4.5 }
 Copy.toasts.PityNear = { text = "Legendary in {n} tames", tone = "info", seconds = 3 }
 Copy.toasts.PityDue = { text = "A Legendary is waiting nearby. Find it!", tone = "good", seconds = 4 }
+-- pass 10 first session (FirstSession, docs/first_session10.md): the starter nest and the tomorrow preview
+Copy.toasts.StarterNestStarter = { text = "A free egg is warming in your nest. Ready in {time}", tone = "good", seconds = 4.5 }
+Copy.toasts.StarterNestOvernight = { text = "Overnight egg nested: Rare or better, ready in {time}", tone = "good", seconds = 4.5 }
+Copy.toasts.TomorrowGift = { text = "Come back tomorrow for your day {day} gift: {gift}", tone = "info", seconds = 4.5 }
+Copy.toasts.TomorrowNest = { text = "Your overnight egg hatches in {time}. See you tomorrow!", tone = "info", seconds = 4.5 }
+Copy.firstSession = {
+	giftWords = { coins = "a bag of coins", luck = "{minutes} min luck boost", egg = "a free {name}", podFallback = "pod" },
+}
 Copy.stamps = {
 	-- the stamp row folded into the Index header
 	headerLine = "{stage}: {have} of {total}",

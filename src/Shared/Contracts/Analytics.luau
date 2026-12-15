@@ -95,6 +95,13 @@ Analytics.Custom = {
 	-- pass 9 session retention (Retention)
 	GiftClaimed = { value = "sessionMinutes", fields = { "giftId", "rewardKind" }, clientReported = false,
 		notes = "A playtime gift paid itself when it came due (one per gift). value = minutes into the session." },
+	-- pass 10 first session (ftue/first10, docs/first_session10.md)
+	StarterNestPlaced = { value = "sessionMinutes", fields = { "which", "tierId" }, clientReported = false,
+		notes = "Pass 10. A free starter pod was nested (which: Starter | Overnight). value = minutes into the session." },
+	ArrivalShown = { value = "seconds", fields = { "mode" }, clientReported = true,
+		notes = "Pass 10. The first-join arrival moment played. mode: Drop (camera drop and splash) | Splash (reduced motion). value = seconds from the join cover lifting." },
+	TomorrowPreview = { value = "sessionMinutes", fields = { "kind" }, clientReported = true,
+		notes = "Pass 10. The first-session tomorrow toast showed. kind: Gift | Nest. value = minutes into the session." },
 	SpinUsed = { value = "spinsTotal", fields = { "kind", "segmentId" }, clientReported = false,
 		notes = "One wheel spin. kind: Free | Extra. value = the player's lifetime spins." },
 	ServerEventSeen = { value = "minutesLeft", fields = { "eventId", "source" }, clientReported = false,

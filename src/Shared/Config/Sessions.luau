@@ -24,16 +24,22 @@ export type EventDef = { id: string, luck: number, coins: number, minutes: numbe
 local Sessions = {
 	-- Gifts come due at these minutes of the current session (the server's clock, from join) and are paid at once.
 	-- They reset every session; a rejoin starts the ladder again. The last is at 30 minutes.
+	-- Pass 10 (docs/first_session10.md): eleven steps instead of nine. The 1-minute and 3-minute coin gifts became
+	-- 1, 2 and 3.5, the 8-minute one 6.5 and 8, timed into the quiet stretches the first-session model
+	-- (tests/lib/session_model.luau) finds. The coins add up to the same 10% of a gate by the same minutes, so the
+	-- reach times hold; the pod, the point, the luck boosts and the spin keep their minutes.
 	gifts = {
-		{ id = "G1", minute = 1, reward = { gateFraction = 0.01 }, icon = "stat_coins" },
-		{ id = "G2", minute = 3, reward = { gateFraction = 0.02 }, icon = "stat_coins" },
-		{ id = "G3", minute = 5, reward = { luckMinutes = 5 }, icon = "stat_luck" },
-		{ id = "G4", minute = 8, reward = { gateFraction = 0.03 }, icon = "stat_coins" },
-		{ id = "G5", minute = 12, reward = { pod = "CurrentIsland" }, icon = "egg" },
-		{ id = "G6", minute = 15, reward = { points = 1 }, icon = "skillpoint" },
-		{ id = "G7", minute = 20, reward = { gateFraction = 0.04 }, icon = "stat_coins" },
-		{ id = "G8", minute = 25, reward = { luckMinutes = 5 }, icon = "stat_luck" },
-		{ id = "G9", minute = 30, reward = { spins = 1, pod = "GoldChance" }, icon = "golden" },
+		{ id = "G1", minute = 1, reward = { gateFraction = 0.005 }, icon = "stat_coins" },
+		{ id = "G2", minute = 2, reward = { gateFraction = 0.005 }, icon = "stat_coins" },
+		{ id = "G3", minute = 3.5, reward = { gateFraction = 0.02 }, icon = "stat_coins" },
+		{ id = "G4", minute = 5, reward = { luckMinutes = 5 }, icon = "stat_luck" },
+		{ id = "G5", minute = 6.5, reward = { gateFraction = 0.01 }, icon = "stat_coins" },
+		{ id = "G6", minute = 8, reward = { gateFraction = 0.02 }, icon = "stat_coins" },
+		{ id = "G7", minute = 12, reward = { pod = "CurrentIsland" }, icon = "egg" },
+		{ id = "G8", minute = 15, reward = { points = 1 }, icon = "skillpoint" },
+		{ id = "G9", minute = 20, reward = { gateFraction = 0.04 }, icon = "stat_coins" },
+		{ id = "G10", minute = 25, reward = { luckMinutes = 5 }, icon = "stat_luck" },
+		{ id = "G11", minute = 30, reward = { spins = 1, pod = "GoldChance" }, icon = "golden" },
 	} :: { Gift },
 
 	-- The daily spin wheel: one free spin per UTC day, and one more from the 30-minute gift. Never sold. Every

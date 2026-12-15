@@ -62,11 +62,16 @@ local EconBudget = {
 		-- an hour. Reward the peak, never punish the drop (design review 3.7).
 		{ id = "ComboStreak", minutes = 0.04, perHour = 25, maxMinutes = 0.2, xpLevelShare = 0, podsPerHour = 0, luckMinutesPerHour = 0, live = true },
 		-- Species or stage mastery levels.
-		{ id = "Mastery", minutes = 1.0, perHour = 0.5, maxMinutes = 2, xpLevelShare = 0.10, podsPerHour = 0.25, luckMinutesPerHour = 0, live = false },
+		-- (pass 10: its pod reservation 0.25 -> 0.2 an hour, to make room for StarterNest below; it is not built yet)
+		{ id = "Mastery", minutes = 1.0, perHour = 0.5, maxMinutes = 2, xpLevelShare = 0.10, podsPerHour = 0.2, luckMinutesPerHour = 0, live = false },
 		-- Retention.stamps (live since progression/stamps9): frequent early (5 to 8 a session on Puffmeadow), so each
 		-- pays 1.5% of the current gate; the thing (the stamp, a skill point every 5) is the reward. The pacing model
 		-- pays stamps where they happen, so it never streams this source.
 		{ id = "StageStamp", minutes = 0.15, perHour = 8, maxMinutes = 0.5, xpLevelShare = 0.05, podsPerHour = 0, luckMinutesPerHour = 0, live = true },
+		-- Config.FirstSession.starterNest (live since ftue/first10): two free nested pods per account, ever (a Quick egg
+		-- at minute 3 of the first session, then an Overnight egg once that is collected). No coins; about 0.05 pods an
+		-- hour over the first 40 hours. minutes is the validator's floor, not a payout.
+		{ id = "StarterNest", minutes = 0.01, perHour = 0.05, maxMinutes = 0.01, xpLevelShare = 0, podsPerHour = 0.05, luckMinutesPerHour = 0, live = true },
 	} :: { Source },
 }
 

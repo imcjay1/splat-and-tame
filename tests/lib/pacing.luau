@@ -742,7 +742,7 @@ end
 
 -- Extra reward sources still being built (Config.EconBudget, `live` ones only): their budgeted minutes of
 -- progress per hour, paid as a steady stream so the tuner prices gates with them in.
-local EXPLICIT: { [string]: boolean } = { PlaytimeGift = true, DailySpin = true, StageStamp = true } -- paid where they fall
+local EXPLICIT: { [string]: boolean } = { PlaytimeGift = true, DailySpin = true, StageStamp = true, StarterNest = true } -- paid where they fall
 local function budgetStream(state: any, stages: { any }, wall: number)
 	for _, src in EconBudget.liveSources(BudgetCfg) do
 		if EXPLICIT[src.id] then
