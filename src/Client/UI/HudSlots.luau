@@ -241,6 +241,25 @@ function HudSlots.count(): number
 	return n
 end
 
+-- What the More sheet draws for a slot (pass 10, v157): its caption, its icon and its colour.
+function HudSlots.info(id: string): { label: string, icon: string?, variant: string, featureId: string? }?
+	local e = entries[id]
+	if not e then
+		return nil
+	end
+	local variant = if Theme7.feature[id] then "feature:" .. id elseif id == "players" then "blue" else (e.spec.variant or "button")
+	return { label = e.spec.label or id, icon = HudModel.slotIcon[id] or e.spec.icon, variant = variant, featureId = e.spec.featureId }
+end
+
+-- Runs a slot's action, as a tap on its HUD tile would (the More sheet's tiles). A locked slot does nothing here;
+-- its lock look on the sheet says why.
+function HudSlots.activate(id: string)
+	local e = entries[id]
+	if e and HudSlots.isOpen(id) and e.spec.onActivated then
+		e.spec.onActivated()
+	end
+end
+
 -- The badge count a slot shows right now (0 when none): the compact phone's "more" button sums its fan's.
 function HudSlots.badgeCount(id: string): number
 	local e = entries[id]

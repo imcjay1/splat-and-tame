@@ -73,14 +73,4 @@ t.test("every client place that scripts the camera goes through the lease", func
 	t.ok(string.find(fs.readFile("src/Client/UI/UI.client.luau"), "CameraLease).start()", 1, true) ~= nil, "the watchdog starts with the UI")
 end)
 
-t.test("the More fan: the opening tap never closes it, a tap on a tile runs the tile", function()
-	t.ok(HudModel.FAN_GUARD >= 0.2)
-	t.eq(HudModel.fanCloseOnRelease(true, 0.05, false), false, "the opening tap's own release")
-	t.eq(HudModel.fanCloseOnRelease(true, 0.19, false), false)
-	t.eq(HudModel.fanCloseOnRelease(true, 0.6, true), false, "over a tile: the tile acts")
-	t.eq(HudModel.fanCloseOnRelease(true, 0.6, false), true, "elsewhere: close")
-	t.eq(HudModel.fanCloseOnRelease(false, 5, false), false)
-	t.ok(string.find(fs.readFile("src/Client/UI/Hud.luau"), "HudModel.fanCloseOnRelease(", 1, true) ~= nil)
-end)
-
 return t.finish()

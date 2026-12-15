@@ -54,6 +54,7 @@ local modules: { [string]: any } = {
 	stageEgg = require(script.StageEgg),
 	quests = require(script.Quests),
 	skills = require(script.Skills),
+	more = require(script.More), -- pass 10, v157: the More sheet (touch phones)
 }
 
 local gui: ScreenGui
