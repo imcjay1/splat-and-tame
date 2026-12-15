@@ -9,8 +9,8 @@
 --
 -- Rewards are by tier. coins are a share of the player's NEXT gate (the way Retention's milestones pay), so they
 -- stay worth claiming at every stage; xp, skill points and luck minutes are flat.
--- TODO(econ, pass 9): replace `rewards` with the EconBudget helpers when they land in src/Shared/Logic (not on main
--- at 0cfcfaac); the claim path only needs Achievements.rewards[tier] to keep this shape.
+-- Pass 9 economy: the tiers below are sized against Config.EconBudget (source "Achievement", live); the claim path
+-- keeps the gateFraction shape (Logic/Achievements.reward).
 --
 -- title: a Titles id unlocked by claiming. badge: a Config.Badges id awarded when the achievement completes (only ids
 -- that already exist there; a robloxId of 0 is skipped).
@@ -25,9 +25,11 @@ Achievements.categories = { "Catching", "Collection", "Pets", "Fusion", "Islands
 Achievements.tiers = { "Bronze", "Silver", "Gold" }
 
 Achievements.rewards = {
-	Bronze = { gateFraction = 0.04, minCoins = 50, xp = 10, points = 0, luckMinutes = 0 },
-	Silver = { gateFraction = 0.08, minCoins = 250, xp = 30, points = 0, luckMinutes = 5 },
-	Gold = { gateFraction = 0.15, minCoins = 1000, xp = 80, points = 1, luckMinutes = 10 },
+	-- Pass 9 economy (docs/economy9.md, Config.EconBudget "Achievement"): about 25 achievements land in the first 10
+	-- hours, so the average claim is held near 0.3 minutes of progress (a gate is 7 to 14 minutes of income there).
+	Bronze = { gateFraction = 0.03, minCoins = 50, xp = 10, points = 0, luckMinutes = 0 },
+	Silver = { gateFraction = 0.05, minCoins = 250, xp = 30, points = 0, luckMinutes = 5 },
+	Gold = { gateFraction = 0.08, minCoins = 1000, xp = 80, points = 1, luckMinutes = 10 },
 } :: { [string]: Reward }
 
 Achievements.list = {
@@ -132,7 +134,7 @@ Achievements.boards = {
 	{ id = "TotalTames", store = "HubTotalTames_v1", metric = "tames", weekMetric = "weekTames", pages = { "Week", "Server", "AllTime" } },
 	{ id = "Rebirths", store = "HubRebirths_v1", metric = "rebirths", pages = { "Server", "AllTime" } },
 }
-Achievements.boardRows = 8
+Achievements.boardRows = 7 -- three podium rows, then rows 4 to 7 in two columns (readability beats depth)
 Achievements.boardTop = 3 -- rows that show the avatar and the title
 Achievements.boardPageSeconds = 10 -- how long a board stays on one page
 Achievements.boardRefreshSeconds = 60

@@ -9,7 +9,12 @@ local Retention = {
 	-- and OfflineHours, the streak adds streakCapHours. Hard ceilings: maxRate, maxCapHours.
 	--   coins = income per second x min(seconds away, cap) x rate
 	offline = {
-		rate = 0.40,
+		rate = 0.30, -- pass 9: was 0.40; a welcome-back claim of 2 h x 40% opened four cheap gates in one minute
+		-- pass 9 length: past Candy_10 the base rate falls in a straight line to lateRate at lateToStage (the tree
+		-- and the ceilings still apply on top). Design4.offlineCoins(..., highestStage).
+		lateRate = 0.20,
+		lateFromStage = 30,
+		lateToStage = 40,
 		capHours = 2,
 		maxRate = 0.60,
 		maxCapHours = 12,
@@ -56,12 +61,23 @@ local Retention = {
 		shinySet = { luck = 0.10 },
 		goldSet = { paintDamage = 0.25 },
 	},
+	-- Stage Stamps (pass 9, docs/retention9.md R5): catch every species of a stage's stamp set to earn its stamp.
+	-- The set is the stage's species that spawn there without luck: rarity weight above 0 on the stage and no rarer
+	-- than maxRarity (Schema refuses anything above Epic, so a stamp never waits on a Legendary). Each stamp pays
+	-- gateFraction x the current gate (the Index reward base) and xp player XP; every pointEvery stamps give one
+	-- skill point (PlayerData.bonusPoints). Stamps a save already qualifies for are claimed on load (points only).
+	stamps = {
+		maxRarity = "Epic",
+		gateFraction = 0.015, -- pass 9 economy: was 0.05; 5 to 8 stamps a session early (Config.EconBudget StageStamp)
+		xp = 60,
+		pointEvery = 5,
+	},
 	-- Timed quests, on top of the 3 daily ones.
 	-- Rush: offered every everyMinutes of play from Meadow_06; the player has seconds to finish it once accepted.
 	--   target = tames at the player's stage; reward = gateFraction x next gate + Progression.rushXp.
 	-- Weekly: resets Monday 00:00 UTC; 5 objectives; all 5 pays the chest.
 	rush = {
-		everyMinutes = 20,
+		everyMinutes = 12, -- pass 9: was 20; a rush offer is a beat in the quiet middle of a stage
 		offerSeconds = 45,
 		seconds = 300,
 		pool = {
@@ -96,6 +112,18 @@ local Retention = {
 	-- TameResult.isNewToIndex and isNewVariant; its thresholds are CollectRule.config. Nothing to tune here but
 	-- whether the small toast shows the copies count:
 	collectToastShowsCopies = true,
+	-- Pass 9 R9 Paint Nest: timed pods on the plot. A pod bought at the pod shop can be opened now or nested; the
+	-- longer the nest, the better the luck (the global luck cap still applies). Overnight never gives below Rare.
+	-- slotStages: the Stage.order that opens each slot (1 = from the start, 21 = Candy_01). No paid skips, ever:
+	-- Quick always exists, so nobody has to wait long.
+	nest = {
+		tiers = {
+			{ id = "Quick", minutes = 10, luck = 1.25 },
+			{ id = "Nap", minutes = 60, luck = 2 },
+			{ id = "Overnight", minutes = 480, luck = 3, minRarity = "Rare" },
+		},
+		slotStages = { 1, 21 },
+	},
 }
 
 return Retention

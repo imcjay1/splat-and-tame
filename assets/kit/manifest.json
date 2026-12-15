@@ -59649,6 +59649,409 @@
       },
       "glb": "assets/kit/meshes/G_WelcomeArch_B.glb"
     },
+    "H_Banner_A": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "hub",
+        "decor",
+        "banner"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": "92975959061766",
+      "meshId": "130013001156625",
+      "stale": false,
+      "textures": {
+        "hub": "118748067266702"
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        30,
+        4
+      ],
+      "sizeStuds": [
+        5.0,
+        15.0,
+        2.0
+      ],
+      "footprintStuds": [
+        5.0,
+        15.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 120,
+      "parts": [
+        {
+          "name": "H_Banner_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            15.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            7.5,
+            0.0
+          ],
+          "meshId": "130013001156625"
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            7.5,
+            0.0
+          ],
+          "s": [
+            1.0,
+            15.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -1.5,
+            8.5,
+            -0.5
+          ],
+          "s": [
+            2.0,
+            9.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            1.5,
+            8.5,
+            -0.5
+          ],
+          "s": [
+            2.0,
+            9.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            -2.0,
+            13.5,
+            0.0
+          ],
+          "s": [
+            1.0,
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            2.0,
+            13.5,
+            0.0
+          ],
+          "s": [
+            1.0,
+            1.0,
+            2.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/H_Banner_A.glb"
+    },
+    "H_Banner_B": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "hub",
+        "decor",
+        "banner"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": "92975959061766",
+      "meshId": "114218140472261",
+      "stale": false,
+      "textures": {
+        "hub": "89771102899086"
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        30,
+        4
+      ],
+      "sizeStuds": [
+        5.0,
+        15.0,
+        2.0
+      ],
+      "footprintStuds": [
+        5.0,
+        15.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 120,
+      "parts": [
+        {
+          "name": "H_Banner_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            15.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            7.5,
+            0.0
+          ],
+          "meshId": "114218140472261"
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            7.5,
+            0.0
+          ],
+          "s": [
+            1.0,
+            15.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -1.5,
+            8.5,
+            -0.5
+          ],
+          "s": [
+            2.0,
+            9.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            1.5,
+            8.5,
+            -0.5
+          ],
+          "s": [
+            2.0,
+            9.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            -2.0,
+            13.5,
+            0.0
+          ],
+          "s": [
+            1.0,
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            2.0,
+            13.5,
+            0.0
+          ],
+          "s": [
+            1.0,
+            1.0,
+            2.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/H_Banner_B.glb"
+    },
+    "H_BoardMount_A": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "hub",
+        "board"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": "92975959061766",
+      "meshId": "76604808225569",
+      "stale": false,
+      "textures": {
+        "hub": "128645082696302"
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        30,
+        6
+      ],
+      "sizeStuds": [
+        16.0,
+        15.0,
+        3.0
+      ],
+      "footprintStuds": [
+        16.0,
+        15.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 126,
+      "parts": [
+        {
+          "name": "H_BoardMount_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            15.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            7.5,
+            0.0
+          ],
+          "meshId": "76604808225569"
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "s": [
+            16.0,
+            1.0,
+            3.0
+          ]
+        },
+        {
+          "c": [
+            -7.0,
+            7.5,
+            0.0
+          ],
+          "s": [
+            2.0,
+            13.0,
+            3.0
+          ]
+        },
+        {
+          "c": [
+            7.0,
+            7.5,
+            0.0
+          ],
+          "s": [
+            2.0,
+            13.0,
+            3.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            13.5,
+            0.0
+          ],
+          "s": [
+            12.0,
+            1.0,
+            3.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            14.5,
+            0.0
+          ],
+          "s": [
+            14.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "sockets": {
+        "boardFront": {
+          "face": "Front",
+          "sizeStuds": [
+            12,
+            10
+          ],
+          "centreStuds": [
+            0,
+            7.5,
+            0
+          ],
+          "note": "the open frame between the pillars, plinth top 1 to header 14"
+        }
+      },
+      "glb": "assets/kit/meshes/H_BoardMount_A.glb"
+    },
     "H_EggShop_A": {
       "category": "building",
       "group": "hub",
@@ -59867,6 +60270,266 @@
         }
       },
       "glb": "assets/kit/meshes/H_EggShop_A.glb"
+    },
+    "H_FlowerBed_A": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "hub",
+        "decor",
+        "flowers"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": "92975959061766",
+      "meshId": "93603954922621",
+      "stale": false,
+      "textures": {
+        "hub": "88645992002003"
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        16,
+        4,
+        16
+      ],
+      "sizeStuds": [
+        8.0,
+        2.0,
+        8.0
+      ],
+      "footprintStuds": [
+        8.0,
+        2.0,
+        8.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 312,
+      "parts": [
+        {
+          "name": "H_FlowerBed_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            2.0,
+            8.0
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": "93603954922621"
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "s": [
+            8.0,
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            0.5,
+            -2.0
+          ],
+          "s": [
+            6.0,
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            0.5,
+            2.0
+          ],
+          "s": [
+            6.0,
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -1.0,
+            0.5,
+            3.5
+          ],
+          "s": [
+            2.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            1.0,
+            0.5,
+            -3.5
+          ],
+          "s": [
+            2.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/H_FlowerBed_A.glb"
+    },
+    "H_FlowerBed_B": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "hub",
+        "decor",
+        "flowers"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": "92975959061766",
+      "meshId": "102659101966219",
+      "stale": false,
+      "textures": {
+        "hub": "105831080362212"
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        16,
+        4,
+        16
+      ],
+      "sizeStuds": [
+        8.0,
+        2.0,
+        8.0
+      ],
+      "footprintStuds": [
+        8.0,
+        2.0,
+        8.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 292,
+      "parts": [
+        {
+          "name": "H_FlowerBed_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            2.0,
+            8.0
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": "102659101966219"
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "s": [
+            8.0,
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            0.5,
+            -2.0
+          ],
+          "s": [
+            6.0,
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            0.5,
+            2.0
+          ],
+          "s": [
+            6.0,
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -1.0,
+            0.5,
+            3.5
+          ],
+          "s": [
+            2.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            1.0,
+            0.5,
+            -3.5
+          ],
+          "s": [
+            2.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/H_FlowerBed_B.glb"
     },
     "H_Fountain_A": {
       "category": "prop",
@@ -60280,6 +60943,150 @@
       ],
       "sockets": null,
       "glb": "assets/kit/meshes/H_GardenBed_A.glb"
+    },
+    "H_GroupBoard_A": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "hub",
+        "board",
+        "sign"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": "92975959061766",
+      "meshId": "123113613266624",
+      "stale": false,
+      "textures": {
+        "hub": "83079783996833"
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        28,
+        4
+      ],
+      "sizeStuds": [
+        12.0,
+        14.0,
+        2.0
+      ],
+      "footprintStuds": [
+        12.0,
+        14.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 104,
+      "parts": [
+        {
+          "name": "H_GroupBoard_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            12.0,
+            14.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            7.0,
+            0.0
+          ],
+          "meshId": "123113613266624"
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "s": [
+            12.0,
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            7.0,
+            -0.5
+          ],
+          "s": [
+            12.0,
+            12.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            -5.5,
+            6.5,
+            0.5
+          ],
+          "s": [
+            1.0,
+            11.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            5.5,
+            6.5,
+            0.5
+          ],
+          "s": [
+            1.0,
+            11.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            -0.5,
+            13.5,
+            -0.5
+          ],
+          "s": [
+            3.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "sockets": {
+        "plateFront": {
+          "face": "Front",
+          "sizeStuds": [
+            10,
+            8.5
+          ],
+          "centreStuds": [
+            0,
+            6.25,
+            -1.0
+          ],
+          "note": "cream panel, flush with the board's front face (z = 1 stud in front of the pivot)"
+        }
+      },
+      "glb": "assets/kit/meshes/H_GroupBoard_A.glb"
     },
     "H_HeroFountain_A": {
       "category": "prop",
@@ -61042,6 +61849,196 @@
       ],
       "sockets": null,
       "glb": "assets/kit/meshes/H_House_C.glb"
+    },
+    "H_Lantern_A": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "hub",
+        "decor",
+        "light"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": "92975959061766",
+      "meshId": "104287421863095",
+      "stale": false,
+      "textures": {
+        "hub": "104671254705056"
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        6,
+        20,
+        6
+      ],
+      "sizeStuds": [
+        3.0,
+        10.0,
+        3.0
+      ],
+      "footprintStuds": [
+        3.0,
+        10.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -5.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 92,
+      "parts": [
+        {
+          "name": "H_Lantern_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            10.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            5.0,
+            0.0
+          ],
+          "meshId": "104287421863095"
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "s": [
+            3.0,
+            1.0,
+            3.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            5.5,
+            0.0
+          ],
+          "s": [
+            1.0,
+            9.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            -1.0,
+            8.0,
+            0.0
+          ],
+          "s": [
+            1.0,
+            2.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            8.0,
+            -1.0
+          ],
+          "s": [
+            1.0,
+            2.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            8.0,
+            1.0
+          ],
+          "s": [
+            1.0,
+            2.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            1.0,
+            8.0,
+            0.0
+          ],
+          "s": [
+            1.0,
+            2.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            -1.0,
+            8.5,
+            -1.0
+          ],
+          "s": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            -1.0,
+            8.5,
+            1.0
+          ],
+          "s": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            1.0,
+            8.5,
+            -1.0
+          ],
+          "s": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            1.0,
+            8.5,
+            1.0
+          ],
+          "s": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/H_Lantern_A.glb"
     },
     "H_LawnTerrace_A": {
       "category": "terrain",
@@ -62108,6 +63105,217 @@
       ],
       "sockets": null,
       "glb": "assets/kit/meshes/H_PlazaTile_C.glb"
+    },
+    "H_Pond_A": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "hub",
+        "decor",
+        "water"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": "92975959061766",
+      "meshId": "81021140046886",
+      "stale": false,
+      "textures": {
+        "hub": "122559969601002"
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        4,
+        24
+      ],
+      "sizeStuds": [
+        12.0,
+        2.0,
+        12.0
+      ],
+      "footprintStuds": [
+        12.0,
+        2.0,
+        12.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 694,
+      "parts": [
+        {
+          "name": "H_Pond_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            12.0,
+            2.0,
+            12.0
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": "81021140046886"
+        },
+        {
+          "name": "H_Pond_A_Water",
+          "material": "Glass",
+          "textured": false,
+          "role": "water",
+          "transparency": 0.35,
+          "colour": {
+            "hub": "#5FBDEB"
+          },
+          "size": [
+            10.0,
+            0.5,
+            10.0
+          ],
+          "centre": [
+            0.0,
+            0.25,
+            0.0
+          ],
+          "meshId": "126215819309271"
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            -0.5,
+            0.5,
+            -1.5
+          ],
+          "s": [
+            11.0,
+            1.0,
+            3.0
+          ]
+        },
+        {
+          "c": [
+            -0.5,
+            0.5,
+            1.5
+          ],
+          "s": [
+            11.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            -0.5,
+            0.5,
+            -3.5
+          ],
+          "s": [
+            9.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "s": [
+            11.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            0.5,
+            3.0
+          ],
+          "s": [
+            10.0,
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            0.5,
+            4.5
+          ],
+          "s": [
+            8.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            0.5,
+            -4.5
+          ],
+          "s": [
+            6.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            0.5,
+            0.5,
+            -5.5
+          ],
+          "s": [
+            3.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            1.0,
+            0.5,
+            5.5
+          ],
+          "s": [
+            2.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            5.5,
+            0.5,
+            -1.0
+          ],
+          "s": [
+            1.0,
+            1.0,
+            2.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/H_Pond_A.glb"
     },
     "H_Portal_Candy": {
       "category": "gate",
@@ -63269,6 +64477,296 @@
       ],
       "sockets": null,
       "glb": "assets/kit/meshes/H_SkillShrine_A.glb"
+    },
+    "H_WayPost_A": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "hub",
+        "sign",
+        "decor"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": "92975959061766",
+      "meshId": "133076395164203",
+      "stale": false,
+      "textures": {
+        "hub": "132109837149490"
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        26,
+        23,
+        4
+      ],
+      "sizeStuds": [
+        12.0,
+        11.5,
+        2.0
+      ],
+      "footprintStuds": [
+        13.0,
+        11.5,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -5.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 116,
+      "parts": [
+        {
+          "name": "H_WayPost_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            12.0,
+            11.5,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            5.75,
+            0.0
+          ],
+          "meshId": "133076395164203"
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "s": [
+            3.0,
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            6.0,
+            0.0
+          ],
+          "s": [
+            1.0,
+            10.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -3.0,
+            6.5,
+            0.0
+          ],
+          "s": [
+            5.0,
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            3.0,
+            8.5,
+            0.0
+          ],
+          "s": [
+            5.0,
+            1.0,
+            2.0
+          ]
+        }
+      ],
+      "sockets": {
+        "boardUpper": {
+          "sizeStuds": [
+            5.5,
+            1.5
+          ],
+          "centreStuds": [
+            2.75,
+            8.75,
+            0
+          ],
+          "depthStuds": 1.0,
+          "note": "points +X"
+        },
+        "boardLower": {
+          "sizeStuds": [
+            5.5,
+            1.5
+          ],
+          "centreStuds": [
+            -2.75,
+            6.25,
+            0
+          ],
+          "depthStuds": 1.0,
+          "note": "A: points -X; B: centre x +2.75, points +X"
+        }
+      },
+      "glb": "assets/kit/meshes/H_WayPost_A.glb"
+    },
+    "H_WayPost_B": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "hub",
+        "sign",
+        "decor"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": "92975959061766",
+      "meshId": "115541455740380",
+      "stale": false,
+      "textures": {
+        "hub": "92241369594650"
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        26,
+        23,
+        4
+      ],
+      "sizeStuds": [
+        7.5,
+        11.5,
+        2.0
+      ],
+      "footprintStuds": [
+        13.0,
+        11.5,
+        2.0
+      ],
+      "pivotOffset": [
+        -2.25,
+        -5.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 108,
+      "parts": [
+        {
+          "name": "H_WayPost_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            7.5,
+            11.5,
+            2.0
+          ],
+          "centre": [
+            2.25,
+            5.75,
+            0.0
+          ],
+          "meshId": "115541455740380"
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "s": [
+            3.0,
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            6.0,
+            0.0
+          ],
+          "s": [
+            1.0,
+            10.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            3.0,
+            6.5,
+            0.0
+          ],
+          "s": [
+            5.0,
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            3.0,
+            8.5,
+            0.0
+          ],
+          "s": [
+            5.0,
+            1.0,
+            2.0
+          ]
+        }
+      ],
+      "sockets": {
+        "boardUpper": {
+          "sizeStuds": [
+            5.5,
+            1.5
+          ],
+          "centreStuds": [
+            2.75,
+            8.75,
+            0
+          ],
+          "depthStuds": 1.0,
+          "note": "points +X"
+        },
+        "boardLower": {
+          "sizeStuds": [
+            5.5,
+            1.5
+          ],
+          "centreStuds": [
+            -2.75,
+            6.25,
+            0
+          ],
+          "depthStuds": 1.0,
+          "note": "A: points -X; B: centre x +2.75, points +X"
+        }
+      },
+      "glb": "assets/kit/meshes/H_WayPost_B.glb"
     },
     "K_Cloud_L_A": {
       "category": "prop",
@@ -102366,6 +103864,180 @@
       },
       "glb": "assets/kit/meshes/P_IndexBoard_A.glb"
     },
+    "P_NestPedestal_A": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "plot",
+        "nest"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": "92975959061766",
+      "meshId": "129201168881781",
+      "stale": false,
+      "textures": {
+        "hub": "91783388731201"
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        8,
+        6,
+        8
+      ],
+      "sizeStuds": [
+        4.0,
+        3.0,
+        4.0
+      ],
+      "footprintStuds": [
+        4.0,
+        3.0,
+        4.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 252,
+      "parts": [
+        {
+          "name": "P_NestPedestal_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            3.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "meshId": "129201168881781"
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "s": [
+            4.0,
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            0.5,
+            -1.5
+          ],
+          "s": [
+            2.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            0.5,
+            1.5
+          ],
+          "s": [
+            2.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "s": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            -1.5,
+            2.5,
+            0.0
+          ],
+          "s": [
+            1.0,
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            2.5,
+            -1.5
+          ],
+          "s": [
+            2.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            2.5,
+            1.5
+          ],
+          "s": [
+            2.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            1.5,
+            2.5,
+            0.0
+          ],
+          "s": [
+            1.0,
+            1.0,
+            2.0
+          ]
+        }
+      ],
+      "sockets": {
+        "nestTop": {
+          "centreStuds": [
+            0,
+            2.5,
+            0
+          ],
+          "note": "where the pod sits (inside the bowl)"
+        }
+      },
+      "glb": "assets/kit/meshes/P_NestPedestal_A.glb"
+    },
     "P_PenFence_A": {
       "category": "fence",
       "group": "hub",
@@ -102748,6 +104420,146 @@
       },
       "glb": "assets/kit/meshes/P_PenFence_A_Lite.glb"
     },
+    "P_PenFence_Duo_A": {
+      "category": "fence",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "pen",
+        "fence",
+        "plot"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": "92975959061766",
+      "meshId": "115898299974531",
+      "stale": false,
+      "textures": {
+        "hub": "88004686533083"
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        56,
+        22,
+        56
+      ],
+      "sizeStuds": [
+        28.0,
+        10.0,
+        28.0
+      ],
+      "footprintStuds": [
+        28.0,
+        11.0,
+        28.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -5.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 624,
+      "parts": [
+        {
+          "name": "P_PenFence_Duo_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            28.0,
+            10.0,
+            28.0
+          ],
+          "centre": [
+            0.0,
+            5.0,
+            0.0
+          ],
+          "meshId": "115898299974531"
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            -12.0,
+            2.0,
+            -12.0
+          ],
+          "s": [
+            4.0,
+            4.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            -12.0,
+            2.0,
+            12.0
+          ],
+          "s": [
+            4.0,
+            4.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            12.0,
+            2.0,
+            -12.0
+          ],
+          "s": [
+            4.0,
+            4.0,
+            4.0
+          ]
+        },
+        {
+          "c": [
+            12.0,
+            2.0,
+            12.0
+          ],
+          "s": [
+            4.0,
+            4.0,
+            4.0
+          ]
+        }
+      ],
+      "sockets": {
+        "gateGapFront": {
+          "widthStuds": 8,
+          "centreX": 0
+        },
+        "gateGapBack": {
+          "widthStuds": 8,
+          "centreX": 0
+        },
+        "plateFront": {
+          "face": "Front",
+          "sizeStuds": [
+            7,
+            2.2
+          ],
+          "centreStuds": [
+            0,
+            8.25,
+            -14
+          ],
+          "note": "gate lintel sign plate, flush with the front bounding face (BoardText.SOCKETS.plot)"
+        }
+      },
+      "glb": "assets/kit/meshes/P_PenFence_Duo_A.glb"
+    },
     "P_PenFloor_A": {
       "category": "tile",
       "group": "hub",
@@ -103067,6 +104879,171 @@
       ],
       "sockets": null,
       "glb": "assets/kit/meshes/P_PlotBorder_B.glb"
+    },
+    "P_PlotTrophy_A": {
+      "category": "prop",
+      "group": "hub",
+      "tier": "S",
+      "tags": [
+        "plot",
+        "decor"
+      ],
+      "solid": false,
+      "island": "hub",
+      "texture": "unique",
+      "modelAssetId": "92975959061766",
+      "meshId": "121612613033900",
+      "stale": false,
+      "textures": {
+        "hub": "128489356707936"
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        18,
+        10
+      ],
+      "sizeStuds": [
+        5.0,
+        8.0,
+        5.0
+      ],
+      "footprintStuds": [
+        5.0,
+        9.0,
+        5.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 148,
+      "parts": [
+        {
+          "name": "P_PlotTrophy_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            8.0,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "meshId": "121612613033900"
+        }
+      ],
+      "collision": [
+        {
+          "c": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "s": [
+            5.0,
+            3.0,
+            5.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            5.5,
+            0.0
+          ],
+          "s": [
+            1.0,
+            5.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            0.0,
+            6.0,
+            -1.0
+          ],
+          "s": [
+            3.0,
+            4.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            -1.0,
+            6.0,
+            0.5
+          ],
+          "s": [
+            1.0,
+            4.0,
+            2.0
+          ]
+        },
+        {
+          "c": [
+            0.5,
+            6.0,
+            1.0
+          ],
+          "s": [
+            2.0,
+            4.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            1.0,
+            6.0,
+            0.0
+          ],
+          "s": [
+            1.0,
+            4.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            -2.0,
+            6.5,
+            0.0
+          ],
+          "s": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "c": [
+            2.0,
+            6.5,
+            0.0
+          ],
+          "s": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "sockets": null,
+      "glb": "assets/kit/meshes/P_PlotTrophy_A.glb"
     },
     "P_RebirthShrine_A": {
       "category": "prop",
@@ -156606,11 +158583,11 @@
       "solid": false,
       "island": "any",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "92975959061766",
+      "meshId": "107986454502984",
       "stale": false,
       "textures": {
-        "meadow": null,
+        "meadow": "76096191955706",
         "candy": null,
         "crystal": null,
         "storm": null
@@ -156662,7 +158639,7 @@
             0.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "107986454502984"
         }
       ],
       "collision": [
@@ -157199,7 +159176,6 @@
         "candy_db": "77057869479001",
         "candy_eb": "133600491943201",
         "crystal_eb": "117891899043203",
-        "hub": "99174279602006",
         "meadow_ab": "87801552934563",
         "meadow_b": "138320852298300",
         "meadow_bb": "138320852298300",
@@ -157221,7 +159197,6 @@
         "candy_db",
         "candy_eb",
         "crystal_eb",
-        "hub",
         "meadow_ab",
         "meadow_b",
         "meadow_bb",
@@ -157476,11 +159451,11 @@
       "solid": false,
       "island": "any",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "92975959061766",
+      "meshId": "125607369976598",
       "stale": false,
       "textures": {
-        "meadow": null,
+        "meadow": "114163953616952",
         "candy": null,
         "crystal": null,
         "storm": null
@@ -157532,7 +159507,7 @@
             0.25,
             0.0
           ],
-          "meshId": null
+          "meshId": "125607369976598"
         }
       ],
       "collision": [

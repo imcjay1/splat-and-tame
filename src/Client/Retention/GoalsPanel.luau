@@ -309,18 +309,11 @@ local function setRows(state: any, parent: Instance)
 	return out
 end
 
--- Coins of the next gate (the rewards are shares of it); the gate sign's own number.
+-- Coins of the next gate (the rewards are shares of it): the pure Sessions9.gateCoins the server pays with
+-- (display9: what a row shows is what the claim pays).
+local S9 = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("Sessions9")) :: any
 function GoalsPanel.gateCoins(state: any): number
-	local nextOrder = math.min((state.highestStage or 1) + 1, #Config.Stages)
-	local st = Deps.stages.byOrder[nextOrder]
-	if st then
-		for _, req in st.gate or {} do
-			if req.kind == "Coins" and type(req.amount) == "number" then
-				return req.amount
-			end
-		end
-	end
-	return 100
+	return S9.gateCoins(Deps.stages.byOrder, #Config.Stages, state.highestStage or 1)
 end
 
 ------------------------------------------------------------------------ build and render

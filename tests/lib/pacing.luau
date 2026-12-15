@@ -38,23 +38,73 @@ local Rolls = require("../../src/Shared/Logic/Rolls")
 local Progress = require("../../src/Shared/Logic/Progress")
 local Gates = require("../../src/Shared/Logic/Gates")
 local Design4 = require("../../src/Shared/Logic/Design4")
+local Movement = require("../../src/Shared/Config/Movement") :: any
+local QuestsCfg = Quests
+local QuestLogic = require("../../src/Shared/Logic/Quests")
+local BudgetCfg = require("../../src/Shared/Config/EconBudget") :: any
+local EconBudget = require("../../src/Shared/Logic/EconBudget")
+local UnlocksCfg = require("../../src/Shared/Config/Unlocks") :: { any }
+local SessionsCfg = require("../../src/Shared/Config/Sessions") :: any
 
 local Pacing = {}
 Pacing.SEEDS = 6
 
+-- Pass 9 additions to the profile (econ9, docs/economy9.md):
+--   aimSeconds + seekStuds / speed = time to reach and line up the next creature. speed comes from Config.Movement
+--     (walk 20, sprint x1.5) and the share of travel spent sprinting; pass 4's 5.0 s at Roblox's 16 studs/s was
+--     1.5 s + 56 studs. gateWalkStuds: the walk from where the gate opens into the new stage.
+--   firstSessionMinutes: a new player's first sitting (the first hour is played in one go, no away coins in it).
+--   claimSeconds: how long a finished quest or milestone waits before the player claims it.
+--   flockJoin: share of Golden Flocks (every Economy.flock.intervalSeconds of play) the player joins, 2 tames each.
+--   rushAccept: share of rush offers taken (all succeed: 12 tames in 5 minutes is about 2 minutes of play).
+--   onboarding: true = the first session pays the onboarding cards' seconds (ONBOARDING below).
+--   assistRate: share of tames that also give an assist tame (Team Tame, creatures/teamtame9; 0 = solo play).
 export type Profile = {
-	name: string, accuracy: number, seekSeconds: number, active: number, bestOf: number, chest: number,
-	questMinutes: number, sink: number, damagePoints: number, coinPoints: number, sessionMinutes: number,
-	sessionsPerDay: number, starRate: number,
+	name: string, accuracy: number, aimSeconds: number, seekStuds: number, sprintShare: number, gateWalkStuds: number,
+	active: number, bestOf: number, chest: number, sink: number, damagePoints: number, coinPoints: number,
+	sessionMinutes: number, firstSessionMinutes: number, sessionsPerDay: number, starRate: number, claimSeconds: number,
+	flockJoin: number, rushAccept: number, onboarding: boolean, assistRate: number?,
 }
 Pacing.TYPICAL = {
-	name = "typical", accuracy = 0.70, seekSeconds = 5.0, active = 0.75, bestOf = 1, chest = 0.7, questMinutes = 14,
-	sink = 0.35, damagePoints = 0.30, coinPoints = 0.30, sessionMinutes = 30, sessionsPerDay = 1, starRate = 0,
+	name = "typical", accuracy = 0.70, aimSeconds = 1.5, seekStuds = 56, sprintShare = 0.3, gateWalkStuds = 90, active = 0.75,
+	bestOf = 1, chest = 0.7, sink = 0.35, damagePoints = 0.30, coinPoints = 0.30, sessionMinutes = 30, firstSessionMinutes = 60,
+	sessionsPerDay = 1, starRate = 0, claimSeconds = 20, flockJoin = 0.5, rushAccept = 0.6, onboarding = true,
 } :: Profile
 Pacing.ENGAGED = {
-	name = "engaged", accuracy = 0.90, seekSeconds = 3.5, active = 0.90, bestOf = 2, chest = 1.0, questMinutes = 7,
-	sink = 0.30, damagePoints = 0.40, coinPoints = 0.40, sessionMinutes = 60, sessionsPerDay = 2, starRate = 1,
+	name = "engaged", accuracy = 0.90, aimSeconds = 1.2, seekStuds = 37, sprintShare = 0.7, gateWalkStuds = 90, active = 0.90,
+	bestOf = 2, chest = 1.0, sink = 0.30, damagePoints = 0.40, coinPoints = 0.40, sessionMinutes = 60, firstSessionMinutes = 60,
+	sessionsPerDay = 2, starRate = 1, claimSeconds = 8, flockJoin = 0.9, rushAccept = 0.9, onboarding = true,
 } :: Profile
+-- The design review's day 3 to 7 player (docs/retention9.md 3.1): typical skill, one 20-minute session a day.
+Pacing.DAILY20 = table.clone(Pacing.TYPICAL) :: Profile
+Pacing.DAILY20.name = "daily20"
+Pacing.DAILY20.sessionMinutes = 20
+Pacing.DAILY20.firstSessionMinutes = 20
+
+-- Average travel speed (studs/s) from Config.Movement and the share of travel spent sprinting.
+function Pacing.speed(p: Profile): number
+	local walk = Movement.baseWalkSpeed
+	local sprint = math.min(Movement.maxWalkSpeed, walk * Movement.sprintMultiplier)
+	return 1 / ((1 - p.sprintShare) / walk + p.sprintShare / sprint)
+end
+function Pacing.seekSeconds(p: Profile): number
+	return p.aimSeconds + p.seekStuds / Pacing.speed(p)
+end
+
+-- First-session seconds the onboarding takes on top of play (cards read, the bridge walked), by trigger. A card is
+-- about 5 s on a phone; the bridge from the plot to Meadow_01 is 262 studs (Movement.luau: 13.1 s at walk speed).
+local ONBOARDING: { [string]: number } = {
+	-- R1 quiet first minute (Config.Onboarding, flow9): four cards in ten minutes, the rest are hint chips
+	tame0 = 1, -- the "Tap to paint it" chip and the 15-stud walk to the reserved creature
+	tame1 = 5, -- PenIntro card
+	bridge = 262, -- studs, walked once after the first tame
+	stage2 = 2, -- AwayEarnings and QuestsIntro chips
+	level3 = 10, -- SkillsIntro card: open the tree, buy a node
+	stage3 = 10, -- PetsIntro card: open Pets, equip
+	stage4 = 3, -- PetUpgradeIntro chip
+	stage5 = 1, -- GoalChip chip
+}
+Pacing.ONBOARDING = ONBOARDING
 
 local STAND_SHARE = 0.6 -- of the sink pot; the other 40% is pets, fusion and pods
 local POINT_VALUE = 0.04 -- a skill point spent on damage or coins (most nodes are 4% a rank)
@@ -127,13 +177,46 @@ function Pacing.newState(seed: number, profile: Profile?): any
 		stand = { FireRate = 1, PaintStrength = 1, PenSpace = 1, BlasterRange = 1 } :: { [string]: number },
 		level = 1, xp = 0, tames = 0, luckUntil = 0,
 		index = {} :: { [string]: { count: number } }, species = 0, milestones = 0,
-		questsToday = 0, nextQuest = p.questMinutes * 60, sessionLeft = p.sessionMinutes * 60, session = 1, day = 1,
+		sessionLeft = p.firstSessionMinutes * 60, session = 1, day = 1,
 		arrive = { [1] = 0 } :: { [number]: number }, arriveDay = { [1] = 1 } :: { [number]: number },
-		arriveLevel = { [1] = 1 } :: { [number]: number }, arriveInfo = {} :: { [number]: any },
+		arriveLevel = { [1] = 1 } :: { [number]: number }, arriveSession = { [1] = 1 } :: { [number]: number }, arriveInfo = {} :: { [number]: any },
 		levelAt = {} :: { [number]: number }, rebirthAt = {} :: { number },
 		ttk = {} :: { [string]: { number } }, rewardCoins = 0, earned = 0, standCoins = 0, gateCoins = 0,
 		stuckOn = nil :: string?,
+		-- pass 9
+		q = { day = 1, claimedToday = 0, totalClaimed = 0, counter = 0, active = {}, drawn = {} } :: any,
+		pendingClaims = {} :: { any }, -- { at, kind, coins, xp, luck }
+		milestoneDone = { tames = 0, species = 0 } :: { [string]: number },
+		nextFlock = Economy.flock.intervalSeconds, nextRush = Retention.rush.everyMinutes * 60, rushLeft = 0, rushAt = 0,
+		stamps = {} :: { [string]: boolean }, stampCount = 0, alphas = 0, onb = {} :: { [string]: boolean },
+		firstFuse = false, sourceCoins = {} :: { [string]: number }, bonusPoints = 0,
+		sessionStart = 0, giftIdx = 1, spunToday = false,
+		log = nil :: { any }?, samples = nil :: { any }?, nextSample = 0,
 	}
+end
+
+-- Turns on the event log (timeline runs only; the tuner never logs).
+function Pacing.enableLog(state: any)
+	state.log = {}
+	state.samples = {}
+end
+
+local function logEvent(state: any, kind: string, a: any?, b: any?)
+	local log = state.log
+	if log then
+		table.insert(log, { t = state.tm, kind = kind, a = a, b = b })
+	end
+end
+Pacing.logEvent = logEvent
+
+local function cloneQuests(q: any): any
+	local c = table.clone(q)
+	c.drawn = table.clone(q.drawn)
+	c.active = {}
+	for i, quest in q.active do
+		c.active[i] = table.clone(quest)
+	end
+	return c
 end
 
 function Pacing.clone(state: any): any
@@ -145,10 +228,18 @@ function Pacing.clone(state: any): any
 	c.arrive = table.clone(state.arrive)
 	c.arriveDay = table.clone(state.arriveDay)
 	c.arriveLevel = table.clone(state.arriveLevel)
+	c.arriveSession = table.clone(state.arriveSession)
 	c.arriveInfo = table.clone(state.arriveInfo)
 	c.levelAt = table.clone(state.levelAt)
 	c.rebirthAt = table.clone(state.rebirthAt)
 	c.ttk = {} -- the log is per run segment; clones start their own
+	c.q = cloneQuests(state.q)
+	c.pendingClaims = table.clone(state.pendingClaims)
+	c.milestoneDone = table.clone(state.milestoneDone)
+	c.stamps = table.clone(state.stamps)
+	c.onb = table.clone(state.onb)
+	c.sourceCoins = table.clone(state.sourceCoins)
+	c.log, c.samples = nil, nil
 	return c
 end
 
@@ -166,7 +257,7 @@ local function perk(state: any, id: string): number
 	return Costs.perkBonus(Economy.rebirth.perks, state.perks, id)
 end
 local function points(state: any): number
-	return Design4.pointsTotal(Progression, state.level, state.reb, 0)
+	return Design4.pointsTotal(Progression, state.level, state.reb, state.bonusPoints or 0)
 end
 local function treeDamage(state: any): number
 	return math.min(TREE_CAP, POINT_VALUE * points(state) * state.p.damagePoints)
@@ -278,16 +369,45 @@ local function luckNow(state: any): number
 end
 
 ------------------------------------------------------------------------ progression
-local function addXp(state: any, amount: number)
+local podOfIsland: { [string]: string } = {}
+for _, e in EggsCfg.Eggs do
+	if e.minRarity == nil and podOfIsland[e.island] == nil then
+		podOfIsland[e.island] = e.id
+	end
+end
+local fusionStage = 8
+for _, f in UnlocksCfg do
+	if f.id == "Fusion" and f.stage then
+		fusionStage = f.stage
+	end
+end
+
+local eggTame: (any, { any }, string, any) -> () -- forward
+
+local function nextGateCoins(state: any, stages: { any }): number
+	return Progress.nextGateCoins(stages, state.s, Economy)
+end
+
+local function addXp(state: any, amount: number, stages: { any }?)
 	local before = state.level
 	state.level, state.xp = Design4.addXp(Progression, state.level, state.xp, amount)
 	for l = before + 1, state.level do
 		state.levelAt[l] = state.tm
+		logEvent(state, "Level", l)
+		-- Level rewards (Progression.levelRewards, Server/Data/Pass4): a pod of the current island every 5th level,
+		-- a luck boost every 10th.
+		if stages and l % 5 == 0 and Progression.levelRewards.every5 then
+			local here = stages[state.s]
+			local pod = podOfIsland[here.island]
+			if pod then
+				eggTame(state, stages, pod, here)
+				logEvent(state, "Pod", "Level")
+			end
+		end
+		if l % 10 == 0 and Progression.levelRewards.every10 then
+			state.luckUntil = math.max(state.luckUntil, state.tm) + Progression.levelRewards.every10.minutes * 60
+		end
 	end
-end
-
-local function nextGateCoins(state: any, stages: { any }): number
-	return Progress.nextGateCoins(stages, state.s, Economy)
 end
 
 local function buyStands(state: any)
@@ -305,6 +425,7 @@ local function buyStands(state: any)
 		state.sink -= bestCost
 		state.standCoins += bestCost
 		state.stand[bestId] += 1
+		logEvent(state, "Stand", bestId, state.stand[bestId])
 	end
 end
 
@@ -315,10 +436,12 @@ local function earn(state: any, coins: number)
 	buyStands(state)
 end
 
--- A reward is paid whole into the bank (it is aimed at the gate).
-local function reward(state: any, coins: number)
+-- A reward is paid whole into the bank (it is aimed at the gate). source: for the share table (timeline only).
+local function reward(state: any, coins: number, source: string?)
 	state.bank += coins
 	state.rewardCoins += coins
+	local key = source or "Other"
+	state.sourceCoins[key] = (state.sourceCoins[key] or 0) + coins
 end
 
 local function addCreature(state: any, creatureId: string, rarity: string, finish: string, order: number, stages: { any })
@@ -335,6 +458,59 @@ local function addCreature(state: any, creatureId: string, rarity: string, finis
 	end
 end
 
+-- Stage Stamps (docs/retention9.md R5): every species of a stage in the Index. Derived; paid only once
+-- Config.Retention.stamps exists (gateFraction of the next gate and xp).
+local function checkStamps(state: any, stages: { any })
+	for o = 1, state.s do
+		local st = stages[o]
+		if not state.stamps[st.id] then
+			-- the stamp set (Logic/StageStamps): species that spawn there without luck, no rarer than maxRarity
+			local maxRank = RANK[(Retention.stamps and Retention.stamps.maxRarity) or "Epic"] or 4
+			local all = true
+			for _, id in st.species do
+				local r = creatureById[id] and creatureById[id].rarity
+				if r and RANK[r] <= maxRank and (st.rarityWeights[r] or 0) > 0 and state.index[id] == nil then
+					all = false
+					break
+				end
+			end
+			if all then
+				state.stamps[st.id] = true
+				state.stampCount += 1
+				logEvent(state, "Stamp", st.id)
+				local cfg = Retention.stamps
+				if cfg then
+					-- priced on the current gate, as Engine does (Progress.indexRewardBase)
+					reward(state, math.floor((cfg.gateFraction or 0) * Progress.indexRewardBase(stages, state.s, Economy)), "Stamp")
+					addXp(state, cfg.xp or 0, stages)
+					if cfg.pointEvery and state.stampCount % cfg.pointEvery == 0 then
+						state.bonusPoints = (state.bonusPoints or 0) + 1
+					end
+				end
+			end
+		end
+	end
+end
+
+-- Retention milestones (Config.Retention.milestones, Server/Retention): tames and species, claimed by the player.
+local function queueClaim(state: any, kind: string, coins: number, xp: number, extra: any?)
+	table.insert(state.pendingClaims, { at = state.tm + state.p.claimSeconds, kind = kind, coins = coins, xp = xp, extra = extra })
+end
+
+local function checkMilestones(state: any, stages: { any })
+	local m = Retention.milestones
+	local function track(key: string, list: { number }, count: number, r: any)
+		local done = state.milestoneDone[key]
+		while done < #list and count >= list[done + 1] do
+			done += 1
+			queueClaim(state, "Milestone", math.floor(r.gateFraction * nextGateCoins(state, stages)), r.xp, key)
+		end
+		state.milestoneDone[key] = done
+	end
+	track("tames", m.tames, state.tames, m.tameReward)
+	track("species", m.species, state.species, m.speciesReward)
+end
+
 -- Index: first catch coins and milestones (the coin and luck parts; pet XP is not modelled).
 local function indexCatch(state: any, stages: { any }, creatureId: string, rarity: string): boolean
 	local entry = state.index[creatureId]
@@ -344,24 +520,27 @@ local function indexCatch(state: any, stages: { any }, creatureId: string, rarit
 	end
 	state.index[creatureId] = { count = 1 }
 	state.species += 1
+	logEvent(state, "Species", creatureId, rarity)
 	local base = Progress.indexRewardBase(stages, state.s, Economy)
-	reward(state, Progress.firstCatchCoins(rarity, base, Economy))
+	reward(state, Progress.firstCatchCoins(rarity, base, Economy), "Index")
 	local reached = math.floor(state.species / Economy.index.milestoneEvery)
 	while state.milestones < reached do
 		state.milestones += 1
 		local r = Progress.milestoneReward(state.milestones, Economy)
+		logEvent(state, "IndexMilestone", state.milestones, r.kind)
 		if r.kind == "Coins" then
-			reward(state, Progress.milestoneCoins(r, base))
+			reward(state, Progress.milestoneCoins(r, base), "Index")
 		elseif r.kind == "LuckBoost" then
 			state.luckUntil = math.max(state.luckUntil, state.tm) + r.minutes * 60
 		end
 	end
+	checkStamps(state, stages)
 	return true
 end
 
-local function tameXp(state: any, st: any, rarity: string, isNew: boolean)
+local function tameXp(state: any, st: any, rarity: string, isNew: boolean, stages: { any })
 	local base = (Progression.tameXp[rarity] or 0) * (Progression.islandXp[st.island] or 1)
-	addXp(state, base * (if isNew then Progression.firstCatchMultiplier else 1))
+	addXp(state, base * (if isNew then Progression.firstCatchMultiplier else 1), stages)
 end
 
 -- One creature from a stage's own list (a wild tame or a pod): the band's Mythic and Secret roll, the variant.
@@ -376,8 +555,8 @@ local function rollAt(state: any, st: any, rarity: string, luck: number): (strin
 	return creatureId, rarity, finish
 end
 
--- One free pod (first-entry Egg reward): a stage egg rolls its own stage, an island pod the stage it is won on.
-local function eggTame(state: any, stages: { any }, eggId: string, here: any)
+-- One free pod (first-entry Egg reward, level pod): a stage egg rolls its own stage, an island pod the stage it is won on.
+eggTame = function(state: any, stages: { any }, eggId: string, here: any)
 	local se = stageEggById[eggId]
 	local stage = here
 	local luck = luckNow(state)
@@ -397,63 +576,354 @@ local function eggTame(state: any, stages: { any }, eggId: string, here: any)
 	local rarity = Rolls.pickStageRarity(Rarities, stage.rarityWeights, luck, rngFn(state))
 	local creatureId, finalRarity, finish = rollAt(state, stage, rarity, luck)
 	addCreature(state, creatureId, finalRarity, finish, stage.order, stages)
-	tameXp(state, stage, finalRarity, indexCatch(state, stages, creatureId, finalRarity))
+	tameXp(state, stage, finalRarity, indexCatch(state, stages, creatureId, finalRarity), stages)
+end
+
+------------------------------------------------------------------------ quests (Config.Quests through Logic/Quests)
+local function slotCount(state: any): number
+	local n = 0
+	for _, o in state.slotOrders or {} do
+		if state.s >= o then
+			n += 1
+		end
+	end
+	return n
+end
+
+local function questCtx(state: any, stages: { any }): any
+	local hasNew = false
+	for o = 1, state.s do
+		for _, id in stages[o].species do
+			if state.index[id] == nil then
+				hasNew = true
+				break
+			end
+		end
+		if hasNew then
+			break
+		end
+	end
+	local gate = nextGateCoins(state, stages)
+	return {
+		position = Progress.position(state.s, #stages), highestStage = state.s, island = stages[state.s].island,
+		nextGate = gate, equippedCount = slotCount(state),
+		hasUnopenedChest = state.s >= 1, canEquip = false, hasIncome = #state.pen > 0,
+		canVisit = state.s < #stages and state.bank >= gate * 0.8, hasNewSpecies = hasNew,
+		hasLevelablePet = slotCount(state) > 0, hasAlpha = state.alphas > 0, rng = rngFn(state),
+		coinShare = EconBudget.sessionShare(BudgetCfg, state.s),
+	}
+end
+
+local function fillQuests(state: any, stages: { any })
+	if not state.questsOpen then
+		return
+	end
+	local q = state.q
+	local open = QuestLogic.openSlots(q, QuestsCfg)
+	if open <= 0 then
+		return
+	end
+	local ctx = questCtx(state, stages)
+	for _ = 1, open do
+		local quest, def = QuestLogic.draw(QuestsCfg, ctx, q.active, q.drawn)
+		if quest == nil or def == nil then
+			break
+		end
+		q.counter += 1
+		quest.id = "q" .. q.counter
+		QuestLogic.noteDrawn(q, def.id)
+		table.insert(q.active, quest)
+	end
+end
+
+local function questEvent(state: any, stages: { any }, ev: any)
+	if not state.questsOpen then
+		return
+	end
+	local applied = QuestLogic.apply(state.q, ev, QuestsCfg)
+	for _, quest in applied.completed do
+		queueClaim(state, "Quest", QuestLogic.rewardCoins(quest, nextGateCoins(state, stages), QuestsCfg.minCoins),
+			Progression.questXp[quest.tier] or 0, quest)
+	end
+end
+
+-- Claims everything whose claim time has come (quests, milestones, rush).
+local function settleClaims(state: any, stages: { any })
+	if #state.pendingClaims == 0 then
+		return
+	end
+	local keep = {}
+	local list = state.pendingClaims
+	state.pendingClaims = keep
+	for _, c in list do
+		if c.at <= state.tm then
+			reward(state, c.coins, c.kind)
+			addXp(state, c.xp * (Progression.islandXp[stages[state.s].island] or 1), stages)
+			logEvent(state, c.kind, if c.kind == "Quest" then c.extra.def else c.extra)
+			if c.kind == "Quest" then
+				local q = state.q
+				-- by id: a cloned state (the tuner's) holds copies of the quest tables, not the ones queued here
+				for i, quest in q.active do
+					if quest.id == c.extra.id then
+						table.remove(q.active, i)
+						break
+					end
+				end
+				q.claimedToday += 1
+				q.totalClaimed += 1
+				if c.extra.bonus and c.extra.bonus.kind == "LuckBoost" then
+					state.luckUntil = math.max(state.luckUntil, state.tm) + (c.extra.bonus.minutes or 0) * 60
+				end
+				fillQuests(state, stages)
+			end
+		else
+			table.insert(keep, c)
+		end
+	end
+end
+
+-- Away coins: one capped claim at the start of every session after the first (a lump on the welcome-back card).
+local function offlineClaim(state: any, stages: { any })
+	local tier = Design4.streakTier(Retention, state.day)
+	local away = 24 * 3600 / state.p.sessionsPerDay - state.p.sessionMinutes * 60
+	local _, seconds, _, rate = Design4.offlineCoins(Retention, 1, math.max(0, away), 0, 0, if tier then tier.offlineCapHours else 0, state.s)
+	local coins = income(state, stages) * seconds * rate
+	if coins > 0 then
+		earn(state, coins)
+		state.sourceCoins.Offline = (state.sourceCoins.Offline or 0) + coins
+		logEvent(state, "Offline", coins)
+	end
+end
+
+local function newSession(state: any, stages: { any })
+	state.sessionLeft = state.p.sessionMinutes * 60
+	state.session += 1
+	state.sessionStart, state.giftIdx = state.tm, 1
+	if (state.session - 1) % state.p.sessionsPerDay == 0 then
+		state.day += 1
+		state.spunToday = false
+		QuestLogic.rotate(state.q, state.day * QuestLogic.SECONDS_PER_DAY)
+		fillQuests(state, stages)
+		logEvent(state, "Daily", state.day)
+	end
+	logEvent(state, "Session", state.session)
+	offlineClaim(state, stages)
+end
+
+-- Extra reward sources still being built (Config.EconBudget, `live` ones only): their budgeted minutes of
+-- progress per hour, paid as a steady stream so the tuner prices gates with them in.
+local EXPLICIT: { [string]: boolean } = { PlaytimeGift = true, DailySpin = true, StageStamp = true } -- paid where they fall
+local function budgetStream(state: any, stages: { any }, wall: number)
+	for _, src in EconBudget.liveSources(BudgetCfg) do
+		if EXPLICIT[src.id] then
+			continue
+		end
+		local rate = EconBudget.progressRate(BudgetCfg, stages, Economy, state.s)
+		reward(state, src.minutesPerHour * rate * wall / 60, src.id)
+	end
+end
+
+-- Golden Flock: every intervalSeconds of play; a joining player tames 2 of its creatures (Rare..Legendary that the
+-- stage carries), each paying tameRewardIncomeSeconds of its own income on top.
+local function flockTames(state: any, stages: { any })
+	local st = stages[state.s]
+	local rng = rngFn(state)
+	local w: { [string]: number } = {}
+	local any = false
+	for r, v in Economy.flock.rarityWeights do
+		if st.rarityWeights[r] then
+			w[r] = v
+			any = true
+		end
+	end
+	if not any then
+		w = { Rare = 1 }
+		if not st.rarityWeights.Rare then
+			w = { Uncommon = 1 }
+		end
+	end
+	for _ = 1, 2 do
+		local rarity = Rolls.pickStageRarity(Rarities, w, 1, rng)
+		local creatureId, finalRarity, finish = rollAt(state, st, rarity, luckNow(state) * Economy.flock.finishLuckMultiplier)
+		addCreature(state, creatureId, finalRarity, finish, st.order, stages)
+		state.tames += 1
+		reward(state, LAD[finalRarity] * st.incomeScale * Economy.flock.tameRewardIncomeSeconds, "Flock")
+		local isNew = indexCatch(state, stages, creatureId, finalRarity)
+		tameXp(state, st, finalRarity, isNew, stages)
+		questEvent(state, stages, { kind = "Tame", rank = RANK[finalRarity], island = st.island, source = "Flock", isNew = isNew })
+	end
+	logEvent(state, "Flock")
+end
+
+-- Config.Sessions: a gift or spin-wheel reward (Logic/Sessions9.bundle; coins on the next gate).
+local function sessionReward(state: any, stages: { any }, r: any, source: string)
+	if r.gateFraction then
+		-- Server/Data/Pass4.grantBundle: gift and spin coins x EconBudget.sessionShare past Candy_10
+		local share = EconBudget.sessionShare(BudgetCfg, state.s)
+		reward(state, math.max(1, math.floor(math.floor(r.gateFraction * nextGateCoins(state, stages)) * share)), source)
+	end
+	if r.luckMinutes then
+		state.luckUntil = math.max(state.luckUntil, state.tm) + r.luckMinutes * 60
+	end
+	if r.points then
+		state.bonusPoints += r.points
+	end
+	if r.pod == "CurrentIsland" then
+		local here = stages[state.s]
+		local pod = podOfIsland[here.island]
+		if pod then
+			eggTame(state, stages, pod, here)
+			logEvent(state, "Pod", source)
+		end
+	end
+	logEvent(state, source, r.gateFraction or r.luckMinutes or r.points or r.pod)
+end
+
+local function spin(state: any, stages: { any })
+	local total = 0
+	for _, seg in SessionsCfg.spin.segments do
+		total += seg.weight
+	end
+	local x = rand(state) * total
+	for _, seg in SessionsCfg.spin.segments do
+		x -= seg.weight
+		if x < 0 then
+			sessionReward(state, stages, seg.reward, "Spin")
+			return
+		end
+	end
+end
+
+-- Playtime gifts at their minute of the session (the ladder stops at 30 minutes), the daily spin once a day from
+-- the DailyGift unlock, and the spin the last gift gives.
+local function sessionGifts(state: any, stages: { any })
+	local gifts = SessionsCfg.gifts
+	while state.giftIdx <= #gifts and state.tm - state.sessionStart >= gifts[state.giftIdx].minute * 60 do
+		local r = gifts[state.giftIdx].reward
+		state.giftIdx += 1
+		sessionReward(state, stages, r, "Gift")
+		for _ = 1, r.spins or 0 do
+			spin(state, stages)
+		end
+	end
+	if not state.spunToday and Design4.featureUnlocked(UnlocksCfg, "DailyGift", state.s, state.level, state.tames) then
+		state.spunToday = true
+		spin(state, stages)
+	end
+end
+
+local function passTime(state: any, stages: { any }, dt: number, direct: boolean?)
+	local wall = if direct then dt else dt / state.p.active
+	local inc = income(state, stages) * wall
+	earn(state, inc)
+	budgetStream(state, stages, wall)
+	questEvent(state, stages, { kind = "EarnCoins", amount = inc })
+	state.tm += wall
+	state.sessionLeft -= wall
+	if state.samples and state.tm >= state.nextSample then
+		state.nextSample += 60
+		table.insert(state.samples, { t = state.tm, coins = state.bank + state.sink, bank = state.bank, income = income(state, stages), stage = state.s, level = state.level, tames = state.tames })
+	end
+	-- Golden Flock (from Meadow_02: before that the first-session player is still in the tutorial)
+	if state.tm >= state.nextFlock then
+		state.nextFlock += Economy.flock.intervalSeconds
+		if state.s >= 2 and rand(state) < state.p.flockJoin then
+			flockTames(state, stages)
+		end
+	end
+	-- Rush quests (Retention.rush): offered every everyMinutes of play once RushQuests unlocks.
+	if state.rushOpen and state.tm >= state.nextRush and state.rushLeft <= 0 then
+		state.nextRush = state.tm + Retention.rush.everyMinutes * 60
+		if rand(state) < state.p.rushAccept then
+			state.rushLeft = 12
+			state.rushAt = state.tm
+		end
+	end
+	settleClaims(state, stages)
+	sessionGifts(state, stages)
+	if state.sessionLeft <= 0 then
+		newSession(state, stages)
+	end
+end
+
+-- Wall seconds that are not tames (cards, walking): time passes and income ticks, nothing is tamed.
+local function overhead(state: any, stages: { any }, seconds: number)
+	if seconds > 0 then
+		passTime(state, stages, seconds, true)
+	end
+end
+
+local function onboardingStep(state: any, stages: { any }, key: string, seconds: number)
+	if state.p.onboarding and state.session == 1 and not state.onb[key] then
+		state.onb[key] = true
+		overhead(state, stages, seconds)
+	end
 end
 
 -- Everything the first entry into state.s pays (first-entry rewards, the chest, the stage's XP).
 function Pacing.arrivalRewards(state: any, stages: { any })
 	local st = stages[state.s]
+	if state.s > 1 then
+		logEvent(state, "Gate", st.id)
+		-- the walk from the gate into the new stage
+		overhead(state, stages, state.p.gateWalkStuds / Pacing.speed(state.p))
+	end
 	for _, r in st.firstEntry do
 		if r.kind == "Coins" then
-			reward(state, Progress.firstEntryCoins(st, r, stages, Economy, nil))
+			reward(state, Progress.firstEntryCoins(st, r, stages, Economy, nil), "FirstEntry")
 		elseif r.kind == "LuckBoost" then
 			state.luckUntil = math.max(state.luckUntil, state.tm) + r.minutes * 60
+			logEvent(state, "Luck", "FirstEntry")
 		elseif r.kind == "Egg" then
 			eggTame(state, stages, r.eggId, st)
+			logEvent(state, "Pod", "FirstEntry")
+		elseif r.kind == "PetSlot" then
+			logEvent(state, if slotCount(state) == 1 then "FirstPet" else "PetSlot", st.id)
 		end
 	end
-	-- The typical player finds 70% of chests: paid as that share of every chest, so no seed swings on one.
-	reward(state, state.p.chest * Progress.chestCoins(st, stages, Economy))
-	addXp(state, state.p.chest * Progression.chestXp * (Progression.islandXp[st.island] or 1))
-	if state.s > 1 then
-		addXp(state, math.floor(Progression.stageUnlockBase * st.order ^ Progression.stageUnlockExponent + 0.5))
+	if table.find(st.mechanics, "Alpha") then
+		state.alphas += 1
 	end
+	-- The typical player finds 70% of chests: paid as that share of every chest, so no seed swings on one.
+	reward(state, state.p.chest * Progress.chestCoins(st, stages, Economy), "Chest")
+	addXp(state, state.p.chest * Progression.chestXp * (Progression.islandXp[st.island] or 1), stages)
+	if rand(state) < state.p.chest then
+		logEvent(state, "Chest", st.id)
+		questEvent(state, stages, { kind = "Chest" })
+	end
+	questEvent(state, stages, { kind = "VisitStage" })
+	if state.s > 1 then
+		addXp(state, math.floor(Progression.stageUnlockBase * st.order ^ Progression.stageUnlockExponent + 0.5), stages)
+	end
+	-- features that open on this stage (Config.Unlocks)
+	if not state.questsOpen and Design4.featureUnlocked(UnlocksCfg, "Quests", state.s, state.level, state.tames) then
+		state.questsOpen = true
+		fillQuests(state, stages)
+	end
+	if not state.rushOpen and Design4.featureUnlocked(UnlocksCfg, "RushQuests", state.s, state.level, state.tames) then
+		state.rushOpen = true
+		state.nextRush = state.tm + Retention.rush.everyMinutes * 60
+	end
+	if not state.firstFuse and state.s >= fusionStage then
+		-- the first fuse: a team pet's species holds the copies for one star (every tame is a copy)
+		for _, c in state.pen do
+			local e = state.index[c.creatureId]
+			local need = PetPower.starCopies[c.rarity] and PetPower.starCopies[c.rarity][1] or math.huge
+			if e and e.count >= need then
+				state.firstFuse = true
+				logEvent(state, "FirstFuse", c.creatureId)
+				break
+			end
+		end
+	end
+	onboardingStep(state, stages, "stage" .. state.s, ONBOARDING["stage" .. state.s] or 0)
+	fillQuests(state, stages)
 	state.arriveInfo[state.s] = {
 		income = income(state, stages), pen = penCap(state), damage = hitDamage(state, stages), fireRate = fireRate(state),
+		gate = if stages[state.s + 1] then Progress.gateCoins(stages[state.s + 1]) else 0,
 	}
 end
 
--- Seconds of the offline claim credited per second of play: one capped claim a day spread over the day's
--- sessions, none in the first session.
-local function offlineFactor(state: any): number
-	if state.session <= 1 then
-		return 0
-	end
-	local tier = Design4.streakTier(Retention, state.day)
-	local _, seconds, _, rate = Design4.offlineCoins(Retention, 1, 24 * 3600, 0, 0, if tier then tier.offlineCapHours else 0)
-	return rate * seconds / (state.p.sessionMinutes * 60 * state.p.sessionsPerDay)
-end
-
-local function passTime(state: any, stages: { any }, dt: number)
-	local wall = dt / state.p.active
-	earn(state, income(state, stages) * wall * (1 + offlineFactor(state)))
-	state.tm += wall
-	state.sessionLeft -= wall
-	if state.tm >= state.nextQuest and state.questsToday < Quests.dailyClaimCap then
-		state.nextQuest = state.tm + state.p.questMinutes * 60
-		state.questsToday += 1
-		reward(state, math.floor(Quests.tiers.medium.fraction * nextGateCoins(state, stages)))
-		addXp(state, Progression.questXp.medium * (Progression.islandXp[stages[state.s].island] or 1))
-	end
-	if state.sessionLeft <= 0 then
-		state.sessionLeft = state.p.sessionMinutes * 60
-		state.session += 1
-		if (state.session - 1) % state.p.sessionsPerDay == 0 then
-			state.day += 1
-			state.questsToday = 0
-		end
-	end
-end
 
 local function dodgeFactor(st: any, rarity: string): number
 	local ev = Combat.evasion
@@ -485,6 +955,30 @@ local function meetUpgradeGate(state: any, nxt: any)
 	end
 end
 
+-- First rebirths a player takes as soon as they can afford them (once Economy.rebirth.minHighestStage is
+-- reached), not only when a gate asks for one: the pass 9 first rebirth is a goal of its own around hour 2 to 3.
+Pacing.EAGER_REBIRTHS = 1
+
+local function doRebirth(state: any)
+	-- Coins reset; every stand in keepUpgrades stays (all four since pass 4).
+	local before = state.bank + state.sink
+	state.bank, state.sink = 0, 0
+	local kept: { [string]: boolean } = {}
+	for _, id in Economy.rebirth.keepUpgrades do
+		kept[id] = true
+	end
+	for id in state.stand do
+		if not kept[id] then
+			state.stand[id] = 1
+		end
+	end
+	state.reb += 1
+	local p = Economy.rebirth.defaultPerk
+	state.perks[p] = (state.perks[p] or 0) + 1
+	table.insert(state.rebirthAt, state.tm)
+	logEvent(state, "Rebirth", state.reb, before)
+end
+
 -- One tame, then spending. Returns true when the player entered the next stage (state.s moved on).
 local function tameOnce(state: any, stages: { any }, endgame: boolean): boolean
 	local st = stages[state.s]
@@ -506,11 +1000,58 @@ local function tameOnce(state: any, stages: { any }, endgame: boolean): boolean
 		state.ttk[key] = log
 	end
 	table.insert(log, seconds)
-	passTime(state, stages, state.p.seekSeconds + seconds)
+	if state.tames == 0 then
+		onboardingStep(state, stages, "tame0", ONBOARDING.tame0)
+	end
+	local before = state.tm
+	passTime(state, stages, Pacing.seekSeconds(state.p) + seconds)
 	state.tames += 1
 	local creatureId, rarity, finish = rollAt(state, st, best, luck)
 	addCreature(state, creatureId, rarity, finish, st.order, stages)
-	tameXp(state, st, rarity, indexCatch(state, stages, creatureId, rarity))
+	local isNew = indexCatch(state, stages, creatureId, rarity)
+	tameXp(state, st, rarity, isNew, stages)
+	if state.tames == 1 then
+		logEvent(state, "FirstTame", creatureId)
+		onboardingStep(state, stages, "tame1", ONBOARDING.tame1)
+		onboardingStep(state, stages, "bridge", ONBOARDING.bridge / Movement.baseWalkSpeed)
+	end
+	if state.level >= 3 then
+		onboardingStep(state, stages, "level3", ONBOARDING.level3)
+	end
+	questEvent(state, stages, { kind = "Tame", rank = RANK[rarity], island = st.island, source = "Tag", isNew = isNew })
+	-- Team Tame: a co-op player sometimes gets a second creature for the same painting time (source Assist).
+	if (state.p.assistRate or 0) > 0 and rand(state) < (state.p.assistRate :: number) then
+		local aId, aRarity, aFinish = rollAt(state, st, best, luck)
+		addCreature(state, aId, aRarity, aFinish, st.order, stages)
+		state.tames += 1
+		local aNew = indexCatch(state, stages, aId, aRarity)
+		tameXp(state, st, aRarity, aNew, stages)
+		questEvent(state, stages, { kind = "Tame", rank = RANK[aRarity], island = st.island, source = "Assist", isNew = aNew })
+	end
+	-- Pet levels and Alphas are side trips the model does not walk: a levelable pet gets a level about every
+	-- 90 s of play, an open Alpha is tamed about a minute after it is there.
+	local dt = state.tm - before
+	if slotCount(state) > 0 and rand(state) < dt / 90 then
+		questEvent(state, stages, { kind = "PetLevel", count = 1 })
+	end
+	if state.alphas > 0 and rand(state) < dt / 60 then
+		state.alphas -= 1
+		addXp(state, Progression.alphaXp * (Progression.islandXp[st.island] or 1), stages)
+		questEvent(state, stages, { kind = "Alpha" })
+		logEvent(state, "Alpha", st.id)
+	end
+	if state.rushLeft > 0 then
+		if state.tm - state.rushAt > Retention.rush.seconds then
+			state.rushLeft = 0
+		else
+			state.rushLeft -= 1
+			if state.rushLeft == 0 then
+				queueClaim(state, "Rush", math.floor(Retention.rush.gateFraction * nextGateCoins(state, stages)), Progression.rushXp, "Rush")
+			end
+		end
+	end
+	checkMilestones(state, stages)
+	settleClaims(state, stages)
 
 	while true do
 		local nxt = stages[state.s + 1]
@@ -519,30 +1060,19 @@ local function tameOnce(state: any, stages: { any }, endgame: boolean): boolean
 			local rg = gateOf(nxt, "Rebirths")
 			need = if rg then rg.count else 0
 		end
-		if endgame or state.reb < need then
+		local eager = state.reb < Pacing.EAGER_REBIRTHS and state.s >= Economy.rebirth.minHighestStage
+		if endgame or state.reb < need or eager then
 			local rc = Costs.rebirthCost(Economy, state.reb)
 			if state.bank >= rc and state.s >= Economy.rebirth.minHighestStage then
-				-- Coins reset; every stand in keepUpgrades stays (all four since pass 4).
-				state.bank, state.sink = 0, 0
-				local kept: { [string]: boolean } = {}
-				for _, id in Economy.rebirth.keepUpgrades do
-					kept[id] = true
-				end
-				for id in state.stand do
-					if not kept[id] then
-						state.stand[id] = 1
-					end
-				end
-				state.reb += 1
-				local p = Economy.rebirth.defaultPerk
-				state.perks[p] = (state.perks[p] or 0) + 1
-				table.insert(state.rebirthAt, state.tm)
+				doRebirth(state)
 				if endgame then
 					return false
 				end
 				continue
 			end
-			return false
+			if not eager or endgame or state.reb < need then
+				return false
+			end
 		end
 		if nxt == nil then
 			return false
@@ -561,6 +1091,7 @@ local function tameOnce(state: any, stages: { any }, endgame: boolean): boolean
 			state.arrive[state.s] = state.tm
 			state.arriveDay[state.s] = state.day
 			state.arriveLevel[state.s] = state.level
+			state.arriveSession[state.s] = state.session
 			return true
 		end
 		return false

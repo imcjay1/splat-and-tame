@@ -54,6 +54,7 @@ Events.Names = {
 	FeatureUnlocked = "FeatureUnlocked", -- Retention. { player, featureId }
 	OnboardingAdvanced = "OnboardingAdvanced", -- Onboarding. { player, step, id, done: boolean }
 	MilestoneClaimed = "MilestoneClaimed", -- Retention. { player, milestoneId }
+	ServerEventChanged = "ServerEventChanged", -- Retention (pass 9). { id: string?, endsAt: number, luck, coins }
 	StreakChanged = "StreakChanged", -- Economy.  { player, streak, grace: boolean }
 	RushFinished = "RushFinished", -- Retention. { player, def, success: boolean }
 	CopiesChanged = "CopiesChanged", -- Economy.  { player, creatureId, copies, delta }
@@ -62,13 +63,17 @@ Events.Names = {
 	-- denied: { { userId, share, reason: "Hits" | "Paint" | "Idle" | "Away" | "Cap" } } (turned down).
 	TeamTame = "TeamTame", -- Creatures. { finisher, uid, creatureId, rarity, source, isFlock, helpers, denied }
 
+	-- pass 9, server bus
+	StageStampEarned = "StageStampEarned", -- Economy (R5). { player, stageId, total, points, count, source: "Tame" | "Backfill" }: one per stamp on a tame (count 1); one for all the stamps a load claimed (Backfill: count stamps, points summed, stageId = the last)
+
 	-- client bus
 	CollectToast = "CollectToast", -- UI (pass 4). { creatureId, rarity, finish, copies } a tame shown as the small toast
 	CelebrationQueued = "CelebrationQueued", -- UI (pass 4). { kind: "LevelUp" | "Unlock" | "Reveal" | "Milestone", id } one big moment at a time
 	StateChanged = "StateChanged", -- client state store. { path: {string}, value }
-	CinematicStarted = "CinematicStarted", -- UI/Blaster. { rarity }
+	CinematicStarted = "CinematicStarted", -- UI/Blaster. { rarity, plan: string?, phases: { { name, t0, t1 } }? } (pass 9: plan id and phases so audio can land the jingle on the reveal)
 	CinematicEnded = "CinematicEnded", -- UI/Blaster. { rarity, skipped: boolean }
 	AimTargetChanged = "AimTargetChanged", -- Blaster. { uid: string? }
+	PlaySound = "PlaySound", -- any client role (pass 9). { key: string (Config.Sounds.keys), volume: number?, pitch: number?, position: Vector3? } -> Client/Audio/SoundService.play
 	-- pass 9, client bus (World VFX: cues for the audio layer; cosmetic, never a reward signal)
 	RareSpawnSeen = "RareSpawnSeen", -- Fx. { uid, creatureId, rarity, position: Vector3, distance } first sight of a Rare+ wild creature
 	GateFxBeat = "GateFxBeat", -- Fx. { stageId, beat: "shatter" | "path" | "confetti" } a beat of the gate-opening sequence
@@ -97,6 +102,9 @@ Events.CoinReason = {
 	Respec = "Respec", -- sink (pass 4)
 	Milestone = "Milestone", -- source (pass 4: milestones, index set steps, weekly)
 	Rush = "Rush", -- source (pass 4); never counts toward an earn-coins quest
+	Gift = "Gift", -- source (pass 9: playtime gifts); never counts toward an earn-coins quest
+	Spin = "Spin", -- source (pass 9: the daily spin wheel); never counts toward an earn-coins quest
+	Combo = "Combo", -- source (pass 9): the tame combo bonus (Config.Combat.combo), paid by Feel/ComboService
 	Code = "Code", -- source (pass 9: a redeemed code); never counts toward an earn-coins quest
 }
 

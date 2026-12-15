@@ -2,7 +2,7 @@
 local t = require("./lib/t")
 local TL = require("../src/Client/UI/CinematicTimeline")
 local Q = require("../src/Client/UI/CinematicQueue")
-local Sounds = require("../src/Client/UI/Sounds")
+local Sounds = require("./lib/sounds") -- pass 9: UI.Sounds is built from Config.Sounds
 local Rarities = require("../src/Shared/Config/Rarities")
 local Theme = require("../src/Client/UI/Theme")
 

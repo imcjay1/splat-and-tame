@@ -1,0 +1,118 @@
+{
+  "name": "H_PlotPath_A",
+  "kitId": "H_PlotPath_A",
+  "def": "tools/voxel/defs/hub/H_PlotPath.py",
+  "variant": "A",
+  "group": "hub",
+  "category": "path",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 66,
+  "tags": [
+    "hub",
+    "path",
+    "walkable"
+  ],
+  "solid": false,
+  "island": "hub",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    1,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    8.0,
+    0.5,
+    16.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    0.5,
+    16.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.25,
+    -0.0
+  ],
+  "groundY": 0.5,
+  "closedSides": [
+    "-y"
+  ],
+  "tris": 10,
+  "budget": 120,
+  "overBudget": false,
+  "voxelCount": 512,
+  "roles": [
+    "path",
+    "path.light",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "H_PlotPath_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 10,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        8.0,
+        0.5,
+        16.0
+      ],
+      "centre": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [
+    {
+      "c": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "s": [
+        8.0,
+        0.5,
+        16.0
+      ]
+    }
+  ],
+  "collisionMode": "kit",
+  "collisionLimit": 12,
+  "geometryHash": "26ff4f46c3e0c415",
+  "glbHash": "4e143df245ee75ea",
+  "textureHash": {
+    "hub": "1f0212012dc9b5d7"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/H_PlotPath_A.glb",
+    "texture:hub": "assets/kit/textures/H_PlotPath_A__hub.png",
+    "preview:hub": "assets/kit/previews/H_PlotPath_A__hub.png"
+  },
+  "timings": {
+    "build": 0.024,
+    "mesh": 0.007,
+    "bake": 0.004,
+    "render": 0.142
+  }
+}

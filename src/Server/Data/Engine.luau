@@ -299,8 +299,9 @@ function Engine.create(deps: Deps)
 			paintStorm = ctx.paintStorm == true,
 			-- The Luck rebirth perk multiplies like any other source (the global cap still applies).
 			-- Pass 4: the tree's Luck and the Shiny set bonus add together, then multiply in.
+			-- pass 9: a server luck event (ctx.eventLuck) multiplies too; the global cap still applies.
 			-- Pass 9: friends in the server and the group perk multiply in as one (1 + sum) factor.
-			extra = (extra or 1) * (1 + perkBonus(s, "Luck")) * (1 + tree(s, "Luck") + E.setBonus(s).luck) * (1 + select(2, E.sourceBonus(s))),
+			extra = (extra or 1) * (ctx.eventLuck or 1) * (1 + perkBonus(s, "Luck")) * (1 + tree(s, "Luck") + E.setBonus(s).luck) * (1 + select(2, E.sourceBonus(s))),
 			pet = s.petBuffs.Luck,
 		}, Config.Economy)
 	end
@@ -385,7 +386,8 @@ function Engine.create(deps: Deps)
 		local d = s.data
 		d.stats.playSeconds += dt
 		s.sessionSeconds += dt
-		local income = E.incomePerSecond(s, ctx.now)
+		-- pass 9: a server Coin Rush multiplies the live pen income (ctx.eventCoins, DataService.setEventMultipliers)
+		local income = E.incomePerSecond(s, ctx.now) * (ctx.eventCoins or 1)
 		local gained = income * dt
 		if gained > 0 then
 			E.addCoins(s, ctx, gained, "PenIncome", true)
@@ -645,6 +647,74 @@ function Engine.create(deps: Deps)
 		end
 	end
 
+	------------------------------------------------------------------ Stage Stamps (pass 9, R5)
+	-- Optional like the pass 4 tables: an Engine built without Logic.StageStamps or Retention.stamps has no stamps.
+	local SS = L.StageStamps
+	local stampCfg = if Retention ~= nil then Retention.stamps else nil
+	local stampsOn = SS ~= nil and stampCfg ~= nil
+	local stampLk = if stampsOn
+		then { creatureById = Config.CreatureById, rarityById = Config.RarityById, maxRank = SS.maxRank(Config.RarityById, stampCfg.maxRarity) }
+		else nil
+
+	-- Claims every stamp the Index now completes. `backfill` (on load, for saves from before stamps or after a stage
+	-- set changed) grants the stamps and their skill points but no coins or XP, and says so in one Notify instead
+	-- of one card per stamp. Returns the stage ids claimed.
+	local function claimStamps(s: Dict, ctx: Dict, backfill: boolean): { string }
+		if not stampsOn then
+			return {}
+		end
+		local d = s.data
+		if type(d.stamps) ~= "table" then
+			d.stamps = {}
+		end
+		local fresh = SS.newlyComplete(Config.Stages, stampLk, d.index, d.stamps)
+		if #fresh == 0 then
+			return fresh
+		end
+		local before = SS.count(d.stamps, Config.StageById)
+		local every = stampCfg.pointEvery
+		local total = before
+		local points = 0
+		local base = L.Progress.indexRewardBase(Config.Stages, d.highestStage, Config.Economy)
+		for _, stageId in fresh do
+			d.stamps[stageId] = true
+			total += 1
+			local pts = SS.pointsBetween(total - 1, total, every)
+			points += pts
+			if not backfill then
+				local coins = math.floor(base * stampCfg.gateFraction)
+				if coins > 0 then
+					E.addCoins(s, ctx, coins, "IndexReward")
+				end
+				local gotXp = xp(s, ctx, stampCfg.xp * islandXp(stageIsland[stageId]), "Stamp")
+				notify(s, "StageStamp", { stageId = stageId, total = total, points = pts, coins = coins, xp = gotXp,
+					untilPoint = SS.untilNextPoint(total, every) })
+			end
+			if not backfill then
+				emit(s, "StageStampEarned", { stageId = stageId, total = total, points = pts, count = 1, source = "Tame" })
+			end
+		end
+		touch(s, "stamps")
+		if points > 0 then
+			d.bonusPoints = math.min(1000, (d.bonusPoints or 0) + points)
+			touch(s, "bonusPoints")
+		end
+		if backfill then
+			-- one event and one toast for the lot (a veteran's first load can claim dozens)
+			emit(s, "StageStampEarned", { stageId = fresh[#fresh], total = total, points = points, count = #fresh, source = "Backfill" })
+			notify(s, "StageStampBackfill", { count = #fresh, total = total, points = points })
+		end
+		return fresh
+	end
+
+	-- The stamp hint for a stage (Logic/StageStamps.hint): nil when the stage is unknown or has no stamp set.
+	function E.stampHint(s: Dict, stageId: string): Dict?
+		if not stampsOn then
+			return nil
+		end
+		return SS.hint(Config.StageById[stageId], stampLk, s.data.index, s.data.stamps)
+	end
+
 	function E.grantTame(s: Dict, ctx: Dict, input: Dict): Dict
 		local creature = Config.CreatureById[input.creatureId]
 		assert(creature, "grantTame: unknown creatureId " .. tostring(input.creatureId))
@@ -658,6 +728,7 @@ function Engine.create(deps: Deps)
 		local creatureId, rarity, finish = input.creatureId, input.rarity, input.finish
 		local oddsOneIn = input.oddsOneIn
 		local bandUpgraded = false
+		local forcedByPity = false -- the Mythic pity forced the upgrade (R3 "Guaranteed!")
 		local luck = if type(input.luck) == "number" and input.luck == input.luck and input.luck > 0 then input.luck else 1
 		if pass4 and input.rollBand == true and input.source ~= "Egg" then
 			-- The runtime asks Economy for the authoritative rolls of a wild tame (DataService.grantTame), so
@@ -674,6 +745,7 @@ function Engine.create(deps: Deps)
 					rarity, creatureId = upgrade, L.Rolls.pickRareSpecies(Config.Creatures, upgrade, ctx.rng)
 					oddsOneIn = L.Rolls.bandOddsOneIn(Config.Rarities, Tables, stage.rarityWeights, rarity, island, index, luck)
 					bandUpgraded = true
+					forcedByPity = force
 				end
 			end
 			-- Ceiling backstop: nothing above the band's best rarity is ever handed out, from any source (a
@@ -681,7 +753,7 @@ function Engine.create(deps: Deps)
 			if input.allowAboveCeiling ~= true and not L.Rolls.allowedAt(Config.Rarities, Tables, island, index, rarity) then
 				local id, r = L.Rolls.pickAtOrBelow(Config.Rarities, Config.Creatures, stage.species, L.Rolls.ceilingRank(Config.Rarities, Tables, island, index), ctx.rng)
 				if id ~= nil and r ~= nil then
-					creatureId, rarity, bandUpgraded = id, r, false
+					creatureId, rarity, bandUpgraded, forcedByPity = id, r, false, false
 					oddsOneIn = L.Rolls.bandOddsOneIn(Config.Rarities, Tables, stage.rarityWeights, rarity, island, index, luck)
 				end
 			end
@@ -797,6 +869,7 @@ function Engine.create(deps: Deps)
 			notify(s, "PenFull", { capacity = capacity })
 		end
 
+		local rank0 = Config.RarityById[owned.rarity].rank
 		local result = {
 			uid = owned.uid,
 			creatureId = owned.creatureId,
@@ -815,9 +888,15 @@ function Engine.create(deps: Deps)
 			incomePerSecond = if res.added then contribution(s, owned, now) else 0,
 			source = input.source,
 			assist = if input.assist == true then true else nil, -- Team Tame helper (pass 9)
+			-- R3: the pity made this Legendary or better certain (a pity spawn, or the Mythic pity's forced roll)
+			guaranteed = if (input.source == "Pity" and rank0 >= LEGENDARY_RANK) or (forcedByPity and rank0 >= 6) then true else nil,
 		}
 
 		indexRewards(s, ctx, owned.rarity, isNew)
+		if isNew then
+			-- only a species new to the Index can complete a stage's stamp set
+			claimStamps(s, ctx, false)
+		end
 
 		E.funnel(s, Engine.Funnel.FirstTame)
 		if d.stats.tames >= 3 then
@@ -863,6 +942,7 @@ function Engine.create(deps: Deps)
 	local flooredWeights: (weights: { [string]: number }, minRank: number) -> { [string]: number }
 	local podValue: (stage: Dict, minRank: number, luck: number) -> number
 	local podOdds: (stage: Dict, minRank: number, luck: number) -> { Dict }?
+	local hatched: (s: Dict, result: Dict) -> Dict
 
 	function E.eggShopState(s: Dict, ctx: Dict): Dict
 		local shop = Config.Eggs.Shop
@@ -1056,6 +1136,51 @@ function Engine.create(deps: Deps)
 		return rollFromStage(s, ctx, stage, luckBonus, minRank, false, false)
 	end
 
+	-- Pass 9 egg hatch: every opened pod counts (the Faster option unlocks after 10) and a pet that reached the pen
+	-- wears NEW until the player looks at it (HatchSeen). The list keeps the newest PlayerData.HATCH_NEW_MAX.
+	hatched = function(s: Dict, result: Dict): Dict
+		local h = s.data.hatch
+		if type(h) ~= "table" then
+			return result
+		end
+		h.opened = (h.opened or 0) + 1
+		if not result.penFull and type(result.uid) == "string" then
+			table.insert(h.newUids, result.uid)
+			local max = PlayerData.HATCH_NEW_MAX or 60
+			while #h.newUids > max do
+				table.remove(h.newUids, 1)
+			end
+		end
+		touch(s, "hatch")
+		return result
+	end
+
+	-- HatchSeen (pass 9): "pet" = the player looked at a NEW pet; "intro" = a one-time hatch intro was shown.
+	E.HATCH_INTROS = { podOdds = true, autoOpen = true, nest = true } :: { [string]: boolean }
+	function E.hatchSeen(s: Dict, kind: string, id: string): ActionResult
+		local h = s.data.hatch
+		if type(h) ~= "table" or type(id) ~= "string" then
+			return fail("Invalid")
+		end
+		if kind == "pet" then
+			for i, u in h.newUids do
+				if u == id then
+					table.remove(h.newUids, i)
+					touch(s, "hatch")
+					return ok({})
+				end
+			end
+			return ok({})
+		elseif kind == "intro" and E.HATCH_INTROS[id] then
+			if h.intros[id] ~= true then
+				h.intros[id] = true
+				touch(s, "hatch")
+			end
+			return ok({})
+		end
+		return fail("Invalid")
+	end
+
 	function E.buyEgg(s: Dict, ctx: Dict, slotIndex: number): ActionResult
 		local state = E.eggShopState(s, ctx)
 		local slot = state.slots[slotIndex]
@@ -1076,7 +1201,7 @@ function Engine.create(deps: Deps)
 		local key = tostring(slot.slot)
 		s.data.eggShop.bought[key] = (s.data.eggShop.bought[key] or 0) + 1
 		emit(s, "EggBought", { eggId = slot.eggId, price = slot.price })
-		return ok(E.grantTame(s, ctx, input))
+		return ok(hatched(s, E.grantTame(s, ctx, input)))
 	end
 
 	-- Pass 9 multi-open (BuyEggs): up to `count` pods of the kind in `slotIndex` (Eggs.Hatch.maxPerBuy at most), each
@@ -1123,6 +1248,99 @@ function Engine.create(deps: Deps)
 			return fail(stopped or "Invalid")
 		end
 		return ok({ tames = tames, stopped = stopped })
+	end
+
+	------------------------------------------------------------------ Paint Nest (pass 9, R9)
+	-- A pod bought at the pod shop can be nested instead of opened: Quick, Nap or Overnight (Retention.nest.tiers).
+	-- The pod's roll inputs are saved with it; CollectNest rolls it then, with the tier's luck multiplied in (the
+	-- global luck cap still applies, Logic/Luck) and the tier's rarity floor. Nothing can be paid to skip the wait.
+	local function nestTier(tierId: string): Dict?
+		local nest = Retention and Retention.nest
+		for _, t in (if nest then nest.tiers else nil) or {} do
+			if t.id == tierId then
+				return t
+			end
+		end
+		return nil
+	end
+
+	-- Slots open by progress: slotStages[i] is the Stage.order that opens slot i.
+	function E.nestSlots(s: Dict): number
+		local nest = Retention and Retention.nest
+		local n = 0
+		for _, order in (if nest then nest.slotStages else nil) or {} do
+			if s.data.highestStage >= order then
+				n += 1
+			end
+		end
+		return n
+	end
+
+	function E.nestPod(s: Dict, ctx: Dict, shopSlot: number, tierId: string): ActionResult
+		local tier = nestTier(tierId)
+		if tier == nil or type(s.data.nest) ~= "table" then
+			return fail("Invalid")
+		end
+		local state = E.eggShopState(s, ctx)
+		local slot = state.slots[shopSlot]
+		if not slot or shopSlot ~= math.floor(shopSlot) then
+			return fail("Invalid")
+		end
+		local free: string? = nil
+		for i = 1, E.nestSlots(s) do
+			if s.data.nest.slots[tostring(i)] == nil then
+				free = tostring(i)
+				break
+			end
+		end
+		if free == nil then
+			return fail("NoSlot")
+		end
+		if slot.stock <= 0 then
+			return fail("OutOfStock")
+		end
+		if s.data.coins < slot.price then
+			return fail("NotEnoughCoins")
+		end
+		spend(s, slot.price, "Egg")
+		local key = tostring(slot.slot)
+		s.data.eggShop.bought[key] = (s.data.eggShop.bought[key] or 0) + 1
+		s.data.nest.slots[free] = {
+			eggId = slot.eggId, poolIsland = slot.poolIsland, stageOrder = slot.stageOrder or 1, luckBonus = slot.luckBonus or 1,
+			minRarity = slot.minRarity, tierId = tier.id, startedAt = ctx.now,
+		}
+		touch(s, "nest")
+		emit(s, "EggBought", { eggId = slot.eggId, price = slot.price })
+		return ok({ slot = tonumber(free), readyAt = ctx.now + tier.minutes * 60, tierId = tier.id })
+	end
+
+	function E.collectNest(s: Dict, ctx: Dict, nestSlot: number): ActionResult
+		local key = tostring(nestSlot)
+		local pod = if type(s.data.nest) == "table" then s.data.nest.slots[key] else nil
+		if pod == nil then
+			return fail("Invalid")
+		end
+		local tier = nestTier(pod.tierId)
+		if tier == nil then
+			return fail("Invalid")
+		end
+		if ctx.now < pod.startedAt + tier.minutes * 60 then
+			return fail("NotReady")
+		end
+		-- the tier's floor and the pod's own (the rare slot's), whichever is higher
+		local floor = pod.minRarity
+		if tier.minRarity ~= nil and (floor == nil or Config.RarityById[tier.minRarity].rank > Config.RarityById[floor].rank) then
+			floor = tier.minRarity
+		end
+		local input = rollEgg(s, ctx, pod.poolIsland, pod.luckBonus * tier.luck, floor, pod.stageOrder)
+		if not input then
+			return fail("Invalid")
+		end
+		s.data.nest.slots[key] = nil
+		touch(s, "nest")
+		local result = hatched(s, E.grantTame(s, ctx, input))
+		result.nestTier = tier.id
+		return ok(result)
 	end
 
 	-- Altar eggs and first-entry pods: the stage's own list, with its spotlight and late-stage variant bonus.
@@ -1182,7 +1400,7 @@ function Engine.create(deps: Deps)
 		spend(s, price, "StageEgg")
 		s.data.eggShop.bought[key] = bought + 1
 		emit(s, "EggBought", { eggId = eggId, price = price })
-		return ok(E.grantTame(s, ctx, input))
+		return ok(hatched(s, E.grantTame(s, ctx, input)))
 	end
 
 	-- Every equipped pet banks `amount` XP (no per-call cap: rewards are Config numbers, not hand-overs).
@@ -1590,19 +1808,22 @@ function Engine.create(deps: Deps)
 		-- Slots are derived from the stages opened; this also repairs any save where they drifted (including the
 		-- saves from before UI pass 7 that opened a slot stage but never walked into it).
 		E.syncPetSlots(s, false)
+		-- Stage Stamps (pass 9): a save that already completes stage sets gets those stamps and their points now.
+		claimStamps(s, ctx, true)
 		if Q then
 			Q.onLoad(s, ctx)
 		end
 		if d.lastOnlineAt > 0 then
 			local away = math.max(0, ctx.now - d.lastOnlineAt)
 			if pass4 then
-				-- Retention.offline: 40% for 2 hours; Night Shift adds rate, Long Nap and the streak add hours
-				-- (ceilings 60% and 12 hours). Stays shorter than Economy.offlineMinSeconds earn nothing.
+				-- Retention.offline: 30% for 2 hours (falling to lateRate past Candy_10, pass 9); Night Shift adds rate,
+				-- Long Nap and the streak add hours (ceilings 60% and 12 hours). Stays shorter than
+				-- Economy.offlineMinSeconds earn nothing.
 				local tier = E.streakTier(s, ctx.now)
 				local coins, seconds, capSeconds = 0, 0, 0
 				if away >= Config.Economy.offlineMinSeconds then
 					coins, seconds, capSeconds = D4.offlineCoins(Retention, E.incomePerSecond(s, ctx.now), away,
-						tree(s, "OfflineRate"), tree(s, "OfflineHours"), if tier then tier.offlineCapHours else 0)
+						tree(s, "OfflineRate"), tree(s, "OfflineHours"), if tier then tier.offlineCapHours else 0, d.highestStage)
 				end
 				if coins > 0 then
 					d.offline.pendingCoins += coins
@@ -1624,7 +1845,8 @@ function Engine.create(deps: Deps)
 			return { rate = Config.Economy.offlineRate, capSeconds = Config.Economy.offlineCapSeconds }
 		end
 		local tier = E.streakTier(s, now)
-		local _, _, capSeconds, rate = D4.offlineCoins(Retention, 0, 0, tree(s, "OfflineRate"), tree(s, "OfflineHours"), if tier then tier.offlineCapHours else 0)
+		local _, _, capSeconds, rate = D4.offlineCoins(Retention, 0, 0, tree(s, "OfflineRate"), tree(s, "OfflineHours"),
+			if tier then tier.offlineCapHours else 0, s.data.highestStage)
 		return { rate = rate, capSeconds = capSeconds }
 	end
 
@@ -1831,6 +2053,17 @@ function Engine.create(deps: Deps)
 		end
 	end
 
+	-- Pass 9 audio (PlayerData pass 9, additive): one of the four volume levels, snapped to quarters.
+	function E.setVolume(s: Dict, key: string, value: number)
+		if table.find(PlayerData.VOLUME_KEYS, key) and type(value) == "number" then
+			local v = PlayerData.cleanVolume(value)
+			if s.data.settings[key] ~= v then
+				s.data.settings[key] = v
+				touch(s, "settings")
+			end
+		end
+	end
+
 	------------------------------------------------------------------ dev (Studio only, gated by the runtime)
 	-- Resets a profile in place to a brand-new one (keeps the table identity other roles may hold).
 	function E.devReset(s: Dict, now: number)
@@ -1848,7 +2081,7 @@ function Engine.create(deps: Deps)
 			"settings", "petBuffs", "rebirthPerks", "indexMilestone", "quests",
 			-- pass 4
 			"copies", "level", "xp", "tree", "bonusPoints", "milestones", "rush", "weekly", "onboarding", "unlockSeen",
-			"unlockBaseline", "pods", "lastOnlineAt",
+			"unlockBaseline", "pods", "lastOnlineAt", "stamps",
 		} do
 			touch(s, path)
 		end

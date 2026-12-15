@@ -19,7 +19,10 @@ local C = Theme.colours :: any
 local T7 = require(script.Parent.Parent.Theme7)
 local PetCard = require(script.Parent.Parent.PetsUi.PetCard)
 local Silhouette = require(script.Parent.Parent.Silhouette)
-local Icons7: any = (require(script.Parent.Parent.Blocks7) :: any).Icons7 -- QA ui7 m4: an icon per island tab
+local Blocks7: any = require(script.Parent.Parent.Blocks7)
+local Icons7: any = Blocks7.Icons7 -- QA ui7 m4: an icon per island tab
+local StageStamps = require(script.Parent.Parent.StageStamps) -- pass 9: Stage Stamps and the Legendary meter
+local StampLook = require(script.Parent.Parent.StampLook)
 local seen: { [string]: boolean } = {} -- ids the player has looked at this session
 local loadedAt = os.time() - 5
 
@@ -83,6 +86,74 @@ local function autoText(parent: Instance, text: string, font: string, size: numb
 	return l
 end
 
+-- Pass 9 (Stage Stamps R5, pity meter R3): the stage the player is on, when this tab is its island and it has a set.
+local function stampFocus(api: any, g: PanelModels.IndexGroup): (any?, any?)
+	local stage = api.config.StageById[StageStamps.focusStageId(nil)]
+	if not stage or stage.island ~= g.id then
+		return nil, nil
+	end
+	local p = StageStamps.progress(stage.id)
+	if not p or not p.eligible then
+		return nil, nil
+	end
+	return stage, p
+end
+
+-- The folded stamp row (rects from IndexLook.header): the medal (faint until stamped), "Clover Steps: 2 of 3", one
+-- pip per species of the set (the island's colour once caught), and in the bar row the Legendary meter as a slim
+-- pill that fills as the tames go by ("Legendary in 23 tames"), or the stamps to the next skill point where pity is
+-- off. The Stamps header button opens the book; nothing here is a tap target (all under the 44 pt minimum).
+local function stampRow(card: Instance, api: any, r: any, stage: any, p: any)
+	local P = T7.colours
+	local isl = T7.island[stage.island] or T7.island.Meadow
+	local stamped = p.stamped or p.complete
+	local medal = Ui.icon("medal", r.icon.w, if stamped then nil else P.inkFaint, card)
+	medal.Name = "StampMedal"
+	medal.Position = UDim2.fromOffset(r.icon.x, r.icon.y)
+	medal.ZIndex = 6
+	local line = if stamped
+		then Copy.render(Copy.stamps.headerDone, { stage = stage.displayName })
+		else Copy.render(Copy.stamps.headerLine, { stage = stage.displayName, have = p.have, total = p.total })
+	Kit.fit(card, line, Kit.type("label"), isl.onLight, Enum.TextXAlignment.Left, UDim2.fromOffset(r.text.w, r.text.h), UDim2.fromOffset(r.text.x, r.text.y)).ZIndex = 6
+	for i, id in p.set do
+		local caught = p.caught[id] == true
+		local pip = Ui.make("Frame", {
+			Name = "Pip" .. i, BorderSizePixel = 0, Size = UDim2.fromOffset(r.pip, r.pip),
+			Position = UDim2.fromOffset(r.pips.x + (i - 1) * (r.pip + r.pipGap), r.pips.y),
+			BackgroundColor3 = Ui.rgb(if caught then isl.primary else P.paperWell), ZIndex = 6, Active = false,
+		}, card)
+		Ui.corner(pip, r.pip)
+		Ui.stroke(pip, 1, P.ink)
+	end
+	-- the meter pill in the bar row
+	local m = r.meter
+	local pill = Ui.make("Frame", {
+		Name = "StampMeter", BorderSizePixel = 0, Size = UDim2.fromOffset(m.w, m.h), Position = UDim2.fromOffset(m.x, m.y),
+		BackgroundColor3 = Ui.rgb(P.paperWell), ZIndex = 5, Active = false, ClipsDescendants = true,
+	}, card)
+	Ui.corner(pill, m.h)
+	Ui.stroke(pill, T7.outline.thin, P.ink)
+	local meter, islandId = StageStamps.pity(nil)
+	local text: string
+	local icon: string
+	if meter.show then
+		text, icon = StageStamps.pityText(meter), "crown"
+		local fill = Ui.make("Frame", {
+			Name = "Fill", BorderSizePixel = 0, Size = UDim2.new(meter.ratio, 0, 1, 0),
+			BackgroundColor3 = Ui.rgb(QuestModel.wash(T7.accent.gold.base, if meter.due then 0.1 else 0.45)), ZIndex = 5, Active = false,
+		}, pill)
+		Ui.corner(fill, m.h)
+		StageStamps.markMeterSeen(meter, islandId)
+	else
+		text, icon = StageStamps.pointLine(nil), "skillpoint"
+	end
+	local is = math.max(16, m.h - 2)
+	local ic = Ui.icon(icon, is, nil, pill)
+	ic.Position = UDim2.fromOffset(4, math.floor((m.h - is) / 2))
+	ic.ZIndex = 7
+	Kit.fit(pill, text, Kit.type("micro"), P.ink, Enum.TextXAlignment.Left, UDim2.fromOffset(m.w - is - 12, m.h), UDim2.fromOffset(is + 8, 0)).ZIndex = 7
+end
+
 local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, order: number): GuiObject
 	local isl = island(api, g.id)
 	local p1, p2 = PanelModels.islandHeader(isl)
@@ -91,12 +162,18 @@ local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, o
 	local each = api.config.Economy.indexSetBoost or 0
 	local W = api.contentW
 	local hasGoal = prog.state ~= "none"
-	local r = IndexLook.header(W, api.form, hasGoal)
+	-- pass 9: on the tab of the island the player is on, the stage's stamp folds into the header (IndexLook.header)
+	local stampStage, stampProg = stampFocus(api, g)
+	local r = IndexLook.header(W, api.form, hasGoal, if stampProg then #stampProg.set else nil)
 	local card = Kit.card(content, r.h, nil, order)
 	local ink = T7.colours.ink
 	local valueSize = Kit.type("button")
 
-	Kit.fit(card, g.name, Kit.type("heading"), ink, Enum.TextXAlignment.Left, UDim2.fromOffset(r.name.w, r.name.h), UDim2.fromOffset(r.name.x, r.name.y)).ZIndex = 5
+	if r.stamp and stampStage and stampProg then
+		stampRow(card, api, r.stamp, stampStage, stampProg)
+	else
+		Kit.fit(card, g.name, Kit.type("heading"), ink, Enum.TextXAlignment.Left, UDim2.fromOffset(r.name.w, r.name.h), UDim2.fromOffset(r.name.x, r.name.y)).ZIndex = 5
+	end
 	local bar = paletteBar(card, prog.ratio, g.id, UDim2.fromOffset(r.bar.w, r.bar.h), UDim2.fromOffset(r.bar.x, r.bar.y))
 	local found = Copy.render(Copy.panels.indexSetFound, { found = prog.found, total = prog.total })
 	Kit.fit(bar, found, Kit.type("label"), ink, Enum.TextXAlignment.Center, UDim2.fromScale(1, 1), UDim2.new()).ZIndex = 8
@@ -305,6 +382,153 @@ local function buildCell(grid: Instance, api: any, e: PanelModels.IndexEntry, i:
 	return holder
 end
 
+------------------------------------------------------------------------ Stage Stamps (pass 9, R5 and R3)
+-- The stamp book: a card over the Index, one section per island with a tile per stage (stamped in the island's colour
+-- with the medal, open with "2/5", locked with the padlock). The head row never scrolls; the sections do. A tap on
+-- the backdrop or the close button closes it. Rects are StampLook.book (Lune-tested).
+local function closeBook(api: any, backdrop: GuiObject)
+	if backdrop:GetAttribute("Closing") then
+		return
+	end
+	backdrop:SetAttribute("Closing", true)
+	Motion.tween(backdrop, 0.12, "exit", { BackgroundTransparency = 1 }):onDone(function()
+		backdrop:Destroy()
+	end)
+	api.audio.play("uiClose", 0.4)
+end
+
+local function bookTile(parent: Instance, api: any, stage: any, size: number, order: number)
+	local state = api.state() or {}
+	local p = StageStamps.progress(stage.id)
+	local stamped = p ~= nil and p.stamped
+	local unlocked = type(state.stages) == "table" and state.stages[stage.id] == true
+	local look = StampLook.tileState(stamped, unlocked)
+	local isl = T7.island[stage.island] or T7.island.Meadow
+	local fill = if look == "stamped" then isl.primary elseif look == "open" then T7.colours.paperWell else T7.colours.paperEdge
+	local tile = Ui.make("Frame", { Name = "Stage" .. stage.index, BorderSizePixel = 0, BackgroundColor3 = Ui.rgb(fill), LayoutOrder = order, Active = false }, parent)
+	Ui.corner(tile, T7.radius.button)
+	Ui.stroke(tile, T7.outline.normal, T7.colours.ink).ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	local numColour = if look == "stamped" then (if isl.label == "ink" then T7.colours.ink else T7.colours.white) else T7.colours.inkSoft
+	Ui.text({ Name = "Number", text = tostring(stage.index), font = "hero", size = math.floor(size * 0.3), colour = numColour, outline = false,
+		Size = UDim2.new(1, -8, 0, math.floor(size * 0.36)), Position = UDim2.fromOffset(4, 2), align = Enum.TextXAlignment.Left, ZIndex = 6 }, tile)
+	if look == "stamped" then
+		local m = Ui.icon("medal", math.floor(size * 0.56), nil, tile)
+		m.AnchorPoint = Vector2.new(1, 1)
+		m.Position = UDim2.new(1, -3, 1, -3)
+		m.ZIndex = 7
+	elseif look == "open" and p then
+		Ui.text({ Name = "Count", text = Copy.render(Copy.panels.indexChipCount, { have = p.have, need = p.total }), size = math.max(11, math.floor(size * 0.24)),
+			font = "bodyBold", colour = T7.colours.ink, outline = false, Size = UDim2.new(1, -6, 0, math.floor(size * 0.32)), Position = UDim2.new(0, 3, 1, -math.floor(size * 0.36)),
+			align = Enum.TextXAlignment.Right, ZIndex = 6 }, tile)
+	else
+		local lock = Ui.icon("lock", math.max(20, math.floor(size * 0.4)), T7.colours.inkFaint, tile)
+		lock.AnchorPoint = Vector2.new(1, 1)
+		lock.Position = UDim2.new(1, -4, 1, -4)
+		lock.ZIndex = 6
+	end
+end
+
+local function openBook(api: any, source: string)
+	local overlay: Frame = api.overlay()
+	api.clearOverlay()
+	local cfg = api.config
+	local islands: { any } = {}
+	for _, isl in cfg.Islands do
+		if isl.id ~= "Home" then
+			table.insert(islands, isl)
+		end
+	end
+	table.sort(islands, function(a, b)
+		return a.order < b.order
+	end)
+	local perIsland = 20
+	local r = StampLook.book(api.windowW, api.windowH, api.form, #islands, perIsland)
+	local backdrop = Ui.make("TextButton", {
+		Name = "BookBackdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.rgb(T7.colours.scrim), BackgroundTransparency = 1,
+		Text = "", AutoButtonColor = false, BorderSizePixel = 0, ZIndex = 1,
+	}, overlay)
+	Motion.tween(backdrop, 0.15, "standard", { BackgroundTransparency = 0.45 })
+	backdrop.Activated:Connect(function()
+		closeBook(api, backdrop)
+	end)
+	local holder, face = Ui.surface({
+		Name = "StampBook", Size = UDim2.fromOffset(r.card.w, r.card.h), Position = UDim2.fromOffset(r.card.x, r.card.y),
+		fill = "card", radius = T7.component.card.radius, elevation = 3, edge = T7.edge.card, stroke = T7.outline.thick, gloss = false, ZIndex = 2,
+	}, backdrop)
+	-- taps on the card must not fall through to the backdrop (which closes)
+	Ui.make("TextButton", { Name = "Sink", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 2 }, face)
+	local ox, oy = r.card.x, r.card.y
+	local count, total = StageStamps.count(), StageStamps.total()
+	Kit.fit(face, Copy.stamps.bookTitle, Kit.type("title"), T7.colours.ink, Enum.TextXAlignment.Left,
+		UDim2.fromOffset(r.title.w, r.title.h), UDim2.fromOffset(r.title.x - ox, r.title.y - oy)).ZIndex = 5
+	Kit.fit(face, Copy.render(Copy.stamps.bookSub, { n = count, total = total }) .. "  " .. StageStamps.pointLine(count), Kit.type("micro"), T7.colours.inkSoft,
+		Enum.TextXAlignment.Left, UDim2.fromOffset(r.sub.w, r.sub.h), UDim2.fromOffset(r.sub.x - ox, r.sub.y - oy)).ZIndex = 5
+	Blocks7.button(face, {
+		variant = "danger", text = "", icon = "close", form = api.form, Name = "BookClose", ZIndex = 6, audio = api.audio,
+		Size = UDim2.fromOffset(r.close.w, r.close.h - T7.edge.button), Position = UDim2.fromOffset(r.close.x - ox, r.close.y - oy),
+		onClick = function()
+			closeBook(api, backdrop)
+		end,
+	})
+	local scroll = Ui.make("ScrollingFrame", {
+		Name = "Sections", BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 4,
+		Position = UDim2.fromOffset(r.scroll.x - ox, r.scroll.y - oy), Size = UDim2.fromOffset(r.scroll.w, r.scroll.h),
+		CanvasSize = UDim2.fromOffset(0, r.contentH), ScrollBarThickness = 6, ScrollingDirection = Enum.ScrollingDirection.Y,
+		ScrollBarImageColor3 = Ui.rgb(T7.colours.inkSoft),
+	}, face)
+	local state = api.state() or {}
+	for i, isl in islands do
+		local section = Ui.make("Frame", { Name = isl.id, BackgroundTransparency = 1, Position = UDim2.fromOffset(0, (i - 1) * r.sectionH), Size = UDim2.new(1, -8, 0, r.sectionH), ZIndex = 4 }, scroll)
+		local have, of = 0, 0
+		local stages: { any } = {}
+		for _, st in cfg.Stages do
+			if st.island == isl.id then
+				table.insert(stages, st)
+				of += 1
+				if type(state.stamps) == "table" and state.stamps[st.id] == true then
+					have += 1
+				end
+			end
+		end
+		local colours = T7.island[isl.id] or T7.island.Meadow
+		Kit.fit(section, Copy.render(Copy.stamps.bookIsland, { island = isl.displayName, n = have, total = of }), Kit.type("heading"), colours.onLight,
+			Enum.TextXAlignment.Left, UDim2.new(1, 0, 0, 24), UDim2.fromOffset(4, 2)).ZIndex = 5
+		local grid = Ui.make("Frame", { Name = "Tiles", BackgroundTransparency = 1, Position = UDim2.fromOffset(3, 36), Size = UDim2.new(1, -6, 0, r.sectionH - 44), ZIndex = 4 }, section)
+		Ui.make("UIGridLayout", {
+			CellSize = UDim2.fromOffset(r.tile, r.tile), CellPadding = UDim2.fromOffset(r.gap, r.gap),
+			SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Left,
+		}, grid)
+		for j, st in stages do
+			bookTile(grid, api, st, r.tile, j)
+		end
+	end
+	Motion.pop(holder, { peak = 1.03 })
+	api.audio.play("uiOpen", 0.4)
+	StageStamps.reportBookOpened(source)
+end
+
+-- The header's "Stamps 12/80" button (api.headerRight): opens the book.
+local function stampButton(api: any)
+	local slot: Instance? = api.headerRight
+	if not (slot and slot.Parent) then
+		return
+	end
+	local old = slot:FindFirstChild("IndexStamps")
+	if old then
+		old:Destroy()
+	end
+	local shellH: number = if type(api.shell) == "table" and type(api.shell.header) == "number" then api.shell.header else T7.pick(T7.component.panel.header.height, api.form)
+	local hh = math.max(44, math.min(shellH - 12, T7.pick(T7.component.button.height.medium, api.form)))
+	Blocks7.button(slot, {
+		variant = "quiet", text = Copy.render(Copy.stamps.bookButton, { n = StageStamps.count(), total = StageStamps.total() }), icon = "medal",
+		form = api.form, token = "label", Name = "IndexStamps", ZIndex = 5, audio = api.audio,
+		Size = UDim2.fromOffset(if api.form == "phone" then 132 else 156, hh),
+		onClick = function()
+			openBook(api, "header")
+		end,
+	})
+end
+
 ------------------------------------------------------------------------ detail popover
 -- Tap a cell: a card pops from it with the big icon, tier word, island, times caught, first-caught date and income.
 -- An undiscovered creature shows its silhouette and a hint. A tap anywhere closes it. Lives in the host overlay.
@@ -409,7 +633,7 @@ return {
 	feature = "index",
 	accent = "blue",
 	icon = "index",
-	watch = { "index", "indexRewards", "chests", "indexMilestone", "highestStage" },
+	watch = { "index", "indexRewards", "chests", "indexMilestone", "highestStage", "stamps", "pity", "lastStage" },
 	-- island tabs wear their island's colours; the rares tab is gold
 	tabs = function(api: any): { any }
 		local tabs = PanelModels.indexTabs(groupsFor(api), Copy.panels.indexTabRares)
@@ -430,6 +654,8 @@ return {
 		-- first row still shows), then the grid, then the rewards row. The header carries the next milestone, which
 		-- is why Rares (QA ui7 round 3, m7) no longer needs its rewards row first.
 		table.insert(items, setCard(content, api, g, 1))
+		-- pass 9: the Stamps header button opens the stamp book (the stage's stamp is folded into the header)
+		stampButton(api)
 		table.insert(items, rewardsCard(content, api, g, 3))
 		local metrics = table.clone(PanelModels.indexCell(api.form))
 		metrics.w = PanelModels.indexGrid(api.contentW - 4, api.form).cellW -- left-aligned and filling the row

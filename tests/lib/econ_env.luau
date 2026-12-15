@@ -35,6 +35,7 @@ local Config: any = {
 	StatTree = require("../../src/Shared/Config/StatTree"),
 	Retention = require("../../src/Shared/Config/Retention"),
 	Unlocks = require("../../src/Shared/Config/Unlocks"),
+	EconBudget = require("../../src/Shared/Config/EconBudget"),
 }
 Config.RarityById = byId(Config.Rarities)
 Config.FinishById = byId(Config.Finishes)
@@ -57,6 +58,7 @@ local Logic: any = {
 	IndexSets = require("../../src/Shared/Logic/IndexSets"),
 	EggShop = require("../../src/Shared/Logic/EggShop"),
 	EggValue = require("../../src/Shared/Logic/EggValue"),
+	EconBudget = require("../../src/Shared/Logic/EconBudget"),
 	PodOdds = require("../../src/Shared/Logic/PodOdds"),
 	Prng = Prng,
 	Gates = require("../../src/Shared/Logic/Gates"),
@@ -64,6 +66,7 @@ local Logic: any = {
 	Progress = require("../../src/Shared/Logic/Progress"),
 	Quests = require("../../src/Shared/Logic/Quests"),
 	Design4 = require("../../src/Shared/Logic/Design4"),
+	StageStamps = require("../../src/Shared/Logic/StageStamps"),
 }
 
 local Env = {}

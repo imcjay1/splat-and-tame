@@ -72,6 +72,10 @@ export type TameResult = {
 	copiesGained: number?,
 	playerXp: number?, -- player XP this tame paid
 	petHits: number?, -- how many of the hits were pet hits (for the "your pets helped" line)
+	-- pass 9 R3, optional and additive: the pity made this result certain (a pity spawn's Legendary or better, or the
+	-- Mythic pity's forced roll). The reveal stamps it "Guaranteed!".
+	guaranteed: boolean?,
+	nestTier: string?, -- pass 9 R9: the Paint Nest tier a nested pod was opened from (Quick, Nap, Overnight); source stays "Egg"
 	-- pass 9 Team Tame (R7), optional and additive:
 	assist: boolean?, -- true: this player helped paint it and another player finished it (no Mythic/Secret upgrade roll)
 	teamUserIds: { number }?, -- the other players on a team tame (finisher and helpers), absent on a solo tame

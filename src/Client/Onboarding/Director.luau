@@ -29,6 +29,15 @@ local Theme = require(UI:WaitForChild("Theme"))
 
 local Coach = require(script.Parent.Coach)
 local Present = require(UI:WaitForChild("Present"))
+-- PromptUi is required lazily: it requires Onboarding's Paint, which must load first
+local function promptShowing(): boolean
+	local mod = UI:FindFirstChild("PromptUi")
+	if not mod then
+		return false
+	end
+	local ok, PU = pcall(require, mod)
+	return ok and type(PU) == "table" and type((PU :: any).isShowing) == "function" and (PU :: any).isShowing() == true
+end
 local Copy = require(script.Parent.OnboardingCopy)
 local GuidePath = require(script.Parent.GuidePath)
 local HudPointer = require(script.Parent.HudPointer)
@@ -465,6 +474,22 @@ local function render(prev: Cur)
 		Net.send("OnboardingEvent", "PopupClosed")
 	else
 		startGuidance(view, my)
+		if not view.card and step.done == "PopupClosed" and not view.waiting then
+			-- R1 Quiet first minute: a chip that used to be a card (AwayEarnings, GoalChip). Its line stays up for
+			-- Model.chipReadSeconds of uncovered time, then the step closes as the card's button did.
+			task.spawn(function()
+				local read = 0
+				while token == my and read < Model.chipReadSeconds do
+					task.wait(0.25)
+					if not (Present.isBusy() or panelOpen()) then
+						read += 0.25
+					end
+				end
+				if token == my then
+					Net.send("OnboardingEvent", "PopupClosed")
+				end
+			end)
+		end
 	end
 end
 
@@ -577,7 +602,8 @@ function Director.start()
 				-- anything the presentation queue is showing, not only a tame reveal.
 				-- a reveal, or any centre moment (gate card, level-up): the coach and the guide step aside with the HUD
 				local busy = cinematicPlaying() or Present.isBusy()
-				Coach.setHidden(busy or panelOpen())
+				-- pass 9: the walk-up prompt card docks where the coach tip sits; the tip steps aside while it shows
+				Coach.setHidden(busy or panelOpen() or promptShowing())
 				-- ui8 plan #3: the floor guide and its edge arrow also stand down while a panel is open
 				GuidePath.setHidden(busy or panelOpen())
 				if hintNow and not busy and Model.shouldNudge(os.clock() - lastProgress, HINT_IDLE) then

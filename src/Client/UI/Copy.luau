@@ -8,6 +8,7 @@ local Copy = {}
 -- Notify keys. tone: "good" | "bad" | "info" | "warn" picks the toast colour.
 Copy.toasts = {
 	PenFull = { text = "Pen full. Release a creature or buy Pen Space.", tone = "warn", seconds = 3.5 },
+	ComboIntro = { text = "Combo! Tame again within {window} seconds for bonus coins", tone = "good", seconds = 4 }, -- pass 9, once ever
 	IslandUnlocked = { text = "{island} unlocked", tone = "good", seconds = 3.5 },
 	OfflineEarnings = { text = "Welcome back. {coins} coins earned while away.", tone = "good", seconds = 4 },
 	NotEnoughCoins = { text = "Not enough coins yet", tone = "bad" },
@@ -83,7 +84,7 @@ Copy.toasts = {
 	QuestClaimed = { text = "Quest reward: {coins} coins", tone = "good", seconds = 3 },
 	QuestsRefreshed = { text = "New daily quests are ready", tone = "info", seconds = 3 },
 	-- pass 9 Team Tame (Notify TeamTame { creatureId, names, assist }): NotifyPrep joins names with Copy.teamTame
-	TeamTame = { text = "Team tame with {names}!", tone = "good", seconds = 3 },
+	TeamTame = { text = "Team tame! {creature} with {names}", tone = "good", seconds = 3 }, -- the only toast on a team tame (no Collected toast)
 	TeamTameAssist = { text = "Team tame! {creature} is yours too, with {names}", tone = "good", seconds = 3.5 },
 }
 
@@ -247,8 +248,42 @@ Copy.prompts = {
 	stand = { action = "Buy", object = "{upgrade} Lv {level}" },
 }
 
+-- Pass 9: the walk-up prompt card and the gate approach card (PromptUi, PromptModel).
+Copy.promptUi = {
+	tap = "Tap", -- the key block on touch: the whole card is the button
+	gateKicker = "{island}, stage {n}",
+	holdToOpen = "Hold to open",
+	needCoins = "{have} / {need}",
+	needReq = "{have} / {need}",
+	time = { now = "Ready now", seconds = "about {n} s", minutes = "about {n} min", hours = "about {n} h", never = "Tame creatures to earn coins" },
+	rate = "Your pen earns {rate}/s",
+	needMore = "Need {need} more: {eta} of income",
+	orAlt = "{base}, or {alt}",
+	needAlt = "Need {need} more: {alt}",
+	orTime = "or {eta} of income", -- the small line under a faster route on a long wait
+	route = {
+		claimQuest = "Claim your quest reward for coins",
+		finishQuest = "Finish a quest for coins",
+		claimAchievement = "Claim an achievement reward",
+		penSpace = "Upgrade Pen Space to earn more",
+		skillPoint = "Spend your skill point on a coin skill",
+		rebirth = "Rebirth for x{mult} income",
+	},
+	gateAction = "Open gate",
+	ready = "You can open it now",
+	hint = {
+		tames = "Tame {n} more creatures", tamesOne = "Tame 1 more creature",
+		index = "Find {n} more {island} species",
+		upgrade = "Upgrade {upgrade} to Lv {level}",
+		rebirths = "Rebirth {n} more times", rebirthsOne = "Rebirth once more",
+	},
+	petSlot = "+1",
+	signReady = "Ready!",
+}
+
 Copy.cinematic = {
 	newEntry = "NEW",
+	guaranteed = "Guaranteed!", -- R3: the stamp on a pity Legendary's reveal
 	penFull = "Pen full, released for coins",
 	income = "+{rate}/s",
 	odds = "{odds}",
@@ -279,7 +314,8 @@ Copy.panels = {
 	rebirthCost = "Cost {cost}",
 	rebirthNow = "Rebirth",
 	rebirthCurrent = "Rebirths {count}  Income x{multiplier}",
-	dailyTitle = "Daily Gift",
+	dailyTitle = "Gifts", -- pass 9: the one Gift entry (daily gift, daily spin, playtime gifts)
+	dailyTab = "Daily",
 	dailyDay = "Day {day}",
 	dailyClaimed = "Come back tomorrow",
 	dailyReady = "Claim your gift",
@@ -312,6 +348,13 @@ Copy.panels = {
 	settingsUiLarge = "Large",
 	settingsMusic = "Music",
 	settingsSfx = "Sound effects",
+	-- pass 9 audio: the volume rows (Settings) and their stepper buttons
+	volumeMusic = "Music volume",
+	volumeSfx = "Effects volume",
+	volumeUi = "Menu sounds",
+	volumeAmbient = "World sounds",
+	volumeDown = "-",
+	volumeUp = "+",
 	settingsSkip = "Skip tame cinematics",
 	settingsOn = "On",
 	settingsOff = "Off",
@@ -575,6 +618,12 @@ Copy.stageEggCodeToKey = { Locked = "TravelStageLocked", NotEnoughCoins = "NotEn
 Copy.combat = {
 	dodged = "Dodged",
 	crit = "Crit",
+	-- pass 9 game feel (src/Client/Blaster)
+	newSpecies = "New species", -- the stamp over a creature tamed for the first time (micro caps)
+	teamTame = "Team tame!", -- the stamp on a team tame (pass 9 Team Tame), finisher and helpers
+	comboStep = "x{n}", -- the combo meter's big number
+	comboLabel = "Combo",
+	comboCoins = "+{coins}", -- the coin bonus under the meter
 }
 
 -- Pass 4: locked features (Locks.luau) and the notification stack (Notify.luau).
@@ -747,7 +796,7 @@ Copy.ui7panels = {
 	welcomeTitle = "Welcome back!",
 	welcomeBody = "Your pen kept earning while you were away",
 	away = "Away {away}",
-	earnsFor = "Earns for up to {hours}",
+	earnsFor = "Earns {rate} for up to {hours}", -- display9: Logic/AwayRules, the sum Data pays with
 	collect = "Collect",
 	mapStages = "{n} / 20 stages",
 	mapLockedGate = "Opens at {stage}",
@@ -788,6 +837,42 @@ Copy.ui8map = {
 	opensAt = "Opens at {stage}",
 	opensAfter = "Open {stage} first",
 	walk = "Walk there",
+}
+
+-- pass 9: Stage Stamps (docs/retention9.md R5) and the Legendary pity meter (R3)
+Copy.toasts.StageStamp = { text = "Stamp earned: {stage}", tone = "good", seconds = 3.5 }
+Copy.toasts.StageStampBackfill = { text = "{count} stage stamps added to your stamp book", tone = "good", seconds = 4 }
+Copy.toasts.StageStampBackfillPoints = { text = "{count} stage stamps added to your book. +{points} skill points", tone = "good", seconds = 4.5 }
+Copy.toasts.PityNear = { text = "Legendary in {n} tames", tone = "info", seconds = 3 }
+Copy.toasts.PityDue = { text = "A Legendary is waiting nearby. Find it!", tone = "good", seconds = 4 }
+Copy.stamps = {
+	-- the stamp row folded into the Index header
+	headerLine = "{stage}: {have} of {total}",
+	headerDone = "{stage}: stamped",
+	pointIn = "Skill point in {n} stamps",
+	pointInOne = "Skill point in 1 stamp",
+	-- the book
+	bookButton = "Stamps {n}/{total}",
+	bookTitle = "Stamp Book",
+	bookSub = "{n} of {total} stamps. Catch every species on a stage to stamp it.",
+	bookIsland = "{island}  {n}/{total}",
+	-- the moment
+	momentTitle = "Stamp earned!",
+	momentStage = "{island}, stage {n}",
+	momentPoint = "+1 skill point",
+	momentNext = "{n} more stamps for a skill point",
+	momentNextOne = "1 more stamp for a skill point",
+	momentIntro = "Catch every species on a stage to earn its stamp. Every {every} stamps gives a skill point.",
+	momentTap = "Tap to continue",
+	-- the gate approach card and anything else that wants a stage's stamp goal (StageStamps.hintText)
+	hint = "Catch {n} more species here for a stamp",
+	hintOne = "Catch 1 more species here for a stamp",
+	hintDone = "Stage stamped",
+}
+Copy.pity = {
+	meter = "Legendary in {n} tames",
+	meterOne = "Legendary in 1 tame",
+	due = "Legendary waiting nearby",
 }
 
 return Copy

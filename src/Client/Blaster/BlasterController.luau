@@ -50,6 +50,13 @@ local Reticle = require(script.Parent.Reticle)
 local HitNumbers = require(script.Parent.HitNumbers)
 local HealthRing = require(script.Parent.HealthRing)
 local CameraBounce = require(script.Parent.CameraBounce)
+-- pass 9 game feel
+local ComboMeter = require(script.Parent.ComboMeter)
+local FxSettings = require(script.Parent.FxSettings)
+local CritFov = require(script.Parent.CritFov)
+local HitStop = require(script.Parent.HitStop)
+local JuiceMath = require(script.Parent.JuiceMath)
+local TameMoment = require(script.Parent.TameMoment)
 local CombatLink = require(script.Parent.CombatLink)
 local CombatCopy = require(script.Parent.CombatCopy)
 
@@ -57,6 +64,7 @@ local A = World.CreatureAttributes
 local AIM = Combat.aim
 local BL = Combat.blaster
 local SND = Combat.sounds
+local FEEL = Combat.feelSounds
 local player = Players.LocalPlayer
 local clientFolder = script.Parent.Parent
 
@@ -190,8 +198,9 @@ local function aimScreenPoint(): Vector2
 	return UserInputService:GetMouseLocation()
 end
 
+-- Pass 9: phones get the TouchPhone profile (larger pick radius, light magnetism); Config.Combat.aim tunes it.
 local function aimCfg(): any
-	return AIM[lastKind] or AIM.Mouse
+	return AIM[JuiceMath.aimKey(lastKind, FxSettings.form(), AIM)] or AIM.Mouse
 end
 
 local function touchPos(input: InputObject): Vector2
@@ -290,10 +299,21 @@ local function applyResult(shot: Shot?, uid: string, result: string, drops: numb
 	if result == "Tamed" then
 		Reticle.hit("Tamed")
 		Sfx.cue(SND.tame, pos)
+		-- pass 9: the creature spins, glows and pops into a paint burst before the bubble takes it
+		if model and model.Parent then
+			local r = model:GetAttribute(A.Rarity)
+			TameMoment.play(model, if type(r) == "string" then r else nil)
+		end
 	elseif crit then
 		Reticle.hit("Crit")
 		Sfx.cue(SND.crit, pos)
 		CameraBounce.add(true)
+		-- pass 9: a 30 to 50 ms hit-stop on the creature, a soft thud and a tiny FOV punch
+		if model and model.Parent then
+			HitStop.hold(model, Combat.feedback.hitStopSeconds)
+		end
+		Sfx.cue(FEEL.critStop, pos)
+		CritFov.punch()
 		if model and model.Parent and shot then
 			CreatureHit.onHit(model, shot.dir, true)
 		end
@@ -549,7 +569,7 @@ local function fire(tapAt: Vector2?)
 	local range = rangeNow()
 	local model, uid, point = aimModel, aimUid, aimPointWorld
 	if tapAt then
-		local c = pickAt(tapAt, AimAssist.radiusFromCfg(AIM.Touch, minSide()), nil)
+		local c = pickAt(tapAt, AimAssist.radiusFromCfg(AIM[JuiceMath.aimKey("Touch", FxSettings.form(), AIM)], minSide()), nil)
 		local info = c and candInfo[c.uid]
 		model, uid, point = if info then info.model else nil, if c then c.uid else nil, if info then info.point else nil
 	end
@@ -626,9 +646,16 @@ local function updateReticle()
 		local dp = drawPos or aimScreen
 		Reticle.update(dp.X, dp.Y, aimModel ~= nil, Effects.colour3(paintColour()), 0) -- no bloom: the ticks never open
 	end
+	-- pass 9 combo meter: beside the crosshair, hidden with the blaster, counting underneath
+	ComboMeter.setVisible(show)
+	local cp = crosshairPoint()
+	ComboMeter.step(cp.X, cp.Y)
 end
 
 local function onRender(dt: number)
+	-- pass 9 feel, also while menus hold the blaster: the crit FOV punch and the tame spins and stamp
+	CritFov.step()
+	TameMoment.step()
 	if not enabled then
 		updateReticle()
 		return
@@ -758,6 +785,24 @@ local function onTameResult(result: any)
 		return
 	end
 	local cin = tryCinematics()
+	-- pass 9: a team tame gets the TEAM TAME stamp and the first tame of a species the NEW SPECIES stamp, after any
+	-- reveal cinematic (they queue one behind the other)
+	local team = if type(result.teamUserIds) == "table" and #result.teamUserIds > 0 then result.teamUserIds else nil
+	if result.isNewToIndex == true or team then
+		task.spawn(function()
+			local waited = 0
+			task.wait(0.15)
+			while cin and type(cin.isPlaying) == "function" and cin.isPlaying() and waited < 15 do
+				waited += task.wait(0.25)
+			end
+			if team then
+				TameMoment.teamTame(team)
+			end
+			if result.isNewToIndex == true then
+				TameMoment.newSpecies()
+			end
+		end)
+	end
 	if cin and type(cin.play) == "function" then
 		local ok, err = pcall(cin.play, result)
 		if ok then
@@ -813,6 +858,7 @@ function BlasterController.start()
 	HealthRing.setColourResolver(paintColourOf)
 	HealthRing.start()
 	CameraBounce.start()
+	ComboMeter.start()
 	CombatLink.start(onShotResult, onPetShot)
 
 	UserInputService.InputBegan:Connect(onInputBegan)
@@ -845,6 +891,9 @@ function BlasterController.start()
 	RunService.RenderStepped:Connect(onRender)
 
 	Net.onEvent("TameResult", onTameResult)
+	Net.onEvent("ComboState", function(combo: number, coins: number, banked: number, window: number)
+		ComboMeter.onState(combo, coins, banked, window)
+	end)
 	Net.onEvent("ShotFx", function(shooterUserId: number, origin: Vector3, hitPos: Vector3, colour: number, hit: boolean)
 		if shooterUserId ~= player.UserId then
 			Effects.shoot(origin, hitPos, colour, hit)

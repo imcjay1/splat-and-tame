@@ -256,11 +256,11 @@ t.test("island gate: Candy_01 needs Index 7 Meadow and its coins, opens the isla
 	for _, id in { "PuffBun", "Mudlet", "Emberbrush", "Glimmerhorn", "Hopsprout", "Burrowpup", "Mossloth" } do tame(s, ctx, id) end
 	s.data.coins = Config.StageById.Candy_01.gate[1].amount
 	-- pass 4: the island gate also needs a player level, so coins alone never open it
-	s.data.level = 9
+	s.data.level = 11
 	local short = E.unlockStage(s, ctx, "Candy_01")
-	t.eq(short.code, "Locked"); t.eq(short.data.missing[1].kind, "PlayerLevel"); t.eq(short.data.missing[1].level, 10)
+	t.eq(short.code, "Locked"); t.eq(short.data.missing[1].kind, "PlayerLevel"); t.eq(short.data.missing[1].level, 12)
 	t.eq(s.data.coins, Config.StageById.Candy_01.gate[1].amount, "nothing spent")
-	s.data.level = 10
+	s.data.level = 12
 	s.queue.events = {}; s.queue.notifies = {}
 	t.ok(E.unlockStage(s, ctx, "Candy_01").ok)
 	t.ok(s.data.islands.Candy and E.isIslandUnlocked(s, "Candy")); t.eq(s.data.highestStage, 21)
@@ -569,7 +569,7 @@ t.test("onLoad derives pet buffs and slots, so offline earnings include the Coin
 	E.onLoad(s, ctxAt(NOW))
 	local coinsBoost = boostOf("Rare", "Coins")
 	t.near(s.petBuffs.Coins, coinsBoost, 1e-12); t.eq(s.data.pets.slots, 2)
-	t.eq(s.data.offline.pendingCoins, math.floor(6 * (1 + coinsBoost) * 0.4 * 3600))
+	t.eq(s.data.offline.pendingCoins, math.floor(6 * (1 + coinsBoost) * 0.3 * 3600))
 end)
 
 ------------------------------------------------------------------------------ Engine: reset, dev, save

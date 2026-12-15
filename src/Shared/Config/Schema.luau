@@ -42,6 +42,10 @@ export type Config = {
 	Onboarding: any?,
 	Rebalance: any?,
 	Movement: any?, -- 14 Dec movement (absent in configs built before it)
+	EconBudget: any?, -- pass 9 reward budget (absent in configs built before it)
+	Sounds: any?, -- pass 9 audio (absent in configs built before it)
+	PlotDecor: any?, -- pass 9 hub plot decoration tiers (absent in configs built before it)
+	Sessions: any?, -- pass 9 session retention (absent in configs built before it)
 	Boosts: any?, -- pass 9 retention boosts (absent in configs built before it)
 	Codes: { any }?, -- pass 9 codes (validated with Boosts)
 	Perf: any?, -- pass 9 performance budgets (absent in configs built before it)
@@ -317,6 +321,47 @@ function Schema.validatePass4(c: Config, err: (string, ...any) -> ())
 		end
 		lastDays = tier.days
 	end
+	-- Stage Stamps (pass 9, R5): optional so an older Config still validates
+	local stamps = ret.stamps
+	if stamps ~= nil then
+		local maxRank = P4_RANK[stamps.maxRarity]
+		if maxRank == nil or maxRank > P4_RANK.Epic then
+			err("Retention.stamps.maxRarity: must be a rarity no rarer than Epic (stamps never wait on luck)")
+		end
+		if type(stamps.pointEvery) ~= "number" or stamps.pointEvery < 1 or stamps.pointEvery ~= math.floor(stamps.pointEvery) then
+			err("Retention.stamps.pointEvery: a whole number, 1 or more")
+		end
+		if type(stamps.gateFraction) ~= "number" or stamps.gateFraction < 0 or stamps.gateFraction > 0.5 then
+			err("Retention.stamps.gateFraction: 0 to 0.5")
+		end
+		if type(stamps.xp) ~= "number" or stamps.xp < 0 then
+			err("Retention.stamps.xp: 0 or more")
+		end
+	end
+	-- Paint Nest (pass 9, R9): optional so an older Config still validates. Longer tiers never have less luck.
+	local nest = ret.nest
+	if nest ~= nil then
+		local lastMin, lastLuck = 0, 1
+		local ids: { [string]: boolean } = {}
+		for _, tier in nest.tiers or {} do
+			if type(tier.id) ~= "string" or ids[tier.id] then
+				err("Retention.nest.tiers: ids must be unique strings")
+			end
+			ids[tier.id] = true
+			if type(tier.minutes) ~= "number" or tier.minutes <= lastMin or type(tier.luck) ~= "number" or tier.luck < lastLuck or tier.luck > 10 then
+				err("Retention.nest.tiers.%s: minutes rise, luck never falls (1 to 10)", tostring(tier.id))
+			else
+				lastMin, lastLuck = tier.minutes, tier.luck
+			end
+			if tier.minRarity ~= nil and P4_RANK[tier.minRarity] == nil then
+				err("Retention.nest.tiers.%s: unknown minRarity", tostring(tier.id))
+			end
+		end
+		local slots = nest.slotStages or {}
+		if #slots < 1 or #slots > 3 or slots[1] ~= 1 then
+			err("Retention.nest.slotStages: 1 to 3 slots, the first open from stage 1")
+		end
+	end
 	-- Unlocks and Onboarding
 	local unlockIds: { [string]: boolean } = {}
 	local lastStage = 0
@@ -382,6 +427,170 @@ function Schema.validatePass4(c: Config, err: (string, ...any) -> ())
 	end
 end
 
+-- PlotDecor (pass 9): tiers 1..n, both thresholds whole, non-decreasing, Pen Space levels within the upgrade's range.
+function Schema.validatePlotDecor(d: any, penMax: number?, err: (string, ...any) -> ())
+	if type(d) ~= "table" or type(d.penLevel) ~= "table" or type(d.rebirths) ~= "table" then
+		err("PlotDecor: needs penLevel and rebirths lists")
+		return
+	end
+	if #d.penLevel == 0 or #d.penLevel ~= #d.rebirths then
+		err("PlotDecor: penLevel and rebirths need the same number of tiers (at least 1)")
+	end
+	for _, key in { "penLevel", "rebirths" } do
+		local prev = 0
+		for i, v in d[key] do
+			if type(v) ~= "number" or v ~= math.floor(v) or v < 1 then
+				err("PlotDecor.%s[%d]: needs a whole number >= 1", key, i)
+			elseif v < prev then
+				err("PlotDecor.%s: must not decrease (tier %d)", key, i)
+			else
+				prev = v
+			end
+			if key == "penLevel" and penMax and type(v) == "number" and v > penMax then
+				err("PlotDecor.penLevel[%d]: %s is above Pen Space's max level %s", i, tostring(v), tostring(penMax))
+			end
+		end
+	end
+	if type(d.incomeRefreshSeconds) ~= "number" or d.incomeRefreshSeconds < 0.5 or d.incomeRefreshSeconds > 30 then
+		err("PlotDecor.incomeRefreshSeconds: 0.5 to 30")
+	end
+end
+
+-- Sessions (pass 9): playtime gifts rise in time, the wheel never has an empty slice, events have sane effects.
+local SESSION_PODS = { CurrentIsland = true, Shiny = true, GoldChance = true }
+local function validReward(r: any, where: string, err: (string, ...any) -> ())
+	if type(r) ~= "table" then
+		err("%s: reward missing", where)
+		return
+	end
+	local any = false
+	if r.gateFraction ~= nil then
+		any = true
+		if type(r.gateFraction) ~= "number" or r.gateFraction <= 0 or r.gateFraction > 1 then
+			err("%s: gateFraction 0..1", where)
+		end
+	end
+	for _, k in { "luckMinutes", "points", "spins" } do
+		if r[k] ~= nil then
+			any = true
+			if type(r[k]) ~= "number" or r[k] <= 0 or r[k] ~= math.floor(r[k]) then
+				err("%s: %s must be a whole number > 0", where, k)
+			end
+		end
+	end
+	if r.pod ~= nil then
+		any = true
+		if not SESSION_PODS[r.pod] then
+			err("%s: pod %s unknown", where, tostring(r.pod))
+		end
+	end
+	if not any then
+		err("%s: the reward gives nothing", where)
+	end
+end
+
+function Schema.validateSessions(s: any, products: { any }, err: (string, ...any) -> ())
+	local last, ids = 0, {}
+	if type(s.gifts) ~= "table" or #s.gifts < 6 or #s.gifts > 12 then
+		err("Sessions.gifts: 6 to 12 gifts")
+	end
+	for i, g in s.gifts or {} do
+		if ids[g.id] then
+			err("Sessions.gifts: duplicate %s", tostring(g.id))
+		end
+		ids[g.id] = true
+		if type(g.minute) ~= "number" or g.minute <= last then
+			err("Sessions.gifts[%d]: minutes must rise", i)
+		end
+		last = g.minute or last
+		validReward(g.reward, "Sessions.gifts." .. tostring(g.id), err)
+	end
+	if last > 40 then
+		err("Sessions.gifts: the ladder stops by about 30 minutes (design review 3.2), last at %s", tostring(last))
+	end
+	local spin = s.spin
+	if type(spin) ~= "table" or type(spin.segments) ~= "table" or #spin.segments < 4 then
+		err("Sessions.spin: at least 4 segments")
+	else
+		for _, seg in spin.segments do
+			if type(seg.weight) ~= "number" or seg.weight <= 0 then
+				err("Sessions.spin.%s: weight > 0 (kid-safe: no empty slice)", tostring(seg.id))
+			end
+			validReward(seg.reward, "Sessions.spin." .. tostring(seg.id), err)
+		end
+		-- design review 3.2: the spin is free only; nothing in Products may sell spins
+		for _, p in products do
+			if string.find(string.lower(p.id), "spin", 1, true) then
+				err("Products.%s: spins are never sold (Sessions.spin is free only)", tostring(p.id))
+			end
+		end
+	end
+	local defs = {}
+	for _, d in (s.events and s.events.defs) or {} do
+		defs[d.id] = true
+		if not (d.luck >= 1 and d.luck <= 3 and d.coins >= 1 and d.coins <= 3 and d.minutes >= 1 and d.minutes <= 30) then
+			err("Sessions.events.%s: luck and coins 1..3, minutes 1..30", tostring(d.id))
+		end
+	end
+	for _, g in (s.events and s.events.global) or {} do
+		if not defs[g.id] or g.startMinute < 0 or g.startMinute > 59 or g.everyHours < 1 then
+			err("Sessions.events.global: %s badly scheduled", tostring(g.id))
+		end
+	end
+	local mini = s.events and s.events.mini
+	if type(mini) ~= "table" or mini.minGapMinutes <= 0 or mini.maxGapMinutes < mini.minGapMinutes then
+		err("Sessions.events.mini: gaps")
+	else
+		for _, id in mini.ids do
+			if not defs[id] then
+				err("Sessions.events.mini: unknown %s", tostring(id))
+			end
+		end
+	end
+end
+
+-- Pass 9 reward budget (Config.EconBudget, Logic/EconBudget.check has the same rules for tests): every source
+-- priced in minutes of progress, a single grant at most 10 minutes, and all sources together under the caps.
+function Schema.validateEconBudget(b: any, err: (string, ...any) -> ())
+	local function n(v: any): number
+		return if type(v) == "number" and v == v and v ~= math.huge then v else -1
+	end
+	if type(b.sources) ~= "table" then
+		err("EconBudget.sources must be a list")
+		return
+	end
+	local seen: { [string]: boolean } = {}
+	local minutes, pods, luck = 0, 0, 0
+	for _, src in b.sources do
+		local id = tostring(src.id)
+		if type(src.id) ~= "string" or seen[id] then
+			err("EconBudget: source id missing or repeated: %s", id)
+		end
+		seen[id] = true
+		if not (n(src.minutes) > 0 and n(src.perHour) > 0 and n(src.maxMinutes) >= n(src.minutes) and n(src.maxMinutes) <= 10) then
+			err("EconBudget.%s: minutes and perHour > 0, minutes <= maxMinutes <= 10", id)
+		end
+		if not (n(src.xpLevelShare) >= 0 and n(src.xpLevelShare) <= 0.25) then
+			err("EconBudget.%s: xpLevelShare must be 0..0.25", id)
+		end
+		if type(src.live) ~= "boolean" then
+			err("EconBudget.%s: live must be true or false", id)
+		end
+		minutes += math.max(0, n(src.minutes)) * math.max(0, n(src.perHour))
+		pods += math.max(0, n(src.podsPerHour))
+		luck += math.max(0, n(src.luckMinutesPerHour))
+	end
+	if minutes / 60 > n(b.extraShareCap) + 1e-9 then
+		err("EconBudget: sources pay %.1f%% of an hour's progress, over extraShareCap", minutes / 60 * 100)
+	end
+	if pods > n(b.podsPerHourCap) + 1e-9 or luck > n(b.luckMinutesPerHourCap) + 1e-9 then
+		err("EconBudget: pods or luck minutes an hour over their caps")
+	end
+	if not (n(b.maxSingleGateShare) > 0 and n(b.maxSingleGateShare) <= 0.5 and n(b.minGapMinutes) > 0 and n(b.minCoins) >= 0) then
+		err("EconBudget: maxSingleGateShare 0..0.5, minGapMinutes > 0, minCoins >= 0")
+	end
+end
+
 -- Movement (14 Dec): the speed ladder must stay ordered so sprint is always faster and nothing passes the cap.
 function Schema.validateMovement(m: any, petSpeedCap: number?, err: (string, ...any) -> ())
 	local function pos(name: string, v: any)
@@ -440,6 +649,52 @@ function Schema.validateMovement(m: any, petSpeedCap: number?, err: (string, ...
 		err("Movement.touchButton: tilePt >= minPt >= 48 (Theme7.touch.min)")
 	elseif type(b.jumpGapPt) ~= "number" or b.jumpGapPt < 8 then
 		err("Movement.touchButton.jumpGapPt: at least 8")
+	end
+end
+
+-- Pass 9 game feel (feel/juice9): the combo stays bounded and the feel numbers stay in the ranges the design asked for.
+function Schema.validateFeel9(combat: any, err: (string, ...any) -> ())
+	local cb = combat.combo
+	local function num(v: any): boolean
+		return type(v) == "number" and v == v
+	end
+	if not (num(cb.windowSeconds) and cb.windowSeconds >= 3 and cb.windowSeconds <= 30) then
+		err("Combat.combo.windowSeconds: 3 to 30")
+	end
+	if not (num(cb.maxStep) and cb.maxStep >= 2 and cb.maxStep <= 10 and cb.maxStep == math.floor(cb.maxStep)) then
+		err("Combat.combo.maxStep: a whole number 2 to 10")
+	end
+	if cb.chainCap ~= nil and not (num(cb.chainCap) and cb.chainCap >= (cb.maxStep or 10)) then
+		err("Combat.combo.chainCap: at least maxStep")
+	end
+	if not (num(cb.bonusIncomeSecondsPerStep) and cb.bonusIncomeSecondsPerStep > 0) then
+		err("Combat.combo.bonusIncomeSecondsPerStep: > 0")
+	end
+	if not (num(cb.maxBonusIncomeSeconds) and cb.maxBonusIncomeSeconds >= (cb.bonusIncomeSecondsPerStep or 0) and cb.maxBonusIncomeSeconds <= 60) then
+		err("Combat.combo.maxBonusIncomeSeconds: at least one step, at most 60 (a cap, not a jackpot)")
+	end
+	if not (num(cb.minBonusCoins) and cb.minBonusCoins >= 0) then
+		err("Combat.combo.minBonusCoins: >= 0")
+	end
+	if type(cb.sources) ~= "table" or cb.sources.Egg then
+		err("Combat.combo.sources: a set of blaster tame sources (eggs never count)")
+	end
+	local fb = combat.feedback
+	if fb then
+		if not (num(fb.hitStopSeconds) and fb.hitStopSeconds >= 0.03 and fb.hitStopSeconds <= 0.05) then
+			err("Combat.feedback.hitStopSeconds: 0.03 to 0.05")
+		end
+		if not (num(fb.critFovPunch) and fb.critFovPunch >= 0 and fb.critFovPunch <= 6) then
+			err("Combat.feedback.critFovPunch: 0 to 6 degrees")
+		end
+		if not (num(fb.maxNumbersPhone) and fb.maxNumbersPhone >= 3 and fb.maxNumbersPhone <= (fb.maxNumbers or 10)) then
+			err("Combat.feedback.maxNumbersPhone: 3 to maxNumbers")
+		end
+		if type(fb.stickersPerPaint) ~= "table" or not num(fb.stickersBase) then
+			err("Combat.feedback.stickersBase and stickersPerPaint: missing")
+		elseif fb.stickersBase + (fb.stickersPerPaint.phone or 99) > 6 then
+			err("Combat.feedback: phones carry at most 6 splats per creature")
+		end
 	end
 end
 
@@ -1500,18 +1755,47 @@ function Schema.validate(c: Config): { string }
 		Schema.validatePass4(c, err)
 	end
 
+	-- Pass 9 reward budget (absent in configs built before it)
+	if c.EconBudget ~= nil then
+		Schema.validateEconBudget(c.EconBudget, err)
+	end
+
+	-- Sessions (pass 9, absent in configs built before it)
+	if c.Sessions ~= nil then
+		Schema.validateSessions(c.Sessions, c.Products, err)
+	end
+
+	-- Pass 9 game feel: Combat.combo and the feel numbers (absent in configs built before it)
+	if c.Combat ~= nil and (c.Combat :: any).combo ~= nil then
+		Schema.validateFeel9(c.Combat, err)
+	end
+
 	-- Pass 9 achievements (absent in configs built before it)
 	if (c :: any).Achievements ~= nil then
 		Schema.validateAchievements((c :: any).Achievements, c.Badges, c.Rarities, err)
 	end
 
 	-- Movement (absent in configs built before it)
+	if c.PlotDecor ~= nil then
+		local penMax: number? = nil
+		for _, u in c.Upgrades or {} do
+			if u.id == "PenSpace" then
+				penMax = u.maxLevel
+			end
+		end
+		Schema.validatePlotDecor(c.PlotDecor, penMax, err)
+	end
 	if c.Movement ~= nil then
 		Schema.validateMovement(c.Movement, if c.Pets and c.Pets.caps then c.Pets.caps.Speed else nil, err)
 	end
 	-- Perf (absent in configs built before it)
 	if c.Perf ~= nil then
 		Schema.validatePerf(c.Perf, err)
+	end
+
+	-- Sounds (pass 9; absent in configs built before it)
+	if c.Sounds ~= nil then
+		Schema.validateSounds(c.Sounds, err)
 	end
 
 	-- Pass 9 boosts and codes (absent in configs built before them)
@@ -1524,6 +1808,109 @@ function Schema.validate(c: Config): { string }
 	end
 
 	return errors
+end
+
+-- Sounds (pass 9): every key has a playable id or a fallback that has one, a known group, sane mix numbers, and
+-- every key the moment tables name exists. A typo here would otherwise be a silent moment in game.
+local SOUND_GROUPS = { Music = true, SFX = true, UI = true, Ambient = true }
+local function soundId(id: any): boolean
+	return type(id) == "string" and (string.match(id, "^rbxassetid://%d+$") ~= nil or string.match(id, "^rbxasset://.+") ~= nil)
+end
+function Schema.validateSounds(s: any, err: (string, ...any) -> ())
+	if type(s) ~= "table" or type(s.keys) ~= "table" then
+		err("Sounds.keys: missing")
+		return
+	end
+	for key, e in s.keys do
+		if type(e) ~= "table" then
+			err("Sounds.keys.%s: not a table", tostring(key))
+			continue
+		end
+		if type(e.id) ~= "string" or (e.id ~= "" and not soundId(e.id)) then
+			err("Sounds.keys.%s.id: rbxassetid://<n>, rbxasset://... or \"\"", key)
+		end
+		if e.id == "" and not (type(e.fallback) == "string" and s.keys[e.fallback] and soundId(s.keys[e.fallback].id)) then
+			err("Sounds.keys.%s: no id and no playable fallback", key)
+		end
+		if not SOUND_GROUPS[e.group] then
+			err("Sounds.keys.%s.group: Music, SFX, UI or Ambient", key)
+		end
+		for _, f in { "volume", "trim" } do
+			local v = e[f]
+			if v ~= nil and (type(v) ~= "number" or v < 0 or v > 1) then
+				err("Sounds.keys.%s.%s: 0..1", key, f)
+			end
+		end
+		if e.trim ~= nil and e.trim <= 0 then
+			err("Sounds.keys.%s.trim: above 0", key)
+		end
+		if e.pitch ~= nil and (type(e.pitch) ~= "number" or e.pitch < 0.25 or e.pitch > 3) then
+			err("Sounds.keys.%s.pitch: 0.25..3", key)
+		end
+		if (e.pitchVar or 0) > 0.15 or (e.volVar or 0) > 0.25 then
+			err("Sounds.keys.%s: variation stays subtle (pitchVar <= 0.15, volVar <= 0.25)", key)
+		end
+		if (e.comboStep or 0) * (e.comboMax or 0) > 6 then
+			err("Sounds.keys.%s: a combo climbs at most half an octave", key)
+		end
+		if e.maxActive ~= nil and (type(e.maxActive) ~= "number" or e.maxActive < 1) then
+			err("Sounds.keys.%s.maxActive: 1 or more", key)
+		end
+		if e.cooldown ~= nil and (type(e.cooldown) ~= "number" or e.cooldown < 0 or e.cooldown > 10) then
+			err("Sounds.keys.%s.cooldown: 0..10 s", key)
+		end
+	end
+	local function named(where: string, key: any)
+		if type(key) ~= "string" or s.keys[key] == nil then
+			err("Sounds.%s: unknown key %s", where, tostring(key))
+		end
+	end
+	if type(s.jingle) == "table" then
+		named("jingle.key", s.jingle.key)
+		for rank, k in s.jingle.stings do
+			named("jingle.stings[" .. tostring(rank) .. "]", k)
+		end
+		if #s.jingle.notes ~= #RARITY_IDS then
+			err("Sounds.jingle.notes: one entry per rarity (%d)", #RARITY_IDS)
+		end
+		for i = 2, #s.jingle.notes do
+			if s.jingle.notes[i] < s.jingle.notes[i - 1] then
+				err("Sounds.jingle.notes: must not fall as rarity rises")
+			end
+		end
+	else
+		err("Sounds.jingle: missing")
+	end
+	-- the egg hatch reveal is played by name, hatchReveal<Rarity> (UI/HatchModel.revealSound)
+	for _, rid in RARITY_IDS do
+		if s.keys["hatchReveal" .. rid] == nil then
+			err("Sounds.keys.hatchReveal%s: missing (the egg hatch reveal for %s)", rid, rid)
+		end
+	end
+	if type(s.beds) == "table" then
+		for island, k in s.beds.byIsland do
+			named("beds.byIsland." .. island, k)
+		end
+	end
+	if type(s.waterfall) == "table" then
+		named("waterfall.key", s.waterfall.key)
+	end
+	if type(s.rareSpawn) == "table" then
+		named("rareSpawn.key", s.rareSpawn.key)
+	end
+	for beat, k in s.gateBeats or {} do
+		named("gateBeats." .. beat, k)
+	end
+	for cin, list in s.cues or {} do
+		for _, cue in list do
+			named("cues." .. cin, cue[2])
+		end
+	end
+	for _, g in s.groups or {} do
+		if not SOUND_GROUPS[g] or not s.volumeSetting[g] or not s.groupInstance[g] then
+			err("Sounds.groups: %s needs a volumeSetting and a groupInstance", tostring(g))
+		end
+	end
 end
 
 return Schema

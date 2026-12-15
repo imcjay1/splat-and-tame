@@ -33,6 +33,14 @@ local Config = {
 	Rebalance = require(script.Rebalance),
 	-- 14 Dec movement: walk speed, sprint, auto-run (src/Server/World/WalkSpeed, src/Client/Movement)
 	Movement = require(script.Movement),
+	-- pass 9 audio: every sound key, group, mix and moment table (src/Client/Audio)
+	Sounds = require(script.Sounds),
+	-- pass 9 hub: plot decoration tiers and the pen sign refresh (src/Server/World/PlotDecor)
+	PlotDecor = require(script.PlotDecor),
+	-- pass 9 session retention: playtime gifts, the daily spin, server events (src/Server/Retention/SessionService)
+	Sessions = require(script.Sessions),
+	-- pass 9 reward budget: what new reward sources may pay (Logic/EconBudget, docs/economy9.md)
+	EconBudget = require(script.EconBudget),
 	-- pass 9 retention boosts: friends together, group perk, favourite prompt, welcome-back boost, codes
 	Boosts = require(script.Boosts),
 	Codes = require(script.Codes),

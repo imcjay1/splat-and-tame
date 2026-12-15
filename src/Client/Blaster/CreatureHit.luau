@@ -17,6 +17,10 @@ local FxAssets = require(script.Parent.FxAssets)
 local FxSettings = require(script.Parent.FxSettings)
 local Stickers = require(script.Parent.Stickers)
 local VfxMath = require(script.Parent.VfxMath)
+local HitStop = require(script.Parent.HitStop)
+local JuiceMath = require(script.Parent.JuiceMath)
+
+local FB = (require(Shared:WaitForChild("Config"):WaitForChild("Combat")) :: any).feedback
 
 local CreatureHit = {}
 
@@ -33,6 +37,8 @@ type State = {
 	wobbleT: number, -- seconds since the wobble started, -1 idle
 	wobbleDir: Vector3,
 	wobbleAmp: number, -- studs; a crit shoves harder
+	wobbleCrit: boolean, -- pass 9: a crit flinches harder
+	spinT: number, -- pass 9 tame spin: seconds in, -1 idle
 	joint: Motor6D?,
 	jointBase: CFrame?,
 	lastPos: Vector3?,
@@ -58,7 +64,7 @@ end
 local function stateOf(model: Model): State
 	local s = states[model]
 	if not s then
-		s = { model = model, hitAt = -1, wobbleT = -1, wobbleDir = Vector3.zero, wobbleAmp = 0.2 }
+		s = { model = model, hitAt = -1, wobbleT = -1, wobbleDir = Vector3.zero, wobbleAmp = 0.2, wobbleCrit = false, spinT = -1 }
 		states[model] = s
 	end
 	return s :: State
@@ -194,8 +200,33 @@ function CreatureHit.onHit(model: Model, shotDir: Vector3?, crit: boolean?)
 	if s.joint then
 		s.wobbleT = 0
 		s.wobbleAmp = if crit then 0.42 else 0.22
+		s.wobbleCrit = crit == true
 		s.wobbleDir = root.CFrame:VectorToObjectSpace(shotDir.Unit)
 	end
+end
+
+-- Pass 9 tame moment: the body spins (eased out, Config.Combat.feedback.tameSpinTurns over tameSpinSeconds) and
+-- rises a touch, on the same root joint the wobble uses; it holds the last pose until the model goes. Not in
+-- reduced motion. Returns false when the model has no joint to turn (the caller still glows and bursts).
+function CreatureHit.spin(model: Model): boolean
+	if FxSettings.reduced() then
+		return false
+	end
+	local root = model.PrimaryPart
+	if not root then
+		return false
+	end
+	local s = stateOf(model)
+	if not s.joint then
+		s.joint, s.jointBase = findJoint(model, root)
+	end
+	if not s.joint then
+		return false
+	end
+	s.wobbleT = -1
+	s.spinT = 0
+	active[model] = true
+	return true
 end
 
 local function restoreJoint(s: State)
@@ -351,16 +382,34 @@ local function step(dt: number)
 				end
 				applyFill(s) -- also writes the settled values once the flash is over
 			end
-			if s.wobbleT >= 0 then
+			if s.spinT >= 0 then
+				local joint, base = s.joint, s.jointBase
+				if joint and base and joint.Parent then
+					s.spinT += dt
+					local t = math.min(s.spinT, FB.tameSpinSeconds)
+					local a = JuiceMath.spinAngle(t, FB.tameSpinSeconds, FB.tameSpinTurns)
+					joint.C0 = CFrame.new(0, 0.6 * JuiceMath.spinGlow(t, FB.tameSpinSeconds), 0) * CFrame.Angles(0, a, 0) * base
+					busy = s.spinT < FB.tameSpinSeconds + 1.5 -- hold the last pose; the model is usually gone by then
+				else
+					s.spinT = -1
+				end
+			elseif s.wobbleT >= 0 then
 				local ts = model:GetAttribute("CineTimeScale")
-				s.wobbleT += dt * (if type(ts) == "number" then ts else 1)
+				-- pass 9: a crit's hit-stop holds the wobble (HitStop.scale is 0 for 30 to 50 ms)
+				s.wobbleT += dt * (if type(ts) == "number" then ts else 1) * HitStop.scale(model)
 				local joint, base = s.joint, s.jointBase
 				if s.wobbleT > 0.8 or not joint or not base or not joint.Parent then
 					restoreJoint(s)
 				else
 					local w = VfxMath.wobble(s.wobbleT, s.wobbleAmp)
-					-- along the shot, plus a little dip so the body reads as squashed by the splat
-					joint.C0 = CFrame.new(s.wobbleDir * w - Vector3.new(0, math.abs(w) * 0.45, 0)) * base
+					-- along the shot, plus a little dip so the body reads as squashed by the splat, and (pass 9) a flinch:
+					-- a tilt away from the shot about the horizontal axis across it
+					local flinch = CFrame.identity
+					local axis = Vector3.yAxis:Cross(s.wobbleDir)
+					if axis.Magnitude > 1e-3 then
+						flinch = CFrame.fromAxisAngle(axis.Unit, math.rad(JuiceMath.flinchDeg(w, s.wobbleAmp, FB.flinchDeg, s.wobbleCrit)))
+					end
+					joint.C0 = CFrame.new(s.wobbleDir * w - Vector3.new(0, math.abs(w) * 0.45, 0)) * flinch * base
 					busy = true
 				end
 			end

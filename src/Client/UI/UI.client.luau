@@ -17,6 +17,7 @@ local Banners = require(UI.Banners)
 local ClientState = require(UI.ClientState)
 local Cinematics = require(UI.Cinematics)
 local Hatch = require(UI.Hatch)
+local NestSpot = require(UI.NestSpot)
 local CollectRule = require(UI.CollectRule)
 local Notify = require(UI.Notify)
 local Present = require(UI.Present)
@@ -43,6 +44,8 @@ local Panels = require(UI.Panels)
 local GateSigns = require(UI.GateSigns)
 local StageActions = require(UI.StageActions)
 local StageBanner = require(UI.StageBanner)
+local StageStamps = require(UI.StageStamps) -- pass 9: Stage Stamps and the Legendary pity meter
+local StampMoment = require(UI.StampMoment)
 local Stands = require(UI.Stands)
 local Toasts = require(UI.Toasts)
 local UnlockAnnounce = require(UI.UnlockAnnounce)
@@ -128,6 +131,8 @@ Notify.init({
 -- rebirth stack and tame reveals). Nothing new starts while a panel is open, and while anything is in the centre the
 -- top toasts are held back, so a toast never sits on a card. They show, merged, when the centre is clear.
 Present.setBlockedProbe(Panels.isOpen)
+-- R1 Quiet first minute: the first-session pop-up budget sits in front of Present
+require(UI.FirstSession).start()
 Present.onBusyChanged(function(busy: boolean)
 	Toasts.setPaused(busy, "present")
 	Hud.setCentreBusy(busy) -- pass 7: only the coin plate stays while a centre moment plays
@@ -381,8 +386,18 @@ local notifyCtx: NotifyPrep.Ctx = {
 	end,
 }
 
+StageStamps.start() -- the Legendary meter's toast nudges while playing
 Net.onEvent("Notify", function(key: string, params: any)
 	if type(key) ~= "string" then
+		return
+	end
+	-- pass 9: a Stage Stamp is its own short centre moment (a toast during onboarding); a load that claimed old stamps
+	-- is one toast
+	if key == "StageStamp" then
+		StampMoment.play(params)
+		return
+	elseif key == "StageStampBackfill" then
+		StampMoment.backfill(params)
 		return
 	end
 	local action = NotifyPrep.prepare(key, if type(params) == "table" then params else nil, notifyCtx)
@@ -601,6 +616,16 @@ Hatch.init({
 	end,
 })
 
+-- Pass 9 R9 Paint Nest: the pedestal on the plot (billboard and prompt) and the "ready" toast.
+NestSpot.init({
+	open = function()
+		Panels.open("nest")
+	end,
+	toast = function(text: string, tone: string)
+		Toasts.showText("nest", text, tone, 3)
+	end,
+})
+
 Net.onEvent("EggShopState", function(slots: any, restockAt: number)
 	Panels.setEggShop(slots, restockAt)
 end)
@@ -633,6 +658,7 @@ task.spawn(function()
 
 	-- daily gift dot on the button, re-checked every 30 s (the UTC day can roll over mid-session)
 	local Retention4 = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("Retention4")) :: any
+	local Sessions9 = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("Sessions9")) :: any
 	local toldAboutGift = false
 	local function checkDaily()
 		local s = ClientState.get()
@@ -641,8 +667,11 @@ task.spawn(function()
 		end
 		local m = PanelModels.daily(s, Deps.Config.Economy.dailyGift, os.time(), s.incomePerSecond or 0)
 		-- QA B5 (retention4): no dot or toast for the gift before its unlock moment has played
-		local ready = m.claimable and (s.stats.tames or 0) >= 1 and Retention4.announced(Deps.Config.Unlocks, "DailyGift", s)
-		Hud.setBadge("daily", ready)
+		local announced = (s.stats.tames or 0) >= 1 and Retention4.announced(Deps.Config.Unlocks, "DailyGift", s)
+		local ready = m.claimable and announced
+		-- pass 9: the tile is the one Gift entry, so a waiting daily spin lights the same single dot
+		local spinReady = type(s.spin) == "table" and Sessions9.spinAvailable(s.spin, ClientState.serverNow())
+		Hud.setBadge("daily", announced and (m.claimable or spinReady))
 		if ready and not toldAboutGift and (s.stats.tames or 0) >= 3 then
 			toldAboutGift = true
 			Toasts.show("DailyGiftReady")
@@ -650,6 +679,7 @@ task.spawn(function()
 	end
 	ClientState.onChanged("daily", checkDaily)
 	ClientState.onChanged("stats", checkDaily)
+	ClientState.onChanged("spin", checkDaily)
 	checkDaily()
 	task.spawn(function()
 		while true do

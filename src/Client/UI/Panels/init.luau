@@ -43,6 +43,7 @@ local modules: { [string]: any } = {
 	rebirth = require(script.Rebirth),
 	daily = require(script.Daily),
 	eggs = require(script.Eggs),
+	nest = require(script.Nest), -- pass 9 R9 Paint Nest
 	offline = require(script.Offline),
 	settings = require(script.Settings),
 	shop = require(script.Shop),
@@ -283,7 +284,7 @@ local function buildTabs(mod: any)
 		local dir = if i > tabIndex then -1 elseif i < tabIndex then 1 else 0 -- a later tab pushes the content left
 		tabIndex = i
 		pendingFirst = true
-		Audio.play("uiClick", 0.5)
+		Audio.play("uiTab", 0.45) -- pass 9: a tab has its own small sound
 		overlay:ClearAllChildren()
 		-- a quick second tap just replaces the swap in flight
 		tabToken += 1

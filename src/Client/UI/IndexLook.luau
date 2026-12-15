@@ -75,7 +75,12 @@ function IndexLook.rewardPart(kind: string?, reward: any, coins: number, fmt: (n
 end
 
 export type Rect = { x: number, y: number, w: number, h: number }
-export type HeaderRects = { h: number, name: Rect, bar: Rect, next: Rect, goal: Rect? }
+-- Pass 9 (Stage Stamps, R5 and the pity meter, R3): on the tab of the island the player is on, the header folds the
+-- stage's stamp into its left column instead of adding a band (a 720p PC must still show two full rows of cells).
+-- The name row becomes the stamp row: the medal, "Clover Steps: 2 of 3" and one small pip per species of the set; the
+-- bar row gives up room on its right to the Legendary meter (or the next skill point) as a slim pill.
+export type StampRects = { icon: Rect, text: Rect, pips: Rect, pip: number, pipGap: number, meter: Rect }
+export type HeaderRects = { h: number, name: Rect, bar: Rect, next: Rect, goal: Rect?, stamp: StampRects? }
 
 local function pick(t: { number }, form: string?): number
 	return t[if form == "tablet" then 2 elseif form == "desktop" then 3 else 1]
@@ -89,27 +94,59 @@ IndexLook.MAX_SHARE = 0.45
 -- The header card across `w` design px: the set's name over its bar on the left; on the right, side by side, the next
 -- milestone chip and the goal (the set bonus chip, or its Claim button). `hasGoal` is false on Rares, which has no
 -- set bonus. Nothing is wider than 45 percent of the card, and the bar stops at 280 px.
-function IndexLook.header(w: number, form: string?, hasGoal: boolean): HeaderRects
+IndexLook.STAMP = { rowGap = 11, barGap = 13, gap = 8, pip = 12, pipGap = 4, pipMin = 6, pipsShare = 0.45, meterW = 176, meterShare = 0.5 }
+
+function IndexLook.header(w: number, form: string?, hasGoal: boolean, pips: number?): HeaderRects
 	local H = IndexLook.HEADER
 	local h, pad = pick(H.h, form), pick(H.pad, form)
 	local nameH, barH, chipH = pick(H.name, form), pick(H.bar, form), pick(H.chip, form)
 	local cap = math.floor(w * IndexLook.MAX_SHARE)
-	local gap = 12
+	-- 8 px between the drawn edges of the next chip (2 px outline) and the goal, which can be the gold Claim button
+	-- (3 px outline): the boxes sit 8 + 2 + 3 apart (owner's rule: nothing touches, no exclusions)
+	local gap = 13
 	-- the right cluster: next chip then goal, each a share of what is left after the left column's minimum
 	local nextW = math.min(math.floor(w * 0.22), 200)
 	local goalW = if hasGoal then math.min(math.floor(w * 0.24), 220) else 0
 	local rightW = nextW + (if hasGoal then gap + goalW else 0)
 	local leftW = math.min(cap, w - 2 * pad - rightW - 24)
-	local top = math.floor((h - (nameH + 6 + barH)) / 2)
+	local top = math.floor((h - (nameH + IndexLook.STAMP.rowGap + barH)) / 2)
 	local cy = math.floor((h - chipH) / 2)
 	local goalX = w - pad - goalW
 	local nextX = if hasGoal then goalX - gap - nextW else w - pad - nextW
+	local name = { x = pad, y = top, w = leftW, h = nameH }
+	local bar = { x = pad, y = top + nameH + IndexLook.STAMP.rowGap, w = math.min(leftW, IndexLook.BAR_MAX), h = barH }
+	local stamp: StampRects? = nil
+	local n = if type(pips) == "number" then math.floor(pips) else 0
+	if n > 0 then
+		local S = IndexLook.STAMP
+		-- the rows sit 8 px apart on drawn edges (the bar draws a 3 px outline), so the pair is re-centred
+		top = math.floor((h - (nameH + S.rowGap + barH)) / 2)
+		name.y = top
+		bar.y = top + nameH + S.rowGap
+		-- the stamp row, in the name's place: medal, words, pips (pips shrink to fit their share, never under 6 px)
+		local icon = { x = pad, y = top, w = nameH, h = nameH }
+		local pipsMax = math.floor(leftW * S.pipsShare)
+		local pip = math.clamp(math.floor((pipsMax + S.pipGap) / n) - S.pipGap, S.pipMin, S.pip)
+		local pipsW = n * pip + (n - 1) * S.pipGap
+		local textX = icon.x + icon.w + S.gap
+		local pipsX = pad + leftW - pipsW
+		local text = { x = textX, y = top, w = math.max(0, pipsX - S.gap - textX), h = nameH }
+		-- the bar row: the set bar keeps what the meter pill leaves, 8 px between their outlines (3 and 2 px)
+		local meterW = math.min(S.meterW, math.floor(leftW * S.meterShare))
+		bar.w = math.min(IndexLook.BAR_MAX, leftW - meterW - S.barGap)
+		stamp = {
+			icon = icon, text = text, pip = pip, pipGap = S.pipGap,
+			pips = { x = pipsX, y = top + math.floor((nameH - pip) / 2), w = pipsW, h = pip },
+			meter = { x = pad + leftW - meterW, y = bar.y, w = meterW, h = barH },
+		}
+	end
 	return {
 		h = h,
-		name = { x = pad, y = top, w = leftW, h = nameH },
-		bar = { x = pad, y = top + nameH + 6, w = math.min(leftW, IndexLook.BAR_MAX), h = barH },
+		name = name,
+		bar = bar,
 		next = { x = nextX, y = cy, w = nextW, h = chipH },
 		goal = if hasGoal then { x = goalX, y = cy, w = goalW, h = chipH } else nil,
+		stamp = stamp,
 	}
 end
 

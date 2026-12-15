@@ -49,6 +49,8 @@ local PlayerData = {}
 -- v3 (pass 4, 13 Dec): pet levels and stars on pen entries, copies, player level and XP, the stat tree, streak
 -- grace, milestones, rush and weekly quests, onboarding, unlock baseline, pods. Nothing is removed.
 -- v4 (14 Dec movement): settings.alwaysSprint and settings.autoRun (both off). Nothing is removed.
+-- Pass 9 (additive, filled by fillMissing on load; no version bump): spin { lastFreeDay, extra, total } for the
+-- daily wheel.
 -- Pass 9 retention boosts (14 Dec, docs/retention9.md R4, R6, R8) are additive with NO version bump: boosts.comebackUntil,
 -- bonuses { groupPodClaimed, favouriteAsked, friendsTipSeen, comebackAt } and codesRedeemed are filled by fillMissing on load and
 -- checked by normaliseBonuses.
@@ -59,7 +61,12 @@ local PlayerData = {}
 -- Pass 9 devices (no version bump: additive, filled by fillMissing on every load): settings.uiSmall and
 --    settings.uiLarge (both off = Normal), the Settings "UI size" option. Two booleans, so they travel through the
 --    existing SetSetting remote; the server keeps them from both being on.
+-- Pass 9 audio (no version bump: additive, filled by fillMissing on every load, cleaned by normalise):
+--    settings.volMusic, volSfx, volUi, volAmbient (0..1 in quarters, default 1), the Settings volume rows. The music
+--    and sfx switches stay as the mutes.
 PlayerData.VERSION = 4
+-- Volume settings (pass 9), set with the SetVolume remote; values are snapped to quarters.
+PlayerData.VOLUME_KEYS = { "volMusic", "volSfx", "volUi", "volAmbient" }
 -- The DataStore name stays "PlayerData_v1": profiles carry their own version and migrate on load.
 PlayerData.DATASTORE_NAME = "PlayerData_v1" -- Economy: one key per player, "u_<userId>"
 
@@ -142,7 +149,7 @@ export type Data = {
 	title: string, -- equipped Config.Achievements.titles id, "" = none
 	weekBoard: { week: number, tamesAt: number }, -- the weekly hub board: stats.tames when this week (Retention4.weekOf) was first seen; this week's tames = stats.tames - tamesAt
 
-	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean, uiSmall: boolean, uiLarge: boolean },
+	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean, uiSmall: boolean, uiLarge: boolean, volMusic: number, volSfx: number, volUi: number, volAmbient: number },
 
 	-- pass 4 (v3)
 	copies: { [string]: number }, -- CreatureId -> unspent copies (Config.PetPower: what fusion spends)
@@ -157,11 +164,27 @@ export type Data = {
 	unlockSeen: { [string]: boolean }, -- Config.Unlocks id -> the unlock moment was shown
 	unlockBaseline: { stage: number, level: number, tames: number }, -- features open at or below this were open before pass 4: no unlock moment
 	pods: { shiny: number, goldChance: number }, -- pending special pods (streak day 7, weekly chest)
+	-- pass 9 (additive, no version bump)
+	spin: { lastFreeDay: number, extra: number, total: number }, -- the daily wheel: UTC day of the last free spin, banked extra spins, lifetime spins
 
 	-- pass 9 retention boosts (additive, filled by fillMissing on load; no version bump)
 	bonuses: { groupPodClaimed: boolean, favouriteAsked: boolean, friendsTipSeen: boolean, comebackAt: number }, -- group pod given once; the favourite prompt and the friends tip shown once; os.time() of the last welcome-back boost (0 = never)
 	codesRedeemed: { [string]: number }, -- Config.Codes code -> os.time() redeemed (never sent to the client)
+	-- pass 9 (additive, filled by fillMissing on load; no version bump)
+	stamps: { [string]: boolean }, -- StageId -> Stage Stamp claimed (Logic/StageStamps; kept across rebirths like the Index)
+	-- pass 9 egg hatch and Paint Nest (additive, filled by fillMissing on load; no version bump)
+	hatch: HatchState,
+	nest: NestState,
 }
+
+-- Pass 9 egg hatch: pods opened (the Faster option unlocks after 10), the one-time intros seen, and the pets hatched
+-- and not looked at yet (their NEW tag; newest last, at most HATCH_NEW_MAX).
+export type HatchState = { opened: number, intros: { [string]: boolean }, newUids: { string } }
+-- Pass 9 Paint Nest (R9): timed pods. slots["1".."3"] is a nested pod: what the pod rolls from (kept from the shop
+-- slot it was bought from) and when it was nested. An empty slot has no entry.
+export type NestPod = { eggId: string, poolIsland: string, stageOrder: number, luckBonus: number, minRarity: string?, tierId: string, startedAt: number }
+export type NestState = { slots: { [string]: NestPod } }
+PlayerData.HATCH_NEW_MAX = 60
 
 -- Constants mirrored from Config (pure modules cannot require it); tests/design4_contract.spec.luau checks them.
 PlayerData.PET_XP_BASE = 6 -- Config.Pets.xpBase
@@ -243,7 +266,7 @@ function PlayerData.default(now: number): Data
 		weekBoard = { week = 0, tamesAt = 0 },
 		-- v4 (14 Dec movement): alwaysSprint is the sprint toggle (touch tile and Settings); autoRun means the player uses
 		-- auto-run (the tile is highlighted). It never starts a run on join: running starts with a tap or R each session.
-		settings = { lowEffects = false, music = true, sfx = true, skipCinematics = false, reducedMotion = false, alwaysSprint = false, autoRun = false, uiSmall = false, uiLarge = false },
+		settings = { lowEffects = false, music = true, sfx = true, skipCinematics = false, reducedMotion = false, alwaysSprint = false, autoRun = false, uiSmall = false, uiLarge = false, volMusic = 1, volSfx = 1, volUi = 1, volAmbient = 1 },
 		copies = {},
 		level = 1,
 		xp = 0,
@@ -256,8 +279,12 @@ function PlayerData.default(now: number): Data
 		unlockSeen = {},
 		unlockBaseline = { stage = 0, level = 0, tames = 0 },
 		pods = { shiny = 0, goldChance = 0 },
+		spin = { lastFreeDay = 0, extra = 0, total = 0 },
 		bonuses = { groupPodClaimed = false, favouriteAsked = false, friendsTipSeen = false, comebackAt = 0 },
 		codesRedeemed = {},
+		stamps = {},
+		hatch = { opened = 0, intros = {}, newUids = {} },
+		nest = { slots = {} },
 	}
 end
 
@@ -384,6 +411,49 @@ function PlayerData.normaliseSocial(data: any)
 	end
 end
 
+
+-- Pass 9 egg hatch and Paint Nest: a corrupt save falls back to empty, never crashes a reader. A nested pod keeps
+-- only well-formed fields; slots outside "1".."3" are dropped.
+function PlayerData.normaliseHatch(data: any)
+	local h = if type(data.hatch) == "table" then data.hatch else {}
+	local opened = h.opened
+	local intros: { [string]: boolean } = {}
+	if type(h.intros) == "table" then
+		for k, v in h.intros do
+			if type(k) == "string" and #k <= 24 and v == true then
+				intros[k] = true
+			end
+		end
+	end
+	local uids: { string } = {}
+	if type(h.newUids) == "table" then
+		for _, u in h.newUids do
+			if type(u) == "string" and #u <= 40 and #uids < PlayerData.HATCH_NEW_MAX then
+				table.insert(uids, u)
+			end
+		end
+	end
+	data.hatch = {
+		opened = if type(opened) == "number" and opened == opened and opened >= 0 and opened < 1e9 then math.floor(opened) else 0,
+		intros = intros, newUids = uids,
+	}
+	local n = if type(data.nest) == "table" then data.nest else {}
+	local slots: { [string]: any } = {}
+	if type(n.slots) == "table" then
+		for k, v in n.slots do
+			local key = tostring(k)
+			if (key == "1" or key == "2" or key == "3") and type(v) == "table" and type(v.eggId) == "string" and type(v.poolIsland) == "string"
+				and type(v.tierId) == "string" and type(v.startedAt) == "number" and v.startedAt == v.startedAt
+				and type(v.stageOrder) == "number" and v.stageOrder == v.stageOrder and type(v.luckBonus) == "number" and v.luckBonus == v.luckBonus then
+				slots[key] = {
+					eggId = v.eggId, poolIsland = v.poolIsland, stageOrder = math.floor(v.stageOrder), luckBonus = v.luckBonus,
+					minRarity = if type(v.minRarity) == "string" then v.minRarity else nil, tierId = v.tierId, startedAt = v.startedAt,
+				}
+			end
+		end
+	end
+	data.nest = { slots = slots }
+end
 
 -- Quests (12 Dec). A hand-edited or corrupt save must never block the quest system or crash a reader, so every
 -- field is rebuilt from what is valid. Defined before `normalise` runs (it is called at load, not at require).
@@ -536,7 +606,20 @@ function PlayerData.normalisePass4(data: any)
 end
 
 -- Invariants that hold after every load, whatever the stored data looked like.
+-- A stored volume level: a number in 0..1 snapped to quarters, else full (1). Shared with Server/Data's SetVolume.
+function PlayerData.cleanVolume(v: any): number
+	if type(v) ~= "number" or v ~= v then
+		return 1
+	end
+	return math.floor(math.clamp(v, 0, 1) * 4 + 0.5) / 4
+end
+
 local function normalise(data: any)
+	if type(data.settings) == "table" then
+		for _, k in PlayerData.VOLUME_KEYS do
+			data.settings[k] = PlayerData.cleanVolume(data.settings[k])
+		end
+	end
 	if type(data.stages) ~= "table" then
 		data.stages = {}
 	end
@@ -605,7 +688,18 @@ local function normalise(data: any)
 	end
 	PlayerData.normaliseQuests(data)
 	PlayerData.normalisePass4(data)
+	-- pass 9: the wheel's counters are whole numbers in range (a corrupt save can neither bank endless spins nor
+	-- block the free one)
+	local sp = data.spin
+	if type(sp) ~= "table" then
+		sp = {}
+		data.spin = sp
+	end
+	sp.lastFreeDay = wholeNumber(sp.lastFreeDay, 0, 1e7) or 0
+	sp.extra = wholeNumber(sp.extra, 0, 1000) or 0
+	sp.total = wholeNumber(sp.total, 0, 1e9) or 0
 	PlayerData.normaliseSocial(data)
+	PlayerData.normaliseHatch(data)
 end
 
 -- Pass 9: a hand-edited or corrupt save must never crash the boosts readers: wrong types fall back to the defaults,
@@ -697,7 +791,7 @@ export type ClientState = {
 	boosts: { luckUntil: number, doubleCoinsUntil: number, inviteUntil: number, comebackUntil: number },
 	offline: { pendingCoins: number, pendingSeconds: number },
 	stats: { tames: number, mythics: number, secrets: number, playSeconds: number, bestCombo: number }, -- pass 9: the last two, for achievement bars
-	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean, uiSmall: boolean, uiLarge: boolean },
+	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean, uiSmall: boolean, uiLarge: boolean, volMusic: number, volSfx: number, volUi: number, volAmbient: number },
 	-- pass 9: achievements claimed, the equipped title, and the alphas tamed (an achievement counts them)
 	achievements: { claimed: { [string]: boolean } },
 	title: string,
@@ -721,7 +815,11 @@ export type ClientState = {
 	unlockBaseline: { stage: number, level: number, tames: number },
 	pods: { shiny: number, goldChance: number },
 	lastOnlineAt: number, -- for the "while you were away" line
+	spin: { lastFreeDay: number, extra: number, total: number }, -- pass 9: the daily wheel
 	bonuses: { groupPodClaimed: boolean, favouriteAsked: boolean, friendsTipSeen: boolean, comebackAt: number }, -- pass 9 (codesRedeemed stays on the server)
+	stamps: { [string]: boolean }, -- pass 9: StageId -> Stage Stamp claimed
+	hatch: HatchState, -- pass 9 egg hatch: pods opened, intros seen, NEW pets
+	nest: NestState, -- pass 9 Paint Nest
 }
 
 export type PetBuffs = { Paint: number, Coins: number, Luck: number, Speed: number, Reach: number }
@@ -791,8 +889,27 @@ function PlayerData.toClientState(
 		unlockBaseline = table.clone(d.unlockBaseline),
 		pods = table.clone(d.pods),
 		lastOnlineAt = d.lastOnlineAt,
+		spin = table.clone(d.spin),
 		bonuses = table.clone(d.bonuses or { groupPodClaimed = false, favouriteAsked = false, friendsTipSeen = false, comebackAt = 0 }),
+		stamps = table.clone(d.stamps or {}),
+		hatch = PlayerData.hatchForClient(d.hatch),
+		nest = PlayerData.nestForClient(d.nest),
 	}
+end
+
+function PlayerData.hatchForClient(h: HatchState?): HatchState
+	if h == nil then
+		return { opened = 0, intros = {}, newUids = {} }
+	end
+	return { opened = h.opened or 0, intros = table.clone(h.intros or {}), newUids = table.clone(h.newUids or {}) }
+end
+
+function PlayerData.nestForClient(n: NestState?): NestState
+	local slots: { [string]: NestPod } = {}
+	for k, v in (if n then n.slots else nil) or {} do
+		slots[k] = table.clone(v)
+	end
+	return { slots = slots }
 end
 
 return PlayerData
