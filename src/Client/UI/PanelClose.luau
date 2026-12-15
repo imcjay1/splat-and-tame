@@ -7,7 +7,7 @@ local PanelClose = {}
 
 PanelClose.SOURCES = { "x", "backdrop", "escape", "menu", "pad_b" }
 -- Keys bound to close. Escape cannot always be sunk (Roblox opens its menu on it), so `menu` covers that case.
-PanelClose.KEYS = { "Escape", "ButtonB" }
+PanelClose.KEYS = { "Escape", "ButtonB", "ButtonSelect" }
 
 local sourceSet: { [string]: boolean } = {}
 for _, s in PanelClose.SOURCES do

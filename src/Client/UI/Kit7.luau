@@ -436,7 +436,7 @@ function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, 
 	return {
 		x = x, y = y, w = w, h = h, anchor = anchor,
 		header = header, icon = T.pick(p.header.iconSize, form), close = close, closeInset = p.close.inset,
-		padding = T.pick(p.padding, form), gap = T.pick(p.gap, form), tabs = T.pick(p.tabs.height, form),
+		padding = T.pick(p.padding, form), gap = T.pick(p.gap, form), tabs = math.max(T.pick(p.tabs.height, form), math.ceil(T.touch.min / s)), -- nav10: 44 pt on a small phone too
 		rail = if form == "phone" then T.touchSize(s, "min") + 8 else 0,
 	}
 end

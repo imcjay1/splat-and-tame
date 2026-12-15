@@ -30,6 +30,7 @@ local Assets = require(script.Parent.Assets)
 local Audio = require(script.Parent.Audio)
 local Curves = require(script.Parent.MotionCurves)
 local Format = require(script.Parent.Format)
+local PanelNav = require(script.Parent.PanelNav)
 local Theme = require(script.Parent.Theme)
 
 local Motion = {}
@@ -780,14 +781,15 @@ function Motion.open(frame: GuiObject, opts: { backdrop: GuiObject?, blur: boole
 	else
 		local sc = uiScaleOf(frame)
 		local base = frame.Position
-		sc.Scale = 0.85
+		sc.Scale = 0.9
 		local from = o.from or Vector2.new(0, 24)
 		frame.Position = offsetPos(base, from.X, from.Y)
-		table.insert(hs, Motion.spring(sc, "Scale", 1, "panel"))
-		table.insert(hs, Motion.tween(frame, 0.32, "decel", { Position = base }))
+		-- nav10: one timing for every panel (PanelNav.OPEN_SECONDS, 0.2 s): scale, slide and fade finish together
+		table.insert(hs, Motion.tween(sc, PanelNav.OPEN_SECONDS, "decel", { Scale = 1 }))
+		table.insert(hs, Motion.tween(frame, PanelNav.OPEN_SECONDS, "decel", { Position = base }))
 		if canvas then
 			(frame :: any).GroupTransparency = 1
-			table.insert(hs, Motion.tween(frame, 0.16, "standard", { GroupTransparency = 0 }))
+			table.insert(hs, Motion.tween(frame, 0.15, "standard", { GroupTransparency = 0 }))
 		end
 	end
 	local back = o.backdrop
@@ -811,9 +813,9 @@ function Motion.close(frame: GuiObject, cb: (() -> ())?, opts: { backdrop: GuiOb
 			table.insert(hs, Motion.tween(frame, 0.15, "exit", { GroupTransparency = 1 }))
 		end
 	else
-		table.insert(hs, Motion.tween(uiScaleOf(frame), 0.14, "exit", { Scale = 0.9 }))
+		table.insert(hs, Motion.tween(uiScaleOf(frame), PanelNav.CLOSE_SECONDS, "exit", { Scale = 0.9 }))
 		if canvas then
-			table.insert(hs, Motion.tween(frame, 0.14, "exit", { GroupTransparency = 1 }))
+			table.insert(hs, Motion.tween(frame, PanelNav.CLOSE_SECONDS, "exit", { GroupTransparency = 1 }))
 		end
 	end
 	local back = o.backdrop

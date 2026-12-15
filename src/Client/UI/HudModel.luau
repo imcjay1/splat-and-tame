@@ -10,15 +10,15 @@ HudModel.sideOrder = { "index", "daily", "shop", "pets", "settings", "rebirth" }
 -- Feature slots (Quests 10, Pets 20, Skills 30, Index 40, Map 50) come first, then the always-open buttons, with
 -- Rebirth last so Layout.sideCell keeps it bottom-right. Third-party slots pick their own order.
 HudModel.slotOrder = {
-	quests = 10, pets = 20, skills = 30, index = 40, map = 50, shop = 60,
+	quests = 10, pets = 20, skills = 30, index = 40, shop = 60, map = 65,
 	daily = 70, goals = 75, rebirth = 80, settings = 90, players = 95,
 }
 
--- Pass 7 (docs/ui_brand.md 11): the six buttons a player opens all session form the main rail (colour, captions,
--- size); the four low-frequency ones plus the touch Players tile form the utility row. Unknown slots: utility.
+-- Pass 7 (docs/ui_brand.md 11), pass 10 (nav10): the FIVE buttons a player opens all session form the main rail (colour, captions,
+-- size); Map moved to the utility group with the low-frequency ones: at most five primary buttons, the rest fan out of More. The low-frequency ones plus the touch Players tile form the utility row. Unknown slots: utility.
 HudModel.slotGroup = {
-	quests = "main", pets = "main", skills = "main", index = "main", map = "main", shop = "main",
-	daily = "utility", goals = "utility", rebirth = "utility", settings = "utility", players = "utility",
+	quests = "main", pets = "main", skills = "main", index = "main", shop = "main",
+	map = "utility", daily = "utility", goals = "utility", rebirth = "utility", settings = "utility", players = "utility",
 } :: { [string]: string }
 
 -- The group of a slot: the design's for known ids, else what the slot asked for, else utility.
