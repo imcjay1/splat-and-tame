@@ -272,7 +272,7 @@ t.test("m11: the fan keeps clear of the fire button and the jump zone on phone f
 	t.ok(string.find(tb, "dropDownBusy(0.35)", 1, true) ~= nil, "a tap meant for the fan never toggles sprint")
 	t.ok(string.find(tb, "not dropDownBusy(0)", 1, true) ~= nil, "the tiles stand down while a drop-down is open")
 	local hud = read("src/Client/UI/Hud.luau")
-	t.ok(string.find(hud, "function Hud.dropDownOpen", 1, true) ~= nil and string.find(hud, "stripUnderFan", 1, true) ~= nil)
+	t.ok(string.find(hud, "function Hud.dropDownOpen", 1, true) ~= nil) -- the phone fan itself became the More sheet (pass 10, v157)
 end)
 
 t.test("m10: no dots on the phone: Continue strip, Pets buttons, the gifts toast", function()

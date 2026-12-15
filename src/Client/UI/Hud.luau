@@ -193,16 +193,10 @@ end
 -- phone (Layout.hudCompact) the objective folds to its icon tab a few seconds after it changes (a tap opens it again),
 -- and the utility tiles fan out of one "more" button. Both only do anything while hudRects.compact is set.
 local GOAL_OPEN_SECONDS = 6
-local FAN_SECONDS = 5
 local goalCollapsed = false
 local goalExpandUntil = 0
 local goalFoldAt = 0
 local fanOpen = false
-local moreUnderFan = false -- the "more" button stepped aside for a fan that grows over it (QA pass 10)
-local stripUnderFan = false -- the stage pill stepped aside for a fan that opens over it (QA pass 9 m11)
-local fanCloseAt = 0
-local fanToggledAt = 0
-local FAN_DEBOUNCE = 0.3 -- one tap, one toggle, whichever input path reports it first (HudModel.FAN_GUARD)
 local moreBadgeN = 0
 local centreBusy = false -- a centre moment or a panel is up (applyCoinsOnly)
 local plateHidden = false
@@ -290,77 +284,15 @@ local function expandGoal(seconds: number?)
 	end
 end
 
-local function setFan(open: boolean)
+-- Pass 10, v157: on touch phones the utility tiles no longer fan out of More (tiles ran off the edge and taps were
+-- lost in Studio); More opens the More sheet (Panels/More). The utility block stays hidden on a compact phone, and
+-- this only folds it away wherever older callers still ask.
+local function setFan(_open: boolean)
+	fanOpen = false
 	local blk = els.utilBlock
-	if not blk or not els.moreBlock then
-		return
-	end
-	if not compactNow() then
-		open = false
-	end
-	if fanOpen == open then
-		return
-	end
-	fanOpen = open
-	fanToggledAt = os.clock()
-	-- QA pass 9 m11: on a short phone frame the fan opens over the stage pill (Layout.fanClear); the pill steps aside
-	local sb = els.stripBlock
-	-- QA pass 10, v150: a fan with many tiles grows left over the "more" button too; it steps aside the same way
-	local mb = els.moreBlock
-	local overMore = (hudRects :: any) ~= nil and (hudRects :: any).fanOverMore == true
-	if mb and ((open and overMore) or (not open and moreUnderFan)) then
-		moreUnderFan = open
-		Motion.cancelAll(mb.group)
-		mb.group.Visible = not open -- hidden, so a tap there lands on the fan tile above it
-	end
-	local overStage = (hudRects :: any) ~= nil and (hudRects :: any).fanOverStage == true
-	if sb and ((open and overStage) or (not open and stripUnderFan)) then
-		local sg = sb.group
-		Motion.cancelAll(sg)
-		stripUnderFan = open
-		if open then
-			sb.off = true
-			Motion.tween(sg, Motion.dur.fast, "exit", { GroupTransparency = 1 }):onDone(function()
-				if fanOpen then
-					sg.Visible = false
-				end
-			end)
-		else
-			sb.off = false
-			if not hudHidden then
-				sg.Visible = true
-				Motion.tween(sg, Motion.dur.base, "decel", { GroupTransparency = 0 })
-			end
-		end
-	end
-	fanCloseAt = os.clock() + FAN_SECONDS
-	blk.movedAt = os.clock()
-	local g = blk.group
-	if els.moreIcon then
-		Motion.tween(els.moreIcon, Motion.dur.fast, "standard", { Rotation = if open then 45 else 0 }) -- the plus turns into a cross
-	end
-	if els.moreButton then
-		Ui.setVariant(els.moreButton, if open then "red" else "plate", Motion.dur.fast) -- close is red (brand book)
-	end
-	Motion.cancelAll(g)
-	if open then
-		StageStrip.hideDetail() -- one drop-down under the stage pill at a time
-		blk.off = false
-		if hudHidden or centreBusy then
-			return
-		end
-		g.Visible = true
-		g.GroupTransparency = 1
-		g.Position = UDim2.new(blk.base.X.Scale, blk.base.X.Offset, blk.base.Y.Scale, blk.base.Y.Offset - 8)
-		Motion.tween(g, Motion.dur.base, "decel", { GroupTransparency = 0, Position = blk.base })
-	else
+	if blk and compactNow() then
 		blk.off = true
-		g.Position = blk.base
-		Motion.tween(g, Motion.dur.fast, "exit", { GroupTransparency = 1 }):onDone(function()
-			if not fanOpen then
-				g.Visible = false
-			end
-		end)
+		blk.group.Visible = false
 	end
 end
 
@@ -677,9 +609,6 @@ local function buildSide(root: Instance)
 			id = def.id, featureId = def.featureId, icon = def.icon, label = def.label, variant = def.variant,
 			order = (HudModel.slotOrder :: any)[def.id],
 			onActivated = function()
-				if fanOpen then
-					setFan(false) -- a tile in the fan was used: fold it away
-				end
 				local h = buttonHandlers[def.id]
 				if h then
 					h()
@@ -698,41 +627,19 @@ local function buildSide(root: Instance)
 	local more = Ui.button({
 		Name = "More", label = "", variant = "plate", icon = "plus", layout = "stack", width = 56, height = 56, minSize = 44,
 		radius = Theme7.component.hudButton.radius, elevation = 2, onClick = function()
-			if os.clock() - fanToggledAt < FAN_DEBOUNCE then
-				return -- this tap already closed the fan (the screen-wide release below), or a doubled event
-			end
-			setFan(not fanOpen)
-		end,
-	}, mblk.inner)
-	-- QA ui7c M5: on the phone the fan's X did not close it (4 taps on More.Face; the fan waited for its timer). The fan
-	-- is a pop-over, so ANY touch or click released anywhere closes it once it has been open a moment: on the X, on
-	-- the world, on a tile (whose own action still runs). The X's Activated then finds the fan just closed and stands
-	-- down, so the tap never reopens it.
-	UserInputService.InputEnded:Connect(function(input: InputObject)
-		local t = input.UserInputType
-		if not fanOpen or not (t == Enum.UserInputType.Touch or t == Enum.UserInputType.MouseButton1) then
-			return
-		end
-		-- a release over one of the fan's own tiles is that tile's: it runs and folds the fan (HudModel)
-		local overTile = false
-		local pg = Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
-		if pg and els.utilBlock then
-			local ok, hits = pcall(function()
-				return pg:GetGuiObjectsAtPosition(input.Position.X, input.Position.Y)
+			-- the More sheet: More opens it, More again closes it (Panels: one panel at a time, so no second panel)
+			local ok, P = pcall(function(): any
+				return require(script.Parent:WaitForChild("Panels") :: any)
 			end)
-			if ok then
-				for _, g in hits do
-					if g:IsDescendantOf(els.utilBlock.group) and g:IsA("GuiButton") then
-						overTile = true
-						break
-					end
+			if ok and P then
+				if P.current() == "more" then
+					P.close()
+				else
+					P.open("more")
 				end
 			end
-		end
-		if HudModel.fanCloseOnRelease(fanOpen, os.clock() - fanToggledAt, overTile) then
-			setFan(false)
-		end
-	end)
+		end,
+	}, mblk.inner)
 	els.moreButton = more
 	els.moreHolder = more.Parent
 	els.moreHolder.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -1021,7 +928,8 @@ end
 -- Is a tap-only drop-down (the fan or the gate detail) open, or did the fan close in the last `within` seconds?
 -- The touch movement tiles sit under them and stand down meanwhile (QA pass 9: taps meant for the fan hit Sprint).
 function Hud.dropDownOpen(within: number?): boolean
-	return fanOpen or os.clock() - fanToggledAt < (within or 0) or StageStrip.detailShown()
+	local _ = within
+	return StageStrip.detailShown() -- the fan is gone on touch phones (pass 10, v157): only the gate detail remains
 end
 
 function Hud.buttonCount(): number
@@ -2047,9 +1955,6 @@ local function settleBlocks()
 		end
 		if not goalCollapsed and not goalAnimating and now > goalExpandUntil then
 			applyGoalFold(true)
-		end
-		if fanOpen and now > fanCloseAt then
-			setFan(false)
 		end
 		local n = 0
 		for _, sl in HudSlots.list() do

@@ -26,7 +26,7 @@ PanelNav.CLOSE_KEYS = { "Escape", "ButtonB", "ButtonSelect" }
 ------------------------------------------------------------------------ registry
 export type Entry = {
 	id: string,
-	route: string, -- "rail" (a primary HUD button), "fan" (under More), "world" (a stand or prompt in the world), "auto" (opens itself)
+	route: string, -- "rail" (a primary HUD button), "fan" (under More), "more" (the More button), "world" (a stand or prompt in the world), "auto" (opens itself)
 	hud: string?, -- the HUD slot id that opens it
 	tabs: { string }, -- tab names in order (empty: no tab row)
 	icon: string, -- the ui7 header icon key
@@ -46,6 +46,8 @@ PanelNav.registry = {
 	{ id = "daily", route = "fan", hud = "daily", tabs = { "Daily", "Gifts", "Spin" }, icon = "daily", title = "Daily" },
 	{ id = "rebirth", route = "fan", hud = "rebirth", tabs = {}, icon = "rebirth", title = "Rebirth" },
 	{ id = "settings", route = "fan", hud = "settings", tabs = {}, icon = "settings", title = "Settings" },
+	-- pass 10, v157: on touch phones the More button opens this sheet of the "fan" tiles (Panels/More)
+	{ id = "more", route = "more", tabs = {}, icon = "plus", title = "More" },
 	{ id = "eggs", route = "world", tabs = {}, icon = "egg", title = "Pods" },
 	{ id = "nest", route = "world", tabs = {}, icon = "egg", title = "Paint Nest" },
 	{ id = "stageEgg", route = "world", tabs = {}, icon = "egg", title = "Egg Altar" },
@@ -70,6 +72,7 @@ function PanelNav.taps(id: string, phone: boolean, tab: number?, remembered: num
 	if not e or e.route == "world" or e.route == "auto" then
 		return nil
 	end
+	-- "fan": under More on a phone (More, then the tile on the More sheet); "more": the More button itself
 	local n = if e.route == "fan" and phone then 2 else 1
 	local want = tab or 1
 	if want > 1 and (remembered or 1) ~= want then

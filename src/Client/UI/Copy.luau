@@ -721,6 +721,7 @@ Copy.ui7Hud = {
 	players = "Players",
 	-- ui8 HUD phone 4: what the compact phone's two unlabelled top-row buttons are, the first time each shows
 	moreCaption = "More buttons",
+	moreTitle = "More", -- the More sheet's title (pass 10, v157)
 	goalCaption = "Your goal",
 	gateOpen = "GATE OPEN",
 	newStage = "NEW STAGE",
