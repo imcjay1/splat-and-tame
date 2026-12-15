@@ -18,6 +18,7 @@ local UI = script.Parent.Parent:WaitForChild("UI")
 local Motion = require(UI:WaitForChild("Motion"))
 local Ui: any = require(UI:WaitForChild("UiKit"))
 local Theme7 = require(UI:WaitForChild("Theme7"))
+local WorldArrow = require(UI:WaitForChild("WorldArrow"))
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")) :: any
 
@@ -37,7 +38,9 @@ local LOOK = GuideMath.look
 local GOLD = Theme7.ramp("gold").base
 local STRIP = Theme7.colours.white
 
-type Marker = { target: Instance, anchor: Part, gui: BillboardGui, holder: Frame, icon: GuiObject, phase: number }
+-- the marker is the world guide arrow (UI/WorldArrow: a billboard drawn over the world), the same one every world
+-- target gets; GuidePath draws its own ring
+type Marker = { target: Instance, arrow: WorldArrow.Arrow }
 
 local folder: Folder? = nil
 local edgeHolder: Frame? = nil
@@ -90,26 +93,16 @@ local function rootPart(): BasePart?
 	return if root and root:IsA("BasePart") then root else nil
 end
 
-local function makeMarker(t: Instance, size: number): Marker
-	local anchor = Ui.anchor(folder, Vector3.zero, "GuideArrow") :: Part
-	local gui = make("BillboardGui", {
-		Size = UDim2.fromOffset(size, size), AlwaysOnTop = true, LightInfluence = 0, MaxDistance = 600,
-		StudsOffsetWorldSpace = Vector3.new(0, BEAM.arrowHeight, 0),
-	}, anchor) :: BillboardGui
-	local holder = make("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1), Size = UDim2.fromScale(1, 1) }, gui) :: Frame
-	local icon = Paint.arrow(holder, size, 2)
-	icon.AnchorPoint = Vector2.new(0.5, 1)
-	icon.Position = UDim2.fromScale(0.5, 1)
-	icon.Size = UDim2.fromScale(1, 1)
-	-- arrive with a springy pop instead of appearing
-	Motion.popIn(holder :: any, { from = 0.2, spring = "bouncy" })
-	return { target = t, anchor = anchor, gui = gui, holder = holder, icon = icon, phase = math.random() * 0.5 }
+-- `small`: the extra markers over the next nearest creatures are a size down
+local function makeMarker(t: Instance, small: boolean): Marker
+	local arrow = WorldArrow.new(if small then "GuideExtra" else "Guide")
+	arrow.setLook(if small then 0.65 else 1, 0)
+	return { target = t, arrow = arrow }
 end
 
 local function dropMarker(m: Marker?)
 	if m then
-		Motion.cancelAll(m.holder)
-		m.anchor:Destroy()
+		m.arrow.destroy()
 	end
 end
 
@@ -331,21 +324,15 @@ local function step()
 		GuidePath.clear()
 		return
 	end
-	-- main arrow: bounce over the target
+	-- the arrows stand over their targets (WorldArrow bobs and sizes them)
 	if main and foot then
-		local y, squash, stretch = GuideMath.bounce(t + main.phase, if reduced then BEAM.bobSeconds * 2 else BEAM.bobSeconds, if reduced then BEAM.bobStuds * 0.4 else BEAM.bobStuds)
-		main.anchor.Position = foot + Vector3.new(0, tall, 0)
-		main.gui.StudsOffsetWorldSpace = Vector3.new(0, BEAM.arrowHeight * 0.5 + y, 0)
-		main.icon.Size = UDim2.fromScale(stretch, squash)
+		main.arrow.setAt(foot + Vector3.new(0, tall, 0))
 	end
 	for _, m in extras do
 		if m.target.Parent then
 			local f, h = footOf(m.target)
 			if f then
-				local y, squash, stretch = GuideMath.bounce(t + m.phase, BEAM.bobSeconds, BEAM.bobStuds * 0.7)
-				m.anchor.Position = f + Vector3.new(0, h, 0)
-				m.gui.StudsOffsetWorldSpace = Vector3.new(0, 2.5 + y, 0)
-				m.icon.Size = UDim2.fromScale(stretch, squash)
+				m.arrow.setAt(f + Vector3.new(0, h, 0))
 			end
 		end
 	end
@@ -470,8 +457,8 @@ function GuidePath.point(inst: Instance, opts: { hideWithin: number? }?)
 	recolour()
 	target = inst
 	hideWithin = (opts and opts.hideWithin) or BEAM.fadeDistance
-	main = makeMarker(inst, 64)
-	main.gui.Enabled = not hiddenAll
+	main = makeMarker(inst, false)
+	main.arrow.setVisible(not hiddenAll)
 end
 
 -- Small bouncing arrows over extra targets (the next nearest creatures). Replaces the previous set.
@@ -486,8 +473,8 @@ function GuidePath.markers(list: { Instance })
 		if m then
 			keep[inst] = nil
 		else
-			m = makeMarker(inst, 40)
-			m.gui.Enabled = not hiddenAll
+			m = makeMarker(inst, true)
+			m.arrow.setVisible(not hiddenAll)
 		end
 		table.insert(nextList, m :: Marker)
 	end
@@ -504,10 +491,10 @@ function GuidePath.setHidden(on: boolean)
 	end
 	hiddenAll = on
 	if main then
-		main.gui.Enabled = not on
+		main.arrow.setVisible(not on)
 	end
 	for _, m in extras do
-		m.gui.Enabled = not on
+		m.arrow.setVisible(not on)
 	end
 	if on then
 		hideAll()

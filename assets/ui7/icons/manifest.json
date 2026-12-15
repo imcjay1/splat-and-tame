@@ -1,9 +1,9 @@
 {
- "note": "Our own generated art (Runway, 14 Dec 2026), 512 x 512 RGBA, palette-quantised. Asset ids are filled by the orchestrator after upload. Pass 2 (14 Dec 2026): 32 more icons from sheets G, H, I; same 512 px canvas, 6% padding, palette-quantised. Pass 3 (14 Dec 2026): 26 more from sheets J, K (a distinct egg per island and stage tier, a pod per hub pod, an icon per island); same canvas and quantising. Locked pods (14 Dec 2026): pod_candy/crystal/storm at 22% saturation (PIL, no Runway), for the shelf's locked cards.",
+ "note": "Our own generated art (Runway, 14 Dec 2026), 512 x 512 RGBA, palette-quantised. Asset ids are filled by the orchestrator after upload. Pass 2 (14 Dec 2026): 32 more icons from sheets G, H, I; same 512 px canvas, 6% padding, palette-quantised. Pass 3 (14 Dec 2026): 26 more from sheets J, K (a distinct egg per island and stage tier, a pod per hub pod, an icon per island); same canvas and quantising. Locked pods (14 Dec 2026): pod_candy/crystal/storm at 22% saturation (PIL, no Runway), for the shelf's locked cards. Guide arrow (14 Dec 2026, ui9/arrow2): guide_arrow, one 1K transparent generation (sheet L), largest component cut, 6% padding, 512 px, palette-quantised; checked as a down arrow at 16, 24 and 32 px.",
  "style": "chunky voxel-pixel 3D toy, soft bevels, matte clay plastic, top-left light, dark outline, three-quarter view; sheet A (HUD) is the style reference for every later sheet",
  "runway": {
   "model": "nano-banana-3",
-  "generations": 11,
+  "generations": 12,
   "sheets": {
    "A": "HUD and system, 4x4, 2K",
    "B": "stats and branches, 4x4, 2K",
@@ -15,7 +15,8 @@
    "H": "pass 2: system (crown, fuse, unlock, streak, arrow_right, plus, lightning, music, skip, robux, heart, collect), 4x4, 2K, transparent",
    "I": "pass 2 replacements: flock, shiny, golden, sparkle, sound (sheet H versions too pale or small at 48 px), 3x2, 2K, transparent",
    "J": "pass 3: stage eggs, 4x4, 2K, transparent, rows = Meadow, Candy, Crystal, Storm; columns = tier 1 plain, 2 banded, 3 gem-studded, 4 crowned in a golden nest; style reference = 8 pass-1 icons",
-   "K": "pass 3: hub pods (meadow, candy, crystal, storm, prism, each on its own paint splat) and island icons (hub, meadow, candy, crystal, storm), 4x3, 2K, transparent"
+   "K": "pass 3: hub pods (meadow, candy, crystal, storm, prism, each on its own paint splat) and island icons (hub, meadow, candy, crystal, storm), 4x3, 2K, transparent",
+   "L": "guide arrow (ui9/arrow2): one glossy gold down arrow, wide triangle head and thick shaft, ink outline, 1x1, 1K, transparent, style reference = arrow_right; 2 candidates, the wider head kept"
   }
  },
  "icons": {
@@ -562,6 +563,10 @@
   "pod_storm_locked": {
    "file": "pod_storm_locked.png",
    "assetId": "rbxassetid://82973357325174"
+  },
+  "guide_arrow": {
+   "file": "guide_arrow.png",
+   "assetId": "rbxassetid://103049885337325"
   }
  },
  "hud": {

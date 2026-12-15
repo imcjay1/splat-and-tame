@@ -576,7 +576,7 @@ function Director.start()
 		end
 	end)
 
-	-- Wait for the Kaizen intro to hand over (IntroSignal), then draw. Never held up longer than 30 s.
+	-- Wait for the join cover to lift (IntroSignal), then draw. Never held up longer than 30 s.
 	task.spawn(function()
 		local intro = script.Parent.Parent:FindFirstChild("Intro")
 		local sig = intro and intro:FindFirstChild("IntroSignal")

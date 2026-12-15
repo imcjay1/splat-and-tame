@@ -19,7 +19,20 @@ PromptModel.KIND_WEIGHT = {
 PromptModel.READY_BONUS = 3 -- an action the player can take right now (affordable stand, ready gate) pulls ahead
 PromptModel.HYSTERESIS = 2 -- the shown prompt keeps its place unless another beats it by this many studs
 
-export type Candidate = { id: string, dist: number, max: number, kind: string?, ready: boolean?, enabled: boolean? }
+PromptModel.OFF_SCREEN_REACH = 4 -- a prompt off screen still counts this close (the player stands on it, camera away)
+
+-- dist: studs from the player to the prompt; max: that prompt's own reach (its MaxActivationDistance plus a little
+-- slack). onScreen: false when the prompt's spot is behind the camera or outside the view (nil: unknown, counts).
+export type Candidate = { id: string, dist: number, max: number, kind: string?, ready: boolean?, enabled: boolean?, onScreen: boolean? }
+
+-- Whether `c` may show at all: enabled, within its OWN reach (never a shared or larger radius), and on screen unless
+-- the player is right on top of it. (Owner, v140: a far nest's "Open nest" card showed on the Puff Bridge.)
+function PromptModel.inReach(c: Candidate): boolean
+	if c.enabled == false or c.dist ~= c.dist or c.dist > c.max + 1e-6 then
+		return false
+	end
+	return c.onScreen ~= false or c.dist <= PromptModel.OFF_SCREEN_REACH
+end
 
 function PromptModel.score(c: Candidate): number
 	return c.dist - (PromptModel.KIND_WEIGHT[c.kind or "Other"] or 0) - (if c.ready then PromptModel.READY_BONUS else 0)
@@ -30,7 +43,7 @@ function PromptModel.select(cands: { Candidate }, current: string?): string?
 	local best: Candidate? = nil
 	local cur: Candidate? = nil
 	for _, c in cands do
-		if c.enabled ~= false and c.dist <= c.max + 1e-6 then
+		if PromptModel.inReach(c) then
 			if c.id == current then
 				cur = c
 			end

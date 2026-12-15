@@ -23,6 +23,7 @@ local Toasts = require(script.Parent.Toasts)
 local Ui = require(script.Parent.UiKit)
 local Theme7 = require(script.Parent.Theme7)
 local Locks = require(script.Parent.Locks)
+local WorldArrow = require(script.Parent.WorldArrow)
 local Onboarding = script.Parent.Parent:WaitForChild("Onboarding")
 local Paint = require(Onboarding:WaitForChild("Paint"))
 local PaintLayout = require(Onboarding:WaitForChild("PaintLayout"))
@@ -125,16 +126,14 @@ local function buildGui(anchor: Part, standHeight: number, upgradeId: string): (
 	end
 	cost.TextScaled = true
 	refs.coin, refs.cost, refs.costRow, refs.chip = coin, cost, costRow, chip
-	-- goal marker: the gold voxel arrow bobbing above the board (only while the goal card points here)
-	local arrowGui = Ui.make("BillboardGui", {
-		Name = "GoalArrow", Adornee = anchor, Size = UDim2.fromScale(1.6, 1.6), StudsOffsetWorldSpace = Vector3.new(0, StandBoard.centreOffset(standHeight, true) + StandBoard.FULL.h / 2 + 1.2, 0),
-		AlwaysOnTop = true, Enabled = false, MaxDistance = 80, LightInfluence = 0, ResetOnSpawn = false,
-	}, anchor)
-	local arrow = Paint.arrow(arrowGui, 64, 2)
-	arrow.AnchorPoint = Vector2.new(0.5, 0.5)
-	arrow.Size = UDim2.fromScale(1, 1)
-	arrow.Position = UDim2.fromScale(0.5, 0.5)
-	refs.arrowGui, refs.arrow = arrowGui, arrow
+	-- goal marker: the gold guide arrow over the board (UI/WorldArrow, the same as every guide), only while the goal card
+	-- points here
+	local arrow = WorldArrow.new("Stand")
+	arrow.setAt(anchor.Position + Vector3.new(0, StandBoard.centreOffset(standHeight, true) + StandBoard.FULL.h / 2 + 0.6, 0))
+	refs.worldArrow = arrow
+	anchor.Destroying:Once(function()
+		arrow.destroy()
+	end)
 	return gui, refs
 end
 
@@ -366,16 +365,11 @@ local function updateHighlight(e: Entry, on: boolean)
 			FillTransparency = 0.6, OutlineTransparency = 0, DepthMode = Enum.HighlightDepthMode.Occluded,
 		}, e.model)
 		e.highlight = h
-		e.refs.arrowGui.Enabled = true
-		e.refs.bob = Motion.loop(e.refs.arrow, 0.6, "sine", { Position = UDim2.new(0.5, 0, 0.5, -8) }, true)
+		e.refs.worldArrow.setVisible(true)
 	elseif not on and e.highlight then
 		e.highlight:Destroy()
 		e.highlight = nil
-		e.refs.arrowGui.Enabled = false
-		if e.refs.bob then
-			e.refs.bob:cancel(false)
-			e.refs.bob = nil
-		end
+		e.refs.worldArrow.setVisible(false)
 	end
 	if e.refs.stroke then
 		e.refs.stroke.Color = Paint.rgb(if on then T7.accent.gold.base else T7.colours.ink)
@@ -434,7 +428,7 @@ local function attach(inst: Instance)
 				end
 				e.standHeight = size.Y
 				e.gui.StudsOffsetWorldSpace = Vector3.new(0, StandBoard.centreOffset(size.Y, e.full), 0)
-				e.refs.arrowGui.StudsOffsetWorldSpace = Vector3.new(0, StandBoard.centreOffset(size.Y, true) + StandBoard.FULL.h / 2 + 1.2, 0)
+				e.refs.worldArrow.setAt(cf.Position + Vector3.new(0, StandBoard.centreOffset(size.Y, true) + StandBoard.FULL.h / 2 + 0.6, 0))
 			end
 		end
 	end)
