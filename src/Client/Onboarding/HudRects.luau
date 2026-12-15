@@ -83,10 +83,26 @@ local function collect(): { Rect }
 		local rects = if ok and type(Hud) == "table" and type((Hud :: any).rects) == "function" then (Hud :: any).rects() else nil
 		local sc = root:FindFirstChildOfClass("UIScale")
 		local k = if sc then sc.Scale else 1
+		local o = root.AbsolutePosition
 		if type(rects) == "table" and rects.centre then
 			local c = rects.centre
-			local o = root.AbsolutePosition
 			table.insert(out, { x = o.X + c.x * k, y = o.Y + c.y * k, w = c.w * k, h = c.h * k, centre = true } :: any)
+		end
+		-- QA pass 9 (phone): the gate direction arrow sat on the fire button. The touch keep-outs (thumbstick, jump and
+		-- fire zone) and the fire button itself are keep-outs for the edge arrow and the coach too.
+		if type(rects) == "table" then
+			local zones: { any } = {}
+			for _, z in (rects.keepOuts or {}) :: { any } do
+				table.insert(zones, z)
+			end
+			if rects.fire then
+				table.insert(zones, rects.fire)
+			end
+			for _, z in zones do
+				if z.w > 0 and z.h > 0 then
+					table.insert(out, { x = o.X + z.x * k, y = o.Y + z.y * k, w = z.w * k, h = z.h * k })
+				end
+			end
 		end
 	end
 	return out

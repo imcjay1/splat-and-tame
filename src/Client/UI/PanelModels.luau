@@ -338,6 +338,20 @@ function PanelModels.spinLayout(contentW: number, contentH: number, buttonH: num
 	}
 end
 
+-- The Daily tab's vertical budget (QA pass 9 phone re-test: "Claim day 1" sat at y 296 to 345 in a 330 pt view).
+-- The day row needs DAILY_ROW_MIN; when the row, the streak card and the Claim row cannot all fit the content band,
+-- the streak card gives way (the header's streak chip still counts the streak). Returns the room for the day row
+-- and whether the card shows. fixed: what the tab spends besides the row and the card (tag room, edges, gaps, air).
+PanelModels.DAILY_ROW_MIN = 72 -- Kit7.dailyPrizeRow's floor
+PanelModels.DAILY_ICON_MIN = 20 -- a day tile's icon never draws smaller
+function PanelModels.dailyBudget(contentH: number, buttonRowH: number, listGap: number, cardSlotH: number, fixed: number, wantCard: boolean): (number, boolean)
+	local room = contentH - buttonRowH - listGap - fixed
+	if wantCard and room - cardSlotH >= PanelModels.DAILY_ROW_MIN then
+		return room - cardSlotH, true
+	end
+	return room, false
+end
+
 -- Today's tile: its "Today" ribbon (Ui.tag, at -6, -8 in the tile, tilted) and the "Day N" label laid out apart
 -- (QA pass 9 m6: the ribbon covered "Day 1"). Returns the label's top inside the tile, plus the ribbon's box and
 -- drawn bleed (outline, block edge and the tilt's overhang) for the spacing walker; `gap` is the sibling token.
