@@ -189,6 +189,26 @@ def seg_hits_box(a, b, lo, hi) -> bool:
     return True
 
 
+def collision_count(L: dict, budget_pcs=None, index=None) -> tuple[int, int, int]:
+    """(colliders BuildStages makes for a normalised stage layout, axis boxes before the merge, wedges, cylinders and
+    fall barriers): the budget-collision count. compose/seal.py asks it before adding bank colliders."""
+    if budget_pcs is None:
+        index = index or kit.all_entries(include_examples=True)
+        budget_pcs = [Piece(pc, index.get(pc["kit"])) for pc in L["pieces"]]
+    lay_boxes, other = [], 0
+    for c in L["collision"]:
+        if c.get("shape", "box") == "box" and int(round(c.get("yaw") or 0)) % 90 == 0:
+            sz = np.array(c["s"], float)
+            if int(round(c.get("yaw") or 0)) % 180:
+                sz = sz[[2, 1, 0]]
+            lay_boxes.append((c.get("group", "WorldGround") == "WorldGround", np.array(c["c"]) - sz / 2, np.array(c["c"]) + sz / 2))
+        else:
+            other += 1
+    col, col_raw = merged_collision(budget_pcs, lay_boxes)
+    slabs = other + len((L.get("functional") or {}).get("fallBarriers") or [])
+    return col + slabs, col_raw, slabs
+
+
 def validate(path: str) -> list[tuple[str, bool, str]]:
     L = layoutfmt.load(path)  # slabs to top level, landmark-assembly pieces set aside (README "Layout format")
     index = kit.all_entries(include_examples=True)
@@ -346,18 +366,7 @@ def validate(path: str) -> list[tuple[str, bool, str]]:
     tris = sum(p.tris for p in budget_pcs)
     parts = sum(len(p.parts) for p in budget_pcs)
     uniq = len({(p.kid, q["name"]) for p in budget_pcs for q in p.parts})
-    lay_boxes, other = [], 0
-    for c in L["collision"]:
-        if c.get("shape", "box") == "box" and int(round(c.get("yaw") or 0)) % 90 == 0:
-            sz = np.array(c["s"], float)
-            if int(round(c.get("yaw") or 0)) % 180:
-                sz = sz[[2, 1, 0]]
-            lay_boxes.append((c.get("group", "WorldGround") == "WorldGround", np.array(c["c"]) - sz / 2, np.array(c["c"]) + sz / 2))
-        else:
-            other += 1
-    col, col_raw = merged_collision(budget_pcs, lay_boxes)
-    slabs = other + len((L.get("functional") or {}).get("fallBarriers") or [])
-    col += slabs
+    col, col_raw, slabs = collision_count(L, budget_pcs)
     neon = sum(1 for p in budget_pcs for q in p.parts if q.get("material") == "Neon")
     trans = sum(1 for p in budget_pcs for q in p.parts if q.get("transparency", 0) > 0)
     for k, v in (("tris", tris), ("meshParts", parts), ("uniqueMeshes", uniq), ("collision", col), ("neon", neon),
@@ -742,11 +751,31 @@ def far_check(island: str, sid: str, index: dict, check) -> None:
           else "far mesh meets the rim with no gap and no coplanar faces here")
 
 
+def island_solids(path: str, sid: str) -> list[dict]:
+    """Solid pieces of the island file (seal banks: compose/seal.py) standing in this stage's cell, stage-local: they
+    collide in game, so the entry, gate and reach checks must see them (pass 7)."""
+    try:
+        isl, _stages = island_ctx(os.path.dirname(os.path.abspath(path)))
+    except Exception:
+        return []
+    O = (isl.get("stageOrigins") or {}).get(sid)
+    if O is None:
+        return []
+    O = np.array(O, float)
+    out = []
+    for pc in isl.get("massif") or []:
+        if pc.get("solid") and pc.get("role") == "seal":
+            p = np.array(pc["p"], float) - O
+            if abs(p[0]) <= 72 and abs(p[2]) <= 72:
+                out.append(dict(pc, p=[float(v) for v in p]))
+    return out
+
+
 def world_checks(L: dict, path: str, index: dict, check) -> None:
     f = L.get("functional") or {}
     sid = str(L.get("stageId"))
     cfg = stagecfg.stages().get(sid)
-    cols = reach.colliders(L, index)
+    cols = reach.colliders(L, index) + reach.colliders({"pieces": island_solids(path, sid)}, index, barriers=False)
 
     # entries: barriers and props out of the corridors (gate arches stand beside theirs)
     arch = {pc["kit"] for pc in L["pieces"] if pc.get("role") in ("gateIn", "gateSign")}

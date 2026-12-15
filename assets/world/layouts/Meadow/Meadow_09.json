@@ -1873,6 +1873,86 @@
     8
    ],
    "note": "wall S (upper step)"
+  },
+  {
+   "tag": "ground",
+   "shape": "box",
+   "c": [
+    -24.0,
+    -0.5,
+    -1.0
+   ],
+   "s": [
+    16.0,
+    1.0,
+    2.0
+   ],
+   "yaw": 0,
+   "note": "bank seal"
+  },
+  {
+   "tag": "ground",
+   "shape": "box",
+   "c": [
+    54.0,
+    -0.5,
+    31.0
+   ],
+   "s": [
+    12.0,
+    1.0,
+    2.0
+   ],
+   "yaw": 0,
+   "note": "bank seal"
+  },
+  {
+   "tag": "ground",
+   "shape": "box",
+   "c": [
+    -57.0,
+    -0.5,
+    -2.0
+   ],
+   "s": [
+    12.0,
+    1.0,
+    2.0
+   ],
+   "yaw": 90,
+   "note": "bank seal"
+  },
+  {
+   "tag": "ground",
+   "shape": "box",
+   "c": [
+    -33.0,
+    -0.5,
+    8.0
+   ],
+   "s": [
+    16.0,
+    1.0,
+    2.0
+   ],
+   "yaw": 90,
+   "note": "bank seal"
+  },
+  {
+   "tag": "ground",
+   "shape": "box",
+   "c": [
+    -24.0,
+    -0.5,
+    17.0
+   ],
+   "s": [
+    16.0,
+    1.0,
+    2.0
+   ],
+   "yaw": 180,
+   "note": "bank seal"
   }
  ],
  "functional": {

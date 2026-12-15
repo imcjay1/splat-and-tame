@@ -1181,6 +1181,9 @@ class Stage:
                 "pieces": self.pieces, "collisionSlabs": self.slabs, "functional": self.func}
 
     def write(self) -> str:
+        if self.spec.island != "Hub":   # (pass 7) banks meet the tile above them: compose/banks.py
+            from .banks import shift_terraces
+            shift_terraces(self.pieces, self.slabs)
         out = self.spec.layout_path(self.sid)
         with open(out, "w") as fh:
             json.dump(self.to_json(), fh, indent=1)

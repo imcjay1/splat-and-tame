@@ -1,7 +1,7 @@
 {
-  "name": "T_Seal_Ground_W4H1",
-  "kitId": "T_Seal_Ground_W4H1",
-  "def": "tools/voxel/defs/terrain/T_Seal_Ground.py",
+  "name": "T_Seal_Bank_W4H1",
+  "kitId": "T_Seal_Bank_W4H1",
+  "def": "tools/voxel/defs/terrain/T_Seal_Bank.py",
   "variant": "W4H1",
   "group": "terrain",
   "category": "trim",
@@ -12,7 +12,7 @@
   "sharedTris": 12,
   "tags": [
     "terrain",
-    "ground",
+    "terrace",
     "seal"
   ],
   "solid": false,
@@ -26,7 +26,6 @@
     "candy_b",
     "candy_c",
     "candy_cb",
-    "candy_db",
     "candy_e",
     "candy_eb",
     "crystal_a",
@@ -39,9 +38,7 @@
     "crystal_db",
     "crystal_e",
     "crystal_eb",
-    "meadow_a",
     "meadow_ab",
-    "meadow_b",
     "meadow_c",
     "meadow_cb",
     "meadow_d",
@@ -83,7 +80,7 @@
   "groundY": null,
   "closedSides": [],
   "tris": 12,
-  "budget": 160,
+  "budget": 400,
   "overBudget": false,
   "voxelCount": 8,
   "roles": [
@@ -96,7 +93,7 @@
   },
   "parts": [
     {
-      "name": "T_Seal_Ground_W4H1",
+      "name": "T_Seal_Bank_W4H1",
       "material": "SmoothPlastic",
       "textured": true,
       "tris": 12,
@@ -118,18 +115,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "5b452179f0ad38a1",
-  "glbHash": "bdfb02dbc8931e90",
+  "geometryHash": "5f49704eec6a1da5",
+  "glbHash": "e1cfc33a202b85aa",
   "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Seal_Ground_W4H1.glb"
+    "glb": "assets/kit/meshes/T_Seal_Bank_W4H1.glb"
   },
   "timings": {
-    "build": 0.029,
+    "build": 0.059,
     "mesh": 0.002,
-    "bake": 0.948,
+    "bake": 2.151,
     "render": 0.0
   }
 }

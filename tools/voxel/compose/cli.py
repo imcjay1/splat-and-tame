@@ -108,8 +108,7 @@ def main():
     if a.island.lower() == "hub":
         from compose.islands import hub
         hub.build()
-        from compose import seal
-        seal.seal("Hub", fast=True)
+        # (pass 7) no seal pass on the hub: it has no open sides (holecheck 0), and hub.json is world/hub9's
         zfight.fix_island("Hub")
         if not a.no_validate:
             validate([os.path.join(os.path.dirname(HERE), "..", "..", "assets", "world", "layouts", "Hub", "hub.json")])
@@ -124,11 +123,13 @@ def main():
         build_shell(mod, spec, getattr(mod, "ISLAND_EXTRA", None))
     # (pass 7, holes7) seals on the open piece sides (compose/seal.py); a --stages run leaves the seals in
     # _island.json as they are: run compose/seal.py <Island> after one
+    from compose import seal
     if not a.stages:
-        from compose import seal
         seal.seal(spec.island, fast=True)
     # z-fighting is settled across the whole island (bluffs meet stage rims, pieces cross into the next cell)
     zfight.fix_island(spec.island)
+    if not a.stages:
+        seal.settle(spec.island)   # a seal zfight could not separate gives way
     if paths and not a.no_validate:
         validate(paths)
     if a.exterior_views:

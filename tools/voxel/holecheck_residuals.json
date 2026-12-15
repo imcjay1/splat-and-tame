@@ -2,118 +2,57 @@
  "Meadow": [
   {
    "centre": [
-    560.0,
-    32.0,
-    642.0
+    628.0,
+    34.0,
+    580.0
    ],
    "kinds": [
     "slit"
    ],
-   "area": 25.4,
-   "player": false,
-   "pieces": [
-    "T_Rock_Body_Meadow_R2C2@shell_Meadow_A_0",
-    "T_Rock_Cliff_16_H16_B@shell_Meadow_A_0",
-    "T_Rock_Cliff_16_H32_B@shell_Meadow_A_0",
-    "T_Rock_Cliff_32_H16_B@shell_Meadow_A_0",
-    "T_Rock_CornerOut_H48_B@shell_Meadow_A_0",
-    "T_Rock_UnderRim_64_H96_B@shell_Meadow_A_0"
-   ]
-  },
-  {
-   "centre": [
-    628.0,
-    38.0,
-    586.0
-   ],
-   "kinds": [
-    "slit",
-    "slit-sky"
-   ],
-   "area": 15.7,
+   "area": 12.5,
    "player": false,
    "pieces": [
     "T_Ground_Flat_C@shell_Meadow_D_6",
-    "T_Rock_Body_Meadow_R1C2@shell_Meadow_A_0",
     "T_Rock_Body_Meadow_R2C2@shell_Meadow_A_0",
+    "T_Rock_Buttress_32_H48_A@shell_Meadow_A_0",
     "T_Rock_Cliff_16_H24_B@shell_Meadow_A_0",
     "T_Rock_Cliff_16_H32_C@shell_Meadow_A_0",
-    "T_Rock_Cliff_32_H8_C@shell_Meadow_A_0"
+    "T_Rock_CornerIn_H48_A@shell_Meadow_A_0",
+    "T_Rock_CornerOut_H48_C@shell_Meadow_A_0",
+    "T_Seal_Rock_W8H8L@shell_Meadow_D_6"
    ]
   },
   {
    "centre": [
-    640.0,
-    -12.0,
-    26.0
+    30.0,
+    -46.0,
+    634.0
    ],
    "kinds": [
     "slit-sky"
    ],
-   "area": 15.4,
+   "area": 9.1,
    "player": false,
    "pieces": [
     "T_Rock_Bastion_H32_B@shell_Meadow_A_0",
-    "T_Rock_Body_Meadow_R0C2@shell_Meadow_A_0",
-    "T_Rock_Buttress_32_H32_A@shell_Meadow_A_0",
-    "T_Rock_Cliff_64_H32_D12@shell_Meadow_A_0",
-    "T_Rock_Headland_64_H48_C@shell_Meadow_A_0",
+    "T_Rock_Body_Meadow_R2C0@shell_Meadow_A_0",
     "T_Seal_Rock_W16H16L@shell_Meadow_A_0"
    ]
   },
   {
    "centre": [
-    0.0,
+    2.0,
     -42.0,
-    612.0
+    614.0
    ],
    "kinds": [
     "slit-sky"
    ],
-   "area": 11.0,
-   "player": true,
+   "area": 3.9,
+   "player": false,
    "pieces": [
     "T_Rock_Bastion_H32_B@shell_Meadow_A_0",
-    "T_Rock_Body_Meadow_R2C0@shell_Meadow_A_0",
-    "T_Seal_Rock_W8H8L@shell_Meadow_A_0"
-   ],
-   "acceptVisible": "sky between the south-west corner bastion's foot and the underside's hanging roots, 44 studs under the rim: the island's silhouette, not a gap; seen only from the far end of the Puff Bridge, about 380 studs off. A rock plug there opened a bigger slit beside it (pass 7)."
-  },
-  {
-   "centre": [
-    182.0,
-    62.0,
-    384.0
-   ],
-   "kinds": [
-    "slit",
-    "slit-sky"
-   ],
-   "area": 8.2,
-   "player": false,
-   "pieces": [
-    "T_Rock_Cliff_64_H48_A@shell_Meadow_A_0",
-    "T_Rock_Lip_64_A@shell_Meadow_A_0",
-    "T_Rock_Lip_64_C@shell_Meadow_A_0",
-    "T_Rock_MassifTop_64_B@shell_Meadow_A_0",
-    "T_Seal_Rock_W16H16L@shell_Meadow_A_0",
-    "T_Seal_Rock_W16H32T@shell_Meadow_A_0"
-   ]
-  },
-  {
-   "centre": [
-    398.0,
-    78.0,
-    590.0
-   ],
-   "kinds": [
-    "slit-sky"
-   ],
-   "area": 5.4,
-   "player": false,
-   "pieces": [
-    "T_Islet_Step_M_A@Meadow_16",
-    "T_Rock_Lip_32_B@Meadow_01_Meadow_Db"
+    "T_Rock_Body_Meadow_R2C0@shell_Meadow_A_0"
    ]
   },
   {
@@ -138,64 +77,95 @@
   },
   {
    "centre": [
-    576.0,
-    64.0,
-    624.0
+    560.0,
+    14.0,
+    658.0
    ],
    "kinds": [
-    "slit",
     "slit-sky"
    ],
-   "area": 2.8,
+   "area": 1.9,
    "player": false,
    "pieces": [
-    "T_Ground_Flat_C@shell_Meadow_D_6",
-    "T_Rock_Cliff_32_H48_B@shell_Meadow_A_0",
-    "T_Rock_LipOut_B@shell_Meadow_D_6",
-    "T_Seal_Ground_W16H5@shell_Meadow_D_6",
-    "T_Terrace8_Edge_Straight_B@Meadow_15"
+    "T_Rock_Cliff_16_H32_B@shell_Meadow_A_0",
+    "T_Rock_Cliff_64_H16_A@shell_Meadow_A_0",
+    "T_Seal_Rock_W8H8L@shell_Meadow_A_0"
    ]
   },
   {
    "centre": [
-    648.0,
-    52.0,
-    568.0
+    638.0,
+    22.0,
+    582.0
+   ],
+   "kinds": [
+    "slit-sky"
+   ],
+   "area": 1.5,
+   "player": false,
+   "pieces": [
+    "T_Rock_Buttress_32_H48_A@shell_Meadow_A_0",
+    "T_Rock_CornerOut_H48_C@shell_Meadow_A_0",
+    "T_Seal_Rock_W8H8L@shell_Meadow_A_0"
+   ]
+  },
+  {
+   "centre": [
+    636.0,
+    -4.0,
+    28.0
+   ],
+   "kinds": [
+    "slit-sky"
+   ],
+   "area": 0.9,
+   "player": false,
+   "pieces": [
+    "T_Rock_Bastion_H32_B@shell_Meadow_A_0",
+    "T_Rock_Body_Meadow_R0C2@shell_Meadow_A_0"
+   ]
+  }
+ ],
+ "Candy": [
+  {
+   "centre": [
+    478.0,
+    92.0,
+    510.0
    ],
    "kinds": [
     "slit",
     "slit-sky"
    ],
-   "area": 2.6,
+   "area": 20.0,
    "player": false,
    "pieces": [
-    "T_Rock_Body_Meadow_R2C2@shell_Meadow_A_0",
-    "T_Rock_Cliff_32_H16_B@shell_Meadow_A_0",
-    "T_Rock_CornerOut_H48_C@shell_Meadow_A_0",
-    "T_Rock_Lip_16_B@shell_Meadow_D_6",
-    "T_Seal_Ground_W16H5@shell_Meadow_D_6",
-    "T_Seal_Rock_W64H16L@shell_Meadow_A_0"
+    "C_GroundAccent_Drift_A@Candy_17",
+    "T_Rock_Lip_32_C@Candy_16_Candy_E",
+    "T_Seal_Bank_W16H5@shell_Candy_E_8",
+    "T_Seal_Bank_W32H5@shell_Candy_E_8",
+    "T_Seal_Terrace_H4@shell_Candy_E_8",
+    "T_Terrace_Edge_Straight_B@Candy_17"
    ]
   }
  ],
- "Candy": [],
  "Crystal": [
   {
    "centre": [
-    514.0,
-    112.0,
-    194.0
+    516.0,
+    110.0,
+    142.0
    ],
    "kinds": [
-    "slit"
+    "slit-sky"
    ],
-   "area": 154.5,
+   "area": 3.8,
    "player": false,
    "pieces": [
+    "T_Rock_Cliff_64_H8_C@Crystal_12",
     "T_Rock_Lip_64_C@Crystal_12",
-    "T_Seal_Ground_W32H5@shell_Crystal_E_8",
-    "T_Seal_Ground_W64H5@shell_Crystal_E_8",
-    "T_Seal_Rock_W16H8T@shell_Crystal_E_8",
+    "T_Seal_Bank_W64H5@shell_Crystal_E_8",
+    "T_Seal_Rock_W64H8L@shell_Crystal_E_8",
     "T_Seal_Terrace_H8@shell_Crystal_E_8"
    ]
   }

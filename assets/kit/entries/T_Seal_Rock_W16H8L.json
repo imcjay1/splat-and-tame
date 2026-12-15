@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 20,
+  "sharedTris": 144,
   "tags": [
     "terrain",
     "cliff",
@@ -52,10 +52,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 20,
+  "tris": 144,
   "budget": 900,
   "overBudget": false,
-  "voxelCount": 256,
+  "voxelCount": 128,
   "roles": [
     "cliff",
     "cliff.light"
@@ -70,7 +70,7 @@
       "name": "T_Seal_Rock_W16H8L",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 20,
+      "tris": 144,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -89,8 +89,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "1f0840627377075c",
-  "glbHash": "dfa8bf1d8a702e87",
+  "geometryHash": "4759580e4a4e3a3e",
+  "glbHash": "d4bcce3b849f96c9",
   "textureHash": {},
   "spec": {},
   "sockets": null,

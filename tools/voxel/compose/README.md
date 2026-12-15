@@ -15,7 +15,8 @@ python3 tools/voxel/compose/cli.py Meadow --views /tmp/rv         # per-stage PN
 python3 tools/voxel/compose/cli.py Meadow --review assets/world/layouts/Meadow/_review_v2.png
 ```
 
-A whole-island run (and `cli.py Hub`, and `islands/meadow_ext.py`) then seals the open piece sides a player could see
+A whole-island run (and `islands/meadow_ext.py`; not the Hub) moves the terrace banks out to the tile edge
+(`compose/banks.py`) and then seals the open piece sides a player could see
 through (`compose/seal.py`, README "Holes" in `tools/voxel/README.md`; up to three rounds of `holecheck.py --fast`, about
 5 minutes a round) into `_island.json`; after a `--stages` run, run `compose/seal.py <Island>` yourself. The gate is
 `python3 tools/voxel/holecheck.py --fast`: 0 holes on every island and the hub.

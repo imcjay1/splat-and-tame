@@ -1333,6 +1333,22 @@
     128.0
    ],
    "note": "wall W"
+  },
+  {
+   "tag": "ground",
+   "shape": "box",
+   "c": [
+    0.0,
+    -0.5,
+    57.0
+   ],
+   "s": [
+    8.0,
+    1.0,
+    2.0
+   ],
+   "yaw": 180,
+   "note": "bank seal"
   }
  ],
  "functional": {

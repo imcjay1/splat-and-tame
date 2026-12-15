@@ -1,18 +1,18 @@
 {
-  "name": "T_Seal_Ground_W4H2",
-  "kitId": "T_Seal_Ground_W4H2",
-  "def": "tools/voxel/defs/terrain/T_Seal_Ground.py",
-  "variant": "W4H2",
+  "name": "T_Seal_Bank_W32H2",
+  "kitId": "T_Seal_Bank_W32H2",
+  "def": "tools/voxel/defs/terrain/T_Seal_Bank.py",
+  "variant": "W32H2",
   "group": "terrain",
   "category": "trim",
   "example": false,
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 20,
+  "sharedTris": 44,
   "tags": [
     "terrain",
-    "ground",
+    "terrace",
     "seal"
   ],
   "solid": false,
@@ -23,28 +23,28 @@
     "crystal",
     "storm",
     "candy_bb",
-    "candy_eb",
-    "crystal_ab",
-    "crystal_b",
-    "crystal_e",
-    "crystal_eb",
     "meadow_eb",
-    "storm_d"
+    "storm_a",
+    "storm_ab",
+    "storm_b",
+    "storm_bb",
+    "storm_e",
+    "storm_eb"
   ],
   "voxelSize": 1.0,
   "voxels": [
-    4,
+    32,
     2,
     2
   ],
-  "span": 4,
+  "span": 32,
   "footprintStuds": [
-    4.0,
+    32.0,
     2.0,
     2.0
   ],
   "meshSizeStuds": [
-    4.0,
+    32.0,
     2.0,
     2.0
   ],
@@ -55,10 +55,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 20,
-  "budget": 160,
+  "tris": 44,
+  "budget": 400,
   "overBudget": false,
-  "voxelCount": 16,
+  "voxelCount": 96,
   "roles": [
     "grass",
     "soil"
@@ -70,14 +70,14 @@
   },
   "parts": [
     {
-      "name": "T_Seal_Ground_W4H2",
+      "name": "T_Seal_Bank_W32H2",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 20,
+      "tris": 44,
       "transparency": 0.0,
       "role": null,
       "size": [
-        4.0,
+        32.0,
         2.0,
         2.0
       ],
@@ -92,18 +92,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "e6102e9fef72a4ca",
-  "glbHash": "306bbd1da357fa84",
+  "geometryHash": "a853bbeb826a72c8",
+  "glbHash": "cccd47ef4988b483",
   "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Seal_Ground_W4H2.glb"
+    "glb": "assets/kit/meshes/T_Seal_Bank_W32H2.glb"
   },
   "timings": {
-    "build": 0.026,
-    "mesh": 0.002,
-    "bake": 0.329,
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.0,
     "render": 0.0
   }
 }

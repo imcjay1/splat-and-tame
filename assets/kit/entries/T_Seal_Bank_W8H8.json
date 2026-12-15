@@ -1,18 +1,18 @@
 {
-  "name": "T_Seal_Ground_W8H5",
-  "kitId": "T_Seal_Ground_W8H5",
-  "def": "tools/voxel/defs/terrain/T_Seal_Ground.py",
-  "variant": "W8H5",
+  "name": "T_Seal_Bank_W8H8",
+  "kitId": "T_Seal_Bank_W8H8",
+  "def": "tools/voxel/defs/terrain/T_Seal_Bank.py",
+  "variant": "W8H8",
   "group": "terrain",
   "category": "trim",
   "example": false,
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 20,
+  "sharedTris": 108,
   "tags": [
     "terrain",
-    "ground",
+    "terrace",
     "seal"
   ],
   "solid": false,
@@ -22,53 +22,49 @@
     "candy",
     "crystal",
     "storm",
-    "candy_a",
-    "candy_ab",
-    "candy_b",
-    "candy_bb",
-    "candy_e",
-    "crystal_ab",
-    "crystal_b",
+    "crystal_a",
+    "crystal_db",
     "crystal_e",
-    "meadow_ab",
-    "storm_ab",
-    "storm_b",
-    "storm_c",
+    "crystal_eb",
+    "meadow_d",
+    "meadow_db",
     "storm_cb",
-    "storm_d",
-    "storm_db"
+    "storm_db",
+    "storm_e"
   ],
   "voxelSize": 1.0,
   "voxels": [
     8,
-    5,
-    2
+    8,
+    6
   ],
   "span": 8,
   "footprintStuds": [
     8.0,
-    5.0,
-    2.0
+    8.0,
+    6.0
   ],
   "meshSizeStuds": [
     8.0,
-    5.0,
-    2.0
+    8.0,
+    6.0
   ],
   "pivotOffset": [
     -0.0,
-    -2.5,
+    -4.0,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 20,
-  "budget": 160,
+  "tris": 108,
+  "budget": 400,
   "overBudget": false,
-  "voxelCount": 80,
+  "voxelCount": 176,
   "roles": [
     "grass",
-    "soil"
+    "rock",
+    "soil",
+    "stone"
   ],
   "atlas": {
     "width": 1024,
@@ -77,20 +73,20 @@
   },
   "parts": [
     {
-      "name": "T_Seal_Ground_W8H5",
+      "name": "T_Seal_Bank_W8H8",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 20,
+      "tris": 108,
       "transparency": 0.0,
       "role": null,
       "size": [
         8.0,
-        5.0,
-        2.0
+        8.0,
+        6.0
       ],
       "centre": [
         0.0,
-        2.5,
+        4.0,
         0.0
       ],
       "colour": null
@@ -99,18 +95,18 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "d50ebdf0f9de4167",
-  "glbHash": "83fe03c22003393c",
+  "geometryHash": "8d0f819b5206f63f",
+  "glbHash": "4b03c731c923c3e1",
   "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Seal_Ground_W8H5.glb"
+    "glb": "assets/kit/meshes/T_Seal_Bank_W8H8.glb"
   },
   "timings": {
-    "build": 0.0,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.046,
+    "bake": 0.0,
     "render": 0.0
   }
 }

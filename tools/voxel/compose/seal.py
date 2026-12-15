@@ -13,7 +13,7 @@ pixel, the first open piece side the view ray crossed (opening_sides); and, so t
 catch is closed too, every ground-tile side and terrace end is probed from the piece boxes (open_rows: open air just
 outside the side, under the tile top, and not a closed pocket inside a hill heaped from tiles). Each side found gets:
 
-- ground tiles and paths (4.5 studs thick or less): T_Seal_Ground_W<w>H<h> (turf over soil, 1, 2, 5 or 8 high: the drop to
+- ground tiles and paths (4.5 studs thick or less): T_Seal_Bank_W<w>H<h> (a stepped turf bank, 1, 2, 5 or 8 high: the drop to
   the ground outside, rounded up; 8 only over open air), runs merged along the side (across tiles, over covered bits up to BRIDGE studs) and cut into 64, 32, 16, 8 and 4 stud widths, top flush
   with the tile top;
 - terrace edge ends: T_Seal_Terrace_H<rise>, the terrace's own end profile, centred one stud past the end;
@@ -21,7 +21,8 @@ outside the side, under the tile top, and not a closed pocket inside a hill heap
   in the island's cliff palette (T_Seal_Rock_W<w>H<h>T at the top, L under it), stacked to the piece's height, runs
   merged into 64, 16 and 8 stud widths. A piece with one closed side (a basalt cliff's back) gets that whole side.
 
-Seals face out (front -Z), back on the side plane, no collision, class "border", role "seal", note SEAL_NOTE, and the
+Seals face out (front -Z), back on the side plane, class "border", role "seal", note SEAL_NOTE (solid only for a bank on a
+walkable floor, so feet meet its steps), and the
 palette the sealed piece is drawn in. They go in the island file's top-level pieces (normalise_island: massif[],
 streamed as one Atomic chunk per 128-stud cell, so a seal streams with the ground round it), not in the stage files:
 many stages sit at the 50 unique-mesh budget already. The hub's go in hub.json pieces. Idempotent: seals from an
@@ -65,8 +66,9 @@ ROCK_W = (64, 16, 8)
 ROCK_H = (32, 16, 8)
 BRIDGE = 8.0         # ground runs on one line this close are one run (the seal passes harmlessly over the covered bit)
 TERRACE = re.compile(r"^T_Terrace(\d*)_Edge_Straight_")
-GROUND_DEPTH, ROCK_DEPTH, TERRACE_DEPTH = 2.0, 2.0, 2.0   # 2 deep: centres on the stud grid
-GROUND_HS = (1, 2, 5, 8)   # T_Seal_Ground_W<w>H<h>: the drop outside the side rounded up (1: a turf lip over a
+ROCK_DEPTH, TERRACE_DEPTH = 2.0, 2.0       # 2 deep: centres on the stud grid
+BANK_DEPTH = {1: 2.0, 2: 2.0, 5: 4.0, 8: 6.0}  # T_Seal_Bank depth by height (even: centres on the grid)
+GROUND_HS = (1, 2, 5, 8)   # T_Seal_Bank_W<w>H<h>: the drop outside the side rounded up (1: a turf lip over a
                            # terrace's top step; 5: a 4 or 4.5 stud tile). 8 only where nothing stands in the 3 studs
                            # under a 5-stud seal (no dark crack under it over a deep drop); where a terrace bank does
                            # (a hill tile overhanging the steps) an 8-stud seal stood over them as a flat soil wall
@@ -187,11 +189,12 @@ def plan(island: str, rows: list[dict], scene_pcs, index: dict, log=print, raws=
         line = round(float(P0[2 - axis]), 2)
         cont = _palette(pc, raws)
         key = (cont, fam, axis, line, tuple(o.astype(int)), round(float(top), 2),
-               int(r.get("deep", GROUND_HS[-1])) if fam == "ground" else round(float(bot), 2))
+               int(r.get("deep", GROUND_HS[-1] * 10)) if fam == "ground" else round(float(bot), 2))
         runs.setdefault(key, {"pc": pc, "iv": []})["iv"].append((float(P0[axis]), float(P1[axis])))
     out = list(singles)
     for (pal, fam, axis, line, o, top, bot), v in runs.items():
-        gh = int(bot) if fam == "ground" else 0
+        cls = int(bot) if fam == "ground" else 0
+        gh, solid, short = (cls % 100) // 10, bool(cls % 10), cls >= 100
         iv = sorted(v["iv"])
         merged = []
         for a, b in iv:
@@ -203,15 +206,22 @@ def plan(island: str, rows: list[dict], scene_pcs, index: dict, log=print, raws=
         yaw = _yaw_facing(o)
         for a, b in merged:
             widths = GROUND_W if fam == "ground" else ROCK_W
+            if fam == "ground" and short:   # a rough rock course under the bank's back, down to what stands below
+                for off, w in _cut(b - a, ROCK_W):
+                    q = np.zeros(3)
+                    q[axis], q[2 - axis] = a + off + w / 2, line
+                    q = q + o * ROCK_DEPTH / 2
+                    q[1] = top - gh - 8
+                    out.append((v["pc"], {"kit": f"T_Seal_Rock_W{w}H8L", "p": q, "yaw": yaw}))
             for off, w in _cut(b - a, widths):
                 c = a + off + w / 2
                 pt = np.zeros(3)
                 pt[axis] = c
                 pt[2 - axis] = line
                 if fam == "ground":
-                    pt = pt + o * GROUND_DEPTH / 2
+                    pt = pt + o * BANK_DEPTH[gh] / 2
                     pt[1] = top - gh
-                    out.append((v["pc"], {"kit": f"T_Seal_Ground_W{w}H{gh}", "p": pt, "yaw": yaw}))
+                    out.append((v["pc"], {"kit": f"T_Seal_Bank_W{w}H{gh}", "p": pt, "yaw": yaw, "solid": solid}))
                 else:
                     pt = pt + o * ROCK_DEPTH / 2
                     for d, h, m in rock_courses(top - bot):
@@ -288,6 +298,7 @@ class Prober:
                 for gz in range(int(np.floor(a[2] / self.G)), int(np.floor(b[2] / self.G)) + 1):
                     self.grid.setdefault((gx, gz), []).append(q)
         self.by_key = {(k, tuple(np.round(p, 1))): q for q, (_s, k, p) in enumerate(self.table)}
+        self.index = kit.all_entries(include_examples=True)
 
     def covered(self, pt, me) -> bool:
         for q in self.grid.get((int(np.floor(pt[0] / self.G)), int(np.floor(pt[2] / self.G))), ()):
@@ -298,16 +309,21 @@ class Prober:
                 return True
         return False
 
-    def below(self, pt, me) -> float:
-        """Top of the highest other piece box under the point (x, z of pt, top at or under pt's y); -inf if none."""
-        best = -np.inf
+    def below(self, pt, me, with_piece=False):
+        """Top of the highest other piece box under the point (x, z of pt, top at or under pt's y); -inf if none.
+        with_piece: (top, that piece's index or None)."""
+        best, who = -np.inf, None
         for q in self.grid.get((int(np.floor(pt[0] / self.G)), int(np.floor(pt[2] / self.G))), ()):
             if q == me or self.table[q][1].startswith("T_Seal_"):
                 continue
             a, b = self.boxes[q]
             if a[0] - 1e-3 <= pt[0] <= b[0] + 1e-3 and a[2] - 1e-3 <= pt[2] <= b[2] + 1e-3 and b[1] <= pt[1] + 1e-3:
-                best = max(best, float(b[1]))
-        return best
+                if float(b[1]) > best:
+                    best, who = float(b[1]), q
+        return (best, who) if with_piece else best
+
+    def walkable(self, q) -> bool:
+        return q is not None and "walkable" in ((self.index.get(self.table[q][1]) or {}).get("tags") or [])
 
     def band(self, pt, y0, y1, me) -> bool:
         """Some other piece box (not a seal) holds the column over (x, z of pt) between y0 and y1."""
@@ -336,10 +352,16 @@ class Prober:
             pt[1] = hi[1] - 0.25
             pt[al] = a0 + step * (i + 0.5)
             w = R @ pt + P
-            drop = (P[1] + hi[1]) - self.below(w, q)
+            top, fq = self.below(w, q, with_piece=True)
+            drop = (P[1] + hi[1]) - top
             deep = next((h for h in GROUND_HS if drop <= h + 0.05), GROUND_HS[-1])
             if deep == 8 and self.band(w, P[1] + hi[1] - 8, P[1] + hi[1] - 5, q):
                 deep = 5
+            # a bank that reaches a floor someone walks on is solid (its steps take feet); over air it is art only.
+            # 100: the bank stops short of the surface under it (5 kept because something stands 5 to 8 down): the
+            # gap under its foot looked under the tile and out of the island, so a rock course closes it (plan)
+            short = deep < GROUND_HS[-1] and drop > deep + 0.05
+            deep = deep * 10 + int(drop <= deep + 0.05 and self.walkable(fq)) + 100 * short
             if out and out[-1][2] == deep:
                 out[-1] = (out[-1][0], a0 + step * (i + 1), deep)
             else:
@@ -471,8 +493,8 @@ def seal(island: str, dry=False, fast=True, rows=None, rounds=ROUNDS, keep=False
     round), seal them (plus, in the first round, every open tile side and terrace end from the boxes), write the
     files. Returns the number of seals added."""
     index = kit.all_entries(include_examples=True)
-    if "T_Seal_Ground_W16H5" not in index or "T_Seal_Rock_W16H16T" not in index:
-        log("seal: the seal kit is not built; run build.py T_Seal_Ground T_Seal_Terrace T_Seal_Rock")
+    if "T_Seal_Bank_W16H5" not in index or "T_Seal_Rock_W16H16T" not in index:
+        log("seal: the seal kit is not built; run build.py T_Seal_Bank T_Seal_Terrace T_Seal_Rock")
         return 0
     raws: dict = {}
     pcs0 = _scene(island, raws)
@@ -492,7 +514,8 @@ def seal(island: str, dry=False, fast=True, rows=None, rounds=ROUNDS, keep=False
         target = raws[home].setdefault("pieces", [])
         new = 0
         for pc, sk in plan(island, found, pcs, index, log, raws):
-            raw = {"kit": sk["kit"], "p": _snap(sk["p"], sk["yaw"]), "yaw": int(sk["yaw"]) % 360, "solid": False,
+            raw = {"kit": sk["kit"], "p": _snap(sk["p"], sk["yaw"]), "yaw": int(sk["yaw"]) % 360,
+                   "solid": bool(sk.get("solid", False)),
                    "class": "border", "role": "seal", "note": SEAL_NOTE}
             key = (raw["kit"], tuple(round(v, 2) for v in raw["p"]), raw["yaw"])
             if key in have:
@@ -518,7 +541,159 @@ def seal(island: str, dry=False, fast=True, rows=None, rounds=ROUNDS, keep=False
             break
     log(f"seal {island}: {removed} old seals out, {added - dropped} seals ({trimmed} cut to a lip over a terrace) and "
         f"{plugs} plugs in")
+    if not dry:
+        bank_collision(island, log=log)
     return added - dropped + plugs
+
+
+BANK_COL_NOTE = "bank seal"
+
+
+def bank_collision(island: str, log=print) -> int:
+    """Simple collision for the seal banks a player can walk into (pass 7, Cameron: feet must not sink into a bank on
+    a walked floor): for every bank seal.plan marked solid, the stage that holds it gets one collider over the bank's
+    footprint, from the walked floor behind its back (the stage's own slabs, so the top is flush with the floor: no
+    hitch) down to its foot: a wedge rising to the back that starts 1 stud over the lower floor (the bank's bottom
+    step) when the drop is over 1.5 studs, else a ledge box. Neighbouring banks on one line with the same floors share
+    one collider. The bank itself carries no kit collision (solid turns false here). seal() runs it once after placing
+    the seals; colliders noted BANK_COL_NOTE are taken out and rebuilt each time. Returns how many were written."""
+    from voxkit import layoutfmt, reach
+    isl_path, stage_paths = zfight.island_files(island)
+    if not any(pc.get("solid") and str(pc.get("kit", "")).startswith("T_Seal_Bank_")
+               for pc in json.load(open(isl_path)).get("pieces") or []):
+        return 0     # already done (the banks' solid flags are spent), or none on a walked floor: keep what is there
+    isl, _ = layoutfmt.load_island(island)
+    origins = isl.get("stageOrigins") or {}
+    stages = {}
+    for sp in stage_paths:
+        raw = json.load(open(sp))
+        sid = raw.get("stageId")
+        if sid not in origins:
+            continue
+        raw["collisionSlabs"] = [c for c in raw.get("collisionSlabs") or [] if c.get("note") != BANK_COL_NOTE]
+        L = layoutfmt.load(sp)
+        cols = [reach.layout_col(c) for c in L.get("collision") or []
+                if c.get("note") != BANK_COL_NOTE and c.get("group", "WorldGround") == "WorldGround"
+                and c.get("shape", "box") == "box"]
+        stages[sid] = {"path": sp, "raw": raw, "O": np.asarray(origins[sid], float), "cols": cols, "runs": {}}
+
+    def floor_top(cols, x, z, ceil):
+        best = None
+        for c in cols:
+            if c.lo[0] - 1e-3 <= x <= c.hi[0] + 1e-3 and c.lo[2] - 1e-3 <= z <= c.hi[2] + 1e-3 and c.hi[1] <= ceil:
+                best = float(c.hi[1]) if best is None else max(best, float(c.hi[1]))
+        return best
+
+    raw_isl = json.load(open(isl_path))
+    n_bank = 0
+    for pc in raw_isl.get("pieces") or []:
+        m = re.match(r"T_Seal_Bank_W(\d+)H(\d+)$", pc.get("kit", ""))
+        if not m or pc.get("note") != SEAL_NOTE:
+            continue
+        if not pc.get("solid"):
+            continue
+        pc["solid"] = False
+        w, gh = int(m.group(1)), int(m.group(2))
+        D = BANK_DEPTH[gh]
+        yaw = int(pc.get("yaw", 0)) % 360
+        p = np.asarray(pc["p"], float) - np.asarray(pc.get("nudge") or [0, 0, 0], float)
+        st = next((v for v in stages.values() if abs(p[0] - v["O"][0]) <= 64 and abs(p[2] - v["O"][2]) <= 64), None)
+        if st is None:
+            continue
+        q = p - st["O"]
+        R = scene._rot(yaw)
+        back = q + R @ np.array([0.0, 0.0, D / 2 + 0.5])
+        front = q + R @ np.array([0.0, 0.0, -D / 2 - 0.5])
+        up = floor_top(st["cols"], back[0], back[2], q[1] + gh + 0.6)
+        if up is None:
+            continue
+        lo = floor_top(st["cols"], front[0], front[2], up - 0.6)
+        lo = up - gh if lo is None else max(lo, up - gh)
+        if up - lo < 0.6:
+            continue
+        n_bank += 1
+        ax = 0 if yaw in (0, 180) else 2                     # the bank's width runs along world x (yaw 0, 180) or z
+        centre = q[ax]
+        key = (yaw, round(float(q[2 - ax]), 2), round(up, 2), round(lo, 2), D)
+        st["runs"].setdefault(key, []).append([centre - w / 2, centre + w / 2])
+    import validate_layout as VL
+    index = kit.all_entries(include_examples=True)
+    n = dropped = 0
+    for sid, st in stages.items():
+        out = []
+        for (yaw, line, up, lo, D), iv in sorted(st["runs"].items()):
+            iv.sort()
+            merged = []
+            for a, b in iv:
+                if merged and a <= merged[-1][1] + 1e-3:
+                    merged[-1][1] = max(merged[-1][1], b)
+                else:
+                    merged.append([a, b])
+            ax = 0 if yaw in (0, 180) else 2
+            for a, b in merged:
+                c = np.zeros(3)
+                c[ax], c[2 - ax] = (a + b) / 2, line
+                wedge = up - lo > 1.5
+                y0 = lo + 1.0 if wedge else lo
+                c[1] = (y0 + up) / 2
+                out.append({"tag": "ground", "shape": "wedge" if wedge else "box",
+                            "c": [round(float(v), 3) for v in c], "s": [round(b - a, 3), round(up - y0, 3), D],
+                            "yaw": yaw, "note": BANK_COL_NOTE})
+        # the stage's 120-collider budget (validate_layout budget-collision): a ledge (a drop of 1.5 or less, the
+        # smallest first) gives way before the budget breaks; a wedge never does
+        base = st["raw"].get("collisionSlabs", [])
+        while True:
+            st["raw"]["collisionSlabs"] = base + out
+            cnt = VL.collision_count(layoutfmt.normalise(json.loads(json.dumps(st["raw"])), st["path"]), index=index)[0]
+            ledges = [c for c in out if c["shape"] == "box"]
+            if cnt <= VL.LIMITS["collision"] or not ledges:
+                break
+            out.remove(min(ledges, key=lambda c: c["s"][0] * c["s"][2]))
+            dropped += 1
+        n += len(out)
+    zfight.write_raws({**{st["path"]: st["raw"] for st in stages.values()}, isl_path: raw_isl})
+    log(f"seal {island}: {n} bank colliders (wedges and ledges) for {n_bank} banks on walked floors"
+        + (f" ({dropped} ledges left out for the stage collision budget)" if dropped else ""))
+    return n
+
+
+def settle(island: str, index: dict | None = None, log=print) -> int:
+    """After zfight.fix_island: a seal it could not separate from a neighbour (every offset it may take lands on
+    another face; Meadow_16, Candy_01 in pass 7) gives way: a plug steps 1 stud out along the shared plane's axis, any
+    other seal is taken out (what it sealed shows in the next holecheck). Then zfight runs again. Returns how many
+    seals moved or went."""
+    index = index or kit.all_entries(include_examples=True)
+    n = 0
+    for _ in range(3):
+        raws: dict = {}
+        sc = _scene(island, raws)
+        bad = {}
+        for c in zfight.conflicts(sc, index):
+            for x, y in ((c["a"], c["b"]), (c["b"], c["a"])):
+                if x.raw is not None and x.kid.startswith("T_Seal_") and id(x.raw) not in bad:
+                    bad[id(x.raw)] = (x, c["axis"], c["plane"] - x.p["XYZ".index(c["axis"])])
+                    break
+        if not bad:
+            break
+        gone = set()
+        for x, axis, rel in bad.values():
+            raw = x.raw
+            if raw.get("plug"):
+                i = "XYZ".index(axis)
+                nd = raw.pop("nudge", None) or [0.0, 0.0, 0.0]
+                raw["p"] = [round(float(v) - float(d), 3) for v, d in zip(raw["p"], nd)]
+                raw["p"][i] = float(raw["p"][i] - (np.sign(rel) or 1.0))
+            else:
+                gone.add(id(raw))
+            n += 1
+        for data in raws.values():
+            if isinstance(data.get("pieces"), list):
+                data["pieces"] = [q for q in data["pieces"] if id(q) not in gone]
+        zfight.write_raws(raws)
+        zfight.fix_island(island, index, log=lambda *_: None)
+    if n:
+        log(f"seal {island}: {n} seals moved or taken out where zfight could not separate them")
+    return n
 
 
 PLUG_ROUNDS = 2
@@ -623,7 +798,7 @@ def trim_over_terraces(island: str, index: dict | None = None) -> int:
     banks = [box(pc) for pc in pcs if TERRACE.match(pc.kid + "_") or pc.kid.startswith("T_Terrace")]
     n = 0
     for pc in pcs:
-        m = re.match(r"T_Seal_Ground_W(\d+)H(\d+)$", pc.kid)
+        m = re.match(r"T_Seal_Bank_W(\d+)H(\d+)$", pc.kid)
         if not m or pc.raw is None or int(m.group(2)) <= 2:
             continue
         a, top, b = box(pc)
@@ -633,8 +808,10 @@ def trim_over_terraces(island: str, index: dict | None = None) -> int:
             nd = np.asarray(pc.raw.pop("nudge", None) or [0, 0, 0], float)
             p = np.asarray(pc.raw["p"], float) - nd
             p[1] += int(m.group(2)) - 2
+            p -= (scene._rot(pc.yaw) @ np.array([0.0, 0.0, -1.0])) * (BANK_DEPTH[int(m.group(2))] - 2.0) / 2
             pc.raw["p"] = [float(v) for v in p]
-            pc.raw["kit"] = f"T_Seal_Ground_W{m.group(1)}H2"
+            pc.raw["kit"] = f"T_Seal_Bank_W{m.group(1)}H2"
+            pc.raw["solid"] = False
             n += 1
     if n:
         zfight.write_raws(raws)

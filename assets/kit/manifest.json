@@ -57338,7 +57338,7 @@
         -320.125
       ],
       "groundY": null,
-      "tris": 19718,
+      "tris": 19796,
       "parts": [
         {
           "name": "FarLod_Candy",
@@ -57405,7 +57405,7 @@
         -320.125
       ],
       "groundY": null,
-      "tris": 19742,
+      "tris": 19828,
       "parts": [
         {
           "name": "FarLod_Crystal",
@@ -57472,7 +57472,7 @@
         -320.125
       ],
       "groundY": null,
-      "tris": 19448,
+      "tris": 19460,
       "parts": [
         {
           "name": "FarLod_Meadow",
@@ -57539,7 +57539,7 @@
         -320.125
       ],
       "groundY": null,
-      "tris": 19610,
+      "tris": 19608,
       "parts": [
         {
           "name": "FarLod_Storm",
@@ -193798,13 +193798,13 @@
       "sockets": null,
       "glb": "assets/kit/meshes/T_Rock_UnderRim_64_H96_U6.glb"
     },
-    "T_Seal_Ground_W16H1": {
+    "T_Seal_Bank_W16H1": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -193872,7 +193872,7 @@
       "tris": 12,
       "parts": [
         {
-          "name": "T_Seal_Ground_W16H1",
+          "name": "T_Seal_Bank_W16H1",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -193893,15 +193893,15 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W16H1.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W16H1.glb"
     },
-    "T_Seal_Ground_W16H2": {
+    "T_Seal_Bank_W16H2": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -193916,13 +193916,11 @@
         "candy",
         "crystal",
         "storm",
-        "candy_eb",
         "crystal_ab",
         "crystal_b",
         "crystal_bb",
         "crystal_db",
         "meadow_ab",
-        "meadow_c",
         "storm_a",
         "storm_bb",
         "storm_c",
@@ -193953,10 +193951,10 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 20,
+      "tris": 28,
       "parts": [
         {
-          "name": "T_Seal_Ground_W16H2",
+          "name": "T_Seal_Bank_W16H2",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -193977,15 +193975,15 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W16H2.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W16H2.glb"
     },
-    "T_Seal_Ground_W16H5": {
+    "T_Seal_Bank_W16H5": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -194008,27 +194006,15 @@
         "candy_cb",
         "candy_db",
         "candy_e",
-        "candy_eb",
         "crystal_a",
         "crystal_ab",
-        "crystal_b",
-        "crystal_bb",
-        "crystal_c",
-        "crystal_d",
         "crystal_db",
         "crystal_e",
         "crystal_eb",
-        "meadow_a",
         "meadow_ab",
-        "meadow_b",
-        "meadow_d",
-        "meadow_db",
-        "meadow_e",
-        "storm_a",
+        "meadow_c",
         "storm_ab",
         "storm_b",
-        "storm_bb",
-        "storm_c",
         "storm_cb",
         "storm_d",
         "storm_db",
@@ -194038,17 +194024,17 @@
       "voxels": [
         16,
         5,
-        2
+        4
       ],
       "sizeStuds": [
         16.0,
         5.0,
-        2.0
+        4.0
       ],
       "footprintStuds": [
         16.0,
         5.0,
-        2.0
+        4.0
       ],
       "pivotOffset": [
         -0.0,
@@ -194056,10 +194042,10 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 20,
+      "tris": 92,
       "parts": [
         {
-          "name": "T_Seal_Ground_W16H5",
+          "name": "T_Seal_Bank_W16H5",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -194068,7 +194054,7 @@
           "size": [
             16.0,
             5.0,
-            2.0
+            4.0
           ],
           "centre": [
             0.0,
@@ -194080,15 +194066,15 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W16H5.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W16H5.glb"
     },
-    "T_Seal_Ground_W16H8": {
+    "T_Seal_Bank_W16H8": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -194117,9 +194103,9 @@
         "crystal_db",
         "crystal_e",
         "crystal_eb",
+        "meadow_ab",
         "meadow_b",
         "meadow_c",
-        "meadow_d",
         "meadow_db",
         "meadow_e",
         "meadow_eb",
@@ -194132,17 +194118,17 @@
       "voxels": [
         16,
         8,
-        2
+        6
       ],
       "sizeStuds": [
         16.0,
         8.0,
-        2.0
+        6.0
       ],
       "footprintStuds": [
         16.0,
         8.0,
-        2.0
+        6.0
       ],
       "pivotOffset": [
         -0.0,
@@ -194150,10 +194136,10 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 20,
+      "tris": 134,
       "parts": [
         {
-          "name": "T_Seal_Ground_W16H8",
+          "name": "T_Seal_Bank_W16H8",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -194162,7 +194148,7 @@
           "size": [
             16.0,
             8.0,
-            2.0
+            6.0
           ],
           "centre": [
             0.0,
@@ -194174,15 +194160,15 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W16H8.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W16H8.glb"
     },
-    "T_Seal_Ground_W32H1": {
+    "T_Seal_Bank_W32H1": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -194249,7 +194235,7 @@
       "tris": 20,
       "parts": [
         {
-          "name": "T_Seal_Ground_W32H1",
+          "name": "T_Seal_Bank_W32H1",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -194270,15 +194256,15 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W32H1.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W32H1.glb"
     },
-    "T_Seal_Ground_W32H2": {
+    "T_Seal_Bank_W32H2": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -194294,7 +194280,6 @@
         "crystal",
         "storm",
         "candy_bb",
-        "crystal_e",
         "meadow_eb",
         "storm_a",
         "storm_ab",
@@ -194325,10 +194310,10 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 32,
+      "tris": 44,
       "parts": [
         {
-          "name": "T_Seal_Ground_W32H2",
+          "name": "T_Seal_Bank_W32H2",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -194349,15 +194334,15 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W32H2.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W32H2.glb"
     },
-    "T_Seal_Ground_W32H5": {
+    "T_Seal_Bank_W32H5": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -194373,35 +194358,19 @@
         "crystal",
         "storm",
         "candy_a",
-        "candy_ab",
-        "candy_b",
         "candy_bb",
         "candy_c",
         "candy_cb",
         "candy_db",
         "candy_e",
-        "candy_eb",
         "crystal_a",
         "crystal_ab",
         "crystal_b",
-        "crystal_bb",
-        "crystal_c",
-        "crystal_cb",
-        "crystal_d",
         "crystal_db",
         "crystal_e",
-        "meadow_ab",
-        "meadow_b",
-        "meadow_c",
-        "meadow_d",
-        "meadow_db",
-        "meadow_e",
         "storm_ab",
         "storm_b",
-        "storm_bb",
-        "storm_c",
         "storm_cb",
-        "storm_d",
         "storm_db",
         "storm_e"
       ],
@@ -194409,17 +194378,17 @@
       "voxels": [
         32,
         5,
-        2
+        4
       ],
       "sizeStuds": [
         32.0,
         5.0,
-        2.0
+        4.0
       ],
       "footprintStuds": [
         32.0,
         5.0,
-        2.0
+        4.0
       ],
       "pivotOffset": [
         -0.0,
@@ -194427,10 +194396,10 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 32,
+      "tris": 158,
       "parts": [
         {
-          "name": "T_Seal_Ground_W32H5",
+          "name": "T_Seal_Bank_W32H5",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -194439,7 +194408,7 @@
           "size": [
             32.0,
             5.0,
-            2.0
+            4.0
           ],
           "centre": [
             0.0,
@@ -194451,15 +194420,15 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W32H5.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W32H5.glb"
     },
-    "T_Seal_Ground_W32H8": {
+    "T_Seal_Bank_W32H8": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -194475,42 +194444,31 @@
         "crystal",
         "storm",
         "candy_c",
-        "candy_db",
         "candy_e",
         "candy_eb",
         "crystal_a",
-        "crystal_b",
-        "crystal_bb",
-        "crystal_c",
-        "crystal_cb",
-        "crystal_d",
-        "crystal_db",
         "crystal_e",
         "crystal_eb",
-        "meadow_b",
-        "meadow_d",
         "meadow_db",
         "storm_b",
-        "storm_c",
         "storm_cb",
-        "storm_e",
-        "storm_eb"
+        "storm_e"
       ],
       "voxelSize": 1.0,
       "voxels": [
         32,
         8,
-        2
+        6
       ],
       "sizeStuds": [
         32.0,
         8.0,
-        2.0
+        6.0
       ],
       "footprintStuds": [
         32.0,
         8.0,
-        2.0
+        6.0
       ],
       "pivotOffset": [
         -0.0,
@@ -194518,10 +194476,10 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 32,
+      "tris": 222,
       "parts": [
         {
-          "name": "T_Seal_Ground_W32H8",
+          "name": "T_Seal_Bank_W32H8",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -194530,7 +194488,7 @@
           "size": [
             32.0,
             8.0,
-            2.0
+            6.0
           ],
           "centre": [
             0.0,
@@ -194542,15 +194500,15 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W32H8.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W32H8.glb"
     },
-    "T_Seal_Ground_W4H1": {
+    "T_Seal_Bank_W4H1": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -194569,7 +194527,6 @@
         "candy_b",
         "candy_c",
         "candy_cb",
-        "candy_db",
         "candy_e",
         "candy_eb",
         "crystal_a",
@@ -194582,9 +194539,7 @@
         "crystal_db",
         "crystal_e",
         "crystal_eb",
-        "meadow_a",
         "meadow_ab",
-        "meadow_b",
         "meadow_c",
         "meadow_cb",
         "meadow_d",
@@ -194626,7 +194581,7 @@
       "tris": 12,
       "parts": [
         {
-          "name": "T_Seal_Ground_W4H1",
+          "name": "T_Seal_Bank_W4H1",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -194647,15 +194602,15 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W4H1.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W4H1.glb"
     },
-    "T_Seal_Ground_W4H2": {
+    "T_Seal_Bank_W4H2": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -194670,13 +194625,12 @@
         "candy",
         "crystal",
         "storm",
-        "candy_bb",
         "candy_eb",
         "crystal_ab",
-        "crystal_b",
         "crystal_e",
         "crystal_eb",
         "meadow_eb",
+        "storm_b",
         "storm_d"
       ],
       "voxelSize": 1.0,
@@ -194701,10 +194655,10 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 20,
+      "tris": 28,
       "parts": [
         {
-          "name": "T_Seal_Ground_W4H2",
+          "name": "T_Seal_Bank_W4H2",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -194725,15 +194679,15 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W4H2.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W4H2.glb"
     },
-    "T_Seal_Ground_W4H5": {
+    "T_Seal_Bank_W4H5": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -194748,37 +194702,38 @@
         "candy",
         "crystal",
         "storm",
+        "candy_a",
+        "candy_ab",
         "candy_b",
         "candy_bb",
+        "candy_cb",
+        "candy_db",
         "candy_e",
-        "candy_eb",
-        "crystal_ab",
-        "crystal_b",
-        "crystal_db",
         "crystal_e",
-        "crystal_eb",
         "meadow_ab",
+        "meadow_b",
+        "meadow_d",
+        "meadow_db",
         "meadow_eb",
         "storm_ab",
         "storm_b",
-        "storm_d",
-        "storm_db"
+        "storm_d"
       ],
       "voxelSize": 1.0,
       "voxels": [
         4,
         5,
-        2
+        4
       ],
       "sizeStuds": [
         4.0,
         5.0,
-        2.0
+        4.0
       ],
       "footprintStuds": [
         4.0,
         5.0,
-        2.0
+        4.0
       ],
       "pivotOffset": [
         -0.0,
@@ -194786,10 +194741,10 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 20,
+      "tris": 60,
       "parts": [
         {
-          "name": "T_Seal_Ground_W4H5",
+          "name": "T_Seal_Bank_W4H5",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -194798,7 +194753,7 @@
           "size": [
             4.0,
             5.0,
-            2.0
+            4.0
           ],
           "centre": [
             0.0,
@@ -194810,15 +194765,15 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W4H5.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W4H5.glb"
     },
-    "T_Seal_Ground_W4H8": {
+    "T_Seal_Bank_W4H8": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -194835,18 +194790,18 @@
         "storm",
         "candy_bb",
         "candy_cb",
-        "candy_db",
         "candy_e",
         "candy_eb",
-        "crystal_ab",
-        "crystal_b",
+        "crystal_a",
+        "crystal_bb",
+        "crystal_c",
         "crystal_db",
         "crystal_e",
         "crystal_eb",
+        "meadow_ab",
+        "meadow_b",
         "meadow_d",
         "meadow_db",
-        "meadow_e",
-        "storm_b",
         "storm_cb",
         "storm_db",
         "storm_e"
@@ -194855,17 +194810,17 @@
       "voxels": [
         4,
         8,
-        2
+        6
       ],
       "sizeStuds": [
         4.0,
         8.0,
-        2.0
+        6.0
       ],
       "footprintStuds": [
         4.0,
         8.0,
-        2.0
+        6.0
       ],
       "pivotOffset": [
         -0.0,
@@ -194873,10 +194828,10 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 20,
+      "tris": 94,
       "parts": [
         {
-          "name": "T_Seal_Ground_W4H8",
+          "name": "T_Seal_Bank_W4H8",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -194885,7 +194840,7 @@
           "size": [
             4.0,
             8.0,
-            2.0
+            6.0
           ],
           "centre": [
             0.0,
@@ -194897,15 +194852,15 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W4H8.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W4H8.glb"
     },
-    "T_Seal_Ground_W64H1": {
+    "T_Seal_Bank_W64H1": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -194922,6 +194877,7 @@
         "storm",
         "crystal_b",
         "crystal_c",
+        "crystal_cb",
         "crystal_db",
         "crystal_eb",
         "meadow_a",
@@ -194931,7 +194887,6 @@
         "meadow_c",
         "meadow_cb",
         "meadow_d",
-        "meadow_e",
         "storm_a",
         "storm_c",
         "storm_e",
@@ -194962,7 +194917,7 @@
       "tris": 36,
       "parts": [
         {
-          "name": "T_Seal_Ground_W64H1",
+          "name": "T_Seal_Bank_W64H1",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -194983,15 +194938,15 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W64H1.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W64H1.glb"
     },
-    "T_Seal_Ground_W64H2": {
+    "T_Seal_Bank_W64H2": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -195031,10 +194986,10 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 56,
+      "tris": 76,
       "parts": [
         {
-          "name": "T_Seal_Ground_W64H2",
+          "name": "T_Seal_Bank_W64H2",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -195055,15 +195010,15 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W64H2.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W64H2.glb"
     },
-    "T_Seal_Ground_W64H5": {
+    "T_Seal_Bank_W64H5": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -195078,38 +195033,25 @@
         "candy",
         "crystal",
         "storm",
-        "candy_a",
-        "candy_b",
-        "candy_bb",
-        "candy_c",
-        "candy_db",
         "candy_e",
-        "crystal_cb",
-        "crystal_db",
         "crystal_e",
-        "crystal_eb",
-        "meadow_ab",
-        "storm_ab",
-        "storm_bb",
-        "storm_cb",
-        "storm_db",
-        "storm_eb"
+        "crystal_eb"
       ],
       "voxelSize": 1.0,
       "voxels": [
         64,
         5,
-        2
+        4
       ],
       "sizeStuds": [
         64.0,
         5.0,
-        2.0
+        4.0
       ],
       "footprintStuds": [
         64.0,
         5.0,
-        2.0
+        4.0
       ],
       "pivotOffset": [
         -0.0,
@@ -195117,10 +195059,10 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 56,
+      "tris": 290,
       "parts": [
         {
-          "name": "T_Seal_Ground_W64H5",
+          "name": "T_Seal_Bank_W64H5",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -195129,7 +195071,7 @@
           "size": [
             64.0,
             5.0,
-            2.0
+            4.0
           ],
           "centre": [
             0.0,
@@ -195141,15 +195083,15 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W64H5.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W64H5.glb"
     },
-    "T_Seal_Ground_W64H8": {
+    "T_Seal_Bank_W64H8": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -195164,24 +195106,24 @@
         "candy",
         "crystal",
         "storm",
-        "meadow_c",
+        "storm_cb",
         "storm_e"
       ],
       "voxelSize": 1.0,
       "voxels": [
         64,
         8,
-        2
+        6
       ],
       "sizeStuds": [
         64.0,
         8.0,
-        2.0
+        6.0
       ],
       "footprintStuds": [
         64.0,
         8.0,
-        2.0
+        6.0
       ],
       "pivotOffset": [
         -0.0,
@@ -195189,10 +195131,10 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 56,
+      "tris": 398,
       "parts": [
         {
-          "name": "T_Seal_Ground_W64H8",
+          "name": "T_Seal_Bank_W64H8",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -195201,7 +195143,7 @@
           "size": [
             64.0,
             8.0,
-            2.0
+            6.0
           ],
           "centre": [
             0.0,
@@ -195213,15 +195155,15 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W64H8.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W64H8.glb"
     },
-    "T_Seal_Ground_W8H1": {
+    "T_Seal_Bank_W8H1": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -195236,9 +195178,7 @@
         "candy",
         "crystal",
         "storm",
-        "candy_ab",
         "candy_b",
-        "candy_bb",
         "candy_c",
         "candy_cb",
         "candy_d",
@@ -195257,8 +195197,6 @@
         "crystal_eb",
         "meadow_a",
         "meadow_ab",
-        "meadow_b",
-        "meadow_bb",
         "meadow_c",
         "meadow_cb",
         "meadow_d",
@@ -195301,7 +195239,7 @@
       "tris": 12,
       "parts": [
         {
-          "name": "T_Seal_Ground_W8H1",
+          "name": "T_Seal_Bank_W8H1",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -195322,15 +195260,15 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W8H1.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W8H1.glb"
     },
-    "T_Seal_Ground_W8H2": {
+    "T_Seal_Bank_W8H2": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -195345,6 +195283,8 @@
         "candy",
         "crystal",
         "storm",
+        "candy_cb",
+        "candy_eb",
         "crystal_ab",
         "crystal_b",
         "crystal_bb",
@@ -195354,10 +195294,8 @@
         "crystal_db",
         "crystal_e",
         "crystal_eb",
-        "meadow_a",
         "meadow_ab",
         "storm_a",
-        "storm_b",
         "storm_bb",
         "storm_c",
         "storm_cb",
@@ -195387,10 +195325,10 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 20,
+      "tris": 28,
       "parts": [
         {
-          "name": "T_Seal_Ground_W8H2",
+          "name": "T_Seal_Bank_W8H2",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -195411,15 +195349,15 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W8H2.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W8H2.glb"
     },
-    "T_Seal_Ground_W8H5": {
+    "T_Seal_Bank_W8H5": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -195435,36 +195373,41 @@
         "crystal",
         "storm",
         "candy_a",
-        "candy_ab",
         "candy_b",
         "candy_bb",
         "candy_e",
+        "crystal_a",
         "crystal_ab",
         "crystal_b",
+        "crystal_c",
+        "crystal_cb",
+        "crystal_d",
+        "crystal_db",
         "crystal_e",
         "meadow_ab",
-        "storm_ab",
+        "meadow_b",
+        "meadow_d",
+        "meadow_db",
         "storm_b",
-        "storm_c",
         "storm_cb",
         "storm_d",
-        "storm_db"
+        "storm_e"
       ],
       "voxelSize": 1.0,
       "voxels": [
         8,
         5,
-        2
+        4
       ],
       "sizeStuds": [
         8.0,
         5.0,
-        2.0
+        4.0
       ],
       "footprintStuds": [
         8.0,
         5.0,
-        2.0
+        4.0
       ],
       "pivotOffset": [
         -0.0,
@@ -195472,10 +195415,10 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 20,
+      "tris": 72,
       "parts": [
         {
-          "name": "T_Seal_Ground_W8H5",
+          "name": "T_Seal_Bank_W8H5",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -195484,7 +195427,7 @@
           "size": [
             8.0,
             5.0,
-            2.0
+            4.0
           ],
           "centre": [
             0.0,
@@ -195496,15 +195439,15 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W8H5.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W8H5.glb"
     },
-    "T_Seal_Ground_W8H8": {
+    "T_Seal_Bank_W8H8": {
       "category": "trim",
       "group": "terrain",
       "tier": "T",
       "tags": [
         "terrain",
-        "ground",
+        "terrace",
         "seal"
       ],
       "solid": false,
@@ -195519,35 +195462,31 @@
         "candy",
         "crystal",
         "storm",
-        "candy_b",
-        "candy_eb",
-        "crystal_ab",
-        "crystal_b",
-        "crystal_cb",
+        "crystal_a",
         "crystal_db",
         "crystal_e",
         "crystal_eb",
-        "meadow_c",
         "meadow_d",
-        "meadow_e",
+        "meadow_db",
         "storm_cb",
-        "storm_db"
+        "storm_db",
+        "storm_e"
       ],
       "voxelSize": 1.0,
       "voxels": [
         8,
         8,
-        2
+        6
       ],
       "sizeStuds": [
         8.0,
         8.0,
-        2.0
+        6.0
       ],
       "footprintStuds": [
         8.0,
         8.0,
-        2.0
+        6.0
       ],
       "pivotOffset": [
         -0.0,
@@ -195555,10 +195494,10 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 20,
+      "tris": 108,
       "parts": [
         {
-          "name": "T_Seal_Ground_W8H8",
+          "name": "T_Seal_Bank_W8H8",
           "material": "SmoothPlastic",
           "textured": true,
           "role": null,
@@ -195567,7 +195506,7 @@
           "size": [
             8.0,
             8.0,
-            2.0
+            6.0
           ],
           "centre": [
             0.0,
@@ -195579,7 +195518,7 @@
       ],
       "collision": [],
       "sockets": null,
-      "glb": "assets/kit/meshes/T_Seal_Ground_W8H8.glb"
+      "glb": "assets/kit/meshes/T_Seal_Bank_W8H8.glb"
     },
     "T_Seal_Rock_W16H16L": {
       "category": "cliff",
@@ -195631,7 +195570,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 20,
+      "tris": 288,
       "parts": [
         {
           "name": "T_Seal_Rock_W16H16L",
@@ -195681,8 +195620,7 @@
         "storm",
         "candy_cb",
         "crystal_e",
-        "storm_cb",
-        "storm_eb"
+        "storm_cb"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -195706,7 +195644,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 60,
+      "tris": 298,
       "parts": [
         {
           "name": "T_Seal_Rock_W16H16T",
@@ -195777,7 +195715,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 36,
+      "tris": 560,
       "parts": [
         {
           "name": "T_Seal_Rock_W16H32L",
@@ -195829,8 +195767,7 @@
         "crystal_b",
         "meadow_a",
         "storm_a",
-        "storm_c",
-        "storm_d"
+        "storm_c"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -195854,7 +195791,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 98,
+      "tris": 576,
       "parts": [
         {
           "name": "T_Seal_Rock_W16H32T",
@@ -195929,7 +195866,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 20,
+      "tris": 144,
       "parts": [
         {
           "name": "T_Seal_Rock_W16H8L",
@@ -195977,7 +195914,6 @@
         "candy",
         "crystal",
         "storm",
-        "crystal_c",
         "crystal_e",
         "crystal_eb",
         "storm_cb",
@@ -196005,7 +195941,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 30,
+      "tris": 160,
       "parts": [
         {
           "name": "T_Seal_Rock_W16H8T",
@@ -196054,7 +195990,7 @@
         "crystal",
         "storm",
         "candy_a",
-        "meadow_a",
+        "crystal_b",
         "storm_c"
       ],
       "voxelSize": 1.0,
@@ -196079,7 +196015,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 56,
+      "tris": 1152,
       "parts": [
         {
           "name": "T_Seal_Rock_W64H16L",
@@ -196150,7 +196086,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 218,
+      "tris": 1232,
       "parts": [
         {
           "name": "T_Seal_Rock_W64H16T",
@@ -196221,7 +196157,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 96,
+      "tris": 2240,
       "parts": [
         {
           "name": "T_Seal_Rock_W64H32L",
@@ -196296,7 +196232,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 272,
+      "tris": 2340,
       "parts": [
         {
           "name": "T_Seal_Rock_W64H32T",
@@ -196371,7 +196307,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 56,
+      "tris": 576,
       "parts": [
         {
           "name": "T_Seal_Rock_W64H8L",
@@ -196418,9 +196354,7 @@
         "meadow",
         "candy",
         "crystal",
-        "storm",
-        "crystal_e",
-        "crystal_eb"
+        "storm"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -196444,7 +196378,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 170,
+      "tris": 634,
       "parts": [
         {
           "name": "T_Seal_Rock_W64H8T",
@@ -196492,7 +196426,6 @@
         "candy",
         "crystal",
         "storm",
-        "meadow_a",
         "storm_c"
       ],
       "voxelSize": 1.0,
@@ -196517,7 +196450,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 20,
+      "tris": 144,
       "parts": [
         {
           "name": "T_Seal_Rock_W8H16L",
@@ -196590,7 +196523,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 60,
+      "tris": 154,
       "parts": [
         {
           "name": "T_Seal_Rock_W8H16T",
@@ -196661,7 +196594,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 36,
+      "tris": 280,
       "parts": [
         {
           "name": "T_Seal_Rock_W8H32L",
@@ -196732,7 +196665,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 78,
+      "tris": 298,
       "parts": [
         {
           "name": "T_Seal_Rock_W8H32T",
@@ -196808,7 +196741,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 20,
+      "tris": 72,
       "parts": [
         {
           "name": "T_Seal_Rock_W8H8L",
@@ -196855,7 +196788,8 @@
         "meadow",
         "candy",
         "crystal",
-        "storm"
+        "storm",
+        "crystal_b"
       ],
       "voxelSize": 1.0,
       "voxels": [
@@ -196879,7 +196813,7 @@
         -0.0
       ],
       "groundY": null,
-      "tris": 52,
+      "tris": 82,
       "parts": [
         {
           "name": "T_Seal_Rock_W8H8T",

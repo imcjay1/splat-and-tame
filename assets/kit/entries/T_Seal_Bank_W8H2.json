@@ -1,18 +1,18 @@
 {
-  "name": "T_Seal_Ground_W16H2",
-  "kitId": "T_Seal_Ground_W16H2",
-  "def": "tools/voxel/defs/terrain/T_Seal_Ground.py",
-  "variant": "W16H2",
+  "name": "T_Seal_Bank_W8H2",
+  "kitId": "T_Seal_Bank_W8H2",
+  "def": "tools/voxel/defs/terrain/T_Seal_Bank.py",
+  "variant": "W8H2",
   "group": "terrain",
   "category": "trim",
   "example": false,
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 20,
+  "sharedTris": 28,
   "tags": [
     "terrain",
-    "ground",
+    "terrace",
     "seal"
   ],
   "solid": false,
@@ -22,13 +22,18 @@
     "candy",
     "crystal",
     "storm",
+    "candy_cb",
     "candy_eb",
     "crystal_ab",
     "crystal_b",
     "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_d",
     "crystal_db",
+    "crystal_e",
+    "crystal_eb",
     "meadow_ab",
-    "meadow_c",
     "storm_a",
     "storm_bb",
     "storm_c",
@@ -39,18 +44,18 @@
   ],
   "voxelSize": 1.0,
   "voxels": [
-    16,
+    8,
     2,
     2
   ],
-  "span": 16,
+  "span": 8,
   "footprintStuds": [
-    16.0,
+    8.0,
     2.0,
     2.0
   ],
   "meshSizeStuds": [
-    16.0,
+    8.0,
     2.0,
     2.0
   ],
@@ -61,10 +66,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 20,
-  "budget": 160,
+  "tris": 28,
+  "budget": 400,
   "overBudget": false,
-  "voxelCount": 64,
+  "voxelCount": 24,
   "roles": [
     "grass",
     "soil"
@@ -76,14 +81,14 @@
   },
   "parts": [
     {
-      "name": "T_Seal_Ground_W16H2",
+      "name": "T_Seal_Bank_W8H2",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 20,
+      "tris": 28,
       "transparency": 0.0,
       "role": null,
       "size": [
-        16.0,
+        8.0,
         2.0,
         2.0
       ],
@@ -98,17 +103,17 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "e02a8f86b667fa21",
-  "glbHash": "9170bf17d1f7c1e7",
+  "geometryHash": "90803937f0139f53",
+  "glbHash": "c394a597d3f66ec2",
   "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/T_Seal_Ground_W16H2.glb"
+    "glb": "assets/kit/meshes/T_Seal_Bank_W8H2.glb"
   },
   "timings": {
-    "build": 0.0,
-    "mesh": 0.0,
+    "build": 0.001,
+    "mesh": 0.001,
     "bake": 0.0,
     "render": 0.0
   }

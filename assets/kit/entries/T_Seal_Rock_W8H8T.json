@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 52,
+  "sharedTris": 82,
   "tags": [
     "terrain",
     "cliff",
@@ -22,7 +22,8 @@
     "meadow",
     "candy",
     "crystal",
-    "storm"
+    "storm",
+    "crystal_b"
   ],
   "voxelSize": 1.0,
   "voxels": [
@@ -48,10 +49,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 52,
+  "tris": 82,
   "budget": 900,
   "overBudget": false,
-  "voxelCount": 84,
+  "voxelCount": 72,
   "roles": [
     "grass",
     "soil",
@@ -67,7 +68,7 @@
       "name": "T_Seal_Rock_W8H8T",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 52,
+      "tris": 82,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -86,8 +87,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "1f949253bbad5f3f",
-  "glbHash": "ec33b77f99100709",
+  "geometryHash": "c94f078c5f0f3646",
+  "glbHash": "25ca164212ac4995",
   "textureHash": {},
   "spec": {},
   "sockets": null,

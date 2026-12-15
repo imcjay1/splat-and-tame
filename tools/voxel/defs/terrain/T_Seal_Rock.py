@@ -5,8 +5,8 @@ Massif quarters (T_Rock_MassifTop_64) leave their sides to the rock walls, basal
 ground behind them, canyon walls and cave mouths leave their ends to the next piece; where none comes, the side reads
 as a hole into the piece. compose/seal.py stacks these against such sides, face out (-Z), back (+Z) on the side plane:
 a T course at the top (turf lip, soil, stone, then the light cliff band) and L courses under it (the deeper bands).
-The T course's front layer carries broken strata ledges (runs 6 to 16 voxels, 5 to 9 rows apart, one voxel proud),
-so it reads as the cliffs round it, not as a slab; L courses are flat, banded faces (few triangles). 
+Both faces are rough-cut: blocks 4 wide and 3 high in a brick bond, each in the front or the back layer by turns, so no
+plane of either face is bigger than a block and it never reads as a slab (flatwall.py).
 Variants: W8, W16, W64 by H8, H16, H32, each T or L."""
 import os, sys
 
@@ -37,22 +37,18 @@ def build(g, ctx):
     W, H, D = g.shape
     v = VARIANTS[ctx.params.get("variant", "W16H16T")]
     rng = np.random.default_rng(ctx.seed)
-    g.box(0, 0, 1, W, H, 2, "rock")
-    # broken strata ledges on the front layer of the top course only (the L courses under it are mostly buried in the
-    # ground below or seen from afar; bands alone carry them): bands 4 to 7 rows apart, runs of short ledges
-    if v["m"] == "T":
-        y = H - 2
-        while y > 1:
-            t = int(rng.integers(1, 3))
-            x = int(rng.integers(0, 4))
-            while x < W:
-                n = int(rng.integers(6, 17))
-                if rng.random() < 0.45:
-                    g.box(x, max(0, y - t), 0, min(W, x + n), y, 1, "rock")
-                x += n + int(rng.integers(3, 8))
-            y -= t + int(rng.integers(5, 9))
-    else:
-        g.box(0, 0, 0, W, H, 1, "rock")
+    # rough-cut courses, both faces: blocks 4 wide and 3 high in a brick bond, each block in the front layer (z 0) or
+    # the back layer (z 1) by turns, the next course offset by one block. Every block covers its own patch, so the piece
+    # still closes the whole side, yet no plane of either face is bigger than one block (12 studs2): flatwall.py counts
+    # any side face of one material over 24 studs2 and 3 high as a flat wall, and the back shows wherever the sealed
+    # piece is open on its far side too (a solid back read as a slab from across the island)
+    y, k = H, 0
+    while y > 0:
+        y0 = max(0, y - 3)
+        for j, x in enumerate(range(0, W, 4)):
+            z = (j + k) % 2
+            g.box(x, y0, z, min(W, x + 4), y, z + 1, "rock")
+        y, k = y0, k + 1
     top = H
     if v["m"] == "T":
         # turf lip: the top row, a ragged drip of 0 to 2 rows down the front in runs
