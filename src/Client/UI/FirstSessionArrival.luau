@@ -3,23 +3,25 @@
 -- A brand-new player (never tamed): as the join cover lifts, the camera drops from high above onto the player in
 -- `seconds` (Quad out) and a paint splash rings their feet, so the first thing they see is their island and the
 -- glowing first creature right next to them. Input is never held: the character can move during the drop, and
--- the camera hands back to Roblox's own at the end (or at once if the player turns it). reducedMotion or
--- skipCinematics: the splash only. Event-driven (tweens), no per-frame handler.
+-- the camera hands back to Roblox's own at the end. Reduced motion: the splash only. The drop is a 1.4 s transient render bind (tests/perf_budget).
 
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
 local FirstSessionArrival = {}
 
 local played = false
+local BIND = "SplatArrivalDrop"
 
 local function reduced(settings: any): boolean
 	local ok, v = pcall(function()
 		return (GuiService :: any).ReducedMotionEnabled
 	end)
-	return (ok and v == true) or (type(settings) == "table" and (settings.reducedMotion == true or settings.skipCinematics == true))
+	-- reduced motion only (QA pass 10, v155): skipping tame cinematics is not a reason to skip the arrival
+	return (ok and v == true) or (type(settings) == "table" and settings.reducedMotion == true)
 end
 
 local function splash(root: BasePart, cfg: any, colour: Color3)
@@ -47,42 +49,83 @@ local function splash(root: BasePart, cfg: any, colour: Color3)
 	end)
 end
 
--- Plays once per client session. Returns the mode it played ("Drop" | "Splash") or nil.
+-- Waits (at most `limit` s) until fn() is true, a frame at a time.
+local function waitFor(limit: number, fn: () -> boolean): boolean
+	local t0 = os.clock()
+	while not fn() do
+		if os.clock() - t0 > limit then
+			return false
+		end
+		RunService.RenderStepped:Wait()
+	end
+	return true
+end
+
+-- Plays once per client session. Returns the mode it played ("Drop" | "Splash") or nil. Yields until the character
+-- and the camera are ready (QA pass 10, v155: at join the camera was not yet Custom, or Roblox's camera reset it
+-- after CharacterAdded, so it fell back to the splash and never rose above 5.7 studs). The drop is driven by a
+-- transient render bind (tests/perf_budget) that re-asserts Scriptable every frame for its 1.4 s, so Roblox's camera
+-- cannot take it back half way; Custom returns at the end. Input stays free throughout.
 function FirstSessionArrival.play(cfg: any, settings: any, colour: Color3): string?
 	if played or type(cfg) ~= "table" or cfg.enabled ~= true then
 		return nil
 	end
+	played = true
 	local player = Players.LocalPlayer
-	local char = player.Character
-	local root = if char then char:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
+	local char: Model? = nil
+	local root: BasePart? = nil
+	local hum: Humanoid? = nil
+	waitFor(5, function(): boolean
+		char = player.Character
+		root = if char then char:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
+		hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
+		return root ~= nil and hum ~= nil
+	end)
 	local cam = Workspace.CurrentCamera
 	if not root or not cam then
 		return nil
 	end
-	played = true
-	if reduced(settings) or cam.CameraType ~= Enum.CameraType.Custom then
-		splash(root, cfg, colour)
+	local r = root :: BasePart
+	if reduced(settings) then
+		splash(r, cfg, colour)
 		return "Splash"
 	end
-	local finish = cam.CFrame
-	local above = root.Position + Vector3.new(0, cfg.dropStuds, cfg.dropStuds * 0.3)
-	cam.CameraType = Enum.CameraType.Scriptable
-	cam.CFrame = CFrame.lookAt(above, root.Position)
-	local tween = TweenService:Create(cam, TweenInfo.new(cfg.seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { CFrame = finish })
+	-- the camera follows the character and has settled behind it (a couple of frames after the subject is set)
+	waitFor(3, function(): boolean
+		return cam.CameraSubject == hum and cam.CameraType == Enum.CameraType.Custom
+	end)
+	RunService.RenderStepped:Wait()
+	RunService.RenderStepped:Wait()
+	local settled = cam.CFrame
+	local offset = settled.Position - r.Position -- the follow camera's place, kept relative as the character moves
+	local look = settled.Rotation
+	local start = CFrame.lookAt(r.Position + Vector3.new(0, cfg.dropStuds, cfg.dropStuds * 0.3), r.Position)
+	local t0 = os.clock()
 	local done = false
 	local function release()
 		if done then
 			return
 		end
 		done = true
-		tween:Cancel()
+		pcall(function()
+			RunService:UnbindFromRenderStep(BIND)
+		end)
 		cam.CameraType = Enum.CameraType.Custom
 	end
-	tween.Completed:Connect(release)
-	tween:Play()
+	RunService:BindToRenderStep(BIND, Enum.RenderPriority.Camera.Value + 1, function()
+		local k = math.clamp((os.clock() - t0) / cfg.seconds, 0, 1)
+		if k >= 1 or not r.Parent then
+			release()
+			return
+		end
+		cam.CameraType = Enum.CameraType.Scriptable
+		local e = 1 - (1 - k) * (1 - k) -- Quad out
+		local finish = CFrame.new(r.Position + offset) * look
+		cam.CFrame = start:Lerp(finish, e)
+	end)
 	task.delay(cfg.seconds * 0.6, function()
-		if root.Parent then
-			splash(root, cfg, colour)
+		if r.Parent then
+			splash(r, cfg, colour)
 		end
 	end)
 	-- never trap the camera: whatever happens, Roblox's camera is back shortly after the drop

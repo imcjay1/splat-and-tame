@@ -923,12 +923,7 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 		else
 			utilI += 1
 			holder.Parent = els.utilBlock.inner
-			local step, stepV = rects.utilSize + rects.utilGap, rects.utilSize + rects.utilGapV
-			local dx, dy = if rects.utilDir == "column" then 0 else (utilI - 1) * step, if rects.utilDir == "column" then (utilI - 1) * stepV else 0
-			if rects.utilDir == "grid" then
-				local col, row = if rects.utilCount then Layout.fanCell(utilI, rects.utilCount, rects.utilCols) else Layout.gridCell(utilI, rects.utilCols)
-				dx, dy = col * step, row * stepV
-			end
+			local dx, dy = Layout.utilOffset(rects, utilI) -- tested end to end in tests/qa10b_fixes
 			centre(holder, dx, dy, rects.utilSize, rects.utilSize)
 			fitTile(sl.button, rects.utilSize, false)
 		end
