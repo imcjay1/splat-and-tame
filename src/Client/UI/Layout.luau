@@ -189,6 +189,8 @@ export type Hud = {
 	gateIcon: boolean?, -- compact: false where the gate chip is narrowed clear of the touch tiles (no icon)
 	fanOverStage: boolean?,
 	fanOverMore: boolean?, -- compact: the fan also covers the "more" button, which hides while the fan is open
+	fanCells: { { number } }?,
+	playersDropped: boolean?, -- compact: no room for the Players tile in the fan (Hud hides it) -- compact: explicit fan cells { col, row } (cells under "more" left empty)
 	utilCount: number?, -- compact: tiles in the fan (Layout.fanCell lays them out, the short last row at the right) -- compact: the fan opens over the stage pill (which hides meanwhile), see Layout.fanClear
 	fire: Rect?, -- compact: the Blaster's fire button (Layout.fireButton), a keep-out for the edge arrow and the coach
 	goalTab: Rect, -- the objective collapsed to its icon tab
@@ -483,6 +485,8 @@ function Layout.hudCompact(info: Info, buttonCount: number, opts: { quest: boole
 	-- over the stage pill instead (the pill hides while the fan is open; the "more" button moves left of the fan).
 	local fanOverStage = false
 	local fanOverMore = false
+	local fanCells: { { number } }? = nil
+	local playersDropped = false
 	local fire = Layout.fireButton(info)
 	-- QA pass 10, v150 (844x390): with more tiles in the fan its third row reached the fire button. Every tile must
 	-- clear the touch zones and the fire button (fanClear) and the centre box; the fan tries, in order: the grid under
@@ -523,12 +527,41 @@ function Layout.hudCompact(info: Info, buttonCount: number, opts: { quest: boole
 		if moreAt >= coinRight then
 			more = { x = moreAt, y = m.top, w = T, h = T }
 		else
-			fanOverMore = true -- "more" keeps its place beside the stage pill and hides while the fan is open
+			-- QA pass 10, v156 (667x375): the fan covered "more", so it could not close the fan. "more" keeps its place
+			-- and stays tappable: the fan leaves the cells under it (and any cell on fire, jump or the centre box)
+			-- empty. Where the cells left are too few, the Players tile gives way (Roblox's own menu lists players).
+			local cells: { { number } } = {}
+			for r = 0, fanRows - 1 do
+				for c = 0, fanCols - 1 do
+					local tr = { x = utility.x + c * (T + g), y = utility.y + r * (T + gv), w = T, h = T }
+					local cz = zones.centre
+					local inCentre = not (tr.x + tr.w <= cz.x or tr.x >= cz.x + cz.w or tr.y + tr.h <= cz.y or tr.y >= cz.y + cz.h)
+					local dm, dt = Layout.drawn(more), Layout.drawn(tr)
+					local onMore = not (dt.x + dt.w <= dm.x or dm.x + dm.w <= dt.x or dt.y + dt.h <= dm.y or dm.y + dm.h <= dt.y)
+					if Layout.fanClear(info, tr) and not inCentre and not onMore then
+						table.insert(cells, { c, r })
+					end
+				end
+			end
+			if #cells < utilTotal and players then
+				players = false
+				playersDropped = true
+				utilTotal -= 1
+			end
+			if #cells >= utilTotal then
+				-- the last cells, so a short fan keeps to the right
+				fanCells = table.move(cells, #cells - utilTotal + 1, #cells, 1, {})
+			else
+				fanOverMore = true -- nothing fits: "more" hides while the fan is open, as before
+			end
 		end
 	end
 	local playersTile = { x = utility.x, y = utility.y, w = 0, h = 0 }
 	if players then
 		local c, r = Layout.fanCell(utilTotal, utilTotal, fanCols)
+		if fanCells then
+			c, r = fanCells[utilTotal][1], fanCells[utilTotal][2]
+		end
 		playersTile = { x = utility.x + c * (T + g), y = utility.y + r * (T + gv), w = T, h = T }
 	end
 
@@ -566,7 +599,7 @@ function Layout.hudCompact(info: Info, buttonCount: number, opts: { quest: boole
 		coins = coins, pill = coins, income = income, goal = goal, objective = goal, quest = quest, flock = zero, pen = zero,
 		strip = stage, stage = stage, gateChip = gateChip, gateIcon = gateIcon,
 		side = side, rail = side, sideCols = railCols, sideRows = railRows, sideSize = T, sideGap = g, sideGapV = gv,
-		utility = utility, utilCols = fanCols, utilRows = fanRows, utilSize = T, utilGap = g, utilGapV = gv, utilDir = "grid", utilCount = utilTotal,
+		utility = utility, utilCols = fanCols, utilRows = fanRows, utilSize = T, utilGap = g, utilGapV = gv, utilDir = "grid", utilCount = utilTotal, fanCells = fanCells, playersDropped = playersDropped,
 		players = playersTile, xp = xp, tip = tip, board = board,
 		paint = paint, toasts = toasts, toastRows = 1, fireZone = fireZone,
 		keepOuts = { zones.stick, zones.jump }, centre = zones.centre,
@@ -811,7 +844,9 @@ function Layout.utilOffset(rects: any, i: number): (number, number)
 		return 0, (i - 1) * stepV
 	elseif rects.utilDir == "grid" then
 		local col, row
-		if rects.utilCount then
+		if rects.fanCells and rects.fanCells[i] then
+			col, row = rects.fanCells[i][1], rects.fanCells[i][2]
+		elseif rects.utilCount then
 			col, row = Layout.fanCell(i, rects.utilCount, rects.utilCols)
 		else
 			col, row = Layout.gridCell(i, rects.utilCols)
@@ -827,6 +862,9 @@ function Layout.fanTiles(hud: any): { Rect }
 	local n = hud.utilCount or 0
 	for i = 1, n do
 		local c, r = Layout.fanCell(i, n, hud.utilCols)
+		if hud.fanCells and hud.fanCells[i] then
+			c, r = hud.fanCells[i][1], hud.fanCells[i][2]
+		end
 		table.insert(out, { x = hud.utility.x + c * (hud.utilSize + hud.utilGap), y = hud.utility.y + r * (hud.utilSize + hud.utilGapV), w = hud.utilSize, h = hud.utilSize })
 	end
 	return out

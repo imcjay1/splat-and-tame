@@ -202,7 +202,7 @@ local moreUnderFan = false -- the "more" button stepped aside for a fan that gro
 local stripUnderFan = false -- the stage pill stepped aside for a fan that opens over it (QA pass 9 m11)
 local fanCloseAt = 0
 local fanToggledAt = 0
-local FAN_DEBOUNCE = 0.3 -- one tap, one toggle, whichever input path reports it first
+local FAN_DEBOUNCE = 0.3 -- one tap, one toggle, whichever input path reports it first (HudModel.FAN_GUARD)
 local moreBadgeN = 0
 local centreBusy = false -- a centre moment or a panel is up (applyCoinsOnly)
 local plateHidden = false
@@ -710,7 +710,26 @@ local function buildSide(root: Instance)
 	-- down, so the tap never reopens it.
 	UserInputService.InputEnded:Connect(function(input: InputObject)
 		local t = input.UserInputType
-		if fanOpen and (t == Enum.UserInputType.Touch or t == Enum.UserInputType.MouseButton1) and os.clock() - fanToggledAt >= FAN_DEBOUNCE then
+		if not fanOpen or not (t == Enum.UserInputType.Touch or t == Enum.UserInputType.MouseButton1) then
+			return
+		end
+		-- a release over one of the fan's own tiles is that tile's: it runs and folds the fan (HudModel)
+		local overTile = false
+		local pg = Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
+		if pg and els.utilBlock then
+			local ok, hits = pcall(function()
+				return pg:GetGuiObjectsAtPosition(input.Position.X, input.Position.Y)
+			end)
+			if ok then
+				for _, g in hits do
+					if g:IsDescendantOf(els.utilBlock.group) and g:IsA("GuiButton") then
+						overTile = true
+						break
+					end
+				end
+			end
+		end
+		if HudModel.fanCloseOnRelease(fanOpen, os.clock() - fanToggledAt, overTile) then
 			setFan(false)
 		end
 	end)
@@ -925,6 +944,8 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 			holder.Parent = els.utilBlock.inner
 			local dx, dy = Layout.utilOffset(rects, utilI) -- tested end to end in tests/qa10b_fixes
 			centre(holder, dx, dy, rects.utilSize, rects.utilSize)
+			-- a tile with no cell (the Players tile where the fan has no room for it, Layout playersDropped) hides
+			holder.Visible = not (rects.utilCount ~= nil and utilI > rects.utilCount)
 			fitTile(sl.button, rects.utilSize, false)
 		end
 	end

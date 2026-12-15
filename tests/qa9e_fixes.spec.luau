@@ -114,7 +114,7 @@ t.test("v150 4: the more fan, every tile clear of fire, jump, stick and the cent
 			local z = L.phoneZones(info)
 			local where = string.format("%dx%d, %d tiles", v[1], v[2], util + 1)
 			local tiles = L.fanTiles(hud)
-			t.eq(#tiles, util + 1, where)
+			t.eq(#tiles, if hud.playersDropped then util else util + 1, where)
 			for i, tr in tiles do
 				t.ok(L.fanClear(info, tr), where .. ": tile " .. i .. " reaches the fire button or the jump zone")
 				t.ok(apart(tr, z.stick), where .. ": tile " .. i .. " in the thumbstick zone")
@@ -124,10 +124,12 @@ t.test("v150 4: the more fan, every tile clear of fire, jump, stick and the cent
 				end
 				t.ok(apart(tr, hud.coins), where .. ": tile " .. i .. " over the coin plate")
 			end
-			-- the Players tile is the fan's last cell
-			local last = tiles[#tiles]
-			t.near(hud.players.x, last.x, 1e-6, where)
-			t.near(hud.players.y, last.y, 1e-6, where)
+			-- the Players tile is the fan's last cell (when the fan has room for it)
+			if not hud.playersDropped then
+				local last = tiles[#tiles]
+				t.near(hud.players.x, last.x, 1e-6, where)
+				t.near(hud.players.y, last.y, 1e-6, where)
+			end
 		end
 	end
 end)

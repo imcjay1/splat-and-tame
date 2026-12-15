@@ -24,6 +24,7 @@ local Audio = require(UI:WaitForChild("Audio"))
 local ClientState = require(UI:WaitForChild("ClientState")) :: any
 local Guide = require(UI:WaitForChild("Guide"))
 local Motion = require(UI:WaitForChild("Motion"))
+local CameraLease = require(UI:WaitForChild("CameraLease")) :: any
 local Notify = require(UI:WaitForChild("Notify"))
 local Theme = require(UI:WaitForChild("Theme"))
 
@@ -261,12 +262,13 @@ local function penGlance()
 	end
 	local start = cam.CFrame
 	local look = CFrame.lookAt(start.Position, pos)
-	cam.CameraType = Enum.CameraType.Scriptable
+	-- the camera through its lease (UI/CameraLease, QA pass 10): released at the end, or by its timeout
+	local lease = CameraLease.take("director", 2.4)
 	local restored = false
 	local function restore()
 		if not restored then
 			restored = true
-			cam.CameraType = Enum.CameraType.Custom
+			CameraLease.release("director", lease)
 		end
 	end
 	Motion.tween(cam, 0.55, "standard", { CFrame = look }):onDone(function()

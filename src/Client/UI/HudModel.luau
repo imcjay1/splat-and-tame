@@ -9,6 +9,15 @@ HudModel.sideOrder = { "index", "daily", "shop", "pets", "settings", "rebirth" }
 -- Pass 4 HUD slots (design section 10): every side button has an `order`; lower is higher up (first on a row).
 -- Feature slots (Quests 10, Pets 20, Skills 30, Index 40, Map 50) come first, then the always-open buttons, with
 -- Rebirth last so Layout.sideCell keeps it bottom-right. Third-party slots pick their own order.
+-- Does a touch or click released anywhere close the open fan? Not within GUARD s of it opening or closing (the
+-- opening tap's own release, a doubled event), and not over one of the fan's own tiles: the tile runs its action and
+-- folds the fan itself (QA pass 10, v156: a tap on a tile soon after opening only closed the fan, because the
+-- screen-wide release hid the tiles before the tile's own click arrived).
+HudModel.FAN_GUARD = 0.3
+function HudModel.fanCloseOnRelease(fanOpen: boolean, sinceToggle: number, overTile: boolean): boolean
+	return fanOpen and sinceToggle >= HudModel.FAN_GUARD and not overTile
+end
+
 HudModel.slotOrder = {
 	quests = 10, pets = 20, skills = 30, index = 40, shop = 60, map = 65,
 	daily = 70, goals = 75, rebirth = 80, settings = 90, players = 95,

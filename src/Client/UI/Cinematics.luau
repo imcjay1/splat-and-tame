@@ -44,6 +44,7 @@ local Theme = require(script.Parent.Theme)
 local TierWord = require(script.Parent.TierWord)
 local Theme7 = require(script.Parent.Theme7)
 local CardLayout = require(script.Parent.CardLayout)
+local CameraLease = require(script.Parent.CameraLease)
 local Toasts = require(script.Parent.Toasts)
 local Ui = require(script.Parent.UiKit)
 
@@ -567,8 +568,15 @@ local function runOne(item: CinematicQueue.Item)
 	local camera = Workspace.CurrentCamera
 	local prevType, prevFov, prevCf = camera.CameraType, camera.FieldOfView, camera.CFrame
 	local takeCamera = plan.camera ~= "None" and camera ~= nil
+	local _ = prevType
+	-- an orbit scripts the camera: through its lease (UI/CameraLease, QA pass 10, v156). The old cleanup restored the
+	-- camera type found at the start, which could be another moment's Scriptable, and left the camera stuck
+	local lease: number? = nil
 	if plan.camera == "Orbit" then
 		BlasterLink.lock(LOCK)
+		if takeCamera then
+			lease = CameraLease.take("cinematic", plan.total + 6)
+		end
 	end
 
 	-- big reveals clear the stage: panels closed, toasts held back, HUD faded out (events), grade effect for the freeze
@@ -681,7 +689,9 @@ local function runOne(item: CinematicQueue.Item)
 			RunService:UnbindFromRenderStep(RENDER_NAME)
 		end)
 		if takeCamera then
-			camera.CameraType = prevType
+			if lease then
+				CameraLease.release("cinematic", lease)
+			end
 			camera.FieldOfView = prevFov
 		end
 		BlasterLink.unlock(LOCK)
@@ -1216,10 +1226,7 @@ local function loop()
 			if gui then
 				gui.Enabled = false
 			end
-			local cam = Workspace.CurrentCamera
-			if cam and cam.CameraType == Enum.CameraType.Scriptable then
-				cam.CameraType = Enum.CameraType.Custom
-			end
+			CameraLease.release("cinematic") -- a failed run never keeps the camera
 		end
 		task.wait(CinematicStyle.gap)
 	end
