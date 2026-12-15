@@ -21,8 +21,10 @@ local function placeLikeHud(rects: any, ids: { string }): { [string]: any }
 			out[id] = { x = p.x, y = p.y, w = p.w, h = p.h }
 		else
 			utilI += 1
-			local dx, dy = L.utilOffset(rects, utilI)
-			out[id] = { x = ux + dx, y = uy + dy, w = rects.utilSize, h = rects.utilSize }
+			if not (rects.utilCount and utilI > rects.utilCount) then -- Hud hides a tile with no cell
+				local dx, dy = L.utilOffset(rects, utilI)
+				out[id] = { x = ux + dx, y = uy + dy, w = rects.utilSize, h = rects.utilSize }
+			end
 		end
 	end
 	return out
@@ -42,7 +44,9 @@ t.test("the More fan, through Hud's own placement path: no error, on screen, cle
 			t.ok(ok, where .. ": " .. tostring(placed))
 			if ok then
 				local z = L.phoneZones(info)
+				-- QA pass 10, v156: "more" stays tappable, never under a fan tile
 				for id, r in placed :: any do
+					t.ok(apart(r, rects.more) and not rects.fanOverMore, where .. ": " .. id .. " covers the More button")
 					t.ok(r.x >= 0 and r.y >= 0 and r.x + r.w <= info.viewW + 1e-6 and r.y + r.h <= info.viewH + 1e-6,
 						string.format("%s: %s at x %.0f..%.0f is off a %.0f wide frame", where, id, r.x, r.x + r.w, info.viewW))
 					t.ok(L.fanClear(info, r), where .. ": " .. id .. " on the fire button or in the jump zone")
@@ -71,7 +75,7 @@ t.test("no two-value call hides in an if-expression (it keeps only the first val
 	walk("src", files)
 	for _, path in files do
 		local n = 0
-		for line in string.gmatch(fs.readFile(path), "[^\\n]+") do
+		for line in string.gmatch(fs.readFile(path), "[^\n]+") do
 			n += 1
 			-- local a, b = if ... then f(...) ...
 			if string.match(line, "^%s*local [%w_]+%s*,%s*[%w_]+[^=]*=%s*if .- then [%w_%.:]+%(") then
@@ -86,7 +90,7 @@ t.test("the arrival drop waits for the character and camera, holds Scriptable fo
 	t.ok(string.find(src, "cam.CameraSubject == hum", 1, true) ~= nil, "waits for the camera subject")
 	t.ok(string.find(src, "cam.CameraType = Enum.CameraType.Scriptable", 1, true) ~= nil and string.find(src, "BindToRenderStep", 1, true) ~= nil,
 		"re-asserts Scriptable every frame of the drop")
-	t.ok(string.find(src, "cam.CameraType = Enum.CameraType.Custom", 1, true) ~= nil, "hands the camera back")
+	t.ok(string.find(src, 'CameraLease.release("arrival", lease)', 1, true) ~= nil, "hands the camera back through its lease")
 	t.ok(not string.find(src, "skipCinematics", 1, true), "skip cinematics no longer turns the drop into the splash")
 	t.ok(not string.find(src, "cam.CameraType ~= Enum.CameraType.Custom then", 1, true), "a camera not yet Custom no longer means splash")
 	t.ok(not string.find(src, "ContextActionService", 1, true) and not string.find(src, "Anchored = true\n\troot", 1, true), "input stays free")

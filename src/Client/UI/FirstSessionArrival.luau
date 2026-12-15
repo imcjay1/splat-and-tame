@@ -11,6 +11,8 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
+local CameraLease = require(script.Parent.CameraLease)
+
 local FirstSessionArrival = {}
 
 local played = false
@@ -102,6 +104,7 @@ function FirstSessionArrival.play(cfg: any, settings: any, colour: Color3): stri
 	local start = CFrame.lookAt(r.Position + Vector3.new(0, cfg.dropStuds, cfg.dropStuds * 0.3), r.Position)
 	local t0 = os.clock()
 	local done = false
+	local lease: number? = nil
 	local function release()
 		if done then
 			return
@@ -110,8 +113,9 @@ function FirstSessionArrival.play(cfg: any, settings: any, colour: Color3): stri
 		pcall(function()
 			RunService:UnbindFromRenderStep(BIND)
 		end)
-		cam.CameraType = Enum.CameraType.Custom
+		CameraLease.release("arrival", lease) -- Custom and the Humanoid back (UI/CameraLease, QA pass 10, v156)
 	end
+	lease = CameraLease.take("arrival", cfg.seconds + 0.5)
 	RunService:BindToRenderStep(BIND, Enum.RenderPriority.Camera.Value + 1, function()
 		local k = math.clamp((os.clock() - t0) / cfg.seconds, 0, 1)
 		if k >= 1 or not r.Parent then
