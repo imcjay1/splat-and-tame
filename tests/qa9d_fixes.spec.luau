@@ -122,8 +122,13 @@ t.test("7: the edge arrow, swept round 48 angles, never sits on a control or beh
 		add("jump zone", hud.keepOuts[2])
 		add("fire button", hud.fire)
 		add("centre box", hud.centre)
+		add("GateChip", (hud :: any).gateChip)
 		local p = MoveTiles.place(info, hud)
 		add("Sprint", p.sprint)
+		add("auto-run", (p :: any).autoRun)
+		-- Roblox's top bar band (v145 sweep: nothing may sit on it)
+		table.insert(avoid, { x = 0, y = 0, w = w, h = TOP })
+		table.insert(named, { name = "top bar", r = { x = 0, y = 0, w = w, h = TOP } })
 		-- Roblox's own buttons, screen pt
 		local jump = ML.robloxJump(w, h)
 		local fire = ML.reticleFire(jump)
@@ -132,13 +137,14 @@ t.test("7: the edge arrow, swept round 48 angles, never sits on a control or beh
 		table.insert(named, { name = "fire (real)", r = fire })
 		table.insert(avoid, fire)
 		local ins = G.insetsFrom({ screenRect(hud.rail, s), screenRect(hud.coins, s), screenRect(hud.xp, s) }, w, h)
-		local size = 56
 		local shownN = 0
 		for k = 0, 47 do
 			local a = k / 48 * math.pi * 2
 			local tx, ty = w / 2 + math.sin(a) * w * 2, h / 2 - math.cos(a) * h * 2
-			local shown, x, y = G.placeEdge(tx, ty, true, w, h, { insets = ins, avoid = avoid, size = size, topBar = TOP })
+			-- v145: 56 pt, allowed to shrink to 44 (the runtime's EDGE_SIZE and EDGE_MIN)
+			local shown, x, y, _, size = G.placeEdge(tx, ty, true, w, h, { insets = ins, avoid = avoid, size = 56, minSize = 44, topBar = TOP })
 			if shown then
+				t.ok(size >= 44, "the arrow never shrinks under 44 pt")
 				shownN += 1
 				local box = { x = x - size / 2, y = y - size / 2, w = size, h = size }
 				t.ok(box.y >= TOP and box.x >= 0 and box.x + box.w <= w and box.y + box.h <= h,

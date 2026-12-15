@@ -190,6 +190,7 @@ local guiNames = {
 	pets = { "PetsButton", "Pets" },
 	fire = { "FireButton" },
 	reticle = { "Crosshair" },
+	more = { "More" }, -- the compact phone's "more" fan button (ui/nav10)
 } :: { [string]: { string } }
 
 local function shownGui(g: Instance): boolean
@@ -242,7 +243,7 @@ local function hudSlotButton(id: string): GuiObject?
 end
 
 -- A HUD target's screen rect (AbsolutePosition space, the same as a ScreenGui with IgnoreGuiInset = false), or nil.
-function Targets.hud(id: string): Rect?
+local function hudDirect(id: string): Rect?
 	local b = hudSlotButton(id)
 	if b and shownGui(b) then
 		return rectOf(b)
@@ -290,6 +291,16 @@ function Targets.hud(id: string): Rect?
 		return rectOf(best)
 	end
 	return nil
+end
+
+-- ui/nav10: on a compact phone the utility tiles (Map among them) live in the "more" fan, so a tile that is not on
+-- screen is pointed at through the More button (the player opens the fan, then the tile itself is found).
+function Targets.hud(id: string): Rect?
+	local r = hudDirect(id)
+	if r == nil and id ~= "more" and id ~= "fire" and id ~= "reticle" then
+		return hudDirect("more")
+	end
+	return r
 end
 
 -- A button inside the open panel tagged for onboarding (attribute OnboardingKey, e.g. "PetUpgrade", "EquipBest").

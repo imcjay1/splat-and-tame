@@ -1,0 +1,31 @@
+--!strict
+-- Pass 10 first session (docs/first_session10.md). Pure data, validated by Schema.validateFirstSession. The drop-off
+-- model (tests/lib/session_model.luau) reads it, so a change here shows up in tests/session_model.spec.luau.
+--
+-- arrival: a new player's first seconds. Once the join cover lifts and the player has never tamed, the camera
+--   drops from above the plot onto the player (never holding input) and a paint splash rings their feet, with the
+--   reserved first creature right there. reducedMotion or skipCinematics: the splash only.
+-- firstTameFinish: the player's very first tame lands as this variant (WetPaint is shown as Shiny), so the first
+--   reveal sparkles. One creature per account; Shiny pays x2 a tiny starter income.
+-- starterNest: once per account, at `minute` of the first session, a free pod of `eggId` is nested on the `tier`
+--   timer in the first free nest slot (a timer to watch, then a hatch reveal). Once it has been collected,
+--   `thenTier` nests one more free pod (Overnight: Rare or better, ready tomorrow): the reason to come back.
+--   Two free pods per account in all (Config.EconBudget StarterNest).
+-- tomorrow: minutes of the first session at which a toast previews tomorrow (the next daily gift, the streak, the
+--   egg still warming). Toasts only, never a card.
+
+export type FirstSession = {
+	arrival: { enabled: boolean, seconds: number, dropStuds: number, splashStuds: number },
+	firstTameFinish: string?,
+	starterNest: { enabled: boolean, minute: number, tier: string, eggId: string, poolIsland: string, thenTier: string? },
+	tomorrow: { minutes: { number } },
+}
+
+local FirstSession: FirstSession = {
+	arrival = { enabled = true, seconds = 1.4, dropStuds = 46, splashStuds = 12 },
+	firstTameFinish = "WetPaint",
+	starterNest = { enabled = true, minute = 3, tier = "Quick", eggId = "MeadowPod", poolIsland = "Meadow", thenTier = "Overnight" },
+	tomorrow = { minutes = { 11.5, 21.5 } },
+}
+
+return FirstSession

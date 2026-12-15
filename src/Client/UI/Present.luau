@@ -25,6 +25,7 @@ export type Item = {
 	hide: (() -> ())?, -- leave the screen at once; `done` need not be called after it
 	onDropped: (() -> ())?,
 	maxSeconds: number?,
+	drawnProbe: (() -> boolean)?, -- v145: true once the item is on screen (default: once show() has returned)
 	downgrade: (() -> ())?, -- its toast form, for the first-session budget (FirstSession); without one it waits
 }
 
@@ -36,6 +37,12 @@ local budget: ((Item, (Item) -> ()) -> boolean)? = nil
 local listeners: { (boolean) -> () } = {}
 local wasBusy = false
 local running = false
+-- v145 (Studio): the HUD went coins-only for 9 s after the Candy_01 unlock with nothing drawn. The HUD now hides only
+-- while a centre moment is actually drawn: an item counts once its show() has returned (or its drawnProbe says so),
+-- a hold (a reveal that draws itself) at once. Busy with nothing drawn hides the HUD for at most HIDE_CAP seconds.
+local HIDE_CAP = 0.5
+local drawnId: string? = nil -- the current item whose show() has returned
+local busySince = 0
 
 local function notify()
 	-- QA ui7 B1: every centre card (gate moment, onboarding and unlock cards, level-up) left the pointer hidden and
@@ -48,12 +55,30 @@ local function notify()
 		Cursor.release("centre")
 	end
 	local busy = PresentQueue.busy(state)
-	if busy == wasBusy then
+	local now = os.clock()
+	if not busy then
+		busySince = 0
+	elseif busySince == 0 then
+		busySince = now
+	end
+	local cur = state.current
+	local drawn = next(state.holds) ~= nil
+	if cur then
+		local p: Item = cur.payload
+		if p.drawnProbe then
+			local ok, v = pcall(p.drawnProbe)
+			drawn = drawn or (ok and v == true)
+		else
+			drawn = drawn or drawnId == cur.id
+		end
+	end
+	local hide = busy and (drawn or now - busySince <= HIDE_CAP)
+	if hide == wasBusy then
 		return
 	end
-	wasBusy = busy
+	wasBusy = hide
 	for _, fn in listeners do
-		task.spawn(fn, busy)
+		task.spawn(fn, hide)
 	end
 end
 
@@ -77,6 +102,7 @@ local function step()
 			task.spawn(p.onDropped)
 		end
 	end
+	notify() -- the hide cap and the drawn state move with time, not only with queue changes
 	local cur = state.current
 	if not item and cur then
 		-- an item that never reports done must not hold the queue for ever
@@ -93,13 +119,19 @@ local function step()
 		notify()
 		local p: Item = item.payload
 		local id = item.id
-		local ok, err = pcall(p.show, function()
-			finish(id)
+		drawnId = nil
+		task.spawn(function()
+			local ok, err = pcall(p.show, function()
+				finish(id)
+			end)
+			if not ok then
+				warn("Present: '" .. id .. "' failed to show: " .. tostring(err))
+				finish(id)
+			elseif state.current and state.current.id == id then
+				drawnId = id
+				notify()
+			end
 		end)
-		if not ok then
-			warn("Present: '" .. id .. "' failed to show: " .. tostring(err))
-			finish(id)
-		end
 	end
 end
 
@@ -217,6 +249,23 @@ function Present.readSeconds(requested: number?): number
 	return PresentQueue.readSeconds(requested)
 end
 
+-- Dev read (Studio, client DevHooks "present"): what owns the centre now, and whether the HUD is hidden for it.
+function Present.devState(): { [string]: any }
+	local holds = {}
+	for name in state.holds do
+		table.insert(holds, tostring(name))
+	end
+	local queued = {}
+	for _, q in state.queue do
+		table.insert(queued, q.id)
+	end
+	return {
+		current = if state.current then state.current.id else nil, drawn = drawnId, holds = holds, queued = queued,
+		hudHidden = wasBusy, busyFor = if busySince > 0 then os.clock() - busySince else 0,
+	}
+end
+
+-- The HUD-hide signal (true only while a centre moment is drawn, or for HIDE_CAP while one is starting).
 function Present.onBusyChanged(fn: (boolean) -> ())
 	table.insert(listeners, fn)
 end

@@ -551,6 +551,49 @@ end
 
 -- Pass 9 reward budget (Config.EconBudget, Logic/EconBudget.check has the same rules for tests): every source
 -- priced in minutes of progress, a single grant at most 10 minutes, and all sources together under the caps.
+-- Pass 10 first session (Config.FirstSession): sane arrival timings, a real variant for the first tame, a starter
+-- nest on real nest tiers and a real pod, tomorrow toasts inside the first hour.
+function Schema.validateFirstSession(f: any, finishes: { any }?, nestTiers: { any }?, eggs: { any }?, err: (string, ...any) -> ())
+	local a = f.arrival
+	if type(a) ~= "table" or type(a.enabled) ~= "boolean" or type(a.seconds) ~= "number" or a.seconds <= 0 or a.seconds > 3
+		or type(a.dropStuds) ~= "number" or a.dropStuds <= 0 or type(a.splashStuds) ~= "number" or a.splashStuds <= 0 then
+		err("FirstSession.arrival: enabled, seconds 0..3 (never holds the player up), dropStuds and splashStuds > 0")
+	end
+	if f.firstTameFinish ~= nil then
+		local found = false
+		for _, fin in finishes or {} do
+			if fin.id == f.firstTameFinish then
+				found = true
+			end
+		end
+		if not found then
+			err("FirstSession.firstTameFinish: unknown finish %s", tostring(f.firstTameFinish))
+		end
+	end
+	local sn = f.starterNest
+	local tiers: { [string]: boolean } = {}
+	for _, t in nestTiers or {} do
+		tiers[t.id] = true
+	end
+	local eggOk = false
+	for _, e in eggs or {} do
+		if type(sn) == "table" and e.id == sn.eggId and e.island == sn.poolIsland then
+			eggOk = true
+		end
+	end
+	if type(sn) ~= "table" or type(sn.enabled) ~= "boolean" or type(sn.minute) ~= "number" or sn.minute < 0 or sn.minute > 10
+		or not tiers[sn.tier] or (sn.thenTier ~= nil and not tiers[sn.thenTier]) or not eggOk then
+		err("FirstSession.starterNest: minute 0..10, real nest tiers, an island pod of its poolIsland")
+	end
+	local last = 0
+	for _, m in (if type(f.tomorrow) == "table" then f.tomorrow.minutes else nil) or {} do
+		if type(m) ~= "number" or m <= last or m > 60 then
+			err("FirstSession.tomorrow.minutes: rising, inside the first hour")
+		end
+		last = if type(m) == "number" then m else last
+	end
+end
+
 function Schema.validateEconBudget(b: any, err: (string, ...any) -> ())
 	local function n(v: any): number
 		return if type(v) == "number" and v == v and v ~= math.huge then v else -1
@@ -1758,6 +1801,12 @@ function Schema.validate(c: Config): { string }
 	-- Pass 9 reward budget (absent in configs built before it)
 	if c.EconBudget ~= nil then
 		Schema.validateEconBudget(c.EconBudget, err)
+	end
+
+	-- Pass 10 first session (absent in configs built before it)
+	if (c :: any).FirstSession ~= nil then
+		local ret = (c :: any).Retention
+		Schema.validateFirstSession((c :: any).FirstSession, c.Finishes, if ret and ret.nest then ret.nest.tiers else nil, c.Eggs and (c.Eggs :: any).Eggs, err)
 	end
 
 	-- Sessions (pass 9, absent in configs built before it)
