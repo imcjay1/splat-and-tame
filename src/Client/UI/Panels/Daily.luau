@@ -109,10 +109,17 @@ local function buildTile(canvas: Instance, api: any, d: any, t: any, onTap: (() 
 	local fit = PanelModels.dailyAmountFit(amountText(d, api), boxW, Kit.type("heading"), math.max(PanelModels.DAILY_MIN_SIZE, Theme.readableFloor(Ui.scale())))
 	local lineH = fit.size + 4
 	local amountH = lineH * #fit.lines
-	local isz = math.max(20, math.min(if prize then 96 else 60, t.w - 16, t.h - labelTop - labelH - amountH - 16))
+	-- QA pass 9 phone re-test: on a short tile the label under today's ribbon left the icon no room, and the coin sat
+	-- on "Day 1". There the ribbon alone says the day (Claim reads "Claim day 1"), and the icon takes the label's room.
+	local top = labelTop + labelH
+	if today and t.h - top - amountH - 16 < PanelModels.DAILY_ICON_MIN then
+		lab.Visible = false
+		top = labelTop
+	end
+	local isz = math.max(PanelModels.DAILY_ICON_MIN, math.min(if prize then 96 else 60, t.w - 16, t.h - top - amountH - 16))
 	local icon = Ui.icon(iconKey(d), isz, nil, face)
 	icon.AnchorPoint = Vector2.new(0.5, 0.5)
-	icon.Position = UDim2.new(0.5, 0, 0, labelTop + labelH + (t.h - labelTop - labelH - amountH - 12) / 2)
+	icon.Position = UDim2.new(0.5, 0, 0, top + (t.h - top - amountH - 12) / 2)
 	icon.ZIndex = 6
 	local amt = Ui.text({
 		text = table.concat(fit.lines, "\n"), size = fit.size, colour = ink, wrapped = false, font = "display",
@@ -236,10 +243,12 @@ local function renderDaily(content: Instance, api: any, _args: any)
 	local listGap = Kit7.space("card")
 	local cardBleed, rowBleed = Kit7.bleed("card"), Kit7.bleed("row")
 	local DAYS_TOP = 8 -- room over the day tiles for their outline and the "Today" tag
-	local streakH = if hasCard then 64 + cardBleed.top + cardBleed.bottom + listGap else 0
 	local buttonRowH = btnH + T7.edge.button + rowBleed.top + rowBleed.bottom
-	-- one row of seven, sized so the row, the streak line and the button all show without scrolling
-	local roomH = api.contentH - buttonRowH - listGap - streakH - DAYS_TOP - T7.edge.button - 4 - 12
+	-- one row of seven, sized so the row, the streak line and the button all show without scrolling; on a short
+	-- phone band the streak card gives way so Claim stays on screen (PanelModels.dailyBudget)
+	local roomH
+	roomH, hasCard = PanelModels.dailyBudget(api.contentH, buttonRowH, listGap, 64 + cardBleed.top + cardBleed.bottom + listGap,
+		DAYS_TOP + T7.edge.button + 4 + 12, hasCard)
 	local tiles, rowH = Kit7.dailyPrizeRow(api.contentW - 6, roomH, PanelModels.DAILY7_GAP)
 	local canvas = Ui.make("Frame", { Name = "Days", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, DAYS_TOP + rowH + T7.edge.button + 4), LayoutOrder = 1, ClipsDescendants = false }, content)
 	Ui.make("UIPadding", { PaddingTop = UDim.new(0, DAYS_TOP), PaddingLeft = UDim.new(0, 3) }, canvas)

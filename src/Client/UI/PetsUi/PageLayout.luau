@@ -309,7 +309,8 @@ end
 -- rarity and power on the next beside it; Equip, Level up and Release in one row; the ladder strip (the three
 -- 40 pt steps, then the fuse button). That is the first screen. Below it: the chosen step's name and result line,
 -- the Substitutes switch, and the two boost rows. confirm: where the Release confirm covers the first screen.
-function PageLayout.compact(w: number, minTouch: number, edge: number, form: string?): Detail
+PageLayout.RELEASE_CLEAR = 32
+function PageLayout.compact(w: number, minTouch: number, edge: number, form: string?, colH: number?): Detail
 	local pad = 8
 	local inner = w - pad * 2
 	local art = 60
@@ -330,8 +331,8 @@ function PageLayout.compact(w: number, minTouch: number, edge: number, form: str
 	-- QA pass 9 (phone): the step's title and line sat under the fold. The first screen is now the render, one action
 	-- row (Equip, Level up, the fuse button) and the ladder strip with the step's title and line beside its steps;
 	-- Release, the rarest action, moves under the fold with the Substitutes switch.
-	local equipW = math.floor((inner - g * 2) * 0.3)
-	local fuseW = math.floor((inner - g * 2) * 0.3)
+	local equipW = math.floor((inner - g * 2) * 0.28)
+	local fuseW = math.floor((inner - g * 2) * 0.33) -- room for the padlock and "1/5" (QA pass 9 phone re-test)
 	local levelW2 = inner - equipW - fuseW - g * 2
 	local equip = r(pad, y, equipW, b)
 	local levelUp = r(pad + equipW + g, y, levelW2, b)
@@ -353,6 +354,11 @@ function PageLayout.compact(w: number, minTouch: number, edge: number, form: str
 	local first = y
 	-- below the first screen: Release, then the Substitutes switch and the two boost rows
 	y += 10
+	-- QA pass 9 phone re-test: Release started just under the fold and its top peeked out, cut by the panel edge. It
+	-- starts a clear scroll below the column's first screen instead (RELEASE_CLEAR past the column height)
+	if colH then
+		y = math.max(y, colH + PageLayout.RELEASE_CLEAR)
+	end
 	local releaseW = math.max(minTouch, math.floor(inner * 0.4))
 	local release = r(pad, y, releaseW, b)
 	y += b + edge + 12
@@ -412,7 +418,7 @@ function PageLayout.page(w: number, h: number, form: string?, minTouch: number, 
 		local gridCol = r(0, stripH + G, gw, h - stripH - G)
 		local detailCol = r(gw + G, 0, w - gw - G, h)
 		local grid = PageLayout.grid(gridCol, tiles, true, cEdge)
-		local detail = PageLayout.compact(detailCol.w - 8, minTouch, bEdge, form)
+		local detail = PageLayout.compact(detailCol.w - 8, minTouch, bEdge, form, detailCol.h)
 		return {
 			mode = mode, stacked = false, phone = true, strip = strip, chips = chips, filter = filter, gridCol = gridCol, grid = grid,
 			detailCol = detailCol, detail = detail, upgradeCol = nil, upgrade = nil, detailContentH = detail.h + cEdge,

@@ -187,6 +187,7 @@ export type Hud = {
 	compact: boolean,
 	more: Rect, -- the "more" button the utility tiles fan out of
 	fanOverStage: boolean?, -- compact: the fan opens over the stage pill (which hides meanwhile), see Layout.fanClear
+	fire: Rect?, -- compact: the Blaster's fire button (Layout.fireButton), a keep-out for the edge arrow and the coach
 	goalTab: Rect, -- the objective collapsed to its icon tab
 	xpScale: number, -- UIScale on the mounted XP widget (the compact bar is drawn at half its own size)
 }
@@ -467,6 +468,7 @@ function Layout.hudCompact(info: Info, buttonCount: number, opts: { quest: boole
 	-- QA pass 9 m11: on a short frame (iPhone 14) the grid's lower row reached the fire button. There the fan opens
 	-- over the stage pill instead (the pill hides while the fan is open; the "more" button moves left of the fan).
 	local fanOverStage = false
+	local fire = Layout.fireButton(info)
 	if utilTotal > 0 and not Layout.fanClear(info, utility) then
 		utility.y = stage.y
 		fanOverStage = true
@@ -516,7 +518,7 @@ function Layout.hudCompact(info: Info, buttonCount: number, opts: { quest: boole
 		players = playersTile, xp = xp, tip = tip, board = board,
 		paint = paint, toasts = toasts, toastRows = 1, fireZone = fireZone,
 		keepOuts = { zones.stick, zones.jump }, centre = zones.centre,
-		compact = true, more = more, goalTab = goalTab, xpScale = K.xpDrawn / s, fanOverStage = fanOverStage,
+		compact = true, more = more, goalTab = goalTab, xpScale = K.xpDrawn / s, fanOverStage = fanOverStage, fire = fire,
 	}
 end
 
