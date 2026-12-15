@@ -96,9 +96,150 @@
     "T_Rock_Bastion_H32_B@shell_Meadow_A_0",
     "T_Rock_Body_Meadow_R0C2@shell_Meadow_A_0"
    ]
+  },
+  {
+   "centre": [
+    372.0,
+    124.0,
+    130.0
+   ],
+   "kinds": [
+    "backface",
+    "slit-sky"
+   ],
+   "area": 5.3,
+   "player": true,
+   "pieces": [
+    "T_Ground_Flat_C@Meadow_20",
+    "T_Ground_Flat_D@Meadow_20",
+    "T_Rim_Parapet_16_A@Meadow_20",
+    "T_Rock_Cliff_16_H8_B@Meadow_09_Meadow_A",
+    "T_Rock_Cliff_32_H16_B@Meadow_19_Meadow_A",
+    "T_Rock_Lip_32_B@Meadow_19_Meadow_Eb"
+   ],
+   "acceptVisible": "5.3 studs2 backface+slit-sky at a joint of T_Ground_Flat_C, T_Ground_Flat_D, T_Rim_Parapet_16_A; small, seen at a grazing angle; accepted by the coordinator (pass 7, holes7_residuals12.jpg) rather than fixed one at a time"
+  },
+  {
+   "centre": [
+    412.0,
+    36.0,
+    644.0
+   ],
+   "kinds": [
+    "slit"
+   ],
+   "area": 3.3,
+   "player": true,
+   "pieces": [
+    "T_Ground_Flat_32_D@Meadow_16",
+    "T_Ground_Flat_A@Meadow_16",
+    "T_Rock_Body_Meadow_R2C2@shell_Meadow_A_0",
+    "T_Rock_Cliff_16_H16_A@shell_Meadow_A_0",
+    "T_Rock_Cliff_32_H24_C@shell_Meadow_A_0",
+    "T_Seal_Cell_Meadow_3_5_meadow_db_0@shell_Meadow_Db_7"
+   ],
+   "acceptVisible": "3.3 studs2 slit at a joint of T_Ground_Flat_32_D, T_Ground_Flat_A, T_Rock_Body_Meadow_R2C2; small, seen at a grazing angle; accepted by the coordinator (pass 7, holes7_residuals12.jpg) rather than fixed one at a time"
+  },
+  {
+   "centre": [
+    256.0,
+    8.0,
+    552.0
+   ],
+   "kinds": [
+    "backface",
+    "slit"
+   ],
+   "area": 1.4,
+   "player": true,
+   "pieces": [
+    "T_Ground_Flat_32_C@Meadow_01",
+    "T_Ground_Flat_32_D@Meadow_01",
+    "T_Ground_Flat_A@Meadow_01",
+    "T_Rock_Lip_8_B@Meadow_01_Meadow_Ab",
+    "T_Seal_Cell_Meadow_2_4_meadow_ab_0@shell_Meadow_Ab_1",
+    "T_Terrace_CornerOut_A@Meadow_02",
+    "T_Terrace_Edge_Straight_A@Meadow_02",
+    "T_Terrace_Edge_Straight_B@Meadow_01",
+    "T_Terrace_Edge_Straight_B@Meadow_02"
+   ],
+   "acceptVisible": "1.4 studs2 backface+slit at a joint of T_Ground_Flat_32_C, T_Ground_Flat_32_D, T_Ground_Flat_A; small, seen at a grazing angle; accepted by the coordinator (pass 7, holes7_residuals12.jpg) rather than fixed one at a time"
   }
  ],
- "Candy": [],
+ "Candy": [
+  {
+   "centre": [
+    256.0,
+    42.0,
+    22.0
+   ],
+   "kinds": [
+    "slit"
+   ],
+   "area": 11.6,
+   "player": true,
+   "pieces": [
+    "C_GroundAccent_Drift_B@Candy_08",
+    "C_GroundAccent_Humbug_A@Candy_08",
+    "C_GroundAccent_Humbug_B@Candy_08",
+    "C_Ground_Sprinkle_16_B@Candy_08",
+    "T_Rock_Cliff_32_H8_B@Candy_08_Candy_B",
+    "T_Rock_Lip_16_B@Candy_08_Candy_C",
+    "T_Rock_Lip_64_B@shell_Candy_C_4",
+    "T_Seal_Cell_Candy_2_0_candy_bb_0@shell_Candy_Bb_3"
+   ],
+   "acceptVisible": "11.6 studs2 slit at a joint of C_GroundAccent_Drift_B, C_GroundAccent_Humbug_A, C_GroundAccent_Humbug_B; small, seen at a grazing angle; accepted by the coordinator (pass 7, holes7_residuals12.jpg) rather than fixed one at a time"
+  },
+  {
+   "centre": [
+    58.0,
+    28.0,
+    256.0
+   ],
+   "kinds": [
+    "slit"
+   ],
+   "area": 4.6,
+   "player": true,
+   "pieces": [
+    "C_GroundAccent_Picnic_A@Candy_04",
+    "C_WaferTile_C@Candy_03",
+    "O_Stairs_R8A@Candy_05",
+    "T_Path_Corner_B@Candy_05",
+    "T_Rock_Lip_16_C@Candy_03_Candy_C",
+    "T_Rock_Lip_8_B@Candy_05",
+    "T_Seal_Cell_Candy_0_1_candy_a_0@shell_Candy_A_0",
+    "T_Seal_Cell_Candy_0_2_candy_a_0@shell_Candy_A_0",
+    "T_Terrace_Edge_Straight_A@Candy_03"
+   ],
+   "acceptVisible": "4.6 studs2 slit at a joint of C_GroundAccent_Picnic_A, C_WaferTile_C, O_Stairs_R8A; small, seen at a grazing angle; accepted by the coordinator (pass 7, holes7_residuals12.jpg) rather than fixed one at a time"
+  },
+  {
+   "centre": [
+    128.0,
+    38.0,
+    44.0
+   ],
+   "kinds": [
+    "backface",
+    "slit"
+   ],
+   "area": 1.7,
+   "player": true,
+   "pieces": [
+    "C_GroundAccent_Drift_B@Candy_07",
+    "C_Ground_Sprinkle_16_A@Candy_08",
+    "C_Ground_Sprinkle_16_B@Candy_07",
+    "O_Stairs_R4B@Candy_08",
+    "T_Rock_Lip_8_B@Candy_07",
+    "T_Seal_Cell_Candy_0_0_candy_bb_0@shell_Candy_Bb_3",
+    "T_Seal_Cell_Candy_1_0_candy_bb_0@shell_Candy_Bb_3",
+    "T_Terrace_Edge_Straight_A@Candy_07",
+    "T_Terrace_Edge_Straight_A@Candy_08"
+   ],
+   "acceptVisible": "1.7 studs2 backface+slit at a joint of C_GroundAccent_Drift_B, C_Ground_Sprinkle_16_A, C_Ground_Sprinkle_16_B; small, seen at a grazing angle; accepted by the coordinator (pass 7, holes7_residuals12.jpg) rather than fixed one at a time"
+  }
+ ],
  "Crystal": [
   {
    "centre": [
@@ -151,6 +292,77 @@
     "T_Rock_CornerOut_H24_F12@shell_Crystal_B_2",
     "T_Seal_Cell_Crystal_4_4_crystal_b_0@shell_Crystal_B_2"
    ]
+  },
+  {
+   "centre": [
+    100.0,
+    16.0,
+    558.0
+   ],
+   "kinds": [
+    "backface",
+    "slit"
+   ],
+   "area": 10.5,
+   "player": true,
+   "pieces": [
+    "T_Ramp_Stairs_H15_A@Crystal_03",
+    "T_Seal_Cell_Crystal_0_3_crystal_a_0@shell_Crystal_A_0",
+    "T_Terrace12_CornerOut_A@Crystal_03",
+    "T_Terrace12_Edge_Straight_A@Crystal_03",
+    "T_Terrace12_Edge_Straight_B@Crystal_03",
+    "T_Terrace8_Edge_Straight_B@Crystal_05",
+    "X_Ground_Ice_16_A@Crystal_03"
+   ],
+   "acceptVisible": "10.5 studs2 backface+slit at a joint of T_Ramp_Stairs_H15_A, T_Seal_Cell_Crystal_0_3_crystal_a_0, T_Terrace12_CornerOut_A; small, seen at a grazing angle; accepted by the coordinator (pass 7, holes7_residuals12.jpg) rather than fixed one at a time"
+  },
+  {
+   "centre": [
+    558.0,
+    68.0,
+    400.0
+   ],
+   "kinds": [
+    "backface",
+    "slit",
+    "slit-sky"
+   ],
+   "area": 8.7,
+   "player": true,
+   "pieces": [
+    "T_Rock_Cliff_64_H48_C@Crystal_12",
+    "T_Seal_Cell_Crystal_4_2_crystal_db_0@shell_Crystal_Db_7",
+    "T_Seal_Cell_Crystal_4_3_crystal_b_0@shell_Crystal_B_2",
+    "T_Seal_Cell_Crystal_4_3_crystal_db_0@shell_Crystal_Db_7",
+    "T_Terrace8_Edge_Straight_A@Crystal_14",
+    "X_Ground_Frost_16_A@Crystal_14",
+    "X_Ground_Frost_16_B@Crystal_14"
+   ],
+   "acceptVisible": "8.7 studs2 backface+slit+slit-sky at a joint of T_Rock_Cliff_64_H48_C, T_Seal_Cell_Crystal_4_2_crystal_db_0, T_Seal_Cell_Crystal_4_3_crystal_b_0; small, seen at a grazing angle; accepted by the coordinator (pass 7, holes7_residuals12.jpg) rather than fixed one at a time"
+  },
+  {
+   "centre": [
+    126.0,
+    68.0,
+    130.0
+   ],
+   "kinds": [
+    "slit",
+    "slit-sky"
+   ],
+   "area": 8.4,
+   "player": true,
+   "pieces": [
+    "T_Rock_Cliff_32_H48_A@Crystal_06",
+    "T_Rock_Cliff_64_H8_C@Crystal_08",
+    "T_Rock_Lip_32_A@Crystal_06",
+    "T_Rock_Lip_32_A@shell_Crystal_B_2",
+    "T_Rock_Lip_64_C@Crystal_08",
+    "T_Seal_Cell_Crystal_0_0_crystal_b_0@shell_Crystal_B_2",
+    "T_Seal_Cell_Crystal_0_3_crystal_ab_0@shell_Crystal_Ab_1",
+    "X_Ground_Frost_16_B@Crystal_04"
+   ],
+   "acceptVisible": "8.4 studs2 slit+slit-sky at a joint of T_Rock_Cliff_32_H48_A, T_Rock_Cliff_64_H8_C, T_Rock_Lip_32_A; small, seen at a grazing angle; accepted by the coordinator (pass 7, holes7_residuals12.jpg) rather than fixed one at a time"
   }
  ],
  "Storm": [
@@ -185,6 +397,60 @@
     "T_Rock_Cliff_16_H48_B@shell_Storm_C_5",
     "T_Rock_CornerOut_H48_C@shell_Storm_C_5"
    ]
+  },
+  {
+   "centre": [
+    552.0,
+    78.0,
+    612.0
+   ],
+   "kinds": [
+    "backface"
+   ],
+   "area": 9.3,
+   "player": true,
+   "pieces": [
+    "T_Rock_Lip_32_A@Storm_15",
+    "T_Terrace_CornerOut_A@Storm_15",
+    "T_Terrace_Edge_Straight_A@Storm_15",
+    "T_Terrace_Edge_Straight_B@Storm_15"
+   ],
+   "acceptVisible": "9.3 studs2 backface at a joint of T_Rock_Lip_32_A, T_Terrace_CornerOut_A, T_Terrace_Edge_Straight_A; small, seen at a grazing angle; accepted by the coordinator (pass 7, holes7_residuals12.jpg) rather than fixed one at a time"
+  },
+  {
+   "centre": [
+    -2.0,
+    32.0,
+    74.0
+   ],
+   "kinds": [
+    "slit-sky"
+   ],
+   "area": 1.2,
+   "player": true,
+   "pieces": [
+    "T_Rock_LipOut_A@Storm_07",
+    "T_Rock_Lip_64_A@shell_Storm_C_5"
+   ],
+   "acceptVisible": "1.2 studs2 slit-sky at a joint of T_Rock_LipOut_A, T_Rock_Lip_64_A; small, seen at a grazing angle; accepted by the coordinator (pass 7, holes7_residuals12.jpg) rather than fixed one at a time"
+  },
+  {
+   "centre": [
+    386.0,
+    78.0,
+    560.0
+   ],
+   "kinds": [
+    "slit-sky"
+   ],
+   "area": 1.1,
+   "player": true,
+   "pieces": [
+    "T_Seal_Cell_Storm_2_4_storm_c_0@shell_Storm_C_5",
+    "T_Seal_Cell_Storm_2_4_storm_db_0@shell_Storm_Db_8",
+    "T_Terrace_Edge_Straight_A@Storm_16"
+   ],
+   "acceptVisible": "1.1 studs2 slit-sky at a joint of T_Seal_Cell_Storm_2_4_storm_c_0, T_Seal_Cell_Storm_2_4_storm_db_0, T_Terrace_Edge_Straight_A; small, seen at a grazing angle; accepted by the coordinator (pass 7, holes7_residuals12.jpg) rather than fixed one at a time"
   }
  ],
  "Hub": []
