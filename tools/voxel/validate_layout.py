@@ -209,6 +209,23 @@ def collision_count(L: dict, budget_pcs=None, index=None) -> tuple[int, int, int
     return col + slabs, col_raw, slabs
 
 
+_manifest_cache: dict = {}
+
+
+def kit_ids_check(kids, check) -> None:
+    """kit-uploaded (pass 7, holes7b): every KitId a layout places has a current upload in assets/kit/manifest.json:
+    not stale (its built mesh still matches the recorded upload) and with a meshId. A rebuilt piece nobody uploaded
+    spawns as a grey placeholder box in Studio (172 T_Rock and St_ rim pieces on main 2116a0ff)."""
+    if "m" not in _manifest_cache:
+        mp = os.path.join(kit.REPO, "assets", "kit", "manifest.json")
+        _manifest_cache["m"] = (json.load(open(mp)).get("assets") or {}) if os.path.exists(mp) else {}
+    man = _manifest_cache["m"]
+    bad = sorted(k for k in set(kids) if k in man and (man[k].get("stale") or not man[k].get("meshId")))
+    check("kit-uploaded", not bad, (f"{len(bad)} placed pieces stale or without a meshId (upload them: tools/voxel/"
+                                    f"README Upload): " + ", ".join(bad[:6]) + (" ..." if len(bad) > 6 else ""))
+          if bad else f"{len(set(kids))} placed kits uploaded and current")
+
+
 def validate(path: str) -> list[tuple[str, bool, str]]:
     L = layoutfmt.load(path)  # slabs to top level, landmark-assembly pieces set aside (README "Layout format")
     index = kit.all_entries(include_examples=True)
@@ -379,6 +396,15 @@ def validate(path: str) -> list[tuple[str, bool, str]]:
     if L["landmarkPieces"]:
         res.append(("note", True, f"{len(L['landmarkPieces'])} landmark-assembly pieces left to the island Landmark "
                     f"(not in the stage budgets): {', '.join(sorted({p['kit'] for p in L['landmarkPieces']}))}"))
+    kids = [p.kid for p in pcs]
+    if str(L.get("stageId", "")).endswith("_01"):   # the island file's pieces (rim, underside, seals) once per island
+        try:
+            isl, _st = island_ctx(os.path.dirname(os.path.abspath(path)))
+            kids += [pc["kit"] for k in ("shell", "massif") for pc in isl.get(k) or []]
+            kids += [pc["kit"] for ch in isl.get("chunks") or [] for pc in ch.get("pieces") or []]
+        except Exception:
+            pass
+    kit_ids_check(kids, check)
     est = sorted({p.kid for p in pcs if not p.meta})
     if est:
         res.append(("note", True, f"{len(est)} kit ids not built yet, measured from est sizes: {', '.join(est[:8])}"
@@ -928,6 +954,9 @@ def validate_hub(path: str) -> list[tuple[str, bool, str]]:
     check("walk-steps", not steps, f"{len(steps)} seams with a {STUTTER[0]:g} to {STUTTER[1]:g} stud step: " + "; ".join(steps[:4])
           if steps else f"no {STUTTER[0]:g} to {STUTTER[1]:g} stud steps on {len(walked)} walked columns")
     zfight_check("Hub", None, index, check)
+    kit_ids_check([pc["kit"] for pc in H["pieces"] + (H.get("shell") or [])]
+                  + [pc["kit"] for pl in H["plots"].values() for pc in pl["pieces"]],
+                  check)
     return res
 
 
