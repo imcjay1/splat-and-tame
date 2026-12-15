@@ -491,8 +491,8 @@ end
 
 function Schema.validateSessions(s: any, products: { any }, err: (string, ...any) -> ())
 	local last, ids = 0, {}
-	if type(s.gifts) ~= "table" or #s.gifts < 6 or #s.gifts > 24 then
-		err("Sessions.gifts: 6 to 24 gifts")
+	if type(s.gifts) ~= "table" or #s.gifts < 6 or #s.gifts > 12 then
+		err("Sessions.gifts: 6 to 12 gifts")
 	end
 	for i, g in s.gifts or {} do
 		if ids[g.id] then

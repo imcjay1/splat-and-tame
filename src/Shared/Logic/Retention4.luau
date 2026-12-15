@@ -42,7 +42,8 @@ function R.parseMilestone(cfg: any, id: any): (string?, number?, any?)
 		if t.track == track then
 			for _, threshold in cfg.milestones[track] or {} do
 				if threshold == need then
-					return track, need, cfg.milestones[t.reward]
+					local at = if track == "tames" and cfg.milestones.tameRewardAt then cfg.milestones.tameRewardAt[need] else nil
+					return track, need, at or cfg.milestones[t.reward]
 				end
 			end
 		end
@@ -58,6 +59,8 @@ function R.milestones(cfg: any, counts: { [string]: number }, claimed: { [string
 		local reward = cfg.milestones[t.reward] or { gateFraction = 0, xp = 0 }
 		for _, need in cfg.milestones[t.track] or {} do
 			local id = t.track .. ":" .. tostring(need)
+			local at = if t.track == "tames" and cfg.milestones.tameRewardAt then cfg.milestones.tameRewardAt[need] else nil
+			local reward = at or reward
 			table.insert(out, {
 				id = id, track = t.track, need = need, have = have, claimed = claimed[id] == true,
 				ready = have >= need and claimed[id] ~= true, gateFraction = reward.gateFraction, xp = reward.xp,

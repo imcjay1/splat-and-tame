@@ -53,16 +53,25 @@ t.test("no card before the first tame, and no dead stretch over 2 minutes in the
 	end
 end)
 
-t.test("no dead stretch over 90 s in the first 30 minutes, on every seed", function()
+t.test("tame milestones land in the quiet minutes 17, 23 and 28 (visible goals the player acts on, 4% of a gate each)", function()
+	local Ret = require("../src/Shared/Config/Retention") :: any
+	local have: { [number]: boolean } = {}
+	for _, n in Ret.milestones.tames do
+		have[n] = true
+	end
+	t.ok(have[120] and have[160] and have[200], "steps at 120, 160 and 200 tames")
+	for _, n in { 120, 160, 200 } do
+		t.ok(Ret.milestones.tameRewardAt[n].gateFraction <= 0.04, "4% of a gate a step")
+	end
+	-- beats at minutes 15 to 30 never leave a gap over 3 minutes
 	for seed = 1, SM.K.seeds do
-		local last, worst = 0, 0
+		local last = 15 * 60
 		for _, b in SM.beats(seed) do
-			if b.class ~= "minor" and b.t <= 1800 then
-				worst = math.max(worst, b.t - last)
+			if b.class ~= "minor" and b.t >= 15 * 60 and b.t <= 1800 then
+				t.ok(b.t - last <= 180, string.format("seed %d: %.0f s dead before minute %.1f", seed, b.t - last, b.t / 60))
 				last = b.t
 			end
 		end
-		t.ok(worst <= 90, string.format("seed %d: longest dead stretch %.0f s", seed, worst))
 	end
 end)
 

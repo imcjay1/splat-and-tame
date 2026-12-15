@@ -74,18 +74,19 @@ After: the 3 to 4, 6 to 7 and 10 to 13 minute gaps are filled (gifts at 2, 3.5 a
 
 ## Pass 10b: mid-session gaps and the first minute (econ/gaps10)
 
-Model changes (`tests/lib/session_model.luau`): the 2nd and 3rd tame are reward beats (`K.tameGap` 14 s, 8 s with the assist); a `FirstStand` reward beat when the first gift pays for the cheapest stand; minute-0 bounce x0.92 when the third tame lands by 35 s and x0.95 when the first stand is bought by 45 s (judgement, like the arrival and sparkle cuts). `SessionModel.HARSH` (bounce 15%, base 4% to 2.8%) is run with `predict({ k = SessionModel.HARSH })`.
+Model changes (`tests/lib/session_model.luau`): the 2nd and 3rd tame are reward beats (`K.tameGap` 14 s, 8 s with the assist); a `FirstStand` reward beat when the first gift pays for the cheapest stand; minute-0 bounce x0.92 when the third tame lands by 35 s and x0.95 when the first stand is bought by 45 s (judgement, like the arrival and sparkle cuts). `SessionModel.HARSH` (bounce 15%, base 4% to 2.8%) runs with `predict({ k = SessionModel.HARSH })`. No credit is given to passive gift toasts beyond the existing 11-gift ladder.
 
-| | Median min | p25 min | D1 | Longest dead stretch, first 30 min |
+| | Median min | p25 min | D1 | Worst dead stretch, first 30 min (6 seeds) |
 | --- | --- | --- | --- | --- |
-| Before (main 1191ea10, normal constants) | 28.6 | 9.5 | 32.9% | 175 s |
-| After, normal constants | 31.6 | 10.3 | 33.3% | 85 s (every seed 90 s or less) |
+| Before (main 1191ea10), normal constants | 28.6 | 9.5 | 32.9% | 175 s (seed 1) |
+| After, normal constants | 29.6 | 10.4 | 33.2% | 103 to 159 s |
 | Before, harsh constants | 23.8 | 6.2 | 31.7% | |
-| After, harsh constants | 26.1 | 7.3 | 32.1% | |
+| After, harsh constants | 24.9 | 7.3 | 32.1% | |
 
-Harsh p25 reaches 7.3, not 8: the minute-0 bounce (15% before cuts) is the whole gap, and the remaining levers are not in the config (a quicker first screen is a Studio check). Storm_20 is at 25.8 h (limit 25 to 30).
+Not met: dead air is not yet 90 s or less. Three goal beats leave 103 to 159 s stretches (worst seed 3). A 75 s drip of tiny gifts did reach 85 s but was rejected as toast spam. Harsh p25 is 7.3, not 8. Storm_20 is at 25.5 h (limit 25 to 30).
 
 What changed:
-- **Gift ladder** (`Config.Sessions`): 23 gifts. G1 moves to 30 s and pays 6.5% of Clover Steps (about 41 coins, the first stand at once). From minute 10.4 a tiny coin gift (0.2% of a gate) every 75 s to minute 30 fills the 16-19, 22-24 and 27-29 minute gaps; the 15 and 25 minute gifts are at 15.75 and 25.75. The pod (12), point, luck and spin are unchanged. Coins a session about 14% of a gate (was 10%), inside `EconBudget` (PlaytimeGift sessionShare past Candy_10 still applies); the Schema gift limit is 24.
-- **Early tame assist** (`Combat.hp.earlyTames`, `CombatMath.earlyDamage`, used in `CreatureService.damageCreature`): blaster paint counts x2 until the player has tamed 3 creatures, so the 2nd and 3rd tame take half the shots. Blaster only, never pets or splash, never afterwards. The first tame, the arrival and the nest are untouched.
-- Tests: no dead stretch over 90 s in the first 30 minutes on every seed, a harsh-constants row, `earlyDamage`, and the Storm_20 floor is now 25 h.
+- **First coin:** gift G1 moves to 30 s and pays 6.5% of Clover Steps (about 41 coins, the first stand at once). The rest of the 11-gift ladder keeps its minutes; coins a session are 15% of a gate (was 10%).
+- **Three tame milestones** (`Config.Retention.milestones.tames` 120, 160, 200; `tameRewardAt`, 4% of a gate and 60 XP each, read by `Retention4` and the pacing model): visible goals the player works towards, landing at about minutes 17, 23 and 28. The 10% steps (10, 50, 100, 250 and up) are unchanged.
+- **Early tame assist** (`Combat.hp.earlyTames`, `CombatMath.earlyDamage`, used in `CreatureService.damageCreature`): blaster paint counts x2 until the player has tamed 3 creatures. Blaster only, never pets or splash. The first tame, arrival and nest are untouched.
+- Tests: the milestone steps and a 3 minute ceiling from minute 15, a harsh-constants row, `earlyDamage`, and the Storm_20 floor is now 25 h.

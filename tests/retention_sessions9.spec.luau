@@ -55,7 +55,7 @@ t.test("gifts: due when the session clock passes their minute, once each", funct
 	local ready, nextUp = S.giftSummary(Cfg, start, start + 45, claimed)
 	t.eq(ready, 0)
 	t.eq(nextUp and nextUp.id, "G2")
-	t.near(S.ringFraction(Cfg, start, start + 60, nextUp), 0.5, 1e-9) -- from minute 0.5 to minute 1.5 (pass 10b ladder)
+	t.near(S.ringFraction(Cfg, start, start + 75, nextUp), 0.5, 1e-9) -- from 30 s to minute 2 (pass 10b ladder)
 	local _, none = S.giftSummary(Cfg, start, start + 3600, {})
 	t.eq(none, nil)
 	t.eq(S.ringFraction(Cfg, start, start + 3600, none), 1)

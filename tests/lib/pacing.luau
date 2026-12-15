@@ -533,7 +533,9 @@ local function checkMilestones(state: any, stages: { any })
 		local done = state.milestoneDone[key]
 		while done < #list and count >= list[done + 1] do
 			done += 1
-			queueClaim(state, "Milestone", math.floor(r.gateFraction * nextGateCoins(state, stages)), r.xp, key)
+			local at = if key == "tames" and m.tameRewardAt then m.tameRewardAt[list[done]] else nil
+			local rr = at or r
+			queueClaim(state, "Milestone", math.floor(rr.gateFraction * nextGateCoins(state, stages)), rr.xp, key)
 		end
 		state.milestoneDone[key] = done
 	end
