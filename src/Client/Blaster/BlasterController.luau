@@ -36,6 +36,7 @@ local Combat = require(Shared:WaitForChild("Config"):WaitForChild("Combat")) :: 
 local AimAssist = require(script.Parent.AimAssist)
 local StateView = require(script.Parent.StateView)
 local HoldPose = require(script.Parent.HoldPose)
+local FirstPersonBlaster = require(script.Parent.FirstPersonBlaster)
 local BlasterTiers = require(Shared:WaitForChild("Logic"):WaitForChild("BlasterTiers")) :: any
 local Effects = require(script.Parent.Effects)
 local PoseSmoother = require(script.Parent.PoseSmoother)
@@ -852,6 +853,7 @@ function BlasterController.start()
 	Effects.setTargetResolver(aimPointOf)
 	PoseSmoother.start()
 	HoldPose.start() -- pass 9: right arm raised forward while a blaster is held (every character)
+	FirstPersonBlaster.start() -- QA pass 9: the held blaster stays visible in first person
 	RingPulse.start()
 	FlockFx.start()
 	CreatureFx.start()

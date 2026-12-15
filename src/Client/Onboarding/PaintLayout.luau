@@ -51,6 +51,15 @@ end
 
 -- The tip lane: bottom centre, its bottom edge `gap` above the XP bar. Its width is capped so it never reaches the
 -- touch zones beside it (they sit lower, but a wide bubble would still clip their corners on short phones).
+-- A rect moved (never resized past the view) so it sits inside a w x h view with `gap` to spare on every side.
+function PaintLayout.insideView(r: Rect, w: number, h: number, gap: number): Rect
+	local rw, rh = math.min(r.w, w - gap * 2), math.min(r.h, h - gap * 2)
+	return {
+		x = math.clamp(r.x, gap, math.max(gap, w - gap - rw)), y = math.clamp(r.y, gap, math.max(gap, h - gap - rh)),
+		w = rw, h = rh,
+	}
+end
+
 function PaintLayout.tip(view: View, wantW: number, h: number, keepOut: any, scale: number, avoid: { Rect }?): Rect
 	local L = PaintLayout.look
 	local maxW = L.tipMax[formIndex(view.form)]

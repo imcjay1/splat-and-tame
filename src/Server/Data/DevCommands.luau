@@ -60,6 +60,14 @@ local function run(player: Player, action: string, arg: any): { [string]: any }
 		DataService.devGrant(player, n)
 	elseif action == "reset" then
 		DataService.devReset(player)
+		-- the blaster service caches the equipped tier: send the fresh one on (QA pass 9, v144). Required lazily:
+		-- the Creatures services require DataService
+		local okB, BTS = pcall(function(): any
+			return require(script.Parent.Parent.Creatures.BlasterTierService)
+		end)
+		if okB and BTS and BTS.resync then
+			BTS.resync(player)
+		end
 	elseif action == "unlock" then
 		if type(arg) ~= "string" or not DataService.devUnlock(player, arg) then
 			return { ok = false, error = "unknown island or stage " .. tostring(arg) }

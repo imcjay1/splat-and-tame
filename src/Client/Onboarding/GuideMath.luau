@@ -179,6 +179,69 @@ function GuideMath.clearAlongEdge(x: number, y: number, size: number, avoid: { {
 	return x, y
 end
 
+-- The edge arrow's place (QA pass 9, v144 at 667x375: in 7 of 42 sweep angles it covered the fire button, it sat on
+-- Sprint, and it could land at y -55 behind Roblox's top bar). edgeArrow picks the spot on the safe box, which now
+-- starts below the top bar; clearAlongEdge slides it off the HUD; when that still leaves it on something (or
+-- outside the box), the nearest free spot on the whole box wins. avoid: HUD rects and the touch keep-outs (stick,
+-- jump and fire zones, the fire button, Sprint), all in this screen space. Returns shown, x, y, rotation.
+export type EdgeOpts = { insets: Insets?, avoid: { { x: number, y: number, w: number, h: number } }, size: number, topBar: number, margin: number?, gap: number? }
+function GuideMath.placeEdge(sx: number, sy: number, inFront: boolean, viewW: number, viewH: number, o: EdgeOpts): (boolean, number, number, number)
+	local m = o.margin or GuideMath.look.edgeMargin
+	local half = o.size / 2
+	local g = o.gap or 6
+	local ins = table.clone(o.insets or { left = 0, top = 0, right = 0, bottom = 0 })
+	-- the arrow centre stays a half size plus a gap under the top bar, whatever the HUD insets say
+	ins.top = math.max(ins.top, o.topBar + half + g - m)
+	local shown, x, y, rot = GuideMath.edgeArrow(sx, sy, inFront, viewW, viewH, m, ins)
+	if not shown then
+		return false, 0, 0, 0
+	end
+	local x0, x1 = math.min(ins.left + m, viewW / 2 - 1), math.max(viewW - ins.right - m, viewW / 2 + 1)
+	local y0, y1 = math.min(ins.top + m, viewH / 2 - 1), math.max(viewH - ins.bottom - m, viewH / 2 + 1)
+	local function free(cx: number, cy: number): boolean
+		if cx - half < 0 or cx + half > viewW or cy - half < o.topBar or cy + half > viewH then
+			return false
+		end
+		for _, r in o.avoid do
+			if cx + half + g > r.x and cx - half - g < r.x + r.w and cy + half + g > r.y and cy - half - g < r.y + r.h then
+				return false
+			end
+		end
+		return true
+	end
+	local nx, ny = GuideMath.clearAlongEdge(x, y, o.size, o.avoid, viewW, viewH, g)
+	if not free(nx, ny) then
+		-- every spot on the safe box's perimeter, 8 px apart: the free one nearest the ideal spot
+		local best, bd = nil :: { number }?, math.huge
+		local function try(px: number, py: number)
+			if free(px, py) then
+				local d = (px - x) ^ 2 + (py - y) ^ 2
+				if d < bd then
+					bd, best = d, { px, py }
+				end
+			end
+		end
+		local steps = 8
+		for px = x0, x1, steps do
+			try(px, y0)
+			try(px, y1)
+		end
+		for py = y0, y1, steps do
+			try(x0, py)
+			try(x1, py)
+		end
+		if best then
+			nx, ny = best[1], best[2]
+		else
+			return false, 0, 0, 0 -- nowhere free: no arrow rather than one on a control
+		end
+	end
+	if inFront and (nx ~= x or ny ~= y) then
+		rot = math.deg(math.atan2(sx - nx, -(sy - ny)))
+	end
+	return true, nx, ny, rot
+end
+
 -- The nearest few of a list of candidate positions (for the "Creatures" guide): indices sorted by distance.
 function GuideMath.nearest(from: V3, cands: { V3 }, max: number, radius: number): { number }
 	local list: { { i: number, d: number } } = {}

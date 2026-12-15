@@ -128,14 +128,42 @@ local function card(strip: Instance, api: any, row: BlasterShopModel.Row, rect: 
 			end })
 	else
 		local short = row.state == "short"
-		Blocks7.button(face, { variant = if short then "locked" else "coin", coin = true, text = row.buttonText, form = form,
+		local builtAt, armedUntil = os.clock(), 0
+		local buyBtn: TextButton? = nil
+		local function setLabel(text: string)
+			local l = if buyBtn then buyBtn:FindFirstChild("Label", true) else nil
+			if l and l:IsA("TextLabel") then
+				l.Text = text
+			end
+		end
+		local _, btn = Blocks7.button(face, { variant = if short then "locked" else "coin", coin = true, text = row.buttonText, form = form,
 			Size = bs, Position = bp, ZIndex = 8, audio = api.audio,
 			onClick = function()
+				-- two taps, never a stray one (BlasterShopModel.buyStep; QA pass 9, v144)
+				local now = os.clock()
+				local step = BlasterShopModel.buyStep(now, builtAt, armedUntil)
+				if step == "ignore" then
+					return
+				elseif step == "arm" then
+					armedUntil = now + BlasterShopModel.BUY_ARM
+					setLabel(fill(C.confirmBuy, { price = row.buttonText }))
+					local mine = armedUntil
+					task.delay(BlasterShopModel.BUY_ARM, function()
+						if armedUntil == mine then
+							armedUntil = 0
+							setLabel(row.buttonText)
+						end
+					end)
+					return
+				end
+				armedUntil = 0
+				setLabel(row.buttonText)
 				act(api, "buy", row)
 			end,
 			onRefused = function()
 				api.toasts.showCode("NotEnoughCoins")
 			end })
+		buyBtn = btn
 	end
 	if row.isNew then
 		local tag = Blocks7.tag(holder, C.newTag, "red", { Position = UDim2.new(1, 6, 0, 10), AnchorPoint = Vector2.new(1, 0), ZIndex = 20, form = form })
@@ -171,6 +199,11 @@ function BlasterShelf.render(content: Instance, api: any, o: { wellH: number, or
 		sf.ScrollBarImageColor3 = Blocks7.rgb(T.colours.inkSoft)
 		sf.ScrollBarImageTransparency = 0.2
 		sf.HorizontalScrollBarInset = Enum.ScrollBarInset.ScrollBar
+		if l.side then
+			-- the phone's side cards fill the band: a thin bar drawn over the well's bottom padding
+			sf.ScrollBarThickness = 6
+			sf.HorizontalScrollBarInset = Enum.ScrollBarInset.None
+		end
 		sf.ElasticBehavior = Enum.ElasticBehavior.Always
 		sf.ZIndex = 3
 		sf.Parent = well
