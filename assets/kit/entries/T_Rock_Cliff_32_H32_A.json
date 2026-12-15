@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 552,
+  "sharedTris": 560,
   "tags": [
     "terrain",
     "cliff",
@@ -52,13 +52,12 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 552,
+  "tris": 560,
   "budget": 2350,
   "overBudget": false,
   "voxelCount": 11126,
   "roles": [
     "cliff",
-    "cliff.dark",
     "cliff.light",
     "grass",
     "leaf.shade",
@@ -75,7 +74,7 @@
       "name": "T_Rock_Cliff_32_H32_A",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 552,
+      "tris": 560,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -94,8 +93,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "64a6d72ada42bc58",
-  "glbHash": "a14c4d006b9bad3f",
+  "geometryHash": "e1294e18371f52af",
+  "glbHash": "fb2870993a89bce9",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -103,9 +102,9 @@
     "glb": "assets/kit/meshes/T_Rock_Cliff_32_H32_A.glb"
   },
   "timings": {
-    "build": 0.004,
-    "mesh": 0.003,
-    "bake": 0.021,
+    "build": 0.003,
+    "mesh": 0.002,
+    "bake": 0.0,
     "render": 0.0
   }
 }

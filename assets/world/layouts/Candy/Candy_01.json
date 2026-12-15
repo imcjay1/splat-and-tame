@@ -816,7 +816,7 @@
   {
    "kit": "T_Terrace8_Edge_Straight_A",
    "p": [
-    -20.05,
+    -16.0,
     -0.1,
     -24.0
    ],
@@ -824,8 +824,9 @@
    "solid": false,
    "class": "border",
    "terrace": true,
+   "shift": 4,
    "nudge": [
-    -0.05,
+    0.0,
     -0.1,
     0.0
    ]
@@ -833,7 +834,7 @@
   {
    "kit": "T_Terrace8_Edge_Straight_A",
    "p": [
-    -24.1,
+    -24.0,
     0.05,
     -20.05
    ],
@@ -842,7 +843,7 @@
    "class": "border",
    "terrace": true,
    "nudge": [
-    -0.1,
+    0.0,
     0.05,
     -0.05
    ]
@@ -984,6 +985,32 @@
    "yaw": 180,
    "solid": false,
    "class": "border",
+   "palette": "Candy_C"
+  },
+  {
+   "kit": "T_Rock_Cliff_16_H32_C",
+   "p": [
+    24.0,
+    -1.0,
+    -74.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "note": "fall slot back (holes7)",
+   "palette": "Candy_C"
+  },
+  {
+   "kit": "T_Rock_Cliff_16_H8_C",
+   "p": [
+    24.0,
+    31.0,
+    -74.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "border",
+   "note": "fall slot back (holes7)",
    "palette": "Candy_C"
   },
   {
@@ -1992,6 +2019,20 @@
     80.0
    ],
    "note": "floor"
+  },
+  {
+   "tag": "ground",
+   "c": [
+    -16.0,
+    4.0,
+    -24.0
+   ],
+   "s": [
+    8.0,
+    8.0,
+    16.0
+   ],
+   "note": "bank"
   }
  ],
  "functional": {

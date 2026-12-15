@@ -1,0 +1,87 @@
+{
+ "name": "T_Seal_Cell_Meadow_0_3_meadow_ab_0",
+ "kitId": "T_Seal_Cell_Meadow_0_3_meadow_ab_0",
+ "def": "tools/voxel/compose/sealmerge.py",
+ "variant": null,
+ "group": "terrain",
+ "category": "trim",
+ "example": false,
+ "tier": "T",
+ "texture": "shared",
+ "textureReason": "merged seals (shared area atlas)",
+ "tags": [
+  "terrain",
+  "seal",
+  "merged"
+ ],
+ "solid": false,
+ "island": "Meadow",
+ "palettes": [
+  "meadow_ab"
+ ],
+ "voxelSize": 1.0,
+ "voxels": [
+  124,
+  33,
+  66
+ ],
+ "span": 124,
+ "footprintStuds": [
+  123.9,
+  32.5,
+  66.0
+ ],
+ "meshSizeStuds": [
+  123.9,
+  32.5,
+  66.0
+ ],
+ "pivotOffset": [
+  1.95,
+  -7.25,
+  31.0
+ ],
+ "groundY": null,
+ "closedSides": [],
+ "tris": 854,
+ "budget": 19000,
+ "overBudget": false,
+ "voxelCount": 0,
+ "roles": [],
+ "atlas": {
+  "width": 1024,
+  "height": 1024,
+  "texelsPerVoxel": 4
+ },
+ "parts": [
+  {
+   "name": "T_Seal_Cell_Meadow_0_3_meadow_ab_0",
+   "material": "SmoothPlastic",
+   "textured": true,
+   "tris": 854,
+   "transparency": 0.0,
+   "role": null,
+   "size": [
+    123.9,
+    32.5,
+    66.0
+   ],
+   "centre": [
+    -1.95,
+    7.25,
+    -31.0
+   ],
+   "colour": null
+  }
+ ],
+ "collision": [],
+ "collisionMode": "none",
+ "collisionLimit": 0,
+ "sockets": null,
+ "seals": 25,
+ "files": {
+  "glb": "assets/kit/meshes/T_Seal_Cell_Meadow_0_3_meadow_ab_0.glb"
+ },
+ "glbHash": "545a17f58afa7a15",
+ "geometryHash": "d4a2ddbb9284b7d7"
+}

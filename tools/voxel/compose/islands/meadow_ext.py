@@ -15,6 +15,8 @@ interior exactly as it is on disk and swaps only what the exterior owns:
   lips take the palette of the stage cell they belong to (the lip matches that stage's grass) while every rock piece
   (rim and wall cliffs, corners, step caps, lobes, core, extras) stays in the island palette Meadow_A, and the Puff
   Bridge gets a clear 16-stud opening in the lip;
+- terrace banks move out to meet the tile above them (compose/banks.py, pass 7), then the open piece sides a player
+  could see through get seals (compose/seal.py; they live in _island.json);
 - z-fighting is settled island-wide (zfight.fix_island), then every stage is validated.
 
 Idempotent: run it again after a kit or recipe change.
@@ -162,11 +164,14 @@ def splice_stage(mod, spec, sid: str, widths=None) -> dict:
                 p["palette"] = pal
         elif rock_pal and rock_pal != cur["palette"]:
             p["palette"] = rock_pal
+    # (pass 7) terrace banks meet the tile above them, as the composer now writes them (compose/banks.py)
+    from compose.banks import shift_terraces
+    n_shift = shift_terraces(cur["pieces"], cur.setdefault("collisionSlabs", []))
     out = cur["pieces"]
     with open(path, "w") as fh:
         json.dump(cur, fh, indent=1)
         fh.write("\n")
-    return {"rim": n_rim, "oldWall": n_wall, "parapets": n_par, "rock": len(rock), "moved": n_moved,
+    return {"rim": n_rim, "oldWall": n_wall, "parapets": n_par, "rock": len(rock), "moved": n_moved, "banks": n_shift,
             "unique": piece_stats(out)["unique"]}
 
 
@@ -1074,7 +1079,15 @@ def main():
         build_shell(mod, spec, getattr(mod, "ISLAND_EXTRA", None))
     finally:
         shell_mod.Shell.write = orig
+    # (pass 7, holes7) seals on the open piece sides, before z-fighting is settled
+    from compose import seal
+    seal.seal(spec.island, fast=True)
     zfight.fix_island(spec.island)
+    seal.settle(spec.island)   # a seal zfight could not separate gives way
+    from compose import sealmerge
+    sealmerge.merge(spec.island)   # one mesh per cell and palette (phone cost)
+    from voxkit import kit as _kit
+    _kit.manifest()
     if "--no-validate" not in sys.argv:
         validate(paths)
 

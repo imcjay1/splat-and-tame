@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 2308,
+  "sharedTris": 2016,
   "tags": [
     "terrain",
     "underside",
@@ -50,13 +50,12 @@
   "closedSides": [
     "+y"
   ],
-  "tris": 2308,
+  "tris": 2016,
   "budget": 7500,
   "overBudget": false,
   "voxelCount": 1266017,
   "roles": [
     "cliff.dark",
-    "cliff.dark.dark",
     "cliff.shade"
   ],
   "atlas": {
@@ -69,7 +68,7 @@
       "name": "T_Rock_Core_EdgeB_C",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2308,
+      "tris": 2016,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -88,8 +87,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "bbed97bf08f2b2f1",
-  "glbHash": "65e7cfaac88eacfe",
+  "geometryHash": "f7a33dcc83585c6c",
+  "glbHash": "8289bfb517c8fe16",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -97,8 +96,8 @@
     "glb": "assets/kit/meshes/T_Rock_Core_EdgeB_C.glb"
   },
   "timings": {
-    "build": 0.098,
-    "mesh": 0.275,
+    "build": 0.375,
+    "mesh": 1.042,
     "bake": 0.0,
     "render": 0.0
   }

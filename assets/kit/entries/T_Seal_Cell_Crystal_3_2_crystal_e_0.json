@@ -1,0 +1,87 @@
+{
+ "name": "T_Seal_Cell_Crystal_3_2_crystal_e_0",
+ "kitId": "T_Seal_Cell_Crystal_3_2_crystal_e_0",
+ "def": "tools/voxel/compose/sealmerge.py",
+ "variant": null,
+ "group": "terrain",
+ "category": "trim",
+ "example": false,
+ "tier": "T",
+ "texture": "shared",
+ "textureReason": "merged seals (shared area atlas)",
+ "tags": [
+  "terrain",
+  "seal",
+  "merged"
+ ],
+ "solid": false,
+ "island": "Crystal",
+ "palettes": [
+  "crystal_e"
+ ],
+ "voxelSize": 1.0,
+ "voxels": [
+  80,
+  29,
+  129
+ ],
+ "span": 129,
+ "footprintStuds": [
+  79.9,
+  28.05,
+  128.05
+ ],
+ "meshSizeStuds": [
+  79.9,
+  28.05,
+  128.05
+ ],
+ "pivotOffset": [
+  -24.05,
+  -96.525,
+  -0.025
+ ],
+ "groundY": null,
+ "closedSides": [],
+ "tris": 310,
+ "budget": 19000,
+ "overBudget": false,
+ "voxelCount": 0,
+ "roles": [],
+ "atlas": {
+  "width": 1024,
+  "height": 1024,
+  "texelsPerVoxel": 4
+ },
+ "parts": [
+  {
+   "name": "T_Seal_Cell_Crystal_3_2_crystal_e_0",
+   "material": "SmoothPlastic",
+   "textured": true,
+   "tris": 310,
+   "transparency": 0.0,
+   "role": null,
+   "size": [
+    79.9,
+    28.05,
+    128.05
+   ],
+   "centre": [
+    24.05,
+    96.525,
+    0.025
+   ],
+   "colour": null
+  }
+ ],
+ "collision": [],
+ "collisionMode": "none",
+ "collisionLimit": 0,
+ "sockets": null,
+ "seals": 6,
+ "files": {
+  "glb": "assets/kit/meshes/T_Seal_Cell_Crystal_3_2_crystal_e_0.glb"
+ },
+ "glbHash": "aa28a86ef0813df6",
+ "geometryHash": "a14533d089cd69e2"
+}

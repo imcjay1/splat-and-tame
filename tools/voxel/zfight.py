@@ -23,6 +23,7 @@ to the island's _01 stage. The hub fails on any.
 from __future__ import annotations
 
 import json
+import re
 import math
 import os
 import sys
@@ -239,8 +240,8 @@ def conflicts(scene: list[Placed], index: dict | None = None) -> list[dict]:
                 _pairs(Rs[s0:s1], Ps[s0:s1], Gs[s0:s1], a, sg, found)
     out = []
     for (i, j, a, sg, pl), (area, cu, cv, best) in found.items():
-        if area < MIN_AREA:
-            continue
+        if area <= MIN_AREA + 1e-3:   # "more than": a 0.05 overlap from a nudge, read from float32 meshes (merged
+            continue                    # seals, compose/sealmerge.py), must not flip between runs
         c = [0.0, 0.0, 0.0]
         oth = [x for x in range(3) if x != a]
         c[a], c[oth[0]], c[oth[1]] = pl, cu, cv
@@ -303,6 +304,7 @@ def _pairs(R: np.ndarray, P: np.ndarray, G: np.ndarray, a: int, sg: float, found
 #     steps back), except an overlay (path tile, decal, scatter) on a top, which rises above what it lies on.
 
 EPS = 0.05
+TERRACE_KIT = re.compile(r"T_Terrace(\d*)_(Edge|Corner)")
 LEVELS = (0.0, -0.05, 0.05, -0.1, 0.1)
 MAX_NUDGE = 0.1  # validate_layout snap: p - nudge must be on the grid, |nudge| at most this per axis
 
@@ -408,6 +410,10 @@ def plan(scene: list[Placed], found: list[dict], index: dict) -> tuple[dict, set
             # met while a raised one shows as a lip
             lean = want if want else (-1.0 if ax == 1 else 0.0)
             order = sorted(LEVELS, key=lambda v: (v != 0 if not want else 0, 0 if (lean == 0 or v * lean > 0) else 1, abs(v)))
+            if ax == 1 and TERRACE_KIT.match(n.kid):
+                # a terrace's back is a closed side: raised over the tile it runs under, it shows as a see-through
+                # line along the tile edge (the corner bank on Meadow_02 and Storm_02, pass 7); it only ever sinks
+                order = [v for v in order if v <= 0] + [v for v in order if v > 0]   # rise only if no sink is free
             pick = next((v for v in order if all(abs(v - t) > 1e-9 for t in taken)), None)
             level[id(n)] = 0.0 if pick is None else pick
         for i, v in level.items():

@@ -1,0 +1,122 @@
+{
+  "name": "T_Seal_Terrace_H8",
+  "kitId": "T_Seal_Terrace_H8",
+  "def": "tools/voxel/defs/terrain/T_Seal_Terrace.py",
+  "variant": "H8",
+  "group": "terrain",
+  "category": "trim",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 74,
+  "tags": [
+    "terrain",
+    "terrace",
+    "seal"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm",
+    "candy_a",
+    "candy_b",
+    "candy_cb",
+    "candy_db",
+    "crystal_b",
+    "crystal_bb",
+    "crystal_c",
+    "crystal_cb",
+    "crystal_db",
+    "crystal_e",
+    "crystal_eb",
+    "meadow_ab",
+    "meadow_b",
+    "meadow_d",
+    "meadow_db",
+    "meadow_e",
+    "storm_b",
+    "storm_e"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    2,
+    8,
+    8
+  ],
+  "span": 8,
+  "footprintStuds": [
+    2.0,
+    8.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    2.0,
+    8.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 74,
+  "budget": 200,
+  "overBudget": false,
+  "voxelCount": 104,
+  "roles": [
+    "grass",
+    "grass.light",
+    "rock",
+    "soil",
+    "stone"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Seal_Terrace_H8",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 74,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.0,
+        8.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "ae484544ec1e173a",
+  "glbHash": "88952432b4bb4883",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Seal_Terrace_H8.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.0,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

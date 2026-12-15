@@ -43,6 +43,10 @@ def build(g, ctx):
     cob = (r >= 0.2) & (r < 0.42)                                  # small-sett flags: 4 x 4 checker of heights
     chk = ((g.X + off) // 4 + g.Z // 4) % 2 == 0
     top = np.where(low | (cob & ~chk), 3, 4)
+    # the outer voxel ring stays at full height: a low flag on the edge left the next tile's closed side open above
+    # it, a see-through line along the plaza joints (Meadow_20, pass 7 holecheck)
+    rim = (g.X == 0) | (g.X == N - 1) | (g.Z == 0) | (g.Z == N - 1)
+    top = np.where(rim, 4, top)
     g.fill(g.Y < top, "path")
     p = g.is_("path")
     # tone per flag

@@ -202,8 +202,11 @@ UNDER_ROLES = ["soil", "rock", "stone", "rock", "rock.shade", "rock", "rock.ligh
 # below the rim (fewer, larger strata where the island tapers away).
 # Exterior rock uses its own roles (cliff.*, palettes: a copy of the rock ramp unless the area sets darker cake-rock or
 # mid-value strata), so rim colours never move the island's prop rock (paint3b).
-GRADE = [(3, "soil"), (8, "stone"), (18, "cliff.light"), (36, "cliff"), (64, "cliff.shade"), (110, "cliff.dark"),
-         (1e9, "cliff.dark.dark")]
+# Pass 7 (holes7): one grade lighter from 64 down. The cliff.dark band (64 to 110 under the rim) and the
+# cliff.dark.dark below it made the lobes under the high stages slate-dark at bridge level, and in Studio that read as
+# a navy hole under the overhang right of the Puff Bridge's Meadow landing (and as dark slots on every island). The
+# underside bodies keep their own darker ramps, so the island still darkens toward its belly.
+GRADE = [(3, "soil"), (8, "stone"), (18, "cliff.light"), (36, "cliff"), (110, "cliff.shade"), (1e9, "cliff.dark")]
 ROCK_TO_CLIFF = (("rock.dark.dark", "cliff.dark.dark"), ("rock.dark", "cliff.dark"), ("rock.shade", "cliff.shade"),
                  ("rock.light", "cliff.light"), ("rock", "cliff"))
 GRADE_ROLES = [r for _, r in GRADE]
@@ -280,8 +283,8 @@ def paint_shared(g: VoxelGrid, top: int, seed: int, ledge_cells=None, deep=None,
     """Atlas painting: GRADE bands by depth below the rim (plus `wander`[x, z] studs, see face_wander), snapped to
     `snap` rows (the piece's own strata step, so band edges sit on its ledges and add few faces); turf on ledge tops,
     spilling one row only off ledges in `ledge_wide` (4 studs or more; narrow ledges spill nothing); moss only as
-    curtains in the top `moss_top` rows under the lip, in clustered runs 8 to 12 columns wide; slots and hollows
-    rock.dark; optional vertical streaks (one grade darker) down the lobes."""
+    curtains in the top `moss_top` rows under the lip, in clustered runs 8 to 12 columns wide; recesses keep their band
+    colour (pass 7); optional vertical streaks (one grade darker) down the lobes."""
     W, H, D = g.shape
     s = g.solid
     excl = g.is_any(*GRASS)
@@ -314,8 +317,11 @@ def paint_shared(g: VoxelGrid, top: int, seed: int, ledge_cells=None, deep=None,
             if GRADE[i][1] == "soil":
                 continue
             g.fill(m & (band == i), GRADE[i + 1][1])
-    if deep is not None:
-        g.fill(s & deep, "cliff.dark")
+    # pass 7 (holes7): recesses, alcoves and hollows (`deep`) are no longer painted. They were filled cliff.dark, and
+    # in Studio those dark rectangles on the pale cliffs read exactly like holes in the map (Cameron, 14 Dec: "there
+    # are multiple holes in the map still"). A one-row crease one grade darker was tried: it cost about 3% more
+    # triangles on the atlas for a line nobody reads at play distance. The recess keeps its band colour; the course
+    # over it shades it in game. `deep` stays in the signature for callers.
     for r, c in ROCK_TO_CLIFF:  # rock left unpainted (rows above a piece's grade start, pre-paint fills) joins the ramp
         g.fill(g.is_(r), c)
     if ledge_cells is not None:

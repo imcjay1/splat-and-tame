@@ -1,0 +1,100 @@
+{
+  "name": "T_Seal_Bank_W4H1",
+  "kitId": "T_Seal_Bank_W4H1",
+  "def": "tools/voxel/defs/terrain/T_Seal_Bank.py",
+  "variant": "W4H1",
+  "group": "terrain",
+  "category": "trim",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 12,
+  "tags": [
+    "terrain",
+    "terrace",
+    "seal"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow",
+    "candy",
+    "crystal",
+    "storm"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    4,
+    1,
+    2
+  ],
+  "span": 4,
+  "footprintStuds": [
+    4.0,
+    1.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    1.0,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 12,
+  "budget": 400,
+  "overBudget": false,
+  "voxelCount": 8,
+  "roles": [
+    "grass"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "T_Seal_Bank_W4H1",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 12,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        1.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "5f49704eec6a1da5",
+  "glbHash": "e1cfc33a202b85aa",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/T_Seal_Bank_W4H1.glb"
+  },
+  "timings": {
+    "build": 0.02,
+    "mesh": 0.002,
+    "bake": 0.24,
+    "render": 0.0
+  }
+}

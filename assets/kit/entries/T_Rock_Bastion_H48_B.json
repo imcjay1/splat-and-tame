@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 1626,
+  "sharedTris": 1578,
   "tags": [
     "terrain",
     "cliff",
@@ -49,13 +49,12 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1626,
+  "tris": 1578,
   "budget": 5200,
   "overBudget": false,
   "voxelCount": 131985,
   "roles": [
     "cliff",
-    "cliff.dark",
     "cliff.light",
     "cliff.shade",
     "grass",
@@ -73,7 +72,7 @@
       "name": "T_Rock_Bastion_H48_B",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1626,
+      "tris": 1578,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -92,8 +91,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "5162c1bddd27156c",
-  "glbHash": "069681720b6b8c5b",
+  "geometryHash": "c0e6c5b0eb3e3937",
+  "glbHash": "ba6fc8496f957446",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -101,8 +100,8 @@
     "glb": "assets/kit/meshes/T_Rock_Bastion_H48_B.glb"
   },
   "timings": {
-    "build": 0.017,
-    "mesh": 0.039,
+    "build": 0.124,
+    "mesh": 0.259,
     "bake": 0.0,
     "render": 0.0
   }

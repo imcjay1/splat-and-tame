@@ -9,7 +9,7 @@
   "tier": "T",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 842,
+  "sharedTris": 858,
   "tags": [
     "terrain",
     "cliff",
@@ -48,13 +48,12 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 842,
+  "tris": 858,
   "budget": 2000,
   "overBudget": false,
   "voxelCount": 10476,
   "roles": [
     "cliff",
-    "cliff.dark",
     "cliff.light",
     "cliff.shade",
     "grass",
@@ -71,7 +70,7 @@
       "name": "T_Rock_CornerIn_H24_F12",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 842,
+      "tris": 858,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -90,8 +89,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "a0d6933f89a20a04",
-  "glbHash": "32f11238a9792cab",
+  "geometryHash": "286d14bceff9073a",
+  "glbHash": "56fbd9dc87a0b5f7",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -100,7 +99,7 @@
   },
   "timings": {
     "build": 0.003,
-    "mesh": 0.002,
+    "mesh": 0.003,
     "bake": 0.0,
     "render": 0.0
   }
