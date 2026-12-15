@@ -523,7 +523,7 @@ Copy.stage = {
 	kindName = { Egg = "Free egg", PetSlot = "Pet slot", Alpha = "An Alpha", LuckBoost = "Luck boost", Badge = "New badge", PetXp = "Pet XP" },
 	gives = "Gives: ",
 	givesTail = "Gives {what}", -- the strip chip and goal card tail: "Next gate: 250  -  Gives 106 coins"
-	slotIn = "Pet slot in {n} {n|stage|stages}", -- short: it shows on the phone gate chip (QA pass 9, v144: "Next pet slot in 7...")
+	slotIn = "Pet slot: {n} {n|stage|stages}", -- short: it fits the narrowed phone gate chip (QA pass 9, v144 and v145)
 	-- gate sign
 	signOpen = "Tap to open",
 	signReady = "Ready to open",
@@ -899,6 +899,7 @@ Copy.blasters = {
 	opensAt = "Reach {stage}",
 	equip = "Equip",
 	confirmBuy = "Buy for {price}?", -- the second tap buys (BlasterShopModel.buyStep)
+	confirmShort = "Confirm?", -- the same on a narrow button, without the coin (BlasterShopModel.confirmText)
 	equipped = "Equipped",
 	locked = "Locked",
 	newTag = "NEW",

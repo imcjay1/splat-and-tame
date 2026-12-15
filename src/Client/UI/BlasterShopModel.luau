@@ -201,18 +201,34 @@ function BlasterShopModel.layout(W: number, H: number, n: number, sz: Sizes): La
 end
 
 -- Buy is two taps (QA pass 9, v144: the Sprinkler, 13.7K, was bought by the two clicks that opened the Shop and its
--- Blasters tab, the second landing on a Buy drawn under the pointer). A tap within GUARD s of the card being drawn is
--- ignored; the first real tap arms it ("Buy for 13.7K?") for ARM s; a second tap while armed buys.
+-- Blasters tab, the second landing on a Buy drawn under the pointer). A tap within GUARD s of the shelf being shown
+-- (drawn, or moved on screen by a tab swap: v145 bought the Bubble Blaster with taps at 0.12 and 0.27 s after a tab
+-- switch) is ignored; the first real tap arms it for ARM s; a second tap while armed buys, but only GAP s or more
+-- after the first. shownAt: when the shelf last appeared or moved; armedAt: when it was armed (0 = not armed).
 BlasterShopModel.BUY_GUARD = 0.4
 BlasterShopModel.BUY_ARM = 3
-function BlasterShopModel.buyStep(now: number, builtAt: number, armedUntil: number): string
-	if now - builtAt < BlasterShopModel.BUY_GUARD then
+BlasterShopModel.BUY_GAP = 0.25
+function BlasterShopModel.buyStep(now: number, shownAt: number, armedAt: number): string
+	if now - shownAt < BlasterShopModel.BUY_GUARD then
 		return "ignore"
 	end
-	if now <= armedUntil then
+	if armedAt > 0 and now - armedAt <= BlasterShopModel.BUY_ARM then
+		if now - armedAt < BlasterShopModel.BUY_GAP then
+			return "ignore"
+		end
 		return "buy"
 	end
 	return "arm"
+end
+
+-- The armed label: the price question where the button has room, else one word with no coin (QA pass 9, v145:
+-- "Buy for 14K?" and its coin took 137 pt on a 115 pt PC button).
+BlasterShopModel.CONFIRM_FULL_W = 170
+function BlasterShopModel.confirmText(buttonW: number, price: string, copy: any): (string, boolean)
+	if buttonW >= BlasterShopModel.CONFIRM_FULL_W then
+		return (string.gsub(copy.confirmBuy, "{price}", price)), true
+	end
+	return copy.confirmShort, false
 end
 
 -- Which tiers changed affordability since the last look (the shelf re-renders only then, not on every coin).
