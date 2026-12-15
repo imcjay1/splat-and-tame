@@ -65,13 +65,27 @@ local function artOf(row: any): string
 	return ShopModel.eggArt(row.eggId, Blocks7.Icons7)
 end
 
+-- A refused buy. Away from the egg shop (TooFar) the panel is open, and info toasts wait for it to close, so that
+-- refusal said nothing (QA pass 9 m9): it is a "bad" toast that shows at once, with the denied sound.
+local function refused(api: any, code: string?)
+	if code == "TooFar" then
+		if api.audio then
+			api.audio.play("denied", 0.5)
+		end
+		api.toasts.showText("podTooFar", (Copy.panels :: any).eggsTooFar, "bad", 3)
+		return
+	end
+	api.toasts.showCode(code or "Busy")
+end
+PodBuy.refused = refused
+
 local function buyNow(api: any, slot: number, row: any?)
 	local res = api.net.invoke("BuyEgg", slot)
 	if res.ok then
 		api.close()
 		api.playTame(res.data, { mode = "one", eggId = if row then row.eggId else nil, art = if row then artOf(row) else nil })
 	else
-		api.toasts.showCode(res.code)
+		refused(api, res.code)
 	end
 end
 
@@ -86,7 +100,7 @@ function PodBuy.buyMany(api: any, row: PanelModels.PodRow, count: number, mode: 
 		api.close()
 		api.playTame(res.data.tames, { mode = mode, eggId = row.eggId, art = artOf(row) })
 	else
-		api.toasts.showCode(res.code or "Busy")
+		refused(api, res.code)
 	end
 end
 
@@ -110,7 +124,7 @@ function PodBuy.nest(api: any, row: PanelModels.PodRow, tierId: string)
 	elseif res.code == "NoSlot" then
 		api.toasts.showText("nest", N.full, "bad", 3)
 	else
-		api.toasts.showCode(res.code or "Busy")
+		refused(api, res.code)
 	end
 end
 

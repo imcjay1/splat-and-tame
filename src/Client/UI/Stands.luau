@@ -128,11 +128,14 @@ local function buildGui(anchor: Part, standHeight: number, upgradeId: string): (
 	refs.coin, refs.cost, refs.costRow, refs.chip = coin, cost, costRow, chip
 	-- goal marker: the gold guide arrow over the board (UI/WorldArrow, the same as every guide), only while the goal card
 	-- points here
-	local arrow = WorldArrow.new("Stand")
-	arrow.setAt(anchor.Position + Vector3.new(0, StandBoard.centreOffset(standHeight, true) + StandBoard.FULL.h / 2 + 0.6, 0))
-	refs.worldArrow = arrow
+	-- built only while it shows (QA pass 9 m8: one hidden arrow per stand made 108 Arrow_Stand BillboardGuis)
+	refs.arrowAt = anchor.Position + Vector3.new(0, StandBoard.centreOffset(standHeight, true) + StandBoard.FULL.h / 2 + 0.6, 0)
+	refs.worldArrow = nil
 	anchor.Destroying:Once(function()
-		arrow.destroy()
+		if refs.worldArrow then
+			refs.worldArrow.destroy()
+			refs.worldArrow = nil
+		end
 	end)
 	return gui, refs
 end
@@ -365,11 +368,18 @@ local function updateHighlight(e: Entry, on: boolean)
 			FillTransparency = 0.6, OutlineTransparency = 0, DepthMode = Enum.HighlightDepthMode.Occluded,
 		}, e.model)
 		e.highlight = h
+		if not e.refs.worldArrow then
+			e.refs.worldArrow = WorldArrow.new("Stand")
+			e.refs.worldArrow.setAt(e.refs.arrowAt)
+		end
 		e.refs.worldArrow.setVisible(true)
 	elseif not on and e.highlight then
 		e.highlight:Destroy()
 		e.highlight = nil
-		e.refs.worldArrow.setVisible(false)
+		if e.refs.worldArrow then
+			e.refs.worldArrow.destroy()
+			e.refs.worldArrow = nil
+		end
 	end
 	if e.refs.stroke then
 		e.refs.stroke.Color = Paint.rgb(if on then T7.accent.gold.base else T7.colours.ink)
@@ -428,7 +438,10 @@ local function attach(inst: Instance)
 				end
 				e.standHeight = size.Y
 				e.gui.StudsOffsetWorldSpace = Vector3.new(0, StandBoard.centreOffset(size.Y, e.full), 0)
-				e.refs.worldArrow.setAt(cf.Position + Vector3.new(0, StandBoard.centreOffset(size.Y, true) + StandBoard.FULL.h / 2 + 0.6, 0))
+				e.refs.arrowAt = cf.Position + Vector3.new(0, StandBoard.centreOffset(size.Y, true) + StandBoard.FULL.h / 2 + 0.6, 0)
+				if e.refs.worldArrow then
+					e.refs.worldArrow.setAt(e.refs.arrowAt)
+				end
 			end
 		end
 	end)

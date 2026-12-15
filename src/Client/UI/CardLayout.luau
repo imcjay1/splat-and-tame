@@ -6,7 +6,7 @@
 local CardLayout = {}
 
 CardLayout.PAD_TOP = 12
-CardLayout.PAD_BOTTOM = 14
+CardLayout.PAD_BOTTOM = 18 -- 14 left the last line ("+2/s") on the card edge (QA pass 9 m3)
 CardLayout.GAP = 2
 
 -- rows: heights in px of the rows that are visible, in layout order.
@@ -25,6 +25,22 @@ end
 -- half its own height. Uses the card's real height, so it no longer overlaps the second toast row.
 function CardLayout.centreY(vh: number, cardH: number, safeTop: number): number
 	return math.max(0.30 * vh, safeTop + cardH / 2 + 4)
+end
+
+-- Where the tame's coins start while the tier card shows (QA pass 9 m3: they rose through the card's last line).
+-- from: the creature on screen or nil; card: the card's rect, screen px. A start outside the card (and not under it)
+-- is kept; otherwise the coins start `gap` px beside the card, on the creature's side (the right without one), level
+-- with the card's middle.
+function CardLayout.coinStart(from: { x: number, y: number }?, card: { x: number, y: number, w: number, h: number }, gap: number): { x: number, y: number }
+	local cx = card.x + card.w / 2
+	if from then
+		local beside = from.x < card.x - gap or from.x > card.x + card.w + gap
+		if beside or from.y < card.y then
+			return from
+		end
+	end
+	local left = from ~= nil and from.x < cx
+	return { x = if left then card.x - gap else card.x + card.w + gap, y = card.y + card.h / 2 }
 end
 
 export type Span = { top: number, bottom: number }

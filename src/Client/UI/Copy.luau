@@ -335,6 +335,7 @@ Copy.panels = {
 	eggsNoIncome = "Earns nothing",
 	eggsConfirmTitle = "Buy this pod?",
 	eggsConfirmWallet = "This spends most of your coins on a pod that is not your best buy.",
+	eggsTooFar = "Walk to the pod shop to buy pods", -- QA pass 9 m9: a Buy away from the shop said nothing
 	eggsConfirmPayback = "It pays back in about {time}. Your best pod pays back in about {best}.",
 	eggsConfirmBuy = "Buy anyway",
 	offlineTitle = "Welcome back",
