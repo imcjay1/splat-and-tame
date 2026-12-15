@@ -79,7 +79,7 @@ Model changes (`tests/lib/session_model.luau`): the 2nd and 3rd tame are reward 
 | | Median min | p25 min | D1 | Longest dead stretch, first 30 min |
 | --- | --- | --- | --- | --- |
 | Before (main 1191ea10, normal constants) | 28.6 | 9.5 | 32.9% | 175 s |
-| After, normal constants | 31.8 | 10.3 | 33.3% | 85 s (every seed 90 s or less) |
+| After, normal constants | 31.6 | 10.3 | 33.3% | 85 s (every seed 90 s or less) |
 | Before, harsh constants | 23.8 | 6.2 | 31.7% | |
 | After, harsh constants | 26.1 | 7.3 | 32.1% | |
 
