@@ -10,6 +10,7 @@
 --   * a short "Plot upgraded!" line and a sparkle when your own plot's decoration tier goes up (the first-time cue
 --     for the tiers; it fades by itself).
 
+local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -22,7 +23,8 @@ local Copy = require(script.Parent.WorldCopy) :: any
 local PlotSigns = {}
 
 local SIGN_RANGE = 120
-local SIGN_HEIGHT = 10 -- studs over the pen floor: above the fence lintel, inside the first view from the pad
+local SIGN_HEIGHT = 8 -- studs over the pen floor, on the side fence (HubSignLogic.signSpot), inside the first view from the pad
+local SIGN_SIZE = Vector2.new(8, 2.6) -- studs (was 10 x 3.2 over the pen's centre, QA pass 9 m2)
 local PAPER = Color3.fromRGB(255, 248, 234)
 local INK = Color3.fromRGB(27, 29, 66)
 local GOLD = Color3.fromRGB(184, 110, 0) -- Paintbox gold, dark step: readable on paper
@@ -98,6 +100,30 @@ local function reduced(): boolean
 	return FxSettings ~= nil and type(FxSettings.reduced) == "function" and FxSettings.reduced() == true
 end
 
+-- The pen sign's spot (an offset from the pen's centre, where the coin stream stays): on the side fence away from
+-- the Paint Nest, off the line from the pad through the pen.
+local function signOffset(plot: Model, pen: BasePart): Vector3
+	local sp = plot:FindFirstChild((World.PlotParts and World.PlotParts.SpawnLocation) or "Spawn", true)
+	if not (sp and sp:IsA("BasePart")) then
+		return Vector3.zero
+	end
+	local nest: { number }? = nil
+	local best = 30
+	local tag = (World.Tags and World.Tags.PaintNest) or "PaintNest"
+	for _, inst in CollectionService:GetTagged(tag) do
+		local p: Vector3? = if inst:IsA("BasePart") then inst.Position elseif inst:IsA("Model") then inst:GetPivot().Position else nil
+		if p then
+			local d = (Vector3.new(p.X, 0, p.Z) - Vector3.new(sp.Position.X, 0, sp.Position.Z)).Magnitude
+			if d < best then
+				best = d
+				nest = { p.X, p.Z }
+			end
+		end
+	end
+	local off = Logic.signSpot({ sp.Position.X, sp.Position.Z }, { pen.Position.X, pen.Position.Z }, math.min(pen.Size.X, pen.Size.Z) / 2, nest)
+	return Vector3.new(off[1], 0, off[2])
+end
+
 local function build(plot: Model, pen: BasePart): Sign
 	local anchor = Instance.new("Part")
 	anchor.Name = "PenSignAnchor"
@@ -112,8 +138,8 @@ local function build(plot: Model, pen: BasePart): Sign
 
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "PenSign"
-	gui.Size = UDim2.fromScale(10, 3.2) -- studs: shrinks with distance like the world
-	gui.StudsOffsetWorldSpace = Vector3.new(0, SIGN_HEIGHT, 0)
+	gui.Size = UDim2.fromScale(SIGN_SIZE.X, SIGN_SIZE.Y) -- studs: shrinks with distance like the world
+	gui.StudsOffsetWorldSpace = signOffset(plot, pen) + Vector3.new(0, SIGN_HEIGHT, 0)
 	gui.MaxDistance = SIGN_RANGE
 	gui.LightInfluence = 0
 	gui.ResetOnSpawn = false

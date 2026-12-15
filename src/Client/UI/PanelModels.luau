@@ -294,6 +294,63 @@ function PanelModels.streakPips(streak: number, cur: any?, nxt: any?): (number, 
 	return total, filled
 end
 
+-- The Gifts panel's Spin tab (QA pass 9 m6: at 1199x655 the Spin button sat half under the fold). The wheel and
+-- its action must show without scrolling: when the list is wide enough the status line and the Spin button stand
+-- beside the wheel ("side"), else under it ("stack"). The wheel takes the height left, between minD and maxD.
+-- contentW/H: the list's width and the content band's height; listTop: the list's top padding; rowBleed: a Kit.row's
+-- outline room (each side); gap: the list padding; statusH: the status line; buttonH: the Spin button (with edge);
+-- buttonW: its width; fade: the bottom fade's height (a scrollable list draws it over its last 40 px).
+-- Returns { mode, d, rowH, status = rect, button = rect } in content coordinates (rects inside the first row for
+-- "side"; full list positions for "stack").
+export type SpinLayout = { mode: string, d: number, rowH: number, status: { x: number, y: number, w: number, h: number },
+	button: { x: number, y: number, w: number, h: number }, colW: number }
+PanelModels.SPIN = { minD = 140, maxD = 300, sideGap = 24, statusH = 28, inner = 12 } -- inner: 8 px drawn past the button outline
+function PanelModels.spinLayout(contentW: number, contentH: number, buttonH: number, buttonW: number, listTop: number,
+	rowBleed: number, gap: number, fade: number): SpinLayout
+	local S = PanelModels.SPIN
+	local colW = math.min(320, math.max(buttonW, 200))
+	-- side by side: one row as tall as the wheel, inside the band; the status and button, centred on the wheel,
+	-- stay clear of the bottom fade
+	local colH = S.statusH + S.inner + buttonH
+	local fit = math.min(contentH - listTop - 2 * rowBleed - S.inner, 2 * (contentH - fade - listTop - rowBleed) - colH)
+	local sideD = math.floor(math.clamp(fit, S.minD, S.maxD))
+	if contentW >= sideD + S.sideGap + colW then
+		local d = sideD
+		local total = d + S.sideGap + colW
+		local x0 = math.floor((contentW - total) / 2)
+		local y0 = listTop + rowBleed + math.floor((d - colH) / 2)
+		local cx = x0 + d + S.sideGap
+		return {
+			mode = "side", d = d, rowH = d, colW = colW,
+			status = { x = cx, y = y0, w = colW, h = S.statusH },
+			button = { x = cx + math.floor((colW - buttonW) / 2), y = y0 + S.statusH + S.inner, w = buttonW, h = buttonH },
+		}
+	end
+	-- stacked: the wheel, the status row and the button row, all above the fade
+	local below = gap + (S.statusH + 2 * rowBleed) + gap + (buttonH + 2 * rowBleed)
+	local d = math.floor(math.clamp(math.min(contentW, contentH - listTop - 2 * rowBleed - below - fade), S.minD, S.maxD))
+	local y = listTop + d + 2 * rowBleed + gap
+	local status = { x = 0, y = y + rowBleed, w = contentW, h = S.statusH }
+	y += S.statusH + 2 * rowBleed + gap
+	return {
+		mode = "stack", d = d, rowH = d, colW = contentW, status = status,
+		button = { x = math.floor((contentW - buttonW) / 2), y = y + rowBleed, w = buttonW, h = buttonH },
+	}
+end
+
+-- Today's tile: its "Today" ribbon (Ui.tag, at -6, -8 in the tile, tilted) and the "Day N" label laid out apart
+-- (QA pass 9 m6: the ribbon covered "Day 1"). Returns the label's top inside the tile, plus the ribbon's box and
+-- drawn bleed (outline, block edge and the tilt's overhang) for the spacing walker; `gap` is the sibling token.
+PanelModels.DAILY_TAG_AT = { x = -6, y = -8 }
+function PanelModels.dailyTodayLabel(tagW: number, tagH: number, outline: number, edge: number, rotateDeg: number, gap: number)
+	local a = math.rad(math.abs(rotateDeg))
+	local tilt = math.ceil(math.sin(a) * tagW / 2 + (1 - math.cos(a)) * tagH / 2)
+	local rect = { x = PanelModels.DAILY_TAG_AT.x, y = PanelModels.DAILY_TAG_AT.y, w = tagW, h = tagH }
+	local bleed = { top = outline + tilt, side = outline + tilt, bottom = outline + edge + tilt }
+	local top = math.ceil(rect.y + tagH + bleed.bottom + gap)
+	return top, rect, bleed
+end
+
 function PanelModels.dailyStreakCardH(bodyH: number, rowH: number, buttonH: number, gap: number): number
 	-- 2 list gaps, the card's own outline and edge (11), the list's top padding (4) and 13 px of air at the bottom
 	return math.floor(math.clamp(bodyH - rowH - buttonH - gap * 2 - 28, 64, 120))
