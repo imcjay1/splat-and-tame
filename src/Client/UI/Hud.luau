@@ -1866,10 +1866,8 @@ local function updateCoins(dt: number)
 	end
 	local shown = HudModel.stepCoins(coinDisplay, target, dt)
 	local text = Format.coins(shown)
-	if shown > lastShown and rate > 0 then
-		-- soft tick as income lands; Audio limits it to once every 2 s
-		Audio.play("penIncomeTick", Sounds.volumes.penIncomeTick, 2)
-	end
+	-- live1: passive pen income ticks up silently. Coin sounds belong to player-triggered gains only
+	-- (HudModel.coinSoundFor); the old soft tick here fired every couple of seconds for as long as a pen earned.
 	lastShown = shown
 	if text ~= lastCoinText then
 		lastCoinText = text

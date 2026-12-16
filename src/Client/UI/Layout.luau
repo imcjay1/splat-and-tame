@@ -307,7 +307,37 @@ end
 function Layout.hudMargins(info: Info): Insets
 	local m = info.margin
 	local e = (Layout.SPACING.edge[info.form] or 8) / info.scale
-	return { top = m.top, left = math.max(m.left, e), right = math.max(m.right, e), bottom = math.max(m.bottom, e) }
+	-- live1: the left stack sits at least LEFT_MIN_PX screen px inside the safe area on every form (Cameron's phone
+	-- showed the goal card and quest tracker running off the left edge)
+	local l = math.max(m.left, e, Layout.LEFT_MIN_PX / info.scale)
+	return { top = m.top, left = l, right = math.max(m.right, e), bottom = math.max(m.bottom, e) }
+end
+
+Layout.LEFT_MIN_PX = 12
+
+-- live1: a backstop for when the HUD ScreenGui is not actually inset (ScreenInsets ignored, or a gui that starts at
+-- the screen's top-left): screen-px insets that push the HUD under Roblox's top bar (`topbarY`, GuiService inset) and
+-- off the left safe edge (`safeLeftX`). `guiX`/`guiY` are the gui's AbsolutePosition. nil when the gui already is. Pure.
+function Layout.guardInsets(guiX: number, guiY: number, topbarY: number, safeLeftX: number): Insets?
+	local top = math.max(0, topbarY - guiY)
+	local left = math.max(0, safeLeftX - guiX)
+	if top < 1 and left < 1 then
+		return nil
+	end
+	return { top = top, left = left, bottom = 0, right = 0 }
+end
+
+-- live1: the quest tracker's count column ("0 / 1", "12 / 50") is a fixed width wide enough for seven glyphs at the
+-- row's label size, so the counters never clip. Pure.
+function Layout.questCounterW(labelSize: number): number
+	return math.max(56, math.ceil(labelSize * 0.62 * 7) + 8)
+end
+
+-- live1: the tracker grows to fit its longest line (design px `contentW`), never narrower than its column `colW` and
+-- never past a cap: 1.4 x the column and 42% of the view from its left edge `x`. Pure.
+function Layout.questWidthFor(info: Info, x: number, colW: number, contentW: number): number
+	local cap = math.max(colW, math.min(colW * 1.4, info.viewW * 0.42 - x))
+	return math.floor(math.clamp(contentW, colW, cap))
 end
 -- Design px between tiles of the rail, the utility row and the fan: side by side, and one above the other.
 function Layout.tileGapPx(info: Info): (number, number)

@@ -134,7 +134,7 @@ local REGISTRY: { [string]: { n: number, why: string } } = {
 	["Blaster/HitNumbers.luau"] = { n = 1, why = "damage numbers (pooled)" },
 	["UI/FirstSessionArrival.luau"] = { n = 1, why = "transient: the 1.4 s arrival camera drop on a first join, then unbound" },
 	["Blaster/FirstPersonBlaster.luau"] = { n = 1, why = "transient: the first-person blaster viewmodel, bound only while the camera is in first person" },
-	["Blaster/HoldPose.luau"] = { n = 1, why = "pass 9 blasters: Stepped shoulder pose of characters holding a blaster (8 players at most; idle ones skip)" },
+	["Blaster/HoldPose.luau"] = { n = 1, why = "pass 9 blasters (live1: render step Camera+1): shoulder pose of characters holding a blaster (8 players at most; idle ones skip)" },
 	["Blaster/PoseSmoother.luau"] = { n = 1, why = "eases replicated creature poses (see perf9 item 1)" },
 	["Blaster/Reticle.luau"] = { n = 1, why = "reticle" },
 	["Blaster/RingPulse.luau"] = { n = 1, why = "creature ground rings at 30 Hz" },
