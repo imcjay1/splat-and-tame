@@ -559,6 +559,7 @@ task.spawn(function()
 		task.wait(0.25)
 		local open = Panels.isOpen()
 		local cur = if open then Panels.current() else nil
+		Hud.setMoreOnTop(open and cur == "more") -- the More button stays on top of its own sheet and toggles it shut
 		if open ~= toastsOverPanel then
 			toastsOverPanel = open
 			seatToasts()
