@@ -76,15 +76,18 @@ function BoardText.abbrev(n: number): string
 	if n < 1000 then
 		return tostring(n)
 	end
+	-- Rounds to nearest like Client/UI/Format.abbreviate, so the board and the buy card never disagree (1050 -> 1.1K).
 	local i, v = 0, n :: number
 	while v >= 1000 and i < #SUFFIXES do
 		v /= 1000
 		i += 1
 	end
-	if v >= 100 then
-		return string.format("%d%s", math.floor(v), SUFFIXES[i])
+	local r = if v >= 100 then math.floor(v + 0.5) else math.floor(v * 10 + 0.5) / 10
+	if r >= 1000 and i < #SUFFIXES then
+		r = math.floor(r / 100 + 0.5) / 10
+		i += 1
 	end
-	local t = if v >= 10 then tostring(math.floor(v)) else string.format("%.1f", math.floor(v * 10) / 10)
+	local t = if r >= 100 then string.format("%d", r) else string.format("%.1f", r)
 	t = string.gsub(t, "%.0$", "")
 	return t .. SUFFIXES[i]
 end
