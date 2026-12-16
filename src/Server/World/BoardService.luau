@@ -152,6 +152,17 @@ local function onGate(gate: Instance)
 	end)
 end
 
+-- Repaint every upgrade stand sign now (it redraws only the ones whose text changed). Handlers calls this straight
+-- after a BuyUpgrade so the sign moves with the purchase, not up to a second later.
+function BoardService.repaintStands()
+	for m, rec in stands do
+		local ok, err = pcall(paintStand, m, rec)
+		if not ok then
+			warn("BoardService: stand sign failed: " .. tostring(err))
+		end
+	end
+end
+
 function BoardService.start()
 	if started then
 		return
@@ -165,12 +176,11 @@ function BoardService.start()
 	end
 	-- stands show their owner's levels: a purchase, a join, a plot change or an unlock only needs the next poll
 	-- (it redraws only when the text changes)
+	-- each stand paints under pcall: one bad stand must not end the loop and freeze every sign at its first paint
 	task.spawn(function()
 		while true do
 			task.wait(1)
-			for m, rec in stands do
-				paintStand(m, rec)
-			end
+			BoardService.repaintStands()
 		end
 	end)
 	for _, gate in CollectionService:GetTagged(World.Tags.StageGate) do

@@ -278,6 +278,9 @@ function BoardPainter.paintStand(model: Model, upgradeId: string, view: BoardTex
 	return part
 end
 
+-- The plot a piece stands on: a PlotIndex attribute on it or an ancestor, else the Plots.PlotN model's own name
+-- (Cameron, iPad 16 Dec: a plot without the attribute left its stands reading "Level 1, 60 coins" for good while
+-- the owner kept buying; World.PlotDecor already read the name the same way).
 local function plotIndexOf(inst: Instance): number?
 	local cur: Instance? = inst
 	while cur do
@@ -285,7 +288,11 @@ local function plotIndexOf(inst: Instance): number?
 		if type(n) == "number" then
 			return n
 		end
-		cur = cur.Parent
+		local parent = cur.Parent
+		if parent and parent.Name == World.Folders.Plots then
+			return BoardText.plotIndexFromName(cur.Name)
+		end
+		cur = parent
 	end
 	return nil
 end

@@ -77,8 +77,9 @@ PetsCopy.detail = {
 	-- Equip with no free slot (EquipGate): said on the button tap, never a green button that fails
 	noSlotsYet = "Your first pet slot opens at {stage}",
 	noSlotsNone = "No pet slots yet",
-	slotsFull = "All {n} pet slots are in use. Unequip a pet first",
-	slotsFullOne = "Your pet slot is in use. Unequip your pet first",
+	slotsFull = "Team full: Swap sends your weakest pet back to the pen",
+	slotsFullOne = "Team full: Swap sends your pet back to the pen",
+	swap = "Swap",
 }
 
 PetsCopy.sort = {

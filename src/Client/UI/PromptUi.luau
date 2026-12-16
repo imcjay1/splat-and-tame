@@ -43,7 +43,7 @@ local Config = Deps.Config
 local player = Players.LocalPlayer
 
 ------------------------------------------------------------------------ what a prompt is
-local STAND_ICONS = { FireRate = "stat_firerate", PaintPower = "stat_paint", Range = "stat_range", PenSpace = "pen" } :: { [string]: string }
+local STAND_ICONS = { FireRate = "stat_firerate", PaintStrength = "stat_paint", BlasterRange = "stat_range", PenSpace = "pen" } :: { [string]: string }
 
 -- The prompt's kind (PromptModel.KIND_WEIGHT) and 3D icon: attributes PromptKind and PromptIcon on the prompt or an
 -- ancestor win; otherwise they are read from the tag of what the prompt sits on.
@@ -691,7 +691,7 @@ local function openView(prompt: ProximityPrompt, keepFull: boolean?, openedAt: n
 	end
 	local v = {
 		holder = holder, prompt = prompt, kind = kind, full = full, refresh = refresh, hold = hold, key = inputKind(), conns = {},
-		stageId = stageId, openedAt = openedAt or os.clock(), holds = prompt.HoldDuration > 0.05,
+		stageId = stageId, openedAt = openedAt or os.clock(), holds = prompt.HoldDuration > 0.05, cardKey = "",
 	}
 	view = v
 	if full then
@@ -721,10 +721,57 @@ local function openView(prompt: ProximityPrompt, keepFull: boolean?, openedAt: n
 	end))
 	table.insert(v.conns, prompt.Triggered:Connect(function()
 		commitFullSeen(v, true)
-		if holder.Parent then
-			pcall(Motion.punch, holder, 0.1)
+		if v.holder.Parent then
+			pcall(Motion.punch, v.holder, 0.1)
 		end
 	end))
+	if not full then
+		-- live card: a purchase changes the stand's level line, price and readiness; redraw in place with a level pop
+		-- on the card and a tick on the price chip (the stand plays upgradeBuy and floats the coins spent)
+		local function keyNow(): string
+			return PromptModel.cardKey(prompt.ActionText, prompt.ObjectText, prompt:GetAttribute("PromptCost"), prompt:GetAttribute("PromptReady"))
+		end
+		v.cardKey = keyNow()
+		local pending = false
+		local function rebuild()
+			pending = false
+			if view ~= v or not prompt.Parent then
+				return
+			end
+			local key = keyNow()
+			if key == v.cardKey then
+				return
+			end
+			local costBefore = prompt:GetAttribute("PromptCost")
+			local priceMoved = string.match(v.cardKey, "^[^|]*|[^|]*|([^|]*)") ~= string.match(key, "^[^|]*|[^|]*|([^|]*)")
+			v.cardKey = key
+			local old = v.holder
+			local h1, fill1 = buildCard(r, prompt, kind, icon)
+			v.holder = h1
+			v.hold = function(): Frame?
+				return fill1
+			end
+			Motion.cancelAll(old)
+			old:Destroy()
+			if priceMoved and costBefore ~= nil then
+				pcall(Motion.punch, h1, 0.12)
+				local chip = h1:FindFirstChild("Cost", true)
+				if chip and chip:IsA("GuiObject") then
+					pcall(Motion.punch, chip, 0.3)
+				end
+			end
+		end
+		local function queue()
+			if not pending then
+				pending = true
+				task.defer(rebuild)
+			end
+		end
+		table.insert(v.conns, prompt:GetPropertyChangedSignal("ObjectText"):Connect(queue))
+		table.insert(v.conns, prompt:GetPropertyChangedSignal("ActionText"):Connect(queue))
+		table.insert(v.conns, prompt:GetAttributeChangedSignal("PromptCost"):Connect(queue))
+		table.insert(v.conns, prompt:GetAttributeChangedSignal("PromptReady"):Connect(queue))
+	end
 	for _, fn in showingFns do
 		task.spawn(fn, true)
 	end

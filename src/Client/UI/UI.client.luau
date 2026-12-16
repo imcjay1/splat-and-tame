@@ -144,6 +144,7 @@ end)
 -- Roblox's PlayerList covered the top-right HUD column; our compact list opens on Tab under the stage strip.
 Leaderboard.init(root)
 Stands.init()
+Stands.setAvoid(Hud.plateRects)
 GateSigns.init()
 -- World owns the gate prompt; its UnlockStage replies come here for the toast, celebration and sign shake.
 task.spawn(function()

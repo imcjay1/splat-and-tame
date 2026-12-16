@@ -58,6 +58,23 @@ function StandBoard.shown(distance: number, full: boolean, nx: number?): boolean
 	return nx >= StandBoard.EDGE and nx <= 1 - StandBoard.EDGE
 end
 
+-- Whether the board's on-screen rect stays clear of every HUD rect by `gap` px (Cameron, iPad 16 Dec: standing at a
+-- stand, its full board projected up into the top centre and sat behind the coin plate, "310 coins" half hidden).
+-- Rects are viewport px { x, y, w, h }. A board that would touch the coin plate is hidden: the prompt card under it
+-- already carries the level and the price.
+export type Rect = { x: number, y: number, w: number, h: number }
+function StandBoard.clearOfHud(board: Rect, avoid: { Rect }, gap: number): boolean
+	for _, a in avoid do
+		local apart = board.x >= a.x + a.w + gap or a.x >= board.x + board.w + gap
+			or board.y >= a.y + a.h + gap or a.y >= board.y + board.h + gap
+		if not apart then
+			return false
+		end
+	end
+	return true
+end
+StandBoard.HUD_GAP = 12
+
 function StandBoard.size(full: boolean): { w: number, h: number }
 	return if full then StandBoard.FULL else StandBoard.COMPACT
 end

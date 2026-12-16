@@ -479,4 +479,12 @@ function PromptModel.gateCard(ctx: DockCtx): GateRects
 	return R
 end
 
+-- What an ordinary prompt card shows, as one key: the card is rebuilt in place whenever this changes while it is on
+-- screen (Cameron, iPad 16 Dec: the stand's buy card stayed on "Paint Power Lv 1, 60" through nine purchases
+-- because it was drawn once when the prompt appeared).
+function PromptModel.cardKey(action: string, object: string, cost: any, ready: any): string
+	local c = if type(cost) == "number" then string.format("%d", math.floor(cost + 0.5)) else "-"
+	return table.concat({ action, object, c, if ready == false then "short" else "ok" }, "|")
+end
+
 return PromptModel

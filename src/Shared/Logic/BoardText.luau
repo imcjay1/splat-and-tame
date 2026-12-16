@@ -123,6 +123,12 @@ end
 export type StandSign = { name: string, locked: boolean, lockLine: string?, level: string, price: string?, isMax: boolean }
 
 -- What an upgrade stand board shows. `level` is the owner's level, `nextCost` the price of the next level (nil at max).
+-- "Plot3" -> 3 (the Plots.PlotN model name); nil for anything else.
+function BoardText.plotIndexFromName(name: string): number?
+	local n = string.match(name, "^Plot(%d+)$")
+	return if n then tonumber(n) else nil
+end
+
 function BoardText.standSign(name: string, level: number, maxLevel: number, nextCost: number?, unlockAttr: any, ctx: Ctx): StandSign
 	local lockLine = BoardText.unlockLine(unlockAttr, ctx)
 	local isMax = level >= maxLevel

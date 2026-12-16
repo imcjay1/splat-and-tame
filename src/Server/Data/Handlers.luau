@@ -155,9 +155,23 @@ function Handlers.start()
 		if not nearStand(player, upgradeId) then
 			return { ok = false, code = "Invalid" }
 		end
-		return DataService.act(player, function(s, ctx)
+		local res = DataService.act(player, function(s, ctx)
 			return E.buyUpgrade(s, ctx, upgradeId)
 		end)
+		if type(res) == "table" and res.ok then
+			-- the world sign shows the new level and the next price at once (World.BoardService; lazy: World starts later)
+			local world = script.Parent.Parent:FindFirstChild("World")
+			local mod = world and world:FindFirstChild("BoardService")
+			if mod and mod:IsA("ModuleScript") then
+				task.spawn(function()
+					local ok, bs = pcall(require, mod)
+					if ok and type(bs) == "table" and (bs :: any).repaintStands then
+						(bs :: any).repaintStands()
+					end
+				end)
+			end
+		end
+		return res
 	end)
 
 	-- Retired: islands open through UnlockStage on their stage 1. Answers Invalid so an old client sees a clear no.

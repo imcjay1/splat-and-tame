@@ -1029,6 +1029,19 @@ function Hud.setBadge(id: string, on: boolean, count: number?)
 end
 
 -- The coins pill's coin icon: where coin flights land and punch (Panels get it through hooks.coinsTarget).
+-- The coin plate (and its +n/s chip) in viewport px, for world boards that must stay clear of it (Stands).
+function Hud.plateRects(): { { x: number, y: number, w: number, h: number } }
+	local out = {}
+	for _, g in { els.pill, els.incomeHolder } do
+		if g and g.Parent and g.Visible and g.AbsoluteSize.X > 0 then
+			local sg = g:FindFirstAncestorOfClass("ScreenGui")
+			local dy = if sg and not sg.IgnoreGuiInset then game:GetService("GuiService"):GetGuiInset().Y else 0
+			table.insert(out, { x = g.AbsolutePosition.X, y = g.AbsolutePosition.Y + dy, w = g.AbsoluteSize.X, h = g.AbsoluteSize.Y })
+		end
+	end
+	return out
+end
+
 function Hud.coinsTarget(): GuiObject?
 	return els.coinIcon
 end
