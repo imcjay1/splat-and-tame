@@ -246,19 +246,31 @@ local function hudBlocks(): { BossBarModel.Rect }
 			end
 		end
 	end
+	local out: { BossBarModel.Rect } = {}
 	if hudRects then
 		local ok, list = pcall(hudRects.list)
 		if ok and type(list) == "table" then
-			local out: { BossBarModel.Rect } = {}
 			for _, r in list do
 				if not (r :: any).centre then
 					table.insert(out, r)
 				end
 			end
-			return out
+		end
+		-- the coin plate and stage banner are not buttons: take them from the HUD layout, mapped to screen px
+		local uiFolder = Client:FindFirstChild("UI")
+		local hudMod = uiFolder and uiFolder:FindFirstChild("Hud")
+		if hudMod and hudMod:IsA("ModuleScript") then
+			local okH, Hud = pcall(require, hudMod)
+			local layout = if okH and type(Hud) == "table" and type((Hud :: any).rects) == "function" then (Hud :: any).rects() else nil
+			for _, r in BossBarModel.plateBlocks(layout) do
+				local ok2, mapped = pcall(hudRects.fromHud, r)
+				if ok2 and mapped then
+					table.insert(out, mapped)
+				end
+			end
 		end
 	end
-	return {}
+	return out
 end
 
 local function nameOf(model: Model): string

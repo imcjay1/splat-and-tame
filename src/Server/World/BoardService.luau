@@ -55,9 +55,11 @@ local function publishLevels()
 end
 
 local function onStand(m: Instance)
-	local old = m:FindFirstChild("StandSign")
-	if old then
-		old:Destroy()
+	-- recursive: a saved plate can sit under the art model, not only directly on the stand
+	for _, d in m:GetDescendants() do
+		if d.Name == "StandSign" then
+			d:Destroy()
+		end
 	end
 end
 

@@ -17,6 +17,17 @@ PanelNav.OPEN_SECONDS = 0.2
 PanelNav.CLOSE_SECONDS = 0.16
 PanelNav.MIN_SECONDS, PanelNav.MAX_SECONDS = 0.15, 0.2
 
+-- The resting position an open slides to. A second open that starts while the first slide is still running reads the
+-- window's CURRENT (displaced, mid-slide) position as its rest, offsets it again and slides there: every open pushed the
+-- window further out (the egg altar's Window y went from 16k to 27k, pre-publish 1). `pending` is the rest the unfinished
+-- open recorded and `age` how long ago; while that open could still be running it wins.
+function PanelNav.openBase<T>(pending: T?, age: number, current: T): T
+	if pending ~= nil and age < PanelNav.OPEN_SECONDS + 0.1 then
+		return pending
+	end
+	return current
+end
+
 ------------------------------------------------------------------------ one close, same corner
 -- Every route that closes a panel (PanelClose.SOURCES): the X in the header's top-right corner, a tap outside, Escape,
 -- the Roblox menu, and gamepad B (also the gamepad's Back / Select button, which Roblox sends as ButtonSelect).

@@ -26,15 +26,21 @@ local signs: { [Model]: string } = {} -- stand -> key of what it shows
 local localLevel: ((string) -> number)? = nil
 
 local function ownerOf(index: number?): Player?
-	if index == nil then
-		return nil
-	end
-	for _, p in Players:GetPlayers() do
-		if p:GetAttribute(World.PlayerAttributes.PlotIndex) == index then
-			return p
+	return BoardText.ownerOfPlot(Players:GetPlayers(), index, World.PlayerAttributes.PlotIndex)
+end
+
+-- A plate the SERVER drew (old saved place, or a replicated copy landing late) must never sit under ours: the client
+-- would paint onto it, then the server's removal takes our gui with it and the sign stays blank or at Level 1.
+-- Ours carries ClientDrawn; anything else named StandSign is dropped locally.
+local function dropServerPlates(m: Instance): boolean
+	local dropped = false
+	for _, d in m:GetDescendants() do
+		if d.Name == "StandSign" and d:GetAttribute("ClientDrawn") ~= true then
+			d:Destroy()
+			dropped = true
 		end
 	end
-	return nil
+	return dropped
 end
 
 local function paint(m: Model)
@@ -53,11 +59,13 @@ local function paint(m: Model)
 	local feature = BoardText.STAND_FEATURE[id :: string]
 	local attr = if owner and feature then owner:GetAttribute(World.UnlockAttributePrefix .. feature) else nil
 	local nextCost = if level < u.maxLevel then Deps.costs.upgradeCost(u, level + 1) else nil
+	dropServerPlates(m)
 	local view = BoardText.standSign(u.displayName, level, u.maxLevel, nextCost, attr, BoardPainter.ctx)
 	local key = table.concat({ view.name, view.level, view.price or "-", tostring(view.lockLine) }, "|")
 	if key ~= signs[m] or not m:FindFirstChild("StandSign") then
 		signs[m] = key
-		BoardPainter.paintStand(m, id :: string, view)
+		local plate = BoardPainter.paintStand(m, id :: string, view)
+		plate:SetAttribute("ClientDrawn", true)
 	end
 end
 
@@ -81,6 +89,15 @@ local function onStand(inst: Instance)
 	-- streamed in after the buy, or the UpgradeId lands late: draw now and when it does
 	inst:GetAttributeChangedSignal("UpgradeId"):Connect(function()
 		pcall(paint, inst)
+	end)
+	inst.DescendantAdded:Connect(function(d: Instance)
+		if d.Name == "StandSign" then
+			task.defer(function()
+				if d.Parent and d:GetAttribute("ClientDrawn") ~= true then
+					pcall(paint, inst)
+				end
+			end)
+		end
 	end)
 	pcall(paint, inst)
 end

@@ -132,6 +132,37 @@ function BoardText.plotIndexFromName(name: string): number?
 	return if n then tonumber(n) else nil
 end
 
+-- The plot an instance stands on: a PlotIndex attribute on it or an ancestor, else the Plots.PlotN model's own name.
+-- Pure over anything with GetAttribute / Parent / Name, so a test can walk the Hub plot structure with plain tables.
+function BoardText.plotIndexOfChain(inst: any, plotsFolderName: string, indexAttr: string): number?
+	local cur: any = inst
+	while cur do
+		local n = cur:GetAttribute(indexAttr)
+		if type(n) == "number" then
+			return n
+		end
+		local parent = cur.Parent
+		if parent and parent.Name == plotsFolderName then
+			return BoardText.plotIndexFromName(cur.Name)
+		end
+		cur = parent
+	end
+	return nil
+end
+
+-- The player whose plot index is `index` (nil for a free plot or no index).
+function BoardText.ownerOfPlot(players: { any }, index: number?, indexAttr: string): any?
+	if index == nil then
+		return nil
+	end
+	for _, p in players do
+		if p:GetAttribute(indexAttr) == index then
+			return p
+		end
+	end
+	return nil
+end
+
 function BoardText.standSign(name: string, level: number, maxLevel: number, nextCost: number?, unlockAttr: any, ctx: Ctx): StandSign
 	local lockLine = BoardText.unlockLine(unlockAttr, ctx)
 	local isMax = level >= maxLevel

@@ -45,4 +45,23 @@ for _, s in SIZES do
 	end)
 end
 
+-- pre-publish 1: the creature target/boss bar sat underneath the coin plate (HudRects only lists buttons)
+local BB = require("../src/Client/Blaster/BossBarModel")
+for _, s in SIZES do
+	t.test("boss bar sits below the coin plate and stage banner with an 8 px gap " .. s[1], function()
+		local info = L.compute(s[2], s[3], s[4], nil)
+		local hud = L.hud(info, 5, { quest = true, utility = 5, players = true })
+		local W, H = info.viewW, info.viewH
+		local barW = BB.width(W)
+		local top = BB.top(BB.plateBlocks(hud), W, barW, H)
+		local bar = { x = (W - barW) / 2, y = top, w = barW, h = 46 }
+		t.ok(top >= hud.coins.y + hud.coins.h + 8, s[1] .. ": bar top " .. top .. " under the coin plate")
+		if hit({ x = bar.x, y = 0, w = bar.w, h = H }, hud.stage) then
+			t.ok(top >= hud.stage.y + hud.stage.h + 8, s[1] .. ": bar top " .. top .. " under the stage banner")
+		end
+		t.ok(not hit(bar, hud.coins) and not hit(bar, hud.stage), s[1] .. ": bar overlaps neither")
+		t.ok(bar.y + bar.h <= H, s[1] .. ": bar on screen")
+	end)
+end
+
 return t.finish()

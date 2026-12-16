@@ -76,6 +76,21 @@ function BossBarModel.top(blocks: { Rect }, screenW: number, barW: number, scree
 	return math.floor(y + 0.5)
 end
 
+-- The HUD blocks that are not buttons, so HudRects.list never reports them: the coin plate and the stage banner
+-- (Layout.hud rects, design px). The bar sat underneath the coin plate without these (pre-publish 1, Studio v167).
+function BossBarModel.plateBlocks(hud: any): { Rect }
+	local out: { Rect } = {}
+	if type(hud) == "table" then
+		for _, key in { "coins", "stage" } do
+			local r = hud[key]
+			if type(r) == "table" and r.w > 0 and r.h > 0 then
+				table.insert(out, { x = r.x, y = r.y, w = r.w, h = r.h })
+			end
+		end
+	end
+	return out
+end
+
 -- Bar width: 46% of the screen, between 220 and 420 px.
 function BossBarModel.width(screenW: number): number
 	return math.floor(math.clamp(screenW * 0.46, 220, 420))
