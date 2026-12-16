@@ -1227,22 +1227,6 @@
    "class": "L"
   },
   {
-   "kit": "N_Tree_Blossom_M_B",
-   "p": [
-    54.0,
-    -0.05,
-    40.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "L",
-   "nudge": [
-    0.0,
-    -0.05,
-    0.0
-   ]
-  },
-  {
    "kit": "N_Bush_L_A",
    "p": [
     -24.0,
@@ -1927,20 +1911,6 @@
    "note": "N_Tree_Blossom_M_B"
   },
   {
-   "tag": "prop",
-   "c": [
-    54.0,
-    6.0,
-    40.0
-   ],
-   "s": [
-    3.0,
-    12.0,
-    3.0
-   ],
-   "note": "N_Tree_Blossom_M_B"
-  },
-  {
    "tag": "ground",
    "shape": "wedge",
    "c": [
@@ -1971,6 +1941,34 @@
    ],
    "yaw": 270,
    "note": "bank seal"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    52.0,
+    3.0,
+    120.0
+   ],
+   "s": [
+    4.25,
+    6,
+    10.2
+   ],
+   "note": "D_CosyBench_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    30.0,
+    3.0,
+    -38.0
+   ],
+   "s": [
+    10.2,
+    6,
+    10.2
+   ],
+   "note": "N_Rock_L_B"
   }
  ],
  "functional": {

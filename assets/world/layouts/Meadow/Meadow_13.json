@@ -1309,22 +1309,6 @@
    ]
   },
   {
-   "kit": "D_BirdhousePole_A",
-   "p": [
-    50.0,
-    8.0,
-    22.05
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "L",
-   "nudge": [
-    0.0,
-    0.0,
-    0.05
-   ]
-  },
-  {
    "kit": "N_Leaves_Scatter_C",
    "p": [
     20.0,
@@ -3041,6 +3025,34 @@
    ],
    "yaw": 270,
    "note": "bank seal"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -20.0,
+    3.0,
+    40.0
+   ],
+   "s": [
+    8.5,
+    6,
+    3.4
+   ],
+   "note": "D_Bench_B"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    44.0,
+    3.1,
+    -2.0
+   ],
+   "s": [
+    3.4,
+    6,
+    8.5
+   ],
+   "note": "D_Bench_A"
   }
  ],
  "functional": {

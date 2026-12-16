@@ -1522,22 +1522,6 @@
   {
    "kit": "C_LicoriceFence_Run_A",
    "p": [
-    16.0,
-    0.05,
-    -14.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "M",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
-  },
-  {
-   "kit": "C_LicoriceFence_Run_A",
-   "p": [
     48.0,
     0.1,
     -14.0
@@ -1643,22 +1627,6 @@
    "nudge": [
     0.0,
     0.1,
-    0.0
-   ]
-  },
-  {
-   "kit": "C_CottonCandyTree_M_B",
-   "p": [
-    -8.0,
-    0.05,
-    -52.0
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "L",
-   "nudge": [
-    0.0,
-    0.05,
     0.0
    ]
   },
@@ -1940,20 +1908,6 @@
     3.0
    ],
    "note": "chest"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    -8.0,
-    6.0,
-    -52.0
-   ],
-   "s": [
-    3.0,
-    12.0,
-    3.0
-   ],
-   "note": "C_CottonCandyTree_M_B"
   },
   {
    "tag": "prop",
@@ -2368,6 +2322,62 @@
    ],
    "yaw": 180,
    "note": "bank seal"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -45.95,
+    2.8,
+    46.05
+   ],
+   "s": [
+    7.65,
+    5.5,
+    9.35
+   ],
+   "note": "C_ChocolateRock_M_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -46.0,
+    2.75,
+    19.0
+   ],
+   "s": [
+    7.65,
+    5.5,
+    9.35
+   ],
+   "note": "C_ChocolateRock_M_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -21.05,
+    2.85,
+    32.1
+   ],
+   "s": [
+    9.35,
+    5.5,
+    7.65
+   ],
+   "note": "C_ChocolateRock_M_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -22.0,
+    2.75,
+    -32.0
+   ],
+   "s": [
+    7.65,
+    5.5,
+    9.35
+   ],
+   "note": "C_ChocolateRock_M_A"
   }
  ],
  "functional": {

@@ -27,7 +27,9 @@ local Banners = {}
 local Config = Deps.Config
 local localPlayer = Players.LocalPlayer
 
-local BANNER_H = 80
+local FeedPlace = require(script.Parent.FeedPlace)
+local BANNER_H = FeedPlace.HEIGHT -- live2: a compact pill (was 80, covered the bottom-right buttons)
+local XP_CLEAR = FeedPlace.XP_CLEAR
 local gui: ScreenGui
 local uiScale: UIScale
 local rootFrame: Frame
@@ -122,8 +124,8 @@ local function display(b: Pending)
 	if icon_ then
 		icon.Image = icon_.image
 	end
-	label.Position = UDim2.fromOffset(if icon_ then 70 else 22, 4)
-	label.Size = UDim2.new(1, if icon_ then -86 else -38, 1, -8)
+	label.Position = UDim2.fromOffset(if icon_ then 54 else 18, 3)
+	label.Size = UDim2.new(1, if icon_ then -66 else -34, 1, -6)
 	holder.Visible = true
 	face.GroupTransparency = 0
 	holder.Position = UDim2.new(0.5, 0, 1, BANNER_H + 40)
@@ -246,8 +248,8 @@ end
 function Banners.applyLayout(info: any)
 	uiScale.Scale = info.scale
 	rootFrame.Size = UDim2.fromScale(1 / info.scale, 1 / info.scale)
-	bottomMargin = info.margin.bottom + 4
-	holder.Size = UDim2.fromOffset(math.min(560, info.viewW - info.margin.left - info.margin.right - 16), BANNER_H)
+	bottomMargin = info.margin.bottom + 4 + XP_CLEAR
+	holder.Size = UDim2.fromOffset(math.min(FeedPlace.MAX_W, info.viewW - info.margin.left - info.margin.right - 16), BANNER_H)
 	if current then
 		holder.Position = restPosition()
 	end
@@ -277,10 +279,10 @@ function Banners.init(_root: Instance)
 	end
 	faceStroke = found :: UIStroke
 	-- icon overhangs the left edge by 12 px, with a soft glow behind it
-	iconGlow = Ui.frame({ Name = "IconGlow", Size = UDim2.fromOffset(76, 76), AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, -18, 0.5, 0), BackgroundColor3 = Ui.rgb(0xFFFFFF), BackgroundTransparency = 0.78, ZIndex = 9, Visible = false, Active = false }, holder)
+	iconGlow = Ui.frame({ Name = "IconGlow", Size = UDim2.fromOffset(56, 56), AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 0, 0.5, 0), BackgroundColor3 = Ui.rgb(0xFFFFFF), BackgroundTransparency = 0.78, ZIndex = 9, Visible = false, Active = false }, holder)
 	Ui.pill(iconGlow)
-	icon = Ui.make("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Size = UDim2.fromOffset(64, 64), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, 20, 0.5, 0), ScaleType = Enum.ScaleType.Fit, Visible = false, ZIndex = 10 }, holder)
-	label = Ui.text({ text = "", type = "heading", wrapped = true, scaled = true, Size = UDim2.new(1, -40, 1, -8), Position = UDim2.fromOffset(22, 4), ZIndex = 11, align = Enum.TextXAlignment.Left }, face)
+	icon = Ui.make("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Size = UDim2.fromOffset(44, 44), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, 28, 0.5, 0), ScaleType = Enum.ScaleType.Fit, Visible = false, ZIndex = 10 }, holder)
+	label = Ui.text({ text = "", type = "heading", wrapped = true, scaled = true, Size = UDim2.new(1, -40, 1, -6), Position = UDim2.fromOffset(22, 3), ZIndex = 11, align = Enum.TextXAlignment.Left }, face)
 
 	RunService.Heartbeat:Connect(function()
 		local now = os.clock()

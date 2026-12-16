@@ -12,6 +12,16 @@
   "uniqueWhenOverBudget": true,
   "uniqueWhenTrisRatio": 1.5,
   "bakeLayoutPalettes": true,
+  "propCollision": {
+    "note": "live2: decorative props must not sit on stairs or the walking core of a path; these KitId prefixes block the player with one prop slab (plants, grass, flowers, reeds, bushes stay non-colliding).",
+    "decorPrefixes": ["N_", "D_", "C_"],
+    "decorExempt": ["C_Ground", "C_WaferTile", "D_SteppingStones", "D_FootBridge", "D_PicnicBlanket"],
+    "stairPrefixes": ["O_Stairs", "T_Ramp"],
+    "pathPrefixes": ["T_Path"],
+    "pathMargin": 5,
+    "solidPrefixes": ["N_Rock", "N_Boulder", "N_Log", "N_Stump", "N_HayBale", "D_Bench", "D_CosyBench", "D_Crates", "D_Barrels", "O_Crate", "O_Barrel", "C_ChocolateRock", "C_CookieStone", "C_RockCandy", "X_IceBoulder", "St_MooringCrates", "St_RainBarrel"],
+    "maxSlabHeight": 6
+  },
   "maxCollisionBoxes": 12,
   "collisionBoxLimits": {"T_Massif_": 24},
   "noCollisionPrefixes": ["T_Underside_"],
