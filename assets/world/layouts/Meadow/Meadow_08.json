@@ -1113,39 +1113,6 @@
    "class": "M"
   },
   {
-   "kit": "D_GardenArch_A",
-   "p": [
-    -48.0,
-    0.0,
-    0.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "D_GardenArch_B",
-   "p": [
-    48.0,
-    0.0,
-    0.0
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "D_Topiary_A",
-   "p": [
-    -10.0,
-    0.0,
-    -10.0
-   ],
-   "yaw": 0,
-   "solid": false,
-   "class": "L"
-  },
-  {
    "kit": "D_Topiary_B",
    "p": [
     10.05,
@@ -2135,6 +2102,20 @@
     56.0
    ],
    "note": "wall E"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -44.0,
+    3.0,
+    44.0
+   ],
+   "s": [
+    8.5,
+    6,
+    3.4
+   ],
+   "note": "D_Bench_B"
   }
  ],
  "functional": {

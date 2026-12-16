@@ -157,7 +157,12 @@ local function place(cx: number, cy: number)
 	local vs = root.AbsoluteSize
 	local avoid, centre = avoidRects()
 	-- the centre box is a keep-out on phones only (the review's rule); elsewhere the meter sits by the crosshair
-	local useCentre = if FxSettings.form() == "phone" then centre else nil
+	-- live2: tablet and PC too (Cameron: the x4 card sat on the crosshair). With no HUD centre box, keep a box round the
+	-- crosshair clear so the card lands to a side of it.
+	local useCentre = centre
+	if useCentre == nil then
+		useCentre = { x = cx - 150, y = cy - 110, w = 300, h = 220 }
+	end
 	local r = JuiceMath.meterPlaceFit(cx, cy, JuiceMath.meterSizes(FxSettings.form()), vs.X, vs.Y, useCentre, avoid, GAP)
 	h.Size = UDim2.fromOffset(r.w, r.h)
 	h.Position = UDim2.fromOffset(r.x + r.w / 2, r.y + r.h / 2)

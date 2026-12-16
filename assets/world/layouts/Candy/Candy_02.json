@@ -1682,38 +1682,6 @@
   {
    "kit": "C_GumdropBush_L_A",
    "p": [
-    -48.0,
-    0.05,
-    -9.95
-   ],
-   "yaw": 90,
-   "solid": false,
-   "class": "M",
-   "nudge": [
-    0.0,
-    0.05,
-    0.05
-   ]
-  },
-  {
-   "kit": "C_GumdropBush_L_A",
-   "p": [
-    40.05,
-    0.05,
-    24.05
-   ],
-   "yaw": 270,
-   "solid": false,
-   "class": "M",
-   "nudge": [
-    0.05,
-    0.05,
-    0.05
-   ]
-  },
-  {
-   "kit": "C_GumdropBush_L_A",
-   "p": [
     -42.0,
     0.0,
     44.0
@@ -1785,33 +1753,6 @@
     -52.0
    ],
    "yaw": 180,
-   "solid": false,
-   "class": "L"
-  },
-  {
-   "kit": "C_CottonCandyTree_M_C",
-   "p": [
-    54.0,
-    -0.05,
-    5.95
-   ],
-   "yaw": 180,
-   "solid": false,
-   "class": "L",
-   "nudge": [
-    0.0,
-    -0.05,
-    -0.05
-   ]
-  },
-  {
-   "kit": "C_CottonCandyTree_M_A",
-   "p": [
-    -56.0,
-    0.0,
-    24.0
-   ],
-   "yaw": 270,
    "solid": false,
    "class": "L"
   },
@@ -2185,34 +2126,6 @@
   {
    "tag": "prop",
    "c": [
-    54.0,
-    6.0,
-    6.0
-   ],
-   "s": [
-    3.0,
-    12.0,
-    3.0
-   ],
-   "note": "C_CottonCandyTree_M_C"
-  },
-  {
-   "tag": "prop",
-   "c": [
-    -56.0,
-    6.0,
-    24.0
-   ],
-   "s": [
-    3.0,
-    12.0,
-    3.0
-   ],
-   "note": "C_CottonCandyTree_M_A"
-  },
-  {
-   "tag": "prop",
-   "c": [
     39.0,
     6.0,
     -19.0
@@ -2541,6 +2454,48 @@
    ],
    "yaw": 180,
    "note": "bank seal"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -8.0,
+    0.75,
+    30.0
+   ],
+   "s": [
+    6.8,
+    1.5,
+    6.8
+   ],
+   "note": "C_CookieStone_A"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -14.0,
+    0.75,
+    40.0
+   ],
+   "s": [
+    6.8,
+    1.5,
+    6.8
+   ],
+   "note": "C_CookieStone_B"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -22.0,
+    0.75,
+    48.0
+   ],
+   "s": [
+    6.8,
+    1.5,
+    6.8
+   ],
+   "note": "C_CookieStone_C"
   }
  ],
  "functional": {
