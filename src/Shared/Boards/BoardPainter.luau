@@ -282,19 +282,7 @@ end
 -- (Cameron, iPad 16 Dec: a plot without the attribute left its stands reading "Level 1, 60 coins" for good while
 -- the owner kept buying; World.PlotDecor already read the name the same way).
 local function plotIndexOf(inst: Instance): number?
-	local cur: Instance? = inst
-	while cur do
-		local n = cur:GetAttribute(World.PlayerAttributes.PlotIndex)
-		if type(n) == "number" then
-			return n
-		end
-		local parent = cur.Parent
-		if parent and parent.Name == World.Folders.Plots then
-			return BoardText.plotIndexFromName(cur.Name)
-		end
-		cur = parent
-	end
-	return nil
+	return BoardText.plotIndexOfChain(inst, World.Folders.Plots, World.PlayerAttributes.PlotIndex)
 end
 BoardPainter.plotIndexOf = plotIndexOf
 

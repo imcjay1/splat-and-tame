@@ -610,8 +610,11 @@ function Panels.open(name: string, args: any?)
 	end
 	openName = name
 	openArgs = args
-	if (mod.popup == true) ~= shellPopup or (mod.large == true) ~= shellLarge or (mod.large == true or mod.dockCoins == true) ~= shellDocks then
-		sizeWindow() -- a compact card, a full panel and a large panel are different windows
+	-- a compact card, a full panel and a large panel are different windows; a fresh open (nothing on screen yet) also
+	-- re-places the window from the shell, so a position left displaced by a cut-short slide never carries over
+	if not switching or (mod.popup == true) ~= shellPopup or (mod.large == true) ~= shellLarge or (mod.large == true or mod.dockCoins == true) ~= shellDocks then
+		Motion.cancelAll(window)
+		sizeWindow()
 	end
 	ProximityPromptService.Enabled = PanelClose.promptsEnabled(true)
 	closeToken += 1

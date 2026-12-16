@@ -254,7 +254,10 @@ function Motion.activeCount(): number
 end
 
 -- Cancels every motion on inst and its descendants (call before Kit.clear).
+local openRest: { [GuiObject]: { base: UDim2, at: number, handle: any } } = setmetatable({}, { __mode = "k" }) :: any
+
 function Motion.cancelAll(inst: Instance)
+	openRest[inst :: any] = nil -- an open cut short here has no rest to remember
 	for h in live do
 		local a = (h :: any)._anchor
 		if a and (a == inst or a:IsDescendantOf(inst)) then
@@ -780,13 +783,22 @@ function Motion.open(frame: GuiObject, opts: { backdrop: GuiObject?, blur: boole
 		end
 	else
 		local sc = uiScaleOf(frame)
-		local base = frame.Position
+		-- a second open mid-slide must not take the displaced position as its rest (the window crept off screen)
+		local prev = openRest[frame]
+		local base = PanelNav.openBase(if prev then prev.base else nil, if prev then os.clock() - prev.at else math.huge, frame.Position)
+		if prev and prev.handle then
+			pcall(function()
+				prev.handle:cancel(false)
+			end)
+		end
 		sc.Scale = 0.9
 		local from = o.from or Vector2.new(0, 24)
 		frame.Position = offsetPos(base, from.X, from.Y)
 		-- nav10: one timing for every panel (PanelNav.OPEN_SECONDS, 0.2 s): scale, slide and fade finish together
 		table.insert(hs, Motion.tween(sc, PanelNav.OPEN_SECONDS, "decel", { Scale = 1 }))
-		table.insert(hs, Motion.tween(frame, PanelNav.OPEN_SECONDS, "decel", { Position = base }))
+		local slide = Motion.tween(frame, PanelNav.OPEN_SECONDS, "decel", { Position = base })
+		openRest[frame] = { base = base, at = os.clock(), handle = slide }
+		table.insert(hs, slide)
 		if canvas then
 			(frame :: any).GroupTransparency = 1
 			table.insert(hs, Motion.tween(frame, 0.15, "standard", { GroupTransparency = 0 }))
