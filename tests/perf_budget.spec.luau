@@ -153,7 +153,7 @@ local REGISTRY: { [string]: { n: number, why: string } } = {
 	["UI/FeedbackFx.luau"] = { n = 1, why = "bounce pad check at 10 Hz" },
 	["UI/GateSigns.luau"] = { n = 1, why = "near-gate refresh at 2.5 Hz" },
 	["UI/Guide.luau"] = { n = 1, why = "guide beams; writes only when the route or pulse changes" },
-	["UI/Hatch.luau"] = { n = 1, why = "transient: the egg hatch clock, connected only while a hatch plays" },
+	["UI/Hatch.luau"] = { n = 1, why = "transient: the egg hatch clock (tier beats, slow motion, hold-to-speed, the reveal model spin), connected only while a hatch plays; the altar grid reveal uses task.wait and Motion" },
 	["UI/Hud.luau"] = { n = 1, why = "coins roll; the rest at 4 Hz" },
 	["UI/Motion.luau"] = { n = 1, why = "the single UI motion loop" },
 	["UI/Music.luau"] = { n = 1, why = "music crossfades" },

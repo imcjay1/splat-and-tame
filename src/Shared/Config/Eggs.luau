@@ -25,8 +25,9 @@ local Eggs: { Egg } = {
 -- Stage eggs (world spec 4.5.7): sold only at the egg altar of their stage (Outpost and Summit stages
 -- 5, 10, 15 and 20 of each island), never in the hub shop, so they sit in their own list that
 -- EggShop.build never sees. Pool = Stages[stageId].species weighted by that stage's rarityWeights, then
--- the normal Mythic/Secret and finish rolls. price = 0.4 x the stage's gate coins (2 significant figures).
--- Stock is personal: StageShop.stockPerRestock per egg per restock on the global clock (Shop.restockSeconds).
+-- the normal Mythic/Secret and finish rolls. price = StageShop.priceGateFraction (1.0, was 0.4) x the stage's gate
+-- coins (2 significant figures). Pass 9 altar rework (16 Dec): altars never sell out (no stock, no restock), cost
+-- 2.5x what they did and weight Rare and better by StageShop.rareWeightBoost, so each pod is a bigger, rarer moment.
 -- The Meadow_05 egg is "Windmill Pod" (the spec's "Meadow Pod") because MeadowPod is already the hub pod.
 -- Island stage-1 altars (Candy_01, Crystal_01, Storm_01) sell that island's pod from the Eggs list.
 export type StageEgg = {
@@ -39,27 +40,30 @@ export type StageEgg = {
 }
 
 local StageEggs: { StageEgg } = {
-	{ id = "WindmillPod", displayName = "Windmill Pod", stageId = "Meadow_05", island = "Meadow", price = 3300, luckBonus = 1 },
-	{ id = "OrchardPod", displayName = "Orchard Pod", stageId = "Meadow_10", island = "Meadow", price = 100000, luckBonus = 1 },
-	{ id = "BluffPod", displayName = "Bluff Pod", stageId = "Meadow_15", island = "Meadow", price = 310000, luckBonus = 1 },
-	{ id = "CrownPod", displayName = "Crown Pod", stageId = "Meadow_20", island = "Meadow", price = 880000, luckBonus = 1.5 },
-	{ id = "GumdropPod", displayName = "Gumdrop Pod", stageId = "Candy_05", island = "Candy", price = 7600000, luckBonus = 1 },
-	{ id = "JellyPod", displayName = "Jelly Pod", stageId = "Candy_10", island = "Candy", price = 19000000, luckBonus = 1 },
-	{ id = "FizzPod", displayName = "Fizz Pod", stageId = "Candy_15", island = "Candy", price = 170000000, luckBonus = 1 },
-	{ id = "SugarloafPod", displayName = "Sugarloaf Pod", stageId = "Candy_20", island = "Candy", price = 3200000000, luckBonus = 1.5 },
-	{ id = "FrostPod", displayName = "Frost Pod", stageId = "Crystal_05", island = "Crystal", price = 33000000000, luckBonus = 1 },
-	{ id = "GlassPod", displayName = "Glass Pod", stageId = "Crystal_10", island = "Crystal", price = 190000000000, luckBonus = 1 },
-	{ id = "QuarryPod", displayName = "Quarry Pod", stageId = "Crystal_15", island = "Crystal", price = 520000000000, luckBonus = 1 },
-	{ id = "CrownShardPod", displayName = "Crown Shard Pod", stageId = "Crystal_20", island = "Crystal", price = 1600000000000, luckBonus = 1.5 },
-	{ id = "SquallPod", displayName = "Squall Pod", stageId = "Storm_05", island = "Storm", price = 26000000000000, luckBonus = 1 },
-	{ id = "AnvilPod", displayName = "Anvil Pod", stageId = "Storm_10", island = "Storm", price = 88000000000000, luckBonus = 1 },
-	{ id = "NimbusPod", displayName = "Nimbus Pod", stageId = "Storm_15", island = "Storm", price = 340000000000000, luckBonus = 1 },
-	{ id = "ThunderPod", displayName = "Thunder Pod", stageId = "Storm_20", island = "Storm", price = 1440000000000000, luckBonus = 1.5 },
+	{ id = "WindmillPod", displayName = "Windmill Pod", stageId = "Meadow_05", island = "Meadow", price = 8300, luckBonus = 1 },
+	{ id = "OrchardPod", displayName = "Orchard Pod", stageId = "Meadow_10", island = "Meadow", price = 250000, luckBonus = 1 },
+	{ id = "BluffPod", displayName = "Bluff Pod", stageId = "Meadow_15", island = "Meadow", price = 780000, luckBonus = 1 },
+	{ id = "CrownPod", displayName = "Crown Pod", stageId = "Meadow_20", island = "Meadow", price = 2200000, luckBonus = 1.5 },
+	{ id = "GumdropPod", displayName = "Gumdrop Pod", stageId = "Candy_05", island = "Candy", price = 19000000, luckBonus = 1 },
+	{ id = "JellyPod", displayName = "Jelly Pod", stageId = "Candy_10", island = "Candy", price = 47000000, luckBonus = 1 },
+	{ id = "FizzPod", displayName = "Fizz Pod", stageId = "Candy_15", island = "Candy", price = 420000000, luckBonus = 1 },
+	{ id = "SugarloafPod", displayName = "Sugarloaf Pod", stageId = "Candy_20", island = "Candy", price = 8100000000, luckBonus = 1.5 },
+	{ id = "FrostPod", displayName = "Frost Pod", stageId = "Crystal_05", island = "Crystal", price = 82000000000, luckBonus = 1 },
+	{ id = "GlassPod", displayName = "Glass Pod", stageId = "Crystal_10", island = "Crystal", price = 470000000000, luckBonus = 1 },
+	{ id = "QuarryPod", displayName = "Quarry Pod", stageId = "Crystal_15", island = "Crystal", price = 1300000000000, luckBonus = 1 },
+	{ id = "CrownShardPod", displayName = "Crown Shard Pod", stageId = "Crystal_20", island = "Crystal", price = 4000000000000, luckBonus = 1.5 },
+	{ id = "SquallPod", displayName = "Squall Pod", stageId = "Storm_05", island = "Storm", price = 64000000000000, luckBonus = 1 },
+	{ id = "AnvilPod", displayName = "Anvil Pod", stageId = "Storm_10", island = "Storm", price = 220000000000000, luckBonus = 1 },
+	{ id = "NimbusPod", displayName = "Nimbus Pod", stageId = "Storm_15", island = "Storm", price = 840000000000000, luckBonus = 1 },
+	{ id = "ThunderPod", displayName = "Thunder Pod", stageId = "Storm_20", island = "Storm", price = 3600000000000000, luckBonus = 1.5 },
 }
 
 local StageShop = {
-	stockPerRestock = 3, -- per stage egg, per player
-	priceGateFraction = 0.4,
+	priceGateFraction = 1.0, -- 16 Dec: 0.4 -> 1.0 (one pod costs one gate)
+	-- 16 Dec: relative weight on Rare and better at an altar (1.2 = +20%); the hub pods and free first-entry pods
+	-- keep the stage's own weights.
+	rareWeightBoost = 1.2,
+	rareBoostMinRarity = "Rare",
 	altarRadius = 14, -- studs from the EggAltar for BuyStageEgg
 }
 
@@ -77,7 +81,8 @@ local Shop = {
 }
 
 -- Pass 9 egg hatch: one BuyEggs call opens up to maxPerBuy pods of one kind (the server stops early when stock or
--- coins run out). multiCount is the "Open 3" button; "Open all" asks for maxPerBuy.
+-- coins run out). multiCount is the "Open 3" button; "Open all" asks for maxPerBuy. The altar's Open Max (BuyStageEgg
+-- with a count) uses the same cap.
 local Hatch = {
 	multiCount = 3,
 	maxPerBuy = 10,

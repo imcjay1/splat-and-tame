@@ -104,7 +104,16 @@ local Remotes: { [string]: RemoteSpec } = {
 		limit = { perSecond = 2, burst = 3 },
 		owner = "Economy",
 		returns = "TameResult",
-		notes = "Altar egg (Config.Stages[stageId].eggId) on Outpost/Summit stages. Codes: Locked (stage not unlocked), NotEnoughCoins, OutOfStock (Eggs.StageShop.stockPerRestock per restock), PenFull, TooFar (> Eggs.StageShop.altarRadius = 14 studs from the EggAltar), Invalid.",
+		notes = "Altar egg (Config.Stages[stageId].eggId) on Outpost/Summit stages. 16 Dec: altars never sell out (no OutOfStock). Codes: Locked (stage not unlocked), NotEnoughCoins, PenFull, TooFar (> Eggs.StageShop.altarRadius = 14 studs from the EggAltar), Invalid.",
+	},
+	BuyStageEggs = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "stageId", type = "string" }, { name = "count", type = "integer" } },
+		limit = { perSecond = 2, burst = 3 },
+		owner = "Economy",
+		returns = "{ tames: { TameResult }, stopped: ResultCode? }",
+		notes = "16 Dec altar multi-open (Open 3, Open Max, Auto): up to count (1..Config.Eggs.Hatch.maxPerBuy) altar eggs of stageId, each a normal BuyStageEgg. Stops at the first refusal (stopped = its code); refused (Locked, NotEnoughCoins, PenFull, TooFar, Invalid) only when nothing was bought.",
 	},
 	-- Chests and the glider use ProximityPrompt/Touched handled on the server by World: no remote. Bounce pads send BounceLaunch (S2C) so the owning client applies the launch.
 	BuyEgg = {

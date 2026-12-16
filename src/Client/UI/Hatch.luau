@@ -17,6 +17,7 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local Players = game:GetService("Players")
 
+local AltarCopy = require(script.Parent.AltarCopy)
 local Audio = require(script.Parent.Audio)
 local BlasterLink = require(script.Parent.BlasterLink)
 local Blocks7 = require(script.Parent.Blocks7)
@@ -28,6 +29,8 @@ local HatchCopy = require(script.Parent.HatchCopy)
 local HatchModel = require(script.Parent.HatchModel)
 local Motion = require(script.Parent.Motion)
 local Present = require(script.Parent.Present)
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Format = require(script.Parent.Format)
 local ShopModel = require(script.Parent.ShopModel)
 local Silhouette = require(script.Parent.Silhouette)
 local Sounds = require(script.Parent.Sounds)
@@ -49,7 +52,9 @@ export type Hooks = {
 	openShop: (() -> ())?, -- back to the pod shelf when Auto open stops
 	toast: ((text: string, tone: string) -> ())?,
 }
-export type Ctx = { mode: string?, eggId: string?, art: string?, nest: boolean? }
+-- buy / onStop (16 Dec altar Auto): the caller's own buy step (results, or nil and a stop reason) and a callback
+-- with the reason when the run ends; without them Auto open buys from the pod shop as before.
+export type Ctx = { mode: string?, eggId: string?, art: string?, nest: boolean?, buy: (() -> ({ any }?, string?))?, onStop: ((string) -> ())? }
 
 local hooks: Hooks? = nil
 local queue: { { results: { any }, ctx: Ctx, auto: boolean? } } = {}
@@ -126,7 +131,7 @@ local CRACKS: { { { number } } } = {
 	{ { 0.62, 0.42, 0.6, 0.3 }, { 0.6, 0.3, 0.7, 0.22 }, { 0.34, 0.4, 0.3, 0.28 } },
 }
 
-local function drawCracks(parent: Instance, size: number, z: number): { Frame }
+local function drawCracks(parent: Instance, size: number, z: number, colour: number?): { Frame }
 	local stages: { Frame } = {}
 	for i, segs in CRACKS do
 		local layer = Instance.new("Frame")
@@ -141,7 +146,7 @@ local function drawCracks(parent: Instance, size: number, z: number): { Frame }
 			local len = math.sqrt((x2 - x1) ^ 2 + (y2 - y1) ^ 2)
 			local seg = Instance.new("Frame")
 			seg.BorderSizePixel = 0
-			seg.BackgroundColor3 = Ui.rgb(T.colours.ink)
+			seg.BackgroundColor3 = Ui.rgb(colour or T.colours.ink)
 			seg.AnchorPoint = Vector2.new(0.5, 0.5)
 			seg.Position = UDim2.fromOffset((x1 + x2) / 2, (y1 + y2) / 2)
 			seg.Size = UDim2.fromOffset(len + 2, math.max(3, math.floor(size * 0.025)))
@@ -165,6 +170,56 @@ local function creatureArt(parent: Instance, creatureId: string, size: number, z
 	local PetIcon = require(PetsUi.PetIcon)
 	return PetIcon.draw(parent, { config = Config }, creatureId, { Size = UDim2.fromOffset(size, size), Position = UDim2.fromScale(0.5, 0.5),
 		AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = z })
+end
+
+-- 16 Dec: the creature's own model, lit, in a ViewportFrame that the hatch clock spins. nil when the model is not in
+-- ReplicatedStorage.CreatureModels (then the icon is used).
+type Spin = { cam: Camera, centre: Vector3, dist: number, height: number }
+local function modelView(parent: Instance, creatureId: string, size: number, z: number): (ViewportFrame?, Spin?)
+	if Motion.isLowEffects() then
+		return nil, nil
+	end
+	local def = Config.CreatureById[creatureId]
+	local key = def and (def.modelKey or def.id)
+	local folder = ReplicatedStorage:FindFirstChild("CreatureModels")
+	local src = if folder and type(key) == "string" then folder:FindFirstChild(key) else nil
+	if not (src and src:IsA("Model")) then
+		return nil, nil
+	end
+	local model = src:Clone()
+	for _, d in model:GetDescendants() do
+		if d:IsA("Script") or d:IsA("LocalScript") or d:IsA("ParticleEmitter") or d:IsA("Light") or d:IsA("Beam") or d:IsA("Trail") or d:IsA("Sound") then
+			d:Destroy()
+		end
+	end
+	local vp = Instance.new("ViewportFrame")
+	vp.Name = "Model"
+	vp.BackgroundTransparency = 1
+	vp.Size = UDim2.fromOffset(size, size)
+	vp.Position = UDim2.fromScale(0.5, 0.5)
+	vp.AnchorPoint = Vector2.new(0.5, 0.5)
+	vp.ZIndex = z
+	vp.Ambient = Color3.fromRGB(170, 170, 170)
+	vp.LightColor = Color3.new(1, 1, 1)
+	vp.LightDirection = Vector3.new(-0.4, -1, -0.6)
+	model.Parent = vp
+	local ok, cf, ext = pcall(function()
+		return model:GetBoundingBox()
+	end)
+	if not ok then
+		vp:Destroy()
+		return nil, nil
+	end
+	local cam = Instance.new("Camera")
+	cam.FieldOfView = 30
+	local radius = math.max(ext.X, ext.Y, ext.Z) * 0.5
+	local dist = radius / math.tan(math.rad(15)) * 1.2
+	local spin: Spin = { cam = cam, centre = cf.Position, dist = dist, height = dist * 0.25 }
+	cam.CFrame = CFrame.lookAt(cf.Position + Vector3.new(0, spin.height, -dist), cf.Position)
+	cam.Parent = vp
+	vp.CurrentCamera = cam
+	vp.Parent = parent
+	return vp, spin
 end
 
 -- The pet's power as the Pets page shows it, from the pen entry once the state has it.
@@ -196,6 +251,7 @@ end
 type Live = {
 	slot: HatchModel.Slot, col: HatchModel.Column, holder: Frame, pod: CanvasGroup, glow: Frame, cracks: { Frame },
 	art: GuiObject?, fired: { [number]: boolean }, burstDone: boolean, revealDone: boolean, raysOn: boolean,
+	spin: Spin?, buildOn: boolean, darkOn: boolean,
 }
 
 local function sizes(form: string): HatchModel.Sizes
@@ -228,7 +284,13 @@ local function revealCard(stage: Frame, live: Live, form: string)
 	TierWord.build(face, { Name = "Rarity", Size = rs, Position = rp, ZIndex = 22, size = T.type("label", form), text = string.upper(word), rarity = r.rarity })
 	local pp, ps = local_(col.power)
 	local power = powerOf(r.uid)
-	Blocks7.text(face, { text = if power then HatchCopy.render(HatchCopy.power, { power = power }) else "", token = "label", form = form, colour = T.colours.inkSoft,
+	-- 16 Dec: the coin rate beside the power, so a pull's worth reads at once
+	local rate = if type(r.incomePerSecond) == "number" and r.incomePerSecond > 0 then HatchCopy.render(AltarCopy.coinsPerSec, { rate = Format.rate(r.incomePerSecond) }) else nil
+	local function powerLine(pw: string?): string
+		local a = if pw then HatchCopy.render(HatchCopy.power, { power = pw }) else ""
+		return if rate then (if a ~= "" then a .. "   " .. rate else rate) else a
+	end
+	Blocks7.text(face, { text = powerLine(power), token = "label", form = form, colour = T.colours.inkSoft,
 		Size = ps, Position = pp, ZIndex = 22, fit = true, Name = "Power" })
 	local qp, qs = local_(col.pen)
 	Blocks7.text(face, { text = if r.penFull then HatchCopy.penFull else HatchCopy.addedToPen, token = "label", form = form,
@@ -244,7 +306,7 @@ local function revealCard(stage: Frame, live: Live, form: string)
 			local p2 = powerOf(r.uid)
 			local lbl = face:FindFirstChild("Power")
 			if p2 and lbl and lbl:IsA("TextLabel") then
-				lbl.Text = HatchCopy.render(HatchCopy.power, { power = p2 })
+				lbl.Text = powerLine(p2)
 			end
 		end)
 	end
@@ -255,6 +317,10 @@ local function burst(stage: Frame, root: Frame, live: Live)
 	local row = rowOf(r.rarity)
 	local podAbs = live.holder.AbsolutePosition + live.holder.AbsoluteSize / 2
 	live.pod.Visible = false
+	local build = live.holder:FindFirstChild("BuildBeam")
+	if build then
+		build:Destroy()
+	end
 	-- the beam: a column of the rarity colour rising from the pod
 	local beam = Instance.new("Frame")
 	beam.Name = "Beam"
@@ -284,9 +350,42 @@ local function burst(stage: Frame, root: Frame, live: Live)
 	if p.step >= 5 then
 		Audio.duckMusic(2.5)
 	end
-	-- the creature where the pod was
-	local art = creatureArt(live.holder, r.creatureId, math.floor(live.col.pod.w * 0.92), 6)
+	-- 16 Dec tiers: Epic and better punch the camera, Legendary and better drop the rarity banner across the screen,
+	-- a Shiny or Gold gets a second, sparkling pass
+	if p.fx.punch > 0 and not Motion.isReduced() then
+		Motion.punch(stage, p.fx.punch)
+	end
+	if p.fx.banner then
+		local rarityName = (Config.RarityById[r.rarity] or { displayName = r.rarity }).displayName
+		local bandH = math.max(44, T.type("heading", Ui.form()) * 2)
+		local band = Instance.new("Frame")
+		band.Name = "Banner"
+		band.BorderSizePixel = 0
+		band.BackgroundColor3 = Ui.rgb(T.colours.ink)
+		band.BackgroundTransparency = 0.25
+		band.Size = UDim2.new(1, 0, 0, bandH)
+		band.Position = UDim2.fromOffset(0, math.max(8, live.col.pod.y - bandH - 8))
+		band.ZIndex = 26
+		band.Parent = stage
+		TierWord.build(band, { Name = "Rarity", Size = UDim2.fromScale(1, 1), ZIndex = 27, size = math.floor(bandH * 0.62), text = string.upper(rarityName), rarity = r.rarity })
+		if not Motion.isReduced() then
+			Motion.slideIn(band, "left")
+		end
+	end
+	if p.sparkle and not Motion.isReduced() then
+		task.delay(0.35, function()
+			if live.holder.Parent then
+				local at = live.holder.AbsolutePosition + live.holder.AbsoluteSize / 2
+				Motion.confetti(Vector2.new(at.X, at.Y), if Motion.isLowEffects() then 10 else 22, { T.colours.white, T.rarity.Legendary.glow, row.glow })
+			end
+		end)
+	end
+	-- the creature where the pod was: its own model spinning when it is loaded, else its icon
+	local size = math.floor(live.col.pod.w * 0.92)
+	local vp, spin = modelView(live.holder, r.creatureId, size, 6)
+	local art: GuiObject = if vp then vp else creatureArt(live.holder, r.creatureId, size, 6)
 	live.art = art
+	live.spin = spin
 	if not Motion.isReduced() then
 		Motion.popIn(art, { from = 0.3 })
 	end
@@ -314,6 +413,7 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 	local viewH = if info then info.viewH else root.AbsoluteSize.Y
 	local isAuto = auto ~= nil
 	local opts: HatchModel.Opts = { fast = isAuto and fastOn, reduced = Motion.isReduced(), nest = ctx.nest == true or ctx.mode == "nest" }
+	local skipNow: () -> () = function() end
 	local slots, totalT = HatchModel.group(results, rankOf, opts)
 	local S = HatchModel.stage(viewW, viewH, #slots, sizes(form), isAuto, HatchModel.fastAvailable(openedEver()), summary ~= nil)
 	local stage = Instance.new("Frame")
@@ -355,8 +455,9 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 		img.AnchorPoint = Vector2.new(0.5, 0.5)
 		img.Position = UDim2.fromScale(0.5, 0.5)
 		img.ZIndex = 4
-		local cracks = drawCracks(pod, col.pod.w, 5)
-		table.insert(lives, { slot = sl, col = col, holder = holder, pod = pod, glow = glow, cracks = cracks, fired = {}, burstDone = false, revealDone = false, raysOn = false })
+		-- Rare and better: the cracks glow in the rarity colour
+		local cracks = drawCracks(pod, col.pod.w, 5, if sl.plan.fx.glowCracks then rowOf(sl.result.rarity).glow else nil)
+		table.insert(lives, { slot = sl, col = col, holder = holder, pod = pod, glow = glow, cracks = cracks, fired = {}, burstDone = false, revealDone = false, raysOn = false, buildOn = false, darkOn = false })
 	end
 	-- the bottom bar: the hint, and Stop / Faster while Auto open runs
 	-- the first Auto open of the session says what it does on the hint line (its one-time intro)
@@ -390,6 +491,18 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 		end
 		drawFast()
 	end
+	-- 16 Dec: a Skip button after SKIP_AFTER (the screen still taps through from the start); on Auto the bottom bar
+	-- already has Stop and Faster, and holding anywhere fast-forwards instead
+	local skipBtn: Frame? = nil
+	if not isAuto then
+		local bw = math.min(160, math.floor(S.bar.w / 4))
+		local sb = Blocks7.button(stage, { variant = "quiet", text = AltarCopy.skip, form = form, token = "label", Size = UDim2.fromOffset(bw, S.bar.h),
+			Position = UDim2.fromOffset(S.bar.x + S.bar.w - bw, S.bar.y), ZIndex = 40, Name = "Skip", audio = Audio, onClick = function()
+				skipNow()
+			end })
+		sb.Visible = false
+		skipBtn = sb
+	end
 	if summary and S.summary then
 		local parts: { string } = {}
 		for _, c in summary do
@@ -410,6 +523,8 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 		maxBurst = math.max(maxBurst, l.slot.offset + l.slot.plan.burst)
 	end
 	local endAt = math.max(totalT, if #lives == 0 then 1.4 else 0)
+	local holding = false
+	local pressAt = 0
 	local function tap()
 		if t < maxBurst - 0.05 then
 			skipped = true
@@ -418,10 +533,24 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 			ended = true
 		end
 	end
+	skipNow = tap
 	local conns: { RBXScriptConnection } = {}
 	local hit = root:FindFirstChild("Hit") :: TextButton?
 	if hit then
-		table.insert(conns, hit.Activated:Connect(tap))
+		table.insert(conns, hit.Activated:Connect(function()
+			-- on Auto a long press was a fast-forward, not a tap
+			if isAuto and os.clock() - pressAt > 0.3 then
+				return
+			end
+			tap()
+		end))
+		table.insert(conns, hit.MouseButton1Down:Connect(function()
+			pressAt = os.clock()
+			holding = isAuto
+		end))
+		table.insert(conns, hit.MouseButton1Up:Connect(function()
+			holding = false
+		end))
 	end
 	table.insert(conns, UserInputService.InputBegan:Connect(function(input: InputObject, processed: boolean)
 		if processed then
@@ -433,15 +562,51 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 		elseif (k == Enum.KeyCode.ButtonB or k == Enum.KeyCode.Backspace) and auto then
 			auto.on = false
 			auto.reason = "Player"
+		elseif k == Enum.KeyCode.ButtonR2 or k == Enum.KeyCode.LeftShift then
+			holding = isAuto
 		end
 	end))
+	table.insert(conns, UserInputService.InputEnded:Connect(function(input: InputObject)
+		local k = input.KeyCode
+		if k == Enum.KeyCode.ButtonR2 or k == Enum.KeyCode.LeftShift or input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			holding = false
+		end
+	end))
+	local scrim = root:FindFirstChild("Hit") :: GuiObject?
+	local darkNow = 0
 	local started = os.clock()
 	local done = false
 	table.insert(conns, RunService.Heartbeat:Connect(function(dt: number)
 		if done then
 			return
 		end
-		t += dt
+		-- the clock: slow motion through a Legendary build-up, 3x while held on Auto
+		local speed = if holding then HatchModel.HOLD_SPEED else 1
+		local wantDark = 0
+		for _, l in lives do
+			local lt = t - l.slot.offset
+			local fx = l.slot.plan.fx
+			if lt >= l.slot.plan.pauseStart and lt < l.slot.plan.pauseEnd then
+				speed = math.min(speed, fx.slowmo)
+				wantDark = math.max(wantDark, fx.darken)
+			end
+			-- the reveal's model turns slowly
+			if l.spin then
+				local sp = l.spin
+				local a = (t - l.slot.offset - l.slot.plan.burst) * 1.4
+				sp.cam.CFrame = CFrame.lookAt(sp.centre + Vector3.new(math.sin(a) * sp.dist, sp.height, -math.cos(a) * sp.dist), sp.centre)
+			end
+		end
+		-- Epic and better: the screen darkens through the build-up and lifts at the burst
+		if scrim and wantDark ~= darkNow then
+			darkNow = wantDark
+			Motion.tween(scrim, if wantDark > 0 then 0.35 else 0.25, "standard", { BackgroundTransparency = 0.35 - wantDark * 0.6 })
+		end
+		if skipBtn and not skipBtn.Visible and t >= HatchModel.SKIP_AFTER and t < maxBurst then
+			skipBtn.Visible = true
+			Motion.popIn(skipBtn, { from = 0.7 })
+		end
+		t += dt * speed
 		for _, l in lives do
 			local p, lt = l.slot.plan, t - l.slot.offset
 			-- sound cues: each once, and only when it is due now (a skip drops the ones it jumped over)
@@ -467,15 +632,38 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 				for i, layer in l.cracks do
 					layer.Visible = i <= n
 				end
-				-- the extra beat: the pod holds still and glows, rays turn behind it
-				if p.extra and lt >= p.pauseStart then
+				-- Rare and better: a light beam rises out of the pod through the build-up
+				if p.fx.beam and lt >= p.pauseStart and not l.buildOn then
+					l.buildOn = true
+					local bm = Instance.new("Frame")
+					bm.Name = "BuildBeam"
+					bm.BorderSizePixel = 0
+					bm.BackgroundColor3 = Ui.rgb(rowOf(l.slot.result.rarity).glow)
+					bm.BackgroundTransparency = 0.4
+					bm.AnchorPoint = Vector2.new(0.5, 1)
+					bm.Position = UDim2.fromScale(0.5, 0.55)
+					bm.Size = UDim2.new(0.12, 0, 0, l.col.pod.y + l.col.pod.h)
+					bm.ZIndex = 2
+					local bg = Instance.new("UIGradient")
+					bg.Rotation = 90
+					bg.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(1, 0.2) })
+					bg.Parent = bm
+					bm.Parent = l.holder
+					Motion.tween(bm, math.max(0.15, p.pauseEnd - p.pauseStart), "decel", { Size = UDim2.new(0.4, 0, 0, l.col.pod.y + l.col.pod.h) })
+				end
+				-- the build-up: the pod holds still and glows (rays turn behind it from Epic)
+				if (p.extra or p.fx.buildUp > 0) and lt >= p.pauseStart then
 					local g = math.clamp((lt - p.pauseStart) / math.max(0.01, p.pauseEnd - p.pauseStart), 0, 1)
 					l.glow.BackgroundTransparency = 1 - 0.55 * g
 					local sc = Motion.scaleOf(l.pod)
 					sc.Scale = 1 + 0.08 * g
-					if p.rays and not l.raysOn then
+					if p.fx.rise > 0 and not opts.reduced then
+						l.pod.Position = UDim2.fromScale(0.5, 0.5 - p.fx.rise * g)
+					end
+					-- Epic spins beams behind the pod; Legendary and better turn gold rays (and Shiny or Gold their own)
+					if (p.rays or (p.fx.spin and not opts.reduced)) and not l.raysOn then
 						l.raysOn = true
-						Motion.rays(l.holder, rowOf(l.slot.result.rarity).glow)
+						Motion.rays(l.holder, if p.fx.gold then T.rarity.Legendary.glow else rowOf(l.slot.result.rarity).glow)
 					end
 				end
 			elseif not l.burstDone then
@@ -513,10 +701,90 @@ local function bestRarity(results: { any }): string
 	return if b then b.rarity else "Common"
 end
 
+-- 16 Dec altar Open 3 / Open Max: every result pops in as a quick grid of tiles (lowest first, best last), then the
+-- best pull gets the full one-pod moment. Driven by task.wait and Motion (no frame handler of its own).
+local function gridScreen(root: Frame, results: { any }, _ctx: Ctx): (number, boolean)
+	local info = Ui.info
+	local form = Ui.form()
+	local viewW = if info then info.viewW else root.AbsoluteSize.X
+	local viewH = if info then info.viewH else root.AbsoluteSize.Y
+	local sz = sizes(form)
+	local barH = math.max(sz.button, sz.touch)
+	local G = HatchModel.grid(results, rankOf, viewW, viewH, barH)
+	local stage = Instance.new("Frame")
+	stage.Name = "Stage"
+	stage.BackgroundTransparency = 1
+	stage.Size = UDim2.fromScale(1, 1)
+	stage.ZIndex = 2
+	stage.Parent = root
+	local margin = math.max(16, math.floor(viewW * 0.04))
+	local barY = viewH - math.max(16, math.floor(viewH * 0.04)) - barH
+	local hint = Blocks7.text(stage, { text = HatchCopy.tapToSkip, token = "label", form = form, colour = T.colours.white, onColour = true, fit = true,
+		Size = UDim2.fromOffset(viewW - margin * 2, sz.label), Position = UDim2.fromOffset(margin, barY + (barH - sz.label) / 2), ZIndex = 30, Name = "Hint" })
+	local skipped, tapped = false, false
+	local started = os.clock()
+	local hit = root:FindFirstChild("Hit") :: TextButton?
+	local conn = if hit then hit.Activated:Connect(function()
+		tapped = true
+	end) else nil
+	local quick = Motion.isReduced()
+	for i, res in G.order do
+		local c = G.cells[i]
+		local look = rowOf(res.rarity)
+		local holder, face = Blocks7.block(stage, { ramp = "paper", radius = T.radius.card, outline = look.frame or T.outline.normal, edge = T.edge.card, bevel = false,
+			Size = UDim2.fromOffset(c.w, c.h), Position = UDim2.fromOffset(c.x, c.y), ZIndex = 10, Name = "Tile" .. i })
+		local stroke = holder:FindFirstChildWhichIsA("UIStroke", true)
+		if stroke then
+			stroke.Color = Ui.rgb(look.edge)
+		end
+		creatureArt(face, res.creatureId, math.floor(c.w * 0.78), 12)
+		TierWord.build(face, { Name = "Rarity", Size = UDim2.new(1, -8, 0, sz.label), Position = UDim2.new(0, 4, 1, -sz.label - 4), ZIndex = 13,
+			size = math.max(12, math.floor(sz.label * 0.9)), text = string.upper((Config.RarityById[res.rarity] or { displayName = res.rarity }).displayName), rarity = res.rarity })
+		if res.isNewToIndex then
+			local tag = Blocks7.tag(holder, HatchCopy.newStamp, "pink", { Position = UDim2.new(0, -4, 0, -4), ZIndex = 14 })
+			tag.Rotation = -12
+		end
+		if not quick and not tapped then
+			Motion.popIn(holder, { from = 0.4 })
+			local rank = rankOf(res.rarity)
+			playCue(if rank >= 3 then "flashStinger" else "splatPop", "splatPop", if i == #G.order then 0.8 else 0.5)
+			if rank >= 3 then
+				local at = holder.AbsolutePosition + holder.AbsoluteSize / 2
+				Motion.confetti(Vector2.new(at.X, at.Y), if Motion.isLowEffects() then 4 else 10, { look.top, look.base, look.glow })
+			end
+			task.wait(G.step)
+		end
+	end
+	if tapped then
+		skipped = true
+	end
+	tapped = false
+	hint.Text = HatchCopy.tapToContinue
+	local untilT = os.clock() + (if auto then 0.8 else 2.5)
+	while not tapped and os.clock() < untilT do
+		task.wait()
+	end
+	if conn then
+		conn:Disconnect()
+	end
+	stage:Destroy()
+	return os.clock() - started, skipped
+end
+
 local function present(root: Frame, results: { any }, ctx: Ctx)
 	local mode = ctx.mode or (if #results > 1 then "three" else "one")
 	local watched, skipped = 0, false
-	if mode == "all" and #results > 0 then
+	if mode == "grid" and #results > 0 then
+		local w, sk = gridScreen(root, results, ctx)
+		watched += w
+		skipped = skipped or sk
+		local best = HatchModel.best(results, rankOf)
+		if best and HatchModel.bigMoment(best, rankOf) then
+			local w2, sk2 = playScreen(root, { best }, ctx, nil, nil)
+			watched += w2
+			skipped = skipped or sk2
+		end
+	elseif mode == "all" and #results > 0 then
 		local split = HatchModel.split(results, rankOf)
 		local groups = HatchModel.batches(split.shown, 3)
 		if #groups == 0 then
@@ -564,19 +832,30 @@ local function autoLoop(root: Frame, ctx: Ctx)
 	local a = HatchModel.autoNew()
 	auto = a
 	while a.on do
-		local slot, why = HatchModel.nextSlot(h.slots(), ctx.eggId :: string, h.coins())
-		if not slot then
-			a.on, a.reason = false, why or "Stock"
-			break
+		local got: { any }
+		if ctx.buy then
+			local list, why = ctx.buy()
+			if not list or #list == 0 then
+				a.on, a.reason = false, why or "Error"
+				break
+			end
+			got = list
+		else
+			local slot, why = HatchModel.nextSlot(h.slots(), ctx.eggId :: string, h.coins())
+			if not slot then
+				a.on, a.reason = false, why or "Stock"
+				break
+			end
+			local res = Deps.Net.invoke("BuyEgg", slot)
+			if not res or not res.ok then
+				a.on, a.reason = false, (if res then AUTO_REASON[res.code] else nil) or "Error"
+				break
+			end
+			got = { res.data }
 		end
-		local res = Deps.Net.invoke("BuyEgg", slot)
-		if not res or not res.ok then
-			a.on, a.reason = false, (if res then AUTO_REASON[res.code] else nil) or "Error"
-			break
-		end
-		present(root, { res.data }, { mode = "auto", eggId = ctx.eggId, art = ctx.art })
+		present(root, got, { mode = "auto", eggId = ctx.eggId, art = ctx.art })
 		if a.on then
-			HatchModel.autoAfter(a, { res.data }, rankOf)
+			HatchModel.autoAfter(a, got, rankOf)
 		end
 		if a.on then
 			task.wait(0.15) -- the server's EggShopState after the buy lands before the next pick
@@ -585,6 +864,11 @@ local function autoLoop(root: Frame, ctx: Ctx)
 	auto = nil
 	local reason = a.reason or "Player"
 	send("AutoOpenStopped", ClientEvents.autoOpenStopped(a.hatches, reason))
+	if ctx.onStop then
+		-- the altar panel is still open under the hatch: it says why itself and stays ready
+		pcall(ctx.onStop, reason)
+		return
+	end
 	if h.toast then
 		h.toast(HatchCopy.autoStopped[reason] or HatchCopy.autoStopped.Player, if reason == "Rare" or reason == "NewSpecies" then "good" else "info")
 	end
@@ -691,6 +975,21 @@ function Hatch.startAuto(eggId: string, art: string?)
 		introShown("autoOpen")
 	end
 	enqueue({ results = {}, ctx = { mode = "auto", eggId = eggId, art = art }, auto = true })
+end
+
+-- 16 Dec altar Auto: the same Auto open screens, buying through ctx.buy; ctx.onStop(reason) when it ends.
+function Hatch.startAutoWith(ctx: Ctx)
+	if auto ~= nil or ctx.buy == nil then
+		return
+	end
+	if not autoIntroShown and introDue("autoOpen") then
+		autoIntroShown = true
+		autoIntroPending = true
+		introShown("autoOpen")
+	end
+	local c = table.clone(ctx)
+	c.mode = "auto"
+	enqueue({ results = {}, ctx = c, auto = true })
 end
 
 function Hatch.stopAuto()

@@ -319,3 +319,18 @@ are modest: the tiers are a visible progression first and a stat second.
 - **Rebalance.** The model's pet dps rose, so `ratioGrowth` 1.06 -> 1.066 and `endgameFirstMinutes` 45 -> 60, then the
   tuner re-ran (gates, level requirements, rebirth costs, stage eggs). Storm_20 stays at 25.3 hours; the contracts_stages
   and econ9_pacing tests hold.
+
+## 8. Egg altars (16 Dec rework, branch `eggs/altar1`)
+
+- **No stock.** Altars never sell out: the per-restock stock (3 per egg) and its `eggShop.bought["stage:..."]`
+  count are gone. The hub pod shop keeps its own stock and restock (a separate system, unchanged).
+- **Price.** `Eggs.StageShop.priceGateFraction` 0.4 -> 1.0: one altar egg costs one gate of its stage (2.5x).
+  On main's current gates: Windmill Pod 3,300 -> 8,300; Orchard 100K -> 250K; Crown 880K -> 2.2M; Sugarloaf
+  3.2B -> 8.1B; Crown Shard 1.6T -> 4.0T; Thunder 1.44Q -> 3.6Q. Stage-1 altars sell the island pod at the same
+  fraction. `tools/sim/apply_tune9.py` now writes 1.0 x gate.
+- **Odds.** A bought altar egg weights Rare and better by `StageShop.rareWeightBoost` = 1.2 (+20% relative
+  weight; Meadow_10 moves Rare-and-better from 7.0% to 8.3%: Rare 6% -> 7.1%, Epic 1% -> 1.2%). Hub pods and free first-entry pods keep the
+  stage weights. The pity counters still count every altar tame.
+- **Pacing.** The model does not buy pods (section 1), so Storm_20 stays at about 28 hours; `econ9_pacing` and
+  `econ9_budget` pass unchanged. The altar is a coin sink on top of that line, not part of it.
+- **Multi-open.** `BuyStageEggs(stageId, count)` opens up to `Eggs.Hatch.maxPerBuy` (10) per press.

@@ -1148,11 +1148,18 @@ function Engine.create(deps: Deps)
 	-- One roll from a stage's own species list and weights, then that band's Mythic and Secret roll and the
 	-- island's variant roll. Returns the grantTame input (without spending anything). Pass 4: EVERY pod rolls
 	-- this way, so a pod can never give more than the band of the stage it is priced from.
-	local function rollFromStage(s: Dict, ctx: Dict, stage: Dict, luckBonus: number, minRank: number, useSpotlight: boolean, useFinishLuck: boolean): Dict?
+	local function rollFromStage(s: Dict, ctx: Dict, stage: Dict, luckBonus: number, minRank: number, useSpotlight: boolean, useFinishLuck: boolean, altar: boolean?): Dict?
 		local luck = E.luck(s, ctx, luckBonus)
 		local weights, species = stage.rarityWeights, stage.species
 		if minRank > 1 then
 			weights, species = flooredPool(stage, minRank)
+		end
+		-- 16 Dec: a bought altar egg weights Rare and better up (Eggs.StageShop.rareWeightBoost)
+		local shop = Config.Eggs.StageShop
+		if altar and shop.rareWeightBoost then
+			local floorId = shop.rareBoostMinRarity or "Rare"
+			local fr = Config.RarityById[floorId]
+			weights = L.EggShop.boostWeights(Config.Rarities, weights, shop.rareWeightBoost, if fr then fr.rank else 3)
 		end
 		if next(weights) == nil then
 			return nil
@@ -1189,7 +1196,7 @@ function Engine.create(deps: Deps)
 
 	-- A hub pod: rolled from the stage it is priced from (the player's highest stage minus the offset, kept
 	-- inside the pod island's stages), at or above minRarity.
-	local function rollEgg(s: Dict, ctx: Dict, poolIsland: string, luckBonus: number, minRarity: string?, stageOrder: number?): Dict?
+	local function rollEgg(s: Dict, ctx: Dict, poolIsland: string, luckBonus: number, minRarity: string?, stageOrder: number?, altar: boolean?): Dict?
 		local minRank = if minRarity then Config.RarityById[minRarity].rank else 1
 		local order = stageOrder or L.EggShop.podStageOrder(poolIsland, s.data.highestStage, Config.Economy.stage.hubEggStageOffset, islandRange)
 		local stage = Config.Stages[math.clamp(order, 1, stageCount)]
@@ -1201,7 +1208,7 @@ function Engine.create(deps: Deps)
 			end
 			stage = Config.Stages[r.first]
 		end
-		return rollFromStage(s, ctx, stage, luckBonus, minRank, false, false)
+		return rollFromStage(s, ctx, stage, luckBonus, minRank, false, false, altar)
 	end
 
 	-- Pass 9 egg hatch: every opened pod counts (the Faster option unlocks after 10) and a pet that reached the pen
@@ -1412,26 +1419,28 @@ function Engine.create(deps: Deps)
 	end
 
 	-- Altar eggs and first-entry pods: the stage's own list, with its spotlight and late-stage variant bonus.
-	local function rollStageEgg(s: Dict, ctx: Dict, stage: Dict, luckBonus: number): Dict
-		return rollFromStage(s, ctx, stage, luckBonus, 1, true, true) :: Dict
+	local function rollStageEgg(s: Dict, ctx: Dict, stage: Dict, luckBonus: number, altar: boolean?): Dict
+		return rollFromStage(s, ctx, stage, luckBonus, 1, true, true, altar) :: Dict
 	end
 
 	-- Egg ids come from two lists: Eggs.StageEggs (priced at 0.4 x the gate, rolled from the stage) and the
 	-- island pods in Eggs.Eggs (stage-1 altars; rolled from the island pool). stage = where it is bought or won.
-	local function rollEggAt(s: Dict, ctx: Dict, eggId: string, stage: Dict): Dict?
+	-- altar: a bought altar egg (the Rare-and-better weight boost); free first-entry pods pass nil.
+	local function rollEggAt(s: Dict, ctx: Dict, eggId: string, stage: Dict, altar: boolean?): Dict?
 		local stageEgg = Config.StageEggById[eggId]
 		if stageEgg ~= nil then
-			return rollStageEgg(s, ctx, Config.StageById[stageEgg.stageId] or stage, stageEgg.luckBonus)
+			return rollStageEgg(s, ctx, Config.StageById[stageEgg.stageId] or stage, stageEgg.luckBonus, altar)
 		end
 		local egg = Config.EggById[eggId]
 		if egg == nil then
 			return nil
 		end
 		-- An island pod at that island's own altar rolls the altar's stage; anywhere else it is a hub pod.
-		return rollEgg(s, ctx, egg.island, egg.luckBonus, egg.minRarity, if stage.island == egg.island then stage.order else nil)
+		return rollEgg(s, ctx, egg.island, egg.luckBonus, egg.minRarity, if stage.island == egg.island then stage.order else nil, altar)
 	end
 
-	-- Altar egg on an Outpost or Summit stage (BuyStageEgg). Stock is personal and restocks with the hub shop.
+	-- Altar egg on an Outpost or Summit stage (BuyStageEgg). 16 Dec: no stock and no restock, an altar never sells
+	-- out; the price and the Rare-and-better boost keep it a sink.
 	-- The distance check to the EggAltar is the runtime's job (Handlers); everything else is here.
 	function E.buyStageEgg(s: Dict, ctx: Dict, stageId: string): ActionResult
 		local stage = Config.StageById[stageId]
@@ -1452,23 +1461,40 @@ function Engine.create(deps: Deps)
 		if price == math.huge then
 			return fail("Invalid")
 		end
-		refreshRestock(s, ctx)
-		local key = "stage:" .. stageId
-		local bought = s.data.eggShop.bought[key] or 0
-		if bought >= Config.Eggs.StageShop.stockPerRestock then
-			return fail("OutOfStock")
-		end
 		if s.data.coins < price then
 			return fail("NotEnoughCoins")
 		end
-		local input = rollEggAt(s, ctx, eggId, stage)
+		local input = rollEggAt(s, ctx, eggId, stage, true)
 		if not input then
 			return fail("Invalid")
 		end
 		spend(s, price, "StageEgg")
-		s.data.eggShop.bought[key] = bought + 1
 		emit(s, "EggBought", { eggId = eggId, price = price })
 		return ok(hatched(s, E.grantTame(s, ctx, input)))
+	end
+
+	-- 16 Dec altar multi-open (BuyStageEggs: Open 3, Open Max, Auto): up to `count` (Eggs.Hatch.maxPerBuy at most)
+	-- normal buyStageEgg calls. Stops at the first refusal; refused only when nothing was bought.
+	function E.buyStageEggs(s: Dict, ctx: Dict, stageId: string, count: number): ActionResult
+		local hatch = Config.Eggs.Hatch
+		local cap = if hatch then hatch.maxPerBuy else 1
+		if type(count) ~= "number" or count ~= math.floor(count) or count < 1 or count > cap then
+			return fail("Invalid")
+		end
+		local tames: { Dict } = {}
+		local stopped: string? = nil
+		while #tames < count do
+			local res = E.buyStageEgg(s, ctx, stageId)
+			if not res.ok then
+				stopped = res.code
+				break
+			end
+			table.insert(tames, res.data)
+		end
+		if #tames == 0 then
+			return fail(stopped or "Invalid")
+		end
+		return ok({ tames = tames, stopped = stopped })
 	end
 
 	-- Every equipped pet banks `amount` XP (no per-call cap: rewards are Config numbers, not hand-overs).

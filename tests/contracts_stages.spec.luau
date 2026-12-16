@@ -349,14 +349,15 @@ t.test("pet slots on stages 3, 8, 15, 21, 30 and Alphas on 10 and 20", function(
 		.. "Crystal_10:Glacier,Crystal_20:Tundrabell,Storm_10:Thunderpaw,Storm_20:Stormmane")
 end)
 
-t.test("stage eggs: one per outpost 5/10/15/20, priced at 0.4 x gate", function()
+t.test("stage eggs: one per outpost 5/10/15/20, priced at priceGateFraction x gate", function()
+	local frac = Eggs.StageShop.priceGateFraction
 	local stageById = byId(Stages)
 	t.eq(#Eggs.StageEggs, 16)
 	for _, e in Eggs.StageEggs do
 		local st = stageById[e.stageId]
 		t.ok(st.index % 5 == 0, e.id .. " sits on stage 5, 10, 15 or 20")
 		t.eq(st.eggId, e.id)
-		t.near(e.price, 0.4 * coinsOf(st), 0.4 * coinsOf(st) * 0.05, e.id)
+		t.near(e.price, frac * coinsOf(st), frac * coinsOf(st) * 0.05, e.id)
 		t.eq(e.luckBonus, if st.index == 20 then 1.5 else 1, e.id)
 	end
 	t.eq(stageById.Candy_01.eggId, "CandyPod"); t.eq(stageById.Meadow_01.eggId, nil)
