@@ -1224,7 +1224,7 @@ function Engine.create(deps: Deps)
 	end
 
 	-- HatchSeen (pass 9): "pet" = the player looked at a NEW pet; "intro" = a one-time hatch intro was shown.
-	E.HATCH_INTROS = { podOdds = true, autoOpen = true, nest = true } :: { [string]: boolean }
+	E.HATCH_INTROS = { podOdds = true, autoOpen = true, nest = true, podGuide = true, podHow = true } :: { [string]: boolean }
 	function E.hatchSeen(s: Dict, kind: string, id: string): ActionResult
 		local h = s.data.hatch
 		if type(h) ~= "table" or type(id) ~= "string" then

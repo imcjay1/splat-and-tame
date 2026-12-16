@@ -269,8 +269,8 @@ function ShopModel.layout(form: string, wellW: number, wellH: number, n: number,
 	local nameY = artH + (if phone then 6 else 10)
 	local nameH = if phone then 26 else 30
 	local blurbY = nameY + nameH
-	local blurbLines = if phone then 1 else 2
-	local blurbH = math.max(0, math.min(btnY - 6 - blurbY, blurbLines * 20))
+	local blurbLines = if phone then 1 else 3
+	local blurbH = math.max(0, math.min(btnY - 6 - blurbY, blurbLines * 18))
 	local stripW = count * cardW + (count - 1) * gap
 	return {
 		mode = mode, cardW = cardW, cardH = cardH, gap = gap, pad = pad,

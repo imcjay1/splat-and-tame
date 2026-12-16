@@ -75,6 +75,33 @@ function NestModel.promptOn(list: { Slot }): boolean
 	return false
 end
 
+-- The two lines on the pedestal's sign (pass 10): what is happening, and what is inside. "Ready! Tap to collect" when a
+-- pod is ready; "Hatching... 3:12 left" for the soonest growing one; otherwise it says what the nest is for. `copy` has
+-- readyBubble, readyIn ("{time}"), holds ("{pod}"), emptyBubble; nameOf(eggId) is the pod's display name.
+export type Bubble = { line: string, sub: string? }
+function NestModel.bubble(list: { Slot }, copy: { readyBubble: string, readyIn: string, holds: string, emptyBubble: string }, nameOf: (string) -> string?): Bubble
+	local pick: Slot? = nil
+	for _, s in list do
+		if s.status == "ready" then
+			pick = s
+			break
+		end
+	end
+	local line: string
+	if pick then
+		line = copy.readyBubble
+	else
+		pick = NestModel.soonest(list)
+		if pick then
+			line = (string.gsub(copy.readyIn, "{time}", NestModel.timeText((pick :: Slot).left or 0)))
+		else
+			return { line = copy.emptyBubble, sub = nil }
+		end
+	end
+	local name = if (pick :: Slot).eggId then nameOf((pick :: Slot).eggId :: string) else nil
+	return { line = line, sub = if name then (string.gsub(copy.holds, "{pod}", name)) else nil }
+end
+
 -- The slot that is ready first among the growing ones (for the pedestal's one line), or nil.
 function NestModel.soonest(list: { Slot }): Slot?
 	local best: Slot? = nil

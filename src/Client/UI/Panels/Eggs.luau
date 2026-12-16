@@ -39,7 +39,9 @@ return {
 			pods[i] = p
 		end
 		local capH = T.type("label", form) + 14
-		local wellH = math.max(220, (api.contentH or 320) - capH - 10 - 16)
+		-- pass 10: one plain line says what pods are, under the restock clock
+		local explainH = T.type("label", form) + 8
+		local wellH = math.max(220, (api.contentH or 320) - capH - explainH - 10 - 16)
 		local cap = Kit.row(content, capH, 1)
 		local restock = Blocks7.text(cap, { text = restockText(shop), token = "label", form = form, colour = T.colours.inkSoft,
 			align = Enum.TextXAlignment.Left, Size = UDim2.new(0.6, 0, 1, 0), ZIndex = 4, fit = true })
@@ -62,11 +64,14 @@ return {
 				end
 			end)
 		end
-		local well = ShopShelf.render(content, api, rows, { pods = pods, key = "pods", wellH = wellH, order = 2 })
+		local explainRow = Kit.row(content, explainH, 2)
+		Blocks7.text(explainRow, { text = Copy.panels.eggsExplain, token = "label", form = form, colour = T.colours.ink,
+			align = Enum.TextXAlignment.Left, Size = UDim2.fromScale(1, 1), ZIndex = 4, fit = true, Name = "Explain" })
+		local well = ShopShelf.render(content, api, rows, { pods = pods, key = "pods", wellH = wellH, order = 3 })
 		if #rows == 0 then
 			Blocks7.text(well, { text = Copy.panels.eggsEmpty, token = "bodyL", form = form, colour = T.colours.inkSoft, wrap = true,
 				Size = UDim2.new(1, -32, 1, 0), Position = UDim2.fromOffset(16, 0), ZIndex = 3 })
 		end
-		Kit.enter({ cap, well }, api)
+		Kit.enter({ cap, explainRow, well }, api)
 	end,
 }
