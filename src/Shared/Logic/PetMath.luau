@@ -681,7 +681,18 @@ end
 ------------------------------------------------------------------------ auto-attack numbers
 -- Damage of one pet hit before Combat's own clamp. ownerDamage = CombatService.getStats(owner).damage.
 function PetMath.attackDamage(ctx: Ctx, owned: Owned, ownerDamage: number, treePetDamage: number?): number
-	return ctx.D.petHitDamage(ctx.power.attack, ownerDamage, owned.rarity, PetMath.starOf(ctx, owned), treePetDamage or 0)
+	return ctx.D.petHitDamage(ctx.power.attack, ownerDamage, owned.rarity, PetMath.starOf(ctx, owned), treePetDamage or 0, owned.finish)
+end
+
+-- Attack radius in studs of one pet (rarity, stars, finish), grown by `bonus` (tree PetRange + Pet Range stand).
+function PetMath.attackRange(ctx: Ctx, owned: Owned, bonus: number?, hardCap: number): number
+	return ctx.D.petReach(ctx.power.attack, owned.rarity, PetMath.starOf(ctx, owned), owned.finish, bonus or 0, hardCap)
+end
+
+-- What the Pets detail card shows (copy keys PetReach and PetHit in Client/UI/Copy): radius in studs and the hit
+-- as a multiple of the owner's blaster hit, both with no upgrades.
+function PetMath.attackStats(ctx: Ctx, owned: Owned, hardCap: number): { radius: number, damageShare: number }
+	return { radius = PetMath.attackRange(ctx, owned, 0, hardCap), damageShare = PetMath.attackDamage(ctx, owned, 1, 0) }
 end
 
 -- damage.percent for the "Pets" combat stat provider. `folded` is the pet Paint buff Economy already

@@ -30,9 +30,18 @@ end
 ------------------------------------------------------------------------ combat
 -- Creature health is Server/Creatures/CombatMath (Config.Combat.hp); this module only prices a pet's attack.
 -- ownerDamage = CombatService.getStats(owner).damage. attack = Config.PetPower.attack.
-function Design4.petHitDamage(attack: any, ownerDamage: number, rarity: string, star: number, treePetDamage: number): number
+function Design4.petHitDamage(attack: any, ownerDamage: number, rarity: string, star: number, treePetDamage: number, finish: string?): number
+	local fin = if finish ~= nil and attack.finishAttack ~= nil then attack.finishAttack[finish] or 1 else 1
 	return attack.hitShare * math.max(0, num(ownerDamage, 0)) * (attack.rarityAttack[rarity] or 1) * (1 + attack.starAttack * math.max(0, num(star, 0)))
-		* (1 + math.max(0, num(treePetDamage, 0)))
+		* fin * (1 + math.max(0, num(treePetDamage, 0)))
+end
+
+-- Studs one pet reaches from its owner: base x rarity x stars x finish (Shiny, Gold...), then x (1 + bonus) where
+-- bonus is the tree's PetRange plus the Pet Range stand; never past hardCap (Config.Combat.pets.rangeMax).
+function Design4.petReach(attack: any, rarity: string, star: number, finish: string?, bonus: number, hardCap: number): number
+	local fin = if finish ~= nil and attack.finishRange ~= nil then attack.finishRange[finish] or 1 else 1
+	local base = attack.range * ((attack.rarityRange or {})[rarity] or 1) * (1 + (attack.starRange or 0) * math.max(0, num(star, 0))) * fin
+	return math.min(base * (1 + math.max(0, num(bonus, 0))), hardCap)
 end
 
 function Design4.petAttackSeconds(attack: any, treePetAttackSpeed: number): number

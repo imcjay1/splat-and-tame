@@ -4,7 +4,7 @@
 
 export type RarityId = "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary" | "Mythic" | "Secret"
 export type FinishId = "None" | "WetPaint" | "Prism" | "Aurora" | "Stormglass"
-export type UpgradeId = "BlasterRange" | "FireRate" | "PaintStrength" | "PenSpace"
+export type UpgradeId = "BlasterRange" | "FireRate" | "PaintStrength" | "PenSpace" | "PetRange" | "PetPower"
 export type IslandId = "Home" | "Meadow" | "Candy" | "Crystal" | "Storm"
 export type CreatureId = string -- key into Config.Creatures
 export type CreatureUid = string -- unique per owned or live creature, "c_<serverJobShort>_<counter>"

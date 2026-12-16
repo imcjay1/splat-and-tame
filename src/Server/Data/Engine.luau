@@ -31,7 +31,7 @@ local SETTINGS: { [string]: boolean } = { lowEffects = true, music = true, sfx =
 local BOOST_FIELD: { [string]: string } = { Luck = "luckUntil", DoubleCoins = "doubleCoinsUntil", Invite = "inviteUntil", Comeback = "comebackUntil" }
 local LEGENDARY_RANK = 5
 -- Config.Unlocks feature that opens each walk-up stand.
-local STAND_FEATURE: { [string]: string } = { FireRate = "StandFireRate", PaintStrength = "StandPaint", BlasterRange = "StandRange", PenSpace = "StandPen" }
+local STAND_FEATURE: { [string]: string } = { FireRate = "StandFireRate", PaintStrength = "StandPaint", BlasterRange = "StandRange", PenSpace = "StandPen", PetRange = "StandPetRange", PetPower = "StandPetPower" }
 
 local function ok(data: any?): ActionResult
 	return { ok = true, code = "Ok", data = data }

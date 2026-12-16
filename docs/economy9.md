@@ -307,3 +307,15 @@ are modest: the tiers are a visible progression first and a stat second.
   ladder stops at minute 30.
 - **Model only.** Nothing here has been played in Studio. The model assumes a player who claims quests within
   20 seconds, joins half the flocks and takes 60% of rush offers.
+
+## 7. Pet reach (17 Dec, branch pets/reach1)
+
+- **Pets.** Base reach 28 -> 70 studs (Combat.pets hard limit 40 -> 160, owner gate 0.35 -> 0.2 s), hit 25% -> 50% of the
+  owner's hit every 2.0 s (was 3.1). Reach and hit scale by rarity, stars and finish (`PetPower.attack`). A starter team
+  of 4 Commons adds 1.0 blaster-hits of dps against 0.32: the time to tame falls from 15% to 35% against the blaster alone.
+- **Pet Range and Pet Power stands** (`Config.Upgrades`, level 10 costs 109k and 330k coins, percent bonuses that add to the
+  tree's PetRange and PetDamage; Whistle, Fetch and Pack Hunter ranks were raised). The model buys no new stand, so the
+  pacing numbers are the conservative case.
+- **Rebalance.** The model's pet dps rose, so `ratioGrowth` 1.06 -> 1.066 and `endgameFirstMinutes` 45 -> 60, then the
+  tuner re-ran (gates, level requirements, rebirth costs, stage eggs). Storm_20 stays at 25.3 hours; the contracts_stages
+  and econ9_pacing tests hold.

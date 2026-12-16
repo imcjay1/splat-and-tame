@@ -129,4 +129,21 @@ function PetDeps.treeStat(player: Player, stat: string): number
 	return 0
 end
 
+-- Pet Range / Pet Power walk-up stands (Config.Upgrades, value = percent, level 1 = 0).
+local STAND_FOR: { [string]: string } = { PetRange = "PetRange", PetDamage = "PetPower" }
+
+-- The one number the attack code reads: the tree's stat plus the matching stand's bonus (fractions add, like the
+-- other stat providers).
+function PetDeps.bonus(player: Player, stat: string): number
+	local total = PetDeps.treeStat(player, stat)
+	local upgradeId = STAND_FOR[stat]
+	if upgradeId ~= nil and Config.UpgradeById[upgradeId] ~= nil then
+		local ok, v = pcall(DataService.getUpgradeValue, player, upgradeId)
+		if ok and type(v) == "number" and v == v and v > 0 and v ~= math.huge then
+			total += v / 100
+		end
+	end
+	return total
+end
+
 return PetDeps

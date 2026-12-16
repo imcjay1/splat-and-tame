@@ -52,7 +52,7 @@ local ATTACK: any = Config.PetPower.attack
 local COMBAT_PETS: any = Config.Combat.pets
 local A = World.CreatureAttributes
 local REFRESH_SECONDS = 2 -- catches releases, pass changes and anything changed outside this module
-local ATTACK_TICK = 0.2 -- 5 Hz: under Combat's 0.35 s spacing a pet hit lands every 0.4 s at most
+local ATTACK_TICK = 1 / (ATTACK.searchHz or 4) -- 4 Hz: the target search runs only when a pet is due, over one pass of the stage list
 
 type Team = {
 	attr: string,
@@ -498,7 +498,7 @@ local function attackStep(player: Player, now: number, getIndex: () -> PetAttack
 	if not combat or not root or not root:IsA("BasePart") then
 		return
 	end
-	local range = PetAttack.range(ATTACK.range or COMBAT_PETS.range, PetDeps.treeStat(player, "PetRange"), COMBAT_PETS.rangeMax or COMBAT_PETS.range)
+	local range = PetMath.attackRange(CTX, owned, PetDeps.bonus(player, "PetRange"), COMBAT_PETS.rangeMax or COMBAT_PETS.range)
 	local origin = root.Position
 	local stageId = player:GetAttribute(World.PlayerAttributes.CurrentStage)
 	local found = PetAttack.target(state, getIndex(), player.UserId, if type(stageId) == "string" then stageId else nil, origin.X, origin.Y, origin.Z, range)
@@ -509,7 +509,7 @@ local function attackStep(player: Player, now: number, getIndex: () -> PetAttack
 	end
 	local stats = combat.getStats(player)
 	local amount = PetAttack.clampDamage(
-		PetMath.attackDamage(CTX, owned, stats.damage, PetDeps.treeStat(player, "PetDamage")),
+		PetMath.attackDamage(CTX, owned, stats.damage, PetDeps.bonus(player, "PetDamage")),
 		target:GetAttribute(A.MaxHp), COMBAT_PETS.maxDamageFraction
 	)
 	if amount <= 0 then

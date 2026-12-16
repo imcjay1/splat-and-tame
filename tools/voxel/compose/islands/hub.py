@@ -72,6 +72,10 @@ SHOWCASE_SPOT = (-10, 22)   # R10 showcase plinth: behind the gift chest (12.8 s
 PLOT_LOCAL = [("P_SpawnPad_A", 0, SPAWN_Z, 0, "spawn"),
               ("O_UpgradeStand_1_Lite", -24, 13, 90, "stand1"), ("O_UpgradeStand_2_Lite", -24, 29, 180, "stand2"),
               ("O_UpgradeStand_3_Lite", 24, 13, 270, "stand3"), ("O_UpgradeStand_4_Lite", 24, 29, 180, "stand4"),
+              # (pet reach, 17 Dec) Pet Range and Pet Power beside the pen, level with the lawn between the hedge gap and stand 1
+              # (17 studs from it, outside the pad view), clear of the decor beds and the path through the side gap. They reuse the telescope (Range) and blaster (Power)
+              # stand art until the upload agent has meshes for O_UpgradeStand_5_Lite and _6_Lite
+              ("O_UpgradeStand_2_Lite", -24, -4, 90, "stand5"), ("O_UpgradeStand_1_Lite", 24, -4, 270, "stand6"),
               # (hub9c, Studio v139) the chest steps 2 out and 3 forward (12.4 studs from the pad): it frames the view's
               # left corner instead of filling a quarter of it
               ("P_GiftChest_A", -12, SPAWN_Z - 3, 90, "dailyGift"),
