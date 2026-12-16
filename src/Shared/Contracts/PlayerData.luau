@@ -233,7 +233,7 @@ function PlayerData.default(now: number): Data
 		coins = 0,
 		lifetimeCoins = 0,
 		rebirths = 0,
-		upgrades = { BlasterRange = 1, FireRate = 1, PaintStrength = 1, PenSpace = 1 },
+		upgrades = { BlasterRange = 1, FireRate = 1, PaintStrength = 1, PenSpace = 1, PetRange = 1, PetPower = 1 },
 		islands = { Home = true, Meadow = true },
 		indexRewards = {},
 		stages = { Meadow_01 = true },

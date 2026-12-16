@@ -911,7 +911,7 @@ def validate_hub(path: str) -> list[tuple[str, bool, str]]:
             mnum = re.match(r"O_UpgradeStand_(\d+)(?:_Lite)?$", k)
             num = mnum.group(1) if mnum else ("?" if k.startswith("O_UpgradeStand_") else None)
             if not (k.startswith("O_UpgradeStand_") or k.startswith("St_UpgradeStand")) or (
-                    num and uid in order and num != str(order.index(uid) + 1)):
+                    num and uid in order and order.index(uid) < 4 and num != str(order.index(uid) + 1)):
                 kit_bad.append(f"{pid} slot {st.get('slot')} {k} ({uid})")
         for a_i, a in enumerate(stands):
             for b in stands[a_i + 1:]:
@@ -923,6 +923,8 @@ def validate_hub(path: str) -> list[tuple[str, bool, str]]:
         # left to right, then front to back, as seen from the spawn pad facing the plot front
         seen = [st.get("upgradeId") for st in sorted(stands, key=lambda st: (
             round(float((np.array(st["p"])[[0, 2]] - sp) @ right)), -float((np.array(st["p"])[[0, 2]] - sp) @ fr)))]
+        # (pet reach) stands 5 and 6 stand beside the pen, off the left-to-right row of the first four
+        seen = [u for u in seen if u in order[:4]]
         if seen != order[:len(seen)]:
             order_bad.append(f"{pid} {seen}")
         for st in stands:
