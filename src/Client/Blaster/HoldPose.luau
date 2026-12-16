@@ -4,8 +4,9 @@
 -- faces instead of swinging at the hip. Walk and idle animations keep playing on everything else.
 --
 -- Client-only and cosmetic: each client poses every character it sees, so everyone sees everyone's hold. It writes
--- the shoulder Motor6D's Transform in Stepped (after the Animator has applied the frame's animation, before the
--- frame is drawn), eased in and out over EASE seconds when a blaster appears or goes. One Stepped handler for all
+-- the shoulder Motor6D's Transform in BindToRenderStep at Camera+1 (live1: Stepped raced the Animator on live
+-- servers, so some frames drew the animated swing and some the hold and the blaster jumped up and down; at render
+-- time the frame's animation is already applied), eased in and out over EASE seconds. One render-step handler for all
 -- characters (registered in tests/perf_budget.spec.luau); characters are found by events, never by a scan.
 -- The shoulder is a Motor6D or an AnimationConstraint (HoldPoseLogic). R15: RightUpperArm.RightShoulder, raised about the torso's X axis. R6: Torso["Right Shoulder"], whose joint
 -- frame is turned 90 degrees, so the same raise is about its Z axis (what the old toolnone pose did).
@@ -20,7 +21,7 @@ local HoldPose = {}
 local RAISE = math.rad(88) -- arm out level with the shoulder (a touch under, so it reads as relaxed)
 local EASE = 0.15
 
-type Entry = { character: Model, motor: any?, r6: boolean, weight: number }
+type Entry = { character: Model, motor: any?, r6: boolean, weight: number, last: CFrame?, base: CFrame }
 
 local entries: { [Model]: Entry } = {}
 local started = false
@@ -38,7 +39,7 @@ local function track(character: Model)
 	if entries[character] then
 		return
 	end
-	local e: Entry = { character = character, motor = nil, r6 = false, weight = 0 }
+	local e: Entry = { character = character, motor = nil, r6 = false, weight = 0, last = nil, base = CFrame.identity }
 	entries[character] = e
 	character.Destroying:Connect(function()
 		entries[character] = nil
@@ -75,7 +76,15 @@ local function step(dt: number)
 		local raise = CFrame.Angles(HoldPoseLogic.raiseAngles(e.r6, a))
 		-- the animation's shoulder swing fades out as the hold fades in (a Motor6D or an AnimationConstraint)
 		local m = motor :: any
-		m.Transform = (m.Transform :: CFrame):Lerp(CFrame.identity, e.weight) * raise
+		-- if no animation rewrote the joint since our last write, start from the animation's value we saw then, not
+		-- our own output (reading back our write would compound the raise every frame)
+		local cur = m.Transform :: CFrame
+		if e.last == nil or cur ~= e.last then
+			e.base = cur
+		end
+		local out = e.base:Lerp(CFrame.identity, e.weight) * raise
+		m.Transform = out
+		e.last = out
 	end
 end
 
@@ -94,9 +103,7 @@ function HoldPose.start()
 	for _, p in Players:GetPlayers() do
 		onPlayer(p)
 	end
-	RunService.Stepped:Connect(function(_t: number, dt: number)
-		step(dt)
-	end)
+	RunService:BindToRenderStep("SplatHoldPose", Enum.RenderPriority.Camera.Value + 1, step)
 end
 
 return HoldPose

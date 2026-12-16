@@ -68,6 +68,7 @@ function QuestChip.applyLayout(info: any, r: { x: number, y: number, w: number, 
 		return
 	end
 	rect = if r and r.h > 0 then r else nil
+	els.info = info
 	phone = info.form == "phone"
 	scale = info.scale
 	formNow = info.form
@@ -99,7 +100,7 @@ local function buildRow(row: QuestModel.Row, i: number, y: number): Frame
 		(icon :: any).ImageTransparency = 0.5
 	end
 	local textX = is + 8
-	local rightW = 56
+	local rightW = Layout.questCounterW(Theme7.type("label", formNow, scale))
 	local lineH = H - 12 - 4 -- the line above, the 12 px bar below
 	local labelSize = Theme7.type("label", formNow, scale)
 	if row.done then
@@ -186,6 +187,25 @@ function QuestChip.refresh()
 		end
 		table.insert(els.rows, { holder = buildRow(row, i, y) })
 		y += Layout.QUEST_ROW_H + 4
+	end
+	-- live1: width fits the longest line plus the fixed count column, capped (Layout.questWidthFor)
+	local okW, need = pcall(function(): number
+		local TextService = game:GetService("TextService")
+		local labelSize = Theme7.type("label", formNow, scale)
+		local widest = 0
+		for i, row in view.rows do
+			if i > 3 then
+				break
+			end
+			local v = TextService:GetTextSize(QuestAdapter.text(row), labelSize, Enum.Font.GothamBold, Vector2.new(4000, 200))
+			widest = math.max(widest, v.X)
+		end
+		local is = math.max(24, math.ceil(24 / scale))
+		return 24 + is + 8 + widest + 6 + Layout.questCounterW(labelSize)
+	end)
+	if okW and rect then
+		local w = if els.info then Layout.questWidthFor(els.info, rect.x, rect.w, need) else rect.w
+		els.holder.Size = UDim2.fromOffset(w, rect.h)
 	end
 	tick += 1
 end
