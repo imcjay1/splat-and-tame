@@ -225,7 +225,7 @@ t.test("panel rows: a Candy player's Meadow pod is labelled, sorted after the be
 	t.ok(meadow ~= nil)
 	t.eq(meadow.markerText, "Earlier island: lower value")
 	t.eq(meadow.islandName, Config.IslandById.Meadow.displayName)
-	t.ok(string.find(meadow.valueText :: string, "About ", 1, true) ~= nil and string.find(meadow.valueText :: string, "pays back in about", 1, true) ~= nil, meadow.valueText)
+	t.ok(string.find(meadow.valueText :: string, "Makes ", 1, true) ~= nil and string.find(meadow.valueText :: string, "Earns back its price in", 1, true) ~= nil, meadow.valueText)
 	-- The second tap is asked for exactly when the Meadow pod pays back CONFIRM_PAYBACK_RATIO times slower than
 	-- the best pod (or eats the wallet). Since pass 4 an old island's summit band is closer in value than it was.
 	local function payback(island: string): number

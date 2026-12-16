@@ -11,6 +11,8 @@
 local Copy = require(script.Parent.Parent.Copy)
 local Deps = require(script.Parent.Parent.Deps)
 local Format = require(script.Parent.Parent.Format)
+local HatchCopy = require(script.Parent.Parent.HatchCopy)
+local PodShopMarker = require(script.Parent.Parent.PodShopMarker)
 local MapModel7 = require(script.Parent.Parent.MapModel7)
 local StageActions = require(script.Parent.Parent.StageActions)
 local Blocks7 = require(script.Parent.Parent.Blocks7)
@@ -102,17 +104,31 @@ return {
 		---------------------------------------------------------------- header: Home, a quiet paper action
 		local slot: Instance? = api.headerRight
 		local homeHolder: Instance? = nil
+		local podHolder: Instance? = nil
 		if slot and slot.Parent then
 			clearNamed(slot, "MapHome")
 			local shellH: number = if type(api.shell) == "table" and type(api.shell.header) == "number" then api.shell.header else T.pick(T.component.panel.header.height, form)
 			local hh = math.min(shellH - 12, T.pick(T.component.button.height.medium, form))
+			local homeW = if form == "phone" then 104 else 124
 			homeHolder = Blocks7.button(slot, {
 				variant = "quiet", text = Copy.buttons.home, icon = "island_hub", form = form, token = "label", Name = "MapHome",
-				Size = UDim2.fromOffset(if form == "phone" then 104 else 124, hh), ZIndex = 5, audio = api.audio,
+				Size = UDim2.fromOffset(homeW, hh), Position = UDim2.new(1, 0, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5), ZIndex = 5, audio = api.audio,
 				onClick = function()
 					if StageActions.travel("Home") then
 						api.close()
 					end
+				end,
+			})
+			-- pass 10: the Pod Shop has a Map entry too: it closes the map and shows the gold arrow and path there. A phone
+			-- header is narrow, so there it is the pod picture alone; the world sign and the arrow carry the name.
+			local podW = if form == "phone" then 48 else 132
+			clearNamed(slot, "MapPodShop")
+			podHolder = Blocks7.button(slot, {
+				variant = "quiet", text = if form == "phone" then "" else HatchCopy.pod.shopMarker, icon = "egg", form = form, token = "label", Name = "MapPodShop",
+				Size = UDim2.fromOffset(podW, hh), Position = UDim2.new(1, -(homeW + 12), 0.5, 0), AnchorPoint = Vector2.new(1, 0.5), ZIndex = 5, audio = api.audio,
+				onClick = function()
+					api.close()
+					PodShopMarker.point(20)
 				end,
 			})
 		end
@@ -443,6 +459,9 @@ return {
 			if scroller and scrollWas then
 				scroller.ScrollBarThickness = scrollWas.thickness
 				scroller.ScrollingEnabled = scrollWas.enabled
+			end
+			if podHolder then
+				podHolder:Destroy()
 			end
 			if homeHolder then
 				homeHolder:Destroy()

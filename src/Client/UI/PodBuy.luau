@@ -18,6 +18,9 @@ local DropTable = require(script.Parent.DropTable)
 local NestChooser = require(script.Parent.NestChooser)
 local HatchCopy = require(script.Parent.HatchCopy)
 local NestModel = require(script.Parent.NestModel)
+local PodHelp = require(script.Parent.PodHelp)
+local PodHow = require(script.Parent.PodHow)
+local PodShopMarker = require(script.Parent.PodShopMarker)
 local ClientEvents = require(script.Parent.ClientEvents)
 local Theme7 = require(script.Parent.Theme7)
 
@@ -29,7 +32,7 @@ function PodBuy.copy(): PanelModels.PodCopy
 	local panels = Copy.panels :: any
 	return {
 		best = panels.eggsBest, earlierLow = panels.eggsEarlierLow, locked = panels.eggsLocked,
-		income = panels.eggsIncome, payback = panels.eggsPayback, noIncome = panels.eggsNoIncome,
+		income = panels.eggsIncome, incomeOne = panels.eggsIncomeOne, payback = panels.eggsPayback, noIncome = panels.eggsNoIncome,
 		confirmWallet = panels.eggsConfirmWallet, confirmPayback = panels.eggsConfirmPayback,
 	}
 end
@@ -41,7 +44,10 @@ function PodBuy.rows(api: any): { PanelModels.PodRow }
 	local shop = api.eggShop()
 	local cfg = api.config
 	local rows = ShopModel.mergePods(PanelModels.podRows(shop.slots, cfg.EggById, cfg.IslandById, cfg.Stages, (api.state() :: any).highestStage or 1, api.coins(),
-		Deps.EggValue, PodBuy.copy(), { rate = Format.rate, render = Copy.render }))
+		Deps.EggValue, PodBuy.copy(), { rate = PodHelp.rate, render = Copy.render, duration = PodHelp.duration,
+		income = function(n: number): string
+			return PodHelp.incomeLine(PodBuy.copy(), n)
+		end }))
 	if #rows == 0 then
 		return rows
 	end
@@ -73,6 +79,7 @@ local function refused(api: any, code: string?)
 			api.audio.play("denied", 0.5)
 		end
 		api.toasts.showText("podTooFar", (Copy.panels :: any).eggsTooFar, "bad", 3)
+		PodShopMarker.point(12) -- and show the way: the gold arrow and path to the Pod Shop
 		return
 	end
 	api.toasts.showCode(code or "Busy")
@@ -138,6 +145,13 @@ function PodBuy.odds(api: any, row: PanelModels.PodRow)
 		NestChooser.open(api, row, function(tierId: string)
 			PodBuy.nest(api, row, tierId)
 		end)
+	end)
+end
+
+-- The (i) button: the plain "How pods work" card, which can go on to the drop table.
+function PodBuy.how(api: any, row: PanelModels.PodRow)
+	PodHow.open(api, row, function()
+		PodBuy.odds(api, row)
 	end)
 end
 

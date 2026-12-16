@@ -61,6 +61,15 @@ function ClientEvents.podOddsOpened(bestRank: number, eggId: string): string
 	return string.format("%d|%s", math.floor(bestRank), clean(eggId))
 end
 
+function ClientEvents.podHowOpened(eggId: string): string
+	return string.format("1|%s", clean(eggId))
+end
+
+-- The first-time pod walk: step 1 shop, 2 buy, 3 nest, 4 collect; outcome "shown", "step", "done" or "skipped".
+function ClientEvents.podGuide(step: number, outcome: string): string
+	return string.format("%d|%s", math.floor(step), clean(outcome))
+end
+
 function ClientEvents.equipBestUsed(changed: boolean, source: string): string
 	return string.format("%d|%s", if changed then 1 else 0, clean(source))
 end

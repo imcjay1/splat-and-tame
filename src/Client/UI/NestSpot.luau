@@ -30,7 +30,7 @@ local TAG = Deps.World.Tags.PaintNest or "PaintNest"
 export type Hooks = { open: () -> (), toast: (text: string, tone: string) -> () }
 local hooks: Hooks? = nil
 
-type Spot = { part: BasePart, gui: BillboardGui, line: TextLabel, icon: ImageLabel, prompt: ProximityPrompt, wobbling: boolean }
+type Spot = { part: BasePart, gui: BillboardGui, line: TextLabel, sub: TextLabel, icon: ImageLabel, prompt: ProximityPrompt, wobbling: boolean }
 local spots: { [Instance]: Spot } = {}
 local told: { [string]: boolean } = {} -- "slot:startedAt" already announced as ready
 
@@ -81,7 +81,7 @@ local function build(inst: Instance)
 	end
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "NestBoard"
-	gui.Size = UDim2.fromOffset(200, 86)
+	gui.Size = UDim2.fromOffset(280, 110)
 	gui.StudsOffsetWorldSpace = Vector3.new(0, part.Size.Y / 2 + 3.2, 0)
 	gui.MaxDistance = 70
 	gui.LightInfluence = 0
@@ -98,10 +98,11 @@ local function build(inst: Instance)
 	local line = Instance.new("TextLabel")
 	line.Name = "Line"
 	line.BackgroundTransparency = 1
-	line.Size = UDim2.new(1, 0, 0, 34)
+	line.Size = UDim2.new(1, 0, 0, 30)
 	line.Position = UDim2.fromOffset(0, 48)
 	line.FontFace = Blocks7.font(T.typeFont("heading"))
-	line.TextSize = 22
+	line.TextSize = 20
+	line.TextScaled = true -- "Hatching... 3:12 left" must fit the sign
 	line.TextColor3 = Color3.new(1, 1, 1)
 	line.Text = N.title
 	local stroke = Instance.new("UIStroke")
@@ -109,6 +110,21 @@ local function build(inst: Instance)
 	stroke.Color = Ui.rgb(T.colours.ink)
 	stroke.Parent = line
 	line.Parent = gui
+	local sub = Instance.new("TextLabel")
+	sub.Name = "Sub"
+	sub.BackgroundTransparency = 1
+	sub.Size = UDim2.new(1, 0, 0, 24)
+	sub.Position = UDim2.fromOffset(0, 80)
+	sub.FontFace = Blocks7.font(T.typeFont("label"))
+	sub.TextSize = 16
+	sub.TextScaled = true
+	sub.TextColor3 = Color3.new(1, 1, 1)
+	sub.Text = ""
+	local subStroke = Instance.new("UIStroke")
+	subStroke.Thickness = 2
+	subStroke.Color = Ui.rgb(T.colours.ink)
+	subStroke.Parent = sub
+	sub.Parent = gui
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "NestPrompt"
@@ -125,7 +141,7 @@ local function build(inst: Instance)
 			hooks.open()
 		end
 	end)
-	spots[inst] = { part = part, gui = gui, line = line, icon = icon :: ImageLabel, prompt = prompt, wobbling = false }
+	spots[inst] = { part = part, gui = gui, line = line, sub = sub, icon = icon :: ImageLabel, prompt = prompt, wobbling = false }
 end
 
 local function drop(inst: Instance)
@@ -157,10 +173,14 @@ local function tick()
 			end
 		end
 	end
-	local text = if ready > 0 then N.ready elseif soon then NestModel.timeText(soon.left or 0) else N.title
+	local bubble = NestModel.bubble(list, N, function(eggId: string): string?
+		local egg = Deps.Config.EggById[eggId]
+		return if egg then egg.displayName else nil
+	end)
 	local promptOn = NestModel.promptOn(list)
 	for _, spot in spots do
-		spot.line.Text = text
+		spot.line.Text = bubble.line
+		spot.sub.Text = bubble.sub or ""
 		if spot.prompt.Enabled ~= promptOn then
 			spot.prompt.Enabled = promptOn
 		end

@@ -166,6 +166,20 @@ function Targets.world(key: string): Instance?
 	if #hub > 0 then
 		return nearestOf(hub)
 	end
+	if key == "PodShop" then
+		-- pass 10: the Pod Shop sign's anchor (UI/PodShopMarker), found over the hub's pod stands
+		local ok, Marker = pcall(require, UI:WaitForChild("PodShopMarker") :: ModuleScript)
+		return if ok and type(Marker) == "table" then (Marker :: any).target() else nil
+	elseif key == "PaintNest" then
+		local mine: { Instance } = {}
+		for _, inst in CollectionService:GetTagged(World.Tags.PaintNest) do
+			local plot = inst:GetAttribute("PlotIndex")
+			if inst:IsDescendantOf(Workspace) and (plot == nil or plot == myPlot()) then
+				table.insert(mine, inst)
+			end
+		end
+		return nearestOf(mine)
+	end
 	if key == "Bridge" then
 		return nearestOf(tagged(World.Tags.Waypoint, "StageId", "Meadow_01"))
 	end

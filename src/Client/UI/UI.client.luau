@@ -137,6 +137,9 @@ Notify.init({
 Present.setBlockedProbe(Panels.isOpen)
 -- R1 Quiet first minute: the first-session pop-up budget sits in front of Present
 require(UI.FirstSession).start()
+-- Pass 10 pods in plain words: the Pod Shop sign in the world, and the first-time walk (shop, buy, nest, collect)
+require(UI.PodShopMarker).init()
+require(UI.PodGuide).start()
 Present.onBusyChanged(function(busy: boolean)
 	Toasts.setPaused(busy, "present")
 	Hud.setCentreBusy(busy) -- pass 7: only the coin plate stays while a centre moment plays

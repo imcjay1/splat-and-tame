@@ -53,10 +53,10 @@ Copy.unlockCards = {
 	EggShop = { title = "Pods unlocked", body = "Buy pods for a chance at creatures you have not found yet." },
 	TravelMap = { title = "Map unlocked", body = "Jump to any stage you have opened." },
 	RushQuests = { title = "Rush quests", body = "A timed challenge appears as you play. Beat the clock for a big reward." },
-	Fusion = { title = "Fusion unlocked", body = "Spend copies to add stars to a pet. Stars boost every stat." },
+	Fusion = { title = "Fusion unlocked", body = "Spend spare copies of a pet to give it stars. Stars make that pet stronger." },
 	WeeklyQuests = { title = "Weekly quests", body = "Five goals a week. Finish them all for a special pod." },
 	MakeShiny = { title = "Make Shiny", body = "Enough copies turn a pet Shiny. Shiny pets are much stronger." },
-	MakeGold = { title = "Make Gold", body = "A Shiny pet with 2 stars can become Gold." },
+	MakeGold = { title = "Make Gold", body = "A Shiny pet with 2 stars can turn Gold. Gold pets earn the most coins." },
 	Rebirth = { title = "Rebirth unlocked", body = "Start your coins again for double income and a permanent perk." },
 } :: { [string]: { title: string, body: string } }
 -- The one line every other feature says in a gate's unlock beat (UI pass 7, QA ui7b N5). These features open at a
