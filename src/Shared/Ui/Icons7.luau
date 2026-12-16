@@ -294,6 +294,7 @@ Icons7.setting = {
 	["lowEffects"] = "lightning",
 	["music"] = "music",
 	["reducedMotion"] = "clock",
+	["rewardsFull"] = "medal",
 	["sfx"] = "sound",
 	["skipCinematics"] = "skip",
 }

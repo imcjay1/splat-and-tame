@@ -65,6 +65,8 @@ local PlayerData = {}
 --    settings.volMusic, volSfx, volUi, volAmbient (0..1 in quarters, default 1), the Settings volume rows. The music
 --    and sfx switches stay as the mutes.
 PlayerData.VERSION = 4
+-- 16 Dec reward bundling (no version bump, additive): settings.rewardsFull (off = "Compact" reward pop-ups, the default;
+--    on = "Full": every reward moment on the combined Rewards card).
 -- Volume settings (pass 9), set with the SetVolume remote; values are snapped to quarters.
 PlayerData.VOLUME_KEYS = { "volMusic", "volSfx", "volUi", "volAmbient" }
 -- The DataStore name stays "PlayerData_v1": profiles carry their own version and migrate on load.
@@ -149,7 +151,7 @@ export type Data = {
 	title: string, -- equipped Config.Achievements.titles id, "" = none
 	weekBoard: { week: number, tamesAt: number }, -- the weekly hub board: stats.tames when this week (Retention4.weekOf) was first seen; this week's tames = stats.tames - tamesAt
 
-	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean, uiSmall: boolean, uiLarge: boolean, volMusic: number, volSfx: number, volUi: number, volAmbient: number },
+	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean, uiSmall: boolean, uiLarge: boolean, rewardsFull: boolean, volMusic: number, volSfx: number, volUi: number, volAmbient: number },
 
 	-- pass 4 (v3)
 	copies: { [string]: number }, -- CreatureId -> unspent copies (Config.PetPower: what fusion spends)
@@ -273,7 +275,7 @@ function PlayerData.default(now: number): Data
 		weekBoard = { week = 0, tamesAt = 0 },
 		-- v4 (14 Dec movement): alwaysSprint is the sprint toggle (touch tile and Settings); autoRun means the player uses
 		-- auto-run (the tile is highlighted). It never starts a run on join: running starts with a tap or R each session.
-		settings = { lowEffects = false, music = true, sfx = true, skipCinematics = false, reducedMotion = false, alwaysSprint = false, autoRun = false, uiSmall = false, uiLarge = false, volMusic = 1, volSfx = 1, volUi = 1, volAmbient = 1 },
+		settings = { lowEffects = false, music = true, sfx = true, skipCinematics = false, reducedMotion = false, alwaysSprint = false, autoRun = false, uiSmall = false, uiLarge = false, rewardsFull = false, volMusic = 1, volSfx = 1, volUi = 1, volAmbient = 1 },
 		copies = {},
 		level = 1,
 		xp = 0,
@@ -816,7 +818,7 @@ export type ClientState = {
 	boosts: { luckUntil: number, doubleCoinsUntil: number, inviteUntil: number, comebackUntil: number },
 	offline: { pendingCoins: number, pendingSeconds: number },
 	stats: { tames: number, mythics: number, secrets: number, playSeconds: number, bestCombo: number }, -- pass 9: the last two, for achievement bars
-	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean, uiSmall: boolean, uiLarge: boolean, volMusic: number, volSfx: number, volUi: number, volAmbient: number },
+	settings: { lowEffects: boolean, music: boolean, sfx: boolean, skipCinematics: boolean, reducedMotion: boolean, alwaysSprint: boolean, autoRun: boolean, uiSmall: boolean, uiLarge: boolean, rewardsFull: boolean, volMusic: number, volSfx: number, volUi: number, volAmbient: number },
 	-- pass 9: achievements claimed, the equipped title, and the alphas tamed (an achievement counts them)
 	achievements: { claimed: { [string]: boolean } },
 	title: string,
