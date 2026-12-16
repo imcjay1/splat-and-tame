@@ -298,13 +298,13 @@ t.test("look attributes and the pet view carry variant, fuse tier, star, uid and
 end)
 
 ------------------------------------------------------------------------ pass 4: auto-attack numbers
-t.test("attack: 25% of the owner's damage, by rarity and stars; 3.1 s, faster with Frenzy up to the limit", function()
-	t.near(PetMath.attackDamage(CTX, pet("PuffBun"), 100, 0), 25, 1e-9)
-	t.near(PetMath.attackDamage(CTX, pet("PuffBun", { star = 5 }), 100, 0), 25 * 1.5, 1e-9)
-	t.near(PetMath.attackDamage(CTX, pet(firstOf("Legendary").id), 100, 0.9), 25 * 1.8 * 1.9, 1e-9)
+t.test("attack: 50% of the owner's damage, by rarity and stars; 3.1 s, faster with Frenzy up to the limit", function()
+	t.near(PetMath.attackDamage(CTX, pet("PuffBun"), 100, 0), 50, 1e-9)
+	t.near(PetMath.attackDamage(CTX, pet("PuffBun", { star = 5 }), 100, 0), 50 * 1.5, 1e-9)
+	t.near(PetMath.attackDamage(CTX, pet(firstOf("Legendary").id), 100, 0.9), 50 * 1.8 * 1.9, 1e-9)
 	t.eq(PetMath.attackDamage(CTX, pet("PuffBun"), -5, 0), 0)
-	t.near(PetMath.attackSeconds(CTX, 0), 3.1, 1e-9); t.near(PetMath.attackSeconds(CTX, 0.25), 2.48, 1e-9)
-	t.near(PetMath.attackSeconds(CTX, 99), 2.48, 1e-9, "attack speed is capped")
+	t.near(PetMath.attackSeconds(CTX, 0), 2.0, 1e-9); t.near(PetMath.attackSeconds(CTX, 0.25), 1.6, 1e-9)
+	t.near(PetMath.attackSeconds(CTX, 99), 1.6, 1e-9, "attack speed is capped")
 	local Combat = require("../src/Shared/Config/Combat") :: any
 	t.ok(PetMath.attackSeconds(CTX, 99) / 7 >= Combat.pets.minIntervalPerOwner, "7 pets at full Frenzy stay inside Combat's limit")
 end)

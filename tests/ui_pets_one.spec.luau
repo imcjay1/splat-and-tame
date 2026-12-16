@@ -51,7 +51,7 @@ end
 
 local function pageFor(v: any, pets: number, slots: number): (any, number, number, any)
 	local w, h, info = bodyFor(v)
-	return PL.page(w, h, info.form, info.minTouch, pets + 1, slots, T.edge.button, T.edge.card), w, h, info
+	return PL.page(w, h, info.form, info.minTouch, pets + 2, slots, T.edge.button, T.edge.card), w, h, info
 end
 
 t.test("no two sibling cards, buttons, chips or text blocks closer than 8 pt, at every size", function()

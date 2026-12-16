@@ -188,12 +188,12 @@ t.test("at the 5 Hz loop rate hits still keep Combat's spacing and every pet sti
 	end
 end)
 
-t.test("range: 40 studs from the owner, in 3D, and no tree stat takes it past Combat's limit", function()
+t.test("range: Combat's limit from the owner, in 3D, and no tree stat takes it past Combat's limit", function()
 	local hard = Combat.pets.range
-	t.eq(hard, 40)
-	t.ok(PetAttack.inRange(0, 0, 0, 40, 0, 0, hard)); t.ok(not PetAttack.inRange(0, 0, 0, 40.01, 0, 0, hard))
-	t.ok(not PetAttack.inRange(0, 0, 0, 30, 30, 0, hard), "height counts")
-	t.eq(PetAttack.range(hard, 0, hard), 40); t.eq(PetAttack.range(hard, 0.5, hard), 40); t.eq(PetAttack.range(hard, 1e9, hard), 40)
+	t.eq(hard, 160)
+	t.ok(PetAttack.inRange(0, 0, 0, 160, 0, 0, hard)); t.ok(not PetAttack.inRange(0, 0, 0, 160.01, 0, 0, hard))
+	t.ok(not PetAttack.inRange(0, 0, 0, 120, 120, 0, hard), "height counts")
+	t.eq(PetAttack.range(hard, 0, hard), 160); t.eq(PetAttack.range(hard, 0.5, hard), 160); t.eq(PetAttack.range(hard, 1e9, hard), 160)
 	t.eq(PetAttack.range(20, 0.5, hard), 30); t.eq(PetAttack.range(20, 0 / 0, hard), 20); t.eq(PetAttack.range(20, -1, hard), 20)
 end)
 

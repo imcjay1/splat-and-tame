@@ -51,4 +51,16 @@ function PetsNet.fuse(api: any, uid: string, action: string, substitute: boolean
 	return call(api, "FusePet", uid, action, substitute == true)
 end
 
+-- Pass 10: one operation on a list of pets (BatchPets). Returns the server's reply; `data.skipped` says which pets
+-- were left out and why. A refused call is toasted like every other pets call.
+function PetsNet.batch(api: any, op: string, uids: { string }, opts: { action: string?, levels: number?, substitute: boolean? }?): any
+	local o = opts or {}
+	return call(api, "BatchPets", op, uids, o.action or "", math.clamp(math.floor(o.levels or 1), 1, 10), o.substitute == true)
+end
+
+-- Pass 10: the favourite toggle for one pet (BatchPets Favourite / Unfavourite).
+function PetsNet.lock(api: any, uid: string, locked: boolean): any
+	return PetsNet.batch(api, if locked then "Favourite" else "Unfavourite", { uid })
+end
+
 return PetsNet

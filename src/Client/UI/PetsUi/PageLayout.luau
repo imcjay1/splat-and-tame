@@ -246,7 +246,7 @@ export type Ladder = { steps: { Rect }, button: Rect }
 export type Extra = { stepTitle: Rect, result: Rect, switch: Rect, switchLabel: Rect }
 export type Detail = {
 	tall: boolean, compact: boolean, art: Rect, name: Rect, rarity: Rect, level: Rect, power: Rect, xp: Rect?, stats: { Rect }, statRows: boolean,
-	equip: Rect, levelUp: Rect, release: Rect, h: number, first: number, edge: number,
+	equip: Rect, levelUp: Rect, release: Rect, lock: Rect, h: number, first: number, edge: number, -- lock: the favourite toggle (pass 10)
 	ladder: Ladder?, extra: Extra?, confirm: Rect?,
 }
 
@@ -282,7 +282,10 @@ function PageLayout.detail(w: number, minTouch: number, edge: number, phone: boo
 	y += art + 16 -- the 5 pt frame | the XP bar's 3 pt outline: 8 + 5 + 3
 	local xp = r(pad, y, inner, 24)
 	y += 24 + CTRL_GAP
-	local equip = r(pad, y, inner, b1)
+	-- pass 10: the favourite toggle shares the Equip row, a square at the right (never narrower than a touch target)
+	local lockW = math.max(minTouch, b1)
+	local equip = r(pad, y, inner - lockW - CTRL_GAP, b1)
+	local lock = r(pad + inner - lockW, y, lockW, b1)
 	y += b1 + edge + CTRL_GAP
 	local releaseW = math.floor(math.clamp(inner * 0.34, math.max(minTouch, 72), 136))
 	local levelUp = r(pad, y, inner - releaseW - CTRL_GAP, b2)
@@ -301,7 +304,7 @@ function PageLayout.detail(w: number, minTouch: number, edge: number, phone: boo
 	end
 	return {
 		tall = false, compact = false, art = artR, name = name, rarity = rarity, level = level, power = power, xp = xp, stats = stats, statRows = true,
-		equip = equip, levelUp = levelUp, release = release, h = y, first = first, edge = edge,
+		equip = equip, levelUp = levelUp, release = release, lock = lock, h = y, first = first, edge = edge,
 	}
 end
 
@@ -361,6 +364,7 @@ function PageLayout.compact(w: number, minTouch: number, edge: number, form: str
 	end
 	local releaseW = math.max(minTouch, math.floor(inner * 0.4))
 	local release = r(pad, y, releaseW, b)
+	local lock = r(pad + releaseW + CTRL_GAP, y, math.max(minTouch, b), b) -- pass 10: the favourite toggle beside Release
 	y += b + edge + 12
 	local switchLabelH = labelH * 2
 	local switch = r(pad, y + math.floor((switchLabelH - 36) / 2), 64, 36)
@@ -374,7 +378,7 @@ function PageLayout.compact(w: number, minTouch: number, edge: number, form: str
 	y += pad
 	return {
 		tall = false, compact = true, art = artR, name = name, rarity = rarity, level = level, power = power, xp = nil, stats = stats, statRows = true,
-		equip = equip, levelUp = levelUp, release = release, h = y, first = first, edge = edge,
+		equip = equip, levelUp = levelUp, release = release, lock = lock, h = y, first = first, edge = edge,
 		ladder = ladder, extra = { stepTitle = stepTitle, result = result, switch = switch, switchLabel = switchLabel },
 		-- one screen tall, ending under Release (now under the fold), so it shows where the player tapped Release
 		confirm = r(4, math.max(4, release.y + b + edge + 4 - (first - 8)), w - 8, first - 8),
@@ -388,18 +392,79 @@ export type Page = {
 	filter: Rect?, -- landscape phones: ONE compact filter button beside the strip, opening the Sort / Show menu
 	gridCol: Rect, grid: Grid,
 	detailCol: Rect, detail: Detail, upgradeCol: Rect?, upgrade: Upgrade?, detailContentH: number,
+	bar: Bar?, -- pass 10: the multi-select action bar across the foot of the body (select mode only)
 }
+
+------------------------------------------------------------------------ the multi-select bar
+-- Select mode (pass 10): one bar across the foot of the body, clear of the grid and the detail column above it (both
+-- are laid out in what is left). One row when the width allows 46 pt a unit, else two (portrait phones): the header
+-- (Done, the count, Select all, Clear) then the six actions (Release, Fuse, Level up, Equip, Unequip, Favourite).
+-- Every button is at least minTouch tall and BAR_MIN_W wide. The rects are in body coordinates, `y` is the bar's top.
+export type Bar = {
+	rect: Rect, h: number, rows: number,
+	done: Rect, count: Rect, all: Rect, clear: Rect, actions: { Rect },
+}
+PageLayout.BAR_MIN_W = 44
+PageLayout.BAR_ACTIONS = { "Release", "Fuse", "Level", "Equip", "Unequip", "Favourite" }
+
+local function barParts(w: number, y: number, minTouch: number, edge: number, form: string?): Bar
+	local face = math.max(PageLayout.buttonH("small", form), minTouch + edge) - edge
+	local g = CTRL_GAP
+	-- weights: Done 1, count 1.3, Select all 1.2, Clear 1, then six actions at 1.1
+	local W = { 1, 1.3, 1.2, 1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1 }
+	local total = 0
+	for _, x in W do
+		total += x
+	end
+	local single = (w - g * (#W - 1)) / total >= 46
+	local rects: { Rect } = {}
+	local function rowRects(count: number, from: number, rowY: number)
+		local sum = 0
+		for i = from, from + count - 1 do
+			sum += W[i]
+		end
+		local unit = (w - g * (count - 1)) / sum
+		local x = 0
+		for i = from, from + count - 1 do
+			local bw = math.floor(unit * W[i])
+			if i == from + count - 1 then
+				bw = w - x -- the last button takes the remainder, so the row ends exactly on the edge
+			end
+			rects[i] = r(x, rowY, bw, face)
+			x += bw + g
+		end
+	end
+	local rows: number
+	if single then
+		rowRects(10, 1, y)
+		rows = 1
+	else
+		rowRects(4, 1, y)
+		rowRects(6, 5, y + face + edge + g)
+		rows = 2
+	end
+	local h = rows * (face + edge) + (rows - 1) * g
+	local actions: { Rect } = {}
+	for i = 5, 10 do
+		table.insert(actions, rects[i])
+	end
+	return { rect = r(0, y, w, h), h = h, rows = rows, done = rects[1], count = rects[2], all = rects[3], clear = rects[4], actions = actions }
+end
+
+function PageLayout.barHeight(w: number, minTouch: number, edge: number, form: string?): number
+	return barParts(w, 0, minTouch, edge, form).h
+end
 
 -- w, h: the panel body (design px). form: "phone" | "tablet" | "desktop". tiles: pets + 1 ("Get more pets").
 -- slotCount: open slots plus the one locked slot shown. edges: the button block edge and the card block edge.
-function PageLayout.page(w: number, h: number, form: string?, minTouch: number, tiles: number, slotCount: number,
-	buttonEdge: number?, cardEdge: number?): Page
+local function pageCore(w: number, h: number, form: string?, minTouch: number, tiles: number, slotCount: number,
+	buttonEdge: number?, cardEdge: number?, noThree: boolean?): Page
 	local bEdge = buttonEdge or 6
 	local cEdge = cardEdge or 5
 	local G = COL_GAP
 	local phone = form == nil or form == "phone"
 	local stacked = w < PageLayout.STACK_W
-	local mode = if stacked then "stacked" elseif phone then "phone" elseif w >= PageLayout.THREE_W then "three" else "two"
+	local mode = if stacked then "stacked" elseif phone then "phone" elseif w >= PageLayout.THREE_W and not noThree then "three" else "two"
 	local chips: { Rect } = {}
 	local function chipsAt(col: Rect): number
 		local cw = if phone then 112 else 152
@@ -468,6 +533,26 @@ function PageLayout.page(w: number, h: number, form: string?, minTouch: number, 
 	}
 end
 
+-- barOn: select mode. The bar takes the foot of the body (w by its height) and the page above it is laid out in what
+-- is left, so the grid, the strip and the detail column never run under it.
+function PageLayout.page(w: number, h: number, form: string?, minTouch: number, tiles: number, slotCount: number,
+	buttonEdge: number?, cardEdge: number?, barOn: boolean?): Page
+	if not barOn then
+		return pageCore(w, h, form, minTouch, tiles, slotCount, buttonEdge, cardEdge)
+	end
+	local bEdge = buttonEdge or 6
+	local bh = PageLayout.barHeight(w, minTouch, bEdge, form)
+	local above = h - bh - COL_GAP
+	local p = pageCore(w, above, form, minTouch, tiles, slotCount, buttonEdge, cardEdge)
+	if p.upgradeCol and p.upgrade and p.upgrade.h + (cardEdge or 5) > p.upgradeCol.h then
+		-- three columns never scroll: with the bar's room gone the Upgrade card no longer fits its column, so the
+		-- page falls back to two columns (the detail column scrolls, the Upgrade card under the detail card)
+		p = pageCore(w, above, form, minTouch, tiles, slotCount, buttonEdge, cardEdge, true)
+	end
+	p.bar = barParts(w, h - bh, minTouch, bEdge, form)
+	return p
+end
+
 -- Where the Upgrade card starts in the detail column's scroll ("two" and "stacked"; the Fusion Forge opens the panel
 -- scrolled to it). 0 in the other modes, where it is always in view.
 function PageLayout.upgradeY(p: Page, cardEdge: number?): number
@@ -528,16 +613,17 @@ function PageLayout.tree(p: Page, buttonEdge: number?, cardEdge: number?, pets: 
 		table.insert(stripKids, node("Slot" .. i, "tile", sl))
 	end
 	local gridKids: { Node } = {}
-	local n = math.min((pets or 11) + 1, 24)
+	local n = math.min((pets or 11) + 2, 24)
 	for i = 1, n do
-		table.insert(gridKids, node(if i == 1 then "GetMore" else "Pet" .. (i - 1), "tile", PageLayout.cell(p.grid, i)))
+		-- tile 1 is "Get more pets", tile 2 the Select toggle (pass 10), then the pets
+		table.insert(gridKids, node(if i == 1 then "GetMore" elseif i == 2 then "SelectToggle" else "Pet" .. (i - 2), "tile", PageLayout.cell(p.grid, i)))
 	end
 	local d = p.detail
 	local detailKids: { Node } = {
 		node("Art", "tile", d.art), node("Name", "text", d.name), node("Level", "text", d.level), node("Rarity", "chip", d.rarity),
 		node("Power", "text", d.power),
 		node("Equip", "button", buttonRect(d.equip, bEdge)), node("LevelUp", "button", buttonRect(d.levelUp, bEdge)),
-		node("Release", "button", buttonRect(d.release, bEdge)),
+		node("Release", "button", buttonRect(d.release, bEdge)), node("Lock", "button", buttonRect(d.lock, bEdge)),
 	}
 	if d.xp then
 		table.insert(detailKids, node("Xp", "chip", d.xp, nil, 3))
@@ -579,11 +665,25 @@ function PageLayout.tree(p: Page, buttonEdge: number?, cardEdge: number?, pets: 
 	if p.filter then
 		table.insert(pageKids, node("Filter", "button", p.filter))
 	end
+	local bar = p.bar
+	if bar then
+		table.insert(pageKids, node("BarDone", "button", buttonRect(bar.done, bEdge)))
+		table.insert(pageKids, node("BarCount", "text", bar.count))
+		table.insert(pageKids, node("BarAll", "button", buttonRect(bar.all, bEdge)))
+		table.insert(pageKids, node("BarClear", "button", buttonRect(bar.clear, bEdge)))
+		for i, a in bar.actions do
+			table.insert(pageKids, node("Bar" .. PageLayout.BAR_ACTIONS[i], "button", buttonRect(a, bEdge)))
+		end
+	end
 	local right = dcol.x + dcol.w
 	if p.upgradeCol then
 		right = p.upgradeCol.x + p.upgradeCol.w
 	end
-	return node("Page", "group", r(0, 0, math.max(s.rect.w, right), math.max(dcol.y + dcol.h, p.gridCol.y + p.gridCol.h)), pageKids)
+	local bottom = math.max(dcol.y + dcol.h, p.gridCol.y + p.gridCol.h)
+	if bar then
+		bottom = math.max(bottom, bar.rect.y + bar.rect.h + bEdge)
+	end
+	return node("Page", "group", r(0, 0, math.max(s.rect.w, right), bottom), pageKids)
 end
 
 ------------------------------------------------------------------------ drawn-edge spacing

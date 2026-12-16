@@ -956,6 +956,19 @@ function DataService.buyStageEgg(player: Player, stageId: string): { [string]: a
 	end)
 end
 
+-- Pass 10: batch release (ids already cleared by Pets/PetBatch) and the favourite toggle.
+function DataService.releaseMany(player: Player, uids: { string }): { [string]: any }
+	return DataService.act(player, function(s, ctx)
+		return E.releaseMany(s, ctx, uids)
+	end)
+end
+
+function DataService.setPetLocked(player: Player, uid: string, locked: boolean): { [string]: any }
+	return DataService.act(player, function(s, ctx)
+		return E.setPetLocked(s, ctx, uid, locked)
+	end)
+end
+
 function DataService.setPetEquipped(player: Player, uids: { string }): { [string]: any }
 	return DataService.act(player, function(s, ctx)
 		return E.setPetEquipped(s, ctx, uids)
