@@ -145,6 +145,22 @@ function BoardText.standSign(name: string, level: number, maxLevel: number, next
 	}
 end
 
+-- The level a stand board shows (16 Dec, one source of truth). Drawn on each client: a stand on MY plot reads my
+-- replicated ClientState level; a stand on another plot reads its owner's Upg_<id> player attribute; a free plot
+-- (no owner) reads 1. Anything that is not a whole number >= 1 counts as 1.
+function BoardText.standLevel(standPlot: number?, myPlot: number?, myLevel: any, ownerFound: boolean, ownerAttr: any): number
+	local function lv(v: any): number
+		return if type(v) == "number" and v == v and v >= 1 then math.floor(v) else 1
+	end
+	if standPlot ~= nil and myPlot ~= nil and standPlot == myPlot then
+		return lv(myLevel)
+	end
+	if ownerFound then
+		return lv(ownerAttr)
+	end
+	return 1
+end
+
 -- One gate requirement as a short line, e.g. "1,250 coins", "30 tames", "Level 5 Fire Rate".
 function BoardText.reqLine(r: any, ctx: Ctx): string
 	local kind = r.kind

@@ -49,6 +49,29 @@ function Costs.upgradeCost(upgrade: Upgrade, level: number): number
 	return math.floor(upgrade.costBase * upgrade.costGrowth ^ (level - 2) + 0.5)
 end
 
+-- Bulk buy (stand panel, 16 Dec): how many levels `want` buys from `level` with `coins`, and their exact total.
+-- want = 0 means Max (as many as the coins pay for). A fixed want stops at maxLevel; strict = true answers 0 when the
+-- coins cannot pay for all of them (Buy 10 is all or nothing, Max never overspends). Capped at 1000 levels a call.
+Costs.BULK_CAP = 1000
+function Costs.bulkBuy(upgrade: Upgrade, level: number, coins: number, want: number, strict: boolean?): (number, number)
+	local room = math.max(0, upgrade.maxLevel - math.floor(level))
+	local target = if want <= 0 then room else math.min(room, math.floor(want))
+	target = math.min(target, Costs.BULK_CAP)
+	local n, total = 0, 0
+	while n < target do
+		local c = Costs.upgradeCost(upgrade, level + n + 1)
+		if total + c > coins then
+			break
+		end
+		total += c
+		n += 1
+	end
+	if strict and want > 0 and n < target then
+		return 0, 0
+	end
+	return n, total
+end
+
 -- Cost of the NEXT rebirth when `rebirths` are done. With costSchedule (Economy, 12 Dec) the island rebirths
 -- (Glassreach, Thunderhead) and the first endgame one are listed, then each costs endgameGrowth x the last,
 -- so endgame rebirths after stage 80 take a little longer each time (the multiplier doubles, the cost grows
