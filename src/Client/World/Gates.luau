@@ -29,7 +29,7 @@ local Gates = {}
 
 local BARRIER_NAME = "Barrier" -- the anchor Part inside the Gate Model (contract request: name it in World.luau)
 local BARRIER_COLOUR = Color3.fromRGB(255, 120, 190)
-local BARRIER_TRANSPARENCY = 0.4
+local BARRIER_TRANSPARENCY = 0.5 -- live2: a solid-looking wall, not a faint shimmer (Cameron could not see locked gates)
 local GATE_HOLD = 0.6 -- same as PromptModel.GATE_HOLD: every gate opens with this hold (tests/qa9_fixes)
 
 type Entry = {
@@ -169,7 +169,7 @@ local function buildBarrier(entry: Entry)
 	p.CanQuery = false -- the blaster and spawn raycasts must pass through
 	p.CanTouch = false
 	p.CastShadow = false
-	p.Material = Enum.Material.ForceField
+	p.Material = Enum.Material.Neon -- ForceField renders near-invisible in daylight
 	p.Color = BARRIER_COLOUR
 	p.Transparency = BARRIER_TRANSPARENCY
 	p.Size = Vector3.new(size.x, size.y, size.z)
@@ -178,6 +178,27 @@ local function buildBarrier(entry: Entry)
 	pcall(function()
 		p.CollisionGroup = World.CollisionGroups.WorldProp
 	end)
+	-- A lock sign on both faces so the wall reads as "locked" from either side; it goes with the part when the gate opens.
+	for _, face in { Enum.NormalId.Front, Enum.NormalId.Back } do
+		local sg = Instance.new("SurfaceGui")
+		sg.Name = "LockSign"
+		sg.Face = face
+		sg.AlwaysOnTop = false
+		sg.CanvasSize = Vector2.new(256, 320)
+		sg.LightInfluence = 0
+		local lbl = Instance.new("TextLabel")
+		lbl.Name = "Lock"
+		lbl.BackgroundTransparency = 1
+		lbl.Size = UDim2.fromScale(1, 0.3)
+		lbl.Position = UDim2.fromScale(0, 0.35)
+		lbl.Font = Enum.Font.GothamBlack
+		lbl.TextScaled = true
+		lbl.TextColor3 = Color3.new(1, 1, 1)
+		lbl.TextStrokeTransparency = 0.3
+		lbl.Text = "LOCKED"
+		lbl.Parent = sg
+		sg.Parent = p
+	end
 	p.Parent = barrierFolder()
 	entry.barrier = p
 	buildPrompt(entry, p)
@@ -198,6 +219,11 @@ local function openBarrier(entry: Entry, animate: boolean)
 		entry.prompt = nil
 	end
 	p.CanCollide = false
+	for _, c in p:GetChildren() do
+		if c.Name == "LockSign" then
+			c:Destroy()
+		end
+	end
 	if not animate then
 		p:Destroy()
 		return

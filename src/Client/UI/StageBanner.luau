@@ -764,39 +764,50 @@ function StageBanner.gateOpened(stageId: string)
 	pendingSeed = seed
 end
 
--- A small "entering" banner for an old stage: a plate under the coin plate, dropped if it cannot show soon.
+-- A small "entering" banner for an old stage. It is NOT a Present item: Present hides every HUD block except the
+-- coin plate while it owns the centre (live2, Cameron: all UI vanished at each door and bridge). It is a passive plate
+-- drawn below the coin plate, so the HUD stays up, and it is skipped while a real centre moment is on screen.
+local smallHolder: Frame? = nil
 local function smallBanner(stage: any)
-	Present.enqueue({
-		id = "stage:" .. tostring(stage.id),
-		priority = Present.priority.low,
-		ttl = 4,
-		show = function(done: () -> ())
-			local g, r = ensure()
-			local vw, _, info = viewport()
-			local island = islandOf(stage)
-			local w = math.min(vw - 24, 360)
-			local safeTop = HudFrame.safeTop(g.AbsoluteSize, 0, info.scale)
-			local holder, face = Ui.plate({ Name = "StageBanner", Size = UDim2.fromOffset(w, 60), AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, safeTop + 8), ZIndex = 5 }, r)
-			local _, bFace = Ui.surface({ Name = "Num", Size = UDim2.fromOffset(44, 44), Position = UDim2.fromOffset(8, 8), radius = Theme7.radius.chip, elevation = 1, fill = "island:" .. (if island then island.id else "Meadow"), stroke = Theme7.outline.normal, ZIndex = 7 }, face)
-			Ui.text({ text = tostring(stage.index), font = "hero", size = 28, colour = C7.white, Size = UDim2.fromScale(1, 1), fit = true, ZIndex = 8 }, bFace)
-			Ui.text({ text = stage.displayName, type = "heading", colour = C7.white, align = Enum.TextXAlignment.Left, Size = UDim2.new(1, -70, 0, 28), Position = UDim2.fromOffset(62, 6), fit = true, ZIndex = 8 }, face)
-			Ui.text({ text = Copy.render(Copy.ui7Hud.stageOf, { island = if island then island.displayName else "", n = stage.index, total = islandCount(stage.island) }), type = "label", colour = Theme7.accent.gold.top, align = Enum.TextXAlignment.Left, Size = UDim2.new(1, -70, 0, 18), Position = UDim2.fromOffset(62, 34), fit = true, ZIndex = 8 }, face)
-			Motion.slideIn(holder, "up", { distance = 16 })
-			Audio.play("uiOpen", 0.5)
-			task.delay(Present.readSeconds(2.2), function()
-				Motion.tween(holder, Motion.dur.fast, "exit", { Position = UDim2.new(0.5, 0, 0, safeTop - 70) }):onDone(function()
-					holder:Destroy()
-					done()
-				end)
-				task.delay(0.5, function()
-					if holder.Parent then
-						holder:Destroy()
-						done()
-					end
-				end)
-			end)
-		end,
-	})
+	if Present.isBusy() then
+		return
+	end
+	if smallHolder then
+		smallHolder:Destroy()
+		smallHolder = nil
+	end
+	local g, r = ensure()
+	local vw, _, info = viewport()
+	local island = islandOf(stage)
+	local w = math.min(vw - 24, 210)
+	local safeTop = HudFrame.safeTop(g.AbsoluteSize, 0, info.scale)
+	-- Under the coin plate by its real position (the coin icon is the plate's tallest part), never over it.
+	local top = safeTop + 8
+	local icon = coinTarget and coinTarget()
+	if icon and icon.Parent and icon.AbsoluteSize.Y > 0 then
+		top = math.max(top, (icon.AbsolutePosition.Y + icon.AbsoluteSize.Y - g.AbsolutePosition.Y) / info.scale + 8)
+	end
+	local holder, face = Ui.plate({ Name = "StageBanner", Size = UDim2.fromOffset(w, 38), AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, top), ZIndex = 5 }, r)
+	smallHolder = holder
+	local _, bFace = Ui.surface({ Name = "Num", Size = UDim2.fromOffset(28, 28), Position = UDim2.fromOffset(5, 5), radius = Theme7.radius.chip, elevation = 1, fill = "island:" .. (if island then island.id else "Meadow"), stroke = Theme7.outline.normal, ZIndex = 7 }, face)
+	Ui.text({ text = tostring(stage.index), font = "hero", size = 18, colour = C7.white, Size = UDim2.fromScale(1, 1), fit = true, ZIndex = 8 }, bFace)
+	Ui.text({ text = stage.displayName, type = "label", colour = C7.white, align = Enum.TextXAlignment.Left, Size = UDim2.new(1, -42, 0, 17), Position = UDim2.fromOffset(38, 3), fit = true, ZIndex = 8 }, face)
+	Ui.text({ text = Copy.render(Copy.ui7Hud.stageOf, { island = if island then island.displayName else "", n = stage.index, total = islandCount(stage.island) }), type = "micro", colour = Theme7.accent.gold.top, align = Enum.TextXAlignment.Left, Size = UDim2.new(1, -42, 0, 13), Position = UDim2.fromOffset(38, 21), fit = true, ZIndex = 8 }, face)
+	Motion.slideIn(holder, "up", { distance = 16 })
+	Audio.play("uiOpen", 0.5)
+	task.delay(2.5, function()
+		if not holder.Parent then
+			return
+		end
+		Motion.tween(holder, 0.18, "exit", if holder:IsA("CanvasGroup") then { GroupTransparency = 1 } else { Position = UDim2.new(0.5, 0, 0, top - 40) }):onDone(function()
+			holder:Destroy()
+		end)
+		task.delay(0.5, function()
+			if holder.Parent then
+				holder:Destroy()
+			end
+		end)
+	end)
 end
 
 -- Server Notify "StageFirstEntry" { stageId }: the stage's first-entry coins have been paid.

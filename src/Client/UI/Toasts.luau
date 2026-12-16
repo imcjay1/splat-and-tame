@@ -337,6 +337,10 @@ end
 
 function Toasts.showText(key: string, text: string, tone: string, seconds: number?, creatureId: string?, style: ToastQueue.Style?, count: number?)
 	local n = math.max(1, count or 1)
+	-- live2: a one-line toast is the small pill, so it sits tight under the coin plate (Cameron: it read as mid-screen)
+	if style == nil and #text <= 44 then
+		style = { compact = true }
+	end
 	-- QA ui7 M7: toasts started while a panel was open. The flag from UI.client is polled (up to 0.25 s late) and
 	-- only knows Panels; Cursor knows every modal surface (panels, the Goals panel, cards, offers) the moment it
 	-- opens. Only an action the player just took and was refused (tone "bad") still shows at once.
