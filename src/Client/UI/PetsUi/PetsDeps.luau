@@ -77,7 +77,13 @@ PetsDeps.D4 = D4
 PetsDeps.Models = { Pets = PetsModel, Fuse = FuseModel }
 
 -- Panel session state: survives re-renders and re-opens for this session.
+local MultiSelect = require(script.Parent.MultiSelect)
+local ScrollKeep = require(script.Parent.ScrollKeep)
+
 PetsDeps.session = {
+	sel = MultiSelect.new(), -- pass 10: the multi-select state (mode on/off and the picked uids)
+	gridScroll = ScrollKeep.new(), -- the grid's scroll, kept across redraws (the panel rebuilds its body on every patch)
+	detailScroll = ScrollKeep.new(), -- the phone detail column's scroll
 	sort = "Power",
 	filter = "All",
 	selected = nil :: string?,

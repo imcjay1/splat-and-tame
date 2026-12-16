@@ -320,6 +320,15 @@ function Engine.create(deps: Deps)
 		return set
 	end
 
+	-- Pass 10: favourite pets (pets.locked) are never released, one at a time or in a batch.
+	local function lockedSet(s: Dict): { [string]: boolean }
+		local set = {}
+		for _, uid in s.data.pets.locked or {} do
+			set[uid] = true
+		end
+		return set
+	end
+
 	function E.clientState(s: Dict, now: number): Dict
 		return PlayerData.toClientState(s.data, E.incomePerSecond(s, now), E.penCapacity(s), s.passes, s.petBuffs)
 	end
@@ -925,6 +934,9 @@ function Engine.create(deps: Deps)
 			-- An equipped pet is never released by accident: unequip it first (it keeps its levels).
 			return fail("Locked")
 		end
+		if lockedSet(s)[uid] then
+			return fail("Favourite")
+		end
 		local owned = L.Pen.remove(s.data.pen, uid)
 		if not owned then
 			return fail("Invalid")
@@ -935,6 +947,50 @@ function Engine.create(deps: Deps)
 		E.addCoins(s, ctx, gained, "Release")
 		local copies = if pass4 then E.addCopies(s, owned.creatureId, PetPower.copiesPerRelease) else nil
 		return ok({ uid = uid, coinsGained = gained, creatureId = owned.creatureId, copies = copies })
+	end
+
+	-- Pass 10 batch release: the uids PetBatch already cleared (owned, not equipped, not a favourite); E.release
+	-- checks each again, so a stale list can never free a protected pet. Returns what left and what was skipped.
+	function E.releaseMany(s: Dict, ctx: Dict, uids: { string }): ActionResult
+		local released: { string } = {}
+		local skipped: { [string]: string } = {}
+		local coins = 0
+		for _, uid in uids do
+			local r = E.release(s, ctx, uid)
+			if r.ok then
+				table.insert(released, uid)
+				coins += r.data.coinsGained
+			else
+				skipped[uid] = r.code
+			end
+		end
+		return ok({ released = released, skipped = skipped, coinsGained = coins })
+	end
+
+	-- Pass 10 favourite toggle (pets.locked). An unknown uid is Invalid.
+	function E.setPetLocked(s: Dict, _ctx: Dict, uid: string, locked: boolean): ActionResult
+		local inPen = false
+		for _, o in s.data.pen do
+			if o.uid == uid then
+				inPen = true
+				break
+			end
+		end
+		if not inPen then
+			return fail("Invalid")
+		end
+		local list: { string } = {}
+		for _, u in s.data.pets.locked or {} do
+			if u ~= uid then
+				table.insert(list, u)
+			end
+		end
+		if locked then
+			table.insert(list, uid)
+		end
+		s.data.pets.locked = list
+		touch(s, "pets")
+		return ok({ uid = uid, locked = locked })
 	end
 
 	------------------------------------------------------------------ egg shop
