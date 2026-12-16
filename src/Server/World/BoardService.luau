@@ -16,13 +16,11 @@ local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) ::
 local BoardText = require(Shared:WaitForChild("Logic"):WaitForChild("BoardText"))
 local BoardPainter = require(Shared:WaitForChild("Boards"):WaitForChild("BoardPainter"))
 local Config = require(Shared:WaitForChild("Config")) :: any
-local Costs = require(Shared:WaitForChild("Logic"):WaitForChild("Costs")) :: any
 local DataService = require(script.Parent.Parent:WaitForChild("Data"):WaitForChild("DataService"))
 
 local BoardService = {}
 
 local plotSigns: { [Model]: number } = {} -- fence piece -> plot index
-local stands: { [Model]: { upgradeId: string, key: string } } = {} -- upgrade stand -> what it last drew
 local started = false
 
 local function ownerOf(index: number): string?
@@ -40,54 +38,27 @@ local function repaintPlot(piece: Model, index: number)
 	end
 end
 
--- One upgrade stand board from its plot owner's data: level, next price and the owner's Unlock_<feature> attribute.
-local function paintStand(m: Model, rec: { upgradeId: string, key: string })
-	local u = Config.UpgradeById[rec.upgradeId]
-	if not u or not m.Parent then
-		return
-	end
-	local index = BoardPainter.plotIndexOf(m)
-	local owner: Player? = nil
+-- Upgrade stand boards are drawn on each CLIENT now (UI/StandSigns, 16 Dec): the server copy read Level 1 on live
+-- servers. The server only publishes each player's levels as Upg_<id> attributes (cheap: SetAttribute with the same
+-- value replicates nothing) and removes any server-side StandSign plate a saved place may still carry.
+local function publishLevels()
 	for _, p in Players:GetPlayers() do
-		if index and p:GetAttribute(World.PlayerAttributes.PlotIndex) == index then
-			owner = p
+		local d = DataService.get(p)
+		local ups = d and d.upgrades
+		if type(ups) == "table" then
+			for _, u in Config.Upgrades do
+				local lv = ups[u.id]
+				p:SetAttribute(World.PlayerAttributes.UpgradeLevelPrefix .. u.id, if type(lv) == "number" then math.max(1, lv) else 1)
+			end
 		end
-	end
-	local level = 1
-	local attr: any = nil
-	if owner then
-		local d = DataService.get(owner)
-		local lv = d and d.upgrades and d.upgrades[rec.upgradeId]
-		level = if type(lv) == "number" then math.max(1, lv) else 1
-		local feature = BoardText.STAND_FEATURE[rec.upgradeId]
-		attr = if feature then owner:GetAttribute(World.UnlockAttributePrefix .. feature) else nil
-	end
-	local nextCost = if level < u.maxLevel then Costs.upgradeCost(u, level + 1) else nil
-	local view = BoardText.standSign(u.displayName, level, u.maxLevel, nextCost, attr, BoardPainter.ctx)
-	local key = table.concat({ view.name, view.level, view.price or "-", tostring(view.lockLine) }, "|")
-	if key ~= rec.key or not m:FindFirstChild("StandSign") then
-		rec.key = key
-		BoardPainter.paintStand(m, rec.upgradeId, view)
 	end
 end
 
 local function onStand(m: Instance)
-	if not m:IsA("Model") or stands[m] then
-		return
+	local old = m:FindFirstChild("StandSign")
+	if old then
+		old:Destroy()
 	end
-	local id = m:GetAttribute("UpgradeId")
-	if type(id) ~= "string" then
-		m:GetAttributeChangedSignal("UpgradeId"):Once(function()
-			onStand(m)
-		end)
-		return
-	end
-	local rec = { upgradeId = id, key = "" }
-	stands[m] = rec
-	m.Destroying:Once(function()
-		stands[m] = nil
-	end)
-	paintStand(m, rec)
 end
 
 local function repaintPlots()
@@ -152,14 +123,11 @@ local function onGate(gate: Instance)
 	end)
 end
 
--- Repaint every upgrade stand sign now (it redraws only the ones whose text changed). Handlers calls this straight
--- after a BuyUpgrade so the sign moves with the purchase, not up to a second later.
+-- Kept for old callers: publishes the levels the client boards read.
 function BoardService.repaintStands()
-	for m, rec in stands do
-		local ok, err = pcall(paintStand, m, rec)
-		if not ok then
-			warn("BoardService: stand sign failed: " .. tostring(err))
-		end
+	local ok, err = pcall(publishLevels)
+	if not ok then
+		warn("BoardService: level publish failed: " .. tostring(err))
 	end
 end
 
@@ -174,9 +142,7 @@ function BoardService.start()
 	for _, m in CollectionService:GetTagged(World.Tags.UpgradeStand) do
 		task.spawn(onStand, m)
 	end
-	-- stands show their owner's levels: a purchase, a join, a plot change or an unlock only needs the next poll
-	-- (it redraws only when the text changes)
-	-- each stand paints under pcall: one bad stand must not end the loop and freeze every sign at its first paint
+	-- levels a buy did not publish (join, rebirth, admin) land within a second
 	task.spawn(function()
 		while true do
 			task.wait(1)

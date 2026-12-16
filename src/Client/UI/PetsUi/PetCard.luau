@@ -266,6 +266,9 @@ export type TileOpts = {
 	width: number, height: number, order: number, selected: boolean, action: string?, resting: boolean?, restingText: string?,
 	onTap: (() -> ())?, audio: any?,
 	newTag: string?, -- pass 9: "NEW" on a pet hatched this session and not looked at yet (in the level chip's place)
+	checked: boolean?, -- pass 10 select mode: this pet is picked (a blue wash and a check)
+	favourite: boolean?, -- pass 10: a favourite (kept safe from Release): a small lock on the creature's lower left
+	onHold: (() -> ())?, -- pass 10: a long press (0.45 s) on a touch screen enters select mode; the tap after it is dropped
 }
 function PetCard.tile(parent: Instance, api: any, card: PetsModel.Card, o: TileOpts): GuiObject
 	local PageLayout = require(script.Parent.PageLayout)
@@ -342,9 +345,57 @@ function PetCard.tile(parent: Instance, api: any, card: PetsModel.Card, o: TileO
 		tag.Position = UDim2.fromScale(0.5, 0.5)
 		tag.ZIndex = z + 3
 	end
+	if o.favourite then
+		local fav = Ui.icon("lock", L.badge.w, nil, b.block)
+		fav.Name = "Favourite"
+		fav.Position = UDim2.fromOffset(6, L.badge.y)
+		fav.ZIndex = z + 1
+	end
+	if o.checked then
+		local wash = Ui.make("Frame", { Name = "Checked", BorderSizePixel = 0, BackgroundColor3 = Ui.rgb(T7.accent.blue.base), BackgroundTransparency = 0.5,
+			Size = UDim2.fromScale(1, 1), ZIndex = z + 4 }, b.block)
+		Ui.corner(wash, T7.component.card.radius)
+		local size = math.floor(math.min(o.width, o.height) * 0.45)
+		local mark = Ui.icon("check", size, nil, wash)
+		mark.Name = "Check"
+		mark.AnchorPoint = Vector2.new(0.5, 0.5)
+		mark.Position = UDim2.fromScale(0.5, 0.5)
+		mark.ZIndex = z + 5
+	end
 	local hit = Ui.make("TextButton", { Name = "Hit", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), ZIndex = 14 }, holder)
 	Motion.press(hit, { face = holder })
+	-- long press: a touch held 0.45 s fires onHold and swallows the tap that follows the release
+	local pressId, held = 0, false
+	if o.onHold then
+		hit.InputBegan:Connect(function(input: InputObject)
+			if input.UserInputType == Enum.UserInputType.Touch then
+				pressId += 1
+				local mine = pressId
+				held = false
+				task.delay(0.45, function()
+					if pressId == mine and hit.Parent then
+						held = true
+						if o.audio then
+							o.audio.play("uiClick", 0.5)
+						end
+						if o.onHold then
+							o.onHold()
+						end
+					end
+				end)
+			end
+		end)
+		hit.InputEnded:Connect(function(input: InputObject)
+			if input.UserInputType == Enum.UserInputType.Touch then
+				pressId += 1 -- a release before 0.45 s cancels the hold
+			end
+		end)
+	end
 	hit.Activated:Connect(function()
+		if held then
+			held = false
+			return
+		end
 		if o.audio then
 			o.audio.play("uiClick", 0.5)
 		end

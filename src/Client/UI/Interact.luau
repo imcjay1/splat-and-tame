@@ -60,13 +60,33 @@ local function hook(tag: string, build: (Instance, Part) -> (), parts: { string 
 	CollectionService:GetInstanceAddedSignal(tag):Connect(attach)
 end
 
-function Interact.init(openPanel: (string, any?) -> ())
+-- 16 Dec (walk-up buying): the pod shop and egg altars open their buy panel by themselves when the player walks up
+-- (once per approach) and close it when they walk away; E or a tap still opens it too.
+local function autoOpen(prompt: ProximityPrompt, name: string, open: () -> (), panels: any?)
+	local opened = false
+	prompt.PromptShown:Connect(function()
+		if not opened and not (panels and panels.isOpen()) then
+			opened = true
+			open()
+		end
+	end)
+	prompt.PromptHidden:Connect(function()
+		if opened and panels and panels.current() == name then
+			panels.close()
+		end
+		opened = false
+	end)
+end
+
+function Interact.init(openPanel: (string, any?) -> (), panels: any?)
 	hook(Tags.EggStand, function(inst, anchor)
 		local prompt = makePrompt(anchor, { action = Copy.prompts.eggs.action, object = Copy.prompts.eggs.object, distance = Deps.World.EggStandBuyRadius })
-		prompt.Triggered:Connect(function()
+		local function open()
 			Audio.play("uiOpen", 0.7)
 			openPanel("eggs", { slot = inst:GetAttribute("Slot") })
-		end)
+		end
+		prompt.Triggered:Connect(open)
+		autoOpen(prompt, "eggs", open, panels)
 	end, nil, function(cf: CFrame, size: Vector3): (Vector3, number?)
 		-- same rule as the upgrade stands: chest-height anchor, reach matching the server's nearest-part check
 		local at, reach = Anchoring.promptSpec(cf.Position, size, Deps.World.EggStandBuyRadius)
@@ -106,10 +126,12 @@ function Interact.init(openPanel: (string, any?) -> ())
 		end
 		local egg = Deps.Config.StageEggById[stage.eggId]
 		local prompt = makePrompt(anchor, { action = Copy.prompts.stageEgg.action, object = if egg then egg.displayName else stage.displayName, distance = 14 })
-		prompt.Triggered:Connect(function()
+		local function open()
 			Audio.play("uiOpen", 0.7)
 			openPanel("stageEgg", { stageId = stageId })
-		end)
+		end
+		prompt.Triggered:Connect(open)
+		autoOpen(prompt, "stageEgg", open, panels)
 	end)
 end
 

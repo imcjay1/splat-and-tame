@@ -26,7 +26,8 @@ local STAGE3_ORDER = 3
 
 -- SetSetting keys (anything else is ignored). alwaysSprint and autoRun: 14 Dec movement, PlayerData v4.
 -- uiSmall and uiLarge: pass 9 devices, additive settings (the "UI size" option: both off is Normal, never both on).
-local SETTINGS: { [string]: boolean } = { lowEffects = true, music = true, sfx = true, skipCinematics = true, reducedMotion = true, alwaysSprint = true, autoRun = true, uiSmall = true, uiLarge = true }
+local SETTINGS: { [string]: boolean } = { lowEffects = true, music = true, sfx = true, skipCinematics = true, reducedMotion = true, alwaysSprint = true, autoRun = true, uiSmall = true, uiLarge = true, rewardsFull = true }
+-- rewardsFull: 16 Dec reward bundling, additive (off = Compact reward pop-ups, the default).
 -- Comeback (pass 9 welcome-back boost) is the same x2 as Invite and never stacks past it (Engine.multipliers).
 local BOOST_FIELD: { [string]: string } = { Luck = "luckUntil", DoubleCoins = "doubleCoinsUntil", Invite = "inviteUntil", Comeback = "comebackUntil" }
 local LEGENDARY_RANK = 5
@@ -320,6 +321,15 @@ function Engine.create(deps: Deps)
 		return set
 	end
 
+	-- Pass 10: favourite pets (pets.locked) are never released, one at a time or in a batch.
+	local function lockedSet(s: Dict): { [string]: boolean }
+		local set = {}
+		for _, uid in s.data.pets.locked or {} do
+			set[uid] = true
+		end
+		return set
+	end
+
 	function E.clientState(s: Dict, now: number): Dict
 		return PlayerData.toClientState(s.data, E.incomePerSecond(s, now), E.penCapacity(s), s.passes, s.petBuffs)
 	end
@@ -584,7 +594,7 @@ function Engine.create(deps: Deps)
 		return perkBonus(s, "Paint") + E.setBonus(s).paintDamage
 	end
 
-	function E.buyUpgrade(s: Dict, ctx: Dict, upgradeId: string): ActionResult
+	function E.buyUpgrade(s: Dict, ctx: Dict, upgradeId: string, count: number?): ActionResult
 		local u = Config.UpgradeById[upgradeId]
 		if not u then
 			return fail("Invalid")
@@ -599,16 +609,19 @@ function Engine.create(deps: Deps)
 		if level >= u.maxLevel then
 			return fail("MaxLevel")
 		end
-		local cost = L.Costs.upgradeCost(u, level + 1)
-		if s.data.coins < cost then
+		-- count: nil or 1 buys one, n > 1 buys n (all or nothing, stops at max level), 0 buys as many as the coins pay
+		-- for (Max). One server call, the exact total charged once (stand panel, 16 Dec).
+		local want = if type(count) == "number" and count == count then math.max(0, math.floor(count)) else 1
+		local n, cost = L.Costs.bulkBuy(u, level, s.data.coins, want, true)
+		if n < 1 then
 			return fail("NotEnoughCoins")
 		end
 		spend(s, cost, "Upgrade")
-		s.data.upgrades[upgradeId] = level + 1
+		s.data.upgrades[upgradeId] = level + n
 		touch(s, "upgrades")
-		emit(s, "UpgradeBought", { upgradeId = upgradeId, newLevel = level + 1, cost = cost })
+		emit(s, "UpgradeBought", { upgradeId = upgradeId, newLevel = level + n, cost = cost, count = n })
 		E.funnel(s, Engine.Funnel.FirstUpgrade)
-		return ok({ upgradeId = upgradeId, newLevel = level + 1, coins = s.data.coins })
+		return ok({ upgradeId = upgradeId, newLevel = level + n, coins = s.data.coins, count = n, spent = cost })
 	end
 
 	------------------------------------------------------------------ tames
@@ -925,6 +938,9 @@ function Engine.create(deps: Deps)
 			-- An equipped pet is never released by accident: unequip it first (it keeps its levels).
 			return fail("Locked")
 		end
+		if lockedSet(s)[uid] then
+			return fail("Favourite")
+		end
 		local owned = L.Pen.remove(s.data.pen, uid)
 		if not owned then
 			return fail("Invalid")
@@ -935,6 +951,50 @@ function Engine.create(deps: Deps)
 		E.addCoins(s, ctx, gained, "Release")
 		local copies = if pass4 then E.addCopies(s, owned.creatureId, PetPower.copiesPerRelease) else nil
 		return ok({ uid = uid, coinsGained = gained, creatureId = owned.creatureId, copies = copies })
+	end
+
+	-- Pass 10 batch release: the uids PetBatch already cleared (owned, not equipped, not a favourite); E.release
+	-- checks each again, so a stale list can never free a protected pet. Returns what left and what was skipped.
+	function E.releaseMany(s: Dict, ctx: Dict, uids: { string }): ActionResult
+		local released: { string } = {}
+		local skipped: { [string]: string } = {}
+		local coins = 0
+		for _, uid in uids do
+			local r = E.release(s, ctx, uid)
+			if r.ok then
+				table.insert(released, uid)
+				coins += r.data.coinsGained
+			else
+				skipped[uid] = r.code
+			end
+		end
+		return ok({ released = released, skipped = skipped, coinsGained = coins })
+	end
+
+	-- Pass 10 favourite toggle (pets.locked). An unknown uid is Invalid.
+	function E.setPetLocked(s: Dict, _ctx: Dict, uid: string, locked: boolean): ActionResult
+		local inPen = false
+		for _, o in s.data.pen do
+			if o.uid == uid then
+				inPen = true
+				break
+			end
+		end
+		if not inPen then
+			return fail("Invalid")
+		end
+		local list: { string } = {}
+		for _, u in s.data.pets.locked or {} do
+			if u ~= uid then
+				table.insert(list, u)
+			end
+		end
+		if locked then
+			table.insert(list, uid)
+		end
+		s.data.pets.locked = list
+		touch(s, "pets")
+		return ok({ uid = uid, locked = locked })
 	end
 
 	------------------------------------------------------------------ egg shop

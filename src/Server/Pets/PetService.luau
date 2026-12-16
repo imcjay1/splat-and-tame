@@ -38,6 +38,7 @@ local Design4 = require(Logic:WaitForChild("Design4")) :: any
 local PetAttr = require(script.Parent.PetAttr)
 local PetRules = require(script.Parent.PetRules)
 local PetOps = require(script.Parent.PetOps)
+local PetBatch = require(script.Parent.PetBatch)
 local PetAttack = require(script.Parent.PetAttack)
 local PetDeps = require(script.Parent.PetDeps)
 local PenHide = require(script.Parent.PenHide)
@@ -340,11 +341,9 @@ local function failed(player: Player, what: string, r: PetOps.Result): any
 	return { ok = false, code = r.code }
 end
 
-local function onUpgradePet(player: Player, uid: string, levels: number): any
-	if not PetDeps.isUnlocked(player, "PetUpgrade") then
-		return { ok = false, code = "Locked" }
-	end
-	return locked(player, function()
+-- The UpgradePet rules for one pet. The caller holds the per-player lock (one request at a time).
+local function upgradeOne(player: Player, uid: string, levels: number): any
+	do
 		local data = DataService.get(player)
 		local owned = if data then findOwned(data, uid) else nil
 		if not data or not owned then
@@ -367,20 +366,23 @@ local function onUpgradePet(player: Player, uid: string, levels: number): any
 			uid = uid, petLevel = plan.toLevel, coins = if after then after.coins else 0,
 			levels = plan.levels, cost = plan.cost, power = PetMath.powerOf(CTX, owned),
 		} }
+	end
+end
+
+local function onUpgradePet(player: Player, uid: string, levels: number): any
+	if not PetDeps.isUnlocked(player, "PetUpgrade") then
+		return { ok = false, code = "Locked" }
+	end
+	return locked(player, function()
+		return upgradeOne(player, uid, levels)
 	end)
 end
 
 local FUSE_FEATURE = { Star = "Fusion", Shiny = "MakeShiny", Gold = "MakeGold" }
 
-local function onFusePet(player: Player, uid: string, action: string, substitute: boolean): any
-	local feature = FUSE_FEATURE[action]
-	if not feature then
-		return { ok = false, code = "Invalid" }
-	end
-	if not PetDeps.isUnlocked(player, "Fusion") or not PetDeps.isUnlocked(player, feature) then
-		return { ok = false, code = "Locked" }
-	end
-	return locked(player, function()
+-- The FusePet rules for one pet. The caller holds the per-player lock and has checked the unlocks.
+local function fuseOne(player: Player, uid: string, action: string, substitute: boolean): any
+	do
 		local data = DataService.get(player)
 		local owned = if data then findOwned(data, uid) else nil
 		if not data or not owned then
@@ -406,6 +408,151 @@ local function onFusePet(player: Player, uid: string, action: string, substitute
 		return { ok = true, code = "Ok", data = {
 			uid = uid, star = view.star, finish = view.finish, copies = copies, coins = after.coins, power = view.power,
 			variant = view.variant, fuseTier = view.fuseTier, cost = plan.cost,
+		} }
+	end
+end
+
+local function fuseUnlocked(player: Player, action: string): boolean
+	local feature = FUSE_FEATURE[action]
+	return feature ~= nil and PetDeps.isUnlocked(player, "Fusion") and PetDeps.isUnlocked(player, feature)
+end
+
+local function onFusePet(player: Player, uid: string, action: string, substitute: boolean): any
+	local feature = FUSE_FEATURE[action]
+	if not feature then
+		return { ok = false, code = "Invalid" }
+	end
+	if not fuseUnlocked(player, action) then
+		return { ok = false, code = "Locked" }
+	end
+	return locked(player, function()
+		return fuseOne(player, uid, action, substitute)
+	end)
+end
+
+------------------------------------------------------------------------ batch (pass 10 multi-select)
+local function setOf(list: { string }): { [string]: boolean }
+	local set: { [string]: boolean } = {}
+	for _, uid in list do
+		set[uid] = true
+	end
+	return set
+end
+
+-- Upgrade or Fuse over the cleared list: each pet runs its single-pet rules; the first NotEnoughCoins ends the run and
+-- is reported for the pets left, so a short purse never spends coins on a later pet out of order.
+local function runEach(ids: { string }, skipped: { [string]: string }, one: (string) -> any): (number, number)
+	local done, spent = 0, 0
+	for i, uid in ids do
+		local res = one(uid)
+		if res.ok then
+			done += 1
+			spent += if type(res.data) == "table" and type(res.data.cost) == "number" then res.data.cost else 0
+		else
+			skipped[uid] = res.code
+			if res.code == "NotEnoughCoins" then
+				for j = i + 1, #ids do
+					skipped[ids[j]] = "NotEnoughCoins"
+				end
+				break
+			end
+		end
+	end
+	return done, spent
+end
+
+local function onBatchPets(player: Player, op: string, uids: any, action: string, levels: number, substitute: boolean): any
+	if not PetBatch.OPS[op] then
+		return { ok = false, code = "Invalid" }
+	end
+	local list = PetBatch.clean(uids)
+	if not list then
+		return { ok = false, code = "Invalid" }
+	end
+	if op == "Upgrade" and not PetDeps.isUnlocked(player, "PetUpgrade") then
+		return { ok = false, code = "Locked" }
+	elseif op == "Fuse" then
+		if not PetBatch.FUSE_ACTIONS[action] then
+			return { ok = false, code = "Invalid" }
+		end
+		if not fuseUnlocked(player, action) then
+			return { ok = false, code = "Locked" }
+		end
+	elseif op == "Equip" and not PetDeps.isUnlocked(player, "Pets") then
+		return { ok = false, code = "Locked" }
+	end
+	return locked(player, function()
+		local data = DataService.get(player)
+		if not data or not data.pets then
+			return { ok = false, code = "Busy" }
+		end
+		local ids, skipped = PetBatch.classify(op, list, inPenSet(penIndex(data)), setOf(data.pets.equipped), setOf(data.pets.locked or {}))
+		local done, coins = 0, 0
+		if #ids > 0 then
+			if op == "Release" then
+				local r = DataService.releaseMany(player, ids)
+				if not r.ok then
+					return { ok = false, code = r.code }
+				end
+				done, coins = #r.data.released, r.data.coinsGained
+				for uid, code in r.data.skipped do
+					skipped[uid] = code
+				end
+			elseif op == "Upgrade" then
+				done, coins = runEach(ids, skipped, function(uid: string): any
+					return upgradeOne(player, uid, math.clamp(math.floor(levels), 1, 10))
+				end)
+			elseif op == "Fuse" then
+				done, coins = runEach(ids, skipped, function(uid: string): any
+					return fuseOne(player, uid, action, substitute == true)
+				end)
+			elseif op == "Favourite" or op == "Unfavourite" then
+				for _, uid in ids do
+					local r = DataService.setPetLocked(player, uid, op == "Favourite")
+					if r.ok then
+						done += 1
+					else
+						skipped[uid] = r.code
+					end
+				end
+			elseif op == "Unequip" then
+				local applied = applyEquipped(player, data, PetBatch.without(data.pets.equipped, ids))
+				if not applied.ok then
+					return applied
+				end
+				done = #ids
+			else -- Equip: the strongest listed pets fill the free slots
+				local entries: { any } = {}
+				local byUid = penIndex(data)
+				for _, uid in ids do
+					table.insert(entries, byUid[uid])
+				end
+				local free = slotTotal(player, data) - #data.pets.equipped
+				if free <= 0 then
+					return { ok = false, code = "NoSlot" }
+				end
+				local picks = PetMath.bestByPower(CTX, entries, free)
+				local nextList = table.clone(data.pets.equipped)
+				for _, uid in picks do
+					table.insert(nextList, uid)
+				end
+				local applied = applyEquipped(player, data, nextList)
+				if not applied.ok then
+					return applied
+				end
+				done = #picks
+				local took = setOf(picks)
+				for _, uid in ids do
+					if not took[uid] then
+						skipped[uid] = "NoSlot"
+					end
+				end
+			end
+			refresh(player, true)
+		end
+		local after = DataService.get(player)
+		return { ok = true, code = "Ok", data = {
+			op = op, done = done, skipped = skipped, coins = coins, equipped = if after and after.pets then table.clone(after.pets.equipped) else {},
 		} }
 	end)
 end
@@ -595,6 +742,7 @@ function PetService.start()
 	Net.onInvoke("EquipBestPets", onEquipBest)
 	Net.onInvoke("UpgradePet", onUpgradePet)
 	Net.onInvoke("FusePet", onFusePet)
+	Net.onInvoke("BatchPets", onBatchPets)
 	Events.server:on(Events.Names.CreatureTamed, onTamed)
 	Events.server:on(Events.Names.PlayerDataLoaded, function(payload: any)
 		refresh(payload.player, true)
