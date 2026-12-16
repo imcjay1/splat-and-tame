@@ -180,12 +180,21 @@ Banners.setFlockToast(function(text: string, seconds: number)
 end)
 
 ------------------------------------------------------------------------ layout
+-- live1: backstop insets if the HUD gui ever starts under the top bar or left of the safe area (Layout.guardInsets)
+local function hudInsets(): any
+	local ok, r = pcall(function()
+		local tl = GuiService:GetGuiInset()
+		-- the device's left safe edge comes from CoreUISafeInsets itself; only the top bar can be checked here
+		return Layout.guardInsets(gui.AbsolutePosition.X, gui.AbsolutePosition.Y, tl.Y, 0)
+	end)
+	return if ok then r else nil
+end
 local function applyLayout()
 	local size = gui.AbsoluteSize
 	if size.X < 10 or size.Y < 10 then
 		return
 	end
-	local info = Layout.compute(size.X, size.Y, UserInputService.TouchEnabled, nil)
+	local info = Layout.compute(size.X, size.Y, UserInputService.TouchEnabled, hudInsets())
 	currentInfo = info
 	Ui.setLayout(info)
 	uiScale.Scale = info.scale
@@ -496,7 +505,7 @@ local function seatToasts()
 	if size.X < 10 or size.Y < 10 then
 		return
 	end
-	local info = Layout.compute(size.X, size.Y, UserInputService.TouchEnabled, nil)
+	local info = Layout.compute(size.X, size.Y, UserInputService.TouchEnabled, hudInsets())
 	local rects = Layout.hud(info, Hud.buttonCount(), Hud.layoutOpts())
 	local bottom = Panels.bandsBottom()
 	if bottom then

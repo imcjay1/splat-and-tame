@@ -222,6 +222,29 @@ function HudModel.classifyCoinChange(prevTarget: number, target: number, dt: num
 	return "tick"
 end
 
+-- live1: which CoinReason values may make a coin sound. Only gains the player caused (pick-up, chest, claims, gifts,
+-- offline once on rejoin) are on the list; passive income (PenIncome) and sinks are silent by omission.
+HudModel.coinSoundReasons = {
+	Chest = "coinPickup",
+	Offline = "coinBurst",
+	DailyGift = "coinBurst",
+	IndexReward = "coinBurst",
+	StageReward = "coinBurst",
+	Quest = "coinBurst",
+	Milestone = "coinBurst",
+	Gift = "coinBurst",
+	Spin = "coinBurst",
+	Code = "coinBurst",
+	Release = "coinPickup",
+} :: { [string]: string }
+
+function HudModel.coinSoundFor(reason: string?): string?
+	if type(reason) ~= "string" then
+		return nil
+	end
+	return HudModel.coinSoundReasons[reason]
+end
+
 ------------------------------------------------------------------------ goal card
 -- Icon (Assets key) and accent colour token per goal id: tame green, buy violet, unlock teal, rebirth gold.
 HudModel.goalStyles = {
