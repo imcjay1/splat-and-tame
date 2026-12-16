@@ -40,22 +40,22 @@ export type StageEgg = {
 }
 
 local StageEggs: { StageEgg } = {
-	{ id = "WindmillPod", displayName = "Windmill Pod", stageId = "Meadow_05", island = "Meadow", price = 9200, luckBonus = 1 },
-	{ id = "OrchardPod", displayName = "Orchard Pod", stageId = "Meadow_10", island = "Meadow", price = 270000, luckBonus = 1 },
-	{ id = "BluffPod", displayName = "Bluff Pod", stageId = "Meadow_15", island = "Meadow", price = 850000, luckBonus = 1 },
-	{ id = "CrownPod", displayName = "Crown Pod", stageId = "Meadow_20", island = "Meadow", price = 2400000, luckBonus = 1.5 },
-	{ id = "GumdropPod", displayName = "Gumdrop Pod", stageId = "Candy_05", island = "Candy", price = 20000000, luckBonus = 1 },
-	{ id = "JellyPod", displayName = "Jelly Pod", stageId = "Candy_10", island = "Candy", price = 54000000, luckBonus = 1 },
+	{ id = "WindmillPod", displayName = "Windmill Pod", stageId = "Meadow_05", island = "Meadow", price = 8300, luckBonus = 1 },
+	{ id = "OrchardPod", displayName = "Orchard Pod", stageId = "Meadow_10", island = "Meadow", price = 250000, luckBonus = 1 },
+	{ id = "BluffPod", displayName = "Bluff Pod", stageId = "Meadow_15", island = "Meadow", price = 780000, luckBonus = 1 },
+	{ id = "CrownPod", displayName = "Crown Pod", stageId = "Meadow_20", island = "Meadow", price = 2200000, luckBonus = 1.5 },
+	{ id = "GumdropPod", displayName = "Gumdrop Pod", stageId = "Candy_05", island = "Candy", price = 19000000, luckBonus = 1 },
+	{ id = "JellyPod", displayName = "Jelly Pod", stageId = "Candy_10", island = "Candy", price = 47000000, luckBonus = 1 },
 	{ id = "FizzPod", displayName = "Fizz Pod", stageId = "Candy_15", island = "Candy", price = 420000000, luckBonus = 1 },
-	{ id = "SugarloafPod", displayName = "Sugarloaf Pod", stageId = "Candy_20", island = "Candy", price = 7700000000, luckBonus = 1.5 },
-	{ id = "FrostPod", displayName = "Frost Pod", stageId = "Crystal_05", island = "Crystal", price = 110000000000, luckBonus = 1 },
-	{ id = "GlassPod", displayName = "Glass Pod", stageId = "Crystal_10", island = "Crystal", price = 390000000000, luckBonus = 1 },
-	{ id = "QuarryPod", displayName = "Quarry Pod", stageId = "Crystal_15", island = "Crystal", price = 950000000000, luckBonus = 1 },
-	{ id = "CrownShardPod", displayName = "Crown Shard Pod", stageId = "Crystal_20", island = "Crystal", price = 3800000000000, luckBonus = 1.5 },
-	{ id = "SquallPod", displayName = "Squall Pod", stageId = "Storm_05", island = "Storm", price = 63000000000000, luckBonus = 1 },
-	{ id = "AnvilPod", displayName = "Anvil Pod", stageId = "Storm_10", island = "Storm", price = 210000000000000, luckBonus = 1 },
-	{ id = "NimbusPod", displayName = "Nimbus Pod", stageId = "Storm_15", island = "Storm", price = 740000000000000, luckBonus = 1 },
-	{ id = "ThunderPod", displayName = "Thunder Pod", stageId = "Storm_20", island = "Storm", price = 2500000000000000, luckBonus = 1.5 },
+	{ id = "SugarloafPod", displayName = "Sugarloaf Pod", stageId = "Candy_20", island = "Candy", price = 8100000000, luckBonus = 1.5 },
+	{ id = "FrostPod", displayName = "Frost Pod", stageId = "Crystal_05", island = "Crystal", price = 82000000000, luckBonus = 1 },
+	{ id = "GlassPod", displayName = "Glass Pod", stageId = "Crystal_10", island = "Crystal", price = 470000000000, luckBonus = 1 },
+	{ id = "QuarryPod", displayName = "Quarry Pod", stageId = "Crystal_15", island = "Crystal", price = 1300000000000, luckBonus = 1 },
+	{ id = "CrownShardPod", displayName = "Crown Shard Pod", stageId = "Crystal_20", island = "Crystal", price = 4000000000000, luckBonus = 1.5 },
+	{ id = "SquallPod", displayName = "Squall Pod", stageId = "Storm_05", island = "Storm", price = 64000000000000, luckBonus = 1 },
+	{ id = "AnvilPod", displayName = "Anvil Pod", stageId = "Storm_10", island = "Storm", price = 220000000000000, luckBonus = 1 },
+	{ id = "NimbusPod", displayName = "Nimbus Pod", stageId = "Storm_15", island = "Storm", price = 840000000000000, luckBonus = 1 },
+	{ id = "ThunderPod", displayName = "Thunder Pod", stageId = "Storm_20", island = "Storm", price = 3600000000000000, luckBonus = 1.5 },
 }
 
 local StageShop = {

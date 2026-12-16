@@ -71,6 +71,9 @@ t.test("v1 -> v2 keeps coins, creatures, pens and everything else", function()
 	local m = PlayerData.migrate(v1Save(), NOW) :: any
 	t.eq(m.version, PlayerData.VERSION)
 	t.eq(m.coins, before.coins); t.eq(m.lifetimeCoins, before.lifetimeCoins); t.eq(m.rebirths, 1)
+	-- pet reach (17 Dec): the two new stands start at level 1 on an old save
+	t.eq(m.upgrades.PetRange, 1); t.eq(m.upgrades.PetPower, 1)
+	m.upgrades.PetRange = nil; m.upgrades.PetPower = nil
 	deepEq(m.upgrades, before.upgrades, "upgrades")
 	deepEq(m.islands, before.islands, "islands")
 	deepEq(m.index, before.index, "index")

@@ -266,7 +266,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		args = { { name = "key", type = "string" }, { name = "value", type = "boolean" } },
 		limit = { perSecond = 2, burst = 4 },
 		owner = "Economy",
-		notes = "Keys: lowEffects, music, sfx, skipCinematics, reducedMotion, uiSmall, uiLarge (pass 9, additive: the UI size option; both off is Normal and the server never leaves both on), alwaysSprint, autoRun (v4, 14 Dec movement: the sprint toggle, and whether the player uses auto-run, which highlights its tile; a join never starts a run). The value must be a boolean (Net checks it); unknown keys are ignored.",
+		notes = "Keys: lowEffects, music, sfx, skipCinematics, reducedMotion, rewardsFull (16 Dec: Full vs Compact reward pop-ups), uiSmall, uiLarge (pass 9, additive: the UI size option; both off is Normal and the server never leaves both on), alwaysSprint, autoRun (v4, 14 Dec movement: the sprint toggle, and whether the player uses auto-run, which highlights its tile; a join never starts a run). The value must be a boolean (Net checks it); unknown keys are ignored.",
 	},
 	SetVolume = {
 		kind = "Event",
@@ -311,6 +311,17 @@ local Remotes: { [string]: RemoteSpec } = {
 		owner = "Pets",
 		returns = "{ uid: CreatureUid, star: integer, finish: FinishId, copies: { [CreatureId]: number }, coins: number, power: number }",
 		notes = "action: Star | Shiny | Gold (Types.FuseAction; Config.PetPower). Spends that species' copies, then, only when substitute is true, other species' copies of the same rarity at substituteRatio to 1 (fewest-owned first is NOT used: most copies first). Coins less tree FuseDiscount. Codes: Locked (Fusion, MakeShiny or MakeGold), Invalid (uid, action, Shiny on a pet that is not normal, Gold on a pet that is not Shiny or below goldMinStar stars), MaxLevel (5 stars), NotEnoughCopies (data = { need, have }), NotEnoughCoins.",
+	},
+	-- Pass 10 Pets panel multi-select. One call does one operation on up to 50 pets; each pet is cleared on its own
+	-- (Server/Pets/PetBatch), so a pet that is not allowed is skipped with a code and the rest still go through.
+	BatchPets = {
+		kind = "Function",
+		dir = "C2S",
+		args = { { name = "op", type = "string" }, { name = "uids", type = "table" }, { name = "action", type = "string" }, { name = "levels", type = "integer" }, { name = "substitute", type = "boolean" } },
+		limit = { perSecond = 1, burst = 4 },
+		owner = "Pets",
+		returns = "{ op: string, done: integer, skipped: { [CreatureUid]: string }, coins: number, equipped: { CreatureUid } }",
+		notes = "op: Release | Fuse | Upgrade | Equip | Unequip | Favourite | Unfavourite (PlayerData.pets.locked: a favourite is never released, singly or in a batch; ReleaseCreature answers Favourite). uids: 1..50 distinct pet uids. action: Star | Shiny | Gold for Fuse (\"\" otherwise). levels: 1..10 per pet for Upgrade. substitute: as FusePet. Release skips pets not in the pen (Invalid), equipped (Equipped) and favourites (Favourite); coins = what the release paid. Upgrade and Fuse run the UpgradePet and FusePet rules per pet, stop at the first NotEnoughCoins, and report that code for every pet left. Equip fills free slots with the strongest listed pets; Unequip skips pets that are not out (NotEquipped). Favourite and Unfavourite never fail for a pet in the pen. Codes: Locked (the feature), Invalid (bad op, list or action, or a uid not in the pen: skipped).",
 	},
 	BuyNode = {
 		kind = "Function",

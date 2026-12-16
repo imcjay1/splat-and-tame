@@ -63,7 +63,10 @@ local function step(dt: number)
 			entries[root] = nil
 		else
 			local current = root.CFrame
-			if current ~= e.shown then
+			-- big1: compare with a tolerance. The engine can hand back our own write with float noise (the CFrame is
+			-- re-orthonormalised on set); an exact ~= then mistook it for a new server pose, dropped the real target
+			-- and the creature crawled and then snapped, which reads as violent jitter on a model that fills the screen
+			if Smoothing.differs(current, e.shown) then
 				e.target = current -- replication wrote a new pose
 				if Smoothing.shouldSnap((current.Position - e.shown.Position).Magnitude, SNAP_DISTANCE) then
 					e.shown = current

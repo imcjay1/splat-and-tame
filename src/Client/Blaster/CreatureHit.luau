@@ -38,6 +38,7 @@ type State = {
 	wobbleDir: Vector3,
 	wobbleAmp: number, -- studs; a crit shoves harder
 	wobbleCrit: boolean, -- pass 9: a crit flinches harder
+	wobbleK: number?, -- big1: hit-reaction scale for the body's size (JuiceMath.hitReactScale)
 	spinT: number, -- pass 9 tame spin: seconds in, -1 idle
 	joint: Motor6D?,
 	jointBase: CFrame?,
@@ -198,10 +199,20 @@ function CreatureHit.onHit(model: Model, shotDir: Vector3?, crit: boolean?)
 		s.joint, s.jointBase = findJoint(model, root)
 	end
 	if s.joint then
-		s.wobbleT = 0
-		s.wobbleAmp = if crit then 0.42 else 0.22
-		s.wobbleCrit = crit == true
-		s.wobbleDir = root.CFrame:VectorToObjectSpace(shotDir.Unit)
+		-- big1: scaled down on big bodies, and never restarted mid-swing (both read as glitching on Alphas)
+		local size = model:GetAttribute(A.HitSize)
+		local k = JuiceMath.hitReactScale(if typeof(size) == "Vector3" then math.max(size.X, size.Z) * 0.5 else 0)
+		local amp = (if crit then 0.42 else 0.22) * k
+		if JuiceMath.restartWobble(s.wobbleT) then
+			s.wobbleT = 0
+			s.wobbleAmp = amp
+			s.wobbleDir = root.CFrame:VectorToObjectSpace(shotDir.Unit)
+			s.wobbleCrit = crit == true
+		else
+			s.wobbleAmp = math.max(s.wobbleAmp, amp)
+			s.wobbleCrit = s.wobbleCrit or crit == true
+		end
+		s.wobbleK = k
 	end
 end
 
@@ -407,7 +418,7 @@ local function step(dt: number)
 					local flinch = CFrame.identity
 					local axis = Vector3.yAxis:Cross(s.wobbleDir)
 					if axis.Magnitude > 1e-3 then
-						flinch = CFrame.fromAxisAngle(axis.Unit, math.rad(JuiceMath.flinchDeg(w, s.wobbleAmp, FB.flinchDeg, s.wobbleCrit)))
+						flinch = CFrame.fromAxisAngle(axis.Unit, math.rad(JuiceMath.flinchDeg(w, s.wobbleAmp, FB.flinchDeg * (s.wobbleK or 1), s.wobbleCrit)))
 					end
 					joint.C0 = CFrame.new(s.wobbleDir * w - Vector3.new(0, math.abs(w) * 0.45, 0)) * flinch * base
 					busy = true

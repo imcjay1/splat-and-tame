@@ -441,7 +441,7 @@ end
 
 ------------------------------------------------------------------------ pod value (Eggs panel labels)
 export type PodCopy = {
-	best: string, earlierLow: string, locked: string, income: string, payback: string, noIncome: string,
+	best: string, earlierLow: string, locked: string, income: string, incomeOne: string?, payback: string, noIncome: string,
 	confirmWallet: string, confirmPayback: string,
 }
 export type PodRow = {
@@ -449,7 +449,7 @@ export type PodRow = {
 	soldOut: boolean, canAfford: boolean, locked: boolean, best: boolean,
 	marker: string?, -- "best" | "earlier" | "later" (nil: a plain current-island pod)
 	markerText: string?,
-	valueText: string?, -- "About 12/s each, pays back in about 2 h" (nil from an old server that sends no income)
+	valueText: string?, -- "Makes 12 coins every second" newline "Earns back its price in 2 hours" (nil from an old server that sends no income)
 	confirm: { string }, -- the reasons to ask for a second tap, already worded (empty: buy straight away)
 }
 
@@ -469,7 +469,7 @@ end
 -- server (same maths as Income.total), never worked out here. Sorted: "Best for you" first, then the player's island,
 -- earlier islands (nearest first), later islands. A server that sends no incomeEach gets plain rows in shop order.
 function PanelModels.podRows(slots: any, eggById: { [string]: any }, islandById: { [string]: any }, stages: { any }, highestStage: number,
-	coins: number, ev: any, copy: PodCopy, fmt: { rate: (number) -> string, render: (string, { [string]: any }) -> string }): { PodRow }
+	coins: number, ev: any, copy: PodCopy, fmt: { rate: (number) -> string, render: (string, { [string]: any }) -> string, duration: ((number) -> string)?, income: ((number) -> string)? }): { PodRow }
 	local out: { PodRow } = {}
 	if type(slots) ~= "table" then
 		return out
@@ -482,6 +482,7 @@ function PanelModels.podRows(slots: any, eggById: { [string]: any }, islandById:
 	for id, isl in islandById do
 		order[id] = isl.order
 	end
+	local dur = fmt.duration or ev.durationText
 	local current = PanelModels.currentIsland(stages, highestStage)
 	local valued = current ~= nil
 	local list: { any } = {}
@@ -527,7 +528,9 @@ function PanelModels.podRows(slots: any, eggById: { [string]: any }, islandById:
 			row.marker, row.markerText = "later", fmt.render(copy.locked, { island = row.islandName })
 		end
 		if r.incomeEach > 0 then
-			row.valueText = fmt.render(copy.income, { rate = fmt.rate(r.incomeEach) }) .. ", " .. fmt.render(copy.payback, { time = ev.durationText(r.payback) })
+			-- two plain lines: what it makes, and when it has paid for itself (PodHelp words; "\n" is a line break)
+			local income = if fmt.income then fmt.income(r.incomeEach) else fmt.render(copy.income, { rate = fmt.rate(r.incomeEach) })
+			row.valueText = income .. "\n" .. fmt.render(copy.payback, { time = dur(r.payback) })
 		else
 			row.valueText = copy.noIncome
 		end
@@ -535,7 +538,7 @@ function PanelModels.podRows(slots: any, eggById: { [string]: any }, islandById:
 			if why == "Wallet" then
 				table.insert(row.confirm, copy.confirmWallet)
 			elseif why == "Payback" then
-				table.insert(row.confirm, fmt.render(copy.confirmPayback, { time = ev.durationText(r.payback), best = ev.durationText(quickest :: number) }))
+				table.insert(row.confirm, fmt.render(copy.confirmPayback, { time = dur(r.payback), best = dur(quickest :: number) }))
 			end
 		end
 		table.insert(out, row)
@@ -1012,6 +1015,7 @@ local SETTING_ROWS = {
 	{ key = "music", copy = "settingsMusic" },
 	{ key = "sfx", copy = "settingsSfx" },
 	{ key = "skipCinematics", copy = "settingsSkip" },
+	{ key = "rewardsFull", copy = "settingsRewardsFull" }, -- off = Compact reward pop-ups (the default)
 }
 function PanelModels.settingsRows(settings: { [string]: any }?): { SettingRow }
 	local out: { SettingRow } = {}

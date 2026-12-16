@@ -79,7 +79,7 @@ t.test("prices: about 2.5x (one gate per egg) and within the budget rules", func
 		t.ok(math.abs(e.price - frac * g) <= 0.05 * frac * g, e.id)
 		t.eq(e.price, Logic.EggShop.sig2(e.price), e.id .. " two significant figures")
 	end
-	t.eq(Config.StageEggById.WindmillPod.price, 9200)
+	t.eq(Config.StageEggById.WindmillPod.price, 8300)
 	-- every gate costs more than the altar egg before it never: an egg never costs more than its own gate
 	for _, e in Config.Eggs.StageEggs do
 		t.ok(e.price <= 1.05 * Config.StageById[e.stageId].gate[1].amount, e.id .. " at most its gate")

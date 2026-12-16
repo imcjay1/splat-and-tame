@@ -308,13 +308,26 @@ are modest: the tiers are a visible progression first and a stat second.
 - **Model only.** Nothing here has been played in Studio. The model assumes a player who claims quests within
   20 seconds, joins half the flocks and takes 60% of rush offers.
 
-## 7. Egg altars (16 Dec rework, branch `eggs/altar1`)
+## 7. Pet reach (17 Dec, branch pets/reach1)
+
+- **Pets.** Base reach 28 -> 70 studs (Combat.pets hard limit 40 -> 160, owner gate 0.35 -> 0.2 s), hit 25% -> 50% of the
+  owner's hit every 2.0 s (was 3.1). Reach and hit scale by rarity, stars and finish (`PetPower.attack`). A starter team
+  of 4 Commons adds 1.0 blaster-hits of dps against 0.32: the time to tame falls from 15% to 35% against the blaster alone.
+- **Pet Range and Pet Power stands** (`Config.Upgrades`, level 10 costs 109k and 330k coins, percent bonuses that add to the
+  tree's PetRange and PetDamage; Whistle, Fetch and Pack Hunter ranks were raised). The model buys no new stand, so the
+  pacing numbers are the conservative case.
+- **Rebalance.** The model's pet dps rose, so `ratioGrowth` 1.06 -> 1.066 and `endgameFirstMinutes` 45 -> 60, then the
+  tuner re-ran (gates, level requirements, rebirth costs, stage eggs). Storm_20 stays at 25.3 hours; the contracts_stages
+  and econ9_pacing tests hold.
+
+## 8. Egg altars (16 Dec rework, branch `eggs/altar1`)
 
 - **No stock.** Altars never sell out: the per-restock stock (3 per egg) and its `eggShop.bought["stage:..."]`
   count are gone. The hub pod shop keeps its own stock and restock (a separate system, unchanged).
 - **Price.** `Eggs.StageShop.priceGateFraction` 0.4 -> 1.0: one altar egg costs one gate of its stage (2.5x).
-  Windmill Pod 3,700 -> 9,200; Orchard 110K -> 270K; Crown 960K -> 2.4M; Sugarloaf 3.1B -> 7.7B;
-  Crown Shard 1.5T -> 3.8T; Thunder 1Q -> 2.5Q. Stage-1 altars sell the island pod at the same fraction.
+  On main's current gates: Windmill Pod 3,300 -> 8,300; Orchard 100K -> 250K; Crown 880K -> 2.2M; Sugarloaf
+  3.2B -> 8.1B; Crown Shard 1.6T -> 4.0T; Thunder 1.44Q -> 3.6Q. Stage-1 altars sell the island pod at the same
+  fraction. `tools/sim/apply_tune9.py` now writes 1.0 x gate.
 - **Odds.** A bought altar egg weights Rare and better by `StageShop.rareWeightBoost` = 1.2 (+20% relative
   weight; Meadow_10 moves Rare-and-better from 7.0% to 8.3%: Rare 6% -> 7.1%, Epic 1% -> 1.2%). Hub pods and free first-entry pods keep the
   stage weights. The pity counters still count every altar tame.

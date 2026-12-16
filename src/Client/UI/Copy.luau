@@ -108,6 +108,9 @@ Copy.quests = {
 	reward = "{coins} coins",
 	luck = "Luck boost {minutes} min",
 	petXp = "Pet XP {xp}",
+	-- 17 Dec pet reach: the Pets detail card stats (PetMath.attackStats: radius in studs, damageShare = a hit as a multiple of your blaster hit)
+	petReach = "Reach {studs} studs",
+	petHit = "Hits for {share}x your blaster",
 	allDoneTitle = "All done for today",
 	allDoneSub = "New quests in {h}h {m}m",
 	allDoneSubMinutes = "New quests in {m}m",
@@ -318,7 +321,7 @@ Copy.panels = {
 	indexFindAll = "Find all {n}",
 	indexSeen = "x{count}",
 	rebirthTitle = "Rebirth",
-	rebirthBody = "Reset coins and upgrades. Keep your pen, index, stages and pets. Income x{next} from then on.",
+	rebirthBody = "Start again for a bigger coin bonus: income x{next} from then on. Your coins and upgrades reset. You keep your pen, index, stages and pets.",
 	rebirthCost = "Cost {cost}",
 	rebirthNow = "Rebirth",
 	rebirthCurrent = "Rebirths {count}  Income x{multiplier}",
@@ -338,13 +341,15 @@ Copy.panels = {
 	eggsEarlierLow = "Earlier island: lower value",
 	eggsLocked = "Opens with {island}",
 	eggsLockedButton = "Locked",
-	eggsIncome = "About {rate}/s each",
-	eggsPayback = "pays back in about {time}",
+	eggsIncome = "Makes {rate} coins every second",
+	eggsIncomeOne = "Makes 1 coin every second",
+	eggsPayback = "Earns back its price in {time}",
+	eggsExplain = "Buy a pod, open it, and a creature hatches that makes coins for you.",
 	eggsNoIncome = "Earns nothing",
 	eggsConfirmTitle = "Buy this pod?",
 	eggsConfirmWallet = "This spends most of your coins on a pod that is not your best buy.",
-	eggsTooFar = "Walk to the pod shop to buy pods", -- QA pass 9 m9: a Buy away from the shop said nothing
-	eggsConfirmPayback = "It pays back in about {time}. Your best pod pays back in about {best}.",
+	eggsTooFar = "Walk to the Pod Shop. Follow the arrow!", -- QA pass 9 m9: a Buy away from the shop said nothing
+	eggsConfirmPayback = "This one earns back its price in {time}. Your best pod does it in {best}.",
 	eggsConfirmBuy = "Buy anyway",
 	offlineTitle = "Welcome back",
 	offlineBody = "Your pen earned {coins} coins in {away}.",
@@ -365,6 +370,7 @@ Copy.panels = {
 	volumeDown = "-",
 	volumeUp = "+",
 	settingsSkip = "Skip tame cinematics",
+	settingsRewardsFull = "Full reward pop-ups",
 	settingsOn = "On",
 	settingsOff = "Off",
 	shopTitle = "Shop",
@@ -641,6 +647,9 @@ Copy.combat = {
 	comboStep = "x{n}", -- the combo meter's big number
 	comboLabel = "Combo",
 	comboCoins = "+{coins}", -- the coin bonus under the meter
+	-- creatures/big1: the boss bar pinned top-centre while you fight an Alpha or a big creature
+	bossAlpha = "Alpha {creature}",
+	bossPercent = "{n}% painted",
 }
 
 -- Pass 4: locked features (Locks.luau) and the notification stack (Notify.luau).
@@ -806,7 +815,7 @@ Copy.ui7shop = {
 	bestValue = "BEST VALUE",
 	bestForYou = "BEST FOR YOU",
 	stock = "{stock} left",
-	eggsEmpty = "Visit the pod shop at home to see today's pods.",
+	eggsEmpty = "Walk to the Pod Shop at home to see today's pods.",
 	thanks = "Thank you!",
 }
 
@@ -871,6 +880,25 @@ Copy.toasts.TomorrowGift = { text = "Come back tomorrow for your day {day} gift:
 Copy.toasts.TomorrowNest = { text = "Your overnight egg hatches in {time}. See you tomorrow!", tone = "info", seconds = 4.5 }
 Copy.firstSession = {
 	giftWords = { coins = "a bag of coins", luck = "{minutes} min luck boost", egg = "a free {name}", podFallback = "pod" },
+}
+-- 16 Dec reward bundling (RewardCard): one "Rewards" card for everything that lands together, chips for minor ones.
+Copy.rewards = {
+	title = "Rewards",
+	continue = "Continue",
+	more = "+{n} more",
+	less = "Show less",
+	totalCoins = "+{coins} coins",
+	totalGems = "+{gems} gems",
+	chipMore = "{title} and {n} more",
+	stampTitle = "Stage stamp",
+	stampPoint = "+1 skill point",
+	levelTitle = "Level {level}",
+	levelLine = "You levelled up",
+	achievementLine = "Achievement complete. Claim it in Achievements.",
+	questTitle = "Quest reward",
+	milestoneTitle = "Index milestone",
+	milestoneLine = "{species} species found. {reward}",
+	unlockTitle = "Unlocked",
 }
 Copy.stamps = {
 	-- the stamp row folded into the Index header

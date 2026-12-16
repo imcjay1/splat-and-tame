@@ -74,7 +74,9 @@ return {
 			end
 			local np, ns = loc(c.name)
 			local tierName = if slot.tierId then N.tierName[slot.tierId] or slot.tierId else nil
-			Blocks7.text(face, { text = if tierName then HatchCopy.render(N.slotName, { tier = tierName }) elseif slot.status == "locked" then N.title else N.empty,
+			-- pass 10: the card says what is inside (the pod's name) before how it is waiting (the tier)
+			local egg = if slot.eggId then api.config.EggById[slot.eggId] else nil
+			Blocks7.text(face, { text = if egg then egg.displayName elseif tierName then HatchCopy.render(N.slotName, { tier = tierName }) elseif slot.status == "locked" then N.title else N.empty,
 				token = "heading", form = form, Size = ns, Position = np, ZIndex = 5, fit = true })
 			local sp, ss = loc(c.status)
 			local statusText: string

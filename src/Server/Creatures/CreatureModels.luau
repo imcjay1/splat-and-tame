@@ -18,6 +18,8 @@ export type Prepared = {
 	extentZ: number,
 	height: number,
 	pivotToRoot: CFrame, -- Root pose in pivot space; Root.CFrame = pivotCF * pivotToRoot
+	hitCentre: Vector3, -- big1: centre of the visible bounds in pivot space (the hit volume's centre)
+	hitSize: Vector3, -- big1: the visible bounds' size in pivot axes (HitVolume adds the margin)
 }
 
 function CreatureModels.colour3(hex: number): Color3
@@ -103,6 +105,16 @@ function CreatureModels.measure(model: Model): Prepared
 	local pivot = model:GetPivot()
 	local bbCF, bbSize = model:GetBoundingBox()
 	local foot = pivot.Position.Y - (bbCF.Position.Y - bbSize.Y * 0.5)
+	-- big1 hit volume: the bounds in pivot space; a bounds box turned against the pivot is wrapped in the
+	-- pivot-axis box that encloses it (|R| * size), so the volume never comes out smaller than the body
+	local rel = pivot:ToObjectSpace(bbCF)
+	local hitCentre = rel.Position
+	local rx, ry, rz = rel.RightVector, rel.UpVector, -rel.LookVector
+	local hitSize = Vector3.new(
+		math.abs(rx.X) * bbSize.X + math.abs(ry.X) * bbSize.Y + math.abs(rz.X) * bbSize.Z,
+		math.abs(rx.Y) * bbSize.X + math.abs(ry.Y) * bbSize.Y + math.abs(rz.Y) * bbSize.Z,
+		math.abs(rx.Z) * bbSize.X + math.abs(ry.Z) * bbSize.Y + math.abs(rz.Z) * bbSize.Z
+	)
 	if model:HasTag("VoxelAnimal") or model:GetAttribute("RestHover") ~= nil then
 		foot = 0 -- pack templates put the pivot on the ground; a hovering body must not push it down
 	end
@@ -116,6 +128,8 @@ function CreatureModels.measure(model: Model): Prepared
 		extentZ = bbSize.Z,
 		height = bbSize.Y,
 		pivotToRoot = pivot:ToObjectSpace(root.CFrame),
+		hitCentre = hitCentre,
+		hitSize = hitSize,
 	}
 end
 

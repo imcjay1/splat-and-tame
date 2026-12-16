@@ -192,7 +192,8 @@ t.test("wiring: the stamp only on the island the player is on; book, moment and 
 	t.ok(string.find(ui, 'key == "StageStamp"', 1, true) ~= nil and string.find(ui, "StampMoment.play(params)", 1, true) ~= nil)
 	t.ok(string.find(ui, "StageStamps.start()", 1, true) ~= nil)
 	local moment = fs.readFile("src/Client/UI/StampMoment.luau")
-	t.ok(string.find(moment, "Present.enqueue", 1, true) ~= nil, "the moment goes through Present")
+	t.ok(string.find(moment, "RewardCard.submit", 1, true) ~= nil, "the stamp is a reward item (16 Dec bundling)")
+	t.ok(string.find(fs.readFile("src/Client/UI/RewardCard.luau"), "Present.enqueue", 1, true) ~= nil, "the combined card goes through Present")
 	t.ok(string.find(moment, "onboardingRunning()", 1, true) ~= nil, "a toast while onboarding runs (R1)")
 	for _, f in { "src/Client/UI/Hud.luau", "src/Client/UI/Layout.luau", "src/Client/UI/StageStrip.luau" } do
 		t.ok(string.find(fs.readFile(f), "StageStamps", 1, true) == nil, f .. " has no new HUD piece")

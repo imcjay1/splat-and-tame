@@ -11,6 +11,8 @@ local Deps = require(UI:WaitForChild("Deps"))
 local HudSlots = require(UI:WaitForChild("HudSlots"))
 local PromptUi = require(UI:WaitForChild("PromptUi"))
 local Toasts = require(UI:WaitForChild("Toasts"))
+local RewardCard = require(UI:WaitForChild("RewardCard"))
+local UiCopy = require(UI:WaitForChild("Copy"))
 
 local AchievementsPanel = require(script.Parent.AchievementsPanel)
 local ProfilePanel = require(script.Parent.ProfilePanel)
@@ -55,9 +57,9 @@ Deps.Net.onEvent("AchievementDone", function(id: any)
 	if not words then
 		return
 	end
-	local template = if toldWhere then Copy.toasts.done else Copy.toasts.doneFirst
 	toldWhere = true
-	Toasts.showText("ach:" .. id, Copy.render(template, { name = words.name }), "good", 4)
+	-- 16 Dec reward bundling: one reward item (a chip in Compact mode, a row when it batches with other rewards)
+	RewardCard.submit({ id = "ach:" .. id, kind = "achievement", icon = "medal", title = words.name, line = UiCopy.rewards.achievementLine })
 	slot.pulse(3)
 end)
 

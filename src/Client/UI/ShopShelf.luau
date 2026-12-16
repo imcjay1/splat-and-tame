@@ -10,6 +10,7 @@ local Copy = require(script.Parent.Copy)
 local Format = require(script.Parent.Format)
 local HatchCopy = require(script.Parent.HatchCopy)
 local PodBuy = require(script.Parent.PodBuy)
+local PodGuide = require(script.Parent.PodGuide)
 local ShopModel = require(script.Parent.ShopModel)
 local Theme7 = require(script.Parent.Theme7)
 local Motion = require(script.Parent.Motion)
@@ -71,6 +72,16 @@ local function priceControl(face: GuiObject, api: any, row: ShopModel.Row, l: Sh
 		return
 	end
 	local poor = row.state == "poor"
+	-- the first-time pod walk (PodGuide): a pulsing gold ring around the buy button of the best pod
+	if pod and not poor and PodGuide.wantsGlow(pod.best == true) then
+		local ring = Ui.make("Frame", { Name = "BuyGlow", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 9,
+			Position = UDim2.new(0.5, 0, 0, l.btnY + l.btnH / 2), Size = UDim2.new(1, -l.btnInset * 2 + 16, 0, l.btnH + 16) }, face)
+		Ui.corner(ring, 14)
+		local stroke = Ui.stroke(ring, 4, T.ramp("gold").base)
+		if not Motion.isReduced() then
+			Motion.loop(stroke, 0.45, "sine", { Transparency = 0.7 }, true)
+		end
+	end
 	Blocks7.button(face, { variant = if poor then "locked" else "coin", coin = true, text = ShopModel.priceText(row, Format.coins), form = form,
 		Size = size, Position = pos, ZIndex = 8, audio = api.audio,
 		onClick = function()
@@ -144,7 +155,7 @@ local function card(strip: Instance, api: any, row: ShopModel.Row, l: ShopModel.
 		local _, oddsBtn = Blocks7.button(holder, { variant = "quiet", text = "", icon = "info", form = form, Name = "Odds",
 			Size = UDim2.fromOffset(s, s), Position = UDim2.fromOffset(8, 8), ZIndex = 18, audio = api.audio,
 			onClick = function()
-				PodBuy.odds(api, pod)
+				PodBuy.how(api, pod)
 			end })
 		local _ = oddsBtn
 		local artHit = Instance.new("TextButton")

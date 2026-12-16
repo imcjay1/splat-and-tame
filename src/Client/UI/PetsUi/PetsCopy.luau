@@ -162,6 +162,53 @@ PetsCopy.codes = {
 	NoSlot = "No free pet slot. Unequip a pet first", -- the server's code; with 0 slots EquipGate speaks before it
 	RateLimited = "Slow down a little",
 	Busy = "Try again in a moment",
+	Equipped = "Take it off your team first",
+	Favourite = "Favourites are kept safe. Unlock it first",
+	NotEquipped = "That pet is not on your team",
+}
+
+-- Pass 10: multi-select (Pets panel). Plain words; {placeholders} by PetsCopy.render.
+PetsCopy.multi = {
+	select = "Select",
+	done = "Done",
+	selectAll = "All",
+	clear = "Clear",
+	count = "{n} selected",
+	countNone = "None selected",
+	release = "Release",
+	fuse = "Fuse",
+	levelUp = "Level",
+	equip = "Equip",
+	unequip = "Unequip",
+	favourite = "Lock",
+	unfavourite = "Unlock",
+	hint = "Tap pets to pick them",
+	-- confirms
+	releaseAsk = "Release {n} pets? They leave your pen for good and pay you coins.",
+	releaseSkipped = "{n} kept: equipped or favourite",
+	releaseNone = "Nothing to release. Equipped and favourite pets are kept",
+	released = "Released {n} pets for {coins} coins",
+	levelAsk = "Level up {n} pets for {cost} coins?",
+	levelNone = "None can level up yet",
+	levelShort = "{n} can level up, {skipped} cannot",
+	levelDone = "Levelled up {n} pets for {cost} coins",
+	fuseAsk = "Fuse {n} pets for {cost} coins?",
+	fuseNone = "Nothing to fuse yet",
+	fuseMissing = "{n} of {total} ready. Short: {why}",
+	fuseWhyCopies = "{n} need more copies",
+	fuseWhyCoins = "{n} need more coins",
+	fuseWhyDone = "{n} are fully fused",
+	fuseDone = "Fused {n} pets",
+	equipDone = "{n} pets joined your team",
+	unequipDone = "{n} pets left your team",
+	favouriteDone = "{n} favourites kept safe",
+	unfavouriteDone = "{n} unfavourited",
+	keep = "Keep",
+	confirm = "Yes",
+	partial = "{done} done, {skipped} skipped",
+	-- the detail card's toggle and the tile mark
+	lockOn = "Favourite",
+	lockOff = "Favourite",
 }
 
 PetsCopy.toast = {

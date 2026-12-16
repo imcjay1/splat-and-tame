@@ -14,6 +14,15 @@ function Smoothing.shouldSnap(distance: number, snapDistance: number): boolean
 	return distance > snapDistance
 end
 
+-- big1: true when two poses differ by more than float noise (1/1000 stud or about 0.06 degrees). Works on
+-- anything with Position and LookVector/UpVector (CFrames, or plain tables in tests).
+function Smoothing.differs(a: any, b: any): boolean
+	if (a.Position - b.Position).Magnitude > 1e-3 then
+		return true
+	end
+	return a.LookVector:Dot(b.LookVector) < 0.9999995 or a.UpVector:Dot(b.UpVector) < 0.9999995
+end
+
 -- Gentle 0..1 wave mapped onto [lo, hi]; used for the reserved ring's glow.
 function Smoothing.pulse(t: number, lo: number, hi: number, rate: number): number
 	return lo + (hi - lo) * (0.5 + 0.5 * math.sin(t * rate))
