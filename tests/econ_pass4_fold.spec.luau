@@ -504,9 +504,10 @@ t.test("rewards and gates folded from Config.Rebalance", function()
 		local coins = Stages[i + 1].gate[1].amount
 		t.ok(coins >= g.coins / 4 and coins <= g.coins * 12, string.format("%s: %g against the first cut %g", g.stageId, coins, g.coins))
 	end
-	-- stage pods follow the gates: 0.4 x their stage's gate
+	-- stage pods follow the gates: StageShop.priceGateFraction (1.0 since 16 Dec) x their stage's gate
+	local frac = Config.Eggs.StageShop.priceGateFraction
 	for _, egg in Config.Eggs.StageEggs do
-		t.near(egg.price, 0.4 * Config.StageById[egg.stageId].gate[1].amount, 0.03 * egg.price, egg.id)
+		t.near(egg.price, frac * Config.StageById[egg.stageId].gate[1].amount, 0.03 * egg.price, egg.id)
 	end
 end)
 

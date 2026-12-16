@@ -57,6 +57,11 @@ function ClientEvents.autoOpenStopped(hatches: number, reason: string): string
 	return string.format("%d|%s", math.floor(hatches), clean(reason))
 end
 
+-- 16 Dec egg altar: one press of Open 1 / 3 / Max, or Auto switched on (count 0)
+function ClientEvents.altarOpened(count: number, eggId: string, button: string): string
+	return string.format("%d|%s|%s", math.floor(count), clean(eggId), clean(button))
+end
+
 function ClientEvents.podOddsOpened(bestRank: number, eggId: string): string
 	return string.format("%d|%s", math.floor(bestRank), clean(eggId))
 end

@@ -114,4 +114,31 @@ function EggShop.build(shop: ShopConfig, eggs: { Egg }, islands: { Island }, unl
 	return slots
 end
 
+-- Altar odds (16 Dec): every rarity at or above minRank gets `boost` x its stage weight (1.2 = +20% relative
+-- weight), the rest keep theirs. A fresh table; the stage's own weights are never touched. Weights still sum to a
+-- positive total, so the roll normalises them as before.
+function EggShop.boostWeights(rarities: { { id: string, rank: number } }, weights: { [string]: number }, boost: number, minRank: number): { [string]: number }
+	local rankOf: { [string]: number } = {}
+	for _, r in rarities do
+		rankOf[r.id] = r.rank
+	end
+	local b = if type(boost) == "number" and boost == boost and boost > 0 and boost < math.huge then boost else 1
+	local out: { [string]: number } = {}
+	for id, w in weights do
+		out[id] = if (rankOf[id] or 0) >= minRank then w * b else w
+	end
+	return out
+end
+
+-- Altar multi-open (16 Dec): how many pods one press opens. want = 1, 3 or "max" (math.huge); never more than cap
+-- (Eggs.Hatch.maxPerBuy) or what the coins pay for. 0 when not even one is affordable.
+function EggShop.altarCount(coins: number, price: number, want: number, cap: number): number
+	if type(price) ~= "number" or price ~= price or price <= 0 or price == math.huge then
+		return 0
+	end
+	local c = if type(coins) == "number" and coins == coins and coins > 0 then coins else 0
+	local afford = math.floor(c / price)
+	return math.max(0, math.min(want, cap, afford))
+end
+
 return EggShop

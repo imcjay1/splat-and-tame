@@ -8,7 +8,7 @@
 Config/Stages.luau: every gate's Coins amount, PlayerLevel level and reachMinutes.
 Config/Rebalance.luau: gates[].coins, reachMinutes and playerLevel (the design record the contract tests read).
 Config/Economy.luau: rebirth.costSchedule.
-Config/Eggs.luau: StageEggs prices (0.4 x their stage gate).
+Config/Eggs.luau: StageEggs prices (1.0 x their stage gate).
 """
 import json
 import math
@@ -66,7 +66,7 @@ def main():
     src = re.sub(r"rebirthCostSchedule = \{[^}]*\}", f"rebirthCostSchedule = {{ {sched} }}", src)
     open(path, "w").write(src)
 
-    # Stage eggs (Eggs.StageEggs): 0.4 x their stage's gate, 2 significant figures (Schema checks it).
+    # Stage eggs (Eggs.StageEggs): 1.0 x their stage's gate, 2 significant figures (Schema checks it).
     path = f"{ROOT}/src/Shared/Config/Eggs.luau"
     src = open(path).read()
 
@@ -79,7 +79,7 @@ def main():
         line = mm.group(0)
         sid = mm.group(1)
         if sid in gates:
-            want = 0.4 * gates[sid]
+            want = 1.0 * gates[sid]  # Eggs.StageShop.priceGateFraction (16 Dec: 0.4 -> 1.0)
             price = sig2(want)
             if abs(price - want) > 0.025 * want:  # 2 significant figures, or 3 where 2 land too far off
                 e = math.floor(math.log10(want)) - 2

@@ -209,6 +209,32 @@ function Handlers.start()
 		return result
 	end)
 
+	-- 16 Dec: Open 3 / Open Max / Auto at an altar. Same checks as BuyStageEgg; every tame is announced (the
+	-- server-wide feed line for Legendary and better comes from withTameAnnounce).
+	Net.onInvoke("BuyStageEggs", function(player: Player, stageId: string, count: number)
+		local data = DataService.get(player)
+		if data == nil then
+			return { ok = false, code = "NotReady" }
+		end
+		local stage = Config.StageById[stageId]
+		if stage == nil or stage.eggId == nil then
+			return { ok = false, code = "Invalid" }
+		end
+		if data.stages[stageId] ~= true then
+			return { ok = false, code = "Locked" }
+		end
+		if not nearStageTagged(player, World.Tags.EggAltar, stageId, Config.Eggs.StageShop.altarRadius) then
+			return { ok = false, code = "TooFar" }
+		end
+		local result = DataService.buyStageEggs(player, stageId, count)
+		if result.ok then
+			for _, tame in result.data.tames do
+				withTameAnnounce(player, tame)
+			end
+		end
+		return result
+	end)
+
 	Net.onInvoke("BuyEgg", function(player: Player, slot: number)
 		if not nearEggStand(player, slot) then
 			return { ok = false, code = "TooFar" }

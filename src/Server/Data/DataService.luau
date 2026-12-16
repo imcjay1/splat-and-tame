@@ -956,6 +956,12 @@ function DataService.buyStageEgg(player: Player, stageId: string): { [string]: a
 	end)
 end
 
+function DataService.buyStageEggs(player: Player, stageId: string, count: number): { [string]: any }
+	return DataService.act(player, function(s, ctx)
+		return E.buyStageEggs(s, ctx, stageId, count)
+	end)
+end
+
 function DataService.setPetEquipped(player: Player, uids: { string }): { [string]: any }
 	return DataService.act(player, function(s, ctx)
 		return E.setPetEquipped(s, ctx, uids)

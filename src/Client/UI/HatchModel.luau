@@ -42,6 +42,32 @@ export type Plan = {
 	shake: number, -- px; 0 in reduced motion
 	flash: number, -- peak flash opacity (0..1)
 	cues: { Cue },
+	tier: string, -- 16 Dec: the animation tier by rarity (HatchModel.TIERS): Common, Uncommon, Rare, Epic, Legendary
+	fx: Tier,
+	sparkle: boolean, -- Shiny or Gold: the extra sparkle pass after the reveal
+}
+-- 16 Dec altar rework: what each rarity tier adds on top of the shared drop / wobble / crack / burst.
+--   Common     a quick crack, a pop and confetti
+--   Uncommon   a stronger shake and a burst in its colour
+--   Rare       a longer build-up, cracks glowing in the rarity colour, a light beam, a burst and a sting
+--   Epic       the screen darkens, the pod rises, beams spin, a big burst and a camera punch
+--   Legendary  (and Mythic, Secret) gold rays, slow motion, a rarity banner (the server-wide feed line is the
+--              server's TameAnnounce)
+export type Tier = {
+	id: string,
+	buildUp: number, -- seconds of build-up before the burst (the pause; Legendary keeps its own longer one)
+	wobble: number, -- wobble strength multiplier
+	shake: number, -- px floor for the burst shake
+	glowCracks: boolean,
+	beam: boolean, -- the light beam during the build-up
+	darken: number, -- extra scrim opacity during the build-up (0 = none)
+	rise: number, -- how far the pod rises during the build-up (share of its size)
+	spin: boolean, -- spinning beams behind the pod
+	punch: number, -- camera punch at the burst (scale overshoot, 0 = none)
+	banner: boolean, -- the big rarity banner across the screen
+	gold: boolean, -- gold rays background
+	slowmo: number, -- clock speed through the build-up (1 = normal)
+	burstScale: number, -- confetti multiplier
 }
 export type Opts = { fast: boolean?, reduced: boolean?, nest: boolean? }
 
@@ -64,6 +90,28 @@ local CONFETTI = { 0, 10, 16, 24, 40, 56, 72 }
 local SHAKE = { 0, 0, 2, 3, 6, 8, 10 }
 local FLASH = { 0.15, 0.2, 0.3, 0.35, 0.5, 0.55, 0.6 }
 
+HatchModel.TIERS = {
+	Common = { id = "Common", buildUp = 0, wobble = 1, shake = 0, glowCracks = false, beam = false, darken = 0, rise = 0, spin = false, punch = 0, banner = false, gold = false, slowmo = 1, burstScale = 1 },
+	Uncommon = { id = "Uncommon", buildUp = 0, wobble = 1.35, shake = 4, glowCracks = false, beam = false, darken = 0, rise = 0, spin = false, punch = 0, banner = false, gold = false, slowmo = 1, burstScale = 1.3 },
+	Rare = { id = "Rare", buildUp = 0.3, wobble = 1.3, shake = 4, glowCracks = true, beam = true, darken = 0, rise = 0, spin = false, punch = 0, banner = false, gold = false, slowmo = 1, burstScale = 1.4 },
+	Epic = { id = "Epic", buildUp = 0.45, wobble = 1.3, shake = 6, glowCracks = true, beam = true, darken = 0.3, rise = 0.18, spin = true, punch = 0.12, banner = false, gold = false, slowmo = 1, burstScale = 1.6 },
+	Legendary = { id = "Legendary", buildUp = 0.6, wobble = 1.2, shake = 8, glowCracks = true, beam = true, darken = 0.45, rise = 0.22, spin = true, punch = 0.16, banner = true, gold = true, slowmo = 0.5, burstScale = 1.8 },
+} :: { [string]: Tier }
+
+-- The tier a result gets, by its rarity rank alone (a nested open is one presentation step bigger, never a higher tier).
+function HatchModel.tierOf(rank: number): string
+	if rank >= HatchModel.LEGENDARY then
+		return "Legendary"
+	elseif rank >= HatchModel.EPIC then
+		return "Epic"
+	elseif rank >= 3 then
+		return "Rare"
+	elseif rank >= 2 then
+		return "Uncommon"
+	end
+	return "Common"
+end
+
 -- Sound keys for the audio agent (SoundService ids in Sounds.ids). Until a key has an id, its fallback (an existing
 -- key) plays instead, so the hatch is never silent.
 HatchModel.SOUNDS = {
@@ -73,6 +121,14 @@ HatchModel.SOUNDS = {
 	riser = { key = "hatchRiser", fallback = "riser" },
 	burst = { key = "hatchBurst", fallback = "impact" },
 	new = { key = "hatchNew", fallback = "goalDone" },
+	-- 16 Dec tier beats: existing Config/Sounds keys (Roblox / APM / Pro Sound Effects library assets already cleared)
+	pop = { key = "splatPop", fallback = "splatPop" },
+	sting = { key = "flashStinger", fallback = "flashStinger" },
+	darken = { key = "freezeSuck", fallback = "freezeSuck" },
+	spin = { key = "orbitWhoosh", fallback = "orbitWhoosh" },
+	punch = { key = "impact", fallback = "impact" },
+	banner = { key = "bannerRare", fallback = "bannerRare" },
+	sparkle = { key = "hatchNew", fallback = "hatchNew" },
 }
 -- The reveal sting per rarity: hatchReveal<Rarity>, falling back by tier.
 function HatchModel.revealSound(rarity: string, rank: number): (string, string)
@@ -103,7 +159,9 @@ function HatchModel.plan(result: Result, rankOf: (string) -> number, opts: Opts?
 		t += CRACK_GAP[step] * scale
 		cracks[i] = t
 	end
-	local pause = PAUSE[step]
+	local tierId = HatchModel.tierOf(rank)
+	local fx = HatchModel.TIERS[tierId]
+	local pause = math.max(PAUSE[step], fx.buildUp)
 	if extra and pause <= 0 then
 		pause = 0.45 -- a Shiny Common still gets its beat
 	end
@@ -131,13 +189,38 @@ function HatchModel.plan(result: Result, rankOf: (string) -> number, opts: Opts?
 	if result.isNewToIndex then
 		table.insert(cues, { t = burst + 0.25 * scale, key = S.new.key, fallback = S.new.fallback, volume = 0.7 })
 	end
+	-- the tier's own beats
+	if tierId == "Common" or tierId == "Uncommon" then
+		table.insert(cues, { t = pauseEnd, key = S.pop.key, fallback = S.pop.fallback, volume = 0.7 })
+	end
+	if fx.glowCracks and pause > 0 then
+		table.insert(cues, { t = pauseStart, key = S.sting.key, fallback = S.sting.fallback, volume = 0.5 })
+	end
+	if fx.darken > 0 and pause > 0 then
+		table.insert(cues, { t = pauseStart, key = S.darken.key, fallback = S.darken.fallback, volume = 0.6 })
+	end
+	if fx.spin and pause > 0 then
+		table.insert(cues, { t = pauseStart + (pauseEnd - pauseStart) * 0.3, key = S.spin.key, fallback = S.spin.fallback, volume = 0.5 })
+	end
+	if fx.punch > 0 then
+		table.insert(cues, { t = pauseEnd, key = S.punch.key, fallback = S.punch.fallback, volume = 0.8 })
+	end
+	if fx.banner then
+		table.insert(cues, { t = burst + 0.1 * scale, key = S.banner.key, fallback = S.banner.fallback, volume = 0.8 })
+	end
+	if variant then
+		table.insert(cues, { t = burst + 0.35 * scale, key = S.sparkle.key, fallback = S.sparkle.fallback, volume = 0.6 })
+	end
+	local shake = math.max(SHAKE[step], fx.shake)
 	return {
 		rarity = result.rarity, rank = rank, step = step, extra = extra, rays = extra and not o.reduced,
 		newSpecies = result.isNewToIndex == true, variant = variant,
 		drop = drop, wobbleEnd = wobbleEnd, cracks = cracks, pauseStart = pauseStart, pauseEnd = pauseEnd, burst = burst, total = total,
-		wobbleMax = WOBBLE_DEG[step] * (if o.reduced then 0.4 else 1),
-		confetti = CONFETTI[step] + (if variant then 12 else 0), shake = if o.reduced then 0 else SHAKE[step], flash = if o.reduced then math.min(0.35, FLASH[step]) else FLASH[step],
+		wobbleMax = WOBBLE_DEG[step] * fx.wobble * (if o.reduced then 0.4 else 1),
+		confetti = math.floor((CONFETTI[step] + (if variant then 12 else 0)) * fx.burstScale + (if tierId == "Common" then 8 else 0)),
+		shake = if o.reduced then 0 else shake, flash = if o.reduced then math.min(0.35, FLASH[step]) else FLASH[step],
 		cues = cues,
+		tier = tierId, fx = fx, sparkle = variant,
 	}
 end
 
@@ -367,6 +450,64 @@ function HatchModel.stage(viewW: number, viewH: number, n: number, sz: Sizes, au
 	local sumR = if summary then r(margin, bar.y - 12 - sumH, viewW - margin * 2, sumH) else nil
 	return { columns = cols, bar = bar, hint = hint, stop = stop, fast = fastR, summary = sumR, newStamp = math.max(28, math.floor(pod * 0.32)) }
 end
+
+------------------------------------------------------------------------ the grid reveal (16 Dec)
+-- Open 3 and Open Max: every pod at once as a quick grid of result tiles (lowest first, best last), then the best
+-- pull gets the full one-pod moment. bestIndex is the tile the big moment belongs to.
+export type Grid = { cells: { Rect }, cols: number, rows: number, cell: number, order: { Result }, bestIndex: number, step: number }
+HatchModel.GRID_GAP = 16 -- tile | tile: drawn gap 8+ (3 outline each side, 5 edge under)
+HatchModel.GRID_STEP = 0.09 -- seconds between tiles popping in
+
+function HatchModel.grid(results: { Result }, rankOf: (string) -> number, viewW: number, viewH: number, barH: number): Grid
+	local order = table.clone(results)
+	table.sort(order, function(a: Result, b: Result): boolean
+		local ra, rb = rankOf(a.rarity) or 1, rankOf(b.rarity) or 1
+		if ra ~= rb then
+			return ra < rb
+		end
+		local va, vb = isVariant(a.finish), isVariant(b.finish)
+		if va ~= vb then
+			return vb
+		end
+		return a.uid < b.uid
+	end)
+	local n = math.max(1, #order)
+	local cols = if n <= 5 then n else math.ceil(n / 2)
+	local rows = math.ceil(n / cols)
+	local margin = math.max(16, math.floor(viewW * 0.04))
+	local top = math.max(16, math.floor(viewH * 0.06))
+	local room = viewH - top - barH - 32
+	local gap = HatchModel.GRID_GAP
+	local cell = math.floor(math.min((viewW - margin * 2 - (cols - 1) * gap) / cols, (room - (rows - 1) * gap) / rows, 150))
+	cell = math.max(40, cell)
+	local rowW = cols * cell + (cols - 1) * gap
+	local blockH = rows * cell + (rows - 1) * gap
+	local x0 = math.floor((viewW - rowW) / 2)
+	local y0 = top + math.max(0, math.floor((room - blockH) / 2))
+	local cells: { Rect } = {}
+	for i = 1, #order do
+		local c = (i - 1) % cols
+		local rr = math.floor((i - 1) / cols)
+		-- the last row is centred when it is short
+		local inRow = math.min(cols, #order - rr * cols)
+		local rx = x0 + math.floor((rowW - (inRow * cell + (inRow - 1) * gap)) / 2)
+		cells[i] = r(rx + c * (cell + gap), y0 + rr * (cell + gap), cell, cell)
+	end
+	return { cells = cells, cols = cols, rows = rows, cell = cell, order = order, bestIndex = #order, step = HatchModel.GRID_STEP }
+end
+
+-- The best pull gets the big moment when it is worth one (Rare or better, a variant or a new species); a grid of
+-- Commons just ends on the grid.
+function HatchModel.bigMoment(best: Result?, rankOf: (string) -> number): boolean
+	if not best then
+		return false
+	end
+	return (rankOf(best.rarity) or 1) >= 3 or isVariant(best.finish) or best.isNewToIndex == true
+end
+
+-- The Skip button shows once the hatch has played this long (it still taps through from the start).
+HatchModel.SKIP_AFTER = 0.6
+HatchModel.HOLD_SPEED = 3 -- holding on Auto open fast-forwards the clock
 
 ------------------------------------------------------------------------ the drop table
 -- "60%", "4.5%", "0.25%", then "1 in 12,000" under one in a thousand.

@@ -390,25 +390,20 @@ t.test("all 20 chests of an island add +5 percent to that island's creatures onl
 end)
 
 ------------------------------------------------------------------------------ Engine: stage eggs
-t.test("buyStageEgg: Invalid, Locked, price, stock per restock, stage tame", function()
+t.test("buyStageEgg: Invalid, Locked, price, never sells out (16 Dec), stage tame", function()
 	local s, ctx = newSession(), ctxAt(NOW, 5)
 	t.eq(E.buyStageEgg(s, ctx, "Meadow_02").code, "Invalid", "no altar")
 	t.eq(E.buyStageEgg(s, ctx, "Meadow_05").code, "Locked")
 	Env.openStages(s, 5)
 	t.eq(E.buyStageEgg(s, ctx, "Meadow_05").code, "NotEnoughCoins")
 	local price = Config.StageEggById.WindmillPod.price
-	s.data.coins = price * 4
-	for i = 1, 3 do
+	s.data.coins = price * 6
+	for i = 1, 5 do
 		local r = E.buyStageEgg(s, ctx, "Meadow_05")
-		t.ok(r.ok, "buy " .. i)
+		t.ok(r.ok, "buy " .. i .. " (no stock limit)")
 		t.eq(r.data.source, "Egg"); t.eq(s.data.pen[#s.data.pen].stageOrder, 5)
 	end
-	local left = s.data.coins -- price, plus any first-catch bonuses
-	t.ok(left >= price)
-	t.eq(E.buyStageEgg(s, ctx, "Meadow_05").code, "OutOfStock")
-	t.eq(s.data.coins, left, "nothing taken when out of stock")
-	local later = ctxAt(NOW + Config.Eggs.Shop.restockSeconds, 5)
-	t.ok(E.buyStageEgg(s, later, "Meadow_05").ok, "restock clears it")
+	t.eq(s.data.eggShop.bought["stage:Meadow_05"], nil, "altars keep no stock count")
 	local ev = emitted(s, "EggBought"); t.ok(ev ~= nil and ev.eggId == "WindmillPod" and ev.price == price)
 end)
 
