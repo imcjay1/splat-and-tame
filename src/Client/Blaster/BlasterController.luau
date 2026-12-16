@@ -35,6 +35,7 @@ local Combat = require(Shared:WaitForChild("Config"):WaitForChild("Combat")) :: 
 
 local AimAssist = require(script.Parent.AimAssist)
 local AimMath = require(script.Parent.AimMath)
+local HitVolume = require(Shared:WaitForChild("Logic"):WaitForChild("HitVolume")) :: any
 local StateView = require(script.Parent.StateView)
 local HoldPose = require(script.Parent.HoldPose)
 local FirstPersonBlaster = require(script.Parent.FirstPersonBlaster)
@@ -98,6 +99,9 @@ local aimScreen = Vector2.zero
 local drawPos: Vector2? = nil
 local lastCands: { Cand } = {}
 local candInfo: { [string]: { model: Model, point: Vector3 } } = {}
+-- big1: the nearest creature whose hit volume the crosshair ray passes through this frame (uid, entry point)
+local rayHitUid: string? = nil
+local rayHitPoint: Vector3? = nil
 local coneCands: { AimMath.ConeCand } = {}
 local airborneNear = false -- an in-range target well above the player: lift the camera's look target
 local camLift = 0
@@ -224,8 +228,24 @@ local function releaseAll(_reason: string)
 	table.clear(pendingTouches)
 end
 
--- Aim point on a creature: its pivot plus the model's centre height, measured once per model.
+-- big1: the creature's hit volume in world space (centre, yaw, half extents), from the server's attributes.
+local function volumeOf(model: Model): (Vector3?, number, Vector3)
+	local c, size = model:GetAttribute(A.HitCentre), model:GetAttribute(A.HitSize)
+	if typeof(c) ~= "Vector3" or typeof(size) ~= "Vector3" then
+		return nil, 0, Vector3.zero
+	end
+	local pv = model:GetPivot()
+	local _, yaw = pv:ToEulerAnglesYXZ()
+	return pv:PointToWorldSpace(c), yaw, size * 0.5
+end
+
+-- Aim point on a creature: the hit-volume centre (big1; the server aims at the same point), else its pivot
+-- plus the model's centre height, measured once per model.
 local function aimPointOf(model: Model): Vector3
+	local vc = volumeOf(model)
+	if vc then
+		return vc
+	end
 	local attr = model:GetAttribute("AimHeight")
 	local off = if type(attr) == "number" then attr else centreCache[model]
 	if not off then
@@ -304,7 +324,7 @@ local function applyResult(shot: Shot?, uid: string, result: string, drops: numb
 		return
 	end
 	if pos and drops > 0 then
-		HitNumbers.damage(pos, drops, crit)
+		HitNumbers.damage(pos, drops, crit, nil, model)
 	end
 	if result == "Tamed" then
 		Reticle.hit("Tamed")
@@ -377,7 +397,7 @@ local function onPetShot(ownerUserId: number, fromPos: Vector3, uid: string, dro
 		end
 		CreatureHit.onHit(model, nil, false)
 		if mine then
-			HitNumbers.damage(aimPointOf(model), drops, false, true)
+			HitNumbers.damage(aimPointOf(model), drops, false, true, model)
 			HealthRing.bump(model)
 		end
 	end)
@@ -461,7 +481,7 @@ local function setAim(model: Model?, uid: string?, point: Vector3?)
 		track.model = model
 		track.vx, track.vy, track.vz = 0, 0, 0
 		if model and point then
-			track.pos, track.t = point, os.clock()
+			track.pos, track.t = aimPointOf(model), os.clock() -- big1: velocity follows the centre, not the crosshair spot
 		end
 	end
 end
@@ -474,6 +494,7 @@ local function gatherCandidates(): boolean
 	table.clear(candInfo)
 	table.clear(coneCands)
 	airborneNear = false
+	rayHitUid, rayHitPoint = nil, nil
 	if not cam or not root then
 		return false
 	end
@@ -498,13 +519,36 @@ local function gatherCandidates(): boolean
 				local point = aimPointOf(model)
 				local dist = (point - root.Position).Magnitude
 				-- body radius counts, as on the server, so big Alphas overhead stay in reach
-				local radius = math.max(0, centreCache[model] or 0)
+				local vc, vyaw, half = volumeOf(model)
+				local radius = if vc then HitVolume.radius(half.X, half.Z) else math.max(0, centreCache[model] or 0)
+				-- big1: the crosshair ray against the hit volume. A big body whose centre is far from the crosshair
+				-- (or off screen) is still the target when the crosshair is on it; the nearest entry wins.
+				local onBody = false
+				if vc then
+					local t = HitVolume.rayEntry(cray.Origin.X, cray.Origin.Y, cray.Origin.Z, cray.Direction.X, cray.Direction.Y, cray.Direction.Z,
+						vc.X, vc.Y, vc.Z, vyaw, half.X, half.Y, half.Z)
+					if t then
+						local entry = cray.Origin + cray.Direction.Unit * t
+						-- a point a little inside the box, so lead and rounding never push it off the edge
+						local p = entry:Lerp(vc, 0.15)
+						local best = rayHitPoint
+						if AimMath.inReach(root.Position.X, root.Position.Y, root.Position.Z, p.X, p.Y, p.Z, 0, range)
+							and (best == nil or (p - cray.Origin).Magnitude < (best - cray.Origin).Magnitude) then
+							rayHitUid, rayHitPoint = uid, p
+							onBody = true
+						end
+					end
+				end
 				if AimMath.inReach(root.Position.X, root.Position.Y, root.Position.Z, point.X, point.Y, point.Z, radius, range) then
 					if AimMath.isAirborne(root.Position.Y, point.Y) then
 						airborneNear = true
 					end
 					local vp, onScreen = cam:WorldToViewportPoint(point)
-					if onScreen and vp.Z > 0 then
+					if onBody and not (onScreen and vp.Z > 0) then
+						-- centre off screen but the crosshair is on the body: a candidate at the crosshair
+						table.insert(lastCands, { uid = uid, sx = cp.X, sy = cp.Y, dist = dist })
+						candInfo[uid] = { model = model, point = point }
+					elseif onScreen and vp.Z > 0 then
 						table.insert(lastCands, { uid = uid, sx = vp.X, sy = vp.Y, dist = dist })
 						candInfo[uid] = { model = model, point = point }
 						-- angle from the crosshair ray (camera centre line through the crosshair), for the cone assist
@@ -547,6 +591,20 @@ local function updateAim(dt: number)
 			end
 		end
 	end
+	-- big1: the crosshair on a body beats every assist pick, and the shot goes where the crosshair is
+	local hitUid = rayHitUid
+	if hitUid and candInfo[hitUid] then
+		for _, lc in lastCands do
+			if lc.uid == hitUid then
+				best = lc
+				break
+			end
+		end
+		local hp = rayHitPoint
+		if best and best.uid == hitUid and hp then
+			candInfo[hitUid].point = hp
+		end
+	end
 	if best then
 		local info = candInfo[best.uid]
 		setAim(info.model, best.uid, info.point)
@@ -554,7 +612,7 @@ local function updateAim(dt: number)
 		local now = os.clock()
 		local tdt = now - track.t
 		if tdt > 0.02 then
-			local p = info.point
+			local p = aimPointOf(info.model)
 			track.vx = AimAssist.velocity(track.vx, track.pos.X, p.X, tdt, 0.35)
 			track.vy = AimAssist.velocity(track.vy, track.pos.Y, p.Y, tdt, 0.35)
 			track.vz = AimAssist.velocity(track.vz, track.pos.Z, p.Z, tdt, 0.35)

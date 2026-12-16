@@ -273,6 +273,43 @@ function CombatMath.validateRewound(s: ShotCheck, cands: { Sample }): (string?, 
 	return reason, nil
 end
 
+-- big1: index of the first rewound sample whose hit volume (box centred on the sample, turned by yaw, grown by
+-- slack) the shot ray enters within maxDist studs; nil when none. rayEntry is HitVolume.rayEntry, passed in so
+-- this module stays require-free.
+function CombatMath.boxMatch(
+	ox: number, oy: number, oz: number, dx: number, dy: number, dz: number, cands: { Sample }, yaw: number,
+	hx: number, hy: number, hz: number, slack: number, maxDist: number,
+	rayEntry: (number, number, number, number, number, number, number, number, number, number, number, number, number) -> number?
+): number?
+	local s = math.max(0, slack)
+	for i, c in cands do
+		local t = rayEntry(ox, oy, oz, dx, dy, dz, c.x, c.y, c.z, yaw, hx + s, hy + s, hz + s)
+		if t and t <= maxDist then
+			return i
+		end
+	end
+	return nil
+end
+
+-- big1: how "big" a creature is, 0 (ordinary, horizontal hit radius up to BIG_FROM) to 1 (BIG_TO and over).
+CombatMath.BIG_FROM = 3.5
+CombatMath.BIG_TO = 7
+function CombatMath.bigness(radius: number): number
+	return math.clamp((radius - CombatMath.BIG_FROM) / (CombatMath.BIG_TO - CombatMath.BIG_FROM), 0, 1)
+end
+
+-- Knockback studs for a hit: full on small creatures, none on big ones (a shoved Alpha filling the screen read
+-- as the model glitching).
+function CombatMath.knockbackFor(studs: number, big: number): number
+	return math.max(0, studs) * (1 - math.clamp(big, 0, 1))
+end
+
+-- Dodge chance multiplier: big creatures sidestep less (a dash of a huge body is a jump across the screen),
+-- down to 0.25 at full size.
+function CombatMath.dodgeScaleFor(big: number): number
+	return 1 - 0.75 * math.clamp(big, 0, 1)
+end
+
 -- Line-of-sight tolerance: the shot is clear when any probe is clear. probes: booleans (true = blocked).
 function CombatMath.losClear(blockedProbes: { boolean }): boolean
 	if #blockedProbes == 0 then
