@@ -34,6 +34,7 @@ local Config = require(Shared:WaitForChild("Config")) :: any
 local Combat = require(Shared:WaitForChild("Config"):WaitForChild("Combat")) :: any
 
 local AimAssist = require(script.Parent.AimAssist)
+local AimMath = require(script.Parent.AimMath)
 local StateView = require(script.Parent.StateView)
 local HoldPose = require(script.Parent.HoldPose)
 local FirstPersonBlaster = require(script.Parent.FirstPersonBlaster)
@@ -97,6 +98,9 @@ local aimScreen = Vector2.zero
 local drawPos: Vector2? = nil
 local lastCands: { Cand } = {}
 local candInfo: { [string]: { model: Model, point: Vector3 } } = {}
+local coneCands: { AimMath.ConeCand } = {}
+local airborneNear = false -- an in-range target well above the player: lift the camera's look target
+local camLift = 0
 local track = { model = nil :: Model?, pos = Vector3.zero, t = 0, vx = 0, vy = 0, vz = 0 }
 local uidModel: { [string]: Model } = {}
 local ownShots: { [string]: { Shot } } = {}
@@ -468,10 +472,14 @@ local function gatherCandidates(): boolean
 	local root = charRoot()
 	table.clear(lastCands)
 	table.clear(candInfo)
+	table.clear(coneCands)
+	airborneNear = false
 	if not cam or not root then
 		return false
 	end
 	local range = rangeNow() + RANGE_PAD
+	local cp = aimScreenPoint()
+	local cray = cam:ViewportPointToRay(cp.X, cp.Y)
 	local myId = player.UserId
 	for _, inst in CollectionService:GetTagged(World.Tags.LiveCreature) do
 		local model = inst :: Model
@@ -489,11 +497,23 @@ local function gatherCandidates(): boolean
 			then
 				local point = aimPointOf(model)
 				local dist = (point - root.Position).Magnitude
-				if dist <= range then
+				-- body radius counts, as on the server, so big Alphas overhead stay in reach
+				local radius = math.max(0, centreCache[model] or 0)
+				if AimMath.inReach(root.Position.X, root.Position.Y, root.Position.Z, point.X, point.Y, point.Z, radius, range) then
+					if AimMath.isAirborne(root.Position.Y, point.Y) then
+						airborneNear = true
+					end
 					local vp, onScreen = cam:WorldToViewportPoint(point)
 					if onScreen and vp.Z > 0 then
 						table.insert(lastCands, { uid = uid, sx = vp.X, sy = vp.Y, dist = dist })
 						candInfo[uid] = { model = model, point = point }
+						-- angle from the crosshair ray (camera centre line through the crosshair), for the cone assist
+						table.insert(coneCands, {
+							uid = uid,
+							angle = AimMath.angleTo(cray.Origin.X, cray.Origin.Y, cray.Origin.Z, cray.Direction.X, cray.Direction.Y, cray.Direction.Z, point.X, point.Y, point.Z),
+							boss = model:GetAttribute(A.Alpha) == true,
+							dist = dist,
+						})
 					end
 				end
 			end
@@ -514,6 +534,19 @@ local function updateAim(dt: number)
 	aimScreen = aimScreenPoint()
 	local radius = AimAssist.radiusFromCfg(aimCfg(), minSide())
 	local best = pickAt(aimScreen, radius, aimUid)
+	-- touch and gamepad (crosshair aim, no finger on the world): the cone assist from the crosshair ray, Alphas first
+	local crossAim = lastKind == "Gamepad" or (lastKind == "Touch" and not worldTouch)
+	if crossAim or not best then
+		local c = AimMath.pickCone(coneCands, if crossAim then AimMath.CONE_DEG else AimMath.MOUSE_CONE_DEG)
+		if c then
+			for _, lc in lastCands do
+				if lc.uid == c.uid then
+					best = lc
+					break
+				end
+			end
+		end
+	end
 	if best then
 		local info = candInfo[best.uid]
 		setAim(info.model, best.uid, info.point)
@@ -654,7 +687,7 @@ local function updateReticle()
 	end
 	-- pass 9 combo meter: beside the crosshair, hidden with the blaster, counting underneath
 	ComboMeter.setVisible(show)
-	local cp = crosshairPoint()
+	local cp = aimScreenPoint()
 	ComboMeter.step(cp.X, cp.Y)
 end
 
@@ -683,6 +716,16 @@ local function onRender(dt: number)
 		end
 	end
 	updateAim(dt)
+	-- touch and gamepad: raise the camera's look target while something flies overhead, so looking up keeps the
+	-- camera above the ground instead of swinging it under the island
+	local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if hum then
+		local want = if airborneNear and (lastKind == "Touch" or lastKind == "Gamepad") then AimMath.LIFT_STUDS else 0
+		camLift += (want - camLift) * math.min(1, dt * 4)
+		if math.abs(camLift - hum.CameraOffset.Y) > 0.01 then
+			hum.CameraOffset = Vector3.new(hum.CameraOffset.X, camLift, hum.CameraOffset.Z)
+		end
+	end
 	local firing = wantsToFire() and alive()
 	if firing then
 		local now = os.clock()

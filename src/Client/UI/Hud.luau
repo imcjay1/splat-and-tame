@@ -198,6 +198,8 @@ local goalExpandUntil = 0
 local goalFoldAt = 0
 local fanOpen = false
 local moreBadgeN = 0
+local moreOnTop = false
+local moreHome: Instance? = nil
 local centreBusy = false -- a centre moment or a panel is up (applyCoinsOnly)
 local plateHidden = false
 local setGoalText: (string) -> () = function(_: string) end
@@ -1072,7 +1074,7 @@ local function applyCoinsOnly()
 		return -- a cinematic already has everything down; setHidden(false) restores what is allowed
 	end
 	for _, blk in blocks do
-		if blk ~= els.meterBlock and blk ~= els.coinsBlock and not blk.off then
+		if blk ~= els.meterBlock and blk ~= els.coinsBlock and not blk.off and not (moreOnTop and blk == els.moreBlock) then
 			local g = blk.group
 			blk.movedAt = os.clock()
 			Motion.cancelAll(g)
@@ -1143,6 +1145,29 @@ function Hud.setPlateSpot(spot: { x: number, y: number, scale: number }?)
 				g.Parent = home
 			end
 		end)
+	end
+end
+
+-- Phones (cam-aim1): while the More sheet is open the More button stays visible above the panels (the plate's
+-- gui, DisplayOrder 21), so tapping it again closes the sheet. Off puts it back in the HUD root.
+function Hud.setMoreOnTop(on: boolean)
+	local blk = els.moreBlock
+	if not blk or moreOnTop == on then
+		return
+	end
+	moreOnTop = on
+	local g = blk.group
+	if on then
+		moreHome = g.Parent
+		g.Parent = ensurePlateGui()
+		Motion.cancelAll(g)
+		g.Visible = not blk.off
+		g.GroupTransparency = 0
+	elseif moreHome then
+		g.Parent = moreHome
+		moreHome = nil
+		g.Visible = not blk.off and not hudHidden and not centreBusy
+		g.GroupTransparency = if g.Visible then 0 else 1
 	end
 end
 
