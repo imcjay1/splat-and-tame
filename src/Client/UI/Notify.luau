@@ -17,6 +17,7 @@ local Motion = require(script.Parent.Motion)
 local NotifyStack = require(script.Parent.NotifyStack)
 local Present = require(script.Parent.Present)
 local LevelUpStage = require(script.Parent.LevelUpStage)
+local RewardCard = require(script.Parent.RewardCard)
 local Cursor = require(script.Parent.Cursor)
 local Theme = require(script.Parent.Theme)
 local Kit7 = require(script.Parent.Kit7)
@@ -453,19 +454,20 @@ function Notify.levelUp(opts: { level: number, name: string?, big: boolean?, row
 			end
 		end
 		if player then
-			-- pass 8: the staged celebration. No "You reached level N" and no reward caption: the badge says it.
-			Notify.popup({
-				id = opts.id or "levelUp", priority = Notify.priority.normal, sound = "levelUpFanfare", -- pass 9: the player's own fanfare (ducks the music)
-				stage = { level = opts.level }, rows = rows, onClose = opts.onClose,
-				-- R1 first-session budget: in the first ten minutes a level-up is the short line, not the celebration
-				downgrade = function()
-					Audio.play("petLevelUp", 0.6)
-					Notify.side({ key = "LevelUp:player", tone = "good", icon = "level_up", text = Copy.render(Copy.notify.levelUpBody, { level = opts.level }) })
-					if opts.onClose then
-						task.spawn(opts.onClose)
-					end
-				end,
+			-- 16 Dec reward bundling: a player's level up is a row on the combined Rewards card (with the stamp or
+			-- achievement that landed beside it), not a card of its own. Level ups always open the card, even in Compact.
+			local parts: { string } = {}
+			for _, r in rows or {} do
+				table.insert(parts, r.text)
+			end
+			RewardCard.submit({
+				id = "level:" .. tostring(opts.level), kind = "level", icon = "level_up",
+				title = Copy.render(Copy.rewards.levelTitle, { level = opts.level }),
+				line = if #parts > 0 then table.concat(parts, ", ") else Copy.rewards.levelLine,
 			})
+			if opts.onClose then
+				task.spawn(opts.onClose)
+			end
 			if milestone then
 				Audio.play("goalDone", 0.5)
 			end

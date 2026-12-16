@@ -48,6 +48,7 @@ local StageActions = require(UI.StageActions)
 local StageBanner = require(UI.StageBanner)
 local StageStamps = require(UI.StageStamps) -- pass 9: Stage Stamps and the Legendary pity meter
 local StampMoment = require(UI.StampMoment)
+local RewardCard = require(UI.RewardCard)
 local Stands = require(UI.Stands)
 local Toasts = require(UI.Toasts)
 local UnlockAnnounce = require(UI.UnlockAnnounce)
@@ -435,8 +436,28 @@ Net.onEvent("Notify", function(key: string, params: any)
 				return
 			end
 			UnlockAnnounce.weak(key, "toast", function()
-				Toasts.show(action.key :: string, action.params)
+				-- 16 Dec reward bundling: a pet slot is an unlock row on the combined card
+				local tpl = (Copy.toasts :: any)[action.key :: string]
+				RewardCard.submit({
+					id = key, kind = "unlock", icon = "pets", title = Copy.rewards.unlockTitle,
+					line = if tpl then Copy.render(tpl.text, action.params or {}) else nil,
+				})
 			end)
+			return
+		end
+		-- quest claims and Index milestones are reward items too (chips in Compact mode, rows when they batch)
+		if action.key == "QuestClaimed" and type(action.params) == "table" and type((action.params :: any).coins) == "number" then
+			RewardCard.submit({
+				id = "quest:" .. tostring(os.clock()), kind = "quest", icon = "stat_coins", title = Copy.rewards.questTitle,
+				coins = (action.params :: any).coins,
+			})
+			return
+		elseif action.key == "IndexMilestone" and type(action.params) == "table" then
+			local p: any = action.params
+			RewardCard.submit({
+				id = "ms:" .. tostring(p.milestone or p.species), kind = "milestone", icon = "medal", title = Copy.rewards.milestoneTitle,
+				line = Copy.render(Copy.rewards.milestoneLine, { species = p.species, reward = p.reward }),
+			})
 			return
 		end
 		Toasts.show(action.key :: string, action.params)

@@ -255,7 +255,7 @@ local Remotes: { [string]: RemoteSpec } = {
 		args = { { name = "key", type = "string" }, { name = "value", type = "boolean" } },
 		limit = { perSecond = 2, burst = 4 },
 		owner = "Economy",
-		notes = "Keys: lowEffects, music, sfx, skipCinematics, reducedMotion, uiSmall, uiLarge (pass 9, additive: the UI size option; both off is Normal and the server never leaves both on), alwaysSprint, autoRun (v4, 14 Dec movement: the sprint toggle, and whether the player uses auto-run, which highlights its tile; a join never starts a run). The value must be a boolean (Net checks it); unknown keys are ignored.",
+		notes = "Keys: lowEffects, music, sfx, skipCinematics, reducedMotion, rewardsFull (16 Dec: Full vs Compact reward pop-ups), uiSmall, uiLarge (pass 9, additive: the UI size option; both off is Normal and the server never leaves both on), alwaysSprint, autoRun (v4, 14 Dec movement: the sprint toggle, and whether the player uses auto-run, which highlights its tile; a join never starts a run). The value must be a boolean (Net checks it); unknown keys are ignored.",
 	},
 	SetVolume = {
 		kind = "Event",

@@ -357,6 +357,7 @@ Copy.panels = {
 	volumeDown = "-",
 	volumeUp = "+",
 	settingsSkip = "Skip tame cinematics",
+	settingsRewardsFull = "Full reward pop-ups",
 	settingsOn = "On",
 	settingsOff = "Off",
 	shopTitle = "Shop",
@@ -863,6 +864,25 @@ Copy.toasts.TomorrowGift = { text = "Come back tomorrow for your day {day} gift:
 Copy.toasts.TomorrowNest = { text = "Your overnight egg hatches in {time}. See you tomorrow!", tone = "info", seconds = 4.5 }
 Copy.firstSession = {
 	giftWords = { coins = "a bag of coins", luck = "{minutes} min luck boost", egg = "a free {name}", podFallback = "pod" },
+}
+-- 16 Dec reward bundling (RewardCard): one "Rewards" card for everything that lands together, chips for minor ones.
+Copy.rewards = {
+	title = "Rewards",
+	continue = "Continue",
+	more = "+{n} more",
+	less = "Show less",
+	totalCoins = "+{coins} coins",
+	totalGems = "+{gems} gems",
+	chipMore = "{title} and {n} more",
+	stampTitle = "Stage stamp",
+	stampPoint = "+1 skill point",
+	levelTitle = "Level {level}",
+	levelLine = "You levelled up",
+	achievementLine = "Achievement complete. Claim it in Achievements.",
+	questTitle = "Quest reward",
+	milestoneTitle = "Index milestone",
+	milestoneLine = "{species} species found. {reward}",
+	unlockTitle = "Unlocked",
 }
 Copy.stamps = {
 	-- the stamp row folded into the Index header
