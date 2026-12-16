@@ -103,7 +103,7 @@ export type Data = {
 	lastStage: string, -- StageId for the "Continue" button
 
 	-- pets (v2)
-	pets: { equipped: { string }, slots: number }, -- equipped CreatureUids (each in pen); slots from stage rewards (pass slots are not saved: Commerce owns the pass)
+	pets: { equipped: { string }, slots: number, locked: { string }? }, -- equipped CreatureUids (each in pen); slots from stage rewards (pass slots are not saved: Commerce owns the pass); locked = favourite pets (pass 10: never released or batch-released; fillMissing gives old saves {})
 
 	-- 12 Dec economy rework (additive, filled by fillMissing on load; no version bump)
 	rebirthPerks: { [string]: number }, -- Economy.rebirth.perks id -> level (one level per rebirth); kept across rebirths
@@ -240,7 +240,7 @@ function PlayerData.default(now: number): Data
 		alphasTamed = {},
 		highestStage = 1,
 		lastStage = PlayerData.FIRST_STAGE,
-		pets = { equipped = {}, slots = 0 },
+		pets = { equipped = {}, slots = 0, locked = {} },
 		rebirthPerks = {},
 		indexMilestone = 0,
 		quests = { day = 0, claimedToday = 0, totalClaimed = 0, counter = 0, active = {}, drawn = {} },
@@ -678,6 +678,18 @@ local function normalise(data: any)
 		end
 	end
 	data.pets.equipped = kept
+	-- pass 10: favourites are a list of uids still in the pen, once each
+	if type(data.pets.locked) ~= "table" then
+		data.pets.locked = {}
+	end
+	local lockedKept, lockedSeen = {}, {}
+	for _, uid in data.pets.locked do
+		if type(uid) == "string" and inPen[uid] and not lockedSeen[uid] then
+			lockedSeen[uid] = true
+			table.insert(lockedKept, uid)
+		end
+	end
+	data.pets.locked = lockedKept
 	if type(data.highestStage) ~= "number" or data.highestStage < 1 then
 		data.highestStage = 1
 	end
@@ -793,7 +805,7 @@ export type ClientState = {
 	chests: { [string]: boolean },
 	highestStage: number,
 	lastStage: string,
-	pets: { equipped: { string }, slots: number },
+	pets: { equipped: { string }, slots: number, locked: { string }? },
 	rebirthPerks: { [string]: number }, -- 12 Dec: perk id -> level
 	indexMilestone: number, -- 12 Dec: Index milestones granted so far
 	quests: QuestState, -- 12 Dec: rotating quests (drawn is server-side bookkeeping, sent anyway)
@@ -871,7 +883,7 @@ function PlayerData.toClientState(
 		chests = table.clone(d.chests),
 		highestStage = d.highestStage,
 		lastStage = d.lastStage,
-		pets = { equipped = table.clone(d.pets.equipped), slots = d.pets.slots },
+		pets = { equipped = table.clone(d.pets.equipped), slots = d.pets.slots, locked = table.clone(d.pets.locked or {}) },
 		rebirthPerks = table.clone(d.rebirthPerks or {}),
 		indexMilestone = d.indexMilestone or 0,
 		quests = PlayerData.questsForClient(d.quests),

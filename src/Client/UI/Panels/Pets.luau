@@ -34,6 +34,8 @@ local PetsNet = require(PetsUi.PetsNet)
 local PetsHud = require(PetsUi.PetsHud)
 local Forge = require(PetsUi.Forge)
 local NewPets = require(PetsUi.NewPets)
+local MultiSelect = require(PetsUi.MultiSelect)
+local ScrollKeep = require(PetsUi.ScrollKeep)
 local HatchCopy = require(script.Parent.Parent.HatchCopy)
 local ClientEvents = require(script.Parent.Parent.ClientEvents)
 
@@ -42,6 +44,7 @@ local T7 = require(script.Parent.Parent.Theme7)
 local INK, INK_SOFT = T7.colours.ink, T7.colours.inkSoft
 local petsCfg = Deps.Config.Pets
 local session = PetsDeps.session
+local sel: MultiSelect.Sel = session.sel
 local TRAITS = { "Paint", "Coins", "Luck", "Speed", "Reach" }
 local slotTiles: { GuiObject } = {}
 local focusUpgrade = false -- the Fusion Forge opens the page scrolled to the Upgrade card
@@ -372,6 +375,265 @@ local function getMoreTile(parent: Instance, api: any, r: PageLayout.Rect, owned
 	return holder
 end
 
+-- The second tile: Select (pass 10) turns select mode on; in the mode it reads Done. Blue is selection.
+local function selectTile(parent: Instance, api: any, r: PageLayout.Rect, on: boolean, order: number): GuiObject
+	local holder, face = Blocks7.block(parent, { ramp = if on then "green" else "blue", radius = T7.radius.card, outline = T7.outline.normal, edge = T7.edge.card, bevel = false,
+		className = "TextButton", Size = UDim2.fromOffset(r.w, r.h), Position = UDim2.fromOffset(r.x, r.y), ZIndex = 4, Name = "SelectToggle", LayoutOrder = order })
+	local L = PageLayout.tile(r.w, r.h, T7.edge.card)
+	local art = Blocks7.icon("check", L.art.w, face)
+	art.AnchorPoint = Vector2.new(0.5, 0)
+	art.Position = UDim2.new(0.5, 0, 0, L.art.y)
+	art.ZIndex = 6
+	Blocks7.text(face, { text = if on then PetsCopy.multi.done else PetsCopy.multi.select, token = "label", form = api.form, colour = T7.colours.white, onColour = true,
+		Size = UDim2.fromOffset(L.name.w, L.name.h), Position = UDim2.fromOffset(L.name.x, L.name.y), ZIndex = 6, fit = true })
+	local btn = face :: any
+	Blocks7.pressable(btn, face)
+	btn.Activated:Connect(function()
+		api.audio.play("uiClick", 0.5)
+		if on then
+			MultiSelect.exit(sel)
+		else
+			MultiSelect.enter(sel)
+			Deps.Net.send("ClientEvent", "PetMultiSelect", ClientEvents.petMultiSelect(0, "Enter"))
+		end
+		api.refresh()
+	end)
+	return holder
+end
+
+-- A small yes / no card over a light scrim in the panel overlay (the same shape as the Sort / Show menu). Keep, the
+-- safe answer, is the large blue button; the action is the second one. Both are at least 44 pt tall.
+local function confirmCard(api: any, text: string, yesText: string, danger: boolean, onYes: () -> ())
+	local overlay: Frame = api.overlay()
+	api.clearOverlay()
+	api.pauseRender(30)
+	local dim = Instance.new("TextButton")
+	dim.Name = "ConfirmDim"
+	dim.Text = ""
+	dim.AutoButtonColor = false
+	dim.BorderSizePixel = 0
+	dim.Size = UDim2.fromScale(1, 1)
+	dim.BackgroundColor3 = Ui.rgb(T7.colours.scrim)
+	dim.BackgroundTransparency = 0.6
+	dim.ZIndex = 20
+	dim.Parent = overlay
+	dim.Activated:Connect(function()
+		api.clearOverlay()
+	end)
+	local pad = 16
+	local W = math.min(360, (api.windowW or 400) - 32)
+	local btnH = math.max(api.minTouch, 44)
+	local textH = 72
+	local H = pad + textH + 14 + btnH + T7.edge.button + pad
+	local _, card = Blocks7.block(dim, { ramp = "paper", radius = T7.radius.card, outline = T7.outline.normal, edge = T7.edge.card, bevel = false,
+		className = "TextButton", Size = UDim2.fromOffset(W, H + T7.edge.card), Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5),
+		ZIndex = 22, Name = "MultiConfirm" })
+	Blocks7.text(card, { text = text, token = "body", form = api.form, colour = INK, wrap = true, align = Enum.TextXAlignment.Left,
+		Size = UDim2.fromOffset(W - pad * 2, textH), Position = UDim2.fromOffset(pad, pad), ZIndex = 24 })
+	local gap = 14
+	local yesW = math.floor((W - pad * 2 - gap) * 0.45)
+	local keepW = W - pad * 2 - gap - yesW
+	Blocks7.button(card, { variant = "secondary", text = PetsCopy.multi.keep, token = "label", form = api.form, Name = "Keep",
+		Size = UDim2.fromOffset(keepW, btnH), Position = UDim2.fromOffset(pad, pad + textH + 14), ZIndex = 24, audio = api.audio,
+		onClick = function()
+			api.clearOverlay()
+		end })
+	Blocks7.button(card, { variant = if danger then "danger" else "primary", text = yesText, token = "label", form = api.form, Name = "Yes",
+		Size = UDim2.fromOffset(yesW, btnH), Position = UDim2.fromOffset(pad + keepW + gap, pad + textH + 14), ZIndex = 24, audio = api.audio,
+		onClick = function()
+			api.clearOverlay()
+			onYes()
+		end })
+	Motion.pop(card, { peak = 1.04 })
+end
+
+local function favouriteList(state: any): { [string]: boolean }
+	return MultiSelect.favouriteSet(if state.pets then state.pets.locked else nil)
+end
+
+-- The bar's buttons and what each does with the selection. `shown` is the grid's list (Select all takes exactly that),
+-- `cards` every pet. The server clears every pet again; the plans here only decide what the buttons offer.
+local function renderBar(parent: Instance, api: any, P: PageLayout.Page, state: any, depsNow: PetsModel.Deps, cards: { PetsModel.Card }, shown: { PetsModel.Card }): GuiObject?
+	local B = P.bar
+	if not B then
+		return nil
+	end
+	local holder = Ui.make("Frame", { Name = "SelectBar", BackgroundTransparency = 1, Position = UDim2.fromOffset(B.rect.x, B.rect.y), Size = UDim2.fromOffset(B.rect.w, B.rect.h), ZIndex = 8 }, parent)
+	local function btn(name: string, text: string, r: PageLayout.Rect, variant: string, onClick: () -> (), onRefused: (() -> ())?)
+		Blocks7.button(holder, {
+			variant = variant, text = text, token = "label", form = api.form, Name = name, audio = api.audio,
+			Size = UDim2.fromOffset(r.w, r.h), Position = UDim2.fromOffset(r.x, r.y - B.rect.y), ZIndex = 9, onClick = onClick, onRefused = onRefused,
+		})
+	end
+	local picked = MultiSelect.selected(sel, cards)
+	local favourite = favouriteList(state)
+	local n = #picked
+	local shownUids: { string } = {}
+	for _, c in shown do
+		table.insert(shownUids, c.uid)
+	end
+	local M = PetsCopy.multi
+	-- header: Done, the count, Select all (the filtered list), Clear
+	btn("Done", M.done, B.done, "primary", function()
+		MultiSelect.exit(sel)
+		api.refresh()
+	end)
+	Blocks7.text(holder, { text = if n > 0 then PetsCopy.render(M.count, { n = n }) else M.countNone, token = "label", form = api.form, colour = INK,
+		align = Enum.TextXAlignment.Center, Size = UDim2.fromOffset(B.count.w, B.count.h), Position = UDim2.fromOffset(B.count.x, B.count.y - B.rect.y), ZIndex = 9, fit = true, Name = "Count" })
+	btn("SelectAll", M.selectAll, B.all, if MultiSelect.allSelected(sel, shownUids) then "locked" else "secondary", function()
+		MultiSelect.selectAll(sel, shownUids)
+		api.refresh()
+	end)
+	btn("Clear", M.clear, B.clear, if n > 0 then "quiet" else "locked", function()
+		MultiSelect.clear(sel)
+		api.refresh()
+	end)
+	-- the plans
+	local coins = api.coins()
+	local rel = MultiSelect.releasePlan(picked, favourite)
+	local lvl = MultiSelect.upgradePlan(picked, coins)
+	local rows: { MultiSelect.FuseRow } = {}
+	local fuseOpen = not PetsDeps.locked("Fusion")
+	if fuseOpen then
+		for _, c in picked do
+			local act = FuseModel.primary(c, state, depsNow)
+			local live = if act then FuseModel.action(c, state, depsNow, act.action, session.substitute == true, math.huge) else nil
+			table.insert(rows, { uid = c.uid, creatureId = c.creatureId, action = if live and PetsDeps.locked(live.featureId) then nil else (if live then live.action else nil),
+				need = if live then live.need else 0, have = if live then live.have else 0, coins = if live then live.coins else 0 })
+		end
+	end
+	local fuse = MultiSelect.fusePlan(rows, coins)
+	local free = PetView.openSlots(PetView.slots(state, petsCfg, api.config.Stages)) - #((state.pets and state.pets.equipped) or {})
+	local eq = MultiSelect.equipPlan(picked, free)
+	local allFav = n > 0
+	for _, c in picked do
+		if not favourite[c.uid] then
+			allFav = false
+		end
+	end
+	local function uidsOf(list: { any }): { string }
+		local out: { string } = {}
+		for _, c in list do
+			table.insert(out, c.uid)
+		end
+		return out
+	end
+	local function finish(op: string, res: any, doneText: string, params: { [string]: any })
+		Deps.Net.send("ClientEvent", "PetMultiSelect", ClientEvents.petMultiSelect(n, op))
+		if res and res.ok and type(res.data) == "table" then
+			local skipped = 0
+			for _ in res.data.skipped or {} do
+				skipped += 1
+			end
+			params.n = res.data.done
+			params.coins = PetsModel.short(res.data.coins or 0)
+			params.cost = PetsModel.short(res.data.coins or 0)
+			local text = PetsCopy.render(doneText, params)
+			if skipped > 0 then
+				text = text .. ". " .. PetsCopy.render(M.partial, { done = res.data.done, skipped = skipped })
+			end
+			notice(api, text, if res.data.done > 0 then "good" else "info")
+			if op == "Release" then
+				for uid in sel.set do
+					if not (res.data.skipped or {})[uid] then
+						sel.set[uid] = nil
+					end
+				end
+			end
+		end
+		api.refresh()
+	end
+	local function say(text: string)
+		notice(api, text, "info")
+	end
+	btn("Release", M.release, B.actions[1], if #rel.uids > 0 then "danger" else "locked", function()
+		local text = PetsCopy.render(M.releaseAsk, { n = #rel.uids })
+		if rel.protectedEquipped + rel.protectedFavourite > 0 then
+			text = text .. " " .. PetsCopy.render(M.releaseSkipped, { n = rel.protectedEquipped + rel.protectedFavourite })
+		end
+		confirmCard(api, text, M.release, true, function()
+			finish("Release", PetsNet.batch(api, "Release", rel.uids), M.released, {})
+		end)
+	end, function()
+		say(if n == 0 then M.hint else M.releaseNone)
+	end)
+	btn("Fuse", M.fuse, B.actions[2], if fuse.n > 0 then "primary" else "locked", function()
+		local text = PetsCopy.render(M.fuseAsk, { n = fuse.n, cost = PetsModel.short(fuse.doneCoins) })
+		if not fuse.valid then
+			local why: { string } = {}
+			if fuse.short.copies > 0 then
+				table.insert(why, PetsCopy.render(M.fuseWhyCopies, { n = fuse.short.copies }))
+			end
+			if fuse.short.coins > 0 then
+				table.insert(why, PetsCopy.render(M.fuseWhyCoins, { n = fuse.short.coins }))
+			end
+			if fuse.short.nothing > 0 then
+				table.insert(why, PetsCopy.render(M.fuseWhyDone, { n = fuse.short.nothing }))
+			end
+			text = text .. " " .. PetsCopy.render(M.fuseMissing, { n = fuse.n, total = fuse.total, why = table.concat(why, ", ") })
+		end
+		confirmCard(api, text, M.fuse, false, function()
+			local done, cost = 0, 0
+			for action, ids in fuse.groups do
+				local res = PetsNet.batch(api, "Fuse", ids, { action = action, substitute = session.substitute == true })
+				if res.ok and type(res.data) == "table" then
+					done += res.data.done or 0
+					cost += res.data.coins or 0
+				end
+			end
+			Deps.Net.send("ClientEvent", "PetMultiSelect", ClientEvents.petMultiSelect(n, "Fuse"))
+			notice(api, PetsCopy.render(M.fuseDone, { n = done }), if done > 0 then "good" else "info")
+			api.refresh()
+		end)
+	end, function()
+		if n == 0 then
+			say(M.hint)
+		elseif not fuseOpen then
+			say(PetsCopy.codes.Locked)
+		else
+			local why: { string } = {}
+			if fuse.short.copies > 0 then
+				table.insert(why, PetsCopy.render(M.fuseWhyCopies, { n = fuse.short.copies }))
+			end
+			if fuse.short.coins > 0 then
+				table.insert(why, PetsCopy.render(M.fuseWhyCoins, { n = fuse.short.coins }))
+			end
+			if fuse.short.nothing > 0 then
+				table.insert(why, PetsCopy.render(M.fuseWhyDone, { n = fuse.short.nothing }))
+			end
+			say(if #why > 0 then PetsCopy.render(M.fuseMissing, { n = 0, total = fuse.total, why = table.concat(why, ", ") }) else M.fuseNone)
+		end
+	end)
+	local upgradeOpen = not PetsDeps.locked("PetUpgrade")
+	btn("Level", M.levelUp, B.actions[3], if #lvl.uids > 0 and upgradeOpen then "secondary" else "locked", function()
+		confirmCard(api, PetsCopy.render(M.levelAsk, { n = #lvl.uids, cost = PetsModel.short(lvl.cost) }), M.levelUp, false, function()
+			finish("Upgrade", PetsNet.batch(api, "Upgrade", lvl.uids, { levels = 1 }), M.levelDone, {})
+		end)
+	end, function()
+		say(if n == 0 then M.hint elseif not upgradeOpen then PetsCopy.codes.Locked else M.levelNone)
+	end)
+	btn("Equip", M.equip, B.actions[4], if eq.equip > 0 then "primary" else "locked", function()
+		finish("Equip", PetsNet.batch(api, "Equip", uidsOf(picked)), M.equipDone, {})
+	end, function()
+		say(if n == 0 then M.hint elseif free <= 0 then PetsCopy.codes.NoSlot else M.hint)
+	end)
+	btn("Unequip", M.unequip, B.actions[5], if eq.unequip > 0 then "quiet" else "locked", function()
+		finish("Unequip", PetsNet.batch(api, "Unequip", uidsOf(picked)), M.unequipDone, {})
+	end, function()
+		say(M.hint)
+	end)
+	btn("Favourite", if allFav then M.unfavourite else M.favourite, B.actions[6], if n > 0 then (if allFav then "secondary" else "quiet") else "locked", function()
+		local op = if allFav then "Unfavourite" else "Favourite"
+		finish(op, PetsNet.batch(api, op, uidsOf(picked)), if allFav then M.unfavouriteDone else M.favouriteDone, {})
+	end, function()
+		say(M.hint)
+	end)
+	return holder
+end
+
+-- the pets the grid shows after Sort and Show (what Select all takes), set by renderGrid
+local lastShown: { PetsModel.Card } = {}
+
 local function renderGrid(parent: Instance, api: any, P: PageLayout.Page, state: any, depsNow: PetsModel.Deps, cards: { PetsModel.Card }): GuiObject
 	local g = P.grid
 	local wp, ws = at(g.well)
@@ -406,20 +668,36 @@ local function renderGrid(parent: Instance, api: any, P: PageLayout.Page, state:
 	local list = PetsModel.filter(PetsModel.sort(cards, session.sort), session.filter, function(c: PetsModel.Card): boolean
 		return actionFor(c) ~= nil
 	end)
+	lastShown = list
 	local cells: { GuiObject } = {}
-	-- "Get more pets" is the FIRST tile, so it is in view however far the collection scrolls (QA ui8)
+	-- "Get more pets" is the FIRST tile, so it is in view however far the collection scrolls (QA ui8); Select is the second
 	local more = PageLayout.cell(g, 1)
 	table.insert(cells, getMoreTile(scroll, api, more, #cards, state.penCapacity or #cards, 1))
+	table.insert(cells, selectTile(scroll, api, PageLayout.cell(g, 2), sel.on, 2))
+	local favourite = favouriteList(state)
 	for i, r in list do
 		local c = r
-		local rect = PageLayout.cell(g, i + 1)
+		local rect = PageLayout.cell(g, i + 2)
 		local cell = PetCard.tile(scroll, api, c, {
-			width = rect.w, height = rect.h, order = i + 1, selected = c.uid == session.selected, action = actionFor(c),
+			width = rect.w, height = rect.h, order = i + 2, selected = c.uid == session.selected and not sel.on, action = actionFor(c),
+			checked = sel.on and MultiSelect.has(sel, c.uid), favourite = favourite[c.uid] == true,
 			-- over pen capacity: it earns nothing until there is room (it still works as a pet)
 			resting = rest.set[r.uid] == true, restingText = Copy.panels.restingTag, audio = api.audio,
 			newTag = if NewPets.isNew(c.uid) then HatchCopy.newTag else nil,
+			-- a long press on a touch screen enters select mode with this pet picked
+			onHold = if sel.on then nil else function()
+				MultiSelect.enter(sel)
+				MultiSelect.toggle(sel, c.uid)
+				Deps.Net.send("ClientEvent", "PetMultiSelect", ClientEvents.petMultiSelect(1, "Enter"))
+				api.refresh()
+			end,
 			onTap = function()
-				if session.selected == c.uid then
+				if sel.on then
+					-- select mode: a tap picks or drops the pet; the detail card stays on the last pet looked at
+					MultiSelect.toggle(sel, c.uid)
+					session.selected = c.uid
+					api.refresh()
+				elseif session.selected == c.uid then
 					-- second tap on the selected pet: equip or unequip it
 					PetsNet.equip(api, c.uid, not c.equipped)
 				else
@@ -436,9 +714,21 @@ local function renderGrid(parent: Instance, api: any, P: PageLayout.Page, state:
 			table.insert(cells, cell)
 		end
 	end
-	local last = PageLayout.cell(g, #list + 1)
-	Ui.setCanvasHeight(scroll, last.y + last.h + g.pad)
-	scroll.ScrollBarThickness = if last.y + last.h + g.pad > g.well.h then 6 else 0
+	local last = PageLayout.cell(g, #list + 2)
+	local contentH = last.y + last.h + g.pad
+	Ui.setCanvasHeight(scroll, contentH)
+	scroll.ScrollBarThickness = if contentH > g.well.h then 6 else 0
+	-- the body is rebuilt on every selection and state patch: put the player's scroll back (never jump to the top),
+	-- then follow it. Re-applied once the frame has its real size, in case the first write was clamped.
+	ScrollKeep.apply(session.gridScroll, scroll, contentH, g.well.h, Vector2.new)
+	task.defer(function()
+		if scroll.Parent then
+			ScrollKeep.apply(session.gridScroll, scroll, contentH, g.well.h, Vector2.new)
+		end
+	end)
+	scroll:GetPropertyChangedSignal("CanvasPosition"):Connect(function()
+		ScrollKeep.note(session.gridScroll, scroll.CanvasPosition.Y)
+	end)
 	if api.firstRender and #cells > 0 then
 		Motion.entrance(cells, { step = 0.035, cap = 12 })
 	end
@@ -459,6 +749,18 @@ local function renderDetail(parent: Instance, api: any, P: PageLayout.Page, stat
 		ScrollingDirection = Enum.ScrollingDirection.Y, ScrollingEnabled = scrolls, ZIndex = 3,
 	}, parent)
 	local w = if P.mode == "three" then col.w else col.w - 8
+	if scrolls then
+		-- the phone's detail column scrolls: keep where the player was across redraws (a tap on a pet redraws the body)
+		ScrollKeep.apply(session.detailScroll, scroll, P.detailContentH, col.h, Vector2.new)
+		task.defer(function()
+			if scroll.Parent and not focusUpgrade then
+				ScrollKeep.apply(session.detailScroll, scroll, P.detailContentH, col.h, Vector2.new)
+			end
+		end)
+		scroll:GetPropertyChangedSignal("CanvasPosition"):Connect(function()
+			ScrollKeep.note(session.detailScroll, scroll.CanvasPosition.Y)
+		end)
+	end
 	if not selected then
 		local _, face = Blocks7.block(scroll, { ramp = "paper", radius = T7.radius.card, outline = T7.outline.thick, edge = T7.edge.card, bevel = false,
 			Size = UDim2.fromOffset(w, 120), ZIndex = 3, Name = "NoPet" })
@@ -479,6 +781,14 @@ local function renderDetail(parent: Instance, api: any, P: PageLayout.Page, stat
 		end,
 		layout = P.detail,
 		notice = say,
+		favourite = favouriteList(state)[card.uid] == true,
+		onLock = function(on: boolean)
+			local res = PetsNet.lock(api, card.uid, on)
+			if res.ok then
+				Deps.Net.send("ClientEvent", "PetMultiSelect", ClientEvents.petMultiSelect(1, if on then "Lock" else "Unlock"))
+				api.refresh()
+			end
+		end,
 		-- the compact phone card carries the fuse ladder strip itself
 		extra = if P.detail.compact then function(face: GuiObject)
 			UpgradeSection.renderCompact(face, api, state, depsNow, card, session, P.detail, say)
@@ -548,7 +858,18 @@ return {
 		local cards = PetsModel.cards(state, depsNow)
 		local slots = PetView.slots(state, petsCfg, api.config.Stages)
 		local shown = shownSlots(api, slots)
-		local P = PageLayout.page(api.contentW, api.contentH, api.form, api.minTouch, #cards + 1, #shown, T7.edge.button, T7.edge.card)
+		if api.firstRender then
+			ScrollKeep.reset(session.gridScroll)
+			ScrollKeep.reset(session.detailScroll)
+			MultiSelect.exit(sel) -- a fresh open starts out of select mode
+		end
+		local present0: { [string]: boolean } = {}
+		for _, c in cards do
+			present0[c.uid] = true
+		end
+		MultiSelect.prune(sel, present0)
+		-- tiles: Get more pets, Select, then the pets; select mode adds the action bar across the foot
+		local P = PageLayout.page(api.contentW, api.contentH, api.form, api.minTouch, #cards + 2, #shown, T7.edge.button, T7.edge.card, sel.on)
 		-- the selected pet: kept between renders, else the strongest
 		local selected: PetsModel.Card? = nil
 		for _, c in cards do
@@ -580,6 +901,12 @@ return {
 		end
 		table.insert(items, renderGrid(body, api, P, state, depsNow, cards))
 		table.insert(items, renderDetail(body, api, P, state, depsNow, selected))
+		if sel.on then
+			local bar = renderBar(body, api, P, state, depsNow, cards, lastShown)
+			if bar then
+				table.insert(items, bar)
+			end
+		end
 		Kit.enter(items, api)
 	end,
 }
