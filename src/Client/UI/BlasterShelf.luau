@@ -12,6 +12,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local BlasterTiers = require(Shared:WaitForChild("Logic"):WaitForChild("BlasterTiers")) :: any
 
 local Blocks7 = require(script.Parent.Blocks7)
+local Ui = require(script.Parent.UiKit)
 local BlasterShopModel = require(script.Parent.BlasterShopModel)
 local BlasterView = require(script.Parent.BlasterView)
 local ClientEvents = require(script.Parent.ClientEvents)
@@ -213,13 +214,11 @@ function BlasterShelf.render(content: Instance, api: any, o: { wellH: number, or
 	well.AncestryChanged:Connect(moved)
 	local strip: GuiObject
 	if l.mode == "carousel" then
-		local sf = Instance.new("ScrollingFrame")
-		sf.Name = "Carousel"
-		sf.BackgroundTransparency = 1
-		sf.BorderSizePixel = 0
-		sf.Size = UDim2.fromScale(1, 1)
+		-- a kit scroll area inside the well: it grows up and down (not sideways) so the cards keep their top and
+		-- bottom outlines and block edges (iPad 16 Dec); the canvas adds its padding
+		local sf = Ui.scrollArea({ Name = "Carousel", BackgroundTransparency = 1, BorderSizePixel = 0 }, nil, { x = 0, y = Kit7.SCROLL_PAD })
 		sf.ScrollingDirection = Enum.ScrollingDirection.X
-		sf.CanvasSize = UDim2.fromOffset(l.canvasW, 0)
+		Ui.setCanvasWidth(sf, l.canvasW)
 		sf.ScrollBarThickness = 8
 		sf.ScrollBarImageColor3 = Blocks7.rgb(T.colours.inkSoft)
 		sf.ScrollBarImageTransparency = 0.2

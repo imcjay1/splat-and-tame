@@ -144,8 +144,9 @@ function DropTable.open(api: any, row: any, buy: (number, string) -> (), autoOpe
 	-- the rarity rows (scroll when there are more than fit)
 	local lp, ls = at(L.list)
 	local well = Blocks7.well(card, { Size = ls, Position = lp, ZIndex = z, Name = "Rows" })
-	local scroll = Ui.make("ScrollingFrame", { Name = "List", BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.fromScale(1, 1),
-		ScrollBarThickness = 6, ScrollBarImageColor3 = Ui.rgb(T.colours.inkFaint), ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = z + 1 }, well)
+	-- a kit scroll area inside the well (rows sit 8 px in; it grows only down the scroll)
+	local scroll = Ui.scrollArea({ Name = "List", BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.fromScale(1, 1),
+		ScrollBarThickness = 6, ScrollBarImageColor3 = Ui.rgb(T.colours.inkFaint), ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = z + 1 }, well, { x = 0, y = 0 })
 	local rowH = L.rowH
 	local inner = L.list.w - 16
 	local chipW = math.min(120, math.floor(inner * 0.32))
@@ -170,7 +171,7 @@ function DropTable.open(api: any, row: any, buy: (number, string) -> (), autoOpe
 				Size = UDim2.fromOffset(34, rowH), Position = UDim2.fromOffset(x, y), ZIndex = z + 2, fit = true })
 		end
 	end
-	scroll.CanvasSize = UDim2.fromOffset(0, 8 + #drop.rows * (rowH + 8))
+	Ui.setCanvasHeight(scroll, 8 + #drop.rows * (rowH + 8))
 
 	-- the best pet you can get: highlighted in its rarity's colours
 	if drop.best then

@@ -14,6 +14,7 @@ local Kit = require(script.Parent.Kit)
 local Motion = require(script.Parent.Parent.Motion)
 local RewardAdapter = require(script.Parent.Parent.RewardAdapter)
 local Ui: any = require(script.Parent.Parent.UiKit)
+local Kit7 = require(script.Parent.Parent.Kit7)
 
 local C = Theme.colours :: any
 local T7 = require(script.Parent.Parent.Theme7)
@@ -470,12 +471,13 @@ local function openBook(api: any, source: string)
 			closeBook(api, backdrop)
 		end,
 	})
-	local scroll = Ui.make("ScrollingFrame", {
+	-- a kit scroll area: stage tiles keep their outlines at the column's edges
+	local scroll = Ui.scrollArea({
 		Name = "Sections", BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 4,
 		Position = UDim2.fromOffset(r.scroll.x - ox, r.scroll.y - oy), Size = UDim2.fromOffset(r.scroll.w, r.scroll.h),
 		CanvasSize = UDim2.fromOffset(0, r.contentH), ScrollBarThickness = 6, ScrollingDirection = Enum.ScrollingDirection.Y,
 		ScrollBarImageColor3 = Ui.rgb(T7.colours.inkSoft),
-	}, face)
+	}, face, { x = Kit7.SCROLL_PAD, y = 4 })
 	local state = api.state() or {}
 	for i, isl in islands do
 		local section = Ui.make("Frame", { Name = isl.id, BackgroundTransparency = 1, Position = UDim2.fromOffset(0, (i - 1) * r.sectionH), Size = UDim2.new(1, -8, 0, r.sectionH), ZIndex = 4 }, scroll)
