@@ -297,6 +297,8 @@ PaintLayout.featureLooks = {
 	StandRange = { accent = "orange", icon = "stat_range", hud = nil },
 	PetUpgrade = { accent = "pink", icon = "stat_petpower", hud = "pets" },
 	StandPen = { accent = "green", icon = "pen", hud = nil },
+	StandPetRange = { accent = "pink", icon = "stat_range", hud = nil },
+	StandPetPower = { accent = "pink", icon = "stat_petpower", hud = nil },
 } :: { [string]: { accent: string, icon: string, hud: string? } }
 for id, look in PaintLayout.unlockCards do
 	PaintLayout.featureLooks[id] = look

@@ -6,7 +6,7 @@
 local Schema = {}
 
 local RARITY_IDS = { "Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Secret" }
-local UPGRADE_IDS = { "BlasterRange", "FireRate", "PaintStrength", "PenSpace" }
+local UPGRADE_IDS = { "BlasterRange", "FireRate", "PaintStrength", "PenSpace", "PetRange", "PetPower" }
 local MOVEMENTS = { Walk = true, Hover = true, Fly = true }
 local PET_TRAITS = { "Paint", "Coins", "Luck", "Speed", "Reach" }
 local SPECIES_RARITIES = { Common = true, Uncommon = true, Rare = true, Epic = true, Legendary = true }
@@ -126,8 +126,8 @@ function Schema.validatePass4(c: Config, err: (string, ...any) -> ())
 	if not (attack.hitShare > 0 and attack.attackSeconds / (1 + attack.maxAttackSpeedBonus) / slots >= combat.pets.minIntervalPerOwner) then
 		err("PetPower.attack: %d pets at full attack speed must fit the combat limit of one pet hit per %s s", slots, tostring(combat.pets.minIntervalPerOwner))
 	end
-	if attack.hitShare * slots / attack.attackSeconds >= 1.5 then
-		err("PetPower.attack: pets together must stay under 1.5 player hits a second")
+	if attack.hitShare * slots / attack.attackSeconds >= 3.5 then
+		err("PetPower.attack: pets together must stay under 3.5 player hits a second")
 	end
 	-- RarityTables: sums, monotone odds, ceilings
 	local prev: any = nil

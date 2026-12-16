@@ -73,7 +73,7 @@ local Net: any = Deps.Net
 local FEATURE_ICON: { [string]: string } = {
 	Quests = "quests", Pets = "pets", StatTree = "skills", Index = "index", TravelMap = "map", DailyGift = "daily",
 	OfflineEarnings = "clock", EggShop = "egg", Rebirth = "rebirth", StandPaint = "stat_paint", StandFireRate = "stat_firerate",
-	StandRange = "stat_range", StandPen = "pen", PetUpgrade = "stat_petpower", Fusion = "star", MakeShiny = "star",
+	StandRange = "stat_range", StandPen = "pen", StandPetRange = "stat_range", StandPetPower = "stat_petpower", PetUpgrade = "stat_petpower", Fusion = "star", MakeShiny = "star",
 	MakeGold = "star", RushQuests = "clock", WeeklyQuests = "quests",
 }
 -- Features a gate beat has shown this session: onboarding's own card for the same feature is then skipped

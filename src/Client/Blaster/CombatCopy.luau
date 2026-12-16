@@ -12,5 +12,7 @@ return {
 	comboStep = Copy.combat.comboStep,
 	comboLabel = Copy.combat.comboLabel,
 	comboCoins = Copy.combat.comboCoins,
+	bossAlpha = Copy.combat.bossAlpha,
+	bossPercent = Copy.combat.bossPercent,
 	render = Copy.render,
 }

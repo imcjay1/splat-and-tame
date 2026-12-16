@@ -108,6 +108,9 @@ Copy.quests = {
 	reward = "{coins} coins",
 	luck = "Luck boost {minutes} min",
 	petXp = "Pet XP {xp}",
+	-- 17 Dec pet reach: the Pets detail card stats (PetMath.attackStats: radius in studs, damageShare = a hit as a multiple of your blaster hit)
+	petReach = "Reach {studs} studs",
+	petHit = "Hits for {share}x your blaster",
 	allDoneTitle = "All done for today",
 	allDoneSub = "New quests in {h}h {m}m",
 	allDoneSubMinutes = "New quests in {m}m",
@@ -642,6 +645,9 @@ Copy.combat = {
 	comboStep = "x{n}", -- the combo meter's big number
 	comboLabel = "Combo",
 	comboCoins = "+{coins}", -- the coin bonus under the meter
+	-- creatures/big1: the boss bar pinned top-centre while you fight an Alpha or a big creature
+	bossAlpha = "Alpha {creature}",
+	bossPercent = "{n}% painted",
 }
 
 -- Pass 4: locked features (Locks.luau) and the notification stack (Notify.luau).

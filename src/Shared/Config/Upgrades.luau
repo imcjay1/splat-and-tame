@@ -32,6 +32,13 @@ local Upgrades: { Upgrade } = {
 		costBase = 60, costGrowth = 1.20, standOrder = 3 },
 	{ id = "PenSpace", displayName = "Pen Space", unit = "slots", base = 8, perLevel = 2, maxLevel = 12,
 		costBase = 120, costGrowth = 1.8, standOrder = 4 },
+	-- 17 Dec pet reach: stand values are PERCENT bonuses (level 1 = 0) added to the tree's PetRange / PetDamage
+	-- (Server/Pets/PetDeps.bonus divides by 100). Level 10 costs 109k (Range) and 330k (Power) coins, between a
+	-- Paint Power level 25 and 35, so they are a mid-game coin sink next to the existing four.
+	{ id = "PetRange", displayName = "Pet Range", unit = "% reach", base = 0, perLevel = 10, maxLevel = 10,
+		costBase = 200, costGrowth = 2.2, standOrder = 5 },
+	{ id = "PetPower", displayName = "Pet Power", unit = "% damage", base = 0, perLevel = 15, maxLevel = 10,
+		costBase = 300, costGrowth = 2.4, standOrder = 6 },
 }
 
 return Upgrades
