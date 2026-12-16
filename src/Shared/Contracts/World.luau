@@ -139,6 +139,7 @@ World.CreatureAttributes = {
 -- Player attributes (server sets on the Player instance, for quick reads by any script)
 World.PlayerAttributes = {
 	PlotIndex = "PlotIndex", -- integer 1..8
+	UpgradeLevelPrefix = "Upg_", -- Upg_<UpgradeId> integer: the player's upgrade level (16 Dec: other clients draw this player's stand boards from it)
 	PaintColour = "PaintColour", -- integer 0xRRGGBB, picked on join from Config.Economy.paintColours
 	DataReady = "DataReady", -- boolean
 	CurrentStage = "CurrentStage", -- string StageId whose StageZone holds the root, or "Home"; server updates every 0.5 s

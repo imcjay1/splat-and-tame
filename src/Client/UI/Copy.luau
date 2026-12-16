@@ -228,6 +228,14 @@ Copy.buttons = {
 	open = "Open",
 }
 
+-- The walk-up buy panel (16 Dec). toast: one line for a run of buys ({count} levels, {level} the new level).
+Copy.buyPanel = {
+	buy1 = "Buy 1",
+	buy10 = "Buy 10",
+	max = "Max",
+	toast = "{upgrade} +{count}, now Lv {level}",
+}
+
 Copy.stand = {
 	level = "Lv {level}",
 	max = "MAX LEVEL",

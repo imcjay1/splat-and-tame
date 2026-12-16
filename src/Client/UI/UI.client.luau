@@ -144,6 +144,9 @@ end)
 -- Roblox's PlayerList covered the top-right HUD column; our compact list opens on Tab under the stage strip.
 Leaderboard.init(root)
 Stands.init()
+local StandSigns = require(UI.StandSigns)
+StandSigns.init(Stands.levelFor)
+Stands.onLevel(StandSigns.repaint)
 Stands.setAvoid(Hud.plateRects)
 GateSigns.init()
 -- World owns the gate prompt; its UnlockStage replies come here for the toast, celebration and sign shake.
@@ -162,7 +165,7 @@ task.spawn(function()
 		FeedbackFx.init(nil)
 	end
 end)
-Interact.init(Panels.open)
+Interact.init(Panels.open, Panels)
 StageBanner.init()
 StageBanner.setBusyProbe(function(): boolean
 	return Cinematics.isPlaying() or Hatch.isPlaying()

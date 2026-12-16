@@ -151,25 +151,19 @@ local function withTameAnnounce(player: Player, tame: { [string]: any })
 end
 
 function Handlers.start()
-	Net.onInvoke("BuyUpgrade", function(player: Player, upgradeId: string)
+	Net.onInvoke("BuyUpgrade", function(player: Player, upgradeId: string, count: number?)
+		if count ~= nil and (count < 0 or count > 1000) then
+			return { ok = false, code = "Invalid" }
+		end
 		if not nearStand(player, upgradeId) then
 			return { ok = false, code = "Invalid" }
 		end
 		local res = DataService.act(player, function(s, ctx)
-			return E.buyUpgrade(s, ctx, upgradeId)
+			return E.buyUpgrade(s, ctx, upgradeId, count)
 		end)
-		if type(res) == "table" and res.ok then
-			-- the world sign shows the new level and the next price at once (World.BoardService; lazy: World starts later)
-			local world = script.Parent.Parent:FindFirstChild("World")
-			local mod = world and world:FindFirstChild("BoardService")
-			if mod and mod:IsA("ModuleScript") then
-				task.spawn(function()
-					local ok, bs = pcall(require, mod)
-					if ok and type(bs) == "table" and (bs :: any).repaintStands then
-						(bs :: any).repaintStands()
-					end
-				end)
-			end
+		if type(res) == "table" and res.ok and type(res.data) == "table" then
+			-- other players' clients draw this player's stand boards from this attribute (World.PlayerAttributes.UpgradeLevelPrefix)
+			player:SetAttribute(World.PlayerAttributes.UpgradeLevelPrefix .. upgradeId, (res.data :: any).newLevel)
 		end
 		return res
 	end)
