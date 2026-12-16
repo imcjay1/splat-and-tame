@@ -44,10 +44,12 @@ local Remotes: { [string]: RemoteSpec } = {
 	BuyUpgrade = {
 		kind = "Function",
 		dir = "C2S",
-		args = { { name = "upgradeId", type = "string" } },
-		limit = { perSecond = 4, burst = 6 },
+		args = { { name = "upgradeId", type = "string" }, { name = "count", type = "integer?" } },
+		limit = { perSecond = 8, burst = 12 },
 		owner = "Economy",
-		returns = "{ upgradeId: UpgradeId, newLevel: integer, coins: number }",
+		returns = "{ upgradeId: UpgradeId, newLevel: integer, coins: number, count: integer, spent: number }",
+		-- 16 Dec stand panel: count nil/1 = one level, n > 1 = n levels all or nothing (NotEnoughCoins), 0 = Max
+		-- (as many as the coins pay for). Looped and charged once on the server.
 		notes = "Codes: NotEnoughCoins, MaxLevel, Invalid. Player must be within 14 studs of that upgrade's stand (server checks).",
 	},
 	UnlockIsland = {

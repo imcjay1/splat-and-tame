@@ -1,0 +1,252 @@
+--!strict
+-- The walk-up buy panel (16 Dec, Cameron: "having to press E each time for every single upgrade is so annoying").
+-- Opens by itself when the player walks up to a stand and closes when they walk away (Stands calls show/hide from
+-- its 0.15 s focus poll, so nothing here runs per frame). Name, level, the stat now and next, the price, and
+-- Buy 1 / Buy 10 / Max. Buy 1 repeats while held, faster and faster (BuyPanelModel.holdInterval). Keyboard: E buys
+-- one, holding E repeats; gamepad: X the same, Y is Max. The face updates at once from the prediction; the owner
+-- (Stands) reconciles with the server. Docked bottom-centre above the XP bar in the HUD's safe-area frame
+-- (BuyPanelModel.layout, tested at 844x390, 1366x1024 and 1920x1080). Roblox runtime.
+
+local ContextActionService = game:GetService("ContextActionService")
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+
+local BuyPanelModel = require(script.Parent.BuyPanelModel)
+local Copy = require(script.Parent.Copy)
+local Layout = require(script.Parent.Layout)
+local Motion = require(script.Parent.Motion)
+local PromptModel = require(script.Parent.PromptModel)
+local Theme7 = require(script.Parent.Theme7)
+local Ui = require(script.Parent.UiKit)
+local Onboarding = script.Parent.Parent:WaitForChild("Onboarding")
+local Paint = require(Onboarding:WaitForChild("Paint"))
+
+local BuyPanel = {}
+
+local T = Theme7
+local C = T.colours
+local player = Players.LocalPlayer
+local OPTS = { quest = true, utility = 4, players = true }
+local ACTION = "SplatBuyPanel"
+
+export type View = { icon: string, title: string, stat: string, price: string, canAfford: boolean, isMax: boolean }
+export type Spec = { key: string, view: () -> View, buy: (count: number) -> () }
+
+local gui: ScreenGui? = nil
+local root: Frame? = nil
+local scaleObj: UIScale? = nil
+local current: Spec? = nil
+local refs: any = nil
+local holdToken = 0
+
+local function ensure(): (ScreenGui, Frame)
+	if gui and gui.Parent and root then
+		return gui :: ScreenGui, root :: Frame
+	end
+	local g = Ui.make("ScreenGui", {
+		Name = "SplatBuyPanel", ResetOnSpawn = false, IgnoreGuiInset = false, ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets,
+		DisplayOrder = 19, ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+	}, player:WaitForChild("PlayerGui"))
+	gui = g
+	root = Ui.make("Frame", { Name = "Root", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Active = false }, g)
+	scaleObj = Ui.make("UIScale", { Scale = 1 }, root)
+	return g, root :: Frame
+end
+
+local function dockCtx(): any
+	local g, r = ensure()
+	local a = g.AbsoluteSize
+	local info = Layout.compute(math.max(a.X, 1), math.max(a.Y, 1), UserInputService.TouchEnabled, nil)
+	;(scaleObj :: UIScale).Scale = info.scale
+	r.Size = UDim2.fromScale(1 / info.scale, 1 / info.scale)
+	local hud = Layout.hud(info, 6, OPTS)
+	local z = Layout.phoneZones(info)
+	return {
+		viewW = info.viewW, viewH = info.viewH, form = info.form, compact = info.compact, xpTop = hud.xp.y,
+		stickRight = z.stick.x + z.stick.w, jumpLeft = z.jump.x, margin = 8, scale = info.scale,
+	}
+end
+
+local function stopHold()
+	holdToken += 1
+end
+
+-- Buy 1 now, then again after holdInterval(1), holdInterval(2)... until released or the panel goes.
+local function startHold()
+	local spec = current
+	if not spec then
+		return
+	end
+	stopHold()
+	local token = holdToken
+	spec.buy(1)
+	task.spawn(function()
+		local n = 1
+		while true do
+			task.wait(BuyPanelModel.holdInterval(n))
+			if token ~= holdToken or current ~= spec then
+				return
+			end
+			spec.buy(1)
+			n += 1
+		end
+	end)
+end
+
+local function button(parent: Instance, r: any, name: string, ramp: string, text: string): (Frame, TextButton)
+	local b = Paint.block(parent, {
+		name = name, ramp = ramp, size = UDim2.fromOffset(r.w, r.h - T.edge.chip), position = UDim2.fromOffset(r.x, r.y),
+		radius = T.radius.button, outline = T.outline.normal, edge = T.edge.chip, zindex = 4,
+	})
+	Paint.text(b.face, { text = text, token = "label", onColour = true, size = UDim2.fromScale(1, 1), zindex = 6 })
+	local hit = Ui.make("TextButton", { Name = "Hit", BackgroundTransparency = 1, Text = "", Size = UDim2.fromScale(1, 1), ZIndex = 7, AutoButtonColor = false }, b.holder)
+	return b.holder, hit
+end
+
+local function isPress(input: InputObject): boolean
+	return input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1
+end
+
+local function build()
+	local _, r = ensure()
+	if refs and refs.holder then
+		refs.holder:Destroy()
+	end
+	local ctx = dockCtx()
+	local R = BuyPanelModel.layout(ctx, PromptModel.dock)
+	local block = Paint.block(r, {
+		name = "BuyPanel", ramp = "plate", size = UDim2.fromOffset(R.card.w, R.card.h), position = UDim2.fromOffset(R.card.x, R.card.y),
+		radius = T.component.hudPlate.radius, outline = T.outline.normal, edge = PromptModel.EDGE, zindex = 2, bevel = false,
+	})
+	local face = block.face
+	local tile = Paint.block(face, {
+		name = "IconTile", ramp = "paper", size = UDim2.fromOffset(R.icon.w, R.icon.h - T.edge.chip), position = UDim2.fromOffset(R.icon.x, R.icon.y),
+		radius = T.radius.button, outline = T.outline.thin, edge = T.edge.chip, zindex = 4, bevel = false,
+	})
+	local title = Paint.text(face, { name = "Title", text = "", token = "heading", onColour = true, align = Enum.TextXAlignment.Left,
+		size = UDim2.fromOffset(R.title.w, R.title.h), position = UDim2.fromOffset(R.title.x, R.title.y), zindex = 4 })
+	local stat = Paint.text(face, { name = "Stat", text = "", token = "label", onColour = true, align = Enum.TextXAlignment.Left,
+		size = UDim2.fromOffset(R.stat.w, R.stat.h), position = UDim2.fromOffset(R.stat.x, R.stat.y), zindex = 4 })
+	local chip = Paint.block(face, {
+		name = "Price", ramp = "gold", size = UDim2.fromOffset(R.price.w, R.price.h - T.edge.chip), position = UDim2.fromOffset(R.price.x, R.price.y),
+		radius = T.radius.button, outline = T.outline.thin, edge = T.edge.chip, zindex = 4, bevel = false,
+	})
+	local price = Paint.text(chip.face, { text = "", token = "label", colour = C.ink, size = UDim2.fromScale(1, 1), zindex = 6 })
+	local h1, b1 = button(face, R.buy1, "Buy1", "green", Copy.buyPanel.buy1)
+	local h10, b10 = button(face, R.buy10, "Buy10", "green", Copy.buyPanel.buy10)
+	local hm, bm = button(face, R.max, "BuyMax", "gold", Copy.buyPanel.max)
+	b1.InputBegan:Connect(function(input)
+		if isPress(input) then
+			startHold()
+		end
+	end)
+	b1.InputEnded:Connect(function(input)
+		if isPress(input) then
+			stopHold()
+		end
+	end)
+	b1.MouseLeave:Connect(stopHold)
+	b10.Activated:Connect(function()
+		if current then
+			current.buy(10)
+		end
+	end)
+	bm.Activated:Connect(function()
+		if current then
+			current.buy(0)
+		end
+	end)
+	refs = { holder = block.holder, tile = tile, title = title, stat = stat, price = price, chip = chip.holder, b1 = h1, b10 = h10, bm = hm, icon = nil :: any, iconKey = "" }
+end
+
+function BuyPanel.refresh()
+	local spec = current
+	if not spec or not refs then
+		return
+	end
+	local v = spec.view()
+	if refs.iconKey ~= v.icon then
+		if refs.icon then
+			refs.icon:Destroy()
+		end
+		local ic = Paint.icon(refs.tile.face, v.icon, 30, 6)
+		ic.AnchorPoint = Vector2.new(0.5, 0.5)
+		ic.Position = UDim2.fromScale(0.5, 0.5)
+		refs.icon, refs.iconKey = ic, v.icon
+	end
+	refs.title.Text = v.title
+	refs.stat.Text = v.stat
+	refs.price.Text = v.price
+	refs.price.TextColor3 = Paint.rgb(if v.canAfford or v.isMax then C.ink else T.accent.red.base)
+	for _, b in { refs.b1, refs.b10, refs.bm } do
+		b.Visible = not v.isMax
+	end
+end
+
+-- The quick pop on a confirmed or predicted buy: one short punch, never queued.
+function BuyPanel.pop()
+	if refs and refs.title then
+		Motion.punch(refs.title, 0.12)
+	end
+end
+
+function BuyPanel.deny()
+	if refs and refs.holder then
+		Motion.shake(refs.holder, { amplitude = 4, flash = false })
+	end
+end
+
+function BuyPanel.currentKey(): string?
+	return if current then current.key else nil
+end
+
+local function onAction(_: string, state: Enum.UserInputState, input: InputObject): Enum.ContextActionResult
+	if not current then
+		return Enum.ContextActionResult.Pass
+	end
+	if input.KeyCode == Enum.KeyCode.ButtonY then
+		if state == Enum.UserInputState.Begin then
+			current.buy(0)
+		end
+		return Enum.ContextActionResult.Sink
+	end
+	if state == Enum.UserInputState.Begin then
+		startHold()
+	elseif state == Enum.UserInputState.End or state == Enum.UserInputState.Cancel then
+		stopHold()
+	end
+	return Enum.ContextActionResult.Sink
+end
+
+function BuyPanel.show(spec: Spec)
+	if current and current.key == spec.key then
+		return
+	end
+	stopHold()
+	current = spec
+	build()
+	BuyPanel.refresh()
+	Motion.popIn(refs.holder, { from = 0.9 })
+	ContextActionService:BindActionAtPriority(ACTION, onAction, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.E, Enum.KeyCode.ButtonX, Enum.KeyCode.ButtonY)
+end
+
+function BuyPanel.hide(key: string?)
+	if not current or (key ~= nil and current.key ~= key) then
+		return
+	end
+	stopHold()
+	current = nil
+	ContextActionService:UnbindAction(ACTION)
+	if refs and refs.holder then
+		refs.holder:Destroy()
+	end
+	refs = nil
+end
+
+function BuyPanel.setVisible(on: boolean)
+	if gui then
+		(gui :: ScreenGui).Enabled = on
+	end
+end
+
+return BuyPanel

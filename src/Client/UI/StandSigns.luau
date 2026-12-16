@@ -1,0 +1,119 @@
+--!strict
+-- The upgrade stand WORLD boards ("Paint Power / Level 12 / 1.2K coins"), drawn on each client (16 Dec).
+-- Live servers showed "Level 1, 60 coins" for good while the owner bought dozens of levels: the server-painted copy
+-- was the problem (see World.BoardService). The level now comes from replicated data on this client, one source of
+-- truth with the panel and the toast: my own plot reads ClientState (Stands' shown level), another plot reads its
+-- owner's Upg_<id> attribute (BoardText.standLevel). Event driven: a stand streaming in (tag added), my upgrades or
+-- coins changing, any player's Upg_/PlotIndex attribute changing. Drawing is Shared/Boards/BoardPainter. Roblox runtime.
+
+local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local ClientState = require(script.Parent.ClientState)
+local Deps = require(script.Parent.Deps)
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local BoardText = require(Shared:WaitForChild("Logic"):WaitForChild("BoardText"))
+local BoardPainter = require(Shared:WaitForChild("Boards"):WaitForChild("BoardPainter"))
+
+local StandSigns = {}
+
+local World = Deps.World
+local Config = Deps.Config
+local lp = Players.LocalPlayer
+local signs: { [Model]: string } = {} -- stand -> key of what it shows
+local localLevel: ((string) -> number)? = nil
+
+local function ownerOf(index: number?): Player?
+	if index == nil then
+		return nil
+	end
+	for _, p in Players:GetPlayers() do
+		if p:GetAttribute(World.PlayerAttributes.PlotIndex) == index then
+			return p
+		end
+	end
+	return nil
+end
+
+local function paint(m: Model)
+	local id = m:GetAttribute("UpgradeId")
+	local u = if type(id) == "string" then Config.UpgradeById[id] else nil
+	if not u or not m.Parent then
+		return
+	end
+	local plot = BoardPainter.plotIndexOf(m)
+	local mine = lp:GetAttribute(World.PlayerAttributes.PlotIndex)
+	local owner = ownerOf(plot)
+	local state = ClientState.get()
+	local myLevel: any = if localLevel then localLevel(id :: string) elseif state and state.upgrades then state.upgrades[id] else nil
+	local level = BoardText.standLevel(plot, if type(mine) == "number" then mine else nil, myLevel, owner ~= nil,
+		if owner then owner:GetAttribute(World.PlayerAttributes.UpgradeLevelPrefix .. (id :: string)) else nil)
+	local feature = BoardText.STAND_FEATURE[id :: string]
+	local attr = if owner and feature then owner:GetAttribute(World.UnlockAttributePrefix .. feature) else nil
+	local nextCost = if level < u.maxLevel then Deps.costs.upgradeCost(u, level + 1) else nil
+	local view = BoardText.standSign(u.displayName, level, u.maxLevel, nextCost, attr, BoardPainter.ctx)
+	local key = table.concat({ view.name, view.level, view.price or "-", tostring(view.lockLine) }, "|")
+	if key ~= signs[m] or not m:FindFirstChild("StandSign") then
+		signs[m] = key
+		BoardPainter.paintStand(m, id :: string, view)
+	end
+end
+
+function StandSigns.repaint()
+	for m in signs do
+		local ok, err = pcall(paint, m)
+		if not ok then
+			warn("StandSigns: " .. tostring(err))
+		end
+	end
+end
+
+local function onStand(inst: Instance)
+	if not inst:IsA("Model") or signs[inst] then
+		return
+	end
+	signs[inst] = ""
+	inst.Destroying:Once(function()
+		signs[inst] = nil
+	end)
+	-- streamed in after the buy, or the UpgradeId lands late: draw now and when it does
+	inst:GetAttributeChangedSignal("UpgradeId"):Connect(function()
+		pcall(paint, inst)
+	end)
+	pcall(paint, inst)
+end
+
+local function watchPlayer(p: Player)
+	p.AttributeChanged:Connect(function(name: string)
+		if name == World.PlayerAttributes.PlotIndex or string.sub(name, 1, #World.PlayerAttributes.UpgradeLevelPrefix) == World.PlayerAttributes.UpgradeLevelPrefix
+			or string.sub(name, 1, #World.UnlockAttributePrefix) == World.UnlockAttributePrefix then
+			StandSigns.repaint()
+		end
+	end)
+end
+
+-- `levelFor`: the level my own stands show (Stands' prediction-aware level), so the board, panel and toast agree.
+function StandSigns.init(levelFor: ((string) -> number)?)
+	localLevel = levelFor
+	local tag = World.Tags.UpgradeStand
+	CollectionService:GetInstanceAddedSignal(tag):Connect(onStand)
+	for _, m in CollectionService:GetTagged(tag) do
+		onStand(m)
+	end
+	for _, p in Players:GetPlayers() do
+		watchPlayer(p)
+	end
+	Players.PlayerAdded:Connect(watchPlayer)
+	Players.PlayerRemoving:Connect(function()
+		task.defer(StandSigns.repaint)
+	end)
+	ClientState.onChanged("upgrades", StandSigns.repaint)
+	task.spawn(function()
+		ClientState.waitForReady()
+		StandSigns.repaint()
+	end)
+end
+
+return StandSigns

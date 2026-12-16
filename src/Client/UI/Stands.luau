@@ -1,6 +1,8 @@
 --!strict
 -- Upgrade stands (CollectionService "UpgradeStand", attribute UpgradeId): world billboard with name, level,
--- value, cost, plus a ProximityPrompt that buys through Net.invoke("BuyUpgrade"). No menu involved.
+-- value, cost. 16 Dec: no ProximityPrompt any more. Walking up opens the BuyPanel (Buy 1 held repeats, Buy 10, Max);
+-- every buy shows at once from the prediction (Costs.bulkBuy) and reconciles with BuyUpgrade(id, count)'s reply. A
+-- run of buys ends in ONE toast ("Paint Power +10, now Lv 48") through BuyPanelModel's batch.
 -- The stand the goal card points at gets a pulsing highlight. Roblox runtime.
 
 local CollectionService = game:GetService("CollectionService")
@@ -8,6 +10,8 @@ local RunService = game:GetService("RunService")
 local Players = game:GetService("Players")
 
 local Audio = require(script.Parent.Audio)
+local BuyPanel = require(script.Parent.BuyPanel)
+local BuyPanelModel = require(script.Parent.BuyPanelModel)
 local AnchorTrack = require(script.Parent.AnchorTrack)
 local Anchoring = require(script.Parent.Anchoring)
 local ClientState = require(script.Parent.ClientState)
@@ -15,7 +19,6 @@ local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
 local Motion = require(script.Parent.Motion)
-local PromptUi = require(script.Parent.PromptUi)
 local StandBoard = require(script.Parent.StandBoard)
 local StandInfo = require(script.Parent.StandInfo)
 local Theme = require(script.Parent.Theme)
@@ -44,12 +47,41 @@ type Entry = {
 	prompt: any,
 	highlight: any?,
 	busy: boolean,
+	inflight: number, -- buys sent and not answered yet
+	predicted: number, -- the level the panel shows while buys are in flight
+	at: Vector3, -- the panel opens within `reach` of this point (the old prompt's rule, matching the server's)
+	reach: number,
 	lastKey: string,
 	full: boolean,
 	standHeight: number,
 }
 
 local entries: { [Instance]: Entry } = {}
+local batch = BuyPanelModel.newBatch()
+local onLevel: (() -> ())? = nil -- StandSigns.repaint, so the world board moves with the prediction
+local panelEntry: Entry? = nil
+
+-- The ONE level every stand display uses (board, panel, toast): the replicated ClientState level, or the prediction
+-- while buys are in flight (never below the server's).
+local function shownLevel(e: Entry): number
+	local state = ClientState.get()
+	local lv = (state and state.upgrades and state.upgrades[e.upgradeId]) or 1
+	if e.inflight > 0 then
+		return math.max(lv, e.predicted)
+	end
+	return lv
+end
+
+-- Coins left after the levels predicted but not yet confirmed (exact: the costs of those levels).
+local function coinsLeft(e: Entry): number
+	local state = ClientState.get()
+	local lv = (state and state.upgrades and state.upgrades[e.upgradeId]) or 1
+	local coins = ClientState.coinsNow()
+	for l = lv + 1, shownLevel(e) do
+		coins -= Deps.costs.upgradeCost(e.upgrade, l)
+	end
+	return coins
+end
 local goalUpgradeId: string? = nil
 
 -- Paintbox stand board (brand section 6): an ink plate with the block edge, the stand's 3D icon breaking out of the
@@ -197,8 +229,8 @@ local function refresh(e: Entry, lazy: boolean?)
 	if not state then
 		return
 	end
-	local level = (state.upgrades and state.upgrades[e.upgradeId]) or 1
-	local coins = ClientState.coinsNow()
+	local level = shownLevel(e)
+	local coins = coinsLeft(e)
 	-- Bigger Pen pass slots stay on top of the PenSpace level value
 	local extra = 0
 	if e.upgradeId == "PenSpace" and state.penCapacity then
@@ -268,14 +300,9 @@ local function refresh(e: Entry, lazy: boolean?)
 	if r.stroke then
 		r.stroke.Color = Paint.rgb(if e.highlight then T7.accent.gold.base else T7.colours.ink)
 	end
-	e.prompt.Enabled = not v.isMax
-	e.prompt.ActionText = Copy.prompts.stand.action
-	-- pass 9: the cost is the prompt card's own chip (PromptCost, red on the plate while short: PromptReady), not words
-	-- tacked onto the object line
-	e.prompt.ObjectText = Copy.render(Copy.prompts.stand.object, { upgrade = v.name, level = v.level })
-	e.prompt:SetAttribute("PromptKind", "Stand")
-	e.prompt:SetAttribute("PromptCost", v.cost or 0)
-	e.prompt:SetAttribute("PromptReady", v.canAfford == true)
+	if panelEntry == e then
+		BuyPanel.refresh()
+	end
 	e.lastKey = key
 end
 
@@ -324,41 +351,102 @@ local function worldPop(e: Entry, low: boolean)
 	end
 end
 
-local function buy(e: Entry)
-	if e.busy then
+local function flushBatch(force: boolean?)
+	local done = BuyPanelModel.due(batch, os.clock(), force)
+	if done then
+		Toasts.showText("UpgradeBought", BuyPanelModel.toastText(Copy.buyPanel.toast, done), "good")
+	end
+end
+
+-- want: 1, 10 or 0 (Max). Predicts at once, sends the exact count, reconciles on the reply.
+local function buy(e: Entry, want: number)
+	local locked = e.refs.featureId ~= nil and Locks.isLocked(e.refs.featureId)
+	if locked then
+		BuyPanel.deny()
+		Toasts.showCode("Locked")
 		return
 	end
-	e.busy = true
+	local level = shownLevel(e)
+	local n, cost = BuyPanelModel.predict(Deps.costs, e.upgrade, level, coinsLeft(e), want)
+	if n < 1 then
+		BuyPanel.deny()
+		Motion.shake(e.refs.card, { amplitude = 6, flash = false })
+		e.refs.flashingBad = os.clock() + 0.4
+		e.refs.chipState = nil
+		setChip(e.refs, "short")
+		Toasts.showCode(if level >= e.upgrade.maxLevel then "MaxLevel" else "NotEnoughCoins")
+		return
+	end
+	e.inflight += 1
+	e.predicted = level + n
+	refresh(e)
+	if onLevel then
+		onLevel()
+	end
+	BuyPanel.pop()
+	Audio.play("upgradeBuy", 0.6)
 	task.spawn(function()
-		local res = Net.invoke("BuyUpgrade", e.upgradeId)
-		e.busy = false
+		local res = Net.invoke("BuyUpgrade", e.upgradeId, n)
+		e.inflight -= 1
 		if res.ok then
 			local data = res.data or {}
-			Toasts.show("UpgradeBought", { upgrade = e.upgrade.displayName, level = data.newLevel or "" })
-			Audio.play("upgradeBuy", 0.9)
-			Motion.punch(e.refs.holder, 0.18)
-			worldPop(e, Motion.isLowEffects())
-			-- coins count down in the HUD and a float text drifts from the board
-			local cam = workspace.CurrentCamera
-			local anchor = e.gui.Parent :: Part?
-			if cam and anchor and e.refs.lastCost then
-				local v, on = cam:WorldToViewportPoint(anchor.Position + e.gui.StudsOffsetWorldSpace)
-				if on then
-					Motion.floatText(Vector2.new(v.X, v.Y), "-" .. Format.coins(e.refs.lastCost), T7.accent.red.top)
-				end
+			local late = BuyPanelModel.add(batch, e.upgradeId, e.upgrade.displayName, data.count or n, data.newLevel or (level + n), os.clock())
+			if late then
+				Toasts.showText("UpgradeBought", BuyPanelModel.toastText(Copy.buyPanel.toast, late), "good")
+			end
+			if e.inflight == 0 then
+				worldPop(e, true)
 			end
 		else
-			if res.code == "NotEnoughCoins" then
-				-- can't afford: the board shakes and the price flashes red (Toasts.showCode plays denied)
-				Motion.shake(e.refs.card, { amplitude = 6, flash = false })
-				e.refs.flashingBad = os.clock() + 0.4
-				e.refs.chipState = nil
-				setChip(e.refs, "short")
-			end
+			-- the server said no (coins moved, or too far): drop the prediction and say why
+			e.predicted = 0
+			BuyPanel.deny()
 			Toasts.showCode(res.code)
 		end
 		refresh(e)
+		if onLevel then
+			onLevel()
+		end
 	end)
+	if cost > 0 then
+		local cam = workspace.CurrentCamera
+		local anchor = e.gui.Parent :: Part?
+		if cam and anchor then
+			local v, on = cam:WorldToViewportPoint(anchor.Position + e.gui.StudsOffsetWorldSpace)
+			if on then
+				Motion.floatText(Vector2.new(v.X, v.Y), "-" .. Format.coins(cost), T7.accent.red.top)
+			end
+		end
+	end
+end
+
+local function panelSpec(e: Entry): BuyPanel.Spec
+	return {
+		key = e.upgradeId .. "@" .. tostring(e.model),
+		view = function(): BuyPanel.View
+			local state = ClientState.get()
+			local level = shownLevel(e)
+			local extra = 0
+			if e.upgradeId == "PenSpace" and state and state.penCapacity then
+				local base = (state.upgrades and state.upgrades.PenSpace) or 1
+				extra = state.penCapacity - Deps.costs.upgradeValue(e.upgrade, base)
+			end
+			local v = StandInfo.compute(e.upgrade, level, coinsLeft(e), Deps.costs, extra)
+			local stat = if v.isMax then Format.value(v.valueNow) .. " " .. v.unit
+				else Format.value(v.valueNow) .. " > " .. Format.value(v.valueNext :: number) .. " " .. v.unit
+			return {
+				icon = STAND_ICON[e.upgradeId] or "coin",
+				title = v.name .. " " .. Copy.render(Copy.stand.level, { level = v.level }),
+				stat = stat,
+				price = if v.isMax then Copy.stand.max else Format.coins(v.cost or 0),
+				canAfford = v.canAfford,
+				isMax = v.isMax,
+			}
+		end,
+		buy = function(count: number)
+			buy(e, count)
+		end,
+	}
 end
 
 local function updateHighlight(e: Entry, on: boolean)
@@ -391,21 +479,20 @@ local watching: { [Instance]: boolean } = {}
 local function build(inst: Instance, id: string, upgrade: any, cf: CFrame, size: Vector3)
 	local anchor = Ui.anchor(inst, cf.Position, "StandAnchor")
 	local gui, refs = buildGui(anchor, size.Y, id)
-	-- the prompt has its own anchor at chest height, with a reach that matches the server's nearest-part rule
+	local e: Entry = { model = inst, upgradeId = id, upgrade = upgrade, gui = gui, refs = refs, prompt = nil, highlight = nil, busy = false,
+		inflight = 0, predicted = 0, at = Vector3.zero, reach = 0, lastKey = "", full = true, standHeight = size.Y }
 	local at, reach = Anchoring.promptSpec(cf.Position, size, Deps.World.StandBuyRadius)
-	local promptAnchor = Ui.anchor(inst, Vector3.new(at.x, at.y, at.z), "PromptAnchor")
-	local prompt = Ui.prompt(promptAnchor, { action = Copy.stand.prompt, object = upgrade.displayName .. " Lv 1", distance = reach, hold = 0.15 })
-	PromptUi.style(prompt)
-	local e: Entry = { model = inst, upgradeId = id, upgrade = upgrade, gui = gui, refs = refs, prompt = prompt, highlight = nil, busy = false, lastKey = "", full = true, standHeight = size.Y }
+	e.at, e.reach = Vector3.new(at.x, at.y, at.z), reach
 	entries[inst] = e
-	prompt.Triggered:Connect(function()
-		buy(e)
-	end)
 	refresh(e)
 	updateHighlight(e, goalUpgradeId ~= nil and goalUpgradeId == e.upgradeId)
 	inst.Destroying:Once(function()
 		entries[inst] = nil
 		watching[inst] = nil
+		if panelEntry == e then
+			panelEntry = nil
+			BuyPanel.hide()
+		end
 	end)
 end
 
@@ -430,12 +517,8 @@ local function attach(inst: Instance)
 			local anchor = e.gui.Parent :: Part?
 			if anchor then
 				anchor.Position = cf.Position
-				local pa = e.prompt.Parent :: Part?
-				if pa then
-					local at, reach = Anchoring.promptSpec(cf.Position, size, Deps.World.StandBuyRadius)
-					pa.Position = Vector3.new(at.x, at.y, at.z)
-					e.prompt.MaxActivationDistance = reach
-				end
+				local at, reach = Anchoring.promptSpec(cf.Position, size, Deps.World.StandBuyRadius)
+				e.at, e.reach = Vector3.new(at.x, at.y, at.z), reach
 				e.standHeight = size.Y
 				e.gui.StudsOffsetWorldSpace = Vector3.new(0, StandBoard.centreOffset(size.Y, e.full), 0)
 				e.refs.arrowAt = cf.Position + Vector3.new(0, StandBoard.centreOffset(size.Y, true) + StandBoard.FULL.h / 2 + 0.6, 0)
@@ -484,6 +567,10 @@ function Stands.candidates(upgradeId: string, plotIndex: any): { any }
 	return out
 end
 
+function Stands.onLevel(fn: () -> ())
+	onLevel = fn
+end
+
 function Stands.setGoalStand(upgradeId: string?)
 	goalUpgradeId = upgradeId
 	for _, e in entries do
@@ -514,6 +601,17 @@ local function boardRect(cam: Camera, e: Entry): StandBoard.Rect?
 	local x0, x1 = math.min(a.X, b.X), math.max(a.X, b.X)
 	local y0, y1 = math.min(a.Y, b.Y), math.max(a.Y, b.Y)
 	return { x = x0, y = y0, w = x1 - x0, h = y1 - y0 }
+end
+
+-- The level my stand shows for upgradeId (prediction aware): StandSigns draws the world board from it.
+function Stands.levelFor(upgradeId: string): number
+	for _, e in entries do
+		if e.upgradeId == upgradeId and e.inflight > 0 then
+			return shownLevel(e)
+		end
+	end
+	local state = ClientState.get()
+	return (state and state.upgrades and state.upgrades[upgradeId]) or 1
 end
 
 function Stands.init()
@@ -559,6 +657,28 @@ function Stands.init()
 				dists[e] = (anchor.Position - from).Magnitude
 			end
 		end
+		-- the buy panel: the nearest stand in reach opens it, walking out of reach closes it
+		local near: Entry? = nil
+		local nearD = math.huge
+		if root and root:IsA("BasePart") then
+			for _, e in entries do
+				local d = (e.at - root.Position).Magnitude
+				if d <= e.reach and d < nearD then
+					near, nearD = e, d
+				end
+			end
+		end
+		if near ~= panelEntry then
+			if panelEntry then
+				flushBatch(true)
+			end
+			panelEntry = near
+			if near then
+				BuyPanel.show(panelSpec(near))
+			else
+				BuyPanel.hide()
+			end
+		end
 		local focus = StandBoard.pickFocus(dists)
 		local cam = workspace.CurrentCamera
 		for _, e in entries do
@@ -592,6 +712,7 @@ function Stands.init()
 		end
 		acc = 0
 		local t = os.clock()
+		flushBatch(false)
 		for _, e in entries do
 			refresh(e, true) -- affordability follows the interpolated coins
 			if e.highlight then

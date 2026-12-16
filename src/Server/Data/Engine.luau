@@ -593,7 +593,7 @@ function Engine.create(deps: Deps)
 		return perkBonus(s, "Paint") + E.setBonus(s).paintDamage
 	end
 
-	function E.buyUpgrade(s: Dict, ctx: Dict, upgradeId: string): ActionResult
+	function E.buyUpgrade(s: Dict, ctx: Dict, upgradeId: string, count: number?): ActionResult
 		local u = Config.UpgradeById[upgradeId]
 		if not u then
 			return fail("Invalid")
@@ -608,16 +608,19 @@ function Engine.create(deps: Deps)
 		if level >= u.maxLevel then
 			return fail("MaxLevel")
 		end
-		local cost = L.Costs.upgradeCost(u, level + 1)
-		if s.data.coins < cost then
+		-- count: nil or 1 buys one, n > 1 buys n (all or nothing, stops at max level), 0 buys as many as the coins pay
+		-- for (Max). One server call, the exact total charged once (stand panel, 16 Dec).
+		local want = if type(count) == "number" and count == count then math.max(0, math.floor(count)) else 1
+		local n, cost = L.Costs.bulkBuy(u, level, s.data.coins, want, true)
+		if n < 1 then
 			return fail("NotEnoughCoins")
 		end
 		spend(s, cost, "Upgrade")
-		s.data.upgrades[upgradeId] = level + 1
+		s.data.upgrades[upgradeId] = level + n
 		touch(s, "upgrades")
-		emit(s, "UpgradeBought", { upgradeId = upgradeId, newLevel = level + 1, cost = cost })
+		emit(s, "UpgradeBought", { upgradeId = upgradeId, newLevel = level + n, cost = cost, count = n })
 		E.funnel(s, Engine.Funnel.FirstUpgrade)
-		return ok({ upgradeId = upgradeId, newLevel = level + 1, coins = s.data.coins })
+		return ok({ upgradeId = upgradeId, newLevel = level + n, coins = s.data.coins, count = n, spent = cost })
 	end
 
 	------------------------------------------------------------------ tames
