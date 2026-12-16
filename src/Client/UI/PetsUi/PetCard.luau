@@ -97,6 +97,7 @@ export type BlockSpec = {
 	corner: string?, -- text for a chip on the top-right instead of the tick (a count: "x3")
 	isNew: boolean?,
 	z: number?,
+	lookIcon: boolean?, -- small blocks (the Team slots): the look as its icon only, no "Shiny" chip to truncate
 }
 export type Block = { face: GuiObject, block: GuiObject, icon: GuiObject? }
 
@@ -167,7 +168,15 @@ function PetCard.block(parent: Instance, api: any, spec: BlockSpec): Block
 		}, block)
 		chip.Name = "Corner"
 	end
-	if spec.look then
+	if spec.look and spec.lookIcon then
+		-- iPad 16 Dec: a 58 px "Shiny" chip in a 44 px Team slot read "S..." over the creature; the icon alone says it
+		local li = Ui.icon(if spec.look == "Gold" then "golden" else "shiny", 16, nil, block)
+		li.Name = "LookIcon"
+		li.AnchorPoint = Vector2.new(1, 0)
+		li.Position = UDim2.new(1, -3, 0, 3)
+		li.ZIndex = z + 6
+		li:SetAttribute("Look", true)
+	elseif spec.look then
 		local lb = PetCard.badge(face, spec.look, spec.variant, z + 5, UDim2.new(0.5, -29, 0, 4))
 		if lb then
 			lb:SetAttribute("Look", true)

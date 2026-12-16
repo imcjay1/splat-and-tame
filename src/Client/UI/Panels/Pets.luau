@@ -114,7 +114,7 @@ local function slotCell(parent: Instance, api: any, slot: PetView.Slot, r: PageL
 	local hit = Ui.make("TextButton", { Name = "Hit", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), ZIndex = 12 }, holder)
 	local card = if slot.uid then byUid[slot.uid] else nil
 	if card then
-		PetCard.block(holder, api, { creatureId = card.creatureId, rarity = card.rarity, name = "", look = card.look, selected = card.uid == session.selected, z = 5 })
+		PetCard.block(holder, api, { creatureId = card.creatureId, rarity = card.rarity, name = "", look = card.look, lookIcon = true, selected = card.uid == session.selected, z = 5 })
 		Motion.press(hit, { face = holder })
 		hit.Activated:Connect(function()
 			api.audio.play("uiClick", 0.5)
@@ -451,7 +451,8 @@ local function renderDetail(parent: Instance, api: any, P: PageLayout.Page, stat
 	-- three columns: everything fits, so no scroll bar at all; otherwise the column scrolls (phones: below the
 	-- first screen only)
 	local scrolls = P.detailContentH > col.h
-	local scroll = Ui.make("ScrollingFrame", {
+	-- a kit scroll area: the cards fill the column's width, and their outline and edge draw past it (iPad 16 Dec)
+	local scroll = Ui.scrollArea({
 		Name = "DetailColumn", BackgroundTransparency = 1, BorderSizePixel = 0, Position = cp, Size = cs, CanvasSize = UDim2.fromOffset(0, math.max(P.detailContentH, col.h)),
 		AutomaticCanvasSize = Enum.AutomaticSize.None, ScrollBarThickness = if scrolls then 6 else 0, ScrollBarImageColor3 = Ui.rgb(T7.colours.inkFaint),
 		ScrollingDirection = Enum.ScrollingDirection.Y, ScrollingEnabled = scrolls, ZIndex = 3,
@@ -462,7 +463,7 @@ local function renderDetail(parent: Instance, api: any, P: PageLayout.Page, stat
 			Size = UDim2.fromOffset(w, 120), ZIndex = 3, Name = "NoPet" })
 		Blocks7.text(face, { text = Copy.pets.empty, token = "body", form = api.form, colour = INK_SOFT, wrap = true,
 			Size = UDim2.new(1, -PageLayout.PAD * 2, 1, -PageLayout.PAD * 2), Position = UDim2.fromOffset(PageLayout.PAD, PageLayout.PAD), ZIndex = 5 })
-		scroll.CanvasSize = UDim2.fromOffset(0, 128)
+		Ui.setCanvasHeight(scroll, 128)
 		return scroll
 	end
 	local card = selected :: PetsModel.Card

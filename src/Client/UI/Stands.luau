@@ -491,6 +491,31 @@ function Stands.setGoalStand(upgradeId: string?)
 	end
 end
 
+-- HUD rects (viewport px) a board must never sit on: the coin plate (UI.client wires Hud.plateRects in).
+local avoidFn: (() -> { StandBoard.Rect })? = nil
+function Stands.setAvoid(fn: (() -> { StandBoard.Rect })?)
+	avoidFn = fn
+end
+
+-- The board's on-screen rect: its centre and two corners projected (billboards face the camera).
+local function boardRect(cam: Camera, e: Entry): StandBoard.Rect?
+	local anchor = e.gui.Parent :: Part?
+	if not anchor then
+		return nil
+	end
+	local size = StandBoard.size(e.full)
+	local c = anchor.Position + e.gui.StudsOffsetWorldSpace
+	local half = cam.CFrame.RightVector * (size.w / 2) + cam.CFrame.UpVector * (size.h / 2)
+	local a, onA = cam:WorldToViewportPoint(c - half)
+	local b, onB = cam:WorldToViewportPoint(c + half)
+	if not onA and not onB then
+		return nil
+	end
+	local x0, x1 = math.min(a.X, b.X), math.max(a.X, b.X)
+	local y0, y1 = math.min(a.Y, b.Y), math.max(a.Y, b.Y)
+	return { x = x0, y = y0, w = x1 - x0, h = y1 - y0 }
+end
+
 function Stands.init()
 	local tag = Deps.World.Tags.UpgradeStand
 	for _, inst in CollectionService:GetTagged(tag) do
@@ -547,7 +572,15 @@ function Stands.init()
 						nx = v.X / cam.ViewportSize.X
 					end
 				end
-				e.gui.Enabled = StandBoard.shown(d, e.full, nx)
+				local on = StandBoard.shown(d, e.full, nx)
+				if on and cam and avoidFn then
+					local rect = boardRect(cam, e)
+					local avoid = avoidFn()
+					if rect and avoid and #avoid > 0 then
+						on = StandBoard.clearOfHud(rect, avoid, StandBoard.HUD_GAP)
+					end
+				end
+				e.gui.Enabled = on
 			end
 		end
 	end)

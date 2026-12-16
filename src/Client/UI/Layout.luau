@@ -719,7 +719,8 @@ function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean?, ut
 				-- hangs under the gate chip, right-aligned, far above the jump and fire zone
 				utility = { x = W - m.right - uw, y = gateChip.y + gateChip.h + gvg, w = uw, h = if utilTotal > 0 then util else 0 }
 			else
-				utility = { x = W - m.right - uw, y = H - m.bottom - util, w = uw, h = if utilTotal > 0 then util else 0 }
+				-- its block edge and outline (BLEED.bottom) stay on screen with 3 px to spare (iPad 16 Dec clip test)
+				utility = { x = W - m.right - uw, y = H - math.max(m.bottom, BLEED.bottom + 3) - util, w = uw, h = if utilTotal > 0 then util else 0 }
 			end
 			playersTile = { x = utility.x + uw, y = utility.y, w = 0, h = 0 }
 			if players then

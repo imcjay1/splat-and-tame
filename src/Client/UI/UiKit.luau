@@ -176,6 +176,29 @@ function Ui.watchScrollers(root: Instance)
 	end)
 end
 
+-- A scroll area that never clips what its children draw past their boxes (outline, block edge): the ScrollingFrame
+-- is grown by `pad` (Kit7.SCROLL_PAD) on every side and a UIPadding puts the content box back exactly where the
+-- caller asked, so children keep their coordinates and widths. Set a manual canvas with Ui.setCanvasHeight.
+function Ui.scrollArea(props: { [string]: any }, parent: Instance?, pad: number?): ScrollingFrame
+	local m = pad or Kit7.SCROLL_PAD
+	local p = table.clone(props)
+	p.Position = (props.Position or UDim2.new()) + UDim2.fromOffset(-m, -m)
+	p.Size = (props.Size or UDim2.fromScale(1, 1)) + UDim2.fromOffset(2 * m, 2 * m)
+	if props.CanvasSize then
+		p.CanvasSize = props.CanvasSize + UDim2.fromOffset(0, 2 * m)
+	end
+	local s = Ui.make("ScrollingFrame", p, parent)
+	Ui.make("UIPadding", { Name = "ScrollPad", PaddingLeft = UDim.new(0, m), PaddingRight = UDim.new(0, m), PaddingTop = UDim.new(0, m), PaddingBottom = UDim.new(0, m) }, s)
+	s:SetAttribute("ScrollPad", m)
+	return s
+end
+
+-- The canvas for `h` px of content in a Ui.scrollArea (its padding added).
+function Ui.setCanvasHeight(s: ScrollingFrame, h: number)
+	local m = s:GetAttribute("ScrollPad")
+	s.CanvasSize = UDim2.fromOffset(0, h + 2 * (if type(m) == "number" then m else 0))
+end
+
 function Ui.make(className: string, props: { [string]: any }?, parent: Instance?): any
 	local inst: any = Instance.new(className)
 	if props then

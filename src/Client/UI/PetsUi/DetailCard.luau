@@ -304,7 +304,7 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 			gate = v
 		end
 	end
-	Kit.action(face, api, if card.equipped then PetsCopy.detail.unequip else PetsCopy.detail.equip, true, function()
+	Kit.action(face, api, if card.equipped then PetsCopy.detail.unequip elseif gate.swap then PetsCopy.detail.swap else PetsCopy.detail.equip, true, function()
 		if not gate.enabled then
 			api.audio.play("denied", 0.5)
 			-- said right above the Equip button, inside the card: never a toast over the panel (QA ui7b N8) and never a
@@ -333,6 +333,27 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 			end)
 			return
 		end
+		if gate.swap and not card.equipped then
+			-- full team: the weakest member goes back to the pen and this pet takes its place
+			local team = {}
+			local state = api.state()
+			for _, c in PetsModel.cards(state, deps) do
+				if c.equipped then
+					table.insert(team, { uid = c.uid, power = c.power })
+				end
+			end
+			local out = EquipGate.swapOut(team)
+			if not out then
+				return
+			end
+			if hooks.notice and gate.reason then
+				hooks.notice(gate.reason)
+			end
+			local off = PetsNet.equip(api, out, false)
+			if not off.ok then
+				return
+			end
+		end
 		local res = PetsNet.equip(api, card.uid, not card.equipped)
 		if res.ok and not card.equipped then
 			local target = hooks.slotTarget()
@@ -342,7 +363,7 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 			end
 			api.audio.play("goalDone", 0.5)
 		end
-	end, { variant = if card.equipped then "paper" elseif gate.enabled then "green" else "locked", icon = if gate.enabled then nil else "lock", width = L.equip.w, height = L.equip.h, size = Kit.type("button"),
+	end, { variant = if card.equipped then "paper" elseif gate.swap then "blue" elseif gate.enabled then "green" else "locked", icon = if gate.enabled then nil else "lock", width = L.equip.w, height = L.equip.h, size = Kit.type("button"),
 		Position = UDim2.fromOffset(L.equip.x, L.equip.y), ZIndex = 8 })
 
 	-- release: red and the smallest. It asks first: a confirm card slides over the three buttons, with Keep (the

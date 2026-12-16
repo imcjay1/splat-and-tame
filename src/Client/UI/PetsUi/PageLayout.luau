@@ -108,7 +108,7 @@ export type Grid = { well: Rect, pad: number, cols: number, cellW: number, cellH
 
 -- The grid well and its cells for `tiles` tiles ("Get more pets" first, then the pets). cellH includes the block edge.
 function PageLayout.grid(well: Rect, tiles: number, phone: boolean, edge: number): Grid
-	local pad = if phone then 12 else 16 -- a 5 pt rarity frame stays clear of the well's own outline
+	local pad = if phone then 14 else 16 -- a 5 pt rarity frame plus 8 of air clears the well (Kit7.SCROLL_PAD + 5, iPad 16 Dec)
 	local gap = TILE_GAP
 	local inner = well.w - pad * 2 - 8 -- 8 for the scroll bar
 	local minCell = if phone then 84 else 100

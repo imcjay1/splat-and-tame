@@ -354,6 +354,35 @@ end
 -- Does a scroller with this canvas and this view (same units) need its bar? Layout rounding is not a scroll.
 -- QA ui7 round 3, m3: Skills on PC ran 9 px over its window and showed a bar for it. A bar earns its place only when
 -- there is a real amount to scroll to, so the slack is 16 px (the content still scrolls under that, without a bar).
+-- Clip room (Cameron, iPad 16 Dec: the Pets Team row, detail card and Upgrade card lost their top and side outlines,
+-- cut flat by the content group and the detail column's scroll frame that their boxes exactly filled). A box draws its
+-- ink outline OUTSIDE itself (UIStroke Border) and a kit surface hangs its block edge below, so a clipping container
+-- (CanvasGroup, ScrollingFrame) is grown by CLIP_PAD on every side and its content box is put back with padding:
+-- anything laid out inside the band keeps every pixel it draws. SCROLL_PAD is the same for scroll areas: at least
+-- 6 to 8 px of air plus the thickest outline (5, a Secret frame).
+Kit7.CLIP_PAD = 8
+Kit7.SCROLL_PAD = 8
+
+-- The clipping frame for a content band `r`: grown by `pad` on every side; the content sits `pad` in from its corner.
+function Kit7.clipFrame(r: Rect, pad: number?): Rect
+	local m = pad or Kit7.CLIP_PAD
+	return { x = r.x - m, y = r.y - m, w = r.w + 2 * m, h = r.h + 2 * m }
+end
+
+-- Whether everything `items` draw (rect plus bleed) stays inside the clipping rect `clip`. Returns the worst overflow
+-- in px (0 when clear) and the item that has it.
+function Kit7.clipOverflow(items: { { rect: Rect, bleed: Bleed?, name: string? } }, clip: Rect): (number, string?)
+	local worst, who = 0, nil
+	for _, it in items do
+		local d = Kit7.drawn(it.rect, it.bleed)
+		local over = math.max(clip.x - d.x, clip.y - d.y, (d.x + d.w) - (clip.x + clip.w), (d.y + d.h) - (clip.y + clip.h), 0)
+		if over > worst then
+			worst, who = over, it.name
+		end
+	end
+	return worst, who
+end
+
 Kit7.SCROLL_SLACK = 16
 
 function Kit7.needsScrollBar(canvas: number, view: number): boolean

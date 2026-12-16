@@ -239,9 +239,12 @@ local function applyBands(hasTabs: boolean)
 		api.sideW, api.sideH = 0, 0
 	end
 	api.side = sideFrame
-	contentGroup.Position = UDim2.fromOffset(b.contentX, b.contentY)
-	contentGroup.Size = UDim2.fromOffset(b.contentW, b.contentH)
-	fadeTop.Position = contentGroup.Position
+	-- the group is CLIP_PAD bigger than the band on every side and its children sit CLIP_PAD in, so a card that
+	-- fills the band keeps its outline and block edge (Kit7.clipFrame; iPad 16 Dec, the Pets Team row and Upgrade card)
+	local clip = Kit7.clipFrame({ x = b.contentX, y = b.contentY, w = b.contentW, h = b.contentH })
+	contentGroup.Position = UDim2.fromOffset(clip.x, clip.y)
+	contentGroup.Size = UDim2.fromOffset(clip.w, clip.h)
+	fadeTop.Position = UDim2.fromOffset(b.contentX, b.contentY)
 	fadeTop.Size = UDim2.fromOffset(b.contentW - 6, 16)
 	-- owner's Studio capture: the last quest row was cut by the panel's bottom with nothing to say it scrolls. The
 	-- bottom fade is 40 px now (it was 16 and went unseen) and the list ends with 20 px of padding.
@@ -790,15 +793,18 @@ function Panels.init(_root: Instance, hooks: { playTame: (any, any?) -> (), auto
 
 	tabsRow = Ui.make("Frame", { Name = "TabsRow", BackgroundTransparency = 1, Visible = false, ZIndex = 4 }, face)
 	contentGroup = Ui.make("CanvasGroup", { Name = "ContentGroup", BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 3 }, face)
+	-- the band inside the grown group (Kit7.CLIP_PAD): Content, Body and Static fill it, not the group
+	local CLIP = Kit7.CLIP_PAD
+	local BAND_POS, BAND_SIZE = UDim2.fromOffset(CLIP, CLIP), UDim2.new(1, -2 * CLIP, 1, -2 * CLIP)
 	content = Ui.make("ScrollingFrame", {
-		Name = "Content", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		Name = "Content", Position = BAND_POS, Size = BAND_SIZE, BackgroundTransparency = 1, BorderSizePixel = 0, AutomaticCanvasSize = Enum.AutomaticSize.Y,
 		CanvasSize = UDim2.new(), ScrollBarThickness = 5, ScrollBarImageColor3 = Ui.rgb(Theme7.colours.inkFaint),
 		ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = 3,
 	}, contentGroup)
 	-- 12 px between cards, measured on what is drawn: every item reserves its own outline and edge (Ui.slot, Kit.row)
 	Ui.make("UIListLayout", { Padding = UDim.new(0, Kit7.space("card")), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, content)
-	body = Ui.make("Frame", { Name = "Body", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false, ZIndex = 3 }, contentGroup)
-	staticList = Ui.make("Frame", { Name = "Static", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false, ZIndex = 3 }, contentGroup)
+	body = Ui.make("Frame", { Name = "Body", BackgroundTransparency = 1, Position = BAND_POS, Size = BAND_SIZE, Visible = false, ZIndex = 3 }, contentGroup)
+	staticList = Ui.make("Frame", { Name = "Static", BackgroundTransparency = 1, Position = BAND_POS, Size = BAND_SIZE, Visible = false, ZIndex = 3 }, contentGroup)
 	Ui.make("UIListLayout", { Padding = UDim.new(0, Kit7.space("card")), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, staticList)
 	-- 6 px each side: a full-width button's outline and edge draw outside its face, and the content group clips
 	-- (QA ui7 round 3, m6: Collect's left outline was cut flat by about 2 px on phones)
