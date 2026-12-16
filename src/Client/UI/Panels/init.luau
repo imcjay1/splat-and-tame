@@ -796,11 +796,12 @@ function Panels.init(_root: Instance, hooks: { playTame: (any, any?) -> (), auto
 	-- the band inside the grown group (Kit7.CLIP_PAD): Content, Body and Static fill it, not the group
 	local CLIP = Kit7.CLIP_PAD
 	local BAND_POS, BAND_SIZE = UDim2.fromOffset(CLIP, CLIP), UDim2.new(1, -2 * CLIP, 1, -2 * CLIP)
-	content = Ui.make("ScrollingFrame", {
+	-- a kit scroll area as big as the grown group: rows keep the outline and edge they draw past the band
+	content = Ui.scrollArea({
 		Name = "Content", Position = BAND_POS, Size = BAND_SIZE, BackgroundTransparency = 1, BorderSizePixel = 0, AutomaticCanvasSize = Enum.AutomaticSize.Y,
 		CanvasSize = UDim2.new(), ScrollBarThickness = 5, ScrollBarImageColor3 = Ui.rgb(Theme7.colours.inkFaint),
 		ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = 3,
-	}, contentGroup)
+	}, contentGroup, CLIP, { left = LIST_PAD.left, right = LIST_PAD.right, top = LIST_PAD.top, bottom = 20 })
 	-- 12 px between cards, measured on what is drawn: every item reserves its own outline and edge (Ui.slot, Kit.row)
 	Ui.make("UIListLayout", { Padding = UDim.new(0, Kit7.space("card")), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, content)
 	body = Ui.make("Frame", { Name = "Body", BackgroundTransparency = 1, Position = BAND_POS, Size = BAND_SIZE, Visible = false, ZIndex = 3 }, contentGroup)
@@ -810,7 +811,7 @@ function Panels.init(_root: Instance, hooks: { playTame: (any, any?) -> (), auto
 	-- (QA ui7 round 3, m6: Collect's left outline was cut flat by about 2 px on phones)
 	Ui.make("UIPadding", { PaddingLeft = UDim.new(0, LIST_PAD.left), PaddingRight = UDim.new(0, LIST_PAD.left), PaddingTop = UDim.new(0, LIST_PAD.top) }, staticList)
 	sideFrame = Ui.make("Frame", { Name = "Side", BackgroundTransparency = 1, Visible = false, ZIndex = 3 }, face)
-	Ui.make("UIPadding", { PaddingBottom = UDim.new(0, 20), PaddingLeft = UDim.new(0, LIST_PAD.left), PaddingRight = UDim.new(0, LIST_PAD.right), PaddingTop = UDim.new(0, LIST_PAD.top) }, content)
+	-- (the list's own padding, LIST_PAD and 20 below, is in its scroll area's padding above)
 
 	-- edge fades hint at more content above or below
 	local mid = Theme7.colours.paper

@@ -16,6 +16,7 @@ local PanelModels = require(script.Parent.Parent.PanelModels)
 local Kit = require(script.Parent.Kit)
 local Motion = require(script.Parent.Parent.Motion)
 local Ui: any = require(script.Parent.Parent.UiKit)
+local Kit7 = require(script.Parent.Parent.Kit7)
 local Blocks7 = require(script.Parent.Parent.Blocks7)
 local Theme7 = require(script.Parent.Parent.Theme7)
 local RebirthFit = require(script.Parent.Parent.RebirthFit)
@@ -361,11 +362,12 @@ return {
 		local right = L.right
 		local rp, rs = at(right)
 		local scrolls = L.rightContentH > right.h
-		local col = Ui.make("ScrollingFrame", {
+		-- a kit scroll area: the perk cards fill the column's width and keep their outlines
+		local col = Ui.scrollArea({
 			Name = "Perks", BackgroundTransparency = 1, BorderSizePixel = 0, Position = rp, Size = rs, CanvasSize = UDim2.fromOffset(0, L.rightContentH),
 			AutomaticCanvasSize = Enum.AutomaticSize.None, ScrollBarThickness = if scrolls then 6 else 0, ScrollingEnabled = scrolls,
 			ScrollBarImageColor3 = Ui.rgb(T.colours.inkFaint), ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = 3,
-		}, body)
+		}, body, Kit7.SCROLL_PAD)
 		table.insert(items, col)
 
 		-- income per second and the perk, now to after (in the deal card; on phones under the perks)

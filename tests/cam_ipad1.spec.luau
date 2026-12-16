@@ -205,14 +205,89 @@ for _, sz in SIZES do
 		local hud = L.hud(info, 6, OPTS)
 		local W, H = info.viewW, info.viewH
 		local BLEED = L.SPACING.hudBleed
-		local blocks = { { "coins", 28 }, { "goal", 20 }, { "strip", 24 }, { "side", 28 }, { "utility", 28 }, { "quest", 12 } }
+		-- every HUD block (Hud.newBlock pads): the quest card ("Claim reward"), the stage pill and the Next gate bar
+		-- (both in the Strip block), the coin plate with the Rush / flock pill under it, the rail, the utility row,
+		-- the pen chip, the paint meter and the XP bar
+		local blocks = { { "coins", 28 }, { "goal", 20 }, { "side", 28 }, { "utility", 28 }, { "quest", 12 },
+			{ "flock", 20 }, { "pen", 20 }, { "paint", 20 }, { "xp", 8 } }
+		local screen = { x = 0, y = 0, w = W, h = H }
 		for _, bl in blocks do
 			local r = (hud :: any)[bl[1]]
 			if r and r.w > 0 and r.h > 0 then
 				local g = L.blockBounds(r, bl[2], W, H)
-				inside("HUD " .. bl[1] .. " @ " .. sz.name, { { name = bl[1], rect = r, bleed = BLEED } }, g)
+				-- the XP bar's blocks carry their edge inside their box (Blocks7): its outline is all it draws outside
+				local bleed = if bl[1] == "xp" then K.bleedOf(T.outline.normal, 0) else BLEED
+				inside("HUD " .. bl[1] .. " @ " .. sz.name, { { name = bl[1], rect = r, bleed = bleed } }, g)
+				inside("HUD " .. bl[1] .. " on screen @ " .. sz.name, { { name = bl[1], rect = r, bleed = bleed } }, screen)
 			end
 		end
+		-- the stage pill and the Next gate bar each stay inside the Strip block's group
+		local sg = L.blockBounds(L.stripSpan(hud.strip, hud.stage, hud.gateChip), 24, W, H)
+		for _, k in { "stage", "gateChip" } do
+			local r = (hud :: any)[k]
+			if r and r.w > 0 and r.h > 0 then
+				inside("HUD " .. k .. " @ " .. sz.name, { { name = k, rect = r, bleed = BLEED } }, sg)
+			end
+		end
+	end)
+end
+
+------------------------------------------------------------------------ every scroll area (fix/cam-ipad2)
+local ShopModel = require("../src/Client/UI/ShopModel")
+local BlasterShopModel = require("../src/Client/UI/BlasterShopModel")
+local RebirthFit = require("../src/Client/UI/RebirthFit")
+
+for _, sz in SIZES do
+	local info = L.compute(sz.w, sz.h, sz.touch, nil)
+	local shell = K.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, nil, nil)
+	local b = K.bands(shell, true, false, 0)
+	local cw, ch = b.contentW - 12, b.contentH
+	local phone = info.form == "phone"
+	local cardB = K.bleed("card")
+
+	t.test("Shop carousel: cards keep their top and bottom edges @ " .. sz.name, function()
+		local wellH = math.max(220, ch - 16) -- Panels/Shop: the well the shelf is given
+		local btnH = math.max(T.pick(T.component.shopCard.priceHeight, info.form), T.touchSize(nil))
+		local l = ShopModel.layout(info.form, cw, wellH, 6, btnH)
+		-- the carousel is a kit scroll area grown SCROLL_PAD up and down inside the well
+		local clip = { x = 0, y = -K.SCROLL_PAD, w = l.canvasW, h = wellH + 2 * K.SCROLL_PAD }
+		local items = {}
+		for i = 1, 6 do
+			table.insert(items, { name = "shop card " .. i, rect = { x = ShopModel.cardX(l, i, 6), y = l.pad + l.topRoom - l.breakout, w = l.cardW, h = l.cardH + l.breakout }, bleed = K.bleedOf(3, 0) })
+		end
+		inside("Shop @ " .. sz.name, items, clip)
+	end)
+
+	t.test("Blasters shelf: cards keep their outlines @ " .. sz.name, function()
+		local wellH = BlasterShopModel.wellFor(ch, 0, phone)
+		local l = BlasterShopModel.layout(cw, wellH, 6, {
+			heading = T.type("heading", info.form), label = T.type("label", info.form),
+			button = math.max(T.pick(T.component.shopCard.priceHeight, info.form), T.touchSize(nil)), touch = T.touchSize(nil),
+			cardSide = cardB.side, cardBottom = cardB.bottom, phone = phone,
+		})
+		local clip = { x = 0, y = -K.SCROLL_PAD, w = l.canvasW, h = l.wellH + 2 * K.SCROLL_PAD }
+		local items = {}
+		for i, c in l.cards do
+			table.insert(items, { name = "blaster card " .. i, rect = c.card, bleed = cardB })
+		end
+		inside("Blasters @ " .. sz.name, items, clip)
+	end)
+
+	t.test("Rebirth perks column: perk cards keep their outlines @ " .. sz.name, function()
+		local Lr = RebirthFit.layout(cw, ch, info.form, info.minTouch, T.component.button.edge, T.edge.card)
+		local clip = K.clipFrame({ x = 0, y = 0, w = Lr.right.w, h = math.max(Lr.right.h, Lr.rightContentH) }, K.SCROLL_PAD)
+		local items = {}
+		for i, pk in Lr.perks do
+			table.insert(items, { name = "perk " .. i, rect = pk.card, bleed = cardB })
+		end
+		inside("Rebirth perks @ " .. sz.name, items, clip)
+	end)
+
+	t.test("panel list scroll area: a full-width card keeps its outline and edge @ " .. sz.name, function()
+		-- Panels/init: Content is a kit scroll area as big as the grown group, padded back by CLIP_PAD plus LIST_PAD
+		local clip = K.clipFrame({ x = 0, y = 0, w = b.contentW, h = b.contentH })
+		local w = b.contentW - 4 - 8
+		inside("list @ " .. sz.name, { { name = "full-width card", rect = { x = 4, y = 4 + cardB.top, w = w, h = 80 }, bleed = cardB } }, clip)
 	end)
 end
 

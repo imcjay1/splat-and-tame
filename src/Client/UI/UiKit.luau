@@ -177,19 +177,34 @@ function Ui.watchScrollers(root: Instance)
 end
 
 -- A scroll area that never clips what its children draw past their boxes (outline, block edge): the ScrollingFrame
--- is grown by `pad` (Kit7.SCROLL_PAD) on every side and a UIPadding puts the content box back exactly where the
--- caller asked, so children keep their coordinates and widths. Set a manual canvas with Ui.setCanvasHeight.
-function Ui.scrollArea(props: { [string]: any }, parent: Instance?, pad: number?): ScrollingFrame
-	local m = pad or Kit7.SCROLL_PAD
-	local p = table.clone(props)
-	p.Position = (props.Position or UDim2.new()) + UDim2.fromOffset(-m, -m)
-	p.Size = (props.Size or UDim2.fromScale(1, 1)) + UDim2.fromOffset(2 * m, 2 * m)
-	if props.CanvasSize then
-		p.CanvasSize = props.CanvasSize + UDim2.fromOffset(0, 2 * m)
+-- is grown by `pad` (Kit7.SCROLL_PAD) on every side and ONE UIPadding puts the content box back exactly where the
+-- caller asked, so children keep their coordinates and widths. `pad` may be { x, y }: a scroller inside a well grows
+-- only across its scroll direction (x = 0 for a sideways carousel keeps the cards off the well's sides). `extra` is
+-- the caller's own content padding (a ScrollingFrame takes one UIPadding), added on top. Manual canvases go through
+-- Ui.setCanvasHeight / Ui.setCanvasWidth, which add the padding.
+function Ui.scrollArea(props: { [string]: any }, parent: Instance?, pad: any?, extra: { left: number?, right: number?, top: number?, bottom: number? }?): ScrollingFrame
+	local mx: number, my: number
+	if type(pad) == "table" then
+		mx, my = pad.x or 0, pad.y or 0
+	else
+		mx = if type(pad) == "number" then pad else Kit7.SCROLL_PAD
+		my = mx
 	end
+	local e = extra or {}
+	local p = table.clone(props)
+	p.Position = (props.Position or UDim2.new()) + UDim2.fromOffset(-mx, -my)
+	p.Size = (props.Size or UDim2.fromScale(1, 1)) + UDim2.fromOffset(2 * mx, 2 * my)
 	local s = Ui.make("ScrollingFrame", p, parent)
-	Ui.make("UIPadding", { Name = "ScrollPad", PaddingLeft = UDim.new(0, m), PaddingRight = UDim.new(0, m), PaddingTop = UDim.new(0, m), PaddingBottom = UDim.new(0, m) }, s)
-	s:SetAttribute("ScrollPad", m)
+	Ui.make("UIPadding", {
+		Name = "ScrollPad", PaddingLeft = UDim.new(0, mx + (e.left or 0)), PaddingRight = UDim.new(0, mx + (e.right or 0)),
+		PaddingTop = UDim.new(0, my + (e.top or 0)), PaddingBottom = UDim.new(0, my + (e.bottom or 0)),
+	}, s)
+	s:SetAttribute("ScrollPad", my)
+	s:SetAttribute("ScrollPadX", mx)
+	if props.CanvasSize then
+		local c = props.CanvasSize :: UDim2
+		s.CanvasSize = UDim2.new(c.X.Scale, if c.X.Offset > 0 then c.X.Offset + 2 * mx else c.X.Offset, c.Y.Scale, if c.Y.Offset > 0 then c.Y.Offset + 2 * my else c.Y.Offset)
+	end
 	return s
 end
 
@@ -197,6 +212,12 @@ end
 function Ui.setCanvasHeight(s: ScrollingFrame, h: number)
 	local m = s:GetAttribute("ScrollPad")
 	s.CanvasSize = UDim2.fromOffset(0, h + 2 * (if type(m) == "number" then m else 0))
+end
+
+-- The canvas for `w` px of content in a sideways Ui.scrollArea.
+function Ui.setCanvasWidth(s: ScrollingFrame, w: number)
+	local m = s:GetAttribute("ScrollPadX")
+	s.CanvasSize = UDim2.fromOffset(w + 2 * (if type(m) == "number" then m else 0), 0)
 end
 
 function Ui.make(className: string, props: { [string]: any }?, parent: Instance?): any

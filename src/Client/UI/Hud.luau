@@ -746,7 +746,10 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 		})
 	else
 		-- the plate and the gate chip at Layout's rects, the spacing token apart (owner, 15 Dec)
-		local sr, st, gc = rects.strip, rects.stage, rects.gateChip
+		-- the block spans the plate AND the gate chip (Layout.stripSpan): on phones the chip sat outside rects.strip
+		-- and the block's CanvasGroup cut the Next gate bar (iPad 16 Dec clip walker)
+		local st, gc = rects.stage, rects.gateChip
+		local sr = Layout.stripSpan(rects.strip, st, gc)
 		setBlock(els.stripBlock, sr)
 		StageStrip.applyLayout(info, sr, st.h, {
 			card = { x = st.x - sr.x, y = st.y - sr.y, w = st.w, h = st.h },
@@ -761,7 +764,8 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 		local gp, gs = stripGui.AbsolutePosition, stripGui.AbsoluteSize
 		local dx = Layout.overshoot(pos.X, pos.X + size.X, gp.X + info.margin.left * info.scale, gp.X + gs.X - info.margin.right * info.scale, info.scale)
 		if math.abs(dx) > 0.5 then
-			setBlock(els.stripBlock, { x = rects.strip.x + dx, y = rects.strip.y, w = rects.strip.w, h = rects.strip.h })
+			local sp = Layout.stripSpan(rects.strip, rects.stage, rects.gateChip)
+			setBlock(els.stripBlock, { x = sp.x + dx, y = sp.y, w = sp.w, h = sp.h })
 		end
 	end
 

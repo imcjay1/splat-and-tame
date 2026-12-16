@@ -376,11 +376,12 @@ local function renderGrid(parent: Instance, api: any, P: PageLayout.Page, state:
 	local g = P.grid
 	local wp, ws = at(g.well)
 	local wellHolder, well = Ui.well({ Name = "GridWell", Position = wp, Size = ws, ZIndex = 3 }, parent)
-	local scroll = Ui.make("ScrollingFrame", {
+	-- a kit scroll area inside the well: it grows only down the scroll (the tiles keep g.pad of air at the sides)
+	local scroll = Ui.scrollArea({
 		Name = "Grid", BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.fromScale(1, 1), CanvasSize = UDim2.fromOffset(0, g.contentH),
 		AutomaticCanvasSize = Enum.AutomaticSize.None, ScrollBarThickness = 6, ScrollBarImageColor3 = Ui.rgb(T7.colours.inkFaint),
 		ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = 4,
-	}, well)
+	}, well, { x = 0, y = 0 })
 	local coins = api.coins()
 	local upgradeOpen = not PetsDeps.locked("PetUpgrade")
 	local fuseOpen = not PetsDeps.locked("Fusion")
@@ -436,7 +437,7 @@ local function renderGrid(parent: Instance, api: any, P: PageLayout.Page, state:
 		end
 	end
 	local last = PageLayout.cell(g, #list + 1)
-	scroll.CanvasSize = UDim2.fromOffset(0, last.y + last.h + g.pad)
+	Ui.setCanvasHeight(scroll, last.y + last.h + g.pad)
 	scroll.ScrollBarThickness = if last.y + last.h + g.pad > g.well.h then 6 else 0
 	if api.firstRender and #cells > 0 then
 		Motion.entrance(cells, { step = 0.035, cap = 12 })

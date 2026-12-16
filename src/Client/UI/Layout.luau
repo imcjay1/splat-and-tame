@@ -778,6 +778,19 @@ end
 
 -- A HUD block's CanvasGroup bounds: the rect plus `pad` on each side (room for punches and shadows), the pad clamped
 -- at every screen edge so the bounds never leave the screen (QA ui7 B5). Returns the bounds and the inner offset.
+-- The stage strip's HUD block: the union of the strip rect, the stage plate and the gate chip, so its CanvasGroup
+-- never clips the Next gate bar (zero-size rects are ignored).
+function Layout.stripSpan(strip: Rect, stage: Rect, chip: Rect): Rect
+	local x0, y0, x1, y1 = strip.x, strip.y, strip.x + strip.w, strip.y + strip.h
+	for _, r in { stage, chip } do
+		if r.w > 0 and r.h > 0 then
+			x0, y0 = math.min(x0, r.x), math.min(y0, r.y)
+			x1, y1 = math.max(x1, r.x + r.w), math.max(y1, r.y + r.h)
+		end
+	end
+	return { x = x0, y = y0, w = x1 - x0, h = y1 - y0 }
+end
+
 function Layout.blockBounds(r: Rect, pad: number, W: number, H: number): (Rect, number, number)
 	local pl = math.max(0, math.min(pad, r.x))
 	local pt = math.max(0, math.min(pad, r.y))
