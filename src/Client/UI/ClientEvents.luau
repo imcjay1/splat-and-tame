@@ -70,6 +70,11 @@ function ClientEvents.podGuide(step: number, outcome: string): string
 	return string.format("%d|%s", math.floor(step), clean(outcome))
 end
 
+-- Pass 10: a Pets multi-select action (Enter, Release, Fuse, Upgrade, Equip, Unequip, Lock, Unlock) on `count` pets.
+function ClientEvents.petMultiSelect(count: number, action: string): string
+	return string.format("%d|%s", math.max(0, math.floor(count)), clean(action))
+end
+
 function ClientEvents.equipBestUsed(changed: boolean, source: string): string
 	return string.format("%d|%s", if changed then 1 else 0, clean(source))
 end

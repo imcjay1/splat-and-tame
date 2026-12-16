@@ -21,6 +21,8 @@ local Unlocks: { Feature } = {
 	{ id = "PetUpgrade", stage = 4, lock = "Stage", surface = "Pets panel Upgrade button" },
 	{ id = "StandPen", stage = 4, lock = "Stage", surface = "Pen Space stand" },
 	{ id = "DailyGift", stage = 4, lock = "Stage", surface = "daily gift chest" },
+	{ id = "StandPetRange", stage = 5, lock = "Stage", surface = "Pet Range stand" },
+	{ id = "StandPetPower", stage = 5, lock = "Stage", surface = "Pet Power stand" },
 	{ id = "EggShop", stage = 5, lock = "Stage", surface = "hub egg stands and stage altars" },
 	{ id = "TravelMap", stage = 5, lock = "Stage", surface = "HUD map button" },
 	{ id = "RushQuests", stage = 6, lock = "Stage", surface = "quest panel Rush row" },

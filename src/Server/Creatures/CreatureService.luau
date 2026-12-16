@@ -40,6 +40,8 @@ local VoxelKitAdapter = require(script.Parent.VoxelKitAdapter)
 local MotionLogic = require(script.Parent.MotionLogic)
 local UpdateLod = require(script.Parent.UpdateLod)
 local PathLogic = require(script.Parent.PathLogic)
+-- big1: one local for both (this file is at Luau's 200-register limit)
+local Big1 = { HeightRule = require(script.Parent.HeightRule), HitVolume = require(Shared:WaitForChild("Logic"):WaitForChild("HitVolume")) :: any }
 local AutoTagLogic = require(script.Parent.AutoTagLogic)
 local Placement = require(script.Parent.Placement)
 local StageRolls = require(script.Parent.StageRolls)
@@ -147,6 +149,10 @@ type Live = {
 	footOffset: number,
 	centreOffset: number,
 	radius: number,
+	hitOff: Vector3, -- big1: hit-volume centre in pivot space
+	hitHalf: Vector3, -- big1: hit-volume half extents (bounds / 2 + margin)
+	big: number, -- big1: 0 small .. 1 huge (knockback and dodges fade out with size)
+	outStrikes: number, -- big1: consecutive checks above Big1.HeightRule.CAP
 	y: number,
 	groundY: number,
 	nextGroundAt: number,
@@ -274,7 +280,8 @@ end
 
 local function refreshGroundFilter()
 	local list = {}
-	for _, name in { World.Folders.Islands, World.Folders.Plots } do
+	-- big1: the Hub too (the home flock and home-stage creatures stand over it; misses fell back to zone floors)
+	for _, name in { World.Folders.Islands, World.Folders.Plots, World.Folders.Hub } do
 		local f = Workspace:FindFirstChild(name)
 		if f then
 			table.insert(list, f)
@@ -284,10 +291,24 @@ local function refreshGroundFilter()
 end
 
 -- Ground height under (x, z), casting down from just above topY. Falls back to fallbackY.
+-- big1: floor only. Prop collision (tree tops, rocks, roofs: CollisionGroup WorldProp) is skipped by casting on
+-- from just under it, so creatures no longer stand on canopies, and the cast is long enough for tall zones.
 local function groundAt(x: number, topY: number, z: number, fallbackY: number): number
-	local r = Workspace:Raycast(Vector3.new(x, topY + 2, z), Vector3.new(0, -80, 0), groundParams)
-	if r then
-		return r.Position.Y
+	local fromY = topY + 2
+	local bottom = math.min(fallbackY, topY) - 120
+	for _ = 1, 4 do
+		local r = Workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, bottom - fromY, 0), groundParams)
+		if not r then
+			break
+		end
+		local inst = r.Instance
+		if not (inst:IsA("BasePart") and inst.CollisionGroup == World.CollisionGroups.WorldProp) then
+			return r.Position.Y
+		end
+		fromY = r.Position.Y - 0.05
+		if fromY <= bottom then
+			break
+		end
 	end
 	return fallbackY
 end
@@ -566,7 +587,7 @@ local function spawnCreature(o: SpawnOpts): Live?
 	if movement == "Hover" then
 		y += hoverHeight
 	elseif movement == "Fly" then
-		y = zy
+		y = Big1.HeightRule.flyY(ground, zy) -- big1: a low, reachable band over the floor, not anywhere in the zone's height
 	end
 	local walker: PathLogic.Walker? = nil
 	if o.path then
@@ -601,6 +622,9 @@ local function spawnCreature(o: SpawnOpts): Live?
 	model:SetAttribute(A.ReservedFor, o.reservedFor)
 	model:SetAttribute(A.Fleeing, false)
 	model:SetAttribute("AimHeight", prepared.centreOffset) -- aim point height above the pivot; the client uses the same number
+	local hhx, hhy, hhz = Big1.HitVolume.halfExtents(prepared.hitSize.X, prepared.hitSize.Y, prepared.hitSize.Z)
+	model:SetAttribute(A.HitCentre, prepared.hitCentre) -- big1: client aim and the server shot check share this box
+	model:SetAttribute(A.HitSize, Vector3.new(hhx * 2, hhy * 2, hhz * 2))
 	if o.stageId then
 		model:SetAttribute(A.StageId, o.stageId)
 	end
@@ -654,6 +678,10 @@ local function spawnCreature(o: SpawnOpts): Live?
 		footOffset = prepared.footOffset,
 		centreOffset = prepared.centreOffset,
 		radius = prepared.radius,
+		hitOff = prepared.hitCentre,
+		hitHalf = Vector3.new(hhx, hhy, hhz),
+		big = CombatMath.bigness(Big1.HitVolume.radius(hhx, hhz)),
+		outStrikes = 0,
 		y = y,
 		groundY = ground,
 		nextGroundAt = now + rand() * GROUND_RAY_EVERY,
@@ -1395,6 +1423,7 @@ local function swapToRolled(live: Live, plan: TameLogic.Plan, rarityDef: any): b
 		old:Destroy()
 		live.model, live.root, live.pivotToRoot = model, prepared.root, prepared.pivotToRoot
 		live.radius, live.centreOffset, live.def = prepared.radius, prepared.centreOffset, def
+		live.hitOff = prepared.hitCentre -- big1: the revealed model's own volume (it is unaimable, but aimPoint uses it)
 		live.speciesRarity, live.lift = plan.rarity, newLift
 		task.spawn(function()
 			local t0 = os.clock()
@@ -1700,9 +1729,10 @@ local function tame(player: Player, live: Live)
 end
 
 -------------------------------------------------------------------------------- shots
+-- big1: the hit-volume centre (pivot plus the bounds centre turned by yaw); clients aim at the same point.
 local function aimPoint(live: Live): Vector3
-	local p = (live.root.CFrame * live.pivotToRoot:Inverse()).Position
-	return Vector3.new(p.X, p.Y + live.centreOffset, p.Z)
+	local pv = live.root.CFrame * live.pivotToRoot:Inverse()
+	return pv:PointToWorldSpace(live.hitOff)
 end
 
 local function buildLosFilter()
@@ -1842,7 +1872,11 @@ local function damageCreature(player: Player, live: Live, damage: number, crit: 
 			fx, fz = fromPos.X, fromPos.Z
 		end
 		local ax, az = live.st.x - fx, live.st.z - fz
-		EvasionLogic.knock(live.ev, now, ax, az, if crit then EV.critKnockbackStuds else EV.knockbackStuds, EV.knockbackSeconds)
+		-- big1: a hit never shoves a big model about (a server CFrame change on every hit read as glitching)
+		local knock = CombatMath.knockbackFor(if crit then EV.critKnockbackStuds else EV.knockbackStuds, live.big)
+		if knock > 0 then
+			EvasionLogic.knock(live.ev, now, ax, az, knock, EV.knockbackSeconds)
+		end
 		if kind ~= "pet" or Combat.pets.alertsCreature then
 			local wasWary = EvasionLogic.isWary(live.ev, now)
 			EvasionLogic.alert(live.ev, live.evCfg, now, fx, fz, rand)
@@ -1973,6 +2007,15 @@ local function onFireShot(player: Player, origin: Vector3, direction: Vector3, t
 		return -- cannot be an honest shot, record nothing
 	end
 	if reason ~= nil then
+		-- big1: the cone round one centre point was too tight for big bodies; a shot whose ray enters the hit
+		-- volume (plus the same movement slack) at any rewound position, within range, is a hit
+		idx = CombatMath.boxMatch(origin.X, origin.Y, origin.Z, dir.X, dir.Y, dir.Z, cands, live.st.yaw,
+			live.hitHalf.X, live.hitHalf.Y, live.hitHalf.Z, speed * TARGET_SPEED_SLACK, range + RANGE_SLACK, Big1.HitVolume.rayEntry)
+		if idx then
+			reason = nil
+		end
+	end
+	if reason ~= nil then
 		miss("Miss")
 		return
 	end
@@ -1999,7 +2042,7 @@ local function onFireShot(player: Player, origin: Vector3, direction: Vector3, t
 	if not live.path then
 		local ts = stats.target
 		dodged = EvasionLogic.onShotIncoming(live.ev, live.evCfg, nowClock, nowClock + travel, live.st.x, live.st.z, dir.X, dir.Z, rand,
-			if ts then CombatMath.dodgeFactor(ts.dodgeDown) else 1)
+			(if ts then CombatMath.dodgeFactor(ts.dodgeDown) else 1) * CombatMath.dodgeScaleFor(live.big))
 		local wasWary = EvasionLogic.isWary(live.ev, nowClock)
 		EvasionLogic.alert(live.ev, live.evCfg, nowClock, root.Position.X, root.Position.Z, rand)
 		if not wasWary then
@@ -2128,7 +2171,16 @@ local function updatePath(c: Live, dt: number)
 	local st = c.st
 	local x, y, z, dx, dz = PathLogic.advance(walker, path, c.pathSpeed * dt)
 	st.x, st.z = x, z
-	c.y = y + math.sin(os.clock() * 2 + c.phase) * 0.4
+	-- big1: the sweep is a flat path set from the highest ground around; keep it in the low fly band over the
+	-- floor actually below, so a flock member never hangs 20 to 40 studs up over a dip
+	local now = os.clock()
+	if now >= c.nextGroundAt then
+		c.nextGroundAt = now + GROUND_RAY_EVERY
+		local zn = c.zones[1]
+		c.groundY = groundAt(x, math.max(y, Zones.topY(zn)) + 4, z, c.groundY)
+	end
+	y = Big1.HeightRule.flyY(c.groundY, y)
+	c.y = c.y + (y - c.y) * math.min(1, dt * 4) + math.sin(now * 2 + c.phase) * 0.02
 	if dx ~= 0 or dz ~= 0 then
 		st.yaw = Steering.angleLerp(st.yaw, math.atan2(-dx, -dz), 4 * dt)
 	end
@@ -2234,7 +2286,15 @@ local function updateCreature(c: Live, now: number)
 
 	local movement = c.def.movement
 	local y = c.y
+	local checked = now >= c.nextGroundAt -- both branches below re-cast the floor on this tick
 	if movement == "Fly" then
+		-- big1: fliers stay in the low, reachable band over the floor below them (re-checked on the ground timer)
+		if now >= c.nextGroundAt then
+			c.nextGroundAt = now + GROUND_RAY_EVERY
+			local zn = c.zones[1]
+			c.groundY = groundAt(st.x, math.max(y, Zones.topY(zn)) + 4, st.z, c.groundY)
+		end
+		st.ty = Big1.HeightRule.flyY(c.groundY, st.ty)
 		local diff = st.ty - y
 		local stepY = FLY_VERTICAL_SPEED * dt
 		y += math.clamp(diff, -stepY, stepY)
@@ -2260,6 +2320,16 @@ local function updateCreature(c: Live, now: number)
 		c.y = y
 	end
 
+	-- big1: anything stuck above the cap (bad zone, a missed floor) is removed and the stage spawns a fresh one
+	local bad = false
+	if checked then
+		c.outStrikes, bad = Big1.HeightRule.strike(c.outStrikes, Big1.HeightRule.outOfBounds(y, c.groundY,
+			c.footOffset + c.lift + c.hoverHeight + (if movement == "Fly" then Big1.HeightRule.FLY_MAX else 0)))
+	end
+	if bad and next(c.painters) == nil and not c.alpha then
+		removeLive(c, true)
+		return
+	end
 	if moved then
 		place(c, CFrame.new(st.x, y, st.z) * CFrame.Angles(0, st.yaw, 0))
 	end

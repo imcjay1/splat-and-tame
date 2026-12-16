@@ -134,6 +134,10 @@ World.CreatureAttributes = {
 	EvasionTier = "EvasionTier", -- integer 0..Config.Combat.evasion.maxTier
 	Evade = "Evade", -- string "None" | the current evasion move (dash, burst): client FX, written only on change
 	DodgeAt = "DodgeAt", -- number: workspace:GetServerTimeNow() of the last dodge (client plays the puff once per change)
+	-- creatures/big1 (pass 9 contract addition): the invisible hit volume, a box turned with the model's pivot.
+	-- Client aim and the server's shot check both use it (Shared/Logic/HitVolume).
+	HitCentre = "HitCentre", -- Vector3: box centre in pivot space
+	HitSize = "HitSize", -- Vector3: full box size (visible bounds plus HitVolume.margin)
 }
 
 -- Player attributes (server sets on the Player instance, for quick reads by any script)

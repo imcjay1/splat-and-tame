@@ -17,7 +17,7 @@ BoardText.SOCKETS = {
 }
 
 -- Upgrade id -> the Unlocks feature that gates its stand (Engine and Retention use the same map).
-BoardText.STAND_FEATURE = { FireRate = "StandFireRate", PaintStrength = "StandPaint", BlasterRange = "StandRange", PenSpace = "StandPen" }
+BoardText.STAND_FEATURE = { FireRate = "StandFireRate", PaintStrength = "StandPaint", BlasterRange = "StandRange", PenSpace = "StandPen", PetRange = "StandPetRange", PetPower = "StandPetPower" }
 
 -- Board colours per island (hex). The panel is dark and the text light so it reads at night on Storm; accent is the
 -- island's own colour for the trim and the sub line.

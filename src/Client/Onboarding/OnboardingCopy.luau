@@ -71,6 +71,8 @@ Copy.featureLines = {
 	Pets = { title = "Pets", body = "Equip a creature. It follows you, boosts you and helps you paint." },
 	StandRange = { title = "Range stand", body = "Spend coins to reach creatures further away." },
 	PetUpgrade = { title = "Pet upgrades", body = "Spend coins to turn your pet's XP into levels." },
+	StandPetRange = { title = "Pet Range stand", body = "Spend coins so your pets reach creatures from further away." },
+	StandPetPower = { title = "Pet Power stand", body = "Spend coins so your pets hit harder." },
 	StandPen = { title = "Pen Space", body = "A bigger pen holds more creatures and earns more coins." },
 } :: { [string]: { title: string, body: string } }
 Copy.unlockButton = "Got it"

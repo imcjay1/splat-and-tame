@@ -474,6 +474,34 @@
    "palette": "Meadow"
   },
   {
+   "kit": "O_UpgradeStand_2_Lite",
+   "p": [
+    -120.0,
+    3.0,
+    -100.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot1",
+   "role": "stand5",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_1_Lite",
+   "p": [
+    -72.0,
+    3.0,
+    -100.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot1",
+   "role": "stand6",
+   "palette": "Meadow"
+  },
+  {
    "kit": "P_GiftChest_A",
    "p": [
     -108.0,
@@ -762,37 +790,27 @@
    "kit": "H_PlotHedge_24_A",
    "p": [
     -113.0,
-    3.05,
+    3.0,
     -127.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "S",
    "plot": "Plot1",
-   "note": "plot hedge",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot hedge"
   },
   {
    "kit": "H_PlotHedge_24_A",
    "p": [
     -79.0,
-    3.05,
+    3.0,
     -127.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "S",
    "plot": "Plot1",
-   "note": "plot hedge",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot hedge"
   },
   {
    "kit": "P_NestPedestal_A",
@@ -877,6 +895,34 @@
    "palette": "Meadow"
   },
   {
+   "kit": "O_UpgradeStand_2_Lite",
+   "p": [
+    -24.0,
+    3.0,
+    -100.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot2",
+   "role": "stand5",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_1_Lite",
+   "p": [
+    24.0,
+    3.0,
+    -100.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot2",
+   "role": "stand6",
+   "palette": "Meadow"
+  },
+  {
    "kit": "P_GiftChest_A",
    "p": [
     -12.0,
@@ -933,17 +979,12 @@
    "p": [
     0.0,
     3.0,
-    -119.95
+    -120.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "path",
-   "plot": "Plot2",
-   "nudge": [
-    0.0,
-    0.0,
-    0.05
-   ]
+   "plot": "Plot2"
   },
   {
    "kit": "H_FlowerBed_A",
@@ -1105,19 +1146,14 @@
    "kit": "H_PlotTerrace_B",
    "p": [
     0.0,
-    -3.95,
+    -4.0,
     -96.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "ground",
    "plot": "Plot2",
-   "note": "plot terrace, top +3",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot terrace, top +3"
   },
   {
    "kit": "H_PlotHedge_24_A",
@@ -1175,37 +1211,27 @@
    "kit": "H_PlotHedge_24_A",
    "p": [
     -17.0,
-    3.05,
+    3.0,
     -127.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "S",
    "plot": "Plot2",
-   "note": "plot hedge",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot hedge"
   },
   {
    "kit": "H_PlotHedge_24_A",
    "p": [
     17.0,
-    3.05,
+    3.0,
     -127.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "S",
    "plot": "Plot2",
-   "note": "plot hedge",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot hedge"
   },
   {
    "kit": "P_NestPedestal_A",
@@ -1287,6 +1313,34 @@
    "class": "M",
    "plot": "Plot3",
    "role": "stand4",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_2_Lite",
+   "p": [
+    72.0,
+    3.0,
+    -100.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot3",
+   "role": "stand5",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_1_Lite",
+   "p": [
+    120.0,
+    3.0,
+    -100.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot3",
+   "role": "stand6",
    "palette": "Meadow"
   },
   {
@@ -1578,37 +1632,27 @@
    "kit": "H_PlotHedge_24_A",
    "p": [
     79.0,
-    3.05,
+    3.0,
     -127.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "S",
    "plot": "Plot3",
-   "note": "plot hedge",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot hedge"
   },
   {
    "kit": "H_PlotHedge_24_A",
    "p": [
     113.0,
-    3.05,
+    3.0,
     -127.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "S",
    "plot": "Plot3",
-   "note": "plot hedge",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot hedge"
   },
   {
    "kit": "P_NestPedestal_A",
@@ -1653,7 +1697,7 @@
   {
    "kit": "O_UpgradeStand_2_Lite",
    "p": [
-    124.95,
+    125.0,
     3.0,
     24.0
    ],
@@ -1662,12 +1706,7 @@
    "class": "M",
    "plot": "Plot4",
    "role": "stand2",
-   "palette": "Meadow",
-   "nudge": [
-    -0.05,
-    0.0,
-    0.0
-   ]
+   "palette": "Meadow"
   },
   {
    "kit": "O_UpgradeStand_3_Lite",
@@ -1686,7 +1725,7 @@
   {
    "kit": "O_UpgradeStand_4_Lite",
    "p": [
-    124.95,
+    125.0,
     3.0,
     -24.0
    ],
@@ -1695,12 +1734,35 @@
    "class": "M",
    "plot": "Plot4",
    "role": "stand4",
-   "palette": "Meadow",
-   "nudge": [
-    -0.05,
-    0.0,
-    0.0
-   ]
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_2_Lite",
+   "p": [
+    92.0,
+    3.0,
+    24.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot4",
+   "role": "stand5",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_1_Lite",
+   "p": [
+    92.0,
+    3.0,
+    -24.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot4",
+   "role": "stand6",
+   "palette": "Meadow"
   },
   {
    "kit": "P_GiftChest_A",
@@ -1926,19 +1988,14 @@
    "kit": "H_PlotTerrace_B",
    "p": [
     96.0,
-    -3.95,
+    -4.0,
     0.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "ground",
    "plot": "Plot4",
-   "note": "plot terrace, top +3",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot terrace, top +3"
   },
   {
    "kit": "H_PlotHedge_24_A",
@@ -1996,37 +2053,27 @@
    "kit": "H_PlotHedge_24_A",
    "p": [
     65.0,
-    3.05,
+    3.0,
     17.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "S",
    "plot": "Plot4",
-   "note": "plot hedge",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot hedge"
   },
   {
    "kit": "H_PlotHedge_24_A",
    "p": [
     65.0,
-    3.05,
+    3.0,
     -17.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "S",
    "plot": "Plot4",
-   "note": "plot hedge",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot hedge"
   },
   {
    "kit": "P_NestPedestal_A",
@@ -2108,6 +2155,34 @@
    "class": "M",
    "plot": "Plot5",
    "role": "stand4",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_2_Lite",
+   "p": [
+    72.0,
+    3.0,
+    92.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot5",
+   "role": "stand5",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_1_Lite",
+   "p": [
+    120.0,
+    3.0,
+    92.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot5",
+   "role": "stand6",
    "palette": "Meadow"
   },
   {
@@ -2399,37 +2474,27 @@
    "kit": "H_PlotHedge_24_A",
    "p": [
     79.0,
-    3.05,
+    3.0,
     65.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "S",
    "plot": "Plot5",
-   "note": "plot hedge",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot hedge"
   },
   {
    "kit": "H_PlotHedge_24_A",
    "p": [
     113.0,
-    3.05,
+    3.0,
     65.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "S",
    "plot": "Plot5",
-   "note": "plot hedge",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot hedge"
   },
   {
    "kit": "P_NestPedestal_A",
@@ -2476,19 +2541,14 @@
    "p": [
     -24.0,
     3.0,
-    124.95
+    125.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "M",
    "plot": "Plot6",
    "role": "stand2",
-   "palette": "Meadow",
-   "nudge": [
-    0.0,
-    0.0,
-    -0.05
-   ]
+   "palette": "Meadow"
   },
   {
    "kit": "O_UpgradeStand_3_Lite",
@@ -2509,19 +2569,42 @@
    "p": [
     24.0,
     3.0,
-    124.95
+    125.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "M",
    "plot": "Plot6",
    "role": "stand4",
-   "palette": "Meadow",
-   "nudge": [
-    0.0,
-    0.0,
-    -0.05
-   ]
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_2_Lite",
+   "p": [
+    -24.0,
+    3.0,
+    92.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot6",
+   "role": "stand5",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_1_Lite",
+   "p": [
+    24.0,
+    3.0,
+    92.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot6",
+   "role": "stand6",
+   "palette": "Meadow"
   },
   {
    "kit": "P_GiftChest_A",
@@ -2747,19 +2830,14 @@
    "kit": "H_PlotTerrace_B",
    "p": [
     0.0,
-    -3.95,
+    -4.0,
     96.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "ground",
    "plot": "Plot6",
-   "note": "plot terrace, top +3",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot terrace, top +3"
   },
   {
    "kit": "H_PlotHedge_24_A",
@@ -2817,37 +2895,27 @@
    "kit": "H_PlotHedge_24_A",
    "p": [
     -17.0,
-    3.05,
+    3.0,
     65.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "S",
    "plot": "Plot6",
-   "note": "plot hedge",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot hedge"
   },
   {
    "kit": "H_PlotHedge_24_A",
    "p": [
     17.0,
-    3.05,
+    3.0,
     65.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "S",
    "plot": "Plot6",
-   "note": "plot hedge",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot hedge"
   },
   {
    "kit": "P_NestPedestal_A",
@@ -2929,6 +2997,34 @@
    "class": "M",
    "plot": "Plot7",
    "role": "stand4",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_2_Lite",
+   "p": [
+    -120.0,
+    3.0,
+    92.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot7",
+   "role": "stand5",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_1_Lite",
+   "p": [
+    -72.0,
+    3.0,
+    92.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot7",
+   "role": "stand6",
    "palette": "Meadow"
   },
   {
@@ -3220,37 +3316,27 @@
    "kit": "H_PlotHedge_24_A",
    "p": [
     -113.0,
-    3.05,
+    3.0,
     65.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "S",
    "plot": "Plot7",
-   "note": "plot hedge",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot hedge"
   },
   {
    "kit": "H_PlotHedge_24_A",
    "p": [
     -79.0,
-    3.05,
+    3.0,
     65.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "S",
    "plot": "Plot7",
-   "note": "plot hedge",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot hedge"
   },
   {
    "kit": "P_NestPedestal_A",
@@ -3295,7 +3381,7 @@
   {
    "kit": "O_UpgradeStand_2_Lite",
    "p": [
-    -124.95,
+    -125.0,
     3.0,
     -24.0
    ],
@@ -3304,12 +3390,7 @@
    "class": "M",
    "plot": "Plot8",
    "role": "stand2",
-   "palette": "Meadow",
-   "nudge": [
-    0.05,
-    0.0,
-    0.0
-   ]
+   "palette": "Meadow"
   },
   {
    "kit": "O_UpgradeStand_3_Lite",
@@ -3328,7 +3409,7 @@
   {
    "kit": "O_UpgradeStand_4_Lite",
    "p": [
-    -124.95,
+    -125.0,
     3.0,
     24.0
    ],
@@ -3337,12 +3418,35 @@
    "class": "M",
    "plot": "Plot8",
    "role": "stand4",
-   "palette": "Meadow",
-   "nudge": [
-    0.05,
-    0.0,
-    0.0
-   ]
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_2_Lite",
+   "p": [
+    -92.0,
+    3.0,
+    -24.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot8",
+   "role": "stand5",
+   "palette": "Meadow"
+  },
+  {
+   "kit": "O_UpgradeStand_1_Lite",
+   "p": [
+    -92.0,
+    3.0,
+    24.0
+   ],
+   "yaw": 180,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot8",
+   "role": "stand6",
+   "palette": "Meadow"
   },
   {
    "kit": "P_GiftChest_A",
@@ -3568,19 +3672,14 @@
    "kit": "H_PlotTerrace_B",
    "p": [
     -96.0,
-    -3.95,
+    -4.0,
     0.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "ground",
    "plot": "Plot8",
-   "note": "plot terrace, top +3",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot terrace, top +3"
   },
   {
    "kit": "H_PlotHedge_24_A",
@@ -3638,37 +3737,27 @@
    "kit": "H_PlotHedge_24_A",
    "p": [
     -65.0,
-    3.05,
+    3.0,
     -17.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "S",
    "plot": "Plot8",
-   "note": "plot hedge",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot hedge"
   },
   {
    "kit": "H_PlotHedge_24_A",
    "p": [
     -65.0,
-    3.05,
+    3.0,
     17.0
    ],
    "yaw": 270,
    "solid": false,
    "class": "S",
    "plot": "Plot8",
-   "note": "plot hedge",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plot hedge"
   },
   {
    "kit": "P_NestPedestal_A",
@@ -4245,19 +4334,14 @@
   {
    "kit": "H_WayPost_A",
    "p": [
-    103.95,
+    104.0,
     3.0,
-    -124.95
+    -125.0
    ],
    "yaw": 180,
    "solid": false,
    "class": "S",
-   "role": "waypost:Bridge:Plaza",
-   "nudge": [
-    -0.05,
-    0.0,
-    0.05
-   ]
+   "role": "waypost:Bridge:Plaza"
   },
   {
    "kit": "H_WayPost_B",
@@ -4478,19 +4562,14 @@
   {
    "kit": "H_Lantern_A",
    "p": [
-    57.05,
+    57.0,
     0.0,
     -124.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "S",
-   "role": "lantern",
-   "nudge": [
-    0.05,
-    0.0,
-    0.0
-   ]
+   "role": "lantern"
   },
   {
    "kit": "H_Lantern_A",
@@ -4609,19 +4688,14 @@
    "kit": "H_Lantern_A",
    "p": [
     44.0,
-    3.05,
+    3.0,
     52.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "S",
    "role": "lantern",
-   "note": "plaza lantern ring",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "plaza lantern ring"
   },
   {
    "kit": "H_Lantern_A",
@@ -4902,18 +4976,13 @@
    "kit": "H_Verge_16_A",
    "p": [
     43.0,
-    0.05,
+    0.0,
     -88.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "S",
-   "note": "lane verge",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "lane verge"
   },
   {
    "kit": "H_Verge_16_A",
@@ -4931,18 +5000,13 @@
    "kit": "H_Verge_16_A",
    "p": [
     43.0,
-    0.05,
+    0.0,
     -104.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "S",
-   "note": "lane verge",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "lane verge"
   },
   {
    "kit": "H_Verge_16_A",
@@ -4960,18 +5024,13 @@
    "kit": "H_Verge_16_A",
    "p": [
     43.0,
-    0.05,
+    0.0,
     -120.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "S",
-   "note": "lane verge",
-   "nudge": [
-    0.0,
-    0.05,
-    0.0
-   ]
+   "note": "lane verge"
   },
   {
    "kit": "H_Verge_16_A",
@@ -5084,19 +5143,14 @@
   {
    "kit": "H_FlowerBed_A",
    "p": [
-    -71.95,
-    0.05,
-    -45.95
+    -72.0,
+    0.0,
+    -46.0
    ],
    "yaw": 0,
    "solid": false,
    "class": "S",
-   "note": "lawn flower bed",
-   "nudge": [
-    0.05,
-    0.05,
-    0.05
-   ]
+   "note": "lawn flower bed"
   },
   {
    "kit": "H_FlowerBed_B",
@@ -5685,6 +5739,34 @@
   {
    "tag": "prop",
    "c": [
+    -120.0,
+    8.75,
+    -100.0
+   ],
+   "s": [
+    4.8,
+    11.5,
+    6.4
+   ],
+   "note": "Plot1 stand5"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -72.0,
+    8.75,
+    -100.0
+   ],
+   "s": [
+    4.8,
+    11.5,
+    6.4
+   ],
+   "note": "Plot1 stand6"
+  },
+  {
+   "tag": "prop",
+   "c": [
     -108.0,
     7.5,
     -85.0
@@ -6003,6 +6085,34 @@
     4.8
    ],
    "note": "Plot2 stand4"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -24.0,
+    8.75,
+    -100.0
+   ],
+   "s": [
+    4.8,
+    11.5,
+    6.4
+   ],
+   "note": "Plot2 stand5"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    24.0,
+    8.75,
+    -100.0
+   ],
+   "s": [
+    4.8,
+    11.5,
+    6.4
+   ],
+   "note": "Plot2 stand6"
   },
   {
    "tag": "prop",
@@ -6329,6 +6439,34 @@
   {
    "tag": "prop",
    "c": [
+    72.0,
+    8.75,
+    -100.0
+   ],
+   "s": [
+    4.8,
+    11.5,
+    6.4
+   ],
+   "note": "Plot3 stand5"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    120.0,
+    8.75,
+    -100.0
+   ],
+   "s": [
+    4.8,
+    11.5,
+    6.4
+   ],
+   "note": "Plot3 stand6"
+  },
+  {
+   "tag": "prop",
+   "c": [
     84.0,
     7.5,
     -85.0
@@ -6647,6 +6785,34 @@
     6.4
    ],
    "note": "Plot4 stand4"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    92.0,
+    8.75,
+    24.0
+   ],
+   "s": [
+    6.4,
+    11.5,
+    4.8
+   ],
+   "note": "Plot4 stand5"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    92.0,
+    8.75,
+    -24.0
+   ],
+   "s": [
+    6.4,
+    11.5,
+    4.8
+   ],
+   "note": "Plot4 stand6"
   },
   {
    "tag": "prop",
@@ -6973,6 +7139,34 @@
   {
    "tag": "prop",
    "c": [
+    72.0,
+    8.75,
+    92.0
+   ],
+   "s": [
+    4.8,
+    11.5,
+    6.4
+   ],
+   "note": "Plot5 stand5"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    120.0,
+    8.75,
+    92.0
+   ],
+   "s": [
+    4.8,
+    11.5,
+    6.4
+   ],
+   "note": "Plot5 stand6"
+  },
+  {
+   "tag": "prop",
+   "c": [
     84.0,
     7.5,
     107.0
@@ -7291,6 +7485,34 @@
     4.8
    ],
    "note": "Plot6 stand4"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -24.0,
+    8.75,
+    92.0
+   ],
+   "s": [
+    4.8,
+    11.5,
+    6.4
+   ],
+   "note": "Plot6 stand5"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    24.0,
+    8.75,
+    92.0
+   ],
+   "s": [
+    4.8,
+    11.5,
+    6.4
+   ],
+   "note": "Plot6 stand6"
   },
   {
    "tag": "prop",
@@ -7617,6 +7839,34 @@
   {
    "tag": "prop",
    "c": [
+    -120.0,
+    8.75,
+    92.0
+   ],
+   "s": [
+    4.8,
+    11.5,
+    6.4
+   ],
+   "note": "Plot7 stand5"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -72.0,
+    8.75,
+    92.0
+   ],
+   "s": [
+    4.8,
+    11.5,
+    6.4
+   ],
+   "note": "Plot7 stand6"
+  },
+  {
+   "tag": "prop",
+   "c": [
     -108.0,
     7.5,
     107.0
@@ -7935,6 +8185,34 @@
     6.4
    ],
    "note": "Plot8 stand4"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -92.0,
+    8.75,
+    -24.0
+   ],
+   "s": [
+    6.4,
+    11.5,
+    4.8
+   ],
+   "note": "Plot8 stand5"
+  },
+  {
+   "tag": "prop",
+   "c": [
+    -92.0,
+    8.75,
+    24.0
+   ],
+   "s": [
+    6.4,
+    11.5,
+    4.8
+   ],
+   "note": "Plot8 stand6"
   },
   {
    "tag": "prop",
@@ -9613,6 +9891,30 @@
       "kit": "O_UpgradeStand_4_Lite",
       "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PenSpace"
+     },
+     {
+      "slot": 5,
+      "p": [
+       -120.0,
+       3.0,
+       -100.0
+      ],
+      "yaw": 90,
+      "kit": "O_UpgradeStand_2_Lite",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
+      "upgradeId": "PetRange"
+     },
+     {
+      "slot": 6,
+      "p": [
+       -72.0,
+       3.0,
+       -100.0
+      ],
+      "yaw": 270,
+      "kit": "O_UpgradeStand_1_Lite",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
+      "upgradeId": "PetPower"
      }
     ],
     "pen": {
@@ -9818,6 +10120,30 @@
       "kit": "O_UpgradeStand_4_Lite",
       "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PenSpace"
+     },
+     {
+      "slot": 5,
+      "p": [
+       -24.0,
+       3.0,
+       -100.0
+      ],
+      "yaw": 90,
+      "kit": "O_UpgradeStand_2_Lite",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
+      "upgradeId": "PetRange"
+     },
+     {
+      "slot": 6,
+      "p": [
+       24.0,
+       3.0,
+       -100.0
+      ],
+      "yaw": 270,
+      "kit": "O_UpgradeStand_1_Lite",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
+      "upgradeId": "PetPower"
      }
     ],
     "pen": {
@@ -10023,6 +10349,30 @@
       "kit": "O_UpgradeStand_4_Lite",
       "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PenSpace"
+     },
+     {
+      "slot": 5,
+      "p": [
+       72.0,
+       3.0,
+       -100.0
+      ],
+      "yaw": 90,
+      "kit": "O_UpgradeStand_2_Lite",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
+      "upgradeId": "PetRange"
+     },
+     {
+      "slot": 6,
+      "p": [
+       120.0,
+       3.0,
+       -100.0
+      ],
+      "yaw": 270,
+      "kit": "O_UpgradeStand_1_Lite",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
+      "upgradeId": "PetPower"
      }
     ],
     "pen": {
@@ -10228,6 +10578,30 @@
       "kit": "O_UpgradeStand_4_Lite",
       "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PenSpace"
+     },
+     {
+      "slot": 5,
+      "p": [
+       92.0,
+       3.0,
+       24.0
+      ],
+      "yaw": 180,
+      "kit": "O_UpgradeStand_2_Lite",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
+      "upgradeId": "PetRange"
+     },
+     {
+      "slot": 6,
+      "p": [
+       92.0,
+       3.0,
+       -24.0
+      ],
+      "yaw": 0,
+      "kit": "O_UpgradeStand_1_Lite",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
+      "upgradeId": "PetPower"
      }
     ],
     "pen": {
@@ -10433,6 +10807,30 @@
       "kit": "O_UpgradeStand_4_Lite",
       "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PenSpace"
+     },
+     {
+      "slot": 5,
+      "p": [
+       72.0,
+       3.0,
+       92.0
+      ],
+      "yaw": 90,
+      "kit": "O_UpgradeStand_2_Lite",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
+      "upgradeId": "PetRange"
+     },
+     {
+      "slot": 6,
+      "p": [
+       120.0,
+       3.0,
+       92.0
+      ],
+      "yaw": 270,
+      "kit": "O_UpgradeStand_1_Lite",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
+      "upgradeId": "PetPower"
      }
     ],
     "pen": {
@@ -10638,6 +11036,30 @@
       "kit": "O_UpgradeStand_4_Lite",
       "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PenSpace"
+     },
+     {
+      "slot": 5,
+      "p": [
+       -24.0,
+       3.0,
+       92.0
+      ],
+      "yaw": 90,
+      "kit": "O_UpgradeStand_2_Lite",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
+      "upgradeId": "PetRange"
+     },
+     {
+      "slot": 6,
+      "p": [
+       24.0,
+       3.0,
+       92.0
+      ],
+      "yaw": 270,
+      "kit": "O_UpgradeStand_1_Lite",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
+      "upgradeId": "PetPower"
      }
     ],
     "pen": {
@@ -10843,6 +11265,30 @@
       "kit": "O_UpgradeStand_4_Lite",
       "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PenSpace"
+     },
+     {
+      "slot": 5,
+      "p": [
+       -120.0,
+       3.0,
+       92.0
+      ],
+      "yaw": 90,
+      "kit": "O_UpgradeStand_2_Lite",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
+      "upgradeId": "PetRange"
+     },
+     {
+      "slot": 6,
+      "p": [
+       -72.0,
+       3.0,
+       92.0
+      ],
+      "yaw": 270,
+      "kit": "O_UpgradeStand_1_Lite",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
+      "upgradeId": "PetPower"
      }
     ],
     "pen": {
@@ -11048,6 +11494,30 @@
       "kit": "O_UpgradeStand_4_Lite",
       "note": "O_UpgradeStand: board faces the spawn pad lane",
       "upgradeId": "PenSpace"
+     },
+     {
+      "slot": 5,
+      "p": [
+       -92.0,
+       3.0,
+       -24.0
+      ],
+      "yaw": 0,
+      "kit": "O_UpgradeStand_2_Lite",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
+      "upgradeId": "PetRange"
+     },
+     {
+      "slot": 6,
+      "p": [
+       -92.0,
+       3.0,
+       24.0
+      ],
+      "yaw": 180,
+      "kit": "O_UpgradeStand_1_Lite",
+      "note": "O_UpgradeStand: board faces the spawn pad lane",
+      "upgradeId": "PetPower"
      }
     ],
     "pen": {
@@ -11703,31 +12173,31 @@
     "kit": "T_Rock_Lip_64_C",
     "p": [
      -96.05,
-     -5.05,
-     -143.05
+     -5.0,
+     -142.95
     ],
     "yaw": 0,
     "solid": false,
     "role": "bluff",
     "nudge": [
      -0.05,
-     -0.05,
-     -0.05
+     0.0,
+     0.05
     ]
    },
    {
     "kit": "T_Rock_Lip_64_A",
     "p": [
-     -32.05,
-     -5.05,
+     -32.0,
+     -5.0,
      -142.9
     ],
     "yaw": 0,
     "solid": false,
     "role": "bluff",
     "nudge": [
-     -0.05,
-     -0.05,
+     0.0,
+     0.0,
      0.1
     ]
    },
@@ -11735,7 +12205,7 @@
     "kit": "T_Rock_Lip_32_C",
     "p": [
      15.95,
-     -5.1,
+     -5.05,
      -143.0
     ],
     "yaw": 0,
@@ -11743,7 +12213,7 @@
     "role": "bluff",
     "nudge": [
      -0.05,
-     -0.1,
+     -0.05,
      0.0
     ]
    },
@@ -11783,7 +12253,7 @@
     "kit": "T_Rock_Lip_64_A",
     "p": [
      95.95,
-     -5.05,
+     -5.0,
      -142.9
     ],
     "yaw": 0,
@@ -11791,7 +12261,7 @@
     "role": "bluff",
     "nudge": [
      -0.05,
-     -0.05,
+     0.0,
      0.1
     ]
    },
@@ -12457,7 +12927,7 @@
     "p": [
      -130.05,
      -52.55,
-     -130.1
+     -130.05
     ],
     "yaw": 0,
     "solid": false,
@@ -12465,7 +12935,7 @@
     "nudge": [
      -0.05,
      -0.05,
-     -0.1
+     -0.05
     ]
    },
    {
@@ -12617,7 +13087,7 @@
     "p": [
      -79.05,
      -243.45,
-     -78.95
+     -79.0
     ],
     "yaw": 0,
     "solid": false,
@@ -12625,7 +13095,7 @@
     "nudge": [
      -0.05,
      0.05,
-     0.05
+     0.0
     ]
    },
    {
@@ -12633,7 +13103,7 @@
     "p": [
      79.95,
      -243.4,
-     -78.9
+     -78.95
     ],
     "yaw": 0,
     "solid": false,
@@ -12641,7 +13111,7 @@
     "nudge": [
      -0.05,
      0.1,
-     0.1
+     0.05
     ]
    },
    {

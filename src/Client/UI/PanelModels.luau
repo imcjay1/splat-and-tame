@@ -1015,6 +1015,7 @@ local SETTING_ROWS = {
 	{ key = "music", copy = "settingsMusic" },
 	{ key = "sfx", copy = "settingsSfx" },
 	{ key = "skipCinematics", copy = "settingsSkip" },
+	{ key = "rewardsFull", copy = "settingsRewardsFull" }, -- off = Compact reward pop-ups (the default)
 }
 function PanelModels.settingsRows(settings: { [string]: any }?): { SettingRow }
 	local out: { SettingRow } = {}

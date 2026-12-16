@@ -293,4 +293,20 @@ function JuiceMath.meterPlaceFit(cx: number, cy: number, sizes: { { number } }, 
 	return last :: Rect, false
 end
 
+-- big1: hit reactions shrink on big bodies. The wobble and flinch turn the body about the root joint, so on an
+-- Alpha the same degrees swing tens of studs of model; above ~3 studs of hit radius they fade to 15%.
+function JuiceMath.hitReactScale(radius: number): number
+	if radius ~= radius or radius <= 3 then
+		return 1
+	end
+	return math.clamp(3 / radius, 0.15, 1)
+end
+
+-- big1: a new hit restarts the wobble only once the last one has settled past its first swing; under steady
+-- fire the old code reset it to zero every shot, a visible snap per hit. Returns true to restart.
+JuiceMath.REWOBBLE_AFTER = 0.3
+function JuiceMath.restartWobble(wobbleT: number): boolean
+	return wobbleT < 0 or wobbleT >= JuiceMath.REWOBBLE_AFTER
+end
+
 return JuiceMath

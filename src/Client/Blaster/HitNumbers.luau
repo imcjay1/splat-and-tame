@@ -12,6 +12,7 @@ local Combat = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Co
 local FeelMath = require(script.Parent.FeelMath)
 local FxSettings = require(script.Parent.FxSettings)
 local JuiceMath = require(script.Parent.JuiceMath)
+local NumberMerge = require(script.Parent.NumberMerge)
 
 local HitNumbers = {}
 
@@ -30,6 +31,7 @@ type Item = {
 	crit: boolean,
 	size: number,
 	life: number,
+	slotId: number, -- big1: the merge slot this number shows (0 = none)
 }
 
 local anchor: Part? = nil
@@ -76,7 +78,7 @@ local function make(): Item
 	label.TextStrokeTransparency = 0.1
 	label.Parent = gui
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
-	return { gui = gui, label = label, att = att, t0 = 0, base = Vector3.zero, crit = false, size = 28, life = 0.7 }
+	return { gui = gui, label = label, att = att, t0 = 0, base = Vector3.zero, crit = false, size = 28, life = 0.7, slotId = 0 }
 end
 
 -- Pass 9: phones keep fewer numbers alive (maxNumbersPhone); low effects halves either cap.
@@ -96,8 +98,11 @@ local function acquire(): Item
 	return it
 end
 
-local function show(pos: Vector3, text: string, colour: Color3, size: number, crit: boolean)
+local merge = NumberMerge.new()
+
+local function show(pos: Vector3, text: string, colour: Color3, size: number, crit: boolean): Item
 	local it = acquire()
+	it.slotId = 0
 	it.base = pos + Vector3.new(FeelMath.numberJitter(rng:NextNumber(), 0.8), 0.6, FeelMath.numberJitter(rng:NextNumber(), 0.8))
 	it.att.WorldPosition = it.base
 	it.t0 = os.clock()
@@ -111,12 +116,37 @@ local function show(pos: Vector3, text: string, colour: Color3, size: number, cr
 	it.gui.Size = UDim2.fromOffset(size * 3.2, size)
 	it.gui.Enabled = true
 	table.insert(live, it)
+	return it
 end
 
 -- drops: the paint drops the server reported. crit: gold and bigger. small: pet hits (smaller, softer).
-function HitNumbers.damage(pos: Vector3, drops: number, crit: boolean, small: boolean?)
+-- key (big1): the creature; hits on it within NumberMerge.WINDOW add into one number instead of stacking.
+function HitNumbers.damage(pos: Vector3, drops: number, crit: boolean, small: boolean?, key: any?)
+	local amount = math.max(1, math.floor(drops))
+	if key ~= nil then
+		local now = os.clock()
+		local slot, fresh = NumberMerge.offer(merge, key, now, amount, crit)
+		NumberMerge.prune(merge, now)
+		if not fresh then
+			for _, it in live do
+				if it.slotId == slot.id then
+					it.label.Text = tostring(slot.total)
+					if slot.crit and not it.crit then
+						it.crit, it.size, it.life = true, 40, FB.numberSeconds * 1.2
+						it.label.TextColor3 = CRIT
+					end
+					it.t0 = now -- pop again and hold: the number grows in place
+					return
+				end
+			end
+		end
+		local c = slot.crit
+		local it = show(pos, tostring(slot.total), if c then CRIT elseif small then SOFT else WHITE, if c then 40 elseif small then 20 else 28, c)
+		it.slotId = slot.id
+		return
+	end
 	local size = if crit then 40 elseif small then 20 else 28
-	show(pos, tostring(math.max(1, math.floor(drops))), if crit then CRIT elseif small then SOFT else WHITE, size, crit)
+	show(pos, tostring(amount), if crit then CRIT elseif small then SOFT else WHITE, size, crit)
 end
 
 function HitNumbers.word(pos: Vector3, text: string)

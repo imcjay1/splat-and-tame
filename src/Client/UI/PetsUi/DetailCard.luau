@@ -19,6 +19,7 @@ local PetCard = require(script.Parent.PetCard)
 local PetsNet = require(script.Parent.PetsNet)
 local EquipGate = require(script.Parent.EquipGate)
 local PetView = require(script.Parent.Parent.PetView)
+local Blocks7 = require(script.Parent.Parent.Blocks7)
 
 local DetailCard = {}
 
@@ -38,6 +39,9 @@ export type Hooks = {
 	notice: ((text: string) -> ())?,
 	-- called with the card's face once it is built (the compact phone card draws the fuse ladder strip into it)
 	extra: ((face: GuiObject) -> ())?,
+	-- pass 10: the favourite toggle (a favourite is never released, singly or in a batch). favourite = its state now.
+	favourite: boolean?,
+	onLock: ((on: boolean) -> ())?,
 }
 
 -- UI pass 7 detail card (Paintbox). It never scrolls: PetsModel.detailLayout places everything for the card's size.
@@ -428,8 +432,21 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		Motion.slideIn(cHolder, "bottom", { distance = 16 })
 		api.audio.play("uiOpen", 0.5)
 	end
-	Kit.action(face, api, PetsCopy.ui7.release, not card.equipped, openConfirm, { variant = "red", width = L.release.w, height = L.release.h, size = Kit.type("label"),
+	Kit.action(face, api, PetsCopy.ui7.release, not card.equipped and hooks.favourite ~= true, openConfirm, { variant = "red", width = L.release.w, height = L.release.h, size = Kit.type("label"),
 		Position = UDim2.fromOffset(L.release.x, L.release.y), ZIndex = 8 })
+	-- favourite: a 44 pt square (PageLayout.detail: beside Equip; compact: beside Release); blue while it is on
+	if L.lock and hooks.onLock then
+		local on = hooks.favourite == true
+		Blocks7.button(face, {
+			variant = if on then "secondary" else "quiet", text = "", icon = "lock", token = "label", form = api.form, Name = "Favourite",
+			Size = UDim2.fromOffset(L.lock.w, L.lock.h), Position = UDim2.fromOffset(L.lock.x, L.lock.y), ZIndex = 8, audio = api.audio,
+			onClick = function()
+				if hooks.onLock then
+					hooks.onLock(not on)
+				end
+			end,
+		})
+	end
 	if hooks.extra then
 		hooks.extra(face)
 	end
