@@ -159,7 +159,7 @@ t.test("abbrev keeps boards short", function()
 	t.eq(Text.abbrev(950), "950")
 	t.eq(Text.abbrev(1000), "1K")
 	t.eq(Text.abbrev(1500), "1.5K")
-	t.eq(Text.abbrev(99999), "99K")
+	t.eq(Text.abbrev(99999), "100K") -- rounds like the buy card
 	t.eq(Text.abbrev(34000000), "34M")
 	t.eq(Text.abbrev(2500000000), "2.5B")
 end)
