@@ -179,11 +179,17 @@ end
 -- The level a stand board shows (16 Dec, one source of truth). Drawn on each client: a stand on MY plot reads my
 -- replicated ClientState level; a stand on another plot reads its owner's Upg_<id> player attribute; a free plot
 -- (no owner) reads 1. Anything that is not a whole number >= 1 counts as 1.
+-- boardq2 (17 Dec): a stand on NO plot is a shared stage-outpost stand (Workspace.Stages.<stage>.Functional.Stands,
+-- four per outpost stage). Whoever looks at it buys for themselves, so it reads MY level. It used to fall through
+-- to 1, which is the "Paint Power Level 1, 60 coins" Cameron kept seeing at Puffram while his panel said Lv 54.
 function BoardText.standLevel(standPlot: number?, myPlot: number?, myLevel: any, ownerFound: boolean, ownerAttr: any): number
 	local function lv(v: any): number
 		return if type(v) == "number" and v == v and v >= 1 then math.floor(v) else 1
 	end
-	if standPlot ~= nil and myPlot ~= nil and standPlot == myPlot then
+	if standPlot == nil then
+		return lv(myLevel)
+	end
+	if myPlot ~= nil and standPlot == myPlot then
 		return lv(myLevel)
 	end
 	if ownerFound then

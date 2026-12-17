@@ -92,7 +92,7 @@ t.test("board level: my plot from my replicated level, other plots from the owne
 	t.eq(BoardText.standLevel(3, 3, myLevelAfterBuy, true, 1), 48, "mine reads ClientState, not a stale attribute")
 	t.eq(BoardText.standLevel(5, 3, myLevelAfterBuy, true, 12), 12, "another plot reads its owner's Upg_ attribute")
 	t.eq(BoardText.standLevel(5, 3, myLevelAfterBuy, false, nil), 1, "a free plot reads 1")
-	t.eq(BoardText.standLevel(nil, 3, 9, false, nil), 1)
+	t.eq(BoardText.standLevel(nil, 3, 9, false, nil), 9, "a stage-outpost stand (no plot) reads my level (boardq2)")
 	t.eq(BoardText.standLevel(3, 3, nil, true, nil), 1)
 	local u = Config.UpgradeById.PaintStrength
 	local view = BoardText.standSign(u.displayName, 48, u.maxLevel, Costs.upgradeCost(u, 49), nil, {

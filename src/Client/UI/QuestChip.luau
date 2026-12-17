@@ -27,6 +27,7 @@ local scale = 1
 local formNow = "desktop"
 local lastKey = ""
 local tick = 0
+local onWidth: ((number) -> ())? = nil -- Hud widens the quest block (a clipping CanvasGroup) to match
 
 local function clearRows()
 	for _, r in els.rows or {} do
@@ -60,6 +61,11 @@ function QuestChip.build(parent: Instance, onTap: () -> ())
 			QuestChip.refresh()
 		end
 	end)
+end
+
+-- `fn(w)` runs whenever the tracker settles on a width (design px), so the block around it can match.
+function QuestChip.setOnWidth(fn: (number) -> ())
+	onWidth = fn
 end
 
 -- Place the chip in its block rect (design px); an empty rect hides it.
@@ -206,6 +212,10 @@ function QuestChip.refresh()
 	if okW and rect then
 		local w = if els.info then Layout.questWidthFor(els.info, rect.x, rect.w, need) else rect.w
 		els.holder.Size = UDim2.fromOffset(w, rect.h)
+		-- boardq2: the holder sits in a CanvasGroup block that clips to its own size; grow the block with it
+		if onWidth then
+			onWidth(w)
+		end
 	end
 	tick += 1
 end
