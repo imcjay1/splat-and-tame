@@ -76,13 +76,13 @@ t.test("the join cover lifts on data, character and plot, never after 10 s", fun
 	t.ok(Fade.fadeSeconds(false) <= 0.5 and Fade.fadeSeconds(true) < Fade.fadeSeconds(false))
 end)
 
-t.test("no title screen, no Click to play, no studio intro; everything that waited still hands over", function()
+t.test("no title screen, no Click to play (the short splash is tested in ui_splash); everything that waited still hands over", function()
 	local list = {}
 	for _, n in fs.readDir("src/Client/Intro") do
 		table.insert(list, n)
 	end
 	table.sort(list)
-	t.eq(table.concat(list, ","), "FadeModel.luau,Intro.client.luau,IntroSignal.luau")
+	t.eq(table.concat(list, ","), "FadeModel.luau,Intro.client.luau,IntroSignal.luau,SplashModel.luau")
 	local function walk(dir: string, out: { string })
 		for _, n in fs.readDir(dir) do
 			local path = dir .. "/" .. n
