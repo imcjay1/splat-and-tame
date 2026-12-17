@@ -1,6 +1,6 @@
 --!strict
 -- The Pets HUD slot (HudSlots, order 20). Hud.luau already registers the "pets" side button through HudSlots; this
--- drives its badge (how many pets have an upgrade or a fuse the player can afford right now) and pulses it when that
+-- drives its badge (how many pets are ready to fuse or level up right now) and pulses it when that
 -- goes from none to some. If no "pets" slot exists (a build where Hud stopped registering it), it registers one.
 -- Roblox runtime.
 
@@ -9,33 +9,21 @@ local ClientState = require(script.Parent.Parent.ClientState)
 local PetsDeps = require(script.Parent.PetsDeps)
 local PetsModel = require(script.Parent.PetsModel)
 local FuseModel = require(script.Parent.FuseModel)
+local ReadyModel = require(script.Parent.ReadyModel)
 
 local PetsHud = {}
 
 local started = false
 local SLOT_ID = "pets"
 
--- Pets with something affordable now: a level (XP ready and coins) or an unlocked fuse action.
+-- Pets that can fuse or level up now: the same scan as the tile pills and the Ready filter (ReadyModel).
 function PetsHud.readyCount(state: any, coins: number): number
 	local deps = PetsDeps.get(state)
-	local n = 0
-	local upgradeOpen = not PetsDeps.locked("PetUpgrade")
-	local fuseOpen = not PetsDeps.locked("Fusion")
-	for _, c in PetsModel.cards(state, deps) do
-		local ready = upgradeOpen and not c.atCap and c.xpReady and coins >= c.upgradeCost
-		if not ready and fuseOpen then
-			for _, a in FuseModel.actions(c, state, deps, false, coins) do
-				if a.ready and not PetsDeps.locked(a.featureId) then
-					ready = true
-					break
-				end
-			end
-		end
-		if ready then
-			n += 1
-		end
-	end
-	return n
+	local scan = ReadyModel.scan(PetsModel.cards(state, deps), state, deps, {
+		fuse = FuseModel, coins = coins, substitute = PetsDeps.session.substitute == true,
+		levelOpen = not PetsDeps.locked("PetUpgrade"), fuseOpen = not PetsDeps.locked("Fusion"), locked = PetsDeps.locked,
+	})
+	return scan.n
 end
 
 function PetsHud.start(openPanel: () -> ())

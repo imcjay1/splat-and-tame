@@ -141,7 +141,7 @@ t.test("sort keeps equipped first and is stable; filters", function()
 	t.eq(ids(PetsModel.filter(cards, "Ready", function(c)
 		return c.uid == "a"
 	end)), "a")
-	t.eq(PetsModel.cycle(PetsModel.SORTS, "Power"), "Rarity"); t.eq(PetsModel.cycle(PetsModel.SORTS, "Newest"), "Power")
+	t.eq(PetsModel.cycle(PetsModel.SORTS, "Power"), "Rarity"); t.eq(PetsModel.cycle(PetsModel.SORTS, "Newest"), "Ready"); t.eq(PetsModel.cycle(PetsModel.SORTS, "Ready"), "Power")
 	t.eq(PetsModel.cycle(PetsModel.SORTS, "??"), "Power")
 end)
 
