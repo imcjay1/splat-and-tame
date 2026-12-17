@@ -1,6 +1,6 @@
 --!strict
 -- The join cover (Rojo: StarterPlayer.StarterPlayerScripts.Client.Intro.Intro). Owner, 15 Dec: "Remove the old loading
--- screen". No studio intro, no title card, no "Click to play": Roblox's own loading screen is removed, a plain sky
+-- screen". No studio intro, no title card, no play prompt: Roblox's own loading screen is removed, a plain sky
 -- cover hides the half-loaded world, and once the player's data, character and plot are there (FadeModel.ready, never
 -- more than 10 s) it fades straight into the game. IntroSignal still hands over to everything that waited on the
 -- title (onboarding, music, the HUD entrance, Welcome back): active -> revealing (the fade starts) -> done.
