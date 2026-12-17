@@ -3,7 +3,7 @@
 -- Live servers showed "Level 1, 60 coins" for good while the owner bought dozens of levels: the server-painted copy
 -- was the problem (see World.BoardService). The level now comes from replicated data on this client, one source of
 -- truth with the panel and the toast: my own plot reads ClientState (Stands' shown level), another plot reads its
--- owner's Upg_<id> attribute (BoardText.standLevel). Event driven: a stand streaming in (tag added), my upgrades or
+-- owner's Upg_<id> attribute, and a stage-outpost stand (on no plot) reads mine too (BoardText.standLevel). Event driven: a stand streaming in (tag added), my upgrades or
 -- coins changing, any player's Upg_/PlotIndex attribute changing. Drawing is Shared/Boards/BoardPainter. Roblox runtime.
 
 local CollectionService = game:GetService("CollectionService")
@@ -57,7 +57,9 @@ local function paint(m: Model)
 	local level = BoardText.standLevel(plot, if type(mine) == "number" then mine else nil, myLevel, owner ~= nil,
 		if owner then owner:GetAttribute(World.PlayerAttributes.UpgradeLevelPrefix .. (id :: string)) else nil)
 	local feature = BoardText.STAND_FEATURE[id :: string]
-	local attr = if owner and feature then owner:GetAttribute(World.UnlockAttributePrefix .. feature) else nil
+	-- a stage-outpost stand (no plot) is bought from by whoever stands at it: my own unlocks, like my own level
+	local who: Player? = if plot == nil then lp else owner
+	local attr = if who and feature then who:GetAttribute(World.UnlockAttributePrefix .. feature) else nil
 	local nextCost = if level < u.maxLevel then Deps.costs.upgradeCost(u, level + 1) else nil
 	dropServerPlates(m)
 	local view = BoardText.standSign(u.displayName, level, u.maxLevel, nextCost, attr, BoardPainter.ctx)

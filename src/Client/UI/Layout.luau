@@ -339,6 +339,12 @@ function Layout.questWidthFor(info: Info, x: number, colW: number, contentW: num
 	local cap = math.max(colW, math.min(colW * 1.4, info.viewW * 0.42 - x))
 	return math.floor(math.clamp(contentW, colW, cap))
 end
+-- boardq2: the rect the quest BLOCK takes once the tracker has widened to `w`. The block is a CanvasGroup, which clips
+-- everything to its own bounds, so widening only the chip (live1) left the counters and bars cut at the old column
+-- edge (Cameron's iPad, 17 Dec). Never narrower than the laid-out column. Pure.
+function Layout.questBlockRect(r: Rect, w: number): Rect
+	return { x = r.x, y = r.y, w = math.max(r.w, math.floor(w)), h = r.h }
+end
 -- Design px between tiles of the rail, the utility row and the fan: side by side, and one above the other.
 function Layout.tileGapPx(info: Info): (number, number)
 	local t = Layout.SPACING.tileGap / info.scale

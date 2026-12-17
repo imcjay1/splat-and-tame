@@ -719,6 +719,7 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 
 	-- quest chip (12 Dec): under the goal card; a zero-height rect (Layout.hud called without opts.quest) hides it
 	if els.questBlock and rects.quest then
+		els.questRect = rects.quest
 		setBlock(els.questBlock, rects.quest)
 		QuestChip.applyLayout(info, rects.quest)
 	end
@@ -2052,6 +2053,14 @@ function Hud.init(root: Instance)
 	buildSide(root)
 	local questBlk = newBlock("Quests", root, 12, 2)
 	els.questBlock = questBlk
+	-- boardq2: the tracker widens to its content (live1) but the block is a CanvasGroup that clips to its own bounds,
+	-- so the block widens with it or the counters and bar ends are cut at the old column edge
+	QuestChip.setOnWidth(function(w: number)
+		local r = els.questRect
+		if r and r.h > 0 then
+			setBlock(questBlk, Layout.questBlockRect(r, w))
+		end
+	end)
 	QuestChip.build(questBlk.inner, function()
 		local h = buttonHandlers.quests
 		if h then
