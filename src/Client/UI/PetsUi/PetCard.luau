@@ -261,7 +261,7 @@ end
 -- A pet tile for the one-page Pets panel (PageLayout.tile places everything INSIDE the tile, so no badge reaches a
 -- neighbour 12 pt away): the rarity block (its gradient and outline say the rarity), the level chip top-left, the
 -- equipped tick top-right, the creature, the Shiny or Gold mark and the five stars on one row, the name at the foot,
--- and a small round badge with the action that can be done now (PageLayout.badge: "fuse", "star" or "level_up").
+-- and a FUSE or LEVEL UP pill when that can be done now (ReadyModel.kind).
 export type TileOpts = {
 	width: number, height: number, order: number, selected: boolean, action: string?, resting: boolean?, restingText: string?,
 	onTap: (() -> ())?, audio: any?,
@@ -327,17 +327,11 @@ function PetCard.tile(parent: Instance, api: any, card: PetsModel.Card, o: TileO
 		Size = nameSize, Position = namePos, ZIndex = z }, b.block)
 	name.TextTruncate = Enum.TextTruncate.AtEnd
 	if o.action then
-		local badge = Ui.make("Frame", { Name = "Action", BorderSizePixel = 0, BackgroundColor3 = Ui.rgb(T7.colours.white), ZIndex = z + 1,
-			Position = UDim2.fromOffset(L.badge.x, L.badge.y), Size = UDim2.fromOffset(L.badge.w, L.badge.h) }, b.block)
-		Ui.pill(badge)
-		Ui.stroke(badge, T7.outline.thin, P.ink)
-		local ic = Ui.icon(o.action, L.badge.w - 6, nil, badge)
-		ic.AnchorPoint = Vector2.new(0.5, 0.5)
-		ic.Position = UDim2.fromScale(0.5, 0.5)
-		ic.ZIndex = z + 2
-		if Motion.effects().loops then
-			Motion.badge(badge)
-		end
+		-- pass 11: a words pill, not an unexplained icon: FUSE (gold) wins over LEVEL UP (green)
+		local isFuse = o.action == "fuse"
+		local pill = Ui.chip({ Name = "Action", text = if isFuse then PetsCopy.ready.fuse else PetsCopy.ready.level, variant = if isFuse then "gold" else "green",
+			width = L.pill.w, height = L.pill.h, size = Kit.type("micro"), pad = 4, Position = UDim2.fromOffset(L.pill.x, L.pill.y), ZIndex = z + 1 }, b.block)
+		pill:SetAttribute("Ready", o.action)
 	end
 	if o.resting and o.restingText then
 		local tag = Ui.chip({ text = o.restingText, variant = "teal", width = math.min(o.width - 12, 86), height = 20, size = Kit.type("micro"), pad = 4 }, b.block)
@@ -348,7 +342,7 @@ function PetCard.tile(parent: Instance, api: any, card: PetsModel.Card, o: TileO
 	if o.favourite then
 		local fav = Ui.icon("lock", L.badge.w, nil, b.block)
 		fav.Name = "Favourite"
-		fav.Position = UDim2.fromOffset(6, L.badge.y)
+		fav.Position = UDim2.fromOffset(L.badge.x, L.badge.y)
 		fav.ZIndex = z + 1
 	end
 	if o.checked then

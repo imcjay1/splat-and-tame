@@ -14,6 +14,7 @@ local PetIcon = require(script.Parent.PetIcon)
 local PetsDeps = require(script.Parent.PetsDeps)
 local PetsCopy = require(script.Parent.PetsCopy)
 local PetsModel = require(script.Parent.PetsModel)
+local ReadyModel = require(script.Parent.ReadyModel)
 local HoldRepeat = require(script.Parent.HoldRepeat)
 local PetCard = require(script.Parent.PetCard)
 local PetsNet = require(script.Parent.PetsNet)
@@ -152,6 +153,7 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 
 	-- actions
 	local upBtn: any
+	local pulse: Motion.Handle? = nil
 	local function paint()
 		levelLabel.Text = PetsCopy.render(PetsCopy.ui7.level, { n = live.level })
 		if xpLabel and xpBar then
@@ -162,21 +164,34 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		if upBtn then
 			local can = not live.atCap and live.xpReady and api.coins() >= live.upgradeCost
 			-- the compact phone button is narrow: "Lv up 4.6K" beside the up-arrow icon, so the action reads (QA ui8)
+			-- pass 11: "Level up 1.2K" whenever it fits the button's label box (QA: it showed as "Level up..."), else
+			-- "Lv up 1.2K", else "Lv 1.2K"; never cut
+			local cost = PetsModel.short(live.upgradeCost)
+			local labelW = L.levelUp.w - 16 -- no icon: the words and the cost get the whole face
 			Ui.setButtonText(upBtn, if live.atCap then PetsCopy.detail.maxLevel
-				elseif L.compact then PetsCopy.render(PetsCopy.ui7.levelUpShort, { cost = PetsModel.short(live.upgradeCost) })
-				else PetsCopy.ui7.levelUp .. "  " .. PetsModel.short(live.upgradeCost))
+				else ReadyModel.pick({ PetsCopy.render(PetsCopy.ui7.levelUpCost, { cost = cost }), PetsCopy.render(PetsCopy.ui7.levelUpShort, { cost = cost }),
+					PetsCopy.render(PetsCopy.ui7.levelUpTiny, { cost = cost }) }, function(s: string): boolean
+					return ReadyModel.fits(s, labelW, ReadyModel.READABLE)
+				end))
 			-- grey is for locked only (brand 2.3, QA ui7b N14): an unlocked Level up keeps its action colour whether or not
 			-- it can be bought this second (the press says why when it cannot); at max level it goes quiet; while the
 			-- feature is locked, Locks draws the grey padlock state over it
-			local _ = can
 			Ui.setVariant(upBtn, if live.atCap then "paper" else "blue")
+			-- a gentle pulse on the button while it is ready (XP full and affordable); off the moment it is not
+			if can and not PetsDeps.locked("PetUpgrade") and Motion.effects().loops then
+				if not pulse then
+					pulse = Motion.breathe(upBtn, { peak = 1.04, period = 1.2 })
+				end
+			elseif pulse then
+				pulse:cancel()
+				pulse = nil
+			end
 		end
 	end
 
 	upBtn = Ui.button({
 		text = PetsCopy.ui7.levelUp, label = PetsCopy.ui7.levelUp, -- the compact phone button has no icon: "Lv up 84" needs the whole face (QA pass 9: it showed as "Lv...")
-		icon = if card.atCap or L.compact then nil else "coin", iconSize = math.min(26, L.levelUp.h - 12),
-		width = L.levelUp.w, height = L.levelUp.h, minSize = 1, size = Kit.type("label") + 2,
+				width = L.levelUp.w, height = L.levelUp.h, minSize = 1, size = Kit.type("label") + 2,
 		variant = "blue", Position = UDim2.fromOffset(L.levelUp.x, L.levelUp.y), ZIndex = 8, sound = false,
 	}, face)
 	upBtn:SetAttribute("OnboardingKey", "PetUpgrade") -- onboarding4 points its guide at this

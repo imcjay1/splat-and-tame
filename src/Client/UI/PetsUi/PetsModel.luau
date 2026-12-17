@@ -178,17 +178,24 @@ function PetsModel.cards(state: any, deps: Deps): { Card }
 end
 
 ------------------------------------------------------------------------ sort and filter
-PetsModel.SORTS = { "Power", "Rarity", "Level", "Copies", "Newest" }
+PetsModel.SORTS = { "Power", "Rarity", "Level", "Copies", "Newest", "Ready" }
 PetsModel.FILTERS = { "All", "Equipped", "Ready", "Variant" }
 
 local function stable(a: Card, b: Card): boolean
 	return a.uid < b.uid
 end
 
--- Equipped pets always lead, then the chosen key, then power, then uid so a re-render never reshuffles.
-function PetsModel.sort(cards: { Card }, mode: string): { Card }
+-- Equipped pets always lead, then the chosen key, then power, then uid so a re-render never reshuffles. Sort: Ready
+-- puts the pets that can fuse or level up now (`ready` = their uids) ahead of everything, equipped or not.
+function PetsModel.sort(cards: { Card }, mode: string, ready: { [string]: any }?): { Card }
 	local list = table.clone(cards)
 	table.sort(list, function(a: Card, b: Card): boolean
+		if mode == "Ready" and ready then
+			local ar, br = ready[a.uid] ~= nil, ready[b.uid] ~= nil
+			if ar ~= br then
+				return ar
+			end
+		end
 		if a.equipped ~= b.equipped then
 			return a.equipped
 		end

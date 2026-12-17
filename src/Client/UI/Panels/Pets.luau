@@ -35,6 +35,7 @@ local PetsHud = require(PetsUi.PetsHud)
 local Forge = require(PetsUi.Forge)
 local NewPets = require(PetsUi.NewPets)
 local MultiSelect = require(PetsUi.MultiSelect)
+local ReadyModel = require(PetsUi.ReadyModel)
 local ScrollKeep = require(PetsUi.ScrollKeep)
 local HatchCopy = require(script.Parent.Parent.HatchCopy)
 local ClientEvents = require(script.Parent.Parent.ClientEvents)
@@ -401,6 +402,30 @@ local function selectTile(parent: Instance, api: any, r: PageLayout.Rect, on: bo
 	return holder
 end
 
+-- The ready scan for this render (pass 11): which pets can fuse or level up now, and what the two "all ready" tiles
+-- would do. Built once per render, before the page, because the tiles add to the grid's cell count.
+type ReadyNow = { scan: ReadyModel.Scan, fuse: MultiSelect.FusePlan, level: MultiSelect.UpgradePlan, extra: number }
+local readyNow: ReadyNow = nil :: any
+
+local function readyScan(api: any, state: any, depsNow: PetsModel.Deps, cards: { PetsModel.Card }): ReadyModel.Scan
+	return ReadyModel.scan(cards, state, depsNow, {
+		fuse = FuseModel, coins = api.coins(), substitute = session.substitute == true,
+		levelOpen = not PetsDeps.locked("PetUpgrade"), fuseOpen = not PetsDeps.locked("Fusion"), locked = PetsDeps.locked,
+	})
+end
+
+local function computeReady(api: any, state: any, depsNow: PetsModel.Deps, cards: { PetsModel.Card }): ReadyNow
+	local scan = readyScan(api, state, depsNow, cards)
+	local coins = api.coins()
+	local fuse = MultiSelect.fusePlan(ReadyModel.fuseRows(scan), coins)
+	local level = MultiSelect.upgradePlan(scan.levelCards, coins)
+	local extra = 0
+	if not sel.on then
+		extra = (if fuse.n > 0 then 1 else 0) + (if #level.uids > 0 then 1 else 0)
+	end
+	return { scan = scan, fuse = fuse, level = level, extra = extra }
+end
+
 -- A small yes / no card over a light scrim in the panel overlay (the same shape as the Sort / Show menu). Keep, the
 -- safe answer, is the large blue button; the action is the second one. Both are at least 44 pt tall.
 local function confirmCard(api: any, text: string, yesText: string, danger: boolean, onYes: () -> ())
@@ -445,6 +470,62 @@ local function confirmCard(api: any, text: string, yesText: string, danger: bool
 			onYes()
 		end })
 	Motion.pop(card, { peak = 1.04 })
+end
+
+-- Pass 11: "Fuse all" / "Level all" tiles at the head of the grid while pets are ready. Gold for fuse, green for level;
+-- a tap asks first, with the total cost, then sends the existing BatchPets remote.
+local function readyTile(parent: Instance, api: any, r: PageLayout.Rect, kind: string, n: number, order: number, onTap: () -> ()): GuiObject
+	local isFuse = kind == "fuse"
+	local holder, face = Blocks7.block(parent, { ramp = if isFuse then "gold" else "green", radius = T7.radius.card, outline = T7.outline.normal, edge = T7.edge.card, bevel = false,
+		className = "TextButton", Size = UDim2.fromOffset(r.w, r.h), Position = UDim2.fromOffset(r.x, r.y), ZIndex = 4, Name = if isFuse then "FuseAllReady" else "LevelAllReady", LayoutOrder = order })
+	local L = PageLayout.tile(r.w, r.h, T7.edge.card)
+	local art = Blocks7.icon(if isFuse then "fuse" else "level_up", L.art.w, face)
+	art.AnchorPoint = Vector2.new(0.5, 0)
+	art.Position = UDim2.new(0.5, 0, 0, L.art.y)
+	art.ZIndex = 6
+	Blocks7.text(face, { text = if isFuse then PetsCopy.ready.fuseAll else PetsCopy.ready.levelAll, token = "label", form = api.form, colour = T7.colours.white, onColour = true,
+		Size = UDim2.fromOffset(L.name.w, L.name.h), Position = UDim2.fromOffset(L.name.x, L.name.y), ZIndex = 6, fit = true })
+	Blocks7.text(face, { text = PetsCopy.render(PetsCopy.ready.count, { n = n }), token = "micro", form = api.form, colour = T7.colours.white, onColour = true,
+		Size = UDim2.fromOffset(L.name.w, L.stars.h + 4), Position = UDim2.fromOffset(L.name.x, L.look.y), ZIndex = 6, fit = true })
+	local btn = face :: any
+	Blocks7.pressable(btn, face)
+	btn.Activated:Connect(function()
+		api.audio.play("uiClick", 0.5)
+		onTap()
+	end)
+	return holder
+end
+
+-- The two tap handlers: confirm with the total cost, then BatchPets (fuse groups by action). The server re-checks every
+-- pet, so a stale plan only ever does less.
+local function askFuseAll(api: any, plan: MultiSelect.FusePlan, total: number)
+	local M = PetsCopy.ready
+	local text = PetsCopy.render(if plan.n < total then M.fuseAskSome else M.fuseAsk, { n = plan.n, total = total, cost = PetsModel.short(plan.doneCoins) })
+	confirmCard(api, text, PetsCopy.multi.fuse, false, function()
+		local done = 0
+		for action, ids in plan.groups do
+			local res = PetsNet.batch(api, "Fuse", ids, { action = action, substitute = session.substitute == true })
+			if res.ok and type(res.data) == "table" then
+				done += res.data.done or 0
+			end
+		end
+		Deps.Net.send("ClientEvent", "PetMultiSelect", ClientEvents.petMultiSelect(plan.n, "FuseReady"))
+		notice(api, PetsCopy.render(PetsCopy.multi.fuseDone, { n = done }), if done > 0 then "good" else "info")
+		api.refresh()
+	end)
+end
+
+local function askLevelAll(api: any, plan: MultiSelect.UpgradePlan, total: number)
+	local M = PetsCopy.ready
+	local text = PetsCopy.render(if #plan.uids < total then M.levelAskSome else M.levelAsk, { n = #plan.uids, total = total, cost = PetsModel.short(plan.cost) })
+	confirmCard(api, text, PetsCopy.multi.levelUp, false, function()
+		local res = PetsNet.batch(api, "Upgrade", plan.uids, { levels = 1 })
+		Deps.Net.send("ClientEvent", "PetMultiSelect", ClientEvents.petMultiSelect(#plan.uids, "UpgradeReady"))
+		if res and res.ok and type(res.data) == "table" then
+			notice(api, PetsCopy.render(PetsCopy.multi.levelDone, { n = res.data.done, cost = PetsModel.short(res.data.coins or 0) }), if res.data.done > 0 then "good" else "info")
+		end
+		api.refresh()
+	end)
 end
 
 local function favouriteList(state: any): { [string]: boolean }
@@ -644,29 +725,13 @@ local function renderGrid(parent: Instance, api: any, P: PageLayout.Page, state:
 		AutomaticCanvasSize = Enum.AutomaticSize.None, ScrollBarThickness = 6, ScrollBarImageColor3 = Ui.rgb(T7.colours.inkFaint),
 		ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = 4,
 	}, well, { x = 0, y = 0 })
-	local coins = api.coins()
-	local upgradeOpen = not PetsDeps.locked("PetUpgrade")
-	local fuseOpen = not PetsDeps.locked("Fusion")
-	-- what can be done with a pet right now, for its badge and the "Ready" filter
+	local scan = readyNow.scan
 	local function actionFor(c: PetsModel.Card): string?
-		local canLevel = upgradeOpen and not c.atCap and c.xpReady and coins >= c.upgradeCost
-		local canStar, canFuse = false, false
-		if fuseOpen then
-			for _, a in FuseModel.actions(c, state, depsNow, session.substitute == true, coins) do
-				if a.ready and not PetsDeps.locked(a.featureId) then
-					if a.action == "Star" then
-						canStar = true
-					else
-						canFuse = true
-					end
-				end
-			end
-		end
-		return PageLayout.badge(canLevel, canStar, canFuse)
+		return scan.kind[c.uid]
 	end
 	local rest = PenRest.get(state)
-	local list = PetsModel.filter(PetsModel.sort(cards, session.sort), session.filter, function(c: PetsModel.Card): boolean
-		return actionFor(c) ~= nil
+	local list = PetsModel.filter(PetsModel.sort(cards, session.sort, scan.kind), session.filter, function(c: PetsModel.Card): boolean
+		return scan.kind[c.uid] ~= nil
 	end)
 	lastShown = list
 	local cells: { GuiObject } = {}
@@ -674,12 +739,27 @@ local function renderGrid(parent: Instance, api: any, P: PageLayout.Page, state:
 	local more = PageLayout.cell(g, 1)
 	table.insert(cells, getMoreTile(scroll, api, more, #cards, state.penCapacity or #cards, 1))
 	table.insert(cells, selectTile(scroll, api, PageLayout.cell(g, 2), sel.on, 2))
+	local head = 2 -- cells before the first pet
+	if not sel.on and readyNow.fuse.n > 0 then
+		head += 1
+		local fp, total = readyNow.fuse, #readyNow.scan.fuseCards
+		table.insert(cells, readyTile(scroll, api, PageLayout.cell(g, head), "fuse", total, head, function()
+			askFuseAll(api, fp, total)
+		end))
+	end
+	if not sel.on and #readyNow.level.uids > 0 then
+		head += 1
+		local lp, total = readyNow.level, #readyNow.scan.levelCards
+		table.insert(cells, readyTile(scroll, api, PageLayout.cell(g, head), "level", total, head, function()
+			askLevelAll(api, lp, total)
+		end))
+	end
 	local favourite = favouriteList(state)
 	for i, r in list do
 		local c = r
-		local rect = PageLayout.cell(g, i + 2)
+		local rect = PageLayout.cell(g, i + head)
 		local cell = PetCard.tile(scroll, api, c, {
-			width = rect.w, height = rect.h, order = i + 2, selected = c.uid == session.selected and not sel.on, action = actionFor(c),
+			width = rect.w, height = rect.h, order = i + head, selected = c.uid == session.selected and not sel.on, action = actionFor(c),
 			checked = sel.on and MultiSelect.has(sel, c.uid), favourite = favourite[c.uid] == true,
 			-- over pen capacity: it earns nothing until there is room (it still works as a pet)
 			resting = rest.set[r.uid] == true, restingText = Copy.panels.restingTag, audio = api.audio,
@@ -714,7 +794,7 @@ local function renderGrid(parent: Instance, api: any, P: PageLayout.Page, state:
 			table.insert(cells, cell)
 		end
 	end
-	local last = PageLayout.cell(g, #list + 2)
+	local last = PageLayout.cell(g, #list + head)
 	local contentH = last.y + last.h + g.pad
 	Ui.setCanvasHeight(scroll, contentH)
 	scroll.ScrollBarThickness = if contentH > g.well.h then 6 else 0
@@ -869,7 +949,8 @@ return {
 		end
 		MultiSelect.prune(sel, present0)
 		-- tiles: Get more pets, Select, then the pets; select mode adds the action bar across the foot
-		local P = PageLayout.page(api.contentW, api.contentH, api.form, api.minTouch, #cards + 2, #shown, T7.edge.button, T7.edge.card, sel.on)
+		readyNow = computeReady(api, state, depsNow, cards)
+		local P = PageLayout.page(api.contentW, api.contentH, api.form, api.minTouch, #cards + 2 + readyNow.extra, #shown, T7.edge.button, T7.edge.card, sel.on)
 		-- the selected pet: kept between renders, else the strongest
 		local selected: PetsModel.Card? = nil
 		for _, c in cards do

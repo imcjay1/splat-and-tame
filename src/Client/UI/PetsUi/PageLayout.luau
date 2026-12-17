@@ -127,8 +127,8 @@ end
 
 -- Inside one pet tile (w by h including the block edge): level chip top-left, equipped tick top-right, the creature,
 -- the Shiny/Gold mark and the stars on one row, the name at the foot, and the action badge on the creature's
--- bottom-right. Everything inside the tile, so no badge reaches a neighbour (the old blocks hung chips off the corners).
-export type Tile = { level: Rect, tick: Rect, art: Rect, look: Rect, stars: Rect, name: Rect, badge: Rect, star: number }
+-- foot (pill: FUSE or LEVEL UP). Everything inside the tile, so no badge reaches a neighbour (the old blocks hung chips off the corners).
+export type Tile = { level: Rect, tick: Rect, art: Rect, look: Rect, stars: Rect, name: Rect, badge: Rect, pill: Rect, star: number }
 function PageLayout.tile(w: number, h: number, edge: number): Tile
 	local face = h - edge
 	local inset = 6
@@ -145,7 +145,10 @@ function PageLayout.tile(w: number, h: number, edge: number): Tile
 	local lookW = starRow
 	local rowW = lookW + 4 + starsW
 	local rowX = math.floor((w - rowW) / 2)
-	local badge = 22
+	local badge = 18
+	-- the ready pill (FUSE / LEVEL UP) lies along the foot of the art, centred, never wider than the tile less its insets
+	local pillH = 16
+	local pillW = math.min(68, w - inset * 2)
 	return {
 		level = r(inset, inset, math.min(40, w - inset * 2 - topH - 8), topH),
 		tick = r(w - inset - topH, inset, topH, topH),
@@ -153,7 +156,8 @@ function PageLayout.tile(w: number, h: number, edge: number): Tile
 		look = r(rowX, starY, lookW, starRow),
 		stars = r(rowX + lookW + 4, starY + math.floor((starRow - star) / 2), starsW, star),
 		name = r(inset, nameY, w - inset * 2, nameH),
-		badge = r(w - inset - badge, artY + artH - badge, badge, badge),
+		badge = r(inset, artY, badge, badge), -- the favourite lock, top left of the art
+		pill = r(math.floor((w - pillW) / 2), artY + artH - pillH, pillW, pillH),
 		star = star,
 	}
 end

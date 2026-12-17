@@ -175,7 +175,7 @@ end)
 t.test("pet tiles: every badge inside the tile; the action badge picks the most valuable action", function()
 	for _, size in { { 84, 99 }, { 100, 117 }, { 140, 162 } } do
 		local tile = PL.tile(size[1], size[2], 5)
-		for _, k in { "level", "tick", "art", "look", "stars", "name", "badge" } do
+		for _, k in { "level", "tick", "art", "look", "stars", "name", "badge", "pill" } do
 			local rr = (tile :: any)[k]
 			t.ok(rr.x >= 0 and rr.y >= 0 and rr.x + rr.w <= size[1] and rr.y + rr.h <= size[2] - 5, size[1] .. ": " .. k .. " inside")
 		end

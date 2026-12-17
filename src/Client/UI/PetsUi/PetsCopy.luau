@@ -23,6 +23,8 @@ PetsCopy.ui7 = {
 	traitLine = "Trait: {trait}",
 	levelUp = "Level up",
 	levelUpShort = "Lv up {cost}", -- the compact phone button, beside the up-arrow icon
+	levelUpCost = "Level up {cost}", -- the full line, used whenever it fits the button
+	levelUpTiny = "Lv {cost}", -- last resort on a very narrow button
 	release = "Release",
 	releaseAsk = "Release {name}? It leaves your pen for good and pays you coins.",
 	releaseKeep = "Keep",
@@ -89,6 +91,20 @@ PetsCopy.sort = {
 	Level = "Level",
 	Copies = "Copies",
 	Newest = "Newest",
+	Ready = "Ready",
+}
+
+-- The pill on a pet tile that can do something now (pass 11). Short: it sits on a tile about 84 pt wide.
+PetsCopy.ready = {
+	fuse = "FUSE",
+	level = "LEVEL UP",
+	fuseAll = "Fuse all", -- the tile reads "Fuse all" over "3 ready"
+	levelAll = "Level all",
+	fuseAsk = "Fuse {n} ready pets for {cost} coins?",
+	levelAsk = "Level up {n} ready pets for {cost} coins?",
+	fuseAskSome = "Fuse {n} of {total} ready pets for {cost} coins? The rest need more coins or copies.",
+	levelAskSome = "Level up {n} of {total} ready pets for {cost} coins? The rest need more coins.",
+	count = "{n} ready",
 }
 
 PetsCopy.filter = {
