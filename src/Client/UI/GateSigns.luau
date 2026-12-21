@@ -189,7 +189,7 @@ function GateSigns.init()
 		for _, s in signs do
 			local dist = if root ~= nil and root:IsA("BasePart") then (root.Position - s.anchor.Position).Magnitude else math.huge
 			-- gate11: up close the approach card (PromptUi) shows the same price, so the sign steps aside
-			s.gui.MaxDistance = if dist < Config.Economy.stage.gateRadius then 0.1 else SHOW_WITHIN
+			s.gui.MaxDistance = if dist < Config.Economy.stage.gateRadius + 10 then 0.1 else SHOW_WITHIN
 			if dist < SHOW_WITHIN + 20 then
 				refresh(s)
 			end
