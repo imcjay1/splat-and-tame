@@ -17,6 +17,7 @@ export type OwnedCreature = {
 	petXp: number, -- v2: lifetime pet XP banked from tames (v3: it only QUALIFIES a level; petLevel is the level)
 	petLevel: number, -- v3: 1..Config.PetPower.levelCap[rarity] + 5 x star, bought with coins once the XP is there
 	star: number, -- v3: fusion stars 0..5
+	tier: string?, -- pass 11 luck tier (Config.LuckTiers): nil = Normal, else Gold | Rainbow | Cosmic
 }
 
 -- 12 Dec quests (additive, no version bump). One rotating quest; see Config/Quests and Logic/Quests.
@@ -179,10 +180,14 @@ export type Data = {
 	nest: NestState,
 	-- pass 9 blasters (additive, filled by fillMissing on load; no version bump)
 	blasters: BlasterState,
+	-- pass 11 luck tiers (additive, filled by fillMissing on load; no version bump)
+	luck: LuckState,
 }
 
 -- Pass 9 paint blaster tiers (Config.Blasters, Logic/BlasterTiers): the tiers bought (kept across rebirths), the one
 -- in the hand, and the tiers whose opening moment the player has been shown. The starter is always owned.
+-- Pass 11 luck tiers: Luck stand level, the first-session jackpot spent, lifetime tier upgrades.
+export type LuckState = { stand: number, jackpot: boolean, upgrades: number }
 export type BlasterState = { owned: { [string]: boolean }, equipped: string, seen: { [string]: boolean } }
 PlayerData.STARTER_BLASTER = "SplatPistol" -- Config.Blasters.starter; tests/blasters9_tiers.spec.luau checks it
 
@@ -295,6 +300,7 @@ function PlayerData.default(now: number): Data
 		hatch = { opened = 0, intros = {}, newUids = {} },
 		nest = { slots = {} },
 		blasters = { owned = { [PlayerData.STARTER_BLASTER] = true }, equipped = PlayerData.STARTER_BLASTER, seen = { [PlayerData.STARTER_BLASTER] = true } },
+		luck = { stand = 0, jackpot = false, upgrades = 0 },
 	}
 end
 
@@ -848,6 +854,7 @@ export type ClientState = {
 	hatch: HatchState, -- pass 9 egg hatch: pods opened, intros seen, NEW pets
 	nest: NestState, -- pass 9 Paint Nest
 	blasters: BlasterState, -- pass 9 paint blaster tiers
+	luck: LuckState, -- pass 11 luck tiers
 }
 
 export type PetBuffs = { Paint: number, Coins: number, Luck: number, Speed: number, Reach: number }
@@ -923,6 +930,7 @@ function PlayerData.toClientState(
 		hatch = PlayerData.hatchForClient(d.hatch),
 		nest = PlayerData.nestForClient(d.nest),
 		blasters = PlayerData.blastersForClient(d.blasters),
+		luck = if type(d.luck) == "table" then table.clone(d.luck) else { stand = 0, jackpot = false, upgrades = 0 },
 	}
 end
 
