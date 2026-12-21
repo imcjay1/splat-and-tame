@@ -83,7 +83,7 @@ local function reveal(tier: any)
 			log(tier, "card")
 		end,
 		downgrade = function()
-			Toasts.showText("blasterReveal", fill(C.revealToast, { name = name }), "good", 4)
+			Toasts.showText("blasterReveal", fill(C.revealToast, { name = name, mult = mult }), "good", 4)
 			log(tier, "toast")
 		end,
 	})

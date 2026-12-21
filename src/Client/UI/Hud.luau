@@ -431,6 +431,8 @@ local function buildGoal(root: Instance)
 	-- pass 7 objective plate: an ink plate, a gold icon tile, the line in white and the next-unlock sub-line in gold
 	local holder, face = Ui.plate({ Name = "Card" }, blk.inner)
 	els.goalHolder, els.goalFace = holder, face
+	-- pass 11 QA2: the tutorial's OpenGate step points here ("Hud:Goal"); Onboarding/Targets finds it by this tag
+	holder:SetAttribute("HudSlot", "goal")
 	els.goalAccent = Ui.frame({ Name = "Accent", Visible = false, Size = UDim2.fromOffset(0, 0), BackgroundTransparency = 1 }, face)
 	-- the line, the bar and the reward tail: hidden together while the compact pill is folded to its tab
 	local content = Ui.make("Frame", { Name = "Content", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 4, Active = false }, face)

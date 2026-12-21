@@ -129,6 +129,8 @@ local function fitRow(v: View, item: ToastQueue.Item)
 	local w = ToastQueue.pillWidth(textW, textX, counted, room)
 	v.holder.Size = UDim2.fromOffset(w, rowH)
 	v.label.Size = UDim2.new(1, -(textX + (if counted then ToastQueue.COUNT_W else 16)), 1, -6)
+	-- pass 11 QA2: two lines rather than a clipped end when one line cannot fit even at the smallest size
+	v.label.TextWrapped = ToastQueue.wrapNeeded(textW, px, w - (textX + (if counted then ToastQueue.COUNT_W else 16)))
 end
 
 local function build(item: ToastQueue.Item)

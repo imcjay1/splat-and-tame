@@ -17,7 +17,53 @@ PresentQueue.config = {
 	cap = 12, -- queued items; past it the lowest priority (then the oldest) is dropped
 	maxSeconds = 30, -- an item that never reports done is closed after this
 	holdWait = 8, -- a reveal waits this long for the item on screen, then the item steps aside
+	-- pass 11 QA2: the HUD stayed hidden ~70 s on "boosts:favourite" (a Roblox system prompt Present cannot see, which
+	-- Studio never draws). An item may hide the HUD for at most hudHideMax seconds (raise it per item with hudSeconds),
+	-- and an item whose drawnProbe stays false for invisibleSkip seconds after show() returned is skipped.
+	hudHideMax = 20,
+	invisibleSkip = 4,
 }
+
+export type HudInput = {
+	busy: boolean, -- an item or a hold owns the centre
+	held: boolean, -- a hold (a reveal that draws itself) is active
+	drawn: boolean, -- the current item says it is on screen
+	external: boolean, -- the current item is drawn by Roblox (a system prompt): it never hides the HUD
+	busyFor: number, -- seconds the centre has been busy
+	shownFor: number, -- seconds the current item has been up
+	hudSeconds: number?, -- the item's own HUD-hide allowance
+	startCap: number, -- seconds busy-with-nothing-drawn may hide the HUD while an item starts
+}
+
+-- Whether the HUD hides now; the second value names why it was forced back (for a warn), else nil.
+function PresentQueue.hudHidden(i: HudInput): (boolean, string?)
+	if not i.busy then
+		return false, nil
+	end
+	if i.held then
+		return true, nil
+	end
+	if i.external then
+		return false, nil
+	end
+	if i.drawn then
+		local cap = i.hudSeconds or PresentQueue.config.hudHideMax
+		if i.shownFor > cap then
+			return false, "hud_cap"
+		end
+		return true, nil
+	end
+	return i.busyFor <= i.startCap, nil
+end
+
+-- True when an item with a drawnProbe has reported nothing on screen for invisibleSkip seconds after show() returned:
+-- it is skipped so it cannot own the centre (and the HUD) with nothing drawn.
+function PresentQueue.invisible(hasProbe: boolean, probeSaysDrawn: boolean, everDrawn: boolean, returnedFor: number?): boolean
+	if not hasProbe or probeSaysDrawn or everDrawn or returnedFor == nil then
+		return false
+	end
+	return returnedFor > PresentQueue.config.invisibleSkip
+end
 
 PresentQueue.priority = { low = 1, normal = 5, high = 8, urgent = 10 }
 

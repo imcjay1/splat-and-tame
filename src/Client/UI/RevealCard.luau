@@ -112,8 +112,47 @@ local function demo(kind: string, icon: GuiObject, stage: GuiObject, accent: num
 	return stops
 end
 
--- Draws the card; returns a close function. `finished` runs once, when it has left the screen.
-local function draw(featureId: string, reveal: any, finished: () -> ()): () -> ()
+-- Pass 11 QA2: where the icon flies home. Hud may register its own lookup (setHudTarget); otherwise the HUD slot
+-- FeatureGate.hud ties to this feature (HudSlots, required lazily: it is a sibling with its own requires).
+local function defaultTarget(featureId: string): GuiObject?
+	local FG = FeatureGateClient.FeatureGate
+	local want = FG.canonical(featureId)
+	for slotId, fid in FG.hud do
+		if FG.canonical(fid) == want then
+			local ok, HudSlots = pcall(function(): any
+				return require(script.Parent.HudSlots :: any)
+			end)
+			local slot = if ok and HudSlots then HudSlots.get(slotId) else nil
+			return if slot then slot.button else nil
+		end
+	end
+	return nil
+end
+
+-- True when the object and every ancestor up to its ScreenGui are visible (a hidden HUD block hides the button).
+local function onScreen(g: GuiObject): boolean
+	local cur: Instance? = g
+	while cur and not cur:IsA("ScreenGui") do
+		if cur:IsA("GuiObject") and not cur.Visible then
+			return false
+		end
+		if cur:IsA("CanvasGroup") and cur.GroupTransparency > 0.9 then
+			return false
+		end
+		cur = cur.Parent
+	end
+	return cur ~= nil
+end
+RevealCard.onScreen = onScreen
+
+-- Seconds between the card starting to leave (the HUD is told to come back: the item stops counting as drawn) and
+-- the icon flying home, so the destination button is on screen when it lands.
+RevealCard.FLY_WAIT = 0.35
+RevealCard.FLY_SECONDS = 0.6
+
+-- Draws the card; returns a close function and whether it is leaving. `finished` runs once, when it has left the
+-- screen (after the fly-home).
+local function draw(featureId: string, reveal: any, finished: () -> ()): (() -> (), () -> boolean)
 	local g = ensure()
 	local info = Layout.compute(g.AbsoluteSize.X, g.AbsoluteSize.Y, UserInputService.TouchEnabled, nil)
 	local root = Ui.make("Frame", { Name = "Reveal_" .. featureId, BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 1 }, g)
@@ -163,21 +202,30 @@ local function draw(featureId: string, reveal: any, finished: () -> ()): () -> (
 				(rays :: any):cancel(false)
 			end)
 		end
-		-- the icon flies home to its HUD button, so the player sees where the new thing lives
-		local target = if hudTarget then hudTarget(featureId) else nil
-		if target and target.Visible and not Motion.isReduced() then
-			local c = icon.AbsolutePosition + icon.AbsoluteSize / 2
-			pcall(Motion.flyTo, Vector2.new(c.X, c.Y), target, reveal.icon, 1, { size = 56 })
-			task.delay(0.55, function()
-				if target.Parent then
-					Motion.pop(target, { peak = 1.2 })
-				end
-			end)
-		end
+		-- the icon flies home to its HUD button, so the player sees where the new thing lives. Pass 11 QA2: the HUD is
+		-- hidden while a card is drawn, so the target was missing; the item now stops counting as drawn as it leaves
+		-- (drawnProbe below), the HUD slides back, and the fly starts once it is there.
+		local iconAt = icon.AbsolutePosition + icon.AbsoluteSize / 2
 		Motion.tween(dim, 0.2, "standard", { BackgroundTransparency = 1 })
-		Motion.tween(holder, 0.2, "backIn", { Size = UDim2.fromOffset(w * 0.7, h * 0.7) }):onDone(function()
-			root:Destroy()
-			finished()
+		Motion.tween(holder, 0.2, "backIn", { Size = UDim2.fromOffset(w * 0.7, h * 0.7) })
+		task.delay(0.2, function()
+			holder.Visible = false
+		end)
+		task.delay(RevealCard.FLY_WAIT, function()
+			local target = if hudTarget then hudTarget(featureId) else defaultTarget(featureId)
+			local flew = false
+			if target and onScreen(target) and not Motion.isReduced() then
+				flew = pcall(Motion.flyTo, Vector2.new(iconAt.X, iconAt.Y), target, reveal.icon, 1, { size = 56 })
+				task.delay(RevealCard.FLY_SECONDS - 0.05, function()
+					if target.Parent then
+						Motion.pop(target, { peak = 1.2 })
+					end
+				end)
+			end
+			task.delay(if flew then RevealCard.FLY_SECONDS else 0, function()
+				root:Destroy()
+				finished()
+			end)
 		end)
 	end
 	dim.Activated:Connect(function()
@@ -186,8 +234,12 @@ local function draw(featureId: string, reveal: any, finished: () -> ()): () -> (
 		end
 	end)
 	task.delay(RevealCard.SECONDS, close)
-	return close
+	return close, function(): boolean
+		return closed
+	end
 end
+
+RevealCard._draw = draw -- tests/qa11b_fixes: the headless layout check draws the card at phone, iPad and PC sizes
 
 function RevealCard.show(featureId: string, onClose: (() -> ())?): boolean
 	local FG = FeatureGateClient.FeatureGate
@@ -197,11 +249,16 @@ function RevealCard.show(featureId: string, onClose: (() -> ())?): boolean
 		return false
 	end
 	local closeFn: (() -> ())? = nil
+	local leaving: (() -> boolean)? = nil
 	Present.enqueue({
 		id = "reveal:" .. id,
 		priority = Present.priority.normal,
+		-- drawn until it starts to leave: the HUD comes back for the fly-home (pass 11 QA2)
+		drawnProbe = function(): boolean
+			return leaving ~= nil and not (leaving :: () -> boolean)()
+		end,
 		show = function(done: () -> ())
-			closeFn = draw(id, reveal, function()
+			closeFn, leaving = draw(id, reveal, function()
 				if onClose then
 					task.spawn(onClose)
 				end

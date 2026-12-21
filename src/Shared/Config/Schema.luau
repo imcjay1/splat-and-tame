@@ -609,6 +609,15 @@ function Schema.validateFirstSession(f: any, finishes: { any }?, nestTiers: { an
 			err("FirstSession.firstHatch: enabled, stageId, an island pod, a real minRarity, a milestone key")
 		end
 	end
+	local hm = f.home
+	if hm ~= nil then
+		if type(hm) ~= "table" or type(hm.enabled) ~= "boolean" or type(hm.creatures) ~= "number" or hm.creatures < 1 or hm.creatures > 6
+			or type(hm.untilStage) ~= "number" or hm.untilStage < 2 or type(hm.minStuds) ~= "number" or type(hm.maxStuds) ~= "number"
+			or hm.minStuds <= 0 or hm.maxStuds < hm.minStuds or hm.maxStuds > 40 or type(hm.nearStuds) ~= "number" or hm.nearStuds < hm.maxStuds
+			or type(hm.gateStuds) ~= "number" or hm.gateStuds <= 0 or hm.gateStuds > 60 then
+			err("FirstSession.home: creatures 1..6, untilStage >= 2, 0 < minStuds <= maxStuds <= 40 <= ..., nearStuds >= maxStuds, gateStuds 1..60")
+		end
+	end
 	local last = 0
 	for _, m in (if type(f.tomorrow) == "table" then f.tomorrow.minutes else nil) or {} do
 		if type(m) ~= "number" or m <= last or m > 60 then

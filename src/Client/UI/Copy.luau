@@ -264,7 +264,7 @@ Copy.prompts = {
 Copy.promptUi = {
 	tap = "Tap", -- the key block on touch: the whole card is the button
 	gateKicker = "{island}, stage {n}",
-	holdToOpen = "Hold to open",
+	holdToOpen = "", -- pass 11 QA2: wordless; the button carries a press-and-hold ring (PromptUi.holdRing) and fills as you hold
 	needCoins = "{have} / {need}",
 	needReq = "{have} / {need}",
 	time = { now = "Ready now", seconds = "about {n} s", minutes = "about {n} min", hours = "about {n} h", never = "Tame creatures to earn coins" },
@@ -668,7 +668,7 @@ Copy.notify = {
 	levelUpTitle = "Level {level}",
 	levelUpBody = "You reached level {level}",
 	petLevelUp = "{pet} reached level {level}",
-	offlineOn = "Your pets keep earning while you are away",
+	offlineOn = "Pets earn while you are away",
 }
 
 -- Only for templates that go through Copy.render, PetsCopy.render or LockModel. Copy.quests has its own renderer
@@ -954,10 +954,10 @@ Copy.blasters = {
 	equippedToast = "{name} equipped",
 	lockedToast = "Reach {stage} to open this blaster",
 	revealTitle = "New blaster!",
-	revealBody = "The {name} is ready in the shop. It paints x{mult} faster.",
+	revealBody = "x{mult}", -- pass 11 QA2: wordless, the blaster spins above and the number says how much faster
 	revealButton = "See blasters",
 	revealLater = "Later",
-	revealToast = "New blaster in the shop: {name}",
+	revealToast = "{name}  x{mult}",
 }
 
 return Copy

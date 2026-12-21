@@ -21,6 +21,7 @@ export type FirstSession = {
 	tomorrow: { minutes: { number } },
 	jackpot: { enabled: boolean, tame: number, tier: string, milestone: string }?,
 	firstHatch: { enabled: boolean, stageId: string, eggId: string, minRarity: string?, poolStage: number?, milestone: string }?,
+	home: { enabled: boolean, creatures: number, untilStage: number, nearStuds: number, minStuds: number, maxStuds: number, gateStuds: number }?,
 }
 
 local FirstSession: FirstSession = {
@@ -32,6 +33,11 @@ local FirstSession: FirstSession = {
 	-- the jackpot reveal; entering Meadow_02 (the end of the wordless tutorial) hatches a free pod floored at Epic (rolled from Meadow_06, the first band that has Epic).
 	jackpot = { enabled = true, tame = 6, tier = "Rainbow", milestone = "ftue:jackpot" },
 	firstHatch = { enabled = true, stageId = "Meadow_02", eggId = "MeadowPod", minRarity = "Epic", poolStage = 6, milestone = "ftue:firstHatch" },
+	-- pass 11 QA2 (no long walks): until stage `untilStage` opens, `creatures` starters stay in the plot's start zone,
+	-- minStuds..maxStuds from the spawn pad, while the player is within nearStuds of it; and the tutorial gate (the
+	-- stage with order untilStage) can be opened from within gateStuds of the player's own spawn pad (the HUD goal
+	-- card), so no tutorial step sends a new player further than ~40 studs (Logic/HomeStart, tests/qa11b_fixes).
+	home = { enabled = true, creatures = 3, untilStage = 2, nearStuds = 60, minStuds = 8, maxStuds = 16, gateStuds = 40 },
 }
 
 return FirstSession

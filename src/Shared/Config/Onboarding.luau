@@ -24,10 +24,12 @@ local Onboarding = {
 		{ id = "FirstShot", guide = "FirstCreature", popup = false, hint = true, done = "CreaturePainted", skipIf = "tames>=1", targetMinute = 0.2 },
 		{ id = "FirstTame", guide = "FirstCreature", popup = false, hint = true, done = "CreatureTamed", skipIf = "tames>=1", targetMinute = 0.4 },
 		{ id = "PenIntro", guide = "None", popup = false, hint = true, done = "PopupClosed", skipIf = "tames>=2", targetMinute = 0.6 },
-		{ id = "CrossBridge", guide = "Bridge", popup = false, hint = true, done = "StageEntered:Meadow_01", skipIf = "tames>=2", targetMinute = 0.8 },
+		-- pass 11 QA2: starters keep appearing at home (FirstSession.home), so the bridge walk is skipped once the first tame lands
+		{ id = "CrossBridge", guide = "Bridge", popup = false, hint = true, done = "StageEntered:Meadow_01", skipIf = "tames>=1", targetMinute = 0.8 },
 		{ id = "TameFive", guide = "Creatures", popup = false, hint = true, done = "Tames:6", skipIf = "tames>=6", targetMinute = 1.2 },
 		{ id = "FirstUpgrade", guide = "Stand:FireRate", popup = false, hint = true, done = "UpgradeBought", skipIf = "upgrade:FireRate>=2", targetMinute = 2.0 },
-		{ id = "OpenGate", guide = "Gate:Meadow_02", popup = false, hint = true, done = "StageUnlocked:Meadow_02", skipIf = "stage>=2", targetMinute = 2.5 },
+		-- pass 11 QA2: the tutorial gate opens from home through the HUD goal card (Logic/HomeStart), not a ~212 stud walk
+		{ id = "OpenGate", guide = "Hud:Goal", popup = false, hint = true, done = "StageUnlocked:Meadow_02", skipIf = "stage>=2", targetMinute = 2.5 },
 		-- R1: four cards in the first ten minutes (PenIntro, FirstUpgrade, SkillsIntro, PetsIntro); the rest are chips. A
 		-- chip step that ends on PopupClosed is closed by the client once its line has been read.
 		{ id = "AwayEarnings", guide = "None", popup = false, hint = true, done = "PopupClosed", skipIf = "stage>=3", targetMinute = 2.7 },

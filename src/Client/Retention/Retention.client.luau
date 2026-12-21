@@ -24,7 +24,10 @@ local Notify = require(UI:WaitForChild("Notify"))
 local Theme = require(UI:WaitForChild("Theme"))
 local Toasts = require(UI:WaitForChild("Toasts"))
 local TutorialHold = require(UI:WaitForChild("TutorialHold"))
+local Present = require(UI:WaitForChild("Present"))
 local Guide = require(UI:WaitForChild("Guide")) :: any
+local StageActions = require(UI:WaitForChild("StageActions")) :: any
+local FeatureGateClient = require(UI:WaitForChild("FeatureGateClient")) :: any
 
 local R = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("Retention4")) :: any
 local RC = require(script.Parent:WaitForChild("RetentionCopy"))
@@ -164,6 +167,7 @@ Net.onEvent("OfflineSummary", function(coins: any, seconds: any, capSeconds: any
 end)
 
 ------------------------------------------------------------------------ level-up moments
+local LEVEL_BANNER_SECONDS = 1.8 -- how long the floating LEVEL banner owns the centre (its float text fades by then)
 Net.onEvent("LevelUp", function(level: any, points: any, rewards: any)
 	if type(level) ~= "number" then
 		return
@@ -186,14 +190,25 @@ Net.onEvent("LevelUp", function(level: any, points: any, rewards: any)
 			Events.client:emit(Events.Names.CelebrationQueued, { kind = "LevelUp", id = tostring(level) })
 			Notify.levelUp({ level = level, big = true, rows = rows })
 		else
-			-- the banner: big gold "LEVEL 6" punching in at the top centre, the point under it
-			local at = screenCentre() - Vector2.new(0, 120)
-			Audio.play("petLevelUp", 0.7)
-			Motion.floatText(at, render(RC.level.title, { level = level }), Theme.grad.gold.top, { size = 52 })
-			task.delay(0.2, function()
-				Motion.floatText(at + Vector2.new(0, 48), RC.level.point, Theme.grad.good.top, { size = 26 })
-			end)
-			Motion.confetti(at, 16, { Theme.grad.gold.top, Theme.grad.good.top, Theme.colours.white })
+			-- the banner: big gold "LEVEL 6" punching in at the top centre, the point under it. Pass 11 QA2: it is a
+			-- Present item now (the level 3 banner was drawn straight over the Shop reveal card, "BOOSTS AND MORE"), so
+			-- it waits for the card on screen and the next card waits for it.
+			Present.enqueue({
+				id = "levelUp:banner",
+				priority = Present.priority.normal,
+				ttl = 30,
+				maxSeconds = 4,
+				show = function(done: () -> ())
+					local at = screenCentre() - Vector2.new(0, 120)
+					Audio.play("petLevelUp", 0.7)
+					Motion.floatText(at, render(RC.level.title, { level = level }), Theme.grad.gold.top, { size = 52 })
+					task.delay(0.2, function()
+						Motion.floatText(at + Vector2.new(0, 48), RC.level.point, Theme.grad.good.top, { size = 26 })
+					end)
+					Motion.confetti(at, 16, { Theme.grad.gold.top, Theme.grad.good.top, Theme.colours.white })
+					task.delay(LEVEL_BANNER_SECONDS, done)
+				end,
+			})
 		end
 		local skills = HudSlots.get("skills")
 		if skills then
@@ -396,6 +411,19 @@ onGoalTap = function(g: any)
 			end
 		end
 		return
+	end
+	-- pass 11 QA2: during the tutorial the goal card is the first gate's button: a tap opens Clover Steps from home
+	-- (the server allows it beside the player's own spawn pad, Logic/HomeStart), so nobody walks ~200 studs for it
+	if not FeatureGateClient.tutorialDone() then
+		local st = ClientState.get()
+		local home = (Deps.Config.FirstSession :: any).home
+		local nxt = if st then Deps.StageModel.nextLocked(st, Deps.stages) else nil
+		if nxt and home and home.enabled and nxt.order == home.untilStage then
+			if not StageActions.unlock(nxt.id) then
+				Hud.pulseGoal()
+			end
+			return
+		end
 	end
 	if OnboardingState.isActive() then
 		return

@@ -95,13 +95,11 @@ t.test("the first tame skips straight to PenIntro", function()
 	t.eq(r.saved, idx("PenIntro"))
 end)
 
-t.test("bridge, five tames, upgrade, gate in order", function()
+t.test("five tames at home, upgrade, gate in order", function()
 	local seen, completed = {}, {}
 	completed.PenIntro = true
 	local r = run(fresh({ tames = 1 }), idx("PenIntro"), seen, completed)
-	t.eq(STEPS[r.active :: number].id, "CrossBridge")
-	M.apply(STEPS, r.active, M.eventKey("StageEntered", "Meadow_01"), false, seen, completed)
-	r = run(fresh({ tames = 1 }), r.saved, seen, completed)
+	-- pass 11 QA2: the bridge walk is skipped once the first tame lands (starters keep spawning at home)
 	t.eq(STEPS[r.active :: number].id, "TameFive")
 	r = run(fresh({ tames = 5 }), r.saved, seen, completed)
 	t.eq(STEPS[r.active :: number].id, "TameFive")

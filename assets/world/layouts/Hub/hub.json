@@ -5187,6 +5187,110 @@
    "solid": false,
    "class": "S",
    "note": "lawn flower bed"
+  },
+  {
+   "kit": "P_PlotTrophy_A",
+   "p": [
+    -79.0,
+    3.0,
+    -76.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot1",
+   "role": "luckStand"
+  },
+  {
+   "kit": "P_PlotTrophy_A",
+   "p": [
+    17.0,
+    3.0,
+    -76.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot2",
+   "role": "luckStand"
+  },
+  {
+   "kit": "P_PlotTrophy_A",
+   "p": [
+    113.0,
+    3.0,
+    -76.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot3",
+   "role": "luckStand"
+  },
+  {
+   "kit": "P_PlotTrophy_A",
+   "p": [
+    116.0,
+    3.0,
+    -17.0
+   ],
+   "yaw": 90,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot4",
+   "role": "luckStand"
+  },
+  {
+   "kit": "P_PlotTrophy_A",
+   "p": [
+    113.0,
+    3.0,
+    116.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot5",
+   "role": "luckStand"
+  },
+  {
+   "kit": "P_PlotTrophy_A",
+   "p": [
+    17.0,
+    3.0,
+    116.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot6",
+   "role": "luckStand"
+  },
+  {
+   "kit": "P_PlotTrophy_A",
+   "p": [
+    -79.0,
+    3.0,
+    116.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot7",
+   "role": "luckStand"
+  },
+  {
+   "kit": "P_PlotTrophy_A",
+   "p": [
+    -116.0,
+    3.0,
+    17.0
+   ],
+   "yaw": 270,
+   "solid": false,
+   "class": "M",
+   "plot": "Plot8",
+   "role": "luckStand"
   }
  ],
  "collisionSlabs": [
@@ -10026,7 +10130,15 @@
        "FaceYaw": 180
       }
      }
-    ]
+    ],
+    "luckStand": {
+     "p": [
+      -79.0,
+      3.0,
+      -76.0
+     ],
+     "yaw": 0
+    }
    },
    "Plot2": {
     "plotId": "Plot2",
@@ -10255,7 +10367,15 @@
        "FaceYaw": 180
       }
      }
-    ]
+    ],
+    "luckStand": {
+     "p": [
+      17.0,
+      3.0,
+      -76.0
+     ],
+     "yaw": 0
+    }
    },
    "Plot3": {
     "plotId": "Plot3",
@@ -10484,7 +10604,15 @@
        "FaceYaw": 180
       }
      }
-    ]
+    ],
+    "luckStand": {
+     "p": [
+      113.0,
+      3.0,
+      -76.0
+     ],
+     "yaw": 0
+    }
    },
    "Plot4": {
     "plotId": "Plot4",
@@ -10713,7 +10841,15 @@
        "FaceYaw": 270
       }
      }
-    ]
+    ],
+    "luckStand": {
+     "p": [
+      116.0,
+      3.0,
+      -17.0
+     ],
+     "yaw": 90
+    }
    },
    "Plot5": {
     "plotId": "Plot5",
@@ -10942,7 +11078,15 @@
        "FaceYaw": 180
       }
      }
-    ]
+    ],
+    "luckStand": {
+     "p": [
+      113.0,
+      3.0,
+      116.0
+     ],
+     "yaw": 0
+    }
    },
    "Plot6": {
     "plotId": "Plot6",
@@ -11171,7 +11315,15 @@
        "FaceYaw": 180
       }
      }
-    ]
+    ],
+    "luckStand": {
+     "p": [
+      17.0,
+      3.0,
+      116.0
+     ],
+     "yaw": 0
+    }
    },
    "Plot7": {
     "plotId": "Plot7",
@@ -11400,7 +11552,15 @@
        "FaceYaw": 180
       }
      }
-    ]
+    ],
+    "luckStand": {
+     "p": [
+      -79.0,
+      3.0,
+      116.0
+     ],
+     "yaw": 0
+    }
    },
    "Plot8": {
     "plotId": "Plot8",
@@ -11629,7 +11789,15 @@
        "FaceYaw": 90
       }
      }
-    ]
+    ],
+    "luckStand": {
+     "p": [
+      -116.0,
+      3.0,
+      17.0
+     ],
+     "yaw": 270
+    }
    }
   },
   "portals": [

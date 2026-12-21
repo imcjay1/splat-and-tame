@@ -41,7 +41,9 @@ local MotionLogic = require(script.Parent.MotionLogic)
 local UpdateLod = require(script.Parent.UpdateLod)
 local PathLogic = require(script.Parent.PathLogic)
 -- big1: one local for both (this file is at Luau's 200-register limit)
-local Big1 = { HeightRule = require(script.Parent.HeightRule), HitVolume = require(Shared:WaitForChild("Logic"):WaitForChild("HitVolume")) :: any }
+local Big1 = { HeightRule = require(script.Parent.HeightRule), HitVolume = require(Shared:WaitForChild("Logic"):WaitForChild("HitVolume")) :: any,
+	-- pass 11 QA2 (the main chunk is at the 200-local limit, so new requires ride on this table)
+	HomeStart = require(Shared:WaitForChild("Logic"):WaitForChild("HomeStart")) :: any, homeStarters = (nil :: any) }
 local AutoTagLogic = require(script.Parent.AutoTagLogic)
 local Placement = require(script.Parent.Placement)
 local StageRolls = require(script.Parent.StageRolls)
@@ -1227,6 +1229,44 @@ function CreatureService.spawnReservedNear(player: Player, rarityWeights: { [str
 		return
 	end
 
+	-- pass 11 QA2 (Config.FirstSession.home): starters in the plot's start zone until the tutorial gate opens, so the
+	-- TameFive step happens beside the spawn pad instead of across the bridge. A Meadow_01 Common each (variety),
+	-- minStuds..maxStuds from the pad, on either side; they expire if left (the player has moved on).
+	if source == "Starter" then
+		local home = (Config.FirstSession :: any).home
+		local part = getPlotPart(player, World.PlotParts.StartSpawnZone)
+		local pad = getPlotPart(player, World.PlotParts.SpawnLocation)
+		local isl = islands.Meadow
+		local firstStage = Config.Stages[1]
+		if not part or not pad or not isl or not home then
+			return
+		end
+		local st = stageStates[firstStage.id]
+		local tbl = if st then rollsFor(st) else nil
+		local id = if tbl and not StageRolls.isEmpty(tbl) then StageRolls.pickOfRarity(tbl, "Common", rand) else nil
+		local def = Config.CreatureById[id or StageRolls.starterSpecies(Config.Stages)]
+		if not def then
+			return
+		end
+		local zone = zoneFromPart(part)
+		local k = 1
+		for _, l in liveList do
+			if l.reservedFor == player.UserId and l.source == "Starter" and not l.tamed then
+				k += 1
+			end
+		end
+		local dist = Big1.HomeStart.ringStuds(home, k, rand())
+		local side = (if rand() < 0.5 then 1 else -1) * (1 + rand() * 4)
+		local sx, sz = Zones.firstTamePoint(zone, pad.Position.X, pad.Position.Z, dist, side)
+		spawnCreature({
+			def = def, islandId = "Meadow", island = nil, zones = { zone }, available = isl.available,
+			isFlock = false, reservedFor = player.UserId, source = "Starter", speedMul = RESERVED_SPEED_MUL,
+			ring = true, lifetime = 240, startX = sx, startZ = sz,
+			stageId = firstStage.id, stageOrder = firstStage.order, toughness = firstStage.toughness,
+		})
+		return
+	end
+
 	-- on a stage, a lure or pity spawn prefers that stage's own species (and its income scale and
 	-- toughness); when the stage has none of the rolled rarity it falls back to the island pick below
 	local stageId = currentStageOf(player)
@@ -1481,7 +1521,8 @@ local function tameDeps(): TameLogic.Deps
 end
 
 local function tameSource(live: Live): string
-	return if live.isFlock then "Flock" elseif live.source == "FirstTame" then "Tag" else live.source
+	-- a home starter (pass 11 QA2) is an ordinary wild tame
+	return if live.isFlock then "Flock" elseif live.source == "FirstTame" or live.source == "Starter" then "Tag" else live.source
 end
 
 -- Team Tame (pass 9, R7): every other player who did a real share of the paint (AssistLogic.qualify) gets the
@@ -2826,6 +2867,29 @@ local function onPlayerRemoving(player: Player)
 	alphaStates[player.UserId] = nil -- after the removals above, which touch it
 end
 
+-- pass 11 QA2: starters beside the pad until the first gate opens (Config.FirstSession.home, Logic/HomeStart). One
+-- per pass (maintainPlayers runs about every second), so they trickle in instead of popping together.
+Big1.homeStarters = function(p: Player, data: any)
+	local home = (Config.FirstSession :: any).home
+	if not Big1.HomeStart.active(home, data.highestStage, data.stats.tames) then
+		return
+	end
+	local root, pad = rootOf(p), getPlotPart(p, World.PlotParts.SpawnLocation)
+	if not root or not pad then
+		return
+	end
+	local dx, dz = root.Position.X - pad.Position.X, root.Position.Z - pad.Position.Z
+	local live = 0
+	for _, l in liveList do
+		if l.reservedFor == p.UserId and l.source == "Starter" and not l.tamed then
+			live += 1
+		end
+	end
+	if Big1.HomeStart.toSpawn(home, data.highestStage, data.stats.tames, live, math.sqrt(dx * dx + dz * dz)) > 0 then
+		CreatureService.spawnReservedNear(p, { Common = 1 }, "Starter")
+	end
+end
+
 local function maintainPlayers(now: number)
 	for _, p in Players:GetPlayers() do
 		if pendingLure[p.UserId] then
@@ -2838,6 +2902,7 @@ local function maintainPlayers(now: number)
 			if data.stats.tames == 0 and not hasReserved(p.UserId, "FirstTame") then
 				CreatureService.spawnReservedNear(p, { Common = 1 }, "FirstTame")
 			end
+			Big1.homeStarters(p, data) -- pass 11 QA2: keep the tutorial at home (HomeStart)
 			-- Economy decides when pity is due and in which bands (never in early Puffmeadow)
 			local due = DataService.pityDue(p)
 			if type(due) == "string" and not hasReserved(p.UserId, "Pity") then
