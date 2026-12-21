@@ -1374,7 +1374,7 @@ local function launchBubble(live: Live, player: Player)
 		if player.Parent then
 			local data = DataService.get(player)
 			if data then
-				PenDisplay.sync(player, data.pen, getPlotPart(player, World.PlotParts.Pen))
+				PenDisplay.sync(player, data.pen, getPlotPart(player, World.PlotParts.Pen), DataService.getResting(player))
 			end
 		end
 	end)
@@ -2908,7 +2908,7 @@ local function maintainPlayers(now: number)
 			if type(due) == "string" and not hasReserved(p.UserId, "Pity") then
 				CreatureService.spawnReservedNear(p, { [due] = 1 }, "Pity")
 			end
-			PenDisplay.sync(p, data.pen, getPlotPart(p, World.PlotParts.Pen))
+			PenDisplay.sync(p, data.pen, getPlotPart(p, World.PlotParts.Pen), DataService.getResting(p))
 		end
 	end
 	-- expire reserved lures and pity spawns that were ignored
