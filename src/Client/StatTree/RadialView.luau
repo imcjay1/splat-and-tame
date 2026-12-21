@@ -86,6 +86,7 @@ local edgeUi: { EdgeUi } = {}
 local cam: PanZoom.State = { x = 0, y = 0, zoom = 0.7 }
 local limits: PanZoom.Limits = { min = 0.3, max = 1.6 }
 local isOpenNow = false
+local centreHub: GuiObject? = nil -- pass 11: the onboarding pointer's fallback target
 local conns: { RBXScriptConnection } = {}
 local unsubscribe: (() -> ())? = nil
 local lastRanks: { [string]: number } = {}
@@ -226,6 +227,7 @@ local function drawCentre()
 	icon.ZIndex = 7
 	local n = Ui.text({ Name = "Points", text = "0", size = 26, font = "display", ZIndex = 8, Size = UDim2.new(1, 0, 0, 28), Position = UDim2.fromScale(0, 0.62) }, hub)
 	hub:SetAttribute("Centre", true)
+	centreHub = hub
 	return n
 end
 
@@ -275,12 +277,26 @@ local function refresh(animate: boolean)
 	for _, n in TREE.nodes do
 		views[n.id] = TreeModel.view(TreeController.Design4, TREE, n, ctx)
 	end
+	-- pass 11 (ftue/nolook11): the onboarding SkillsIntro pointer lands on the first node the player can buy (the
+	-- ring next to the centre in tree order); with none, on the centre hub (Director PANEL_KEYS SkillsIntro = SkillStart)
+	local startId: string? = nil
+	for _, n in TREE.nodes do
+		local v = views[n.id]
+		if v and RadialModel.look(v.state) == "buy" then
+			startId = n.id
+			break
+		end
+	end
+	if centreHub then
+		centreHub:SetAttribute("OnboardingKey", if startId == nil then "SkillStart" else nil)
+	end
 	for _, n in TREE.nodes do
 		local u = nodeUi[n.id]
 		local v = views[n.id]
 		if not u or not v then
 			continue
 		end
+		u.button:SetAttribute("OnboardingKey", if n.id == startId then "SkillStart" else nil)
 		local look = RadialModel.look(v.state)
 		local a = accentOf(n.branch)
 		local was = u.look
