@@ -159,15 +159,15 @@ t.test("Luck branch: springs off Lucky Streak, feeds Luck and the Shiny chance, 
 	r = L.buy(CFG, p, "LuckyCharm", true)
 	t.ok(r.ok, r.code); t.eq((r.ranks :: any).LuckyCharm, 1)
 	local stats = D.treeStats(Tree, { LuckyCharm = 5, GoldRush = 5, Clover = 5, Jackpot = 1, FourLeaf = 2 })
-	t.near(stats.Luck, 0.15 + 0.2 + 0.15 + 0.25, 1e-9); t.near(stats.ShinyLuck, 0.1, 1e-9)
-	t.eq(Tree.luckStat, "Luck")
+	t.near(stats.Luck, 0.15 + 0.15, 1e-9); t.near(stats.ShinyLuck, 0.1, 1e-9); t.near(stats.TierLuck, 0.4 + 0.5, 1e-9)
+	t.eq(Tree.luckStat, "TierLuck")
 	-- the Jackpot needs another island
 	p.ranks = { CoinSense = 1, LuckyStreak = 1, LuckyCharm = 1, FourLeaf = 1, GoldRush = 1, RainbowEye = 1, Clover = 1 }
 	p.highestStage = 5
 	t.eq(L.buy(CFG, p, "Jackpot", true).reason, "Stage")
 	-- every node of the tree has words, an icon with real art, a branch colour and a stat the game reads
 	local src = ""
-	for _, path in { "src/Server/Data/Engine.luau", "src/Server/StatTree/TreeLogic.luau", "src/Server/Pets/PetDeps.luau", "src/Server/Data/Pass4.luau" } do
+	for _, path in { "src/Server/Data/Engine.luau", "src/Server/StatTree/TreeLogic.luau", "src/Server/Pets/PetDeps.luau", "src/Server/Data/Pass4.luau", "src/Server/Data/LuckTier.luau" } do
 		src ..= fs.readFile(path)
 	end
 	for _, file in fs.readDir("src/Server/Pets") do

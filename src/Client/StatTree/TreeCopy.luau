@@ -34,6 +34,7 @@ TreeCopy.stats = {
 	Coins = { label = "Coins", kind = "percent" },
 	Luck = { label = "Luck", kind = "percent" },
 	ShinyLuck = { label = "Shiny chance", kind = "percent" },
+	TierLuck = { label = "Gold luck", kind = "percent" },
 	OfflineRate = { label = "Away earnings rate", kind = "percent" },
 	OfflineHours = { label = "Away earnings time", kind = "hours" },
 	RewardCoins = { label = "Reward coins", kind = "percent" },
@@ -89,7 +90,7 @@ TreeCopy.nodes = {
 	GoldRush = { name = "Gold Rush", line = "Gold tames come more often.", icon = "golden" },
 	RainbowEye = { name = "Rainbow Eye", line = "Even more shiny creatures.", icon = "sparkle" },
 	Clover = { name = "Clover", line = "A little more luck on every tame.", icon = "stat_luck" },
-	Jackpot = { name = "Jackpot", line = "A huge jump in luck.", icon = "golden" },
+	Jackpot = { name = "Jackpot", line = "Gold and Rainbow tames a lot more often.", icon = "golden" },
 } :: { [string]: { name: string, line: string, icon: string } }
 
 -- Pass 7 icons come from Shared/Ui/Icons7 (the uploaded voxel set: Icons7.node, Icons7.branch). These are the old
