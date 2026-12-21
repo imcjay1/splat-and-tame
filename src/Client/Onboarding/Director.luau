@@ -26,7 +26,6 @@ local Guide = require(UI:WaitForChild("Guide"))
 local CueArbiter = require(UI:WaitForChild("CueArbiter"))
 local Motion = require(UI:WaitForChild("Motion"))
 local CameraLease = require(UI:WaitForChild("CameraLease")) :: any
-local Notify = require(UI:WaitForChild("Notify"))
 local Theme = require(UI:WaitForChild("Theme"))
 
 local Coach = require(script.Parent.Coach)
@@ -565,8 +564,8 @@ function Director.start()
 				end
 				if grew and not tipShown and tames >= 2 then
 					tipShown = true
-					-- side notices are retired (brand 8): the tip is a toast
-					Notify.text("onboardTip", Copy.tipCopies, "info", 5)
+					-- pass 11 QA3: no sentence toast ("Caught one before? You keep a copy..."): the "+1" PetPopup above
+					-- the animal is the whole message for a repeat catch
 				end
 			end
 		end)

@@ -506,7 +506,7 @@ local function buildGate(parent: Frame, prompt: ProximityPrompt, stageId: string
 	Paint.text(badge.face, { text = tostring(if stage then stage.index else ""), token = "heading", colour = C.ink, size = UDim2.fromScale(1, 1), zindex = 7 })
 	-- pass 11 QA2: while the wordless tutorial runs the card is pictures and numbers: no kicker, no stage name, and the
 	-- hint lines keep only their numbers (TutorialText)
-	local wordless = not FeatureGateClient.tutorialDone()
+	local wordless = FeatureGateClient.wordless() -- pass 11 QA3: gate cards stay wordless to stage 3
 	if R.island and d and not wordless then
 		Paint.text(face, { name = "Island", text = Copy.render(CP.gateKicker, { island = d.islandName, n = d.stage.index }), token = "label", colour = C.inkSoft,
 			align = Enum.TextXAlignment.Left, size = UDim2.fromOffset(R.island.w, R.island.h), position = UDim2.fromOffset(R.island.x, R.island.y), zindex = 5 })

@@ -241,8 +241,38 @@ export type Lay = {
 UnlockSummaryModel.PAD = 14
 UnlockSummaryModel.GAP = 10
 UnlockSummaryModel.CLOSE = 44 -- touch target
-UnlockSummaryModel.TILE_MAX = 84
-UnlockSummaryModel.TILE_MIN = 56
+UnlockSummaryModel.TILE_MAX = 96
+UnlockSummaryModel.TILE_MIN = 72 -- pass 11 QA3: 56 read as unreadable specks on a phone (p11d_05)
+UnlockSummaryModel.TILE_MIN_PX = 64 -- and never under this many screen px, whatever the UI scale
+UnlockSummaryModel.WORD_PX = 13 -- the tile word's text size (design px); it never shrinks below this
+UnlockSummaryModel.CHAR_W = 0.72 -- average width of an upper-case hero-font character, in text sizes
+
+-- The word under a tile's icon at a tile size: the number first, else the label if it fits at WORD_PX on one line,
+-- else its first word, else nil (icon only). Never cut to "SHOOT..." (pass 11 QA3, p11d_05).
+function UnlockSummaryModel.wordFits(word: string, tile: number): boolean
+	return #word * UnlockSummaryModel.CHAR_W * UnlockSummaryModel.WORD_PX <= tile - 10
+end
+function UnlockSummaryModel.tileWord(t: Tile, tile: number): string?
+	local cands: { string } = {}
+	local c = UnlockSummaryModel.countText(t)
+	if c then
+		table.insert(cands, c)
+	end
+	local l = UnlockSummaryModel.label(t.label)
+	if l then
+		table.insert(cands, l)
+		local first = string.match(l, "^(%S+)")
+		if first and first ~= l then
+			table.insert(cands, first)
+		end
+	end
+	for _, w in cands do
+		if UnlockSummaryModel.wordFits(w, tile) then
+			return w
+		end
+	end
+	return nil
+end
 UnlockSummaryModel.MARGIN = 12 -- clear of the screen edge and of an avoided panel
 
 -- The X's side in design points: CLOSE, or more when the UI is scaled down (at least 44 screen px).
@@ -318,7 +348,7 @@ end
 function UnlockSummaryModel.layout(viewW: number, viewH: number, n: number, top: number?, avoid: Rect?, compact: boolean?, scale: number?): Lay?
 	local M = UnlockSummaryModel.MARGIN
 	local C = UnlockSummaryModel.closeSize(scale)
-	local tileMin = math.max(UnlockSummaryModel.TILE_MIN, math.ceil(44 / math.max(scale or 1, 0.01)))
+	local tileMin = math.max(UnlockSummaryModel.TILE_MIN, math.ceil(UnlockSummaryModel.TILE_MIN_PX / math.max(scale or 1, 0.01)))
 	local t = math.max(M, top or M)
 	local full: Rect = { x = M, y = t, w = viewW - 2 * M, h = viewH - t - M }
 	local cmp = compact == true

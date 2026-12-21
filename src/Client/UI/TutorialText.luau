@@ -10,6 +10,7 @@ function TutorialText.numbersOnly(text: string): string
 	local plain = string.gsub(text, "<[^>]*>", "")
 	local out = {}
 	for tok in string.gmatch(plain, "[%d][%d,%./:%%]*[KMBT]?") do
+		tok = string.gsub(tok, "[,%./:]+$", "") -- "in 3:12." -> "3:12" (pass 11 QA3: no sentence full stop)
 		table.insert(out, tok)
 	end
 	return table.concat(out, "  ")

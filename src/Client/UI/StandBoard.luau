@@ -75,6 +75,12 @@ function StandBoard.clearOfHud(board: Rect, avoid: { Rect }, gap: number): boole
 end
 StandBoard.HUD_GAP = 12
 
+-- Pass 11 QA3 (Studio p11d_01: the Fire Rate board "...Rate 40" was cut off at the left edge of the spawn view):
+-- a board whose on-screen rect crosses a screen edge hides, full or compact. The walk-up card carries the same.
+function StandBoard.inView(board: Rect, viewW: number, viewH: number): boolean
+	return board.x >= 0 and board.y >= 0 and board.x + board.w <= viewW and board.y + board.h <= viewH
+end
+
 function StandBoard.size(full: boolean): { w: number, h: number }
 	return if full then StandBoard.FULL else StandBoard.COMPACT
 end

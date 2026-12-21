@@ -11,6 +11,8 @@
 --   FeatureGate.get(featureId), FeatureGate.reveal(featureId), FeatureGate.register(def)
 --   FeatureGate.hud[slotId]                    the feature behind each HUD slot ("always" = never hidden)
 --   FeatureGate.tutorialDone(data)             the wordless tutorial is over: reveal cards and the reward queue run
+--   FeatureGate.earlyPhase(data)               the first-session phase (tutorial through stage 3): every on-screen
+--                                              line is icons and numbers (UI/EarlyCopy, tests/qa11c_wordless)
 --
 -- Rules mirror Config.Unlocks where a feature exists there (tests/featuregate11.spec.luau pins them equal), so the
 -- server's padlock attribute and this module always agree. `tutorial = true` also waits for the tutorial.
@@ -92,6 +94,20 @@ function FeatureGate.tutorialDone(data: any): boolean
 	end
 	local ob = data.onboarding
 	return type(ob) == "table" and ob.done == true
+end
+
+-- Pass 11 QA3: the wordless first-session phase runs past the tutorial, until stage EARLY_END_STAGE opens (stage 3
+-- is the last early one) or the player has rebirthed. Toasts, the goal card, the gate chip and the stage strip keep
+-- to icons and numbers (at most two words) while it lasts.
+FeatureGate.EARLY_END_STAGE = 4
+function FeatureGate.earlyPhase(data: any): boolean
+	if type(data) ~= "table" then
+		return true
+	end
+	if num(data.rebirths, 0) > 0 then
+		return false
+	end
+	return num(data.highestStage, 1) < FeatureGate.EARLY_END_STAGE
 end
 
 function FeatureGate.ruleHolds(rule: Rule, data: any): boolean

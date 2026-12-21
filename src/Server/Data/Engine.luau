@@ -2231,6 +2231,19 @@ function Engine.create(deps: Deps)
 		end
 		s.petBuffs = { Paint = 0, Coins = 0, Luck = 0, Speed = 0, Reach = 0 }
 		s.treeStats = {}
+		-- pass 11 QA3: a reset run starts at level 1 with no XP: gains and level-ups queued before the reset are dropped,
+		-- so a batched XpGained / LevelUp cannot put the old level back on screen
+		local q = s.queue :: any
+		if type(q) == "table" then
+			if type(q.xp) == "table" then
+				q.xp = {}
+			end
+			if type(q.levelUps) == "table" then
+				q.levelUps = {}
+			end
+		end
+		s.xpPending = nil
+		s.data.level, s.data.xp, s.data.bonusPoints = 1, 0, 0
 		s.currentStage = nil
 		s.shopRestockId = -1
 		emit(s, "CoinsChanged", { coins = 0, delta = 0, reason = "Rebirth" })

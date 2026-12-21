@@ -109,7 +109,7 @@ t.test("a repeat catch's +1 never waits: it shows now or not at all", function()
 	t.eq(M.push(q, "d", { kind = "caught" }), "dropped", "no slot: dropped")
 	local c = M.look("caught")
 	t.ok(c.size < M.look("new").size and c.hold < M.look("new").hold, "small and quick")
-	t.eq(c.landSound, "", "quiet")
+	t.ok(c.landSound ~= "", "pass 11 QA3: the repeat beat has its tame pop (it read as flat)")
 end)
 
 t.test("rarer pets get a bigger popup", function()
@@ -185,9 +185,9 @@ local PRODUCERS: { { string } } = {
 	{ "src/Client/UI/LuckSpin.luau", "PetPopup.show(spec)", "luck spin and land (Gold, Rainbow, Cosmic)" },
 	{ "src/Client/UI/LuckSpin.luau", 'kind = if result.tierForced == true then "jackpot" else "luck"', "first-session jackpot" },
 	{ "src/Client/UI/UI.client.luau", 'Hatch.onLanded(function', "egg hatch result above the hatched pet" },
-	{ "src/Client/UI/UI.client.luau", '"shiny" elseif result.isNewToIndex == true then "new"', "shiny and new pet caught" },
-	{ "src/Client/UI/UI.client.luau", "petPopupFor(result)", "at each first-time reveal" },
-	{ "src/Client/UI/UI.client.luau", 'PetPopup.show({ kind = "caught"', "a repeat catch's +1 (was a top toast)" },
+	{ "src/Client/UI/TamePopupRoute.luau", 'return "shiny", "ui"', "shiny and new pet caught (pass 11 QA3: TamePopupRoute)" },
+	{ "src/Client/UI/UI.client.luau", 'petPopupFor(result, "reveal")', "at each first-time reveal" },
+	{ "src/Client/UI/UI.client.luau", 'petPopupFor(result, "toast")', "a repeat catch's +1 (was a top toast)" },
 	{ "src/Client/UI/UI.client.luau", "return Hatch.isPlaying()", "only the hatch screen makes a popup wait" },
 	{ "src/Client/UI/Cinematics.luau", "ui.cardHolder.Visible = false", "the reveal's screen card is gone (screen effects only)" },
 	{ "src/Client/UI/HatchModel.luau", "local podY = y0 + cardH + cardBleed + 12", "hatch screen: the card above the hatched pet" },

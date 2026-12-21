@@ -22,6 +22,8 @@ local ShopModel = require(script.Parent.ShopModel)
 local Ui = require(script.Parent.UiKit)
 local Audio = require(script.Parent.Audio)
 local Deps = require(script.Parent.Deps)
+local EarlyCopy = require(script.Parent.EarlyCopy)
+local FeatureGateClient = require(script.Parent.FeatureGateClient)
 
 local Toasts = {}
 
@@ -161,7 +163,7 @@ local function build(item: ToastQueue.Item)
 	local creatureIcon = Ui.creatureIcon(face, Deps.Config.Icons, iconFor[item.id], true, { Size = UDim2.fromOffset(ROW_H - 10, ROW_H - 10), Position = UDim2.fromOffset(8, 5), ZIndex = 5 })
 	if not creatureIcon then
 		local gs = math.min(32, ROW_H - 12)
-		local glyph = Ui.icon(ICON_GLYPH[item.tone] or "info", gs, Theme.colours.white, face)
+		local glyph = Ui.icon(style.icon or ICON_GLYPH[item.tone] or "info", gs, Theme.colours.white, face)
 		glyph.Position = UDim2.fromOffset(12, (ROW_H - gs) / 2)
 		glyph.ZIndex = 5
 	end
@@ -339,6 +341,16 @@ end
 
 function Toasts.showText(key: string, text: string, tone: string, seconds: number?, creatureId: string?, style: ToastQueue.Style?, count: number?)
 	local n = math.max(1, count or 1)
+	-- pass 11 QA3: the first-session phase (tutorial through stage 3) shows icons and numbers, never a sentence
+	if not (style and style.early) and FeatureGateClient.wordless() then
+		local line, icon = EarlyCopy.toast(key, text, nil)
+		if line == nil then
+			return
+		end
+		text = line
+		style = { tint = if style then style.tint else nil, compact = true, group = if style then style.group else nil,
+			groupMax = if style then style.groupMax else nil, icon = icon, early = true }
+	end
 	-- live2: a one-line toast is the small pill, so it sits tight under the coin plate (Cameron: it read as mid-screen)
 	if style == nil and #text <= 44 then
 		style = { compact = true }
@@ -468,7 +480,16 @@ function Toasts.show(key: string, params: { [string]: any }?)
 	-- ("Stage 4 unlocked", "Stage 5 unlocked") is a different message each time, so its text is part of its key:
 	-- two different unlocks stay two rows instead of becoming "Stage 5 unlocked x2".
 	local text = Copy.render(entry.text, params, numberFmt)
-	Toasts.showText(if params then key .. "|" .. text else key, text, entry.tone, entry.seconds, creatureId)
+	local style: ToastQueue.Style? = nil
+	if FeatureGateClient.wordless() then
+		local line, icon = EarlyCopy.toast(key, text, params)
+		if line == nil then
+			return
+		end
+		text = line
+		style = { compact = true, icon = icon, early = true }
+	end
+	Toasts.showText(if params then key .. "|" .. text else key, text, entry.tone, entry.seconds, creatureId, style)
 end
 
 -- Result code of a failed C2S Function -> toast.

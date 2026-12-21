@@ -42,13 +42,14 @@ export type Look = {
 	landSound: string, -- Sounds key on landing (a missing key plays nothing)
 	shake: boolean,
 	screenFlash: number, -- 0 none; screen-level flash peak (not a card)
+	punch: boolean, -- a quick scale punch of the badge on landing (the repeat-catch beat)
 }
 
 local function base(): Look
 	return {
 		size = 92, peak = 1.25, hold = 1.3, sparkles = 8, rays = false, raySeconds = 4, rim = 4, rainbow = false,
 		starfield = false, stars = 0, bob = 4, spin = false, count = false, flyTo = "pet", landSound = "Reveal",
-		shake = false, screenFlash = 0,
+		shake = false, screenFlash = 0, punch = false,
 	}
 end
 
@@ -58,13 +59,15 @@ function PetPopupModel.look(kind: string, tier: string?, rarityRank: number?): L
 	local l = base()
 	local rank = TIER_RANK[tier or "Normal"] or 0
 	if kind == "caught" then
-		-- a repeat catch: small, quick, quiet, "+1"
-		l.size = 64
-		l.peak = 1.15
-		l.hold = 0.8
-		l.sparkles = 6
-		l.bob = 2
-		l.landSound = ""
+		-- a repeat catch: quick but satisfying (pass 11 QA3: it read as flat): "+1" with a punch, a sparkle burst
+		-- and the tame pop, smaller than any new-pet or luck beat
+		l.size = 80
+		l.peak = 1.35
+		l.hold = 1.1
+		l.sparkles = 10
+		l.bob = 3
+		l.landSound = "tameCommon"
+		l.punch = true
 		return l
 	elseif kind == "new" or kind == "hatch" then
 		l.flyTo = "pets"

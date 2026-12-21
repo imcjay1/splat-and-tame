@@ -1488,7 +1488,7 @@ local function paintGoalReward()
 	end
 	local text: string? = nil
 	-- pass 11 QA1: the reward tail ("Gives 191 coins", "Pet slot: 2 stages") waits for the end of the tutorial
-	if goal.stageId and goal.id ~= "CrossBridge" and goal.id ~= "AllStages" and FeatureGateClient.tutorialDone() then
+	if goal.stageId and goal.id ~= "CrossBridge" and goal.id ~= "AllStages" and not FeatureGateClient.wordless() then
 		text = goalTail(goal.stageId, goalRewardAlt)
 	end
 	els.goalReward.Visible = text ~= nil
@@ -1525,7 +1525,7 @@ end
 -- The goal card text: the goal, then the next locked feature in a smaller, muted line.
 cardText = function(main: string): string
 	-- pass 11 QA1: no "Fire Rate unlocks after your first tame" during the wordless tutorial
-	if not nextUnlockLine or nextUnlockLine == "" or not FeatureGateClient.tutorialDone() then
+	if not nextUnlockLine or nextUnlockLine == "" or FeatureGateClient.wordless() then
 		return richEscape(main)
 	end
 	local size = math.max(11, math.floor(els.goalText.TextSize * 0.72))
@@ -1567,7 +1567,7 @@ setGoalText = function(main: string)
 		end
 		withLine = false -- the objective matters more than the next-unlock hint
 	end
-	goalLineShown = withLine and nextUnlockLine ~= nil and nextUnlockLine ~= "" and FeatureGateClient.tutorialDone()
+	goalLineShown = withLine and nextUnlockLine ~= nil and nextUnlockLine ~= "" and not FeatureGateClient.wordless()
 	refitGoal()
 end
 
@@ -1578,7 +1578,7 @@ local numbersOnly = TutorialText.numbersOnly
 local goalWords: (Goals.Goal) -> string
 goalTextFor = function(g: Goals.Goal): string
 	local text = goalWords(g)
-	if not FeatureGateClient.tutorialDone() then
+	if FeatureGateClient.wordless() then -- pass 11 QA3: through stage 3 ("Claim your milestone" was a sentence)
 		return numbersOnly(text)
 	end
 	return text

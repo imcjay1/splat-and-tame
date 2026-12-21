@@ -628,7 +628,10 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 		if spec.kind == "caught" then
 			mult.Visible = true
 			mult.Text = "+1"
-			Motion.pop(mult, { peak = 1.3 })
+			Motion.pop(mult, { peak = 1.4 })
+		end
+		if look.punch and not reduced then
+			Motion.punch(badge, 0.18)
 		end
 		-- the number: how much stronger the pet is, counting up
 		if look.count and tierDef.power > 1 then

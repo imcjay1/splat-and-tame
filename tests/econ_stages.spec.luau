@@ -580,6 +580,18 @@ t.test("devReset sends every v2 path and clears transient state", function()
 	_ = ctx
 end)
 
+t.test("pass 11 QA3: devReset starts at level 1 with no XP, and drops queued XP and level-ups", function()
+	local s = newSession()
+	s.data.level, s.data.xp, s.data.bonusPoints = 7, 40, 3
+	s.queue.xp = { { amount = 50, reason = "Tame" } }
+	s.queue.levelUps = { { level = 8, points = 1 } }
+	s.xpPending = { amount = 10, reason = "Tame", biggest = 10 }
+	E.devReset(s, NOW)
+	t.eq(s.data.level, 1); t.eq(s.data.xp, 0); t.eq(s.data.bonusPoints, 0)
+	t.ok(s.queue.dirty.level and s.queue.dirty.xp, "level and xp sent")
+	t.eq(#s.queue.xp, 0); t.eq(#s.queue.levelUps, 0); t.eq(s.xpPending, nil)
+end)
+
 t.test("devUnlock by stage id opens everything before it; island ids stop at stage 1", function()
 	local s = newSession()
 	t.ok(E.devUnlock(s, "Meadow_12")); t.eq(s.data.highestStage, 12); t.ok(s.data.stages.Meadow_11 and not s.data.stages.Meadow_13)

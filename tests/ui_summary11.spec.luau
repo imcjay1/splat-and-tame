@@ -379,6 +379,67 @@ t.test("runtime: BuyPanel opening under an open summary moves it clear", functio
 	env.viewport = nil
 end)
 
+------------------------------------------------------------------------ pass 11 QA3 (p11d_05)
+local FG = require("../src/Shared/Logic/FeatureGate") :: any
+t.test("QA3: readable tiles and whole words at phone, iPad and two PC sizes", function()
+	for _, sz in { { 844, 390, true }, { 1180, 820, true }, { 1280, 720, false }, { 1199, 655, false } } do
+		local info = Layout.compute(sz[1], sz[2], sz[3], nil)
+		local tag = string.format("%dx%d", sz[1], sz[2])
+		for _, n in { 3, 6, 9 } do
+			local lay = Model.layout(info.viewW, info.viewH, n, 40, nil, info.compact, info.scale)
+			t.ok(lay ~= nil, tag .. " lays out " .. n)
+			if lay then
+				t.ok(lay.tile * info.scale >= Model.TILE_MIN_PX - 0.5, string.format("%s n=%d tile %.0f screen px", tag, n, lay.tile * info.scale))
+				t.ok(lay.closeSize * info.scale >= 44 - 0.5, tag .. " X at least 44 px")
+				for _, f in FG.list() do
+					local w = Model.tileWord({ key = f.id, kind = "feature", icon = f.reveal.icon, label = f.reveal.words }, lay.tile)
+					if w then
+						t.ok(Model.wordFits(w, lay.tile), tag .. " " .. w .. " fits")
+						t.ok(not string.find(w, "...", 1, true), tag .. " never cut")
+					end
+				end
+			end
+		end
+	end
+	t.eq(Model.tileWord({ key = "a", kind = "feature", icon = "skills", label = "SHOOT FASTER" }, 72), "SHOOT", "a long label keeps its first word")
+	t.eq(Model.tileWord({ key = "b", kind = "level", icon = "level_up", count = 2, countPrefix = "Lv", label = "LEVEL" }, 72), "Lv 2", "numbers first")
+end)
+
+t.test("QA3 runtime: the X is drawn (two bars, no image) and late tiles are full size", function()
+	local p = openFresh(4)
+	t.ok(p ~= nil)
+	if p then
+		local close = env.find(p, "Close")
+		t.ok(close ~= nil, "a close button")
+		local bars = 0
+		for _, d in close:GetDescendants() do
+			if d.Name == "X" then
+				bars += 1
+			end
+			t.ok(not (d.Name == "Icon" and d.ClassName == "ImageLabel"), "no image X")
+		end
+		t.eq(bars, 2, "two drawn bars")
+		Present.enqueue({ id = "lateQA3", show = function(done: () -> ())
+			done()
+		end, summary = { { key = "lateQA3", kind = "stamp", icon = "medal", count = 1 } } })
+		env.runDelays = true
+		Present.enqueue({ id = "lateQA3b", show = function(done: () -> ())
+			done()
+		end, summary = { { key = "lateQA3b", kind = "quest", icon = "quests", count = 1 } } })
+		env.runDelays = false
+		for _, d in p:GetDescendants() do
+			if d:GetAttribute("TileKey") == "lateQA3b" then
+				local sc = d:FindFirstChildOfClass("UIScale")
+				t.ok(sc == nil or sc.Scale == 1, "a late tile lands at full size")
+			end
+			if d.Name == "Word" then
+				t.ok(d.TextTruncate == nil or tostring(d.TextTruncate) ~= "Enum.TextTruncate.AtEnd", "no truncation")
+			end
+		end
+	end
+	closeAll()
+end)
+
 t.test("runtime: no warnings from the headless runs", function()
 	local bad = {}
 	for _, w in env.warnings do
