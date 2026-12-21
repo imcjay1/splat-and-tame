@@ -265,7 +265,8 @@ function PaintLayout.hintIcon(guide: string, waiting: boolean?): string
 		return "skillpoint"
 	end
 	if guide == "FirstCreature" or guide == "Creatures" then
-		return "pets"
+		return "tame" -- pass 11: the wordless bubble shows the act (paint and tame), not the Pets button
+
 	elseif guide == "Bridge" then
 		return "island"
 	end
@@ -274,7 +275,7 @@ function PaintLayout.hintIcon(guide: string, waiting: boolean?): string
 		return ({ FireRate = "stat_firerate", PaintPower = "stat_paint", Range = "stat_range", PenSpace = "pen" } :: any)[stand] or "coin"
 	end
 	if string.match(guide, "^Gate:") then
-		return "map"
+		return "gate"
 	end
 	local hud = string.match(guide, "^Hud:(%w+)$")
 	if hud then

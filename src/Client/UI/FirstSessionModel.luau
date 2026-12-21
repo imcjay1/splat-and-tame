@@ -11,6 +11,11 @@
 --   * in the first `gapWindowSeconds`, two cards are never closer than `minGapSeconds`.
 -- Exempt: what the player caused and is waiting to see: the gate moment, tame reveals, the hatch sequence, panels.
 -- After the window, or in any later session, everything shows as before.
+-- Pass 11 (docs/ftue11.md): before any of that, the wordless tutorial. Until it is over (Logic/FeatureGate.tutorialDone:
+-- the second stage is open, or the flow was skipped) NOTHING queued for the centre shows, exempt items included, and
+-- nothing is downgraded to a toast: it all waits and is released, one at a time, the moment the tutorial ends. The
+-- reward moments the tutorial is built on are not queue items: tame reveals, the jackpot and the hatch run as reveals
+-- (Present.hold), which this budget never sees.
 
 local FirstSessionModel = {}
 
@@ -35,16 +40,28 @@ function FirstSessionModel.classify(id: string): Class
 	return "exempt"
 end
 
-export type State = { firstSession: boolean, start: number, tamed: boolean, shown: { number } }
+export type State = { firstSession: boolean, start: number, tamed: boolean, shown: { number }, tutorialDone: boolean, tutorialEndedAt: number? }
 
-function FirstSessionModel.new(firstSession: boolean, start: number): State
-	return { firstSession = firstSession, start = start, tamed = false, shown = {} }
+-- tutorialDone defaults to true so an older caller (and every later session) keeps the pass 9 rules.
+function FirstSessionModel.new(firstSession: boolean, start: number, tutorialDone: boolean?): State
+	return { firstSession = firstSession, start = start, tamed = false, shown = {}, tutorialDone = tutorialDone ~= false, tutorialEndedAt = nil }
+end
+
+-- The runtime reports the tutorial's end once (FeatureGate.tutorialDone turned true).
+function FirstSessionModel.endTutorial(st: State, now: number)
+	if not st.tutorialDone then
+		st.tutorialDone = true
+		st.tutorialEndedAt = now
+	end
 end
 
 -- "show" (record it with `shown`), "wait" (and the seconds to wait before asking again; math.huge = until the first
 -- tame), or "downgrade" (show the toast form instead; only offered when the item has one).
 function FirstSessionModel.decide(st: State, class: Class, now: number, hasDowngrade: boolean?): (string, number)
 	local cfg = FirstSessionModel.config
+	if not st.tutorialDone then
+		return "wait", math.huge
+	end
 	if class == "exempt" or not st.firstSession then
 		return "show", 0
 	end

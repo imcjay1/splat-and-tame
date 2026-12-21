@@ -148,6 +148,7 @@ end)
 -- Roblox's PlayerList covered the top-right HUD column; our compact list opens on Tab under the stage strip.
 Leaderboard.init(root)
 Stands.init()
+require(script.Parent.StandGate).init() -- pass 11: locked stands are absent
 local StandSigns = require(UI.StandSigns)
 StandSigns.init(Stands.levelFor)
 Stands.onLevel(StandSigns.repaint)

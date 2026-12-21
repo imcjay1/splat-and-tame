@@ -42,7 +42,7 @@ Copy.hints = {
 -- One-off lines.
 Copy.tipCopies = "Caught one before? You keep a copy. Copies power up pets later."
 Copy.petCallout = "Your pet helps!"
-Copy.stepDone = "Nice!"
+Copy.stepDone = "" -- pass 11: wordless; the green tick, confetti and chime say it
 Copy.ready = { title = "You're ready!", sub = "Go and tame the sky" }
 Copy.firstCreatureName = "Puff Bun"
 

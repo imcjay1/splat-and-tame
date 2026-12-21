@@ -11,6 +11,8 @@
 local UI = script.Parent.Parent:WaitForChild("UI")
 local Present = require(UI:WaitForChild("Present"))
 local Announce = require(UI:WaitForChild("UnlockAnnounce"))
+local FeatureGateClient = require(UI:WaitForChild("FeatureGateClient"))
+local RevealCard = require(UI:WaitForChild("RevealCard"))
 
 local Card = require(script.Parent.Card)
 local Copy = require(script.Parent.OnboardingCopy)
@@ -24,8 +26,9 @@ local UnlockCards = {}
 local POINT_SECONDS = 6 -- how long "Show me" keeps the pointer on the button
 
 -- Whether a feature has a card (the rest unlock with the button burst alone).
+-- pass 11: every feature with a FeatureGate reveal has a card (the wordless RevealCard)
 function UnlockCards.has(featureId: string): boolean
-	return Model.unlockCard(Copy, featureId) ~= nil
+	return FeatureGateClient.FeatureGate.reveal(featureId) ~= nil or Model.unlockCard(Copy, featureId) ~= nil
 end
 
 -- Whether something other than a toast announces this feature: its unlock card, or an onboarding intro card (the
@@ -105,6 +108,14 @@ end
 -- Queues the card (or the gate beat). Returns false when the feature has no card, or when it was already announced
 -- this session (a gate beat, an intro card or a toast said it): call onClose yourself then.
 function UnlockCards.show(featureId: string, onClose: (() -> ())?): boolean
+	-- pass 11 (Cameron, 21 Dec): one wordless reveal card per unlock: big icon, a short demo, at most four words. It
+	-- queues through Present, so it never shows during the tutorial and never stacks.
+	if FeatureGateClient.FeatureGate.reveal(featureId) ~= nil then
+		if not UnlockCards.claim(featureId, "card") then
+			return false
+		end
+		return RevealCard.show(featureId, onClose)
+	end
 	local c = Model.unlockCard(Copy, featureId)
 	if not c then
 		return false

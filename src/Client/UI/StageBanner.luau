@@ -127,6 +127,14 @@ local function beatFor(featureId: string): BeatSpec
 			end
 		end
 	end
+	-- pass 11 (FeatureGate): the beat is wordless like every reveal: the feature's icon and its four words, no body
+	local okFg, FGC = pcall(require, script.Parent.FeatureGateClient)
+	if okFg and type(FGC) == "table" then
+		local rv = (FGC :: any).FeatureGate.reveal(featureId)
+		if rv then
+			title, body, icon = rv.words, nil, rv.icon
+		end
+	end
 	return {
 		kind = "unlock", featureId = featureId, accent = accent, icon = icon, title = title, body = body, showMe = showMe,
 		onDone = function()

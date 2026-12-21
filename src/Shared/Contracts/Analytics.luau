@@ -108,6 +108,11 @@ Analytics.Custom = {
 		notes = "Pass 10. A free starter pod was nested (which: Starter | Overnight). value = minutes into the session." },
 	ArrivalShown = { value = "seconds", fields = { "mode" }, clientReported = true,
 		notes = "Pass 10. The first-join arrival moment played. mode: Drop (camera drop and splash) | Splash (reduced motion). value = seconds from the join cover lifting." },
+	-- pass 11 first ten minutes (ftue/nolook11, docs/ftue11.md)
+	TutorialDone = { value = "seconds", fields = { "how" }, clientReported = true,
+		notes = "Pass 11. The wordless tutorial ended (FeatureGate.tutorialDone: the second stage opened). value = seconds since the session began; how: gate." },
+	JackpotShown = { value = "seconds", fields = { "finish" }, clientReported = true,
+		notes = "Pass 11. The first-session jackpot reveal played (Config.FirstSession.jackpot). value = seconds since the session began." },
 	TomorrowPreview = { value = "sessionMinutes", fields = { "kind" }, clientReported = true,
 		notes = "Pass 10. The first-session tomorrow toast showed. kind: Gift | Nest. value = minutes into the session." },
 	SpinUsed = { value = "spinsTotal", fields = { "kind", "segmentId" }, clientReported = false,
