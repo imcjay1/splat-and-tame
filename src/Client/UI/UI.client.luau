@@ -362,6 +362,9 @@ end)
 Panels.setHudHitTest(Hud.sideRects) -- a side-button tap while a panel is open switches to that panel
 Guide.init()
 ChestHint.init()
+-- pass 11 island11: the island portals (buy card, unlock sequence, walk-in travel, beacons)
+local IslandPortals = require(script.Parent.IslandPortals)
+IslandPortals.init()
 -- clean11: one guidance cue, and only the tutorial's own (home targets, the goal card) until the first gate opens
 do
 	local CueArbiter = require(script.Parent.CueArbiter)
@@ -399,9 +402,16 @@ local function refreshGuides()
 	local wanted: { [string]: boolean } = {}
 	for _, b in GuideModel.beams(goal.id, goal.stageId, if nextLocked then nextLocked.id else nil, goal.id == "UnlockReady") do
 		local target = findTagged(if b.part == "Waypoint" then World.Tags.Waypoint else World.Tags.StageGate, b.stageId)
+		local style = b.style
+		-- island11: an island's first gate stands on that island, out of reach: point at the summit portal that sells it
+		local portal = if b.part ~= "Waypoint" then IslandPortals.portalFor(b.stageId) else nil
+		if portal then
+			target = portal
+			style = IslandPortals.guideStyle(b.stageId) or style
+		end
 		if target then
 			wanted[b.key] = true
-			Guide.set(b.key, target, gold, if b.key == "bridge" then 12 else 10, b.style)
+			Guide.set(b.key, target, gold, if b.key == "bridge" then 12 else 10, style)
 		end
 	end
 	for _, key in { "bridge", "gate" } do

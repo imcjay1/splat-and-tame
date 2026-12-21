@@ -265,6 +265,10 @@ function StageModel.nodeAction(state: any, stageId: string, currentId: string?):
 		return "travel"
 	end
 	if isUnlocked(state, stageId) then
+		-- island11: an island's first stage (bought at a portal, not walked to) is a straight trip from the map
+		if string.match(stageId, "_01$") and stageId ~= "Meadow_01" then
+			return "travel"
+		end
 		return "walk"
 	end
 	return "locked"

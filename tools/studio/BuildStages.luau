@@ -546,6 +546,81 @@ local function rolePiece(placed: { [string]: { any } }, role: string, p: { numbe
 	return nil
 end
 
+-- Pass 11 island11: the island portal arch (functional.islandPortal; Shared/Logic/IslandPortal). Two stone pillars and a
+-- lintel with a glowing keystone in the destination island's colour, a neon rim round the doorway, the swirl disc, and
+-- the Doorway Part tagged IslandPortal (StageId, To, Back) that the server measures UnlockStage reach from and the
+-- client (UI/IslandPortals) watches. A gold Beam from the keystone 400 studs up is the beacon: built disabled, the
+-- client turns it on per player (locked: a tall gold beacon; open: a thin thread). The client colours the swirl and
+-- adds the particles, the board and the unlock sequence. `at` faces the way the player walks in (toward the waypoint).
+local PORTAL_TINT: { [string]: Color3 } = {
+	Meadow = Color3.fromRGB(123, 201, 111), Candy = Color3.fromRGB(255, 143, 199),
+	Crystal = Color3.fromRGB(154, 216, 255), Storm = Color3.fromRGB(63, 224, 208),
+}
+local PORTAL_STONE = Color3.fromRGB(236, 226, 205)
+local PORTAL_TRIM = Color3.fromRGB(255, 196, 60)
+local function buildIslandPortal(func: Instance, at: CFrame, stageId: string, po: any): Model
+	local to = tostring(po.to or "")
+	local tint = PORTAL_TINT[(string.split(to, "_"))[1]] or PORTAL_TRIM
+	local m = newModel("IslandPortal", func)
+	local function block(name: string, size: Vector3, offset: Vector3, colour: Color3, material: Enum.Material, collide: boolean): Part
+		local b = Instance.new("Part")
+		b.Name = name
+		b.Anchored = true
+		b.Size = size
+		b.CFrame = at * CFrame.new(offset)
+		b.Color = colour
+		b.Material = material
+		b.CanCollide = collide
+		b.CanQuery = collide
+		b.CanTouch = false
+		b.CastShadow = material ~= Enum.Material.Neon
+		b.TopSurface = Enum.SurfaceType.Smooth
+		b.BottomSurface = Enum.SurfaceType.Smooth
+		b.Parent = m
+		return b
+	end
+	for _, side in { -1, 1 } do
+		local x = side * 7.25
+		block("Plinth", Vector3.new(3.6, 1.4, 3.6), Vector3.new(x, 0.7, 0), PORTAL_STONE, Enum.Material.Slate, true)
+		block("Pillar", Vector3.new(2.6, 17, 2.6), Vector3.new(x, 9.9, 0), PORTAL_STONE, Enum.Material.Slate, true)
+		block("Band", Vector3.new(3, 0.8, 3), Vector3.new(x, 13.5, 0), PORTAL_TRIM, Enum.Material.SmoothPlastic, true)
+		block("RimSide", Vector3.new(0.6, 16.6, 0.6), Vector3.new(side * 5.65, 9.3, 0), tint, Enum.Material.Neon, false)
+	end
+	block("Lintel", Vector3.new(18.5, 2.6, 3.2), Vector3.new(0, 19.7, 0), PORTAL_STONE, Enum.Material.Slate, true)
+	block("LintelTrim", Vector3.new(18.9, 0.6, 3.4), Vector3.new(0, 18.4, 0), PORTAL_TRIM, Enum.Material.SmoothPlastic, true)
+	block("RimTop", Vector3.new(11.9, 0.6, 0.6), Vector3.new(0, 17.6, 0), tint, Enum.Material.Neon, false)
+	local key = block("Keystone", Vector3.new(4, 4, 3.6), Vector3.new(0, 21.6, 0), tint, Enum.Material.Neon, true)
+	key.CFrame = key.CFrame * CFrame.Angles(0, 0, math.rad(45))
+	local swirl = block("Swirl", Vector3.new(0.3, 11, 11), Vector3.new(0, 9.3, 0), tint, Enum.Material.Neon, false)
+	swirl.Shape = Enum.PartType.Cylinder
+	swirl.CFrame = at * CFrame.new(0, 9.3, 0) * CFrame.Angles(0, math.rad(90), 0)
+	swirl.Transparency = 0.35
+	local door = invisiblePart("Doorway", Vector3.new(10, 16, 4), at * CFrame.new(0, 8.6, 0), m)
+	tag(door, "IslandPortal", { StageId = stageId, To = to, Back = po.back == true })
+	local a0 = Instance.new("Attachment")
+	a0.Name = "BeaconFrom"
+	a0.Position = Vector3.new(0, 3, 0)
+	a0.Parent = key
+	local a1 = Instance.new("Attachment")
+	a1.Name = "BeaconTo"
+	a1.WorldPosition = key.Position + Vector3.new(0, 400, 0)
+	a1.Parent = key
+	local beam = Instance.new("Beam")
+	beam.Name = "Beacon"
+	beam.Attachment0, beam.Attachment1 = a0, a1
+	beam.Width0, beam.Width1 = 4, 2
+	beam.FaceCamera = true
+	beam.LightEmission = 1
+	beam.Color = ColorSequence.new(PORTAL_TRIM)
+	beam.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.15), NumberSequenceKeypoint.new(1, 1) })
+	beam.Segments = 1
+	beam.Enabled = false
+	beam.Parent = key
+	m.PrimaryPart = door
+	m.WorldPivot = at
+	return m
+end
+
 function BuildStages.buildStage(stageId: string, layoutOverride: any?): (Model, any)
 	assert(RunService:IsEdit() or not RunService:IsRunning(), "BuildStages runs in Edit mode only")
 	local s = S()
@@ -756,10 +831,14 @@ function BuildStages.buildStage(stageId: string, layoutOverride: any?): (Model, 
 	end
 	local gp = rolePiece(placed, "gliderPad", nil)
 	local glider = f.gliderPad or (gp and { p = gp.pc.p, yaw = gp.pc.yaw })
-	if glider then
+	-- pass 11 island11: an island portal replaces the summit glider (the pad art stays as the portal's floor)
+	if glider and not f.islandPortal then
 		local part = invisiblePart("GliderPad", Vector3.new(8, 1, 8), padTop(glider.p, glider.yaw, "gliderPad", glider.kit or DEFAULT_KIT.glider), func)
 		part.CanTouch = true
 		tag(part, "GliderPad", { StageId = stageId, To = glider.to })
+	end
+	if f.islandPortal then
+		buildIslandPortal(func, cfAt(f.islandPortal.p, f.islandPortal.yaw), stageId, f.islandPortal)
 	end
 	if f.alphaSpot then
 		local a = invisiblePart("AlphaSpot", Vector3.new(4, 1, 4), cfAt(f.alphaSpot.p) * CFrame.new(0, 0.5, 0), func)

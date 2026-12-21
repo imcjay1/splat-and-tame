@@ -757,6 +757,8 @@ def meadow_20(spec):
         s.rects.append((x - 8, z - 8, x + 8, z + 8))
     s.add("O_GliderPad_A", 44, 0, 168, 270, cls="func", role="gliderPad")
     s.func["gliderPad"] = {"p": [44, 0, 168], "yaw": 270, "to": "Candy_01"}
+    # pass 11 island11: the island portal (replaces the glider; BuildStages builds the arch, World/Portals buys and travels)
+    s.func["islandPortal"] = {"p": [44, 0, 168], "yaw": 0, "to": "Candy_01"}
     s.occ += [(44, 168, 9)]
     s.keep += [(0, 128, 16)]
     s.outpost((-40, 160), 90, [(-44, 98), (-44, 114), (-44, 130), (-44, 146)], altar_xz=(-24, 160), altar_yaw=90, stand_yaw=90)
