@@ -19,7 +19,9 @@ local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) ::
 local LuckAura = {}
 
 local AURA = "LuckAura"
-local UID_ATTRS = { "PetUid", World.CreatureAttributes.Uid }
+-- PenUid: pen display copies (Server PenDisplay) carry PenUid, not PetUid; without it the pen never got its aura
+local UID_ATTRS = { "PetUid", "PenUid", World.CreatureAttributes.Uid }
+local TIER_ATTR: string = World.CreatureAttributes.LuckTier or "LuckTier"
 local SPARKLE = "rbxasset://textures/particles/sparkles_main.dds"
 
 local function tierByUid(): { [string]: string }
@@ -43,9 +45,17 @@ local function uidOf(model: Instance): string?
 	return nil
 end
 
+-- The tier for a model: its own LuckTier attribute (pen copies, pass 11 QA1), else the pen entry with its uid.
+function LuckAura.tierFor(attrTier: any, uid: string?, tiers: { [string]: string }): string?
+	if type(attrTier) == "string" and attrTier ~= "" and attrTier ~= "Normal" then
+		return attrTier
+	end
+	return if uid then tiers[uid] else nil
+end
+
 local function dress(model: Model, tiers: { [string]: string })
 	local uid = uidOf(model)
-	local tier = if uid then tiers[uid] else nil
+	local tier = LuckAura.tierFor(model:GetAttribute(TIER_ATTR), uid, tiers)
 	local old = model:FindFirstChild(AURA, true)
 	if tier == nil then
 		if old then
@@ -101,7 +111,7 @@ local function scan(root: Instance?)
 	end
 	local tiers = tierByUid()
 	for _, d in root:GetDescendants() do
-		if d:IsA("Model") and uidOf(d) ~= nil then
+		if d:IsA("Model") and (uidOf(d) ~= nil or d:GetAttribute(TIER_ATTR) ~= nil) then
 			dress(d, tiers)
 		end
 	end
@@ -111,12 +121,12 @@ local function watch(m: Instance)
 	if not m:IsA("Model") then
 		return
 	end
-	for _, a in UID_ATTRS do
+	for _, a in { "PetUid", "PenUid", World.CreatureAttributes.Uid, TIER_ATTR } do
 		m:GetAttributeChangedSignal(a):Connect(function()
 			dress(m :: Model, tierByUid())
 		end)
 	end
-	if uidOf(m) then
+	if uidOf(m) or m:GetAttribute(TIER_ATTR) ~= nil then
 		dress(m, tierByUid())
 	end
 end

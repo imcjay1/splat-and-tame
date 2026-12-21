@@ -63,7 +63,8 @@ local EconBudget = {
 		{ id = "ComboStreak", minutes = 0.04, perHour = 25, maxMinutes = 0.2, xpLevelShare = 0, podsPerHour = 0, luckMinutesPerHour = 0, live = true },
 		-- Species or stage mastery levels.
 		-- (pass 10: its pod reservation 0.25 -> 0.2 an hour, to make room for StarterNest below; it is not built yet)
-		{ id = "Mastery", minutes = 1.0, perHour = 0.5, maxMinutes = 2, xpLevelShare = 0.10, podsPerHour = 0.2, luckMinutesPerHour = 0, live = false },
+		-- (pass 11 QA1: 0.2 -> 0.175 an hour, to make room for FirstHatch below)
+		{ id = "Mastery", minutes = 1.0, perHour = 0.5, maxMinutes = 2, xpLevelShare = 0.10, podsPerHour = 0.175, luckMinutesPerHour = 0, live = false },
 		-- Retention.stamps (live since progression/stamps9): frequent early (5 to 8 a session on Puffmeadow), so each
 		-- pays 1.5% of the current gate; the thing (the stamp, a skill point every 5) is the reward. The pacing model
 		-- pays stamps where they happen, so it never streams this source.
@@ -72,6 +73,10 @@ local EconBudget = {
 		-- at minute 3 of the first session, then an Overnight egg once that is collected). No coins; about 0.05 pods an
 		-- hour over the first 40 hours. minutes is the validator's floor, not a payout.
 		{ id = "StarterNest", minutes = 0.01, perHour = 0.05, maxMinutes = 0.01, xpLevelShare = 0, podsPerHour = 0.05, luckMinutesPerHour = 0, live = true },
+		-- Config.FirstSession.firstHatch (pass 11, live): one free Meadow Pod per account, ever, hatched on first entering
+		-- Clover Steps (floored at Epic). No coins; one pod over the first 40 hours is 0.025 an hour. minutes is the
+		-- validator's floor, not a payout.
+		{ id = "FirstHatch", minutes = 0.01, perHour = 0.025, maxMinutes = 0.01, xpLevelShare = 0, podsPerHour = 0.025, luckMinutesPerHour = 0, live = true },
 	} :: { Source },
 }
 

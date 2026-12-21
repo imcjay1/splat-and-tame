@@ -90,6 +90,9 @@ type Sign = {
 	burst: ParticleEmitter,
 	lastTier: number?,
 	flashUntil: number,
+	gui: BillboardGui,
+	spots: { Vector3 },
+	spot: number,
 }
 local signs: { [Model]: Sign } = {}
 
@@ -139,7 +142,12 @@ local function build(plot: Model, pen: BasePart): Sign
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "PenSign"
 	gui.Size = UDim2.fromScale(SIGN_SIZE.X, SIGN_SIZE.Y) -- studs: shrinks with distance like the world
-	gui.StudsOffsetWorldSpace = signOffset(plot, pen) + Vector3.new(0, SIGN_HEIGHT, 0)
+	local side = signOffset(plot, pen)
+	local spots: { Vector3 } = {}
+	for _, o in Logic.spots({ side.X, side.Z }, SIGN_HEIGHT) do
+		table.insert(spots, Vector3.new(o[1], o[2], o[3]))
+	end
+	gui.StudsOffsetWorldSpace = spots[1]
 	gui.MaxDistance = SIGN_RANGE
 	gui.LightInfluence = 0
 	gui.ResetOnSpawn = false
@@ -229,7 +237,7 @@ local function build(plot: Model, pen: BasePart): Sign
 
 	anchor.Parent = plot
 	return { plot = plot, anchor = anchor, title = title, rate = rate, coin = coin, stream = stream, burst = burst,
-		lastTier = nil, flashUntil = 0 }
+		lastTier = nil, flashUntil = 0, gui = gui, spots = spots, spot = 1 }
 end
 
 local function update(s: Sign)
@@ -301,7 +309,60 @@ local function watch(plot: Instance)
 	end
 end
 
+-- Pass 11 QA1: keep each sign off the HUD cards. Twice a second (not per frame), project every candidate spot of each
+-- sign in range and move the sign to the first one clear of the HUD blocks (HubSignLogic.pickSpot).
+local Hud: any = nil
+local HUD_GAP = 8
+local function placeSigns()
+	local cam = Workspace.CurrentCamera
+	if not cam then
+		return
+	end
+	if Hud == nil then
+		Hud = optional({ "UI", "Hud" }) or false
+	end
+	if not Hud or type(Hud.blockRects) ~= "function" then
+		return
+	end
+	local okA, avoid = pcall(Hud.blockRects)
+	if not okA or type(avoid) ~= "table" or #avoid == 0 then
+		return
+	end
+	local camPos = cam.CFrame.Position
+	local right, up = cam.CFrame.RightVector, cam.CFrame.UpVector
+	for _, s in signs do
+		local base = s.anchor.Position
+		if (base - camPos).Magnitude <= SIGN_RANGE then
+			local rects: { Logic.Rect? } = {}
+			for i, o in s.spots do
+				local c = base + o
+				local half = right * (SIGN_SIZE.X / 2) + up * (SIGN_SIZE.Y / 2)
+				local a, onA = cam:WorldToViewportPoint(c - half)
+				local b, onB = cam:WorldToViewportPoint(c + half)
+				if onA or onB then
+					rects[i] = { x = math.min(a.X, b.X), y = math.min(a.Y, b.Y), w = math.abs(b.X - a.X), h = math.abs(b.Y - a.Y) }
+				end
+			end
+			local pick = Logic.pickSpot(rects, avoid, HUD_GAP, s.spot)
+			if pick ~= s.spot then
+				s.spot = pick
+				s.gui.StudsOffsetWorldSpace = s.spots[pick]
+			end
+		end
+	end
+end
+
 function PlotSigns.start()
+	task.spawn(function()
+		while true do
+			task.wait(0.5)
+			local ok, err = pcall(placeSigns)
+			if not ok then
+				warn("PlotSigns: " .. tostring(err))
+				task.wait(5)
+			end
+		end
+	end)
 	task.spawn(function()
 		local folder = Workspace:WaitForChild(World.Folders.Plots, 60)
 		if not folder then

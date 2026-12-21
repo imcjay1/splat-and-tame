@@ -33,7 +33,7 @@ local TreeCopy = require(script.Parent.TreeCopy)
 local TreeModel = require(script.Parent.TreeModel)
 
 local T7: any = Theme7
-local C = T7.colour
+local C = T7.colours
 local RadialView = {}
 
 local LOCK = "skilltree"
@@ -732,7 +732,16 @@ function RadialView.open(branch: string?)
 		return
 	end
 	if not gui then
-		build()
+		-- a half-built screen opens blank: on any build error drop it, say why, and try again next open
+		local okB, errB = pcall(build)
+		if not okB then
+			warn("RadialView: building the skill tree failed: " .. tostring(errB))
+			if gui then
+				(gui :: ScreenGui):Destroy()
+				gui = nil
+			end
+			return
+		end
 	end
 	local g = gui :: ScreenGui
 	isOpenNow = true

@@ -9,6 +9,7 @@
 --   model: PenHome (Vector3, pivot at home), PenRadius, PenHeight, PenFoot (pivot above the lowest
 --          point), PenValue (income per second before global multipliers), PenAirborne,
 --          PenArrivedAt (server time, only for a creature added after the pen first filled)
+--          LuckTier (pass 11: "Gold" | "Rainbow" | "Cosmic", absent for Normal)
 --   pen folder: PenCenter (Vector3, floor top centre), PenSize (Vector3), PenYaw, PenValueTotal
 
 local Workspace = game:GetService("Workspace")
@@ -119,6 +120,10 @@ local function add(pen: PlayerPen, owned: any)
 	model:SetAttribute("PenUid", owned.uid)
 	model:SetAttribute("Rarity", owned.rarity)
 	model:SetAttribute("Finish", owned.finish)
+	-- pass 11 QA1: the luck tier rides on the model (LuckAura dresses it; absent for Normal)
+	if type(owned.tier) == "string" and owned.tier ~= "Normal" then
+		model:SetAttribute(World.CreatureAttributes.LuckTier, owned.tier)
+	end
 	-- Pen copies only: cap the footprint so a Secret (20 studs wild) does not fill the pen. The wild
 	-- model is a separate clone and keeps full size.
 	-- Measured on the oriented box and capped at its diagonal, so the cap holds at every yaw the pen
@@ -191,7 +196,14 @@ function PenDisplay.sync(player: Player, penList: { any }, penPart: BasePart?)
 	local added = 0
 	for i = 1, math.min(MAX_SHOWN, #ranked) do
 		local owned = ranked[i]
-		if not pen.entities[owned.uid] then
+		local have = pen.entities[owned.uid]
+		if have then
+			-- pass 11 QA1: a tier that changed after the copy was made (DevHooks forcetier) follows on the model
+			local want = if type(owned.tier) == "string" and owned.tier ~= "Normal" then owned.tier else nil
+			if have.model:GetAttribute(World.CreatureAttributes.LuckTier) ~= want then
+				have.model:SetAttribute(World.CreatureAttributes.LuckTier, want)
+			end
+		else
 			add(pen, owned)
 			added += 1
 			if added >= ADD_PER_SYNC then

@@ -90,4 +90,61 @@ function HubSignLogic.signSpot(spawn: { number }?, pen: { number }, halfWidth: n
 	return { sx * halfWidth, sz * halfWidth }
 end
 
+-- Pass 11 QA1: "Your Pen" / "Free Plot" sat behind HUD cards. A sign tries its spots in order (its side fence at
+-- the usual height, lower, the other fence, then low over the pen's middle) and takes the first whose screen rect is
+-- clear of every HUD rect by `gap` px. The current spot is kept while it is clear (no flicker); when none is clear,
+-- the one with the least overlap wins.
+export type Rect = { x: number, y: number, w: number, h: number }
+
+function HubSignLogic.overlap(a: Rect, b: Rect, gap: number): number
+	local w = math.min(a.x + a.w, b.x + b.w + gap) - math.max(a.x, b.x - gap)
+	local h = math.min(a.y + a.h, b.y + b.h + gap) - math.max(a.y, b.y - gap)
+	if w <= 0 or h <= 0 then
+		return 0
+	end
+	return w * h
+end
+
+local function covered(r: Rect, avoid: { Rect }, gap: number): number
+	local n = 0
+	for _, a in avoid do
+		n += HubSignLogic.overlap(r, a, gap)
+	end
+	return n
+end
+
+-- rects[i] is spot i's screen rect (nil when off screen). Returns the spot to use.
+function HubSignLogic.pickSpot(rects: { Rect? }, avoid: { Rect }, gap: number, current: number?): number
+	local cur = current or 1
+	local cr = rects[cur]
+	if cr and covered(cr, avoid, gap) == 0 then
+		return cur
+	end
+	local best, bestCover = cur, math.huge
+	for i = 1, #rects do
+		local r = rects[i]
+		if r then
+			local c = covered(r, avoid, gap)
+			if c == 0 then
+				return i
+			end
+			if c < bestCover then
+				best, bestCover = i, c
+			end
+		end
+	end
+	return best
+end
+
+-- The spots a sign tries, as { x, y, z } stud offsets from the pen anchor: `side` is signSpot's { x, z }.
+function HubSignLogic.spots(side: { number }, height: number): { { number } }
+	return {
+		{ side[1], height, side[2] },
+		{ side[1], height - 3, side[2] },
+		{ -side[1], height, -side[2] },
+		{ -side[1], height - 3, -side[2] },
+		{ 0, height - 4, 0 },
+	}
+end
+
 return HubSignLogic

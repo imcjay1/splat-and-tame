@@ -703,7 +703,7 @@ t.test("fix2: Daily streak card and colour roles (N19, N14)", function()
 	-- card's one action is the panel's only green button
 	t.ok(string.find(map, 'variant = "quiet", text = Copy.buttons.home', 1, true) ~= nil, "Home is a quiet header action")
 	t.eq(string.find(map, 'variant = "blue"', 1, true), nil, "no blue Home slab")
-	t.ok(string.find(map, 'variant = "primary", text = M.travel', 1, true) ~= nil, "Travel here is the primary")
+	t.ok(string.find(map, 'variant = "primary", text = "", icon = "arrow_right", form = form, Size = btnSize, Position = btnPos, ZIndex = 6, audio = api.audio, Name = "Travel"', 1, true) ~= nil, "Travel is the primary (pass 11: an arrow, no words)")
 end)
 
 ------------------------------------------------------------------------ QA round 3 (qa/ui7_report3.md)

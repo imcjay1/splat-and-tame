@@ -7,7 +7,9 @@
 --     ownership for that player to exactly that set, so a free-player run is possible; Studio only), "state",
 --     "offline" (arg = seconds away: adds what the pen would have earned under the player's offline rules as pending
 --     coins and sends OfflineSummary, so the welcome-back card can be tested without leaving; Studio only),
---     "copies" (arg = "<CreatureId> <n>" or { creatureId, n }: adds n copies of that species; Studio only)
+--     "copies" (arg = "<CreatureId> <n>" or { creatureId, n }: adds n copies of that species; Studio only),
+--     pass 11: "luck" (arg = tier luck multiplier, 0 or "off" clears), "tutorial_done" (ends the wordless tutorial),
+--     "forcetier" (arg = Normal | Gold | Rainbow | Cosmic: every tame lands that tier; "off" clears)
 -- The hook exists because command-bar code gets its own copy of every module, so it cannot require
 -- DataService and see the live profiles.
 
@@ -20,6 +22,17 @@ local DataService = require(script.Parent.DataService)
 local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Config")) :: any
 
 local DevCommands = {}
+
+-- Pass 11 QA1: a tier id from Config.LuckTiers (the forcetier hook).
+function DevCommands.isTier(id: string): boolean
+	local cfg = Config.LuckTiers
+	for _, t in (if type(cfg) == "table" and type(cfg.tiers) == "table" then cfg.tiers else {}) do
+		if type(t) == "table" and t.id == id then
+			return true
+		end
+	end
+	return false
+end
 
 -- Pass ids named by a "passes" arg. nil = invalid (an id that is not a pass).
 local function parsePasses(arg: any): { [string]: boolean }?
@@ -142,6 +155,24 @@ local function run(player: Player, action: string, arg: any): { [string]: any }
 	elseif action == "flock" then
 		local CreatureService = require(script.Parent.Parent.Creatures.CreatureService) :: any
 		CreatureService.devFlockIn(tonumber(arg) or 15)
+	elseif action == "luck" then
+		-- pass 11 QA1: "luck <mult>" pins the tier luck for this session ("luck off" or 0 clears)
+		local n = tonumber(arg)
+		if n ~= nil and (n ~= n or n < 0 or n > 1e6) then
+			return { ok = false, error = "luck needs a number from 0 to 1e6 (0 or off clears)" }
+		end
+		DataService.devLuck(player, if n and n > 0 then n else nil)
+	elseif action == "tutorial_done" then
+		if not DataService.devTutorialDone(player) then
+			return { ok = false, error = "profile not loaded" }
+		end
+	elseif action == "forcetier" then
+		-- pass 11 QA1: "forcetier <Normal|Gold|Rainbow|Cosmic>": every tame this session lands that tier ("off" clears)
+		local tier = if type(arg) == "string" and arg ~= "" and arg ~= "off" then arg else nil
+		if tier ~= nil and not DevCommands.isTier(tier) then
+			return { ok = false, error = "unknown tier " .. tostring(arg) }
+		end
+		DataService.devForceTier(player, tier)
 	elseif action ~= "state" then
 		return { ok = false, error = "unknown action " .. tostring(action) }
 	end

@@ -13,6 +13,7 @@ local BlasterLink = require(script.Parent.BlasterLink)
 local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
+local FeatureGateClient = require(script.Parent.FeatureGateClient)
 local Format = require(script.Parent.Format)
 local Goals = require(script.Parent.Goals)
 local HudModel = require(script.Parent.HudModel)
@@ -90,7 +91,6 @@ local penShakeAt = 0
 -- The HUD's own side buttons, registered through HudSlots like every feature's (pass 4). `featureId` puts the
 -- Config.Unlocks lock on the button; order comes from HudModel.slotOrder.
 -- Pass 7: colours, 3D icons, order and group (main rail or utility row) come from HudSlots / HudModel by id.
-local UserInputService = game:GetService("UserInputService")
 local buttonDefs = {
 	{ id = "quests", label = Copy.quests.title, icon = "quests", featureId = "Quests" },
 	{ id = "pets", label = Copy.buttons.pets, icon = "pets", featureId = "Pets" },
@@ -103,8 +103,10 @@ local buttonDefs = {
 }
 -- The Players tile on touch devices (keyboards also have Tab). QA ui7b m6: every touch device gets it (Studio's phone emulator also reports a keyboard, which hid it); on a compact
 -- phone it lives in the "more" fan.
+-- Pass 11 QA1: every device. Settings and Players are the two tiles a brand-new player sees (FeatureGate.hud
+-- "always"); a PC player found no Players button (Tab still opens the same list).
 local function wantsPlayersTile(): boolean
-	return UserInputService.TouchEnabled
+	return true
 end
 local buttonHandlers: { [string]: () -> () } = {}
 local badgeOn: { [string]: number } = {} -- side button id -> badge count (0 = no badge)
@@ -1049,6 +1051,24 @@ function Hud.plateRects(): { { x: number, y: number, w: number, h: number } }
 	return out
 end
 
+-- Pass 11 QA1: every HUD block on screen (coins, goal, strip, rails...) in viewport px, for world signs that must not
+-- sit behind HUD cards ("Your Pen" / "Free Plot" were clipped, World/PlotSigns).
+function Hud.blockRects(): { { x: number, y: number, w: number, h: number } }
+	local out = {}
+	local dy: number? = nil
+	for _, blk in blocks do
+		local g = blk.inner
+		if blk.group.Parent and blk.group.Visible and blk.group.GroupTransparency < 0.5 and g.AbsoluteSize.X > 0 then
+			if dy == nil then
+				local sg = g:FindFirstAncestorOfClass("ScreenGui")
+				dy = if sg and not sg.IgnoreGuiInset then game:GetService("GuiService"):GetGuiInset().Y else 0
+			end
+			table.insert(out, { x = g.AbsolutePosition.X, y = g.AbsolutePosition.Y + (dy :: number), w = g.AbsoluteSize.X, h = g.AbsoluteSize.Y })
+		end
+	end
+	return out
+end
+
 function Hud.coinsTarget(): GuiObject?
 	return els.coinIcon
 end
@@ -1406,7 +1426,8 @@ local function paintGoalReward()
 		return
 	end
 	local text: string? = nil
-	if goal.stageId and goal.id ~= "CrossBridge" and goal.id ~= "AllStages" then
+	-- pass 11 QA1: the reward tail ("Gives 191 coins", "Pet slot: 2 stages") waits for the end of the tutorial
+	if goal.stageId and goal.id ~= "CrossBridge" and goal.id ~= "AllStages" and FeatureGateClient.tutorialDone() then
 		text = goalTail(goal.stageId, goalRewardAlt)
 	end
 	els.goalReward.Visible = text ~= nil
@@ -1442,7 +1463,8 @@ end
 
 -- The goal card text: the goal, then the next locked feature in a smaller, muted line.
 cardText = function(main: string): string
-	if not nextUnlockLine or nextUnlockLine == "" then
+	-- pass 11 QA1: no "Fire Rate unlocks after your first tame" during the wordless tutorial
+	if not nextUnlockLine or nextUnlockLine == "" or not FeatureGateClient.tutorialDone() then
 		return richEscape(main)
 	end
 	local size = math.max(11, math.floor(els.goalText.TextSize * 0.72))
@@ -1487,15 +1509,8 @@ end
 
 -- pass 11 (docs/ftue11.md): during the wordless tutorial the goal card keeps its icon tile, bar and numbers only
 -- ("3/5", "120/250"): the words come back the moment the tutorial ends (FeatureGate.tutorialDone).
-local FeatureGateClient = require(script.Parent.FeatureGateClient)
-local function numbersOnly(text: string): string
-	local plain = string.gsub(text, "<[^>]*>", "")
-	local out = {}
-	for tok in string.gmatch(plain, "[%d][%d,%./%%]*") do
-		table.insert(out, tok)
-	end
-	return table.concat(out, "  ")
-end
+local TutorialText = require(script.Parent.TutorialText)
+local numbersOnly = TutorialText.numbersOnly
 local goalWords: (Goals.Goal) -> string
 goalTextFor = function(g: Goals.Goal): string
 	local text = goalWords(g)

@@ -11,6 +11,7 @@ local RunService = game:GetService("RunService")
 local Audio = require(script.Parent.Audio)
 local AnnounceModel = require(script.Parent.AnnounceModel)
 local ClientState = require(script.Parent.ClientState)
+local TutorialHold = require(script.Parent.TutorialHold)
 local Copy = require(script.Parent.Copy)
 local CreatureIcon = require(script.Parent.CreatureIcon)
 local Deps = require(script.Parent.Deps)
@@ -288,6 +289,9 @@ function Banners.init(_root: Instance)
 		local now = os.clock()
 		if current and now >= current.until_ then
 			hide()
+		end
+		if TutorialHold.active() then
+			return -- pass 11 QA1: banners wait in `pending` until the wordless tutorial is over
 		end
 		local top = pending[1]
 		if top and (current == nil or top.priority > current.priority) then

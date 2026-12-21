@@ -138,6 +138,9 @@ World.CreatureAttributes = {
 	-- Client aim and the server's shot check both use it (Shared/Logic/HitVolume).
 	HitCentre = "HitCentre", -- Vector3: box centre in pivot space
 	HitSize = "HitSize", -- Vector3: full box size (visible bounds plus HitVolume.margin)
+	-- pass 11 QA1 (contract addition): the luck tier on a pen display copy ("Gold" | "Rainbow" | "Cosmic"; absent for
+	-- Normal), set by Server/Creatures/PenDisplay so the aura and tests can see it on the model
+	LuckTier = "LuckTier",
 }
 
 -- Player attributes (server sets on the Player instance, for quick reads by any script)

@@ -23,6 +23,7 @@ local Motion = require(UI:WaitForChild("Motion"))
 local Notify = require(UI:WaitForChild("Notify"))
 local Theme = require(UI:WaitForChild("Theme"))
 local Toasts = require(UI:WaitForChild("Toasts"))
+local TutorialHold = require(UI:WaitForChild("TutorialHold"))
 local Guide = require(UI:WaitForChild("Guide")) :: any
 
 local R = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("Retention4")) :: any
@@ -178,24 +179,28 @@ Net.onEvent("LevelUp", function(level: any, points: any, rewards: any)
 			end
 		end
 	end
-	if m.big then
-		Events.client:emit(Events.Names.CelebrationQueued, { kind = "LevelUp", id = tostring(level) })
-		Notify.levelUp({ level = level, big = true, rows = rows })
-	else
-		-- the banner: big gold "LEVEL 6" punching in at the top centre, the point under it
-		local at = screenCentre() - Vector2.new(0, 120)
-		Audio.play("petLevelUp", 0.7)
-		Motion.floatText(at, render(RC.level.title, { level = level }), Theme.grad.gold.top, { size = 52 })
-		task.delay(0.2, function()
-			Motion.floatText(at + Vector2.new(0, 48), RC.level.point, Theme.grad.good.top, { size = 26 })
-		end)
-		Motion.confetti(at, 16, { Theme.grad.gold.top, Theme.grad.good.top, Theme.colours.white })
-	end
-	local skills = HudSlots.get("skills")
-	if skills then
-		skills.pulse(5)
-		skills.setBadge(if type(points) == "number" then points else 1)
-	end
+	-- pass 11 QA1: the "LEVEL N" banner is a top-centre moment, so it waits for the tutorial (TutorialHold); one per
+	-- player, the latest level wins
+	TutorialHold.run("levelUp", function()
+		if m.big then
+			Events.client:emit(Events.Names.CelebrationQueued, { kind = "LevelUp", id = tostring(level) })
+			Notify.levelUp({ level = level, big = true, rows = rows })
+		else
+			-- the banner: big gold "LEVEL 6" punching in at the top centre, the point under it
+			local at = screenCentre() - Vector2.new(0, 120)
+			Audio.play("petLevelUp", 0.7)
+			Motion.floatText(at, render(RC.level.title, { level = level }), Theme.grad.gold.top, { size = 52 })
+			task.delay(0.2, function()
+				Motion.floatText(at + Vector2.new(0, 48), RC.level.point, Theme.grad.good.top, { size = 26 })
+			end)
+			Motion.confetti(at, 16, { Theme.grad.gold.top, Theme.grad.good.top, Theme.colours.white })
+		end
+		local skills = HudSlots.get("skills")
+		if skills then
+			skills.pulse(5)
+			skills.setBadge(if type(points) == "number" then points else 1)
+		end
+	end)
 end)
 
 ------------------------------------------------------------------------ rush quests

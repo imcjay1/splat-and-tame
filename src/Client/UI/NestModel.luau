@@ -113,6 +113,36 @@ function NestModel.soonest(list: { Slot }): Slot?
 	return best
 end
 
+-- Pass 11 QA1: the pedestal sign is wordless. "empty": the pod icon and a bobbing arrow down at the nest; "growing":
+-- a ring of lit dots (progress) round the pod and a clock ("3:12", "1:05:00"); "ready": the pod wobbles with a tick.
+export type Glyph = { mode: string, eggId: string?, progress: number?, time: string? }
+function NestModel.glyph(list: { Slot }): Glyph
+	for _, s in list do
+		if s.status == "ready" then
+			return { mode = "ready", eggId = s.eggId }
+		end
+	end
+	local g = NestModel.soonest(list)
+	if g then
+		return { mode = "growing", eggId = g.eggId, progress = g.progress or 0, time = NestModel.clockText(g.left or 0) }
+	end
+	return { mode = "empty" }
+end
+
+-- Digits only: "3:12", "1:05:00".
+function NestModel.clockText(seconds: number): string
+	local s = math.max(0, math.ceil(seconds - 1e-9))
+	if s >= 3600 then
+		return string.format("%d:%02d:%02d", s // 3600, (s % 3600) // 60, s % 60)
+	end
+	return string.format("%d:%02d", s // 60, s % 60)
+end
+
+-- How many of `dots` ring dots are lit for a progress in 0..1.
+function NestModel.litDots(progress: number, dots: number): number
+	return math.clamp(math.floor(progress * dots + 1e-9), 0, dots)
+end
+
 function NestModel.timeText(seconds: number): string
 	local s = math.max(0, math.ceil(seconds - 1e-9))
 	if s >= 3600 then
