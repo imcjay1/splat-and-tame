@@ -291,6 +291,7 @@ Icons7.goal = {
 	["UpgradeFor"] = "upgrade",
 }
 Icons7.setting = {
+	["autoFire"] = "lightning",
 	["lowEffects"] = "lightning",
 	["music"] = "music",
 	["reducedMotion"] = "clock",
