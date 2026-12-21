@@ -12,6 +12,7 @@ local Deps = require(script.Parent.Deps)
 local PromptUi = require(script.Parent.PromptUi)
 local GateSigns = require(script.Parent.GateSigns)
 local Ui = require(script.Parent.UiKit)
+local WalkUp = require(script.Parent.WalkUp)
 
 local Interact = {}
 
@@ -62,23 +63,75 @@ end
 
 -- 16 Dec (walk-up buying): the pod shop and egg altars open their buy panel by themselves when the player walks up
 -- (once per approach) and close it when they walk away; E or a tap still opens it too.
-local function autoOpen(prompt: ProximityPrompt, name: string, open: () -> (), panels: any?)
-	local opened = false
-	prompt.PromptShown:Connect(function()
-		if not opened and not (panels and panels.isOpen()) then
-			opened = true
-			open()
+-- approach11: this used to follow PromptShown / PromptHidden, which looped (Panels.open turns every prompt off, the
+-- prompt hid, the panel closed, prompts came back, it opened again: Cameron's "opens and closes so fast"). Now one
+-- distance check at 10 Hz runs the WalkUp rule (open at the reach, close only 6 studs further out after 0.4 s, not
+-- while the player is tapping it, no re-open for 0.5 s after they close it).
+type Walk = { anchor: Part, prompt: ProximityPrompt, inst: Instance, name: string, open: () -> () }
+local walks: { [string]: Walk } = {}
+local walkN = 0
+local function autoOpen(prompt: ProximityPrompt, name: string, open: () -> (), inst: Instance)
+	walkN += 1
+	local key = name .. ":" .. walkN
+	walks[key] = { anchor = prompt.Parent :: Part, prompt = prompt, inst = inst, name = name, open = open }
+	inst.Destroying:Once(function()
+		walks[key] = nil
+	end)
+end
+
+local function runWalkUp(panels: any)
+	local Players = game:GetService("Players")
+	local UserInputService = game:GetService("UserInputService")
+	local state = WalkUp.new()
+	local function showing(): boolean
+		local cur = state.current
+		local w = cur and walks[cur]
+		return w ~= nil and panels.current() == w.name
+	end
+	-- a tap or click on the open panel keeps it open while the player drifts
+	UserInputService.InputBegan:Connect(function(input, processed)
+		if processed and showing() then
+			local t = input.UserInputType
+			if t == Enum.UserInputType.Touch or t == Enum.UserInputType.MouseButton1 or t == Enum.UserInputType.Gamepad1 then
+				WalkUp.touch(state, os.clock())
+			end
 		end
 	end)
-	prompt.PromptHidden:Connect(function()
-		if opened and panels and panels.current() == name then
-			panels.close()
+	task.spawn(function()
+		while true do
+			task.wait(0.1)
+			local char = Players.LocalPlayer.Character
+			local root = char and char:FindFirstChild("HumanoidRootPart")
+			if root and root:IsA("BasePart") then
+				local targets: { [string]: WalkUp.Target } = {}
+				for key, w in walks do
+					if w.anchor.Parent and w.inst:GetAttribute("FgHidden") ~= true and w.prompt.Enabled ~= false then
+						targets[key] = { d = (w.anchor.Position - root.Position).Magnitude, r = w.prompt.MaxActivationDistance }
+					end
+				end
+				local mine = showing()
+				local blocked = panels.isOpen() and not mine
+				local act = WalkUp.step(state, os.clock(), targets, mine or state.current == nil, blocked)
+				if act then
+					local w = walks[act.key]
+					if act.kind == "close" then
+						local was = w and w.name
+						if was and panels.current() == was then
+							panels.close()
+						end
+					elseif w and not (act.kind == "switch" and w.name == "eggs" and panels.current() == "eggs") then
+						w.open() -- one pod shop panel lists every pod: walking between pod slots keeps it as it is
+					end
+				end
+			end
 		end
-		opened = false
 	end)
 end
 
 function Interact.init(openPanel: (string, any?) -> (), panels: any?)
+	if panels then
+		runWalkUp(panels)
+	end
 	hook(Tags.EggStand, function(inst, anchor)
 		local prompt = makePrompt(anchor, { action = Copy.prompts.eggs.action, object = Copy.prompts.eggs.object, distance = Deps.World.EggStandBuyRadius })
 		local function open()
@@ -86,7 +139,7 @@ function Interact.init(openPanel: (string, any?) -> (), panels: any?)
 			openPanel("eggs", { slot = inst:GetAttribute("Slot") })
 		end
 		prompt.Triggered:Connect(open)
-		autoOpen(prompt, "eggs", open, panels)
+		autoOpen(prompt, "eggs", open, inst)
 	end, nil, function(cf: CFrame, size: Vector3): (Vector3, number?)
 		-- same rule as the upgrade stands: chest-height anchor, reach matching the server's nearest-part check
 		local at, reach = Anchoring.promptSpec(cf.Position, size, Deps.World.EggStandBuyRadius)
@@ -131,7 +184,7 @@ function Interact.init(openPanel: (string, any?) -> (), panels: any?)
 			openPanel("stageEgg", { stageId = stageId })
 		end
 		prompt.Triggered:Connect(open)
-		autoOpen(prompt, "stageEgg", open, panels)
+		autoOpen(prompt, "stageEgg", open, inst)
 	end)
 end
 

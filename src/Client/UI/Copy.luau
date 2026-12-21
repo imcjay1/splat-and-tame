@@ -961,4 +961,17 @@ Copy.blasters = {
 	revealToast = "{name}  x{mult}",
 }
 
+-- approach11: the compact world label over each landmark (LandmarkLabels). At most 2 words each (LandmarkModel.words).
+Copy.landmarks = {
+	shop = "Pod Shop",
+	daily = "Free Gift",
+	rebirth = "Rebirth",
+	index = "Index",
+	leaderboard = "Top Players",
+	luck = "Luck",
+	portal = "Travel",
+	skills = "Skills",
+	forge = "Fuse",
+}
+
 return Copy

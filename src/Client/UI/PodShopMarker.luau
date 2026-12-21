@@ -1,7 +1,6 @@
 --!strict
 -- The Pod Shop in the world (pass 10). Roblox runtime, client only.
---   * a floating "Pod Shop" sign with a bouncing pod over the hub's pod stands, drawn over the world and readable from
---     far away, so a kid always knows where to go;
+--   * (approach11: the floating "Pod Shop" sign moved to LandmarkLabels, a compact pill that fades in as you walk up)
 --   * PodShopMarker.target(): the anchor the guide arrow points at (Targets key "PodShop");
 --   * PodShopMarker.point(seconds): "walk to the pod shop" hints call this to show the gold guide arrow and path for a
 --     while (GuidePath), until they arrive or the time is up.
@@ -9,20 +8,12 @@
 -- OnboardingTarget with GuideKey "PodShop" wins when the orchestrator places one.
 
 local CollectionService = game:GetService("CollectionService")
-local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
 
-local Blocks7 = require(script.Parent.Blocks7)
 local Deps = require(script.Parent.Deps)
-local FeatureGateClient = require(script.Parent.FeatureGateClient)
-local HatchCopy = require(script.Parent.HatchCopy)
-local Motion = require(script.Parent.Motion)
-local Theme7 = require(script.Parent.Theme7)
-local Ui = require(script.Parent.UiKit)
 
 local PodShopMarker = {}
 
-local T = Theme7
 local RISE = 15 -- studs above the stands: clear of the shop prop
 local seen: { [Instance]: Vector3 } = {}
 local anchor: Part? = nil
@@ -52,45 +43,8 @@ local function ensureAnchor(): Part
 	part.Transparency = 1
 	part.Size = Vector3.new(1, 1, 1)
 	part.Parent = Workspace
-	local gui = Instance.new("BillboardGui")
-	gui.Name = "PodShopSign"
-	gui.Size = UDim2.fromOffset(210, 96)
-	gui.AlwaysOnTop = true
-	gui.MaxDistance = 160 -- clean11: the hub plaza, not the whole map
-	-- clean11: absent until the pod shop is open (one less billboard over a fresh player's spawn)
-	gui.Enabled = FeatureGateClient.isUnlocked("EggShop")
-	gui.LightInfluence = 0
-	gui.ResetOnSpawn = false
-	gui.Adornee = part
-	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
-	local plate = Instance.new("Frame")
-	plate.Name = "Plate"
-	plate.AnchorPoint = Vector2.new(0.5, 1)
-	plate.Position = UDim2.fromScale(0.5, 1)
-	plate.Size = UDim2.fromOffset(190, 40)
-	plate.BackgroundColor3 = Ui.rgb(T.colours.white)
-	plate.BorderSizePixel = 0
-	plate.Parent = gui
-	Ui.corner(plate, 20)
-	Ui.stroke(plate, 3, T.colours.ink)
-	local label = Instance.new("TextLabel")
-	label.Name = "Label"
-	label.BackgroundTransparency = 1
-	label.Size = UDim2.new(1, -16, 1, 0)
-	label.Position = UDim2.fromOffset(8, 0)
-	label.FontFace = Blocks7.font(T.typeFont("heading"))
-	label.TextSize = 22
-	label.TextColor3 = Ui.rgb(T.colours.ink)
-	label.Text = HatchCopy.pod.shopMarker
-	label.Parent = plate
-	local icon = Blocks7.icon("egg", 52, gui)
-	icon.Name = "Pod"
-	icon.AnchorPoint = Vector2.new(0.5, 0)
-	icon.Position = UDim2.new(0.5, 0, 0, 0)
-	if not Motion.isReduced() then
-		-- a slow bob: a looping tween, not per-frame code
-		Motion.loop(icon, 0.9, "sine", { Position = UDim2.new(0.5, 0, 0, 6) }, true)
-	end
+	-- approach11: no sign of its own any more. The big white "Pod Shop" pill took a fifth of an iPad screen; the
+	-- compact LandmarkLabels pill over the pod stands replaces it. This part is only the guide arrow's target.
 	anchor = part
 	return part
 end
@@ -129,14 +83,6 @@ function PodShopMarker.init()
 	end
 	CollectionService:GetInstanceAddedSignal(tag):Connect(function(inst)
 		task.defer(add, inst) -- a model's pivot is right once it is parented
-	end)
-	FeatureGateClient.onChanged(function()
-		local a = anchor
-		local gui = Players.LocalPlayer:FindFirstChild("PlayerGui")
-		local sign = gui and gui:FindFirstChild("PodShopSign")
-		if a and sign and sign:IsA("BillboardGui") then
-			sign.Enabled = FeatureGateClient.isUnlocked("EggShop")
-		end
 	end)
 end
 
