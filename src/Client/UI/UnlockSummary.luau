@@ -63,6 +63,13 @@ local avoidProbe: (() -> { x: number, y: number, w: number, h: number }?)? = nil
 function UnlockSummary.setAvoidProbe(fn: (() -> { x: number, y: number, w: number, h: number }?)?)
 	avoidProbe = fn
 end
+UnlockSummary.HOLD = 9
+local holdProbe: () -> boolean = function()
+	return false
+end
+function UnlockSummary.setHoldProbe(fn: () -> boolean)
+	holdProbe = fn
+end
 local function avoidPx(): { x: number, y: number, w: number, h: number }?
 	if avoidProbe then
 		local ok, r = pcall(avoidProbe :: any)
@@ -495,6 +502,11 @@ function UnlockSummary.tick(): boolean
 		if left then
 			UnlockSummary.schedule(left + 0.03)
 		end
+		return false
+	end
+	-- a pet popup is up: let it finish first, so the two never share the screen (at most HOLD seconds)
+	if holdProbe() and now - st.lastAt < UnlockSummary.HOLD then
+		UnlockSummary.schedule(UnlockSummary.POLL)
 		return false
 	end
 	local lay = measure(math.min(#st.pending, Model.MAX_TILES + 1))

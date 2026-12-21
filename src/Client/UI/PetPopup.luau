@@ -44,6 +44,7 @@ export type Spec = {
 	uid: string?, -- the creature / pet uid (the anchor); nil = the player's character
 	wildUid: string?, -- the uid of the wild creature that was caught (TameResult.wildUid)
 	creatureId: string?, -- for the pet icon
+	finish: string?, -- finish id: a Shiny or Gold catch shows its own body on the animal
 	tier: string?, -- luck tier (Normal, Gold, Rainbow, Cosmic)
 	colour: number?, -- rim colour for non-luck kinds (rarity colour)
 	rank: number?, -- rarity rank (Common 1 .. Secret 7): rarer pets get a bigger moment
@@ -58,6 +59,18 @@ local queue = PetPopupModel.newQueue()
 local busy: (uid: string?) -> boolean = function()
 	return false
 end
+-- The unlock panel is open: it is a centre card, so a popup waits for it rather than drawing over it (and the panel
+-- waits for a popup, PetPopup.active). Both leave by themselves within seconds, so neither can hold the other for good.
+local panelOpen: () -> boolean = function()
+	return false
+end
+function PetPopup.setPanelProbe(fn: () -> boolean)
+	panelOpen = fn
+end
+function PetPopup.active(): boolean
+	return queue.count > 0
+end
+
 local petsButton: () -> GuiObject? = function()
 	return nil
 end
@@ -620,7 +633,7 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 		local m = anchor.model
 		if anchor.held and m:IsA("Model") and spec.creatureId then
 			m:SetAttribute("LuckTier", t)
-			pcall(PetDress.still, m, spec.creatureId, "Meadow", nil, 0)
+			pcall(PetDress.still, m, spec.creatureId, "Meadow", spec.finish, 0)
 			TierFx.set(m, t)
 			TierFx.burst(m, t)
 		end
@@ -687,6 +700,10 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 			rung(TIER_STEP[tier] or 1)
 		else
 			paint(nil, colour)
+			local m = anchor.model
+			if anchor.held and m:IsA("Model") and spec.creatureId and spec.finish and spec.finish ~= "None" then
+				pcall(PetDress.still, m, spec.creatureId, "Meadow", spec.finish, 0)
+			end
 			if look.rays then
 				if raysBack then
 					Motion.tween(raysBack, 0.3, "standard", { ImageTransparency = 0.25 })
@@ -756,7 +773,11 @@ start = function(key: string, spec: Spec)
 	-- a cinematic or the hatch screen has this pet: wait (polled, not per frame) until it is done
 	local waited = 0
 	local function go()
-		if busy(spec.uid) and waited < BUSY_WAIT then
+		if panelOpen() and spec.kind == "caught" then
+			finished(key) -- a repeat catch is only worth showing now
+			return
+		end
+		if (busy(spec.uid) or panelOpen()) and waited < BUSY_WAIT then
 			waited += 0.25
 			task.delay(0.25, go)
 			return

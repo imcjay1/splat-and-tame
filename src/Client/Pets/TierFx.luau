@@ -59,7 +59,7 @@ local function cycle()
 					any = true
 					local k = 0.5 + 0.5 * math.sin(now * math.pi * 2 / l.spec.pulse)
 					if l.hl then
-						l.hl.FillColor = c3(0x24085E):Lerp(c3(0x7A2BFF), k)
+						l.hl.FillColor = c3(0x4A14D8):Lerp(c3(0x9A5CFF), k)
 						l.hl.OutlineColor = c3(0x8E6BFF):Lerp(c3(0xFFFFFF), k)
 					end
 					l.light.Brightness = l.spec.light * (0.7 + 0.5 * k)

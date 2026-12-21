@@ -187,17 +187,25 @@ function VariantSpec.lookOf(variant: any): string
 	return "None"
 end
 
--- look12: the body a pet wears from its variant look (Shiny / Gold / None) and its luck tier. A Gold tier turns the
--- animal itself gold; Rainbow and Cosmic keep the body under it and add their own colours on top (Pets/TierFx).
+-- look12: the body a pet wears from its variant look (Shiny / Gold / None) and its luck tier. Gold turns the animal
+-- itself gold, Rainbow wears the bright Shiny skin under a moving rainbow, Cosmic its own skin tinted by starlight.
 function VariantSpec.bodyLook(look: string, luckTier: any): string
-	return if luckTier == "Gold" then "Gold" else look
+	if luckTier == "Gold" then
+		return "Gold"
+	elseif luckTier == "Rainbow" then
+		return "Shiny"
+	elseif luckTier == "Cosmic" then
+		return "Cosmic"
+	end
+	return look
 end
 
--- Luck tier dressing (Pets/TierFx): each step is brighter and busier than the last.
+-- Luck tier dressing (Pets/TierFx): each step is brighter and busier than the last. fillT stays high enough that the
+-- face reads through the glow (at 0.3 a Cosmic was a flat purple shape).
 VariantSpec.luck = {
-	Gold = { fill = 0xFFC21A, fillT = 0.82, outline = 0xFFE88A, outlineT = 0.25, sparks = 7, light = 1.6, range = 9, halo = 0.72, ring = 0xFFD24A },
-	Rainbow = { fill = 0xFF5FD2, fillT = 0.5, outline = 0xFFFFFF, outlineT = 0, sparks = 14, light = 2.2, range = 12, halo = 0.6, ring = 0xFF8AE0, cycle = 3 },
-	Cosmic = { fill = 0x3A1296, fillT = 0.3, outline = 0xC9B2FF, outlineT = 0, sparks = 22, light = 3, range = 15, halo = 0.45, ring = 0x9A7BFF, pulse = 1.6 },
+	Gold = { fill = 0xFFC21A, fillT = 0.88, outline = 0xFFF0A0, outlineT = 0, sparks = 7, light = 1, range = 8, halo = 0.8, ring = 0xFFD24A },
+	Rainbow = { fill = 0xFF5FD2, fillT = 0.6, outline = 0xFFFFFF, outlineT = 0, sparks = 14, light = 1.4, range = 10, halo = 0.75, ring = 0xFF8AE0, cycle = 3 },
+	Cosmic = { fill = 0x6E28FF, fillT = 0.66, outline = 0xD7C3FF, outlineT = 0, sparks = 22, light = 2, range = 12, halo = 0.6, ring = 0x9A7BFF, pulse = 1.6, skin = 0xBEA5FF },
 } :: { [string]: any }
 
 function VariantSpec.fuseTier(star: number?): number

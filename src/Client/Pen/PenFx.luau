@@ -37,6 +37,7 @@ end
 -- text. The number takes the pet's luck tier colour, so better pets are seen to pay more.
 type Coin = { part: Part, label: TextLabel, stroke: UIStroke, icon: ImageLabel, tint: UIGradient, scale: UIScale, gui: BillboardGui, t: number, base: Vector3, busy: boolean }
 local coins: { Coin } = {}
+local NEAR = 24 -- studs
 local COIN_RATE = 0.6 -- the curve is 0.9 s long: up for 1.5 s, long enough to read
 local COIN_W, COIN_H = 5.2, 1.5 -- studs
 
@@ -208,6 +209,7 @@ end
 
 ------------------------------------------------------------------------ frame step
 function PenFx.step(dt: number)
+	local cam = Workspace.CurrentCamera
 	for _, c in coins do
 		if c.busy then
 			c.t += dt * COIN_RATE
@@ -222,6 +224,9 @@ function PenFx.step(dt: number)
 				c.stroke.Transparency = alpha
 				c.icon.ImageTransparency = alpha
 				c.scale.Scale = scale
+				-- never bigger on screen than it is at NEAR studs: up close it would cover the pet
+				local k = if cam then math.min(1, (cam.CFrame.Position - c.base).Magnitude / NEAR) else 1
+				c.gui.Size = UDim2.fromScale(COIN_W * k, COIN_H * k)
 			end
 		end
 	end

@@ -149,7 +149,7 @@ local function petPopupFor(result: any, action: string)
 	local rarity = Deps.Config.RarityById[result.rarity]
 	local look = (Theme.rarity :: any)[result.rarity]
 	local colour = if look then (if result.rarity == "Secret" then look.glow else look.base) else Deps.rarityColour(result.rarity)
-	PetPopup.show({ kind = k, uid = result.uid, wildUid = result.wildUid, creatureId = result.creatureId, colour = colour, rank = if rarity then rarity.rank else nil })
+	PetPopup.show({ kind = k, uid = result.uid, wildUid = result.wildUid, creatureId = result.creatureId, finish = result.finish, colour = colour, rank = if rarity then rarity.rank else nil })
 end
 Hatch.onLanded(function(result: any)
 	petPopupFor(result, "hatch")
@@ -187,7 +187,11 @@ Notify.init({
 -- top toasts are held back, so a toast never sits on a card. They show, merged, when the centre is clear.
 Present.setBlockedProbe(Panels.isOpen)
 -- pass 11 summary11: every reward and unlock card becomes a tile on ONE unlock summary panel (installs Present's collector)
-require(UI.UnlockSummary)
+local UnlockSummary = require(UI.UnlockSummary) :: any
+UnlockSummary.setHoldProbe(PetPopup.active)
+PetPopup.setPanelProbe(function(): boolean
+	return UnlockSummary._view() ~= nil
+end)
 -- R1 Quiet first minute: the first-session pop-up budget sits in front of Present
 require(UI.FirstSession).start()
 -- Pass 10 pods in plain words: the Pod Shop sign in the world, and the first-time walk (shop, buy, nest, collect)

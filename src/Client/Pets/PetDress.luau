@@ -22,7 +22,10 @@ local HIGHLIGHT = "VariantHighlight"
 local FX_HIGHLIGHT = "VariantTint" -- the Highlight Client/Fx/FxAura puts on a follower pet
 local FX_ATTACHMENT = "VariantFX"
 
-type Orig = { textureId: string?, colour: Color3, material: Enum.Material, reflectance: number }
+-- skin: the part's SurfaceAppearance. It is drawn INSTEAD of TextureID, so swapping the atlas under it changed nothing:
+-- Shiny and Gold pets looked like plain ones until look12 (seen in Studio, 21 Dec). The skin comes off while an atlas
+-- is worn and goes back with the original look; a tint (Cosmic) colours it in place.
+type Orig = { textureId: string?, colour: Color3, material: Enum.Material, reflectance: number, skin: SurfaceAppearance?, skinColour: Color3? }
 local originals: { [Model]: { [BasePart]: Orig } } = setmetatable({}, { __mode = "k" }) :: any
 local baseScale: { [Model]: number } = setmetatable({}, { __mode = "k" }) :: any
 
@@ -41,8 +44,10 @@ local function record(model: Model)
 	end
 	for _, d in model:GetDescendants() do
 		if d:IsA("BasePart") and (map :: any)[d] == nil and not (d.Parent and d.Parent.Name == DRESS_FOLDER) then
-			local part = d :: BasePart;
+			local part = d :: BasePart
+			local skin = part:FindFirstChildOfClass("SurfaceAppearance");
 			(map :: any)[part] = {
+				skin = skin, skinColour = if skin then (skin :: any).Color else nil,
 				textureId = if part:IsA("MeshPart") then (part :: MeshPart).TextureID else nil,
 				colour = part.Color, material = part.Material, reflectance = part.Reflectance,
 			}
@@ -59,6 +64,12 @@ local function restoreSurface(model: Model)
 			part.Color = o.colour
 			part.Material = o.material
 			part.Reflectance = o.reflectance
+			if o.skin then
+				pcall(function()
+					(o.skin :: any).Color = o.skinColour;
+					(o.skin :: any).Parent = part
+				end)
+			end
 		end
 	end
 	local old = model:FindFirstChild(HIGHLIGHT)
@@ -88,6 +99,17 @@ end
 
 ------------------------------------------------------------------------ surface
 local function applySurface(model: Model, creatureId: string, variant: string, islandId: string, highlight: boolean)
+	if variant == "Cosmic" then
+		-- its own skin under a starlit violet, so the face and markings stay
+		for part, o in pairs(originals[model] or {}) do
+			if part.Parent and o.skin then
+				(o.skin :: any).Color = c3(VariantSpec.luck.Cosmic.skin)
+			elseif part.Parent and part.Transparency < 1 and not part:IsA("MeshPart") then
+				part.Color = c3(VariantSpec.luck.Cosmic.ring)
+			end
+		end
+		return
+	end
 	local atlas = VariantSpec.atlas(creatureId, variant)
 	local map: { [BasePart]: Orig } = originals[model] or {}
 	for part, o in pairs(map) do
@@ -103,6 +125,9 @@ local function applySurface(model: Model, creatureId: string, variant: string, i
 			end
 		elseif part:IsA("MeshPart") and atlas then
 			(part :: MeshPart).TextureID = atlas
+			if o.skin then
+				(o.skin :: any).Parent = nil -- it would hide the atlas
+			end
 			if variant == "Gold" then
 				part.Reflectance = VariantSpec.gold.reflectance
 			end
@@ -110,6 +135,9 @@ local function applySurface(model: Model, creatureId: string, variant: string, i
 			-- documented no-upload fallback: flat metal gold, loses the per-voxel jitter until the atlas is uploaded
 			if part:IsA("MeshPart") then
 				(part :: MeshPart).TextureID = ""
+				if o.skin then
+					(o.skin :: any).Parent = nil
+				end
 			end
 			part.Color = c3(VariantSpec.gold.metal)
 			part.Material = Enum.Material.Metal
