@@ -446,7 +446,7 @@ onGoalTap = function(g: any)
 	Audio.play("toast", 0.5)
 	-- one beam at a time: the old UI Guide beams stand down while the tapped one shows (review #9)
 	Guide.setSuppressed(true)
-	GuidePath.point(target)
+	GuidePath.point(target, { kind = "goal" }) -- clean11: a goal-card tap is a goal cue, never a tutorial one
 	tapClear += 1
 	local mine = tapClear
 	task.delay(20, function()

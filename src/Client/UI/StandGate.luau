@@ -1,6 +1,7 @@
 --!strict
 -- Pass 11 W2 (docs/ftue11.md): upgrade, egg and rebirth stands for a feature the player has not unlocked are ABSENT
--- on this client: every part is fully transparent and cannot be touched or clicked, the board is off, and Stands never
+-- on this client: nothing under it draws (WorldHide: parts, decals, highlights, guis, lights, effects), nothing can be
+-- touched or clicked, the board is off, and Stands never
 -- opens the buy panel for it (attribute FgHidden). They appear (a pop of scale and a shine through the board) the
 -- moment FeatureGate says the feature is open. Roblox runtime; the rule is Logic/FeatureGate (Lune-tested).
 
@@ -9,6 +10,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Deps = require(script.Parent.Deps)
 local FeatureGateClient = require(script.Parent.FeatureGateClient)
+local WorldHide = require(script.Parent.WorldHide)
 
 local BoardText = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("BoardText")) :: any
 
@@ -39,33 +41,8 @@ local function setShown(inst: Instance, shown: boolean)
 		return
 	end
 	inst:SetAttribute("FgHidden", not shown)
-	local all = inst:GetDescendants()
-	table.insert(all, inst) -- a stand may be a single part (W3's LuckStand)
-	for _, d in all do
-		if d:IsA("BasePart") then
-			d.LocalTransparencyModifier = if shown then 0 else 1
-			if not shown then
-				if d:GetAttribute("FgCanQuery") == nil then
-					d:SetAttribute("FgCanQuery", d.CanQuery)
-					d:SetAttribute("FgCanTouch", d.CanTouch)
-				end
-				d.CanQuery, d.CanTouch = false, false
-			elseif d:GetAttribute("FgCanQuery") ~= nil then
-				d.CanQuery = d:GetAttribute("FgCanQuery") == true
-				d.CanTouch = d:GetAttribute("FgCanTouch") == true
-			end
-		elseif d:IsA("BillboardGui") or d:IsA("SurfaceGui") then
-			d.Enabled = shown
-		elseif d:IsA("ProximityPrompt") or d:IsA("ClickDetector") then
-			if d:IsA("ProximityPrompt") then
-				d.Enabled = shown
-			else
-				d.MaxActivationDistance = if shown then 32 else 0
-			end
-		elseif d:IsA("ParticleEmitter") or d:IsA("Beam") or d:IsA("PointLight") then
-			d.Enabled = shown
-		end
-	end
+	-- clean11: every drawn thing, not just the parts (a Highlight or a decal on a hidden stand was a "ghost block")
+	WorldHide.set(inst, not shown)
 end
 
 local function check(inst: Instance)
@@ -88,10 +65,14 @@ local function watch(inst: Instance)
 	-- parts and the board stream in after the model: hide them as they arrive
 	inst.DescendantAdded:Connect(function(d: Instance)
 		if inst:GetAttribute("FgHidden") == true then
-			inst:SetAttribute("FgHidden", false)
-			task.defer(check, inst)
+			-- clean11: hide just the newcomer (flipping FgHidden off to re-run check could strand a stand hidden
+			-- when the feature had opened in between)
+			task.defer(function()
+				if inst:GetAttribute("FgHidden") == true and d.Parent then
+					WorldHide.set(d, true)
+				end
+			end)
 		end
-		local _ = d
 	end)
 	inst.Destroying:Once(function()
 		watched[inst] = nil

@@ -202,7 +202,14 @@ require(UI.FindThings).init() -- pass 11: a sign over every egg altar, and the n
 local StandSigns = require(UI.StandSigns)
 StandSigns.init(Stands.levelFor)
 Stands.onLevel(StandSigns.repaint)
-Stands.setAvoid(Hud.plateRects)
+-- clean11: a stand board keeps clear of every HUD block (it rose behind the coin plate and the goal card up close)
+Stands.setAvoid(function()
+	local out = Hud.plateRects()
+	for _, r in Hud.blockRects() do
+		table.insert(out, r)
+	end
+	return out
+end)
 GateSigns.init()
 -- World owns the gate prompt; its UnlockStage replies come here for the toast, celebration and sign shake.
 task.spawn(function()
@@ -278,7 +285,9 @@ local function applyLayout()
 	Leaderboard.applyLayout(function(rowCount: number)
 		-- pass 7: the list opens in rects.board (under the stage strip, and under the utility row on phones)
 		local anchor = { x = rects.board.x, y = rects.board.y - 8, w = rects.board.w, h = 0 }
-		return LeaderboardModel.place(info.viewW, info.viewH, info.margin.right, info.margin.bottom, anchor, rowCount)
+		-- clean11: the HUD's own right margin (Layout.hudMargins), so the list lines up under the stage card and chip
+		local hm = Layout.hudMargins(info)
+		return LeaderboardModel.place(info.viewW, info.viewH, hm.right, info.margin.bottom, anchor, rowCount)
 	end, Notify.setSideClear)
 	Offers.applyLayout(info, rects.side)
 	BusierOffer.applyLayout(info)
@@ -333,6 +342,16 @@ end)
 Panels.setHudHitTest(Hud.sideRects) -- a side-button tap while a panel is open switches to that panel
 Guide.init()
 ChestHint.init()
+-- clean11: one guidance cue, and only the tutorial's own (home targets, the goal card) until the first gate opens
+do
+	local CueArbiter = require(script.Parent.CueArbiter)
+	local FeatureGateClient = require(script.Parent.FeatureGateClient)
+	local function syncTutorial()
+		CueArbiter.setTutorial(not FeatureGateClient.tutorialDone(), "gate")
+	end
+	syncTutorial()
+	FeatureGateClient.onChanged(syncTutorial)
+end
 PadNav.init(Panels, Hud.sideGroup, Hud.utilityGroup)
 DevChecks.run()
 

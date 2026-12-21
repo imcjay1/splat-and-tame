@@ -20,11 +20,13 @@ local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) ::
 local Logic = require(script.Parent.HubSignLogic)
 local Copy = require(script.Parent.WorldCopy) :: any
 
+local Rules = require(script.Parent.Parent:WaitForChild("UI"):WaitForChild("BillboardRules"))
+
 local PlotSigns = {}
 
-local SIGN_RANGE = 120
+local SIGN_RANGE = 45 -- clean11: BillboardRules "sign" (was 120: every plot's sign over the spawn view)
 local SIGN_HEIGHT = 8 -- studs over the pen floor, on the side fence (HubSignLogic.signSpot), inside the first view from the pad
-local SIGN_SIZE = Vector2.new(8, 2.6) -- studs (was 10 x 3.2 over the pen's centre, QA pass 9 m2)
+local SIGN_SIZE = Vector2.new(6, 2) -- studs (clean11: small and tidy; was 8 x 2.6, and 10 x 3.2 before QA pass 9 m2)
 local PAPER = Color3.fromRGB(255, 248, 234)
 local INK = Color3.fromRGB(27, 29, 66)
 local GOLD = Color3.fromRGB(184, 110, 0) -- Paintbox gold, dark step: readable on paper
@@ -93,6 +95,8 @@ type Sign = {
 	gui: BillboardGui,
 	spots: { Vector3 },
 	spot: number,
+	card: CanvasGroup,
+	fade: number,
 }
 local signs: { [Model]: Sign } = {}
 
@@ -152,7 +156,8 @@ local function build(plot: Model, pen: BasePart): Sign
 	gui.LightInfluence = 0
 	gui.ResetOnSpawn = false
 	gui.Adornee = anchor
-	local card = Instance.new("Frame")
+	-- clean11: a CanvasGroup so the whole sign fades with distance (BillboardRules)
+	local card = Instance.new("CanvasGroup")
 	card.Name = "Card"
 	card.BackgroundColor3 = PAPER
 	card.BackgroundTransparency = 0.08
@@ -237,7 +242,7 @@ local function build(plot: Model, pen: BasePart): Sign
 
 	anchor.Parent = plot
 	return { plot = plot, anchor = anchor, title = title, rate = rate, coin = coin, stream = stream, burst = burst,
-		lastTier = nil, flashUntil = 0, gui = gui, spots = spots, spot = 1 }
+		lastTier = nil, flashUntil = 0, gui = gui, spots = spots, spot = 1, card = card, fade = -1 }
 end
 
 local function update(s: Sign)
@@ -317,6 +322,16 @@ local function placeSigns()
 	local cam = Workspace.CurrentCamera
 	if not cam then
 		return
+	end
+	-- clean11: fade by distance first (every sign, with or without a HUD to dodge)
+	local camAt = cam.CFrame.Position
+	for _, s in signs do
+		local a = Rules.step("sign", (s.anchor.Position + s.gui.StudsOffsetWorldSpace - camAt).Magnitude)
+		if a ~= s.fade then
+			s.fade = a
+			s.card.GroupTransparency = 1 - a
+			s.gui.Enabled = a > 0
+		end
 	end
 	if Hud == nil then
 		Hud = optional({ "UI", "Hud" }) or false

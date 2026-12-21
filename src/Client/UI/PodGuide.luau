@@ -133,7 +133,7 @@ end
 local function pointAt(target: Instance?)
 	local gp = guidePath()
 	if gp and target then
-		gp.point(target, { hideWithin = 14 })
+		gp.point(target, { hideWithin = 14, kind = "podGuide" })
 	end
 end
 
