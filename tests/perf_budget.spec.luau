@@ -123,7 +123,7 @@ local REGISTRY: { [string]: { n: number, why: string } } = {
 	["Ambient/AmbientController.luau"] = { n = 1, why = "island ambience, lightning, pen sparkles" },
 	["Ambient/AmbientZone.luau"] = { n = 1, why = "which island or stage the camera is in" },
 	["Ambient/IslandLighting.luau"] = { n = 1, why = "lighting fades (writes only while fading), sea and clouds" },
-	["Blaster/BlasterController.luau"] = { n = 1, why = "aim and fire" },
+	["Blaster/BlasterController.luau"] = { n = 2, why = "aim and fire; aim11 camera friction and pull (touch and gamepad, early out on mouse)" },
 	["Blaster/BubbleFx.luau"] = { n = 2, why = "tame bubbles (one transient)" },
 	["Blaster/CameraBounce.luau"] = { n = 1, why = "camera kick" },
 	["Blaster/CreatureFx.luau"] = { n = 1, why = "creature part FX, 120-stud gate, 0.25 s budget pass" },
