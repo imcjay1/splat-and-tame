@@ -542,21 +542,41 @@ local function runOne(item: CinematicQueue.Item)
 	local isFirst = state ~= nil and state.stats ~= nil and (state.stats.tames or 0) <= 1
 	-- pass 4: UI.client marks a first-time reveal with firstKind ("species" | "variant", CollectRule). A new variant
 	-- of a known species is not a repeat: it gets the full reveal for its rarity too.
+	-- pass 11 (Config.FirstSession.jackpot): the first-session lucky tame plays as a Legendary-sized reveal whatever its
+	-- rarity: pull-in, slow motion, flash, rays, letterbox, the tier colour sweep and the Jackpot stinger. No buttons,
+	-- it never waits for a tap, so it is allowed during the tutorial.
+	local jackpot = result.jackpot == true
+	local legend = Config.Rarities[5]
+	local useRarity = if jackpot and rarity.rank < 5 and legend then legend else rarity
 	local plan = CinematicTimeline.plan({
-		cinematic = rarity.cinematic, seconds = rarity.cinematicSeconds, rank = rarity.rank,
+		cinematic = useRarity.cinematic, seconds = useRarity.cinematicSeconds, rank = useRarity.rank,
 		repeatTame = result.firstKind == nil and result.isNewToIndex == false, skipSetting = settings.skipCinematics == true,
 		lowEffects = lowEffects, quick = item.quick, reduced = reduced,
 	})
 	-- celebrations draw below the coins pill and the first toast rows
 	local hudRows = HudFrame.toastRows(g.AbsoluteSize)
 	local toastRowsSeen = math.min(2, hudRows)
-	local preset = Celebration.forRank(rarity.rank, { lowEffects = lowEffects, reduced = reduced, isFirst = isFirst })
+	local preset = Celebration.forRank(useRarity.rank, { lowEffects = lowEffects, reduced = reduced, isFirst = isFirst })
+	if jackpot then
+		-- the loudest thing in the first ten minutes: Mythic-sized confetti and flash on a Legendary timeline
+		local top = Celebration.forRank(6, { lowEffects = lowEffects, reduced = reduced })
+		preset.confetti, preset.flashPeak, preset.edgeGlow = top.confetti, top.flashPeak, math.max(preset.edgeGlow, top.edgeGlow)
+		task.delay(plan.flashStart or 1, function()
+			local okJ, snd = pcall(Audio.play, "Jackpot", 1)
+			if not okJ or snd == nil then
+				pcall(Audio.play, "flashStinger", 1)
+			end
+		end)
+		pcall(function()
+			Net.send("ClientEvent", "JackpotShown", string.format("%.1f|%s", workspace.DistributedGameTime, tostring(result.tier or result.finish)))
+		end)
+	end
 	if plan.id == "Card" then
 		-- skip setting or a backed-up queue: the short card only, no extras
 		preset.confetti, preset.edgeGlow, preset.shine, preset.cardEntry = 0, 0, false, "slide"
 		preset.vignette, preset.rays, preset.hudHidden, preset.letterbox, preset.slowMo = 0, 0, false, false, false
 	end
-	local events = CinematicFx.events(plan, preset, if rarity.rank >= 4 and type(result.oddsOneIn) == "number" then result.oddsOneIn else nil)
+	local events = CinematicFx.events(plan, preset, if not jackpot and useRarity.rank >= 4 and type(result.oddsOneIn) == "number" then result.oddsOneIn else nil)
 	local sfxOn = settings.sfx ~= false
 	local bigReveal = plan.id == "Reveal" or plan.id == "Mythic" or plan.id == "Secret"
 	local usesLayers = preset.letterbox or preset.vignette > 0 or preset.edgeGlow > 0 or plan.id == "Mythic" or plan.id == "Secret"
