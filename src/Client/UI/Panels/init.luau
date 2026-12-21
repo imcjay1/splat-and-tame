@@ -433,8 +433,21 @@ function Panels.tabInfo(): (number, number)
 	return tabIndex, tabCount
 end
 
+-- pass 11: a takeover screen (the one-page skill tree) reports itself through its module's takeoverOpen()
+local function takeoverName(): string?
+	for name, mod in modules do
+		if type(mod.takeoverOpen) == "function" then
+			local ok, open = pcall(mod.takeoverOpen)
+			if ok and open == true then
+				return name
+			end
+		end
+	end
+	return nil
+end
+
 function Panels.current(): string?
-	return openName
+	return openName or takeoverName()
 end
 
 -- Whether the open panel wants the coin plate in its header on phones. A panel that seats its own plate there
@@ -594,6 +607,14 @@ end
 function Panels.open(name: string, args: any?)
 	local mod = modules[name]
 	if not mod then
+		return
+	end
+	-- pass 11: a full-screen screen of its own (the one-page skill tree) takes over instead of the panel window
+	if type(mod.takeover) == "function" then
+		if openName then
+			Panels.close(true)
+		end
+		pcall(mod.takeover, args)
 		return
 	end
 	-- one panel at a time (PanelNav.openDecision): the same button again closes it, another panel swaps in place

@@ -146,6 +146,7 @@ local REGISTRY: { [string]: { n: number, why: string } } = {
 	["Pen/PenController.luau"] = { n = 1, why = "pen life, 8 full-rate creatures, 10 Hz for the rest, 120-stud gate" },
 	["Pets/PetController.luau"] = { n = 1, why = "pet follow, render cap 12/20/32" },
 	["Audio/SoundService.luau"] = { n = 1, why = "music duck and sound loops (pass 9: moved from UI/Audio)" },
+	["StatTree/RadialView.luau"] = { n = 1, why = "transient: one-page skill tree gamepad pan, connected only while the right stick is held over and the tree is open" },
 	["UI/Banners.luau"] = { n = 1, why = "banner queue" },
 	["UI/BlasterView.luau"] = { n = 1, why = "transient: turns the blaster previews (Blasters shop tab, new-blaster card); disconnects with the last view" },
 	["UI/Cinematics.luau"] = { n = 3, why = "aim snapshot at 10 Hz; render binds are transient (a cinematic)" },

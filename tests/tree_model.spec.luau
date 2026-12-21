@@ -7,6 +7,8 @@ local X = require("../src/Client/StatTree/XpModel")
 local Copy = require("../src/Client/StatTree/TreeCopy")
 local D = require("../src/Shared/Logic/Design4")
 local Tree = require("../src/Shared/Config/StatTree") :: any
+-- The pass 7 tabbed board (legacy, retired by the pass 11 one-page tree) only ever drew the four classic branches.
+local CLASSIC = { "Blaster", "Taming", "Fortune", "Companion" }
 local Progression = require("../src/Shared/Config/Progression") :: any
 local Layout = require("../src/Client/UI/Layout")
 
@@ -28,7 +30,7 @@ t.test("every node, stat and branch has its words, and no emoji or 'bot'", funct
 			t.ok(ch < 128, "plain text in " .. n.id)
 		end
 	end
-	for _, b in Tree.branches do
+	for _, b in CLASSIC do
 		t.ok(Copy.branches[b], "branch copy for " .. b)
 	end
 	t.eq(Copy.render("Rank {rank}/{max}", { rank = 2, max = 5 }), "Rank 2/5")
@@ -37,7 +39,7 @@ end)
 
 -- Pass 7: the board runs left to right with no pan or zoom; its geometry is pinned in tree_layout7.spec.luau.
 t.test("branches: 9 nodes each, sorted by tier, the capstone last", function()
-	for _, b in Tree.branches do
+	for _, b in CLASSIC do
 		local nodes = M.branchNodes(Tree, b)
 		t.eq(#nodes, 9, b)
 		t.eq(nodes[1].row, 1); t.eq(nodes[9].row, 6); t.ok(M.isCapstone(nodes[9])); t.ok(not M.isCapstone(nodes[1]))

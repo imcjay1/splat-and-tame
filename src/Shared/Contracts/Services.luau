@@ -173,6 +173,7 @@ Services.CombatService = {
 Services.StatTreeService = {
 	"getStats(player: Player) -> StatTotals -- summed Config.StatTree effects; every stat present, 0 when nothing feeds it",
 	"getStat(player: Player, stat: string) -> number",
+	"getLuck(player: Player) -> number",
 	"-- emits Events.server TreeStatsChanged; Economy, Creatures and Pets read stats through these two calls only",
 }
 
