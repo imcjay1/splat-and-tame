@@ -6,12 +6,14 @@
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
+local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Combat = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("Combat")) :: any
 local FeelMath = require(script.Parent.FeelMath)
 local HeldGuard = require(script.Parent.HeldGuard)
+local PointerMode = require(script.Parent.PointerMode)
 
 local Reticle = {}
 
@@ -74,7 +76,9 @@ local function build()
 	gui.Name = "BlasterReticle"
 	gui.IgnoreGuiInset = true
 	gui.ResetOnSpawn = false
-	gui.DisplayOrder = 1 -- under every panel and cinematic
+	-- feel11: the crosshair is the top layer (Cameron: "cursor still going underneath all the UI"); over clickable UI
+	-- it hides and the arrow comes back (PointerMode)
+	gui.DisplayOrder = PointerMode.DISPLAY_ORDER
 	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
 	root = Instance.new("Frame")
@@ -239,6 +243,34 @@ function Reticle.hit(kind: string)
 		b.Size = UDim2.fromOffset(if kind == "Pet" then 2 else 3, if kind == "Crit" or kind == "Tamed" then 15 else 11)
 	end
 	marker.Visible = true
+end
+
+-- feel11: is the pointer (x, y in full-screen px, as update() takes) over something clickable? Probed at
+-- PointerMode.PROBE_HZ, not every frame; the crosshair's own gui is ignored.
+local probeAt, probeX, probeY, probeHit = -1, -1, -1, false
+function Reticle.overUi(x: number, y: number): boolean
+	local now = os.clock()
+	if now - probeAt < 1 / PointerMode.PROBE_HZ and math.abs(x - probeX) < 2 and math.abs(y - probeY) < 2 then
+		return probeHit
+	end
+	probeAt, probeX, probeY = now, x, y
+	local pg = Players.LocalPlayer and Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
+	if not pg then
+		probeHit = false
+		return false
+	end
+	local inset = GuiService:GetGuiInset()
+	local ok, objs = pcall(function()
+		return pg:GetGuiObjectsAtPosition(x - inset.X, y - inset.Y)
+	end)
+	local hits: { PointerMode.Hit } = {}
+	if ok and objs then
+		for _, o in objs do
+			table.insert(hits, { className = o.ClassName, active = o.Active, visible = o.Visible, own = gui ~= nil and o:IsDescendantOf(gui) })
+		end
+	end
+	probeHit = PointerMode.overUi(hits)
+	return probeHit
 end
 
 function Reticle.fireButtonHeld(): boolean

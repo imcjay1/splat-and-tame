@@ -52,6 +52,7 @@ local BubbleFx = require(script.Parent.BubbleFx)
 local SkyTakeover = require(script.Parent.SkyTakeover)
 local HeldGuard = require(script.Parent.HeldGuard)
 local Reticle = require(script.Parent.Reticle)
+local PointerMode = require(script.Parent.PointerMode)
 local HitNumbers = require(script.Parent.HitNumbers)
 local HealthRing = require(script.Parent.HealthRing)
 local CameraBounce = require(script.Parent.CameraBounce)
@@ -731,10 +732,16 @@ end
 
 local function updateReticle()
 	local show = enabled and alive()
-	Reticle.setVisible(show)
+	local mouse = lastKind == "Mouse"
+	local locked = mouseLocked()
+	local dp0 = drawPos or aimScreen
+	-- feel11: over a button or panel the crosshair steps aside and the arrow comes back (PointerMode)
+	local over = show and mouse and not locked and Reticle.overUi(dp0.X, dp0.Y)
+	local drawCross, iconOn = PointerMode.decide(show, mouse, locked, over)
+	Reticle.setVisible(drawCross)
 	Reticle.setTouchMode(lastKind == "Touch")
 	-- the reticle replaces the arrow on PC while the blaster is live (menus give the arrow back)
-	local hideIcon = show and lastKind == "Mouse" and not mouseLocked()
+	local hideIcon = not iconOn
 	if hideIcon ~= mouseIconHidden then
 		mouseIconHidden = hideIcon
 		UserInputService.MouseIconEnabled = not hideIcon
