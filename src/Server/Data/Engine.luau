@@ -12,7 +12,7 @@
 type Dict = { [string]: any }
 -- QuestFlow: 12 Dec quests, optional (no hooks without it). Pass4: pass 4 rules (Server/Data/Pass4), optional the
 -- same way so older test set-ups still build an Engine.
-export type Deps = { Config: any, Logic: any, PlayerData: any, QuestFlow: any?, Pass4: any? }
+export type Deps = { Config: any, Logic: any, PlayerData: any, QuestFlow: any?, Pass4: any?, LuckTier: any? }
 export type ActionResult = { ok: boolean, code: string, data: any? }
 
 local Engine = {}
@@ -819,6 +819,11 @@ function Engine.create(deps: Deps)
 			petLevel = 1,
 			star = 0,
 		}
+		-- Pass 11 luck tier (Server/Data/LuckTier, Config.LuckTiers): rolled after the finish, saved on the creature.
+		local tierInfo = if E.rollLuckTier ~= nil then E.rollLuckTier(s, ctx, input, luck) else nil
+		if tierInfo ~= nil and tierInfo.tier ~= "Normal" then
+			(owned :: any).tier = tierInfo.tier
+		end
 
 		local entry = d.index[owned.creatureId]
 		local isNew = entry == nil
@@ -911,6 +916,10 @@ function Engine.create(deps: Deps)
 			assist = if input.assist == true then true else nil, -- Team Tame helper (pass 9)
 			-- R3: the pity made this Legendary or better certain (a pity spawn, or the Mythic pity's forced roll)
 			guaranteed = if (input.source == "Pity" and rank0 >= LEGENDARY_RANK) or (forcedByPity and rank0 >= 6) then true else nil,
+			-- pass 11 luck tier: the tier landed, the tier luck it was rolled at, and whether it was forced (jackpot)
+			tier = if tierInfo ~= nil then tierInfo.tier else nil,
+			tierLuck = if tierInfo ~= nil then tierInfo.luck else nil,
+			tierForced = if tierInfo ~= nil and tierInfo.forced then true else nil,
 		}
 
 		indexRewards(s, ctx, owned.rarity, isNew)
@@ -1710,7 +1719,7 @@ function Engine.create(deps: Deps)
 					local st = Config.Stages[math.clamp(math.floor(owned.stageOrder or 1), 1, stageCount)]
 					local power = D4.petPower(PetPower, Tables.variants, {
 						rarity = owned.rarity, finish = owned.finish, petLevel = owned.petLevel or 1, star = owned.star or 0,
-						islandId = st.island, stageIndex = st.index,
+						islandId = st.island, stageIndex = st.index, tier = owned.tier,
 					})
 					table.insert(list, D4.petBoosts(PetPower, creature.petTrait, power, owned.star or 0))
 				end
@@ -2177,7 +2186,7 @@ function Engine.create(deps: Deps)
 			"copies", "level", "xp", "tree", "bonusPoints", "milestones", "rush", "weekly", "onboarding", "unlockSeen",
 			"unlockBaseline", "pods", "lastOnlineAt", "stamps",
 			-- pass 9 (QA pass 9, v144: the blaster state stayed stale on the client after a reset)
-			"achievements", "title", "alphasTamed", "spin", "bonuses", "hatch", "nest", "blasters", "passes",
+			"achievements", "title", "alphasTamed", "spin", "bonuses", "hatch", "nest", "blasters", "luck", "passes",
 		} do
 			touch(s, path)
 		end
@@ -2268,6 +2277,9 @@ function Engine.create(deps: Deps)
 				return nil, nil
 			end
 			return id, E.grantTame(s, ctx, input)
+		end
+		if deps.LuckTier ~= nil and Config.LuckTiers ~= nil then
+			deps.LuckTier.install(E, { Config = Config, Logic = L, touch = touch, spend = spend, tree = tree })
 		end
 		deps.Pass4.install(E, {
 			Config = Config, Logic = L, touch = touch, emit = emit, notify = notify, spend = spend,

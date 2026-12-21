@@ -295,7 +295,7 @@ export type Ctx = {
 	fuseTiers: { FuseTier }?,
 }
 export type FuseTier = { tier: number, minStar: number, scale: number }
-export type Owned = { uid: string, creatureId: string, rarity: string, finish: string, islandId: string?, stageOrder: number?, petXp: number?, petLevel: number?, star: number? }
+export type Owned = { uid: string, creatureId: string, rarity: string, finish: string, islandId: string?, stageOrder: number?, petXp: number?, petLevel: number?, star: number?, tier: string? }
 
 -- Fuse tier = the pet's look as its stars grow (assets/creatures/PASS4_VARIANTS.md: tier 2 is the crown and
 -- trim at x1.15, tier 3 adds wings, halo and the island aura at x1.3). The art spec fixes the tiers and scales;
@@ -370,6 +370,7 @@ function PetMath.petInfo(ctx: Ctx, owned: Owned): any
 		star = PetMath.starOf(ctx, owned),
 		islandId = if stage then stage.island else owned.islandId,
 		stageIndex = if stage then stage.index else 1,
+		tier = owned.tier, -- pass 11 luck tier (Design4.tierPower)
 	}
 end
 

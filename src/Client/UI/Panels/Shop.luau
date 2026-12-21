@@ -14,6 +14,8 @@ local Blocks7 = require(script.Parent.Parent.Blocks7)
 local ClientEvents = require(script.Parent.Parent.ClientEvents)
 local Copy = require(script.Parent.Parent.Copy)
 local Format = require(script.Parent.Parent.Format)
+local LuckModel = require(script.Parent.Parent.LuckModel)
+local LuckOdds = require(script.Parent.Parent.LuckOdds)
 local PodBuy = require(script.Parent.Parent.PodBuy)
 local ShopShelf = require(script.Parent.Parent.ShopShelf)
 local ShopModel = require(script.Parent.Parent.ShopModel)
@@ -32,9 +34,17 @@ local hooked = false
 local currentApi: any = nil
 local coinLabel: TextLabel? = nil
 
-local function prompt(row: ShopModel.Row, api: any)
+local function prompt(row: ShopModel.Row, api: any, oddsSeen: boolean?)
 	if row.robloxId <= 0 then
 		return -- belt and braces: ShopModel marks these "soon"
+	end
+	-- Pass 11 (Roblox paid random items rule): anything that changes random results shows its odds, current and
+	-- boosted, before the purchase prompt. The odds card's Buy button comes back here.
+	if oddsSeen ~= true and LuckModel.needsOdds(row.id) then
+		LuckOdds.open({ product = row.id, buy = function()
+			prompt(row, api, true)
+		end })
+		return
 	end
 	api.net.send("ClientEvent", "OfferClicked", ClientEvents.offerClicked((os.clock() - sessionStart) / 60, row.id))
 	if row.kind == "Pass" then

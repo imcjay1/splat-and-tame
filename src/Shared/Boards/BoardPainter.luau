@@ -11,6 +11,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) :: any
 local Config = require(Shared:WaitForChild("Config")) :: any
 local BoardText = require(Shared:WaitForChild("Logic"):WaitForChild("BoardText"))
+local Icons7 = require(Shared:WaitForChild("Ui"):WaitForChild("Icons7")) :: any
 
 local BoardPainter = {}
 
@@ -250,29 +251,89 @@ local function glyph(parent: Instance, upgradeId: string, locked: boolean, c: Co
 	end
 end
 
--- Upgrade stand board: stat name, a big glyph, the owner's level and the next price. Locked: padlock and the line
--- "Unlocks at X". `view` comes from BoardText.standSign. Safe to call again on every change (it rebuilds the gui).
+-- Upgrade stand board (pass 11): a clear stat picture on the left; on the right the name, the level BIG, five progress
+-- pips and the price with the coin picture. Locked: padlock and "Unlocks at X". Maxed: gold MAX and full pips. The price
+-- goes green when the viewer's coins cover it. `view` comes from BoardText.standSign. Safe to call again on every
+-- change (it rebuilds the gui).
+local function picture(parent: Instance, key: string?): ImageLabel?
+	local id = if key then Icons7.get(key) else ""
+	if id == "" then
+		return nil
+	end
+	local img = Instance.new("ImageLabel")
+	img.Name = "Picture"
+	img.BackgroundTransparency = 1
+	img.Image = id
+	img.AnchorPoint = Vector2.new(0, 0.5)
+	img.Position = UDim2.fromScale(0.02, 0.5)
+	img.Size = UDim2.fromScale(0.4, 0.9)
+	img.SizeConstraint = Enum.SizeConstraint.RelativeYY
+	img.ScaleType = Enum.ScaleType.Fit
+	img.Parent = parent
+	return img
+end
+
 function BoardPainter.paintStand(model: Model, upgradeId: string, view: BoardText.StandSign): Part
 	local part = plateFor(model, "StandSign", model:GetPivot(), BoardText.SOCKETS.stand, "stand", upgradeId)
 	local pal = BoardText.palette(nil)
 	local panel = newGui(part, nil, Enum.NormalId.Back)
-	local text, accent = rgb(pal.text), rgb(if view.locked then 0xC9C2B4 else pal.accent)
-	glyph(panel, upgradeId, view.locked, accent, rgb(pal.panel))
-	local name = label(panel, "Name", view.name, pal.text, FONT_HEAVY, UDim2.fromScale(0.46, 0.02), UDim2.fromScale(0.54, 0.3))
+	local text = rgb(pal.text)
+	local gold, green = 0xFFD84A, 0x8EF07A
+	local accent = rgb(if view.locked then 0xC9C2B4 else pal.accent)
+	if view.locked then
+		glyph(panel, upgradeId, true, accent, rgb(pal.panel))
+	elseif not picture(panel, BoardText.STAND_ICON[upgradeId]) then
+		glyph(panel, upgradeId, false, accent, rgb(pal.panel))
+	end
+	local name = label(panel, "Name", view.name, pal.accent, Enum.Font.GothamBold, UDim2.fromScale(0.46, 0.0), UDim2.fromScale(0.54, 0.2))
 	name.TextXAlignment = Enum.TextXAlignment.Left
 	if view.locked then
-		local l = label(panel, "Lock", view.lockLine or "Locked", pal.accent, Enum.Font.GothamBold, UDim2.fromScale(0.46, 0.38), UDim2.fromScale(0.54, 0.5))
+		local l = label(panel, "Lock", view.lockLine or "Locked", pal.text, Enum.Font.GothamBold, UDim2.fromScale(0.46, 0.3), UDim2.fromScale(0.54, 0.6))
 		l.TextXAlignment = Enum.TextXAlignment.Left
 		l.TextColor3 = text
 		return part
 	end
-	local lvl = label(panel, "Level", view.level, pal.accent, FONT_HEAVY, UDim2.fromScale(0.46, 0.34), UDim2.fromScale(0.54, 0.34))
+	local maxed = view.state == "max"
+	local lvl = label(panel, "Level", view.levelNum, if maxed then gold else pal.text, FONT_HEAVY, UDim2.fromScale(0.46, 0.2), UDim2.fromScale(0.54, 0.4))
 	lvl.TextXAlignment = Enum.TextXAlignment.Left
+	-- progress pips
+	local pipRow = Instance.new("Frame")
+	pipRow.Name = "Pips"
+	pipRow.BackgroundTransparency = 1
+	pipRow.Position = UDim2.fromScale(0.46, 0.62)
+	pipRow.Size = UDim2.fromScale(0.54, 0.08)
+	pipRow.Parent = panel
+	local gap = 0.03
+	local w = (1 - gap * (view.pips - 1)) / view.pips
+	for i = 1, view.pips do
+		local on = i <= view.pipsOn
+		local pip = box(pipRow, "Pip" .. i, rgb(if on then (if maxed then gold else pal.accent) else 0x4A4034), UDim2.fromScale((i - 1) * (w + gap), 0), UDim2.fromScale(w, 1), true)
+		pip.BackgroundTransparency = if on then 0 else 0.15
+	end
+	-- price row: the coin picture and the number, or a gold full stop at max
+	local row = Instance.new("Frame")
+	row.Name = "PriceRow"
+	row.BackgroundTransparency = 1
+	row.Position = UDim2.fromScale(0.46, 0.74)
+	row.Size = UDim2.fromScale(0.54, 0.24)
+	row.Parent = panel
 	if view.price then
-		local pr = label(panel, "Price", view.price .. " coins", pal.text, FONT_HEAVY, UDim2.fromScale(0.46, 0.7), UDim2.fromScale(0.54, 0.26))
+		local coin = Instance.new("ImageLabel")
+		coin.Name = "Coin"
+		coin.BackgroundTransparency = 1
+		coin.Image = Icons7.get("coin")
+		coin.Size = UDim2.fromScale(1, 1)
+		coin.SizeConstraint = Enum.SizeConstraint.RelativeYY
+		coin.Parent = row
+		local pr = label(row, "Price", view.price, if view.state == "buy" then green else pal.text, FONT_HEAVY, UDim2.new(0, 0, 0, 0), UDim2.fromScale(0.8, 1))
+		pr.Position = UDim2.new(0.3, 4, 0, 0)
+		pr.Size = UDim2.new(0.7, -4, 1, 0)
 		pr.TextXAlignment = Enum.TextXAlignment.Left
+		if view.state == "save" then
+			pr.TextTransparency = 0.25
+		end
 	else
-		local pr = label(panel, "Price", "Fully upgraded", pal.text, Enum.Font.GothamBold, UDim2.fromScale(0.46, 0.7), UDim2.fromScale(0.54, 0.26))
+		local pr = label(row, "Price", "MAX", gold, FONT_HEAVY, UDim2.fromScale(0, 0), UDim2.fromScale(1, 1))
 		pr.TextXAlignment = Enum.TextXAlignment.Left
 	end
 	return part

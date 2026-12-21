@@ -13,6 +13,8 @@ local Deps = require(script.Parent.Parent.Deps)
 local Format = require(script.Parent.Parent.Format)
 local HatchCopy = require(script.Parent.Parent.HatchCopy)
 local PodShopMarker = require(script.Parent.Parent.PodShopMarker)
+local FindThings = require(script.Parent.Parent.FindThings)
+local FindLogic = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("FindLogic"))
 local MapModel7 = require(script.Parent.Parent.MapModel7)
 local StageActions = require(script.Parent.Parent.StageActions)
 local Blocks7 = require(script.Parent.Parent.Blocks7)
@@ -105,6 +107,7 @@ return {
 		local slot: Instance? = api.headerRight
 		local homeHolder: Instance? = nil
 		local podHolder: Instance? = nil
+		local findHolders: { Instance } = {}
 		if slot and slot.Parent then
 			clearNamed(slot, "MapHome")
 			local shellH: number = if type(api.shell) == "table" and type(api.shell.header) == "number" then api.shell.header else T.pick(T.component.panel.header.height, form)
@@ -131,6 +134,25 @@ return {
 					PodShopMarker.point(20)
 				end,
 			})
+			-- pass 11: "take me to the nearest altar / stand" (the gold arrow and path), once the pins feature is open. Picture
+			-- only: the egg for altars, the upgrade arrow for stands. A toast says so when none is unlocked yet.
+			if FindThings.enabled(state) then
+				local x = homeW + podW + 24
+				for i, f in { { name = "MapFindAltar", kind = "altar", icon = "egg" }, { name = "MapFindStand", kind = "stand", icon = "upgrade" } } do
+					clearNamed(slot, f.name)
+					table.insert(findHolders, Blocks7.button(slot, {
+						variant = "quiet", text = "", icon = f.icon, form = form, token = "label", Name = f.name,
+						Size = UDim2.fromOffset(48, hh), Position = UDim2.new(1, -x - (i - 1) * 60, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5), ZIndex = 5, audio = api.audio,
+						onClick = function()
+							if FindThings.pointNearest(f.kind, 20) then
+								api.close()
+							else
+								api.toasts.show("FindNone")
+							end
+						end,
+					}))
+				end
+			end
 		end
 		-- island progress: a chip at the free end of the tab row (PC and tablet; the phone rail has no row)
 		local tabsRight: Instance? = api.tabsRight
@@ -368,6 +390,10 @@ return {
 
 		---------------------------------------------------------------- nodes
 		local popIn: { GuiObject } = {}
+		local pinsOn = FindThings.enabled(state)
+		local pins = FindLogic.pins(stages, function(id: string): boolean
+			return Model.isUnlocked(state, id)
+		end)
 		for i, stage in stages do
 			local p = board.nodes[i]
 			local action = Model.nodeAction(state, stage.id, currentId)
@@ -422,6 +448,11 @@ return {
 				local lock = Blocks7.icon("lock", corner, h)
 				lock.AnchorPoint, lock.Position, lock.ZIndex = Vector2.new(0.5, 0.5), UDim2.new(1, -2, 0, 2), 8
 			end
+			-- pass 11: a stand pin (bottom right) on every unlocked outpost; the altar pin is the egg badge above
+			if pinsOn and look.look ~= "locked" and FindLogic.pinsFor(pins, stage.id).stand then
+				local pin = Blocks7.icon("upgrade", corner, h)
+				pin.AnchorPoint, pin.Position, pin.ZIndex = Vector2.new(0.5, 0.5), UDim2.new(1, -2, 1, -2), 8
+			end
 			if look.look == "you" then
 				-- the "YOU" plate above the node: ink, white text, no stroke
 				local plate: Frame = Ui.make("Frame", {
@@ -462,6 +493,9 @@ return {
 			end
 			if podHolder then
 				podHolder:Destroy()
+			end
+			for _, h in findHolders do
+				h:Destroy()
 			end
 			if homeHolder then
 				homeHolder:Destroy()

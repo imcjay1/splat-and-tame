@@ -105,6 +105,15 @@ Motion.init({ fxLayer = fxLayer, hudFxLayer = hudFxLayer, getLayout = function()
 	return currentInfo
 end })
 
+-- Pass 11 luck tiers (W3): the upgrade spin on Gold-or-better tames and the odds panel (tap the spin to open it).
+local LuckOdds = require(UI.LuckOdds)
+local LuckSpin = require(UI.LuckSpin)
+LuckOdds.start(Net)
+LuckSpin.start(Net, function()
+	LuckOdds.open()
+end)
+task.spawn(require(UI.LuckAura).start) -- tier glow on our own Gold, Rainbow and Cosmic creatures
+
 Hud.init(root)
 Toasts.init(root)
 Banners.init(root)
@@ -148,6 +157,7 @@ end)
 -- Roblox's PlayerList covered the top-right HUD column; our compact list opens on Tab under the stage strip.
 Leaderboard.init(root)
 Stands.init()
+require(UI.FindThings).init() -- pass 11: a sign over every egg altar, and the nearest-altar / stand arrow
 local StandSigns = require(UI.StandSigns)
 StandSigns.init(Stands.levelFor)
 Stands.onLevel(StandSigns.repaint)

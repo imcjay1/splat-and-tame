@@ -64,6 +64,7 @@ Copy.toasts = {
 	TravelWalk = { text = "Walk there once to unlock travel", tone = "info", seconds = 3 },
 	TravelLocked = { text = "Walk there once to unlock travel", tone = "bad", seconds = 3 },
 	TravelBusy = { text = "Travel is cooling down. Try again in a moment.", tone = "info", seconds = 2 },
+	FindNone = { text = "None open yet", tone = "info", seconds = 2.5 },
 	TravelStageLocked = { text = "Open this stage's gate first", tone = "bad", seconds = 3 },
 	InviteFriendJoined = { text = "{friend} joined. Double coins started.", tone = "good", seconds = 4 },
 	InviteWelcome = { text = "{friend} invited you. Double coins started.", tone = "good", seconds = 4 },

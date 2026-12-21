@@ -54,6 +54,7 @@ local Config = {
 	FirstSession = require(script.FirstSession),
 	-- pass 10 empty servers: busier-server offer, life signs from other servers, global board tops (Logic/Alone)
 	Alone = require(script.Alone),
+	LuckTiers = require(script.LuckTiers), -- pass 11 luck tiers (W3)
 }
 
 -- Lookups by id (built once)
