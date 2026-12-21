@@ -1,7 +1,7 @@
 --!strict
 -- Finding altars and stands again (pass 11, W5). Roblox runtime, client only; the rules are Shared/Logic/FindLogic.
---   * a world sign over every egg altar (egg picture, name, price with the coin picture, green when I can pay), drawn
---     from my coins and unlocks, so it is readable from far away and never goes stale;
+--   * the price on every egg altar's label (LandmarkLabels: egg + price, green when I can pay), drawn from my coins and
+--     unlocks so it never goes stale;
 --   * FindThings.pointNearest("altar" | "stand"): the gold guide arrow and path (GuidePath, which draws WorldArrow) to
 --     the nearest altar or stand I have unlocked, for the Map's two buttons;
 --   * FindThings.enabled(state): the Map pins sit behind FeatureGate "map_pins" (W1's gate; open if it is absent).
@@ -11,19 +11,17 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
-local Blocks7 = require(script.Parent.Blocks7)
 local ClientState = require(script.Parent.ClientState)
 local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
-local Theme7 = require(script.Parent.Theme7)
+local LandmarkLabels = require(script.Parent.LandmarkLabels)
 
 local FindLogic = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("FindLogic"))
 
 local FindThings = {}
 
-local T = Theme7
 local World = Deps.World
-local altars: { [Instance]: { gui: BillboardGui, stageId: string, price: number?, label: TextLabel, coin: ImageLabel, plate: Frame } } = {}
+local altars: { [Instance]: { inst: Instance, stageId: string, price: number? } } = {}
 local started = false
 
 local function posOf(inst: Instance): Vector3?
@@ -45,11 +43,6 @@ local function stageIdOf(inst: Instance): string?
 		cur = cur.Parent
 	end
 	return nil
-end
-
-local function rgb(hex: number): Color3
-	local r, g, b = T.toRgb(hex)
-	return Color3.fromRGB(r, g, b)
 end
 
 -- FeatureGate "map_pins" (W1 owns the gate): open when the module or the id is missing, so nothing hides by mistake.
@@ -79,11 +72,10 @@ end
 local function paintAltar(a: any)
 	local look, price = altarLook(a.stageId)
 	a.price = price
+	-- approach11: the altar's label is the shared compact LandmarkLabels pill (egg + price), green when I can pay. A
+	-- locked altar has no label at all (it was a 260-stud "Locked" sign).
 	local locked = look == "locked"
-	a.coin.Visible = not locked and price ~= nil
-	a.label.Text = if locked then "Locked" elseif price then Format.coins(price) else ""
-	a.label.TextColor3 = rgb(if look == "open" then 0x8EF07A else T.colours.white)
-	a.plate.BackgroundColor3 = rgb(if look == "open" then 0x2E6B2E else 0x2A2118)
+	LandmarkLabels.set(a.inst, if price then Format.coins(price) else "", if look == "open" then 0x2E6B2E else nil, locked)
 end
 
 local function addAltar(inst: Instance)
@@ -91,58 +83,14 @@ local function addAltar(inst: Instance)
 		return
 	end
 	local stageId = stageIdOf(inst)
-	local at = posOf(inst)
-	if not stageId or not at then
+	if not stageId or not posOf(inst) then
 		return
 	end
-	local stage = Deps.stages.byId[stageId]
-	local part = Instance.new("Part")
-	part.Name = "AltarSignAnchor"
-	part.Anchored, part.CanCollide, part.CanQuery, part.CanTouch = true, false, false, false
-	part.Transparency = 1
-	part.Size = Vector3.one
-	part.Position = at + Vector3.new(0, 11, 0)
-	part.Parent = inst
-	local gui = Instance.new("BillboardGui")
-	gui.Name = "AltarSign"
-	gui.Size = UDim2.fromOffset(190, 96)
-	gui.AlwaysOnTop = true
-	gui.MaxDistance = 260
-	gui.LightInfluence = 0
-	gui.ResetOnSpawn = false
-	gui.Adornee = part
-	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
-	local egg = Blocks7.icon("egg", 56, gui)
-	egg.AnchorPoint, egg.Position = Vector2.new(0.5, 0), UDim2.fromScale(0.5, 0)
-	local plate = Instance.new("Frame")
-	plate.Name = "Plate"
-	plate.AnchorPoint, plate.Position, plate.Size = Vector2.new(0.5, 1), UDim2.fromScale(0.5, 1), UDim2.fromOffset(170, 36)
-	plate.BorderSizePixel = 0
-	plate.Parent = gui
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 18)
-	corner.Parent = plate
-	local stroke = Instance.new("UIStroke")
-	stroke.Thickness = 3
-	stroke.Color = rgb(T.colours.ink)
-	stroke.Parent = plate
-	local coin = Blocks7.icon("coin", 26, plate)
-	coin.AnchorPoint, coin.Position = Vector2.new(0, 0.5), UDim2.new(0, 10, 0.5, 0)
-	local label = Instance.new("TextLabel")
-	label.Name = "Price"
-	label.BackgroundTransparency = 1
-	label.Position, label.Size = UDim2.fromOffset(42, 0), UDim2.new(1, -52, 1, 0)
-	label.FontFace = Blocks7.font(T.typeFont("heading"))
-	label.TextSize = 22
-	label.TextXAlignment = Enum.TextXAlignment.Left
-	label.Parent = plate
-	local a = { gui = gui, stageId = stageId, price = nil, label = label, coin = coin :: any, plate = plate }
+	local a = { inst = inst, stageId = stageId, price = nil }
 	altars[inst] = a
 	inst.Destroying:Once(function()
 		altars[inst] = nil
-		gui:Destroy()
 	end)
-	local _ = stage
 	paintAltar(a)
 end
 
@@ -224,6 +172,14 @@ function FindThings.init()
 	end
 	started = true
 	local tag = World.Tags.EggAltar
+	LandmarkLabels.setPainter("altar", function(inst: Instance)
+		local a = altars[inst]
+		if a then
+			paintAltar(a)
+		else
+			addAltar(inst)
+		end
+	end)
 	for _, inst in CollectionService:GetTagged(tag) do
 		task.defer(addAltar, inst)
 	end

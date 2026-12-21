@@ -189,6 +189,26 @@ require(UI.UnlockSummary)
 require(UI.FirstSession).start()
 -- Pass 10 pods in plain words: the Pod Shop sign in the world, and the first-time walk (shop, buy, nest, collect)
 require(UI.PodShopMarker).init()
+-- approach11: one compact label per landmark (pod shop, altars, gifts, portals...), fading in as you walk up
+do
+	local LandmarkLabels = require(UI.LandmarkLabels)
+	local BuyPanel = require(UI.BuyPanel)
+	LandmarkLabels.setAvoid(function()
+		local out = Hud.plateRects()
+		for _, r in Hud.blockRects() do
+			table.insert(out, r)
+		end
+		local bp = BuyPanel.rect()
+		if bp then
+			table.insert(out, bp)
+		end
+		return out
+	end)
+	LandmarkLabels.setBlocked(function(): boolean
+		return Panels.isOpen() or Present.isBusy()
+	end)
+	LandmarkLabels.init()
+end
 require(UI.PodGuide).start()
 Present.onBusyChanged(function(busy: boolean)
 	Toasts.setPaused(busy, "present")
