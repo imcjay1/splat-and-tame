@@ -8,6 +8,7 @@
 -- servers, so some frames drew the animated swing and some the hold and the blaster jumped up and down; at render
 -- time the frame's animation is already applied), eased in and out over EASE seconds. One render-step handler for all
 -- characters (registered in tests/perf_budget.spec.luau); characters are found by events, never by a scan.
+-- feel11: the raise is written to the joint's fixed offset (C0 or Attachment0), not Transform (HoldPoseLogic).
 -- The shoulder is a Motor6D or an AnimationConstraint (HoldPoseLogic). R15: RightUpperArm.RightShoulder, raised about the torso's X axis. R6: Torso["Right Shoulder"], whose joint
 -- frame is turned 90 degrees, so the same raise is about its Z axis (what the old toolnone pose did).
 
@@ -21,7 +22,7 @@ local HoldPose = {}
 local RAISE = math.rad(88) -- arm out level with the shoulder (a touch under, so it reads as relaxed)
 local EASE = 0.15
 
-type Entry = { character: Model, motor: any?, r6: boolean, weight: number, last: CFrame?, base: CFrame }
+type Entry = { character: Model, motor: any?, r6: boolean, weight: number, last: CFrame?, base: CFrame, offProp: string?, offBase: CFrame?, offLast: CFrame? }
 
 local entries: { [Model]: Entry } = {}
 local started = false
@@ -66,6 +67,7 @@ local function step(dt: number)
 		if motor == nil or motor.Parent == nil then
 			motor, e.r6 = shoulderOf(character)
 			e.motor = motor
+			e.offProp, e.offBase, e.offLast = nil, nil, nil
 			if motor == nil then
 				continue
 			end
@@ -74,15 +76,36 @@ local function step(dt: number)
 		e.weight = if target > e.weight then math.min(1, e.weight + s) else math.max(0, e.weight - s)
 		local a = RAISE * e.weight
 		local raise = CFrame.Angles(HoldPoseLogic.raiseAngles(e.r6, a))
-		-- the animation's shoulder swing fades out as the hold fades in (a Motor6D or an AnimationConstraint)
 		local m = motor :: any
-		-- if no animation rewrote the joint since our last write, start from the animation's value we saw then, not
-		-- our own output (reading back our write would compound the raise every frame)
+		-- feel11: the raise lives in the joint's fixed offset (HoldPoseLogic.offsetProperty), which the Animator never
+		-- writes, so it holds on Motor6D and AnimationConstraint shoulders whatever phase the Animator runs in.
+		if e.offProp == nil then
+			e.offProp = HoldPoseLogic.offsetProperty(m.ClassName)
+		end
+		local holder: any = if e.offProp == "Attachment0" then m.Attachment0 else m
+		local key = if e.offProp == "Attachment0" then "CFrame" else "C0"
+		if holder and e.offProp then
+			local curOff = holder[key] :: CFrame
+			-- someone else (avatar scaling, a respawn rebuild) rewrote it: that is the new rest offset
+			if e.offBase == nil or curOff ~= e.offLast then
+				e.offBase = curOff
+			end
+			local outOff = (e.offBase :: CFrame) * raise
+			if outOff ~= curOff then
+				holder[key] = outOff
+			end
+			e.offLast = outOff
+			if e.weight <= 0 then
+				holder[key] = e.offBase -- fully lowered: hand the rest offset back untouched
+				e.offBase, e.offLast = nil, nil
+			end
+		end
+		-- the animation's shoulder swing fades out as the hold fades in (best effort: the raise no longer depends on it)
 		local cur = m.Transform :: CFrame
 		if e.last == nil or cur ~= e.last then
 			e.base = cur
 		end
-		local out = e.base:Lerp(CFrame.identity, e.weight) * raise
+		local out = e.base:Lerp(CFrame.identity, e.weight)
 		m.Transform = out
 		e.last = out
 	end
