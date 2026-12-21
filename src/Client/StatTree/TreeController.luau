@@ -208,7 +208,7 @@ function TreeController.start()
 				tab = i
 			end
 		end
-		pcall(Panels.open, "skills", if tab then { tab = tab } else nil)
+		pcall(Panels.open, "skills", if tab then { tab = tab, branch = branch } else nil)
 	end)
 	opener = function(branch: string?)
 		openPanel(branch)

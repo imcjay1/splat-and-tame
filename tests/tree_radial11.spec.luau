@@ -1,0 +1,211 @@
+--!strict
+-- Pass 11 one-page skill tree: radial placement (RadialLayout), the camera (PanZoom), looks and chrome
+-- (RadialModel), the Luck branch that springs off Fortune, and that old saves keep every rank.
+local t = require("./lib/t")
+local fs = require("@lune/fs")
+local R = require("../src/Client/StatTree/RadialLayout")
+local P = require("../src/Client/StatTree/PanZoom")
+local M = require("../src/Client/StatTree/RadialModel")
+local TM = require("../src/Client/StatTree/TreeModel")
+local Copy = require("../src/Client/StatTree/TreeCopy")
+local T7 = require("../src/Client/UI/Theme7") :: any
+local Icons7 = require("../src/Shared/Ui/Icons7")
+local L = require("../src/Server/StatTree/TreeLogic")
+local D = require("../src/Shared/Logic/Design4")
+local Tree = require("../src/Shared/Config/StatTree") :: any
+local Progression = require("../src/Shared/Config/Progression") :: any
+local PlayerData = require("../src/Shared/Contracts/PlayerData") :: any
+
+local LAY = R.build(Tree)
+local CFG = { D = D, tree = Tree, progression = Progression }
+local SCREENS = { { 844, 390, "iPhone 14 landscape" }, { 1024, 768, "iPad" }, { 1280, 720, "PC" }, { 1199, 655, "PC small" } }
+
+local function overlap(a: any, b: any, gap: number): boolean
+	return a.x < b.x + b.w + gap and b.x < a.x + a.w + gap and a.y < b.y + b.h + gap and b.y < a.y + a.h + gap
+end
+
+t.test("layout: every node placed once, a centre, nothing overlaps, no line runs through another node", function()
+	local count = 0
+	for _, n in Tree.nodes do
+		t.ok(LAY.nodes[n.id] ~= nil, n.id)
+		count += 1
+	end
+	t.eq(#LAY.order, count)
+	local gap, a, b = R.minGap(LAY)
+	t.ok(gap >= 20, "nodes " .. a .. " and " .. b .. " only " .. gap .. " apart")
+	for _, e in LAY.edges do
+		for id, s in LAY.nodes do
+			if id ~= e.from and id ~= e.to then
+				t.ok(R.segmentDistance(s.x, s.y, e.x1, e.y1, e.x2, e.y2) > s.r, e.from .. "->" .. e.to .. " runs through " .. id)
+			end
+		end
+	end
+	-- branch tags clear every node
+	for branch, l in LAY.labels do
+		local tag = { x = l.x - 56, y = l.y - 20, w = 112, h = 40 }
+		for id, s in LAY.nodes do
+			t.ok(not overlap(tag, { x = s.x - s.r, y = s.y - s.r, w = 2 * s.r, h = 2 * s.r }, 0), branch .. " tag covers " .. id)
+		end
+	end
+end)
+
+t.test("layout: lines from the centre to each main branch, one per requirement, Luck springs off Lucky Streak", function()
+	local fromCentre, required = 0, 0
+	for _, n in Tree.nodes do
+		required += #n.requires
+		if #n.requires == 0 then
+			fromCentre += 1
+		end
+	end
+	t.eq(#LAY.edges, fromCentre + required)
+	t.eq(fromCentre, 4, "Splat, Tame, Coins and Pets grow out of the centre")
+	local spring = 0
+	for _, e in LAY.edges do
+		if e.spring then
+			spring += 1
+			t.eq(e.from, "LuckyStreak"); t.eq(e.to, "LuckyCharm")
+		end
+	end
+	t.eq(spring, 1)
+	local parent = LAY.nodes.LuckyStreak
+	for _, n in Tree.nodes do
+		if n.branch == "Luck" then
+			t.ok(LAY.nodes[n.id].depth > parent.depth, n.id .. " sits further out than Lucky Streak")
+		end
+	end
+	-- each branch keeps going outwards: a node is never nearer the centre than what it requires
+	for _, n in Tree.nodes do
+		for _, req in n.requires do
+			t.ok(LAY.nodes[n.id].depth > LAY.nodes[req].depth, n.id .. " outside " .. req)
+		end
+	end
+end)
+
+t.test("camera: zoom keeps the point under the finger, drag, pinch, stick dead zone, clamps", function()
+	local v = { w = 844, h = 390 }
+	local s = { x = 100, y = -50, zoom = 0.6 }
+	local wx, wy = P.screenToWorld(s, 300, 120, v)
+	local z = P.zoomAt(s, 1.5, 300, 120, v)
+	local wx2, wy2 = P.screenToWorld(z, 300, 120, v)
+	t.near(wx2, wx, 1e-6); t.near(wy2, wy, 1e-6); t.near(z.zoom, 0.9, 1e-9)
+	local sx, sy = P.worldToScreen(s, wx, wy, v)
+	t.near(sx, 300, 1e-6); t.near(sy, 120, 1e-6)
+	local d = P.drag(s, 60, -30)
+	t.near(d.x, 0, 1e-9); t.near(d.y, 0, 1e-9)
+	local p = P.pinch(s, { 400, 200 }, { 500, 200 }, { 350, 200 }, { 550, 200 }, v)
+	t.near(p.zoom, 1.2, 1e-9, "spread doubled")
+	t.eq(P.stick(s, 0.1, 0.1, 1, 700), s)
+	local moved = P.stick(s, 1, 0, 0.5, 700)
+	t.ok(moved.x > s.x and moved.y == s.y)
+	local lim = P.limits(LAY.bounds, v)
+	local c = P.clamp({ x = 1e6, y = -1e6, zoom = 99 }, LAY.bounds, v, lim)
+	t.eq(c.zoom, lim.max); t.eq(c.x, LAY.bounds.maxX); t.eq(c.y, LAY.bounds.minY)
+	t.ok(lim.min < M.startZoom(844, 390) and lim.max > M.startZoom(1280, 720))
+end)
+
+t.test("screens: chrome inside the screen, nothing touches, 44 pt touch, nodes big enough to tap at the start zoom", function()
+	for _, sc in SCREENS do
+		local w, h, name = sc[1], sc[2], sc[3]
+		local ch = M.chrome(w, h, 0)
+		local parts = { ch.points, ch.close, ch.zoomIn, ch.home, ch.zoomOut, ch.chip }
+		for i, r in parts do
+			t.ok(r.x >= 0 and r.y >= 0 and r.x + r.w <= w and r.y + r.h <= h, name .. " part " .. i .. " on screen")
+			for j = i + 1, #parts do
+				t.ok(not overlap(r, parts[j], 8), name .. ": parts " .. i .. " and " .. j .. " touch")
+			end
+		end
+		t.ok(ch.touch >= 44 and ch.close.w >= 44 and ch.zoomIn.h >= 44, name .. " touch")
+		local z = M.startZoom(w, h)
+		t.ok(2 * R.DEFAULTS.nodeR * z >= 44, name .. ": a node is " .. (2 * R.DEFAULTS.nodeR * z) .. " px at the start zoom")
+	end
+end)
+
+t.test("looks: owned and maxed fill, can-buy breathes with a cost badge, locked shows why with a number", function()
+	t.eq(M.look("maxed"), "full"); t.eq(M.look("owned"), "full"); t.eq(M.look("available"), "buy")
+	t.eq(M.look("noPoints"), "wait"); t.eq(M.look("locked"), "locked"); t.eq(M.look("soon"), "soon")
+	t.eq((M.badge(nil, 2, "buy") :: any).text, "2")
+	t.eq((M.badge({ kind = "Level", value = 8 }, 1, "locked") :: any).icon, "level_up")
+	t.eq((M.badge({ kind = "Level", value = 8 }, 1, "locked") :: any).text, "8")
+	t.eq((M.badge({ kind = "Stage", value = 21 }, 5, "locked") :: any).icon, "island")
+	t.eq((M.badge({ kind = "Needs", value = 1, id = "X" }, 1, "locked") :: any).text, "")
+	t.eq(M.badge(nil, 1, "full"), nil)
+	-- every badge icon is a real key
+	for _, key in { "skillpoint", "level_up", "island", "lock" } do
+		t.ok(Icons7.get(key) ~= "", key)
+	end
+end)
+
+t.test("lines light up out of a node as it is bought; the first rank in a branch is the big moment", function()
+	local lit = M.newlyLit({}, { HeavyPaint = 1 }, LAY.edges)
+	local tos: { [string]: boolean } = {}
+	for _, i in lit do
+		t.eq(LAY.edges[i].from, "HeavyPaint")
+		tos[LAY.edges[i].to] = true
+	end
+	t.ok(tos.QuickTrigger and tos.LongBarrel)
+	t.eq(#M.newlyLit({ HeavyPaint = 1 }, { HeavyPaint = 2 }, LAY.edges), 0)
+	t.ok(M.firstInBranch(Tree, {}, "HeavyPaint"))
+	t.ok(not M.firstInBranch(Tree, { HeavyPaint = 1 }, "QuickTrigger"))
+	t.ok(M.firstInBranch(Tree, { LuckyStreak = 1, CoinSense = 1 }, "LuckyCharm"), "Luck is its own branch")
+	local views: { [string]: any } = { HeavyPaint = { canBuy = false }, FirmGrip = { canBuy = true } }
+	t.eq(M.focus(LAY.order, views), "FirmGrip")
+end)
+
+t.test("Luck branch: springs off Lucky Streak, feeds Luck and the Shiny chance, every node wired and drawn", function()
+	local p: any = { level = 30, rebirths = 0, bonusPoints = 40, highestStage = 30, ranks = {}, respecs = 0, lastRespecAt = 0 }
+	local r = L.buy(CFG, p, "LuckyCharm", true)
+	t.eq(r.code, "Locked"); t.eq(r.reason, "Requires")
+	p.ranks = { CoinSense = 1, LuckyStreak = 1 }
+	r = L.buy(CFG, p, "LuckyCharm", true)
+	t.ok(r.ok, r.code); t.eq((r.ranks :: any).LuckyCharm, 1)
+	local stats = D.treeStats(Tree, { LuckyCharm = 5, GoldRush = 5, Clover = 5, Jackpot = 1, FourLeaf = 2 })
+	t.near(stats.Luck, 0.15 + 0.2 + 0.15 + 0.25, 1e-9); t.near(stats.ShinyLuck, 0.1, 1e-9)
+	t.eq(Tree.luckStat, "Luck")
+	-- the Jackpot needs another island
+	p.ranks = { CoinSense = 1, LuckyStreak = 1, LuckyCharm = 1, FourLeaf = 1, GoldRush = 1, RainbowEye = 1, Clover = 1 }
+	p.highestStage = 5
+	t.eq(L.buy(CFG, p, "Jackpot", true).reason, "Stage")
+	-- every node of the tree has words, an icon with real art, a branch colour and a stat the game reads
+	local src = ""
+	for _, path in { "src/Server/Data/Engine.luau", "src/Server/StatTree/TreeLogic.luau", "src/Server/Pets/PetDeps.luau", "src/Server/Data/Pass4.luau" } do
+		src ..= fs.readFile(path)
+	end
+	for _, file in fs.readDir("src/Server/Pets") do
+		if string.match(file, "%.luau$") then
+			src ..= fs.readFile("src/Server/Pets/" .. file)
+		end
+	end
+	for _, n in Tree.nodes do
+		local c = Copy.nodes[n.id]
+		t.ok(c ~= nil and Copy.stats[n.stat] ~= nil, "copy for " .. n.id)
+		t.ok(Icons7.get("node", n.id) ~= "" or Icons7.get(c.icon) ~= "", "art for " .. n.id)
+		t.ok(T7.branch[n.branch] ~= nil and T7.accent[T7.branch[n.branch].accent] ~= nil, "colour for " .. n.branch)
+		t.ok(Copy.radial[n.branch] ~= nil, "tag for " .. n.branch)
+		t.ok(string.find(src, '"' .. n.stat .. '"', 1, true) ~= nil, n.stat .. " is read by the game")
+	end
+end)
+
+t.test("old saves: ranks bought in the tabbed tree carry over unchanged (ids kept, Luck is additive)", function()
+	local old: any = PlayerData.default(0)
+	old.tree = { ranks = { HeavyPaint = 5, QuickTrigger = 2, CoinSense = 3, LuckyStreak = 1, PackBond = 4, Overcharge = 1 }, respecs = 1, lastRespecAt = 100 }
+	local m = PlayerData.migrate(old, 0)
+	t.eq(m.tree.ranks.HeavyPaint, 5); t.eq(m.tree.ranks.QuickTrigger, 2); t.eq(m.tree.ranks.LuckyStreak, 1)
+	t.eq(m.tree.ranks.Overcharge, 1); t.eq(m.tree.respecs, 1)
+	local clean = L.cleanRanks(Tree, m.tree.ranks)
+	t.eq(clean.PackBond, 4); t.eq(clean.LuckyCharm, nil)
+	-- the views the new screen draws: old owned nodes stay owned, Lucky Streak's spring is now buyable
+	local ctx = { ranks = clean, level = 30, highestStage = 30, pointsLeft = 10, featureOpen = true, pending = {} }
+	for id in clean do
+		local v = TM.view(D, Tree, TM.branchNodes(Tree, "Blaster")[1], ctx)
+		t.ok(v.rank >= 1, id)
+	end
+	local luck = nil
+	for _, n in Tree.nodes do
+		if n.id == "LuckyCharm" then
+			luck = TM.view(D, Tree, n, ctx)
+		end
+	end
+	t.ok(luck ~= nil and luck.canBuy, "Lucky Charm buyable for an old save with Lucky Streak")
+end)
+
+return t.finish()

@@ -13,6 +13,7 @@ TreeCopy.branches = {
 	Taming = { name = "Taming", line = "Wear down rare creatures and level up quicker." },
 	Fortune = { name = "Fortune", line = "More coins, more luck, more while you are away." },
 	Companion = { name = "Companion", line = "Stronger pets that fight and grow beside you." },
+	Luck = { name = "Luck", line = "Gold and Rainbow tames come more often." },
 } :: { [string]: { name: string, line: string } }
 
 -- kind: "percent" shows +12%, "hours" shows +2h, "flag" shows On or Off.
@@ -83,12 +84,21 @@ TreeCopy.nodes = {
 	Forgemaster = { name = "Forgemaster", line = "Fusing pets costs fewer coins.", icon = "node_forgemaster" },
 	PackHunter = { name = "Pack Hunter", line = "Your pets hit a lot harder.", icon = "stat_petpower" },
 	AlphaPack = { name = "Alpha Pack", line = "A huge jump in every pet boost.", icon = "node_alphapack" },
+	LuckyCharm = { name = "Lucky Charm", line = "Luckier tames.", icon = "stat_luck" },
+	FourLeaf = { name = "Four Leaf", line = "Shiny creatures show up more.", icon = "shiny" },
+	GoldRush = { name = "Gold Rush", line = "Gold tames come more often.", icon = "golden" },
+	RainbowEye = { name = "Rainbow Eye", line = "Even more shiny creatures.", icon = "sparkle" },
+	Clover = { name = "Clover", line = "A little more luck on every tame.", icon = "stat_luck" },
+	Jackpot = { name = "Jackpot", line = "A huge jump in luck.", icon = "golden" },
 } :: { [string]: { name: string, line: string, icon: string } }
 
 -- Pass 7 icons come from Shared/Ui/Icons7 (the uploaded voxel set: Icons7.node, Icons7.branch). These are the old
 -- atlas glyphs drawn instead if an id is ever missing; a node's own fallback is its `icon` above.
-TreeCopy.branchFallback = { Blaster = "branch_blaster", Taming = "branch_taming", Fortune = "branch_fortune", Companion = "branch_companion" } :: { [string]: string }
+TreeCopy.branchFallback = { Blaster = "branch_blaster", Taming = "branch_taming", Fortune = "branch_fortune", Companion = "branch_companion", Luck = "stat_luck" } :: { [string]: string }
 TreeCopy.pointIcon = { key = "skillpoint", fallback = "star" }
+
+-- Pass 11 one-page tree: short branch tags drawn by each branch's root (a 7-year-old reads icons; one word helps).
+TreeCopy.radial = { Blaster = "Splat", Taming = "Tame", Fortune = "Coins", Companion = "Pets", Luck = "Luck" } :: { [string]: string }
 
 TreeCopy.ui = {
 	points = "Skill points",

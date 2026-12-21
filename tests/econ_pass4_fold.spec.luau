@@ -419,7 +419,7 @@ t.test("tree: luck, reward coins and the Shiny chance reach their rules", functi
 	local luck = E.luck(s, ctx)
 	rankAll(s, "Luck")
 	t.near(E.luck(s, ctx), luck * (1 + E.treeStat(s, "Luck")), 1e-9)
-	t.near(E.treeStat(s, "Luck"), 0.35, 1e-9)
+	t.near(E.treeStat(s, "Luck"), 0.35 + 0.15 + 0.2 + 0.15 + 0.25, 1e-9) -- Fortune 0.35, pass 11 Luck branch 0.75
 	Env.openStages(s, 3)
 	local plain = require("../src/Shared/Logic/Progress").chestCoins(Stages[2], Stages, Config.Economy)
 	rankAll(s, "RewardCoins")

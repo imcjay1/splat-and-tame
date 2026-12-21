@@ -155,8 +155,8 @@ t.test("gates: the first-session curve and real requirements", function()
 	t.eq(#C.Rebalance.rebirthCostSchedule, 2)
 end)
 
-t.test("the stat tree: 36 nodes, 4 branches, capstones gated by island progress", function()
-	t.eq(#C.StatTree.nodes, 36)
+t.test("the stat tree: 42 nodes, 5 branches (Luck springs off Fortune), capstones gated by island progress", function()
+	t.eq(#C.StatTree.nodes, 42); t.eq(#C.StatTree.branches, 5); t.eq(C.StatTree.springs.Luck, "LuckyStreak")
 	local capstones = 0
 	for _, n in C.StatTree.nodes do
 		if n.row == 6 then
