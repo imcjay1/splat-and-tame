@@ -96,6 +96,12 @@ function StateView.lowEffects(): boolean
 	return s ~= nil and s.settings ~= nil and s.settings.lowEffects == true
 end
 
+-- aim11: the Settings "Auto fire" row (touch fires by itself while a pet is locked). Missing counts as ON.
+function StateView.autoFire(): boolean
+	local s = current()
+	return s == nil or s.settings == nil or s.settings.autoFire ~= false
+end
+
 -- Reach pet buff (0.25 = +25% blaster range). Missing counts as 0.
 function StateView.petReach(): number
 	local s = current()

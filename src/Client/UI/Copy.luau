@@ -372,6 +372,7 @@ Copy.panels = {
 	volumeUp = "+",
 	settingsSkip = "Skip tame cinematics",
 	settingsRewardsFull = "Full reward pop-ups",
+	settingsAutoFire = "Auto fire on touch",
 	settingsOn = "On",
 	settingsOff = "Off",
 	shopTitle = "Shop",
