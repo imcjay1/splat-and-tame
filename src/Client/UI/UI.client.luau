@@ -183,6 +183,8 @@ Notify.init({
 -- rebirth stack and tame reveals). Nothing new starts while a panel is open, and while anything is in the centre the
 -- top toasts are held back, so a toast never sits on a card. They show, merged, when the centre is clear.
 Present.setBlockedProbe(Panels.isOpen)
+-- pass 11 summary11: every reward and unlock card becomes a tile on ONE unlock summary panel (installs Present's collector)
+require(UI.UnlockSummary)
 -- R1 Quiet first minute: the first-session pop-up budget sits in front of Present
 require(UI.FirstSession).start()
 -- Pass 10 pods in plain words: the Pod Shop sign in the world, and the first-time walk (shop, buy, nest, collect)

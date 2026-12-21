@@ -253,9 +253,53 @@ local function build(done: () -> ())
 	end
 end
 
+-- Pass 11 summary11: each reward as tiles on the one unlock summary panel (UnlockSummaryModel.Tile): an icon and a
+-- number. Repeats stack (stamps, quests, coins); the level tile keeps the highest level.
+local KIND_TILE: { [string]: { icon: string, stack: boolean? } } = {
+	level = { icon = "level_up" }, stamp = { icon = "medal", stack = true }, quest = { icon = "quests", stack = true },
+	badge = { icon = "medal" }, achievement = { icon = "medal" }, milestone = { icon = "medal" }, unlock = { icon = "unlock" },
+	skillpoint = { icon = "skillpoint", stack = true }, rare = { icon = "rare" },
+}
+function RewardCard.tilesFor(items: { Item }): { any }
+	local out: { any } = {}
+	for _, it in items do
+		local look = KIND_TILE[it.kind] or { icon = "medal" }
+		local icon = it.icon or look.icon
+		if it.kind == "level" then
+			table.insert(out, { key = "level", kind = "level", icon = "level_up", count = it.value, countPrefix = "Lv", value = it.value or 0 })
+		elseif look.stack then
+			table.insert(out, { key = it.kind, kind = it.kind, icon = look.icon, count = 1 })
+		elseif it.kind == "unlock" then
+			table.insert(out, { key = it.id, kind = "unlock", icon = icon, count = 1, countPrefix = "+" })
+		else
+			table.insert(out, { key = it.id, kind = it.kind, icon = icon, label = if it.kind == "achievement" then it.title else nil })
+		end
+		if (it.coins or 0) > 0 then
+			table.insert(out, { key = "coins", kind = "coins", icon = "coin", count = it.coins })
+		end
+		if (it.gems or 0) > 0 then
+			table.insert(out, { key = "gems", kind = "gems", icon = "robux", count = it.gems })
+		end
+		for _, t in it.tiles or {} do
+			table.insert(out, t)
+		end
+	end
+	return out
+end
+
 local function openCard(items: { Item })
 	counter += 1
 	local id = "rewards:" .. counter
+	if Present.hasCollector() then
+		-- the batch becomes tiles on the one summary panel; this batch is done (later rewards start a new batch, which
+		-- the open summary takes in too)
+		local tiles = RewardCard.tilesFor(items)
+		RewardBatchModel.close(state)
+		Present.enqueue({ id = id, priority = Present.priority.normal, summary = tiles, show = function(done: () -> ())
+			done() -- never shown: the summary took it
+		end })
+		return
+	end
 	local function showChips()
 		RewardBatchModel.close(state)
 		chips(items)

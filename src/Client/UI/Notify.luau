@@ -51,6 +51,9 @@ export type PopupSpec = {
 	-- pass 9 (blasters9): a picture under the header, drawn by the caller into a transparent frame artH tall (the
 	-- new-blaster reveal puts a spinning ViewportFrame there)
 	art: ((frame: Frame) -> ())?, artH: number?,
+	-- pass 11 summary11: tiles for the one unlock summary panel (UnlockSummaryModel.Tile). A popup with tiles is a tile
+	-- on that panel instead of a card (onClose runs when the panel closes); the card is only the fallback.
+	summary: { any }?,
 }
 export type SideSpec = { key: string, text: string, tone: string?, icon: string?, seconds: number? }
 
@@ -371,6 +374,7 @@ function Notify.popup(spec: PopupSpec): string
 	-- ribbons and tame reveals, so no two things are ever in the centre together.
 	return Present.enqueue({
 		id = spec.id, priority = spec.priority, downgrade = spec.downgrade,
+		summary = spec.summary, summaryClosed = spec.onClose,
 		show = function(done: () -> ())
 			openPopup(spec, done)
 		end,
@@ -457,11 +461,19 @@ function Notify.levelUp(opts: { level: number, name: string?, big: boolean?, row
 			-- 16 Dec reward bundling: a player's level up is a row on the combined Rewards card (with the stamp or
 			-- achievement that landed beside it), not a card of its own. Level ups always open the card, even in Compact.
 			local parts: { string } = {}
+			local extra: { any } = {} -- pass 11 summary11: each reward row is a tile (icon and number)
 			for _, r in rows or {} do
 				table.insert(parts, r.text)
+				if r.icon == "skillpoint" then
+					table.insert(extra, { key = "skillpoint", kind = "skillpoint", icon = "skillpoint", count = 1 })
+				elseif r.icon == "egg" then
+					table.insert(extra, { key = "egg:level", kind = "egg", icon = "egg", count = 1, countPrefix = "+" })
+				elseif r.icon == "stat_luck" then
+					table.insert(extra, { key = "boost:luck", kind = "boost", icon = "stat_luck", label = "x2" })
+				end
 			end
 			RewardCard.submit({
-				id = "level:" .. tostring(opts.level), kind = "level", icon = "level_up",
+				id = "level:" .. tostring(opts.level), kind = "level", icon = "level_up", value = opts.level, tiles = extra,
 				title = Copy.render(Copy.rewards.levelTitle, { level = opts.level }),
 				line = if #parts > 0 then table.concat(parts, ", ") else Copy.rewards.levelLine,
 			})
@@ -476,6 +488,7 @@ function Notify.levelUp(opts: { level: number, name: string?, big: boolean?, row
 		-- a pet's big level-up keeps the card; its violet header carries the gold star (the green arrow fought it)
 		Notify.popup({
 			id = opts.id or "levelUp", priority = Notify.priority.normal, accent = Theme7.role.skill, icon = "star", sound = "petLevelUp",
+			summary = { { key = "petlevel:" .. tostring(opts.name), kind = "petlevel", icon = "pet_level", count = opts.level, countPrefix = "Lv", value = opts.level } },
 			confetti = if milestone then 60 else 24, burst = if milestone then 2.6 else nil,
 			rowsTitle = if milestone then Copy.render(Copy.ui7skills.levelReward, { level = opts.level }) else nil,
 			title = Copy.render(Copy.notify.levelUpTitle, { level = opts.level }),

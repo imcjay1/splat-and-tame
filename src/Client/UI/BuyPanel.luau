@@ -243,6 +243,28 @@ function BuyPanel.hide(key: string?)
 	refs = nil
 end
 
+-- Pass 11 summary11: the open panel's rect in screen pixels (nil when closed or hidden), so a centre moment (the
+-- unlock summary) can sit clear of it instead of covering the Buy buttons.
+function BuyPanel.rect(): { x: number, y: number, w: number, h: number }?
+	if not current or not refs or not refs.holder or not refs.holder.Parent then
+		return nil
+	end
+	if gui and not (gui :: ScreenGui).Enabled then
+		return nil
+	end
+	local h = refs.holder :: GuiObject
+	local p, sz = h.AbsolutePosition, h.AbsoluteSize
+	if sz.X <= 0 or sz.Y <= 0 then
+		return nil
+	end
+	-- the panel's ScreenGui keeps the top inset (IgnoreGuiInset off): the summary draws with it ignored
+	local okI, topLeft = pcall(function(): Vector2
+		return (game:GetService("GuiService"):GetGuiInset())
+	end)
+	local inset = if okI and topLeft then topLeft else Vector2.zero
+	return { x = p.X + inset.X, y = p.Y + inset.Y, w = sz.X, h = sz.Y }
+end
+
 function BuyPanel.setVisible(on: boolean)
 	if gui then
 		(gui :: ScreenGui).Enabled = on

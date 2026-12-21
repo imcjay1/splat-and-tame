@@ -46,6 +46,9 @@ export type Spec = {
 	onShow: (() -> ())?,
 	onClose: ((how: How) -> ())?,
 	downgrade: (() -> ())?, -- R1 first-session budget: its toast form (FirstSession), instead of the card
+	-- pass 11 summary11: tiles for the one unlock summary panel; with them the card is only the fallback and onClose
+	-- runs ("tap") when the panel closes
+	summary: { any }?,
 }
 
 local gui: ScreenGui? = nil
@@ -265,6 +268,10 @@ function Card.show(spec: Spec)
 	Present.enqueue({
 		id = spec.id,
 		priority = spec.priority or Present.priority.normal,
+		summary = spec.summary,
+		summaryClosed = if spec.summary then function()
+			report("tap")
+		end else nil,
 		show = function(done: () -> ())
 			local ok, err = pcall(function()
 				closeFn = build(spec, function(how: How)

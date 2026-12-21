@@ -69,6 +69,18 @@ local function reveal(tier: any)
 		end,
 		artH = 150,
 		confetti = 30,
+		-- pass 11 summary11: a tile on the unlock summary (tap it for the shop's Blasters tab)
+		summary = { {
+			key = "blaster:" .. tier.id, kind = "blaster", icon = "upgrade", label = mult, value = BlasterTiers.paintSpeed(tier),
+			tap = function()
+				local ok, Panels = pcall(function(): any
+					return require(script.Parent.Panels :: any)
+				end)
+				if ok and Panels then
+					Panels.open("shop", { tab = shopTab(), source = "summary" })
+				end
+			end,
+		} },
 		sound = "reward",
 		button = { text = C.revealButton, onClick = function()
 			local ok, Panels = pcall(function(): any

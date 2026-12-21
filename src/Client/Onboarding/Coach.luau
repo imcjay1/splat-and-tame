@@ -419,6 +419,8 @@ function Coach.ready()
 	Present.enqueue({
 		id = "onboard_ready",
 		priority = Present.priority.normal,
+		-- pass 11 summary11: the crown on the one unlock summary (the YOU'RE READY moment is the fallback)
+		summary = { { key = "ready", kind = "achievement", icon = "crown" } },
 		show = function(done: () -> ())
 			local root = Layers.coach()
 			local size = Layers.coachSize()

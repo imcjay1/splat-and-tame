@@ -32,6 +32,8 @@ export type Item = {
 	coins: number?,
 	gems: number?,
 	separate: boolean?, -- a big beat with its own presenter: it only extends the window
+	value: number?, -- pass 11 summary11: the number its summary tile shows (a level)
+	tiles: { any }?, -- pass 11 summary11: extra summary tiles (a level's skill point, pod, boost)
 }
 export type State = {
 	pending: { Item },

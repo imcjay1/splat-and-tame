@@ -20,6 +20,7 @@ local FirstSession = {}
 
 local st: FirstSessionModel.State? = nil
 local tutorialWatch: (boolean) -> ()
+local releaseHeld: () -> ()
 local waiting: { [string]: { item: Present.Item, gen: number } } = {}
 local gen = 0
 
@@ -35,7 +36,9 @@ local function decide(item: Present.Item): (string, number)
 		return "show", 0
 	end
 	s.tamed = s.tamed or tamesNow() >= 1
-	local class = FirstSessionModel.classify(item.id)
+	-- pass 11 summary11: a summary item is one tile on the one panel, not a card of its own, so after the tutorial it is
+	-- never downgraded or spaced out (the tutorial still holds it: decide waits for tutorialDone first)
+	local class: FirstSessionModel.Class = if item.summary ~= nil then "exempt" else FirstSessionModel.classify(item.id)
 	local hasDown = item.downgrade ~= nil
 	local verdict, wait = FirstSessionModel.decide(s, class, os.clock(), hasDown)
 	if verdict == "show" and class ~= "exempt" and s.firstSession and os.clock() - s.start < FirstSessionModel.config.windowSeconds then
@@ -86,6 +89,31 @@ local function hook(item: Present.Item, push: (Present.Item) -> ()): boolean
 		end
 	end)
 	return true
+end
+
+-- pass 11 summary11: the tutorial is over: everything held goes out at once (not on each item's 2 s poll), so the
+-- unlock summary gets it inside one merge window and shows it as ONE panel.
+function releaseHeld()
+	local ids: { string } = {}
+	for id in waiting do
+		table.insert(ids, id)
+	end
+	table.sort(ids, function(a: string, b: string): boolean
+		return waiting[a].gen < waiting[b].gen -- first held, first out
+	end)
+	for _, id in ids do
+		local w = waiting[id]
+		if w then
+			local v = decide(w.item)
+			if v == "show" then
+				waiting[id] = nil
+				Present.enqueueHeld(w.item)
+			elseif v == "downgrade" then
+				waiting[id] = nil
+				downgrade(w.item)
+			end
+		end
+	end
 end
 
 -- How many cards the window has shown (tests and the dev overlay).
@@ -226,6 +254,7 @@ function tutorialWatch(doneAtStart: boolean)
 		if s and not s.tutorialDone and FeatureGateClient.tutorialDone() then
 			FirstSessionModel.endTutorial(s, os.clock())
 			Toasts.setPaused(false, "tutorial")
+			releaseHeld()
 			report("TutorialDone", os.clock() - s.start, "gate")
 		end
 		local now = FeatureGateClient.openNow()
