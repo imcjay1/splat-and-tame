@@ -999,6 +999,12 @@ function Hud.sideRects(): { { id: string, x: number, y: number, w: number, h: nu
 	return out
 end
 
+-- The visible face of a HUD button (pass 11 pet popups: a new pet flies to Pets), or nil while it is hidden / absent.
+function Hud.buttonObject(id: string): GuiObject?
+	local b = els.buttons and els.buttons[id]
+	return if b then b.button else nil
+end
+
 function Hud.onButton(id: string, fn: () -> ())
 	buttonHandlers[id] = fn
 end

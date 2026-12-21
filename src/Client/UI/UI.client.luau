@@ -113,6 +113,41 @@ LuckSpin.start(Net, function()
 	LuckOdds.open()
 end)
 task.spawn(require(UI.LuckAura).start) -- tier glow on our own Gold, Rainbow and Cosmic creatures
+-- Pass 11 pet popups: every per-pet reward (luck spin, jackpot, shiny, new pet, hatch) pops above the animal. It
+-- waits while that pet's reveal card or the hatch screen is up, and a new pet flies to the Pets button.
+local PetPopup = require(UI.PetPopup)
+PetPopup.setBusyProbe(function(uid: string?): boolean
+	return Cinematics.isShowing(uid) or Hatch.isPlaying()
+end)
+PetPopup.setPetsButton(function()
+	return Hud.buttonObject("pets")
+end)
+-- the wordless beat above a pet that is new to the player (a luck tier already gets its own spin)
+local function petPopupFor(result: any, kind: string?)
+	if type(result) ~= "table" then
+		return
+	end
+	local luck = LuckSpin.specFor(result)
+	if luck then
+		-- a hatched Gold or better spins above its pet too (PetPopup drops it if the TameResult already did)
+		if kind == "hatch" then
+			PetPopup.show(luck)
+		end
+		return
+	end
+	local rarity = Deps.Config.RarityById[result.rarity]
+	local look = (Theme.rarity :: any)[result.rarity]
+	local colour = if look then (if result.rarity == "Secret" then look.glow else look.base) else nil
+	local shiny = type(result.finish) == "string" and result.finish ~= "None"
+	local k = kind or (if shiny then "shiny" elseif result.isNewToIndex == true then "new" else nil)
+	if k == nil or rarity == nil then
+		return
+	end
+	PetPopup.show({ kind = k, uid = result.uid, creatureId = result.creatureId, colour = colour })
+end
+Hatch.onLanded(function(result: any)
+	petPopupFor(result, "hatch")
+end)
 
 Hud.init(root)
 Toasts.init(root)
@@ -499,6 +534,7 @@ local function playReveal(result: any, verdict: CollectRule.Verdict)
 	r.firstKind = verdict.kind
 	r.revealScale = verdict.scale
 	Cinematics.play(r, true)
+	petPopupFor(result)
 end
 
 local function collectToast(result: any)

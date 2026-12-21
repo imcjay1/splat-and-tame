@@ -18,7 +18,7 @@ Branch `ftue/nolook11`. Cameron, 21 Dec 2026: a 7-year-old with the sound off an
 ## Wordless tutorial
 - No onboarding cards at all (`popup = false` everywhere). The coach bubble shows an icon and numbers only ("2/5", "3"); the done flash is a tick and confetti.
 - The HUD goal card shows numbers only until the tutorial ends.
-- Until `FeatureGate.tutorialDone` (stage 2 open or the flow skipped), FirstSessionModel holds every Present item (no toast downgrades) and Toasts are paused (owner "tutorial"). Reveals (tame cinematics, the jackpot, the hatch, LuckSpin) are not queue items and still play.
+- Until `FeatureGate.tutorialDone` (stage 2 open or the flow skipped), FirstSessionModel holds every Present item (no toast downgrades) and Toasts are paused (owner "tutorial"). Reveals (tame cinematics, the jackpot, the hatch, LuckSpin) are not queue items and still play. World-anchored pet popups (PetPopup: luck spin, jackpot, shiny, new pet, hatch) sit above the animal and also play: the hold covers centre-screen items only.
 
 ## Hidden until unlocked
 - `src/Shared/Logic/FeatureGate.luau` is the single list: rule, reveal (Icons7 icon, demo kind, at most four words), surfaces, and `FeatureGate.hud` for every HUD slot.
@@ -39,3 +39,8 @@ Branch `ftue/nolook11`. Cameron, 21 Dec 2026: a 7-year-old with the sound off an
 - Players tile on every device; Stage Map icon-led with a reliable close (stale windows and cancelled closes end with no blur); plot signs move to the first spot clear of HUD blocks (`Hud.blockRects`, `HubSignLogic.pickSpot`).
 - Pen models carry `LuckTier` (World.CreatureAttributes); LuckAura finds pen copies by `PenUid`.
 - DevHooks (Studio only): `luck <mult>`, `tutorial_done`, `forcetier <tier>`. EconBudget `FirstHatch` source.
+
+## Pet popups above the animal (ui/petpop11)
+- `UI/PetPopup` (runtime) + `UI/PetPopupModel` (pure, `tests/petpop11`): one BillboardGui above the pet's head, AlwaysOnTop, sized in studs with distance clamps (72 px to 45% of the screen height, phone to PC). Pop-in overshoot, tier rim glow, rotating rays, sparkle burst, multiplier count-up, bob, then shrink into the pet or fly to the HUD Pets button. Gold < Rainbow < Cosmic < jackpot (Rainbow cycles a rainbow gradient, Cosmic adds a starfield).
+- Anchor: live creature, then following pet, then a pen copy on screen within 140 studs, else the player's character. One visible per pet (best waiting first), 3 world popups at most, the same popup never twice for a pet. It waits while that pet's reveal card or the hatch screen is up.
+- Producers: LuckSpin (luck, jackpot), UI.client after a first-time reveal (shiny, new), Hatch.onLanded (hatch). The tame reveal card (Cinematics) sits centred above the creature on screen (`PetPopupModel.cardAbove`); the hatch screen puts the card above the pod.

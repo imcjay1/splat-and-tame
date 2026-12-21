@@ -44,6 +44,7 @@ local Theme = require(script.Parent.Theme)
 local TierWord = require(script.Parent.TierWord)
 local Theme7 = require(script.Parent.Theme7)
 local CardLayout = require(script.Parent.CardLayout)
+local PetPopupModel = require(script.Parent.PetPopupModel)
 local CameraLease = require(script.Parent.CameraLease)
 local Toasts = require(script.Parent.Toasts)
 local Ui = require(script.Parent.UiKit)
@@ -555,7 +556,10 @@ local function setCard(result: any, rarity: any, plan: any, preset: Celebration.
 	sizeCard()
 end
 
+local currentUid: string? = nil -- the reveal on screen now (PetPopup waits for it)
+
 local function runOne(item: CinematicQueue.Item)
+	currentUid = item.uid
 	ensureGui()
 	local g = gui :: ScreenGui
 	local result = item.payload
@@ -676,6 +680,7 @@ local function runOne(item: CinematicQueue.Item)
 	local skipped = false
 	local skipClock = 0
 	local skipSpot: SkipPlace.Spot? = nil
+	local cardAt: Vector2? = nil -- pass 11 pet popups: the card's eased spot above the creature (design px)
 	local t0 = os.clock()
 	local cueIndex = 1
 	local cues = (Sounds.cues :: any)[plan.id] or {}
@@ -1137,7 +1142,27 @@ local function runOne(item: CinematicQueue.Item)
 		toastRowsSeen = math.max(toastRowsSeen, math.min(Toasts.rowCount(), hudRows))
 		local safeNow = HudFrame.safeTop(screen, toastRowsSeen, scale)
 		local centreY = if big then 0.70 * vh else CardLayout.centreY(vh, ui.cardH, safeNow)
-		ui.cardHolder.Position = UDim2.fromOffset(vw / 2, centreY + pose.dy)
+		local centreX = vw / 2
+		-- Pass 11 pet popups (Cameron 21 Dec: "if a new pet is unlocked the UI should always pop up above the
+		-- animal"): the card sits centred above the creature's head on screen, inside the safe area. Off screen or
+		-- gone: the old spot. A big reveal whose creature fills the frame keeps its low spot rather than covering it.
+		local head: Vector2? = nil
+		if havePivot and camera then
+			local hv, hon = camera:WorldToViewportPoint(pivot + Vector3.new(0, modelSize.Y / 2, 0))
+			if hon and hv.Z > 0 then
+				head = Vector2.new(hv.X / scale, hv.Y / scale)
+			end
+		end
+		local ax, ay, fits = PetPopupModel.cardAbove(head, cw, ui.cardH, vw, vh, safeNow, Layout.margins(nil, scale).left, 18)
+		if ax and ay and (fits or not big) then
+			local want = Vector2.new(ax, ay)
+			-- eased, so the orbiting camera never makes the card jitter
+			cardAt = if cardAt then cardAt:Lerp(want, if reduced then 1 else 0.2) else want
+			centreX, centreY = (cardAt :: Vector2).X, (cardAt :: Vector2).Y
+		elseif cardAt then
+			centreX, centreY = cardAt.X, cardAt.Y
+		end
+		ui.cardHolder.Position = UDim2.fromOffset(centreX, centreY + pose.dy)
 		ui.cardSpan = if pose.alpha > 0.01 then { top = centreY + pose.dy - ui.cardH / 2, bottom = centreY + pose.dy + ui.cardH / 2 } else nil
 		-- tier word slam on the card (Legendary) and the row stagger (Mythic, Secret: 60 ms apart)
 		if slamStart and preset.tierSlam and not (plan.id == "Mythic" or plan.id == "Secret") then
@@ -1164,7 +1189,7 @@ local function runOne(item: CinematicQueue.Item)
 		local cardH = ui.cardHolder.AbsoluteSize.Y / scale / math.max(pose.scale, 0.01)
 		local cardRect: SkipPlace.Rect? = nil
 		if cardH > 1 then
-			cardRect = { x = vw / 2 - cw / 2, y = centreY - cardH / 2, w = cw, h = cardH }
+			cardRect = { x = centreX - cw / 2, y = centreY - cardH / 2, w = cw, h = cardH }
 		end
 		local skipSize = ui.skipHolder.AbsoluteSize / scale
 		local spot, rect = SkipPlace.pick(
@@ -1334,6 +1359,23 @@ end
 
 function Cinematics.isPlaying(): boolean
 	return running or CinematicQueue.size(queue) > 0
+end
+
+-- Pass 11 pet popups: true while this creature's reveal is playing or waiting, so its world popup comes after the
+-- card instead of on top of it.
+function Cinematics.isShowing(uid: string?): boolean
+	if uid == nil then
+		return false
+	end
+	if running and currentUid == uid then
+		return true
+	end
+	for _, it in queue.items do
+		if it.uid == uid then
+			return true
+		end
+	end
+	return false
 end
 
 Celebrations.init()

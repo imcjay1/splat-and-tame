@@ -1,0 +1,295 @@
+--!strict
+-- Pass 11 pet popups (ui/petpop11): the pure rules behind PetPopup, the one world-anchored popup that sits above an
+-- animal (Cameron 21 Dec: "the luck pop up should show above the animal, not on top of the screen; same for any
+-- other pet UI"). Lune-tested (tests/petpop11.spec.luau):
+--   * look(kind, tier)    how big, how long and how loud each popup is; Gold < Rainbow < Cosmic, jackpot on top.
+--   * pickAnchor(cands)   which model the popup sits on: the live creature, the following pet, a pen copy close by,
+--                          else the player's own character (the off-screen / gone fallback).
+--   * queue               one visible per pet (the rest wait behind it, best first), at most 3 world popups at once.
+--   * billboard(viewH)    the BillboardGui's size (a pixel part plus a small part in studs) so it reads on phone
+--                          through PC, near or far.
+--   * cardAbove(...)      the screen-space version for the tame card (Cinematics): centred above the creature's
+--                          head, clamped inside the safe area; nil when the creature is not on screen.
+-- Wordless: icons and numbers only (a 7-year-old with the sound off).
+
+local PetPopupModel = {}
+
+PetPopupModel.MAX_VISIBLE = 3 -- world popups on screen at once
+PetPopupModel.MAX_WAITING = 3 -- per pet, behind the one showing
+PetPopupModel.MAX_DIST = 140 -- studs: an anchor further than this is treated as gone
+PetPopupModel.REF_DIST = 24 -- studs: the distance the popup's target pixel size is set for
+
+-- every kind a producer may show (tests/petpop11 checks each producer uses one of these)
+PetPopupModel.KINDS = { "luck", "jackpot", "shiny", "new", "hatch" }
+
+local TIER_RANK: { [string]: number } = { Normal = 0, Gold = 1, Rainbow = 2, Cosmic = 3 }
+PetPopupModel.TIER_RANK = TIER_RANK
+
+export type Look = {
+	size: number, -- badge diameter in design px at REF_DIST
+	peak: number, -- pop-in overshoot scale
+	hold: number, -- seconds shown after landing
+	sparkles: number, -- sparkle burst on land
+	rays: boolean, -- rotating rays behind the icon
+	raySeconds: number, -- seconds per ray turn (smaller = faster)
+	rim: number, -- tier-coloured rim glow thickness (px)
+	rainbow: boolean, -- the rim and rays cycle a rainbow gradient
+	starfield: boolean, -- twinkling stars behind (Cosmic)
+	stars: number,
+	bob: number, -- px of gentle bob while shown
+	spin: boolean, -- ticks through the tier colours before landing (Luck.spinPlan)
+	count: boolean, -- counts the multiplier up (x1.5 / x2.5 / x4)
+	flyTo: string, -- "pet" (shrink into the animal) or "pets" (fly to the HUD Pets button)
+	landSound: string, -- Sounds key on landing (a missing key plays nothing)
+	shake: boolean,
+	screenFlash: number, -- 0 none; screen-level flash peak (not a card)
+}
+
+local function base(): Look
+	return {
+		size = 92, peak = 1.25, hold = 1.3, sparkles = 8, rays = false, raySeconds = 4, rim = 4, rainbow = false,
+		starfield = false, stars = 0, bob = 4, spin = false, count = false, flyTo = "pet", landSound = "Reveal",
+		shake = false, screenFlash = 0,
+	}
+end
+
+-- The look per kind and tier. Escalation: every step up is bigger, holds longer, throws more sparkles and spins its
+-- rays faster; Rainbow cycles colours, Cosmic adds a starfield. The jackpot is its tier's look plus one more step.
+function PetPopupModel.look(kind: string, tier: string?): Look
+	local l = base()
+	local rank = TIER_RANK[tier or "Normal"] or 0
+	if kind == "new" or kind == "hatch" then
+		l.flyTo = "pets"
+		l.rays = true
+		l.sparkles = 12
+		l.size = 100
+		l.hold = 1.5
+	elseif kind == "shiny" then
+		l.rays = true
+		l.sparkles = 16
+		l.size = 100
+		l.hold = 1.5
+	elseif kind == "luck" or kind == "jackpot" then
+		l.spin = rank > 0
+		l.count = rank > 0
+		l.rays = rank > 0
+		l.landSound = if rank >= 3 then "Jackpot" elseif rank == 2 then "LuckLand_Rainbow" else "LuckLand_Gold"
+	end
+	if rank > 0 then
+		-- Gold 1, Rainbow 2, Cosmic 3: each tier strictly bigger than the last
+		l.size = math.max(l.size, 96 + 16 * rank)
+		l.peak = 1.25 + 0.1 * rank
+		l.hold = math.max(l.hold, 1.2 + 0.6 * rank)
+		l.sparkles = math.max(l.sparkles, 10 + 10 * rank)
+		l.raySeconds = 4.5 - rank
+		l.rim = 4 + 2 * rank
+		l.rainbow = rank >= 2
+		l.starfield = rank >= 3
+		l.stars = if rank >= 3 then 14 else 0
+		l.bob = 4 + rank
+		l.shake = rank >= 2
+		l.screenFlash = if rank >= 2 then 0.25 + 0.15 * (rank - 2) else 0
+	end
+	if kind == "jackpot" then
+		l.size += 16
+		l.peak += 0.1
+		l.hold += 0.6
+		l.sparkles += 12
+		l.raySeconds = math.max(1, l.raySeconds - 0.5)
+		l.shake = true
+		l.screenFlash = math.max(l.screenFlash, 0.45)
+		l.landSound = "Jackpot"
+		l.stars = math.max(l.stars, 8)
+		l.starfield = true
+	end
+	return l
+end
+
+-- The spin's tick colours land on the result; the multiplier counts up in `steps` beats, easing out.
+function PetPopupModel.countSteps(target: number, steps: number): { number }
+	local out = {}
+	local n = math.max(1, math.floor(steps))
+	for i = 1, n do
+		local k = i / n
+		local e = 1 - (1 - k) ^ 3
+		table.insert(out, 1 + (target - 1) * e)
+	end
+	out[n] = target
+	return out
+end
+
+-- "x1.5", "x2.5", "x4": one decimal, no trailing ".0".
+function PetPopupModel.multText(v: number): string
+	local r = math.floor(v * 10 + 0.5) / 10
+	if r == math.floor(r) then
+		return "x" .. tostring(math.floor(r))
+	end
+	return "x" .. string.format("%.1f", r)
+end
+
+------------------------------------------------------------------------ anchor
+export type Cand = { kind: string, dist: number, onScreen: boolean }
+
+-- preference order; "character" is the fallback and is never preferred over a real animal on screen
+PetPopupModel.ANCHOR_ORDER = { "live", "follow", "pen" }
+
+-- The candidate to sit on (its index in cands) and whether that is the fallback. A real animal must be on screen and
+-- within MAX_DIST; otherwise the player's character takes the popup (still world-anchored, never centre-screen).
+function PetPopupModel.pickAnchor(cands: { Cand }): (number?, boolean)
+	for _, kind in PetPopupModel.ANCHOR_ORDER do
+		local best: number? = nil
+		for i, c in cands do
+			if c.kind == kind and c.onScreen and c.dist <= PetPopupModel.MAX_DIST then
+				if best == nil or c.dist < cands[best].dist then
+					best = i
+				end
+			end
+		end
+		if best then
+			return best, false
+		end
+	end
+	for i, c in cands do
+		if c.kind == "character" then
+			return i, true
+		end
+	end
+	return nil, true
+end
+
+------------------------------------------------------------------------ queue
+export type Item = { kind: string, tier: string?, [string]: any }
+export type Queue = { active: { [string]: boolean }, count: number, waiting: { [string]: { Item } }, order: { string }, seen: { [string]: boolean }, seenOrder: { string } }
+
+function PetPopupModel.newQueue(): Queue
+	return { active = {}, count = 0, waiting = {}, order = {}, seen = {}, seenOrder = {} }
+end
+
+local function rankOf(it: Item): number
+	local r = TIER_RANK[it.tier or "Normal"] or 0
+	return r + (if it.kind == "jackpot" then 10 else 0)
+end
+
+-- true the first time this (pet, kind) is offered: the same tame can reach two producers (the TameResult event and
+-- the hatch screen), and a pet never gets the same popup twice. Remembers the last 64.
+function PetPopupModel.firstTime(q: Queue, key: string, kind: string): boolean
+	local id = key .. ":" .. kind
+	if q.seen[id] then
+		return false
+	end
+	q.seen[id] = true
+	table.insert(q.seenOrder, id)
+	if #q.seenOrder > 64 then
+		q.seen[table.remove(q.seenOrder, 1) :: string] = nil
+	end
+	return true
+end
+
+-- "show": start it now. "queued": it waits behind this pet's popup or the 3-at-once cap. "dropped": this pet already
+-- has MAX_WAITING better ones waiting.
+function PetPopupModel.push(q: Queue, key: string, item: Item): string
+	if not q.active[key] and q.count < PetPopupModel.MAX_VISIBLE and (q.waiting[key] == nil or #q.waiting[key] == 0) then
+		q.active[key] = true
+		q.count += 1
+		return "show"
+	end
+	local list = q.waiting[key]
+	if list == nil then
+		list = {}
+		q.waiting[key] = list
+		table.insert(q.order, key)
+	end
+	table.insert(list, item)
+	table.sort(list, function(a, b)
+		return rankOf(a) > rankOf(b)
+	end)
+	if #list > PetPopupModel.MAX_WAITING then
+		local dropped = table.remove(list)
+		return if dropped == item then "dropped" else "queued"
+	end
+	return "queued"
+end
+
+-- A popup for `key` has gone. Returns the next (key, item) to show, if any: this pet's next one first, else the
+-- oldest other pet that is waiting.
+function PetPopupModel.finish(q: Queue, key: string): (string?, Item?)
+	if q.active[key] then
+		q.active[key] = nil
+		q.count -= 1
+	end
+	if q.count >= PetPopupModel.MAX_VISIBLE then
+		return nil, nil
+	end
+	local function take(k: string): Item?
+		local list = q.waiting[k]
+		if list and #list > 0 and not q.active[k] then
+			local it = table.remove(list, 1)
+			if #list == 0 then
+				q.waiting[k] = nil
+				local i = table.find(q.order, k)
+				if i then
+					table.remove(q.order, i)
+				end
+			end
+			q.active[k] = true
+			q.count += 1
+			return it
+		end
+		return nil
+	end
+	local mine = take(key)
+	if mine then
+		return key, mine
+	end
+	for _, k in table.clone(q.order) do
+		local it = take(k)
+		if it then
+			return k, it
+		end
+	end
+	return nil, nil
+end
+
+------------------------------------------------------------------------ sizing
+export type Board = { studs: number, offset: number, px: number }
+
+PetPopupModel.NEAR = 6 -- studs: the closest the camera gets to a pet it is looking at
+
+-- BillboardGui size = UDim2.new(studs, offset, studs, offset): a fixed pixel part (offset) so it never shrinks
+-- below a readable size far away, plus a small part in studs (scale) so nearer pets read a little bigger. Clamped by
+-- construction: at NEAR it is at most 45% of the screen height, far away never under 72 px. viewH in px, fov the
+-- camera's vertical field of view in degrees; px is the size at REF_DIST.
+function PetPopupModel.billboard(viewH: number, fovDeg: number, look: Look?): Board
+	local h = math.max(viewH, 200)
+	local want = math.clamp(h * 0.17, 80, 120) * ((if look then look.size else 92) / 92)
+	-- at NEAR the scale part has grown REF/NEAR times: keep the total inside 45% of the screen
+	local k = PetPopupModel.REF_DIST / PetPopupModel.NEAR
+	want = math.max(90, math.min(want, h * 0.45 / (0.8 + 0.2 * k)))
+	local offset = want * 0.8
+	local tanHalf = math.tan(math.rad(math.clamp(fovDeg, 20, 120) / 2))
+	local studs = (want * 0.2) * 2 * PetPopupModel.REF_DIST * tanHalf / h
+	return { studs = studs, offset = offset, px = want }
+end
+
+-- On-screen px of the billboard at distance d (what the player sees).
+function PetPopupModel.pxAt(b: Board, d: number, viewH: number, fovDeg: number): number
+	local dd = math.max(d, PetPopupModel.NEAR)
+	return b.studs * viewH / (2 * dd * math.tan(math.rad(fovDeg / 2))) + b.offset
+end
+
+------------------------------------------------------------------------ screen card above the creature
+-- Centre of a w x h card above the head point (screen px), inside [margin, vw - margin] and below safeTop. nil when
+-- the head is unknown (behind the camera or gone): the caller keeps its own placement. fits = false when the card
+-- had to be pushed down onto the creature (not enough room above).
+function PetPopupModel.cardAbove(head: any, w: number, h: number, vw: number, vh: number, safeTop: number, margin: number, gap: number): (number?, number?, boolean)
+	if head == nil or head.X ~= head.X or head.Y ~= head.Y then
+		return nil, nil, false
+	end
+	local cx = math.clamp(head.X, margin + w / 2, math.max(margin + w / 2, vw - margin - w / 2))
+	local want = head.Y - gap - h / 2
+	local top = safeTop + h / 2 + 4
+	local cy = math.clamp(want, top, math.max(top, vh - margin - h / 2))
+	return cx, cy, want >= top - 0.5
+end
+
+return PetPopupModel

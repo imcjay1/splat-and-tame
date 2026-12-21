@@ -427,13 +427,15 @@ function HatchModel.stage(viewW: number, viewH: number, n: number, sz: Sizes, au
 	local cols: { Column } = {}
 	for i = 1, count do
 		local x = x0 + (i - 1) * (colW + HatchModel.COL_GAP)
-		local cy = y0 + pod + 16
+		-- pass 11 pet popups (Cameron 21 Dec): the pet's card sits ABOVE the animal, the pod / hatched pet under it
+		local cy = y0
+		local podY = y0 + cardH + cardBleed + 12 -- 12 drawn below the card's outline and edge
 		local inner = colW - pad * 2
 		local ny = cy + pad
 		local ry = ny + sz.heading + 6
 		local py = ry + sz.chip + 6
 		cols[i] = {
-			pod = r(x + (colW - pod) / 2, y0, pod, pod),
+			pod = r(x + (colW - pod) / 2, podY, pod, pod),
 			card = r(x, cy, colW, cardH),
 			name = r(x + pad, ny, inner, sz.heading),
 			rarity = r(x + pad, ry, inner, sz.chip),
