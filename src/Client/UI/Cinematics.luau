@@ -51,6 +51,8 @@ local RareSetData = require(Fx:WaitForChild("RareSetData"))
 local RevealPolicy = require(script.Parent.RevealPolicy)
 local StandIn = require(script.Parent.StandIn)
 local Theme7 = require(script.Parent.Theme7)
+local LensPaint = require(script.Parent.LensPaint)
+local UnlockCard = require(script.Parent.UnlockCard)
 local Toasts = require(script.Parent.Toasts)
 local Ui: any = require(script.Parent.UiKit)
 
@@ -413,7 +415,7 @@ local function runOne(item: CinematicQueue.Item)
 	-- plan, phases: the tame jingle lands on the "Flash" phase. The rest is for the world effects (Fx/RareSetFx).
 	Events.client:emit(Events.Names.CinematicStarted, {
 		rarity = result.rarity, plan = plan.id, phases = plan.phases, uid = uid, creatureId = result.creatureId, rank = plan.rank, stage = onStage,
-		beats = b, total = plan.total, view = view, lift = plinthH + alt, depth = depth, hush = if plan.rank >= 7 and onStage then CinematicTimeline.HUSH else 0,
+		beats = b, total = plan.total, view = view, lift = plinthH + alt, depth = depth, hush = plan.hush, hearts = plan.hearts,
 	})
 	if jackpot then
 		task.delay(b.flash, function()
@@ -435,6 +437,9 @@ local function runOne(item: CinematicQueue.Item)
 	local watched = 0
 	local done, skipped, left = false, false, false
 	local leftAt = 0
+	-- a first Legendary or better ends on its collectible card, which then flies into the Index
+	local reward: UnlockCard.Handle? = nil
+	local endsOnCard = onStage and result.isNewToIndex == true
 	local finished = Instance.new("BindableEvent")
 	local conns: { RBXScriptConnection } = {}
 	local top = floor + Vector3.new(0, H + alt, 0) -- where the sticker's foot rides
@@ -480,10 +485,25 @@ local function runOne(item: CinematicQueue.Item)
 		if removePlinth then
 			task.delay(0.2, removePlinth)
 		end
+		local from = screenOf(subject)
+		if endsOnCard and not skipped then
+			reward = UnlockCard.show({
+				root = root :: Frame, vw = vw, vh = vh, scale = scale, from = from, creatureId = result.creatureId, rarity = spec.rarity, rank = plan.rank,
+				tier = spec.tier, name = spec.name, odds = spec.odds, palette = confettiPalette(spec.rarity), sound = sfxOn,
+				target = function()
+					local b = Hud.buttonObject("index")
+					return if b and b.Visible then b else Hud.buttonObject("pets")
+				end,
+				onLeave = function()
+					Hud.setHidden(false)
+					Hud.coinBurst(plan.coins, nil, Vector2.new(vw * scale / 2, vh * scale * 0.47))
+				end,
+			})
+			return
+		end
 		if onStage then
 			Hud.setHidden(false)
 		end
-		local from = screenOf(subject)
 		task.delay(if onStage then 0.2 else 0.05, function()
 			Hud.coinBurst(plan.coins, nil, from)
 			if result.penFull ~= true and not (params and params.stays) then
@@ -515,6 +535,7 @@ local function runOne(item: CinematicQueue.Item)
 		-- a breath of the tier's light over the picture, never a white-out
 		at(b.flash, function()
 			Motion.flash(row.glow, 0.16 + 0.05 * (plan.rank - 5), 0.4)
+			LensPaint.burst(root :: Frame, vw, vh, plan.rank, RareSetData.get(result.creatureId).paints)
 		end)
 	end
 	if result.source == "Alpha" then
@@ -568,11 +589,13 @@ local function runOne(item: CinematicQueue.Item)
 			currentCard = nil
 		end
 		skipHolder.Visible = false
-		g.Enabled = false
 		sg.Enabled = false
-		if onStage then
-			CinematicState.setStage(false)
-			Toasts.setPaused(false)
+		if not reward then
+			g.Enabled = false
+			if onStage then
+				CinematicState.setStage(false)
+				Toasts.setPaused(false)
+			end
 		end
 		if params and params.stays then
 			StandIn.drive(uid, false)
@@ -717,6 +740,12 @@ local function runOne(item: CinematicQueue.Item)
 	end
 	pcall(task.cancel, guard)
 	finished:Destroy()
+	if reward then
+		reward.wait() -- it ends by itself (or by a tap); then the screen is the player's again
+		g.Enabled = false
+		CinematicState.setStage(false)
+		Toasts.setPaused(false)
+	end
 end
 
 local function loop()

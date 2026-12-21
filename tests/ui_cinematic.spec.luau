@@ -109,6 +109,27 @@ t.test("the Secret holds its breath: no shake in the hush", function()
 	t.ok(TL.sample(p, p.beats.flash + 0.02).shake > 0.3)
 end)
 
+t.test("heartbeat: quicker and quicker, never inside the hush, only from Rare up", function()
+	for rank = 1, 7 do
+		local p = TL.plan({ rank = rank })
+		if rank < 3 then
+			t.eq(#p.hearts, 0)
+		else
+			t.ok(#p.hearts >= 1, "rank " .. rank)
+		end
+		local prev, gap = nil :: number?, math.huge
+		for _, h in p.hearts do
+			t.ok(h >= 0 and h < p.beats.flash - p.hush, "rank " .. rank)
+			if prev then
+				t.ok(h - prev <= gap + 1e-9 and h - prev >= 0.15, "rank " .. rank)
+				gap = h - prev
+			end
+			prev = h
+		end
+	end
+	t.ok(TL.hushFor(5) < TL.hushFor(6) and TL.hushFor(6) < TL.hushFor(7))
+end)
+
 t.test("skip setting, a full queue and a repeat give the sticker alone, for any rank", function()
 	for rank = 1, 7 do
 		for _, o in { { skipSetting = true }, { quick = true } } do

@@ -376,7 +376,7 @@ local function buildCell(grid: Instance, api: any, e: PanelModels.IndexEntry, i:
 		corner = look.chip, isNew = isNew, z = 2,
 	})
 	local rl = (T7.rarity :: any)[e.rarity] or T7.rarity.Common
-	band(b.face, IndexLook.bandFill(true, rl, T7.colours.paperEdge), 3)
+	band(b.face, IndexLook.bandFill(true, rl, T7.colours.paperEdge), 5) -- over the living background (CardFx, 3)
 	if rank >= 5 and api.firstRender then
 		Motion.shine(b.face, { once = true })
 	end

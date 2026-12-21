@@ -17,6 +17,7 @@ local PetCard = {}
 local T7 = require(script.Parent.Parent.Theme7)
 local Copy = require(script.Parent.Parent.Copy)
 local TierArt = require(script.Parent.Parent.TierArt)
+local CardFx = require(script.Parent.Parent.CardFx)
 
 local C = Theme.colours :: any
 local P = T7.colours
@@ -99,6 +100,7 @@ export type BlockSpec = {
 	isNew: boolean?,
 	z: number?,
 	tier: string?, -- luck tier: the whole face turns Gold, Rainbow or Cosmic
+	big: boolean?, -- the unlock card: its background is built in full while the card is still growing
 	lookIcon: boolean?, -- small blocks (the Team slots): the look as its icon only, no "Shiny" chip to truncate
 }
 export type Block = { face: GuiObject, block: GuiObject, icon: GuiObject? }
@@ -157,6 +159,9 @@ function PetCard.block(parent: Instance, api: any, spec: BlockSpec): Block
 	Ui.make("UIAspectRatioConstraint", { AspectRatio = 1 }, icon)
 	if icon:IsA("ImageLabel") and (spec.look == "Gold" or spec.tier == "Gold") then
 		icon.ImageColor3 = Color3.fromRGB(255, 226, 140)
+	end
+	if not art then
+		CardFx.attach(face, icon, spec.rarity, z + 1, radius, spec.big) -- the rarity's living background (a luck tier has its own)
 	end
 	-- the name is always white with the ink stroke: it sits on colour whatever the rarity
 	local name = Ui.text({

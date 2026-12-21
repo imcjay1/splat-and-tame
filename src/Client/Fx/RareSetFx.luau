@@ -2,7 +2,8 @@
 -- The animal's own part of its unlock, in the world round the stand-in: paint, voxels, light. For every species, scaled
 -- by rank (RareSetSpec.layer) and coloured by the pet (RareSetData). Started by the CinematicStarted event; it reads the
 -- same beats as the camera and the card, and never touches either, or the animal.
---   wind    rings tick like a heartbeat, sparkles are drawn in; on the stage voxels spiral up round it
+--   wind    rings tick like a heartbeat, sparkles are drawn in; on the stage voxels spiral up round it and shafts of
+--           light climb a step on every beat
 --   burst   paint and cubes fly, shock rings, one soft light. A Secret holds still for a breath first
 --   trick   on the stage the same voxels fly back and build the pet's emblem behind it
 --   finale  its own beat: petals, leaves, sparkle, moondust, comets, geysers, sunrise, three paints, an eclipse
@@ -106,6 +107,75 @@ local function throwCubes(from: Vector3, floorY: number, n: number, spec: Spec.S
 		return true
 	end)
 	return stop
+end
+
+-- A splat of its paint on the ground, under everything: opens fast, stays, fades when told to. Returns that.
+local function floorSplat(at: Vector3, colour: Color3, across: number): (seconds: number) -> ()
+	local p = FxKit.quietPart("PaintSplat")
+	p.Transparency = 1
+	p.Size = Vector3.new(0.05, 0.05, 0.05)
+	local spin = CFrame.new(at) * CFrame.Angles(0, rng:NextNumber(0, math.pi * 2), 0)
+	p.CFrame = spin
+	local d = Instance.new("Decal")
+	d.Face = Enum.NormalId.Top
+	d.Texture = FxKit.texture("vfx_splat_decal_" .. rng:NextInteger(1, 4))
+	d.Color3 = colour
+	d.Transparency = 0.08
+	d.Parent = p
+	p.Parent = FxKit.folder()
+	FxKit.every(function(_dt, age)
+		local k = math.clamp(age / 0.24, 0, 1)
+		local s = math.max(across * (1 + 2.7 * (k - 1) ^ 3 + 1.7 * (k - 1) ^ 2), 0.05)
+		p.Size = Vector3.new(s, 0.05, s)
+		p.CFrame = spin
+		return k < 1 and p.Parent ~= nil
+	end)
+	local going = false
+	return function(seconds: number)
+		if going then
+			return
+		end
+		going = true
+		FxKit.every(function(_dt, age)
+			local k = math.clamp(age / math.max(seconds, 0.01), 0, 1)
+			d.Transparency = 0.08 + 0.92 * k
+			if k >= 1 then
+				p:Destroy()
+				return false
+			end
+			return true
+		end)
+	end
+end
+
+-- Streaks of light flung out of the burst: long at first, gone in a third of a second.
+local function throwStreaks(from: Vector3, view: Vector3, R: number, n: number, spec: Spec.Spec)
+	local right = Vector3.yAxis:Cross(view)
+	local list: { { rig: any, dir: Vector3, far: number } } = {}
+	for i = 1, n do
+		local a = i / n * math.pi * 2 + rng:NextNumber(-0.12, 0.12)
+		local dir = (right * math.cos(a) + Vector3.yAxis * math.sin(a) - view * rng:NextNumber(-0.1, 0.35)).Unit
+		local c = c3(spec.paints[(i - 1) % #spec.paints + 1])
+		table.insert(list, { rig = FxKit.beam(from, from + dir * 0.1, "glow_soft", ColorSequence.new(c, c3(spec.light)), 0.05, 0.05, 0.9), dir = dir, far = rng:NextNumber(0.8, 1.2) })
+	end
+	FxKit.every(function(_dt, age)
+		local k = math.clamp(age / 0.34, 0, 1)
+		local head, tail = 1 - (1 - k) ^ 3, k * k
+		for _, s in list do
+			s.rig.a.CFrame = CFrame.new(from + s.dir * R * (0.4 + 2.5 * tail * s.far))
+			s.rig.b.CFrame = CFrame.new(from + s.dir * R * (0.6 + 2.6 * head * s.far))
+			s.rig.beam.Width0 = R * 0.03
+			s.rig.beam.Width1 = R * 0.16 * (1 - k) + 0.02
+			s.rig.beam.Transparency = NumberSequence.new(1, 0.1 + 0.9 * k)
+		end
+		if k >= 1 then
+			for _, s in list do
+				FxKit.releaseBeam(s.rig)
+			end
+			return false
+		end
+		return true
+	end)
 end
 
 local function geyser(at: Vector3, col: number, power: number)
@@ -220,6 +290,15 @@ function RareSetFx.play(p: any, t0: number)
 			cfs[i] = CFrame.new(centre)
 		end
 	end
+	local shafts: { { rig: any, foot: Vector3, lag: number } } = {}
+	for i = 1, layer.shafts do
+		local a = i / layer.shafts * math.pi * 2 + 0.3
+		local foot = floor + Vector3.new(math.cos(a), 0, math.sin(a)) * R * 1.12
+		local c = c3(spec.paints[(i - 1) % #spec.paints + 1])
+		table.insert(shafts, { rig = FxKit.beam(foot, foot + Vector3.yAxis, "glow_soft", ColorSequence.new(c, c3(spec.light)), 0.05, 0.05, 0.85), foot = foot, lag = (i * 0.618) % 1 })
+	end
+	local charge = 0 -- how far the shafts have climbed, 0..1
+	local fadeSplat: ((number) -> ())? = nil
 	local rays: { any } = {}
 	local core: any = nil
 	if layer.core then
@@ -234,7 +313,8 @@ function RareSetFx.play(p: any, t0: number)
 	end
 	local orbs: { any } = {}
 	local stopCubes: (() -> ())? = nil
-	local beatI, puffs, tickAt, trickle = 1, 0, b.wind * 0.4, 0
+	local hearts: { number } = p.hearts or {}
+	local beatI, puffs, heartI, trickle = 1, 0, 1, 0
 	local flashed, pulsed, waved, done = false, false, false, false
 
 	local function stop()
@@ -248,6 +328,12 @@ function RareSetFx.play(p: any, t0: number)
 		end
 		for _, r in rays do
 			FxKit.releaseBeam(r)
+		end
+		for _, s in shafts do
+			FxKit.releaseBeam(s.rig)
+		end
+		if fadeSplat then
+			fadeSplat(0.3)
 		end
 		if core then
 			FxKit.releaseBeam(core)
@@ -273,6 +359,20 @@ function RareSetFx.play(p: any, t0: number)
 		if layer.cubes > 0 then
 			stopCubes = throwCubes(centre, floor.Y, layer.cubes, spec, math.clamp(H * 0.08, 0.2, 0.9), math.clamp(10 + H * 0.9, 12, 26), math.min(1.15, total - b.flash))
 		end
+		if layer.floor then
+			fadeSplat = floorSplat(floor + Vector3.new(0, 0.07, 0), c3(spec.main), R * (if p.stage then 4.4 else 3.2))
+		end
+		if layer.streaks > 0 then
+			throwStreaks(centre, view, R, layer.streaks, spec)
+		end
+		if p.stage and not reduced then
+			-- the second wave: the ground answers a moment later
+			task.delay(0.16, function()
+				if not done then
+					FxKit.ring(floor + Vector3.new(0, 0.16, 0), c3(spec.light), R * 0.5, R * 3.4, 0.55, nil, 0.1)
+				end
+			end)
+		end
 		-- the emblem must fit the picture: on a phone held upright that is much less than it could be
 		local cam = Workspace.CurrentCamera
 		if cam and layer.emblem then
@@ -285,8 +385,9 @@ function RareSetFx.play(p: any, t0: number)
 		for _ = 1, layer.rays do
 			table.insert(rays, FxKit.beam(centre, centre + Vector3.yAxis, "glow_soft", ColorSequence.new(c3(spec.main)), 0.05, 0.05, 0.7))
 		end
-		if p.stage and not low and (spec.finale == "comets" or spec.finale == "trio") then
-			for i = 1, 3 do
+		local own = spec.finale == "comets" or spec.finale == "trio"
+		if p.stage and not low and (own or layer.orbs > 0) then
+			for i = 1, if own then 3 else layer.orbs do
 				local col = spec.paints[(i - 1) % #spec.paints + 1]
 				table.insert(orbs, FxKit.orb(centre, math.clamp(H * 0.05, 0.25, 1.2), glow(col, spec.main), c3(col), math.clamp(H * 0.04, 0.2, 1), 0.45, 0))
 			end
@@ -317,11 +418,25 @@ function RareSetFx.play(p: any, t0: number)
 		end
 		local plane = centre + back * (W * 0.55 + cell * 1.5 + depth) -- clear of the lap or loop it does in front of it
 
-		if layer.heart and not flashed and pt == t and t >= tickAt then
-			tickAt = t + 0.55 - 0.34 * pre
+		if layer.heart and not flashed and pt == t and heartI <= #hearts and t >= hearts[heartI] then
+			heartI += 1
 			FxKit.ring(floor + Vector3.new(0, 0.12, 0), c3(if pre > 0.6 then spec.light else spec.main), R * (1.6 - 0.5 * pre), R * 0.3, 0.42, nil, 0.35)
 			FxKit.burst(centre, { tex = "sparkle_4pt", size = { 0.25 + 0.6 * k, 0.1 }, life = { 0.35, 0.5 }, speed = { R * 1.8, R * 2.2 }, light = 0.8, inward = true, surface = true, shape = "Sphere" },
 				4 + math.floor(8 * pre), with({ colour = { spec.main, spec.light }, radius = R }))
+		end
+		if #shafts > 0 then
+			-- a step up on every beat, eased, so the light climbs in time with the thump
+			local want = if flashed then 1 else math.clamp((heartI - 1) / math.max(#hearts, 1), 0, 1)
+			charge += (want - charge) * math.min(1, dt * 14)
+			local fade = if flashed then ease(after / 0.45) else 0
+			for i, s in shafts do
+				local tall = H * (0.12 + 0.95 * charge + (if flashed then 0.35 * ease(after / 0.2) else 0.05 * math.sin(t * 9 + i * 1.9))) * (0.75 + 0.35 * s.lag)
+				s.rig.a.CFrame = CFrame.new(s.foot)
+				s.rig.b.CFrame = CFrame.new(s.foot + Vector3.new(0, tall, 0))
+				local w = R * (0.1 + 0.16 * charge) * (1 - outK) * (1 - fade) + 0.02
+				s.rig.beam.Width0, s.rig.beam.Width1 = w, w * 0.7
+				s.rig.beam.Transparency = NumberSequence.new(math.clamp(1 - 0.75 * charge * (1 - fade) * (1 - outK), 0, 1), 1)
+			end
 		end
 		if core then
 			local w = if flashed then math.max(0, 1 - after * 3.5) * R * 0.5 else R * 0.45 * pre * pre
