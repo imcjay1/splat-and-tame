@@ -171,7 +171,7 @@ local function dockCtx(): PromptModel.DockCtx
 	local hud = Layout.hud(info, 6, OPTS)
 	local z = Layout.phoneZones(info)
 	return {
-		viewW = info.viewW, viewH = info.viewH, form = info.form, compact = info.compact, xpTop = hud.xp.y,
+		viewW = info.viewW, viewH = info.viewH, form = info.form, compact = info.compact, xpTop = PromptModel.xpClearTop(hud.xp, hud.xpScale),
 		stickRight = z.stick.x + z.stick.w, jumpLeft = z.jump.x, margin = 8, scale = info.scale,
 	}
 end

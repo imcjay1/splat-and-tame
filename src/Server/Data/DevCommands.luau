@@ -10,6 +10,20 @@
 --     "copies" (arg = "<CreatureId> <n>" or { creatureId, n }: adds n copies of that species; Studio only),
 --     pass 11: "luck" (arg = tier luck multiplier, 0 or "off" clears), "tutorial_done" (ends the wordless tutorial),
 --     "forcetier" (arg = Normal | Gold | Rainbow | Cosmic: every tame lands that tier; "off" clears)
+--   QA4 (21 Dec; Studio MCP mouse holds never fire the blaster, so these drive the REAL server paths):
+--     "tame" (arg = nil | CreatureId | rarity id such as "Rare"): finishes the nearest tameable wild creature that
+--       matches with one blaster hit through CreatureService.damageCreature, the function a real finishing shot
+--       calls, so TameResult, the luck roll, pet popups, cinematics, the pen, quests and XP all fire. Returns
+--       tamed = { uid, creatureId }, or an error listing the species alive now. Combine with "forcetier" /
+--       "forceRare" to choose the tier or a Mythic/Secret result.
+--     "tamen" (arg = n 1..50, or "<n> <filter>"): "tame" n times, 1.5 s apart (each reveal gets its turn); returns at
+--       once with queued = n.
+--     "setlevel" (arg = n): raises the player level to n through E.addPlayerXp (level-up rewards, skill points and
+--       FeatureGate unlocks fire); a lower n is written directly.
+--     "setindex" (arg = n): the Index holds exactly n species (Config.Creatures order, one catch each).
+--     "fire" (arg = nil | filter): same as "tame" (kept for testers who look for a shot hook).
+--   Chat: /tame [filter], /tamen <n>, /setlevel <n>, /setindex <n>.
+--   Command bar: game.ServerStorage.DevHooks.Call:Invoke(game.Players:GetPlayers()[1].UserId, "tame", "Rare")
 -- The hook exists because command-bar code gets its own copy of every module, so it cannot require
 -- DataService and see the live profiles.
 
@@ -173,6 +187,66 @@ local function run(player: Player, action: string, arg: any): { [string]: any }
 			return { ok = false, error = "unknown tier " .. tostring(arg) }
 		end
 		DataService.devForceTier(player, tier)
+	elseif action == "tame" or action == "fire" then
+		if not RunService:IsStudio() then
+			return { ok = false, error = "tame is Studio only" }
+		end
+		local CreatureService = require(script.Parent.Parent.Creatures.CreatureService) :: any
+		local okT, uid, species = CreatureService.devTame(player, if type(arg) == "string" and arg ~= "" then arg else nil)
+		if not okT then
+			return { ok = false, error = uid }
+		end
+		local state = DataService.devState(player) or {}
+		state.ok = true
+		state.tamed = { uid = uid, creatureId = species }
+		return state
+	elseif action == "tamen" then
+		if not RunService:IsStudio() then
+			return { ok = false, error = "tamen is Studio only" }
+		end
+		local n, filter
+		if type(arg) == "number" then
+			n = arg
+		elseif type(arg) == "string" then
+			local a, b = string.match(arg, "^(%d+)%s*(%S*)$")
+			n, filter = tonumber(a), if b and b ~= "" then b else nil
+		end
+		if not n or n < 1 or n > 50 then
+			return { ok = false, error = "tamen needs n from 1 to 50 (optionally \"<n> <CreatureId or rarity>\")" }
+		end
+		local CreatureService = require(script.Parent.Parent.Creatures.CreatureService) :: any
+		task.spawn(function()
+			for i = 1, n do
+				if not player.Parent then
+					return
+				end
+				local okT, err = CreatureService.devTame(player, filter)
+				if not okT then
+					warn("DevHooks tamen " .. i .. "/" .. n .. ": " .. tostring(err))
+				end
+				task.wait(1.5)
+			end
+		end)
+		local state = DataService.devState(player) or {}
+		state.ok = true
+		state.queued = n
+		return state
+	elseif action == "setlevel" then
+		local n = tonumber(arg)
+		if not n or n < 1 or n > 10000 then
+			return { ok = false, error = "setlevel needs a level number" }
+		end
+		if not DataService.devSetLevel(player, n) then
+			return { ok = false, error = "setlevel did not reach " .. tostring(n) .. " (Studio only, profile loaded, level cap)" }
+		end
+	elseif action == "setindex" then
+		local n = tonumber(arg)
+		if not n or n < 0 or n > 10000 then
+			return { ok = false, error = "setindex needs a count" }
+		end
+		if DataService.devSetIndex(player, n) < 0 then
+			return { ok = false, error = "setindex is Studio only" }
+		end
 	elseif action ~= "state" then
 		return { ok = false, error = "unknown action " .. tostring(action) }
 	end
@@ -218,6 +292,18 @@ function DevCommands.start()
 	end)
 	addCommand("rare", function(player, arg)
 		run(player, "forceRare", arg)
+	end)
+	addCommand("tame", function(player, arg)
+		run(player, "tame", arg)
+	end)
+	addCommand("tamen", function(player, arg)
+		run(player, "tamen", arg)
+	end)
+	addCommand("setlevel", function(player, arg)
+		run(player, "setlevel", arg)
+	end)
+	addCommand("setindex", function(player, arg)
+		run(player, "setindex", arg)
 	end)
 
 	local folder = Instance.new("Folder")

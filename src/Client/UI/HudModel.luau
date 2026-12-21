@@ -257,6 +257,7 @@ HudModel.goalStyles = {
 	TamesFor = { icon = "tame", accent = "good" },
 	UpgradeFor = { icon = "upgrade", accent = "button" },
 	IndexFor = { icon = "index", accent = "good" },
+	LevelFor = { icon = "skillpoint", accent = "good" },
 	RebirthFor = { icon = "rebirth", accent = "gold" },
 	AllStages = { icon = "map", accent = "gold" },
 	SaveFor = { icon = "stat_coins", accent = "buttonAlt" },

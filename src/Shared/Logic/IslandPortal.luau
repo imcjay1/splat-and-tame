@@ -162,4 +162,23 @@ function IslandPortal.covers(rec: { to: string?, islandId: string? }, stageId: s
 	return false
 end
 
+-- QA4 (Studio, 21 Dec: the beacon drew as a thin diagonal white streak). Root cause: BuildStages set the top
+-- attachment's WorldPosition before parenting it to the Keystone, which is turned 45 degrees about Z; unparented, the
+-- world position was stored as the local position, so once parented the top end sat 400 studs out along the
+-- keystone's tilted axis plus its whole world offset: a diagonal line. The beacon's ends are now WORLD-vertical,
+-- set after parenting (and re-set by the client, so an old build is fixed without a rebuild).
+IslandPortal.BEACON = {
+	height = 420, -- studs above the keystone
+	base = 3, -- studs above the keystone centre
+	width = { beacon = { 7, 4 }, thread = { 1.2, 0.6 }, burst = { 10, 6 } },
+	transparency = { { 0, 0.05 }, { 0.75, 0.35 }, { 1, 0.85 } },
+	brightness = 3,
+}
+
+-- World positions (x, y, z tuples) of the beacon's two ends for a keystone centred at (kx, ky, kz).
+function IslandPortal.beaconEnds(kx: number, ky: number, kz: number): ({ number }, { number })
+	local B = IslandPortal.BEACON
+	return { kx, ky + B.base, kz }, { kx, ky + B.base + B.height, kz }
+end
+
 return IslandPortal

@@ -213,7 +213,13 @@ function TreeController.start()
 			warn("TreeController: opening the skill tree failed: " .. tostring(errO))
 		end
 	end)
+	-- QA4: every opener (XP bar, HUD Skills button, shrine) goes through OpenGuard: never over another panel or the
+	-- walk-up BuyPanel, and never from a tap that fell through a BuyPanel that just showed, hid or bought.
+	local OpenGuard = require(UI:WaitForChild("OpenGuard"))
 	opener = function(branch: string?)
+		if not OpenGuard.tapMayOpen("skills") then
+			return
+		end
 		openPanel(branch)
 	end
 

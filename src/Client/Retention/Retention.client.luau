@@ -323,7 +323,7 @@ Net.onEvent("TreeState", function(_stats: any, left: any)
 	end
 end)
 
-local REQUIREMENT_GOALS = { Tame3 = true, TamesFor = true, UpgradeFor = true, IndexFor = true, RebirthFor = true, UnlockReady = true, FirstTame = true, CrossBridge = true, EquipPet = true, PenSpace = true }
+local REQUIREMENT_GOALS = { Tame3 = true, TamesFor = true, UpgradeFor = true, IndexFor = true, LevelFor = true, RebirthFor = true, UnlockReady = true, FirstTame = true, CrossBridge = true, EquipPet = true, PenSpace = true }
 
 local function refreshGoalChip()
 	local s = ClientState.get()
@@ -410,6 +410,11 @@ onGoalTap = function(g: any)
 			slot.pulse(3)
 		end
 		if g.id == "SpendPoints" then
+			-- QA4: the goal card sits where the walk-up BuyPanel docks; a tap that fell through it never opens the tree
+			local OpenGuard = require(UI:WaitForChild("OpenGuard")) :: any
+			if not OpenGuard.tapMayOpen("skills") then
+				return
+			end
 			local okP, Panels = pcall(require, UI:WaitForChild("Panels"))
 			if okP and type(Panels) == "table" and (Panels :: any).open then
 				(Panels :: any).open("skills")
@@ -436,6 +441,8 @@ onGoalTap = function(g: any)
 	local target: Instance? = nil
 	if g.standUpgradeId then
 		target = standFor(g.standUpgradeId)
+	elseif g.id == "LevelFor" then
+		target = nil -- QA4: a level is earned by taming, not at the gate: never walk the player to a locked portal
 	elseif g.stageId then
 		target = findTagged("StageGate", g.stageId) or findTagged("Waypoint", g.stageId)
 	end

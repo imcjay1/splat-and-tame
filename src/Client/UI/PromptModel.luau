@@ -283,6 +283,20 @@ local function touchPx(ctx: DockCtx, want: number): number
 end
 
 -- The band a card of `wantW` by `h` (face height, the edge drawn under it) gets: centred, above the XP bar.
+-- QA4 (21 Dec, "the BuyPanel's bottom edge touches the XP bar and level badge"): the HUD's xp rect is the thin bar's
+-- block, but the level badge on it is XpModel.HEIGHT (44) tall, centred on the block, with a 3 px ink outline, so it
+-- stands (44 - h) / 2 + 3 above xp.y (scaled by xpScale on compact phones, where the widget is drawn smaller). Docked
+-- cards measure their gap from this drawn top, not from xp.y. tests/qa11d_fixes checks XP_BADGE == XpModel.HEIGHT.
+PromptModel.XP_BADGE = 44
+PromptModel.XP_OUTLINE = 3
+function PromptModel.xpClearTop(xp: Rect, xpScale: number?): number
+	local k = xpScale or 1
+	local over = math.max(0, (PromptModel.XP_BADGE * k - xp.h) / 2) + PromptModel.XP_OUTLINE * k
+	-- dock() measures GAP from this line to the card's block edge; the card's own 3 px ink outline is drawn below that
+	-- edge, so it comes off too: the DRAWN edges end up GAP (12 pt) apart
+	return xp.y - over - PromptModel.XP_OUTLINE
+end
+
 function PromptModel.dock(ctx: DockCtx, wantW: number, h: number): Rect
 	local m = ctx.margin or 8
 	local left, right = m, ctx.viewW - m

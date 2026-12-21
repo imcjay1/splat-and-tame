@@ -84,6 +84,24 @@ function UnlockSummaryModel.label(words: string?): string?
 	return list[1]
 end
 
+-- A tile number: whole numbers as they are under 10 000, then K, M, B, T with at most 3 significant digits.
+function UnlockSummaryModel.short(n: number): string
+	local a = math.abs(n)
+	if a < 10000 then
+		return if n == math.floor(n) then tostring(math.floor(n)) else string.format("%.1f", n)
+	end
+	local units = { { 1e12, "T" }, { 1e9, "B" }, { 1e6, "M" }, { 1e3, "K" } }
+	for _, u in units do
+		if a >= u[1] * 0.9995 then -- 999 999 reads "1M", not "1000K"
+			local v = n / u[1]
+			local s = if math.abs(v) >= 100 then string.format("%d", math.floor(v + 0.5)) elseif math.abs(v) >= 10 then string.format("%.1f", math.floor(v * 10 + 0.5) / 10) else string.format("%.2f", math.floor(v * 100 + 0.5) / 100)
+			s = string.gsub(string.gsub(s, "(%.%d-)0+$", "%1"), "%.$", "")
+			return s .. u[2]
+		end
+	end
+	return tostring(n)
+end
+
 -- The number line on a tile ("+3", "x2", "Lv 5"), or nil.
 function UnlockSummaryModel.countText(t: Tile): string?
 	local n = t.count
@@ -94,7 +112,8 @@ function UnlockSummaryModel.countText(t: Tile): string?
 	if prefix == nil then
 		prefix = if UnlockSummaryModel.COUNTS[t.kind] then "+" else ""
 	end
-	local num = if n == math.floor(n) then tostring(math.floor(n)) else string.format("%.1f", n)
+	-- QA4 (Studio: a coin tile read "+369600"): 10 000 and up are short ("370K", "1.2M") so a tile never overflows
+	local num = UnlockSummaryModel.short(n)
 	if prefix == "Lv" then
 		return "Lv " .. num
 	end

@@ -1369,7 +1369,7 @@ def candy_20(spec):
         else:
             s.add("T_Path_Corner_B", x, 0, z, yaw_two((0, -1), (1, 0), a1, a2), cls="path")
         s.rects.append((x - 8, z - 8, x + 8, z + 8))
-    s.add("O_GliderPad_A", 44, 0, 168, 270, cls="func", role="gliderPad")
+    # QA4 (21 Dec): no O_GliderPad_A art under the island portal (the pad was a leftover prop there)
     s.func["gliderPad"] = {"p": [44, 0, 168], "yaw": 270, "to": "Crystal_01"}
     # pass 11 island11: the island portal (replaces the glider; BuildStages builds the arch, World/Portals buys and travels)
     s.func["islandPortal"] = {"p": [44, 0, 168], "yaw": 0, "to": "Crystal_01"}

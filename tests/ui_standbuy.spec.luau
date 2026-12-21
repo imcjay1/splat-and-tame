@@ -142,7 +142,7 @@ t.test("buy panel: bottom-centre above the XP bar, clear of the HUD and thumbs, 
 		local hud = L.hud(info, 6, OPTS)
 		local z = L.phoneZones(info)
 		local ctx = {
-			viewW = info.viewW, viewH = info.viewH, form = info.form, compact = info.compact, xpTop = hud.xp.y,
+			viewW = info.viewW, viewH = info.viewH, form = info.form, compact = info.compact, xpTop = PM.xpClearTop(hud.xp, hud.xpScale),
 			stickRight = z.stick.x + z.stick.w, jumpLeft = z.jump.x, margin = 8, scale = info.scale,
 		}
 		local R = BPM.layout(ctx, PM.dock)

@@ -1165,6 +1165,81 @@ function DataService.devTutorialDone(player: Player): boolean
 	return ok
 end
 
+-- QA4 dev (Studio only, DevCommands "setlevel"): raise the player level to n through E.addPlayerXp, the real XP path
+-- (level-up rewards, skill points, LevelUp events and FeatureGate unlocks all fire); a lower n is written directly.
+function DataService.devSetLevel(player: Player, n: number): boolean
+	if not RunService:IsStudio() then
+		return false
+	end
+	local cap = Config.Progression.levelCap
+	local want = math.clamp(math.floor(n), 1, cap)
+	local ok = false
+	DataService.act(player, function(s, ctx)
+		local d = s.data
+		if want < d.level then
+			d.level, d.xp = want, 0
+			s.queue.dirty.level = true
+			s.queue.dirty.xp = true
+			ok = true
+			return
+		end
+		local guard = 0
+		while d.level < want and guard < 2000 do
+			guard += 1
+			local need = Logic.Design4.xpToNext(Config.Progression, d.level) - d.xp
+			local mult = 1 + (if E.treeStat then E.treeStat(s, "PlayerXp") else 0)
+			local res = E.addPlayerXp(s, ctx, math.max(1, math.ceil(need / math.max(mult, 0.01))), "Dev")
+			if (res.amount or 0) <= 0 then
+				break
+			end
+		end
+		ok = d.level >= want
+	end)
+	return ok
+end
+
+-- QA4 dev (Studio only, DevCommands "setindex"): make the Index hold exactly n species (Config.Creatures order,
+-- one catch each); the pen is untouched. For testing Index requirements (island portals, Index milestones show).
+function DataService.devSetIndex(player: Player, n: number): number
+	if not RunService:IsStudio() then
+		return -1
+	end
+	local want = math.max(0, math.floor(n))
+	local count = -1
+	DataService.act(player, function(s)
+		local d = s.data
+		local have: { string } = {}
+		for _, c in Config.Creatures do
+			if d.index[c.id] ~= nil then
+				table.insert(have, c.id)
+			end
+		end
+		if #have > want then
+			for i = #have, want + 1, -1 do
+				d.index[have[i]] = nil
+			end
+		else
+			local now = os.time()
+			local k = #have
+			for _, c in Config.Creatures do
+				if k >= want then
+					break
+				end
+				if d.index[c.id] == nil then
+					d.index[c.id] = { count = 1, firstAt = now, finishes = { None = true } }
+					k += 1
+				end
+			end
+		end
+		s.queue.dirty.index = true
+		count = 0
+		for _ in d.index do
+			count += 1
+		end
+	end)
+	return count
+end
+
 -- Dev only: plain-table summary for the tester's tooling.
 function DataService.devState(player: Player): { [string]: any }?
 	if not RunService:IsStudio() then

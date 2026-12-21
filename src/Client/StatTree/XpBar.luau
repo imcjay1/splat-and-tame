@@ -185,6 +185,11 @@ local function build(parent: Instance)
 	})
 	pointsBadge = Ui.badge(holder)
 	widget.Activated:Connect(function()
+		-- QA4: a stray tap on the XP bar before Skills exists does nothing (no lock card), and after it opens the
+		-- tree only through OpenGuard (TreeController.open)
+		if not TreeController.featureOpen() then
+			return
+		end
 		Motion.punch(badgeFace.Parent, 0.1)
 		Audio.play("uiClick", 0.5)
 		TreeController.open(nil)

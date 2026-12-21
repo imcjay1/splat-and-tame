@@ -59,3 +59,13 @@ Branch `ftue/nolook11`. Cameron, 21 Dec 2026: a 7-year-old with the sound off an
 - Panel: dim at 22% (the world shows through), dark card at 82%, a sparkle and the tile count, a grid of tiles (icon plus a number or at most two words), grouped by kind and highest value first, staggered pop-in; late tiles pop in live. Closes on the X (44 px or more), a tap outside (after 0.5 s), B on a gamepad, or 6 s with nothing new. Batching window 1.5 s, capped at 4 s.
 - Keeps clear of the walk-up BuyPanel (`BuyPanel.rect`): above it, else beside it, else it waits out of sight.
 - rbxmock: signals keep handlers (`env.fire`), ContextActionService actions are kept (`env.actions`), `env.runDelays` runs `task.delay` at once, TextBounds reads 0.
+
+## QA4 fixes (fix/pass11-qa4)
+- Stand art never hides the player: `UI/CameraClear` (+ pure `CameraClearLogic`) fades tagged stand, altar, pod shop, portal, nest and board models whose box sits between the camera and the head (or holds the camera) to 0.75; WorldHide-hidden parts are never shown. Root cause: the popper ignores non-colliding art and its invisible collision boxes.
+- Nothing auto-opens the skill tree: `UI/OpenGuard` (deliberate tap only, never over a panel or the BuyPanel, never within 0.75 s of BuyPanel activity) on every opener (XP bar, HUD button, shrine, SpendPoints goal); a stray XP-bar tap before Skills does nothing.
+- Docked cards clear the level badge: `PromptModel.xpClearTop` (44 pt badge over the thin bar, outlines) for BuyPanel, PromptUi and PortalPanel.
+- Tame camera: FOV-based radius (`CineTarget.distanceFor`), the silhouette at 45-55% of the screen height through the punch-in, look point between centre and head, camera slightly below the face.
+- First gate: Meadow_01 is stage 1 (open from the start; HighestStage 1 is right). Crossing into it during the tutorial now flies its coins to the counter; the stage tile waits for the summary, released with the Clover Steps gate (which records stage 2 and ends the tutorial).
+- Island portals: no leftover glider pad art (Meadow_20, Candy_20, Crystal_20, Storm_01); the beacon is world-vertical (attachment set after parenting; the client re-sets old builds); level-gated gates give a "Reach level N" goal and never guide to the locked portal.
+- Goal card centre-anchored (it sat half a card right and was cut off). Summary tiles shorten big numbers (370K).
+- DevHooks: `tame`, `tamen`, `setlevel`, `setindex`, `fire` (Server/Data/DevCommands header).

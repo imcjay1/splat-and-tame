@@ -76,4 +76,53 @@ function CineTarget.besideOffset(): (number, number)
 	return 4, 5 -- studs right, studs ahead
 end
 
+------------------------------------------------------------------------ QA4 framing (21 Dec)
+-- Studio: the tame reveal showed only the bunny's body. Root cause: the orbit radius came from the box extent times a
+-- dolly that punches to 0.5, at a FOV narrowed by up to 9 degrees, so a small creature filled the whole screen (and
+-- the look point was the box centre, not the face). Now the radius comes from the field of view: the creature's
+-- silhouette fills FILL_MIN..FILL_MAX of the screen height whatever the FOV, the dolly only moves inside that band,
+-- the look point sits between the box centre and the head, and the camera sits a little below the face, looking up.
+CineTarget.FILL_MIN = 0.45
+CineTarget.FILL_MAX = 0.55
+CineTarget.LOOK_UP_DEG = 6 -- the camera looks up at the face by this much
+CineTarget.GROUND_CLEAR = 1 -- studs the camera keeps above the bottom of the creature's box
+
+-- Height on screen of a box seen from the side: its height, or half its length when it is long and low (a snake).
+function CineTarget.silhouette(sx: number, sy: number, sz: number): number
+	return math.max(sy, 0.5 * math.max(sx, sz), 0.5)
+end
+
+-- The screen-height share to aim for at a dolly multiplier (1 = wide, 0.5 or less = the punch-in).
+function CineTarget.fillFor(dolly: number): number
+	local k = math.clamp((1 - dolly) / 0.5, 0, 1)
+	return CineTarget.FILL_MIN + (CineTarget.FILL_MAX - CineTarget.FILL_MIN) * k
+end
+
+-- Distance from the look point that makes a silhouette `h` tall fill `fill` of the screen height at `fovDeg`.
+function CineTarget.distanceFor(h: number, fovDeg: number, fill: number): number
+	local tanHalf = math.tan(math.rad(math.clamp(fovDeg, 10, 120)) / 2)
+	return (h / 2) / (math.max(fill, 0.05) * tanHalf)
+end
+
+-- Look point between the box centre and the head (or 75% up the box when the model has no head), so the face and
+-- the whole body are in frame. Returns the look Y.
+function CineTarget.faceLookY(centreY: number, sizeY: number, headY: number?): number
+	local face = headY or (centreY + sizeY * 0.25)
+	face = math.clamp(face, centreY - sizeY * 0.5, centreY + sizeY * 0.5)
+	return centreY + (face - centreY) * 0.5
+end
+
+-- Camera height relative to the look point at orbit distance `dist`: slightly below (looking up at the face), but
+-- never under the box bottom + GROUND_CLEAR.
+function CineTarget.cameraRise(dist: number, lookY: number, boxBottomY: number): number
+	local rise = -dist * math.tan(math.rad(CineTarget.LOOK_UP_DEG))
+	local minRise = boxBottomY + CineTarget.GROUND_CLEAR - lookY
+	return math.max(rise, minRise)
+end
+
+-- Share of the screen height the whole box takes at this framing (vertical extent of the silhouette / visible height).
+function CineTarget.screenShare(h: number, dist: number, fovDeg: number): number
+	return h / (2 * dist * math.tan(math.rad(fovDeg) / 2))
+end
+
 return CineTarget

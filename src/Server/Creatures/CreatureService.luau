@@ -2722,6 +2722,54 @@ local function tickFlock()
 end
 
 -- Studio only: warn now, flock arrives in `seconds`.
+-- QA4 (Studio only; DevCommands "tame" / "tamen"): Studio MCP mouse holds never fire the blaster, so testers tame
+-- through this. It finishes the nearest tameable wild creature with one blaster hit for its whole health through
+-- damageCreature, the same function a real finishing shot calls: TameResult, the luck roll, the pet popup, the
+-- cinematic, the pen and quests all run as in play. filter: nil = any; a CreatureId; or a rarity id ("Rare").
+-- Returns ok, the tamed creature's uid and species (or an error).
+function CreatureService.devTame(player: Player, filter: string?): (boolean, string, string?)
+	if not RunService:IsStudio() then
+		return false, "Studio only"
+	end
+	local root = rootOf(player)
+	if not root then
+		return false, "no character"
+	end
+	local want = if filter and filter ~= "" then filter else nil
+	local best: Live? = nil
+	local bestD = math.huge
+	local seen: { [string]: boolean } = {}
+	for _, l in liveByUid do
+		if not l.tamed and l.model.Parent and l.model:GetAttribute("Revealed") ~= true
+			and (l.reservedFor == 0 or l.reservedFor == player.UserId) and canTag(player, l) then
+			seen[l.def.id] = true
+			if want == nil or l.def.id == want or l.speciesRarity == want then
+				local d = (aimPoint(l) - root.Position).Magnitude
+				if d < bestD then
+					best, bestD = l, d
+				end
+			end
+		end
+	end
+	local live = best
+	if not live then
+		local ids = {}
+		for id in seen do
+			table.insert(ids, id)
+		end
+		table.sort(ids)
+		return false, "no tameable " .. tostring(want or "creature") .. " alive; alive now: " .. table.concat(ids, ", ")
+	end
+	local uid, species = live.uid, live.def.id
+	local hp = math.max(1, (live.maxHp or 1) * 4)
+	local _, paint, done = damageCreature(player, live, hp, false, "blaster", root.Position, nil)
+	CombatNet.shotResult(player, uid, if done then "Tamed" else "Hit", 0, paint, false)
+	if not done then
+		return false, "the hit did not tame " .. species .. " (paint " .. string.format("%.2f", paint) .. ")"
+	end
+	return true, uid, species
+end
+
 function CreatureService.devFlockIn(seconds: number)
 	if not RunService:IsStudio() or not started then
 		return

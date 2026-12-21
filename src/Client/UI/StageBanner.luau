@@ -868,6 +868,15 @@ function StageBanner.firstEntry(stageId: string)
 		Audio.play("coinBurst", 0.7)
 		return
 	end
+	-- QA4 (Studio, 21 Dec: crossing the bridge into Burrow Green showed nothing): during the tutorial the moment below
+	-- is held for the one unlock summary, so the crossing pays out NOW in the world: the coins fly to the counter with
+	-- the burst sound (wordless, not centre-screen). The stage tile still goes into the summary when the tutorial ends.
+	if TutorialHold.active() then
+		if coinBurst then
+			coinBurst(12)
+		end
+		Audio.play("coinBurst", 0.7)
+	end
 	-- no gate was opened for it (travel, the hub bridge): the whole moment, coins paid
 	enqueueMoment(stage, false, true)
 end
