@@ -119,7 +119,7 @@ function PenBudget.formatRate(n: number): string
 	if n < 0.05 then
 		return "+0.1/s"
 	end
-	return PenBudget.formatCoins(n) .. "/s"
+	return PenBudget.formatCoins(if n >= 10 then math.floor(n + 0.5) else n) .. "/s"
 end
 
 function PenBudget.formatCoins(n: number): string

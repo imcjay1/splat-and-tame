@@ -203,9 +203,9 @@ end
 -- Luck tier dressing (Pets/TierFx): each step is brighter and busier than the last. fillT stays high enough that the
 -- face reads through the glow (at 0.3 a Cosmic was a flat purple shape).
 VariantSpec.luck = {
-	Gold = { fill = 0xFFC21A, fillT = 0.88, outline = 0xFFF0A0, outlineT = 0, sparks = 7, light = 1, range = 8, halo = 0.8, ring = 0xFFD24A },
-	Rainbow = { fill = 0xFF5FD2, fillT = 0.6, outline = 0xFFFFFF, outlineT = 0, sparks = 14, light = 1.4, range = 10, halo = 0.75, ring = 0xFF8AE0, cycle = 3 },
-	Cosmic = { fill = 0x6E28FF, fillT = 0.66, outline = 0xD7C3FF, outlineT = 0, sparks = 22, light = 2, range = 12, halo = 0.6, ring = 0x9A7BFF, pulse = 1.6, skin = 0xBEA5FF },
+	Gold = { fill = 0xFFC21A, fillT = 0.88, outline = 0xFFF0A0, outlineT = 0, sparks = 7, light = 0.5, range = 7, halo = 0.8, ring = 0xFFD24A },
+	Rainbow = { fill = 0xFF5FD2, fillT = 0.6, outline = 0xFFFFFF, outlineT = 0, sparks = 14, light = 0.7, range = 8, halo = 0.75, ring = 0xFF8AE0, cycle = 3 },
+	Cosmic = { fill = 0x6E28FF, fillT = 0.66, outline = 0xD7C3FF, outlineT = 0, sparks = 22, light = 0.9, range = 9, halo = 0.6, ring = 0x9A7BFF, pulse = 1.6, skin = 0xBEA5FF },
 } :: { [string]: any }
 
 function VariantSpec.fuseTier(star: number?): number

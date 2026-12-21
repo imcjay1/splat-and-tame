@@ -63,12 +63,12 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		return UDim2.fromOffset(r.x, r.y), UDim2.fromOffset(r.w, r.h)
 	end
 	local rarity = api.config.RarityById[card.rarity]
-	local rarityName = (if card.tier then card.tier .. " " else "") .. (if card.variant then card.variant .. " " else "") .. (if rarity then rarity.displayName or card.rarity else card.rarity)
+	local rarityName = (if card.tier then card.tier .. " " elseif card.variant then card.variant .. " " else "") .. (if rarity then rarity.displayName or card.rarity else card.rarity)
 
 	-- the creature: the shared rarity block (no name on it here: the name is beside or under it)
 	local artPos, artSize = at(L.art)
 	local artHolder = Ui.make("Frame", { Name = "Art", BackgroundTransparency = 1, Position = artPos, Size = artSize, ZIndex = 4 }, face)
-	local art = PetCard.block(artHolder, api, { creatureId = card.creatureId, rarity = card.rarity, name = "", look = card.look, variant = card.variant, tier = card.tier, z = 4 })
+	local art = PetCard.block(artHolder, api, { creatureId = card.creatureId, rarity = card.rarity, name = "", look = card.look, variant = card.variant, tier = card.tier, lookIcon = true, z = 4 })
 	local img = art.icon
 	local rarityChip = Ui.chip({
 		Name = "Rarity", text = rarityName, variant = "rarity:" .. card.rarity, width = L.rarity.w, height = L.rarity.h - T7.edge.chip,

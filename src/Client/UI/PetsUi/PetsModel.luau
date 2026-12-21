@@ -335,17 +335,17 @@ function PetsModel.upgradePlan(card: Card, petXp: number, coins: number, maxLeve
 	return bought, spent, nil
 end
 
--- "3.2/s", "140/s", "1.2K/s": coins a second on a card.
+-- "3.2/s", "45/s", "1.2K/s": coins a second on a card.
 function PetsModel.rate(v: number): string
 	local n = math.max(0, num(v, 0))
-	if n < 100 then
+	if n < 10 then
 		local r = math.floor(n * 10 + 0.5) / 10
 		if n > 0 and r == 0 then
 			r = 0.1
 		end
 		return (if r == math.floor(r) then tostring(math.floor(r)) else string.format("%.1f", r)) .. "/s"
 	end
-	return PetsModel.short(n) .. "/s"
+	return PetsModel.short(math.floor(n + 0.5)) .. "/s"
 end
 
 -- Big-number text for power and prices: 950, 12.4K, 3.1M, 2.0B ...

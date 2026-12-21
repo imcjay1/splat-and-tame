@@ -342,6 +342,7 @@ local function sparkles(parent: GuiObject, n: number, colour: number, rainbow: b
 	elseif Motion.isLowEffects() then
 		n = math.min(n, 12)
 	end
+	n = math.min(n, 26) -- two tweens each; the rest of the UI shares the same motion budget
 	for k = 1, n do
 		local a = (k / n) * math.pi * 2 + math.random() * 0.5
 		local r = 0.75 + math.random() * 0.75
@@ -530,15 +531,23 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 		mult.Size = UDim2.fromScale(0.68, 0.86)
 	end
 
-	-- the ladder: three gems, lit as each tier lands (how far the luck went, and that there is more to find)
-	local gems: { ImageLabel } = {}
+	-- the ladder: three stars under the ribbon, lit one by one as each tier lands, so a child sees how far the luck went
+	-- and that there is more to find
+	local gems: { GuiObject } = {}
 	if lucky then
 		for i = 1, #TierArt.order do
-			local g = TierArt.image("sparkle_4pt", root, if i == 3 then 0.15 else 0.12, 0x1B1D42, 10, 0.35)
-			if g then
-				g.Position = UDim2.fromScale(0.5 + (i - 2) * 0.15, 0.95)
-				table.insert(gems, g)
+			local g: any = Ui.icon("star", 24, 0xFFFFFF, root)
+			g.Name = "Rung" .. i
+			g.AnchorPoint = Vector2.new(0.5, 0.5)
+			g.SizeConstraint = Enum.SizeConstraint.RelativeYY
+			g.Size = UDim2.fromScale(0.16, 0.16)
+			g.Position = UDim2.fromScale(0.5 + (i - 2) * 0.17, if i == 2 then 0.98 else 0.96)
+			g.ZIndex = 10
+			if g:IsA("ImageLabel") then
+				g.ImageColor3 = Ui.rgb(0x1B1D42)
+				g.ImageTransparency = 0.45
 			end
+			table.insert(gems, g)
 		end
 	end
 
@@ -661,12 +670,13 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 			end)
 		end
 		Motion.pop(ribbon, { peak = 1.25 })
-		local g = gems[i]
+		local g: any = gems[i]
 		if g then
-			g.ImageColor3 = Color3.new(1, 1, 1)
-			g.ImageTransparency = 0
-			TierArt.gradient(g, art.face, 0, nil)
-			Motion.pop(g, { peak = 1.9 })
+			if g:IsA("ImageLabel") then
+				g.ImageColor3 = Color3.new(1, 1, 1)
+				g.ImageTransparency = 0
+			end
+			Motion.pop(g, { peak = 1.8 })
 		end
 		if raysBack then
 			Motion.tween(raysBack, 0.3, "standard", { ImageTransparency = 0.45 - 0.12 * i, Size = UDim2.fromScale(2.6 + 0.35 * i, 2.6 + 0.35 * i) })

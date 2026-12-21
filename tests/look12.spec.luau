@@ -55,7 +55,7 @@ t.test("the card: luck tier counts in power, and income adds up to the HUD's rat
 	t.near(card("Cosmic").income, card(nil).income * 4, 1e-6)
 	t.eq(card("Normal").tier, nil)
 	t.eq(card("Rainbow").tier, "Rainbow")
-	t.eq(PM.rate(3), "3/s"); t.eq(PM.rate(2.25), "2.3/s"); t.eq(PM.rate(0.01), "0.1/s"); t.eq(PM.rate(0), "0/s")
+	t.eq(PM.rate(3), "3/s"); t.eq(PM.rate(2.25), "2.3/s"); t.eq(PM.rate(0.01), "0.1/s"); t.eq(PM.rate(0), "0/s"); t.eq(PM.rate(45.2), "45/s")
 end)
 
 t.test("the body follows the tier, and the atlas is not hidden by the skin", function()

@@ -133,7 +133,7 @@ PetsCopy.fuse = {
 	Gold = "Make Gold",
 	StarBody = "Star {star}: power x{mult}, +5 level cap, boosts every stat",
 	-- the ladder's one line (40 characters at most, polish 8 A5)
-	StarShort = "Star {star}: power x{mult}, +5 levels",
+	StarShort = "Star {star}: power x{mult}, coins x{income}, +5 Lv",
 	ShinyShort = "Power x{mult}, earns x{income}",
 	GoldShort = "Power x{mult}, earns x{income}",
 	StarStep = "Stars {star}/{max}",
