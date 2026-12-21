@@ -175,6 +175,16 @@ Sounds.keys = {
 	gatePath = { id = "rbxassetid://15675046931", group = "SFX", volume = 0.7, maxActive = 1, cooldown = 0.5 },
 	gateConfetti = { id = "rbxassetid://15675055424", group = "SFX", volume = 0.7, pitch = 1.25, pitchVar = 0.05, maxActive = 1, cooldown = 0.5 },
 
+	------------------------------------------------------------------ pass 11 (sfx11): ElevenLabs family, C major marimba/bell. id "" until the
+	-- upload lands (docs: briefs/sfx11_inventory.md); each plays its fallback meanwhile. Paste ids into these rows.
+	LuckSpin = { id = "", group = "SFX", volume = 0.8, maxActive = 1, fallback = "orbitWhoosh" },
+	LuckLand_Gold = { id = "", group = "SFX", volume = 0.9, maxActive = 1, duck = 2, fallback = "jingleEpic" },
+	LuckLand_Rainbow = { id = "", group = "SFX", volume = 0.95, maxActive = 1, duck = 3, fallback = "jingleLegendary" },
+	TreeNodeBuy = { id = "", group = "UI", volume = 0.7, maxActive = 2, fallback = "upgradeBuy" },
+	TreeBranchUnlock = { id = "", group = "SFX", volume = 0.8, maxActive = 1, duck = 1.5, fallback = "goalDone" },
+	Reveal = { id = "", group = "SFX", volume = 0.9, maxActive = 1, duck = 2.5, fallback = "flashStinger" },
+	Jackpot = { id = "", group = "SFX", volume = 1, maxActive = 1, duck = 5, fallback = "jingleLegendary" },
+
 	------------------------------------------------------------------ loops (beds)
 	rainLoop = { id = "rbxassetid://9112854469", group = "Ambient", trim = 0.25, loop = true },
 	flockSparkle = { id = "rbxassetid://9120750073", group = "SFX", trim = 0.2, loop = true },
