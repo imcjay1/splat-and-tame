@@ -35,6 +35,7 @@ local Combat = require(Shared:WaitForChild("Config"):WaitForChild("Combat")) :: 
 
 local AimAssist = require(script.Parent.AimAssist)
 local AimMath = require(script.Parent.AimMath)
+local TouchAssist = require(script.Parent.TouchAssist)
 local HitVolume = require(Shared:WaitForChild("Logic"):WaitForChild("HitVolume")) :: any
 local StateView = require(script.Parent.StateView)
 local HoldPose = require(script.Parent.HoldPose)
@@ -104,6 +105,11 @@ local candInfo: { [string]: { model: Model, point: Vector3 } } = {}
 local rayHitUid: string? = nil
 local rayHitPoint: Vector3? = nil
 local coneCands: { AimMath.ConeCand } = {}
+local tCands: { TouchAssist.Cand } = {} -- aim11: touch and gamepad candidates with body size and Alpha flag
+local lockSince = 0 -- os.clock() when the current target was locked (touch auto-fire dwell)
+local camPrevLook: Vector3? = nil
+local camStepAt = 0
+local camSwipeX, camSwipeY = 0, 0 -- camera turn since the last render, in screen px (for target switching)
 local airborneNear = false -- an in-range target well above the player: lift the camera's look target
 local camLift = 0
 local track = { model = nil :: Model?, pos = Vector3.zero, t = 0, vx = 0, vy = 0, vz = 0 }
@@ -263,6 +269,7 @@ end
 
 local function wantsToFire(): boolean
 	return mouseHeld or padHeld or worldTouch ~= nil or Reticle.fireButtonHeld()
+		or TouchAssist.autoFire(lastKind, StateView.autoFire(), aimUid ~= nil, os.clock() - lockSince)
 end
 
 -- The painter's colour for a creature, else ours. CreatureHit and the paint ring use it.
@@ -494,6 +501,7 @@ local function gatherCandidates(): boolean
 	table.clear(lastCands)
 	table.clear(candInfo)
 	table.clear(coneCands)
+	table.clear(tCands)
 	airborneNear = false
 	rayHitUid, rayHitPoint = nil, nil
 	if not cam or not root then
@@ -503,6 +511,8 @@ local function gatherCandidates(): boolean
 	local cp = aimScreenPoint()
 	local cray = cam:ViewportPointToRay(cp.X, cp.Y)
 	local myId = player.UserId
+	local vpY = viewportSize().Y
+	local pxPerRad = (vpY * 0.5) / math.tan(math.rad(cam.FieldOfView) * 0.5)
 	for _, inst in CollectionService:GetTagged(World.Tags.LiveCreature) do
 		local model = inst :: Model
 		local primary = model.PrimaryPart
@@ -548,9 +558,16 @@ local function gatherCandidates(): boolean
 					if onBody and not (onScreen and vp.Z > 0) then
 						-- centre off screen but the crosshair is on the body: a candidate at the crosshair
 						table.insert(lastCands, { uid = uid, sx = cp.X, sy = cp.Y, dist = dist })
+						table.insert(tCands, { uid = uid, sx = cp.X, sy = cp.Y, dist = dist, boss = model:GetAttribute(A.Alpha) == true, sr = 0 })
 						candInfo[uid] = { model = model, point = point }
 					elseif onScreen and vp.Z > 0 then
 						table.insert(lastCands, { uid = uid, sx = vp.X, sy = vp.Y, dist = dist })
+						-- body size on screen: the pick measures to the body's edge, so a big Alpha is easy to lock
+						table.insert(tCands, {
+							uid = uid, sx = vp.X, sy = vp.Y, dist = dist,
+							boss = model:GetAttribute(A.Alpha) == true,
+							sr = math.min(pxPerRad * math.max(0.5, radius) / math.max(1, vp.Z), minSide() * 0.3),
+						})
 						candInfo[uid] = { model = model, point = point }
 						-- angle from the crosshair ray (camera centre line through the crosshair), for the cone assist
 						table.insert(coneCands, {
@@ -579,10 +596,24 @@ local function updateAim(dt: number)
 	aimScreen = aimScreenPoint()
 	local radius = AimAssist.radiusFromCfg(aimCfg(), minSide())
 	local best = pickAt(aimScreen, radius, aimUid)
-	-- touch and gamepad (crosshair aim, no finger on the world): the cone assist from the crosshair ray, Alphas first
+	-- touch and gamepad (crosshair aim, no finger on the world): aim11 strong assist. A wide screen cone scored by screen
+	-- distance to the body's edge, world distance and Alpha bonus, sticky on the current lock, a clear swipe switches.
 	local crossAim = lastKind == "Gamepad" or (lastKind == "Touch" and not worldTouch)
-	if crossAim or not best then
-		local c = AimMath.pickCone(coneCands, if crossAim then AimMath.CONE_DEG else AimMath.MOUSE_CONE_DEG)
+	if crossAim then
+		local tr = TouchAssist.radius(lastKind, minSide())
+		local sw = TouchAssist.swipeSwitch(tCands, aimScreen.X, aimScreen.Y, tr, aimUid, camSwipeX, camSwipeY)
+		local c = sw or TouchAssist.pick(tCands, aimScreen.X, aimScreen.Y, tr, aimUid)
+		best = nil
+		if c then
+			for _, lc in lastCands do
+				if lc.uid == c.uid then
+					best = lc
+					break
+				end
+			end
+		end
+	elseif not best then
+		local c = AimMath.pickCone(coneCands, AimMath.MOUSE_CONE_DEG)
 		if c then
 			for _, lc in lastCands do
 				if lc.uid == c.uid then
@@ -606,9 +637,13 @@ local function updateAim(dt: number)
 			candInfo[hitUid].point = hp
 		end
 	end
+	local prevUid = aimUid
 	if best then
 		local info = candInfo[best.uid]
 		setAim(info.model, best.uid, info.point)
+		if aimUid ~= prevUid then
+			lockSince = os.clock()
+		end
 		-- velocity for leading the shot
 		local now = os.clock()
 		local tdt = now - track.t
@@ -754,6 +789,78 @@ local function updateReticle()
 	ComboMeter.setVisible(show)
 	local cp = aimScreenPoint()
 	ComboMeter.step(cp.X, cp.Y)
+end
+
+-------------------------------------------------------------------------------- camera help (aim11)
+-- After the camera script has moved the view (priority Camera + 1): measure how far the player turned it, slow that turn
+-- near a lock (friction) and nudge the view toward the locked target while they are still moving it. Blended by input
+-- size, released the moment they swipe away, so it never fights the player. Touch and gamepad only; Reduce motion keeps
+-- the friction but drops the pull.
+local function wrapRad(a: number): number
+	return (a + math.pi) % (2 * math.pi) - math.pi
+end
+
+local function camStep()
+	local cam = Workspace.CurrentCamera
+	if not cam then
+		return
+	end
+	local look = cam.CFrame.LookVector
+	local prev = camPrevLook
+	camPrevLook = look
+	local now = os.clock()
+	local dt = math.clamp(now - camStepAt, 1 / 240, 0.1)
+	camStepAt = now
+	camSwipeX, camSwipeY = camSwipeX * 0.8, camSwipeY * 0.8
+	if not prev or not enabled or lastKind == "Mouse" then
+		return
+	end
+	local yawNow, yawPrev = math.atan2(-look.X, -look.Z), math.atan2(-prev.X, -prev.Z)
+	local dYaw, dPitch = wrapRad(yawNow - yawPrev), math.asin(math.clamp(look.Y, -1, 1)) - math.asin(math.clamp(prev.Y, -1, 1))
+	local pxPerRad = (viewportSize().Y * 0.5) / math.tan(math.rad(cam.FieldOfView) * 0.5)
+	camSwipeX += -dYaw * pxPerRad
+	camSwipeY += -dPitch * pxPerRad
+	local pt = aimPointWorld
+	if not aimUid or not pt or worldTouch then
+		return
+	end
+	local to = pt - cam.CFrame.Position
+	if to.Magnitude < 1e-3 then
+		return
+	end
+	local td = to.Unit
+	local eYaw = wrapRad(math.atan2(-td.X, -td.Z) - yawNow)
+	local ePitch = math.asin(math.clamp(td.Y, -1, 1)) - math.asin(math.clamp(look.Y, -1, 1))
+	local errDeg = math.deg(math.sqrt(eYaw * eYaw + ePitch * ePitch))
+	local inDeg = math.deg(math.sqrt(dYaw * dYaw + dPitch * dPitch))
+	local toward = 0
+	if inDeg > 1e-4 and errDeg > 1e-4 then
+		toward = (dYaw * eYaw + dPitch * ePitch) / (math.sqrt(dYaw * dYaw + dPitch * dPitch) * math.sqrt(eYaw * eYaw + ePitch * ePitch))
+	end
+	local coneDeg = TouchAssist.radius(lastKind, minSide()) / math.rad(1) / pxPerRad
+	local friction, pullDeg = TouchAssist.camera(errDeg, inDeg, toward, coneDeg)
+	if FxSettings.reduced() then
+		pullDeg = 0
+	end
+	local pull = math.rad(pullDeg) * dt
+	local errMag = math.sqrt(eYaw * eYaw + ePitch * ePitch)
+	if errMag > 1e-6 then
+		pull = math.min(pull, errMag)
+	end
+	local adjYaw = -(1 - friction) * dYaw + (if errMag > 1e-6 then eYaw / errMag * pull else 0)
+	local adjPitch = -(1 - friction) * dPitch + (if errMag > 1e-6 then ePitch / errMag * pull else 0)
+	if math.abs(adjYaw) < 1e-6 and math.abs(adjPitch) < 1e-6 then
+		return
+	end
+	local newPitch = math.asin(math.clamp(look.Y, -1, 1)) + adjPitch
+	if math.abs(newPitch) > math.rad(AimMath.MAX_PITCH_DEG) then
+		adjPitch = 0
+	end
+	local f = cam.Focus.Position
+	local rotated = CFrame.new(f) * CFrame.Angles(0, adjYaw, 0) * CFrame.new(-f) * cam.CFrame
+	rotated = CFrame.new(f) * CFrame.fromAxisAngle(rotated.RightVector, adjPitch) * CFrame.new(-f) * rotated
+	cam.CFrame = rotated
+	camPrevLook = cam.CFrame.LookVector
 end
 
 local function onRender(dt: number)
@@ -1004,6 +1111,7 @@ function BlasterController.start()
 	if player.Character then
 		task.spawn(watchCharacter, player.Character)
 	end
+	RunService:BindToRenderStep("SplatAimAssistCam", Enum.RenderPriority.Camera.Value + 2, camStep)
 	RunService.RenderStepped:Connect(onRender)
 
 	Net.onEvent("TameResult", onTameResult)

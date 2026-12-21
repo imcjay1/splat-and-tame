@@ -1015,13 +1015,14 @@ local SETTING_ROWS = {
 	{ key = "music", copy = "settingsMusic" },
 	{ key = "sfx", copy = "settingsSfx" },
 	{ key = "skipCinematics", copy = "settingsSkip" },
+	{ key = "autoFire", copy = "settingsAutoFire" }, -- aim11: default ON
 	{ key = "rewardsFull", copy = "settingsRewardsFull" }, -- off = Compact reward pop-ups (the default)
 }
 function PanelModels.settingsRows(settings: { [string]: any }?): { SettingRow }
 	local out: { SettingRow } = {}
 	for _, r in SETTING_ROWS do
 		-- music and sfx default to on in PlayerData; everything else defaults to off
-		local default = r.key == "music" or r.key == "sfx"
+		local default = r.key == "music" or r.key == "sfx" or r.key == "autoFire"
 		local v = if settings then settings[r.key] else nil
 		table.insert(out, { key = r.key, copy = r.copy, on = if v == nil then default else v == true })
 	end

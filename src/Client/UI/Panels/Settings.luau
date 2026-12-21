@@ -69,7 +69,7 @@ do
 end
 
 -- ui7 3D icons (Icons7.setting in the manifest).
-local ICONS = { lowEffects = "lightning", reducedMotion = "clock", music = "music", sfx = "sound", skipCinematics = "skip", rewardsFull = "medal" }
+local ICONS = { lowEffects = "lightning", reducedMotion = "clock", music = "music", sfx = "sound", skipCinematics = "skip", rewardsFull = "medal", autoFire = "lightning" }
 local LABELS: { [string]: string } = {
 	settingsLowEffects = Copy.panels.settingsLowEffects, settingsMusic = Copy.panels.settingsMusic,
 	settingsSfx = Copy.panels.settingsSfx, settingsSkip = Copy.panels.settingsSkip,

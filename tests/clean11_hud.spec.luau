@@ -197,7 +197,8 @@ t.test("2: every guidance producer goes through the arbiter", function()
 	t.ok(has(dir, "CueArbiter.setTutorial(true)") and has(dir, "CueArbiter.setTutorial(false)"), "the tutorial gate")
 	t.eq(GuideMath.arrowShown(3), false, "at the target: no arrow over the player")
 	t.eq(GuideMath.arrowShown(20), true)
-	t.ok(has(read("src/Client/UI/PodShopMarker.luau"), 'FeatureGateClient.isUnlocked("EggShop")'), "no pod shop sign before the shop opens")
+	-- approach11: the pod shop sign is the LandmarkLabels "shop" pill, gated on EggShop like before
+	t.ok(has(read("src/Client/UI/LandmarkLabels.luau"), 'feature = "EggShop"'), "no pod shop sign before the shop opens")
 end)
 
 ------------------------------------------------------------------------ 2b

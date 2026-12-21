@@ -143,7 +143,7 @@ Combat.evasion = {
 -- stickiness: the locked creature keeps the lock out to radius x stickiness.
 -- distanceWeight: pixels added to a candidate's score per stud of distance (nearer wins ties).
 Combat.aim = {
-	Touch = { radiusFrac = 0.13, minRadiusPx = 44, magnet = 0.45, stickiness = 1.45 },
+	Touch = { radiusFrac = 0.13, minRadiusPx = 44, magnet = 0.8, stickiness = 1.45 },
 	Gamepad = { radiusFrac = 0.12, minRadiusPx = 40, magnet = 0.4, stickiness = 1.4 },
 	Mouse = { radiusFrac = 0.05, minRadiusPx = 26, magnet = 0, stickiness = 1.25 },
 	distanceWeight = 0.15,
@@ -156,7 +156,7 @@ Combat.aim = {
 	fireButton = true, -- touch: a hold-to-fire button that shoots at the crosshair
 	-- Pass 9: phones (touch, short side under 600 px) get light magnetism and a larger pick radius than tablets.
 	-- Only the CLIENT's pick changes: the shot still aims at the picked creature, inside the server's 6 degree cone.
-	TouchPhone = { radiusFrac = 0.16, minRadiusPx = 52, magnet = 0.55, stickiness = 1.55 },
+	TouchPhone = { radiusFrac = 0.16, minRadiusPx = 52, magnet = 0.85, stickiness = 1.55 },
 }
 
 -------------------------------------------------------------------------------- server validation
