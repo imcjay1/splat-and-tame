@@ -1485,7 +1485,26 @@ setGoalText = function(main: string)
 	end
 end
 
+-- pass 11 (docs/ftue11.md): during the wordless tutorial the goal card keeps its icon tile, bar and numbers only
+-- ("3/5", "120/250"): the words come back the moment the tutorial ends (FeatureGate.tutorialDone).
+local FeatureGateClient = require(script.Parent.FeatureGateClient)
+local function numbersOnly(text: string): string
+	local plain = string.gsub(text, "<[^>]*>", "")
+	local out = {}
+	for tok in string.gmatch(plain, "[%d][%d,%./%%]*") do
+		table.insert(out, tok)
+	end
+	return table.concat(out, "  ")
+end
+local goalWords: (Goals.Goal) -> string
 goalTextFor = function(g: Goals.Goal): string
+	local text = goalWords(g)
+	if not FeatureGateClient.tutorialDone() then
+		return numbersOnly(text)
+	end
+	return text
+end
+goalWords = function(g: Goals.Goal): string
 	if (g :: any).text then
 		return (g :: any).text
 	end

@@ -80,7 +80,8 @@ export type Beat = { t: number, kind: string, class: string, card: boolean? }
 
 -- Options: features = false turns the Config.FirstSession layer off (the "before" run); fs = a FirstSession table
 -- to use instead of the Config one (tests).
-export type Opts = { features: boolean?, fs: any?, k: { [string]: number }? }
+-- pass11 = false drops the pass 11 layer (the jackpot tame and the first hatch; docs/ftue11.md) for a before/after.
+export type Opts = { features: boolean?, fs: any?, k: { [string]: number }?, pass11: boolean? }
 
 -- The first sitting's beats for one seed, sorted by time (seconds).
 function SessionModel.beats(seed: number, opts: Opts?): ({ Beat }, any)
@@ -112,6 +113,25 @@ function SessionModel.beats(seed: number, opts: Opts?): ({ Beat }, any)
 	local third = firstTame + 2 * gap
 	for n = 1, 2 do
 		table.insert(out, { t = firstTame + n * gap, kind = "Tame" .. (n + 1), class = "reward" })
+	end
+	-- pass 11: the jackpot (the account's Nth tame forced to a Rainbow luck tier, a full reveal) and the first hatch (a
+	-- free pod floored at Epic on entering stage 2, the end of the tutorial)
+	if fs and o.pass11 ~= false then
+		local jp = fs.jackpot
+		if jp and jp.enabled then
+			local n = jp.tame
+			local at = if n <= 3 then firstTame + (n - 1) * gap else third + (n - 3) * SessionModel.K.tameGap
+			table.insert(out, { t = at, kind = "Jackpot", class = "reveal" })
+		end
+		local fh = fs.firstHatch
+		if fh and fh.enabled then
+			for _, b in out do
+				if b.kind == "Gate" then
+					table.insert(out, { t = b.t + 5, kind = "FirstHatch", class = "reveal" })
+					break
+				end
+			end
+		end
 	end
 	-- the first coin: the first gift pays for the cheapest stand (Costs.upgradeCost level 2) at once
 	local firstStand = math.huge
@@ -367,6 +387,7 @@ do
 		local before = SessionModel.predict({ features = false })
 		local after = SessionModel.predict()
 		show("features off", before)
+		show("pass 10 (no pass 11 layer)", SessionModel.predict({ pass11 = false }))
 		show("current", after)
 		show("harsh constants", SessionModel.predict({ k = SessionModel.HARSH }))
 		print("min  rev rew goal minor card dead soon hazard surv")

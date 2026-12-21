@@ -102,4 +102,25 @@ t.test("entering Meadow_02 hatches the first egg at Epic or better, once", funct
 	t.eq(res.reward.tame, nil, "an account that had it never gets it again")
 end)
 
+t.test("session model: jackpot about 60 s in, first hatch at the tutorial's end, no cards, no worse than pass 10", function()
+	local SM = require("./lib/session_model") :: any
+	local beats = SM.beats(1)
+	local jackpotAt, hatchAt, cards = nil, nil, 0
+	for _, b in beats do
+		if b.kind == "Jackpot" then
+			jackpotAt = b.t
+		elseif b.kind == "FirstHatch" then
+			hatchAt = b.t
+		end
+		if b.card and b.t < 600 then
+			cards += 1
+		end
+	end
+	t.ok(jackpotAt ~= nil and jackpotAt >= 40 and jackpotAt <= 90, "jackpot at " .. tostring(jackpotAt))
+	t.ok(hatchAt ~= nil and hatchAt >= 90 and hatchAt <= 300, "first hatch at " .. tostring(hatchAt))
+	t.eq(cards, 0, "no cards in the first ten minutes")
+	local now, before = SM.predict(), SM.predict({ pass11 = false })
+	t.ok(now.median >= before.median and now.p25 >= before.p25 and now.d1 >= before.d1, "no prediction gets worse")
+end)
+
 return t.finish()

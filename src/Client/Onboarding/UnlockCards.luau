@@ -110,9 +110,27 @@ end
 function UnlockCards.show(featureId: string, onClose: (() -> ())?): boolean
 	-- pass 11 (Cameron, 21 Dec): one wordless reveal card per unlock: big icon, a short demo, at most four words. It
 	-- queues through Present, so it never shows during the tutorial and never stacks.
-	if FeatureGateClient.FeatureGate.reveal(featureId) ~= nil then
+	local rv = FeatureGateClient.FeatureGate.reveal(featureId)
+	if rv ~= nil then
 		if not UnlockCards.claim(featureId, "card") then
 			return false
+		end
+		-- a gate card on screen takes it as one more wordless beat instead of a card of its own (no card chains)
+		if gateBusy() then
+			local mod = UI:FindFirstChild("StageBanner")
+			local okSB, SB = pcall(function(): any
+				return if mod and mod:IsA("ModuleScript") then require(mod) else nil
+			end)
+			if okSB and type(SB) == "table" and type((SB :: any).addBeat) == "function" then
+				local look = PaintLayout.unlockCards[featureId]
+				local added = (SB :: any).addBeat({
+					kind = "unlock", featureId = featureId, accent = if look then look.accent else "gold", icon = rv.icon,
+					title = rv.words, body = nil, onDone = onClose,
+				})
+				if added ~= false then
+					return true
+				end
+			end
 		end
 		return RevealCard.show(featureId, onClose)
 	end
