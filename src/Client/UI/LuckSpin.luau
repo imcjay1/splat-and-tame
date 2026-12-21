@@ -22,6 +22,7 @@ function LuckSpin.specFor(result: any): PetPopup.Spec?
 		uid = if type(result.uid) == "string" then result.uid else nil,
 		creatureId = if type(result.creatureId) == "string" then result.creatureId else nil,
 		tier = result.tier,
+		finish = if type(result.finish) == "string" then result.finish else nil,
 		wildUid = if type(result.wildUid) == "string" then result.wildUid else nil,
 	}
 end

@@ -22,6 +22,8 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config")) :: any
 local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) :: any
 
+local Income = require(Shared:WaitForChild("Logic"):WaitForChild("Income")) :: any
+
 local Zones = require(script.Parent.Zones)
 local CreatureModels = require(script.Parent.CreatureModels)
 local VoxelKitAdapter = require(script.Parent.VoxelKitAdapter)
@@ -146,13 +148,23 @@ local function getPen(player: Player, penPart: BasePart): PlayerPen
 	return pen :: PlayerPen
 end
 
+-- What the pet really earns before the pen-wide multipliers: the same Logic/Income rule the server pays by (rarity,
+-- stage, finish, luck tier, level, stars), so the coins above each pet and the front row are never a guess.
+local incomeScales: { number } = {}
+for _, st in Config.Stages do
+	incomeScales[st.order] = st.incomeScale
+end
 local function value(owned: any): number
-	local def = Config.CreatureById[owned.creatureId]
-	local fin = Config.FinishById[owned.finish]
-	if not def then
-		return 0
-	end
-	return def.incomePerSecond * (if fin then fin.incomeMultiplier else 1)
+	return Income.ownedIncome(owned, Config.CreatureById, Config.FinishById, nil, incomeScales)
+end
+
+-- Everything on the model that changes when a pet is upgraded in place (level, star, Shiny, Gold). The client reads
+-- these (Pets/PetDress, Pen/PenController), so an upgrade shows on the animal without rebuilding it.
+local function stampUpgrades(model: Model, owned: any)
+	model:SetAttribute("PenValue", value(owned))
+	model:SetAttribute("Finish", owned.finish)
+	model:SetAttribute("Star", owned.star or 0)
+	model:SetAttribute("PetLevel", owned.petLevel or 1)
 end
 
 local function remove(pen: PlayerPen, uid: string)
@@ -249,7 +261,8 @@ local function add(pen: PlayerPen, owned: any, rest: boolean)
 		cellSz = 0,
 		plinth = {},
 	}
-	model:SetAttribute("PenValue", value(owned))
+	stampUpgrades(model, owned)
+	model:SetAttribute("PenCreatureId", def.id)
 	model:SetAttribute("PenAirborne", airborne)
 	model:SetAttribute("PenFaceYaw", PenShowcase.faceYaw(pen.yaw))
 	-- hidden below the pen until relayout puts it on its cell, so it never flashes at the origin
@@ -441,7 +454,9 @@ function PenDisplay.sync(player: Player, penList: { any }, penPart: BasePart?, r
 	end
 	local total = 0
 	for _, owned in penList do
-		total += value(owned)
+		if not restSet[owned.uid] then -- a resting pet earns nothing: counting it understated everyone else's share
+			total += value(owned)
+		end
 	end
 	pen.folder:SetAttribute("PenValueTotal", total)
 	local added = 0
@@ -449,6 +464,7 @@ function PenDisplay.sync(player: Player, penList: { any }, penPart: BasePart?, r
 		local have = pen.entities[owned.uid]
 		local isRest = restSet[owned.uid] == true
 		if have then
+			stampUpgrades(have.model, owned) -- a level, star or fuse since the copy was made
 			-- pass 11 QA1: a tier that changed after the copy was made (DevHooks forcetier) follows on the model
 			local want = tierOf(owned)
 			if have.tier ~= want then

@@ -271,6 +271,7 @@ local function buildPet(owner: Owner, order: number, look: PetAttr.Pet): Pet?
 	model:SetAttribute("InPen", true) -- a display copy: footprint and aura are budgeted like a pen copy
 	model:SetAttribute("AuraStrength", if owner.mine then OWN_AURA else OTHER_AURA)
 	model:SetAttribute("PetClone", true)
+	model:SetAttribute("PetCreatureId", look.creatureId) -- UI/LuckAura reskins it once its luck tier is known
 	-- pass 4: who owns it and which pen entry it is, for VFX and the attack lunge (World.Tags.FollowerPet)
 	model:SetAttribute("OwnerUserId", owner.userId)
 	model:SetAttribute("Slot", order)

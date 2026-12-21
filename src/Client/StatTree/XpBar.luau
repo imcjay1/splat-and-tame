@@ -77,6 +77,9 @@ local function levelUpBeat(level: number)
 	Motion.pop(badgeFace.Parent, { peak = 1.3 })
 	flashFrame.BackgroundTransparency = 0.1
 	Motion.tween(flashFrame, 0.35, "exit", { BackgroundTransparency = 1 })
+	task.delay(0.5, function()
+		flashFrame.BackgroundTransparency = 1 -- a cut tween left the whole bar white (seen in Studio, 21 Dec)
+	end)
 end
 
 -- Plays the fills from what is shown to the current state, one level at a time. A change that lands while a run

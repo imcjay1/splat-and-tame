@@ -15,6 +15,7 @@ local Motion = require(script.Parent.Parent.Motion)
 local Ui: any = require(script.Parent.Parent.UiKit)
 local Theme7 = require(script.Parent.Parent.Theme7)
 local PetsDeps = require(script.Parent.PetsDeps)
+local Deps = require(script.Parent.Parent.Deps)
 local PetsCopy = require(script.Parent.PetsCopy)
 local PetsModel = require(script.Parent.PetsModel)
 local FuseModel = require(script.Parent.FuseModel)
@@ -50,7 +51,8 @@ local function resultText(a: FuseModel.Action, card: PetsModel.Card, deps: any):
 	if a.action == "Star" then
 		local cur = deps.power.starMultiplier[card.star] or 1
 		local nxt = deps.power.starMultiplier[math.min(deps.power.maxStar, card.star + 1)] or cur
-		return PetsCopy.render(PetsCopy.fuse.StarShort, { star = card.star + 1, mult = string.format("%.2g", nxt / cur) })
+		return PetsCopy.render(PetsCopy.fuse.StarShort, { star = card.star + 1, mult = string.format("%.2g", nxt / cur),
+			income = string.format("%.2g", Deps.Income.upgradeMultiplier(1, card.star + 1) / Deps.Income.upgradeMultiplier(1, card.star)) })
 	end
 	local fid = if a.action == "Shiny" then deps.shinyFinishId else deps.goldFinishId
 	local v = PetsModel.variantOf(deps.variants, fid)

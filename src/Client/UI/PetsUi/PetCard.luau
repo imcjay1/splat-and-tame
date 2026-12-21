@@ -16,6 +16,7 @@ local PetCard = {}
 
 local T7 = require(script.Parent.Parent.Theme7)
 local Copy = require(script.Parent.Parent.Copy)
+local TierArt = require(script.Parent.Parent.TierArt)
 
 local C = Theme.colours :: any
 local P = T7.colours
@@ -97,6 +98,7 @@ export type BlockSpec = {
 	corner: string?, -- text for a chip on the top-right instead of the tick (a count: "x3")
 	isNew: boolean?,
 	z: number?,
+	tier: string?, -- luck tier: the whole face turns Gold, Rainbow or Cosmic
 	lookIcon: boolean?, -- small blocks (the Team slots): the look as its icon only, no "Shiny" chip to truncate
 }
 export type Block = { face: GuiObject, block: GuiObject, icon: GuiObject? }
@@ -132,13 +134,28 @@ function PetCard.block(parent: Instance, api: any, spec: BlockSpec): Block
 		lock.ZIndex = z + 4
 		return { face = face, block = block, icon = nil }
 	end
-	Ui.gradientFor(face, "rarity:" .. spec.rarity).Name = "FaceGradient" -- Mythic spins, Secret sweeps
-	Ui.burst(face).ZIndex = z + 1
+	local art = if spec.tier then TierArt.look[spec.tier] else nil
+	if art then
+		-- look12: the card is the tier. Gold metal, a moving rainbow, or a starry sky, with the rim to match.
+		TierArt.gradient(face, art.face, 60, if art.moves and spec.tier == "Rainbow" then 6 else nil).Name = "FaceGradient"
+		block.BackgroundColor3 = Ui.rgb(art.edge)
+		outline.Color = Color3.new(1, 1, 1)
+		outline.Thickness = math.max(outline.Thickness, 3)
+		TierArt.gradient(outline, art.rim, 45, if art.moves then 3 else nil)
+		TierArt.image("rays_12", face, 1.9, 0xFFFFFF, z + 1, 0.72)
+		TierArt.image("glow_soft", face, 1.05, 0xFFFFFF, z + 1, if spec.tier == "Cosmic" then 0.55 else 0.35)
+		if spec.tier == "Cosmic" then
+			TierArt.stars(face, 9, z + 1)
+		end
+	else
+		Ui.gradientFor(face, "rarity:" .. spec.rarity).Name = "FaceGradient" -- Mythic spins, Secret sweeps
+		Ui.burst(face).ZIndex = z + 1
+	end
 	local icon = PetIcon.draw(face, api, spec.creatureId, {
 		Size = UDim2.fromScale(0.74, 0.74), Position = UDim2.fromScale(0.5, 0.44), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = z + 2,
 	})
 	Ui.make("UIAspectRatioConstraint", { AspectRatio = 1 }, icon)
-	if icon:IsA("ImageLabel") and spec.look == "Gold" then
+	if icon:IsA("ImageLabel") and (spec.look == "Gold" or spec.tier == "Gold") then
 		icon.ImageColor3 = Color3.fromRGB(255, 226, 140)
 	end
 	-- the name is always white with the ink stroke: it sits on colour whatever the rarity
@@ -214,7 +231,7 @@ function PetCard.build(parent: Instance, api: any, card: PetsModel.Card, o: Card
 	local holder = Ui.make("Frame", { Name = "Pet_" .. card.uid, BackgroundTransparency = 1, LayoutOrder = o.order }, parent)
 	local b = PetCard.block(holder, api, {
 		creatureId = card.creatureId, rarity = card.rarity, name = card.name, level = card.level, equipped = card.equipped,
-		selected = o.selected, look = card.look, variant = card.variant, z = 2,
+		selected = o.selected, look = card.look, variant = card.variant, tier = card.tier, z = 2,
 	})
 	if o.meterNeed and o.meterNeed > 0 then
 		local have, need = o.meterHave or 0, o.meterNeed
@@ -274,11 +291,15 @@ function PetCard.tile(parent: Instance, api: any, card: PetsModel.Card, o: TileO
 	local PageLayout = require(script.Parent.PageLayout)
 	local L = PageLayout.tile(o.width, o.height, T7.edge.card)
 	local holder = Ui.make("Frame", { Name = "Pet_" .. card.uid, BackgroundTransparency = 1, LayoutOrder = o.order, Size = UDim2.fromOffset(o.width, o.height) }, parent)
-	local b = PetCard.block(holder, api, { creatureId = card.creatureId, rarity = card.rarity, name = "", look = card.look, variant = card.variant, selected = false, z = 2 })
+	local b = PetCard.block(holder, api, { creatureId = card.creatureId, rarity = card.rarity, name = "", look = card.look, variant = card.variant, tier = card.tier, selected = false, z = 2 })
 	if o.selected then
 		-- the selection is the tile's own outline in blue (QA ui8: the ring outside reached the next tile)
 		local st = b.block:FindFirstChildOfClass("UIStroke")
 		if st then
+			local tg = st:FindFirstChildOfClass("UIGradient")
+			if tg then
+				tg:Destroy()
+			end
 			st.Color = Ui.rgb(T7.accent.blue.base)
 			st.Thickness = math.max(st.Thickness, T7.outline.thick)
 		end
@@ -322,10 +343,25 @@ function PetCard.tile(parent: Instance, api: any, card: PetsModel.Card, o: TileO
 		mark.ZIndex = z
 	end
 	PetCard.stars(b.block, card.star, L.star, UDim2.fromOffset(L.stars.x, L.stars.y), nil, z)
+	-- look12: the foot says what the pet earns (coin and rate), the thing a player compares; its name is on the detail
+	-- card. Without an income rule (a fuse picker in a test) the name stays.
 	local namePos, nameSize = at(L.name)
-	local name = Ui.text({ Name = "Name", text = card.name, font = "display", size = Kit.type("label"), colour = P.white, fit = true, minSize = 10,
-		Size = nameSize, Position = namePos, ZIndex = z }, b.block)
-	name.TextTruncate = Enum.TextTruncate.AtEnd
+	if card.income > 0 then
+		local foot = Ui.make("Frame", { Name = "Income", BorderSizePixel = 0, BackgroundColor3 = Ui.rgb(P.ink), BackgroundTransparency = 0.25,
+			Size = nameSize, Position = namePos, ZIndex = z }, b.block)
+		Ui.pill(foot)
+		local coin = Ui.coin(L.name.h + 4, foot)
+		coin.AnchorPoint = Vector2.new(0, 0.5)
+		coin.Position = UDim2.new(0, -3, 0.5, 0)
+		coin.ZIndex = z + 1
+		local rate = Ui.text({ Name = "Rate", text = PetsModel.rate(card.income), font = "hero", size = Kit.type("label"), colour = P.white, fit = true, minSize = 10,
+			Size = UDim2.new(1, -(L.name.h + 6), 1, 0), Position = UDim2.fromOffset(L.name.h + 3, 0), ZIndex = z + 1 }, foot)
+		rate.TextTruncate = Enum.TextTruncate.None
+	else
+		local name = Ui.text({ Name = "Name", text = card.name, font = "display", size = Kit.type("label"), colour = P.white, fit = true, minSize = 10,
+			Size = nameSize, Position = namePos, ZIndex = z }, b.block)
+		name.TextTruncate = Enum.TextTruncate.AtEnd
+	end
 	if o.action then
 		-- pass 11: a words pill, not an unexplained icon: FUSE (gold) wins over LEVEL UP (green)
 		local isFuse = o.action == "fuse"

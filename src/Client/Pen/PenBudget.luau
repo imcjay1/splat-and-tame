@@ -10,7 +10,8 @@ local PenBudget = {}
 PenBudget.MAX_FULL = 8
 PenBudget.NEAR_RADIUS = 120 -- studs from the camera; beyond this nothing animates
 PenBudget.SLOW_INTERVAL = 0.1 -- 10 Hz
-PenBudget.COINS_PER_SECOND = 3
+PenBudget.COIN_EVERY = 2 -- seconds between one pet's coin pops ...
+PenBudget.COINS_AT_ONCE = 8 -- ... stretched so no more than this many pop per second in a big pen
 PenBudget.ARRIVAL_WINDOW = 3 -- seconds an arrival counts as fresh
 PenBudget.LOOK_ENTER = 12
 PenBudget.LOOK_LEAVE = 14
@@ -106,6 +107,19 @@ function PenBudget.coinShare(value: number, total: number, incomePerSecond: numb
 		return 0
 	end
 	return incomePerSecond * math.min(1, value / total)
+end
+
+-- look12: seconds between pops for each pet in a pen of n earners.
+function PenBudget.coinEvery(n: number): number
+	return math.max(PenBudget.COIN_EVERY, math.ceil(n / PenBudget.COINS_AT_ONCE))
+end
+
+-- "+3/s": the pop says the pet's rate, the same number its inventory card shows.
+function PenBudget.formatRate(n: number): string
+	if n < 0.05 then
+		return "+0.1/s"
+	end
+	return PenBudget.formatCoins(if n >= 10 then math.floor(n + 0.5) else n) .. "/s"
 end
 
 function PenBudget.formatCoins(n: number): string

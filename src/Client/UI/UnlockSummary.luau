@@ -26,6 +26,7 @@ local Model = require(script.Parent.UnlockSummaryModel)
 local Motion = require(script.Parent.Motion)
 local Present = require(script.Parent.Present)
 local RevealCard = require(script.Parent.RevealCard)
+local TierArt = require(script.Parent.TierArt)
 local Theme7 = require(script.Parent.Theme7) :: any
 local Ui: any = require(script.Parent.UiKit)
 
@@ -36,7 +37,7 @@ UnlockSummary.FLY_WAIT = 0.35 -- the HUD slides back before the icons fly home
 UnlockSummary.FLY_SECONDS = 0.6
 UnlockSummary.POLL = 0.25 -- idle and BuyPanel checks (a task loop, not a per-frame handler)
 UnlockSummary.DIM = 0.78 -- backdrop transparency: low opacity, the world shows through
-UnlockSummary.CARD = 0.18 -- card transparency
+UnlockSummary.CARD = 0.22 -- card transparency
 local ACTION = "SplatSummaryClose"
 
 local player = Players.LocalPlayer
@@ -61,6 +62,13 @@ local view: View? = nil
 local avoidProbe: (() -> { x: number, y: number, w: number, h: number }?)? = nil
 function UnlockSummary.setAvoidProbe(fn: (() -> { x: number, y: number, w: number, h: number }?)?)
 	avoidProbe = fn
+end
+UnlockSummary.HOLD = 9
+local holdProbe: () -> boolean = function()
+	return false
+end
+function UnlockSummary.setHoldProbe(fn: () -> boolean)
+	holdProbe = fn
 end
 local function avoidPx(): { x: number, y: number, w: number, h: number }?
 	if avoidProbe then
@@ -92,20 +100,15 @@ local function sfx(key: string, fallback: string, volume: number?)
 	end
 end
 
--- Rim colour by kind: gold for the big ones, the skill violet for levels and points, teal for the rest.
-local function accentFor(t: Model.Tile): number
-	if t.accent then
-		return t.accent :: number
-	end
-	local r = Model.rank(t.kind)
-	if r >= 85 then
-		return Theme7.accent.gold.base
-	elseif t.kind == "level" or t.kind == "skillpoint" or t.kind == "petlevel" then
-		return 0xA98BFF
-	elseif r >= 50 then
-		return 0x4FD1C5
-	end
-	return 0xFFFFFF
+-- look12: every tile is a bright block in its kind's own colour (Theme7 ramps, as the rest of the game's buttons and
+-- cards), so nine unlocks read as nine different prizes instead of nine grey squares.
+local RAMP: { [string]: string } = {
+	jackpot = "gold", island = "gold", stage = "green", feature = "blue", blaster = "orange", level = "violet", skillpoint = "violet", rebirth = "teal",
+	egg = "pink", rare = "pink", unlock = "blue", achievement = "gold", badge = "gold", stamp = "orange", milestone = "teal", quest = "green",
+	petlevel = "teal", boost = "green", coins = "gold", gems = "pink", reward = "teal",
+}
+local function rampFor(t: Model.Tile): any
+	return Theme7.accent[RAMP[t.kind] or "teal"] or Theme7.accent.teal
 end
 
 ------------------------------------------------------------------------ the panel
@@ -124,7 +127,7 @@ UnlockSummary._measure = measure
 
 local function draw(done: () -> ()): View
 	local g = ensure()
-	local root = Ui.make("Frame", { Name = "Summary", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 1 }, g)
+	local root = Ui.make("Frame", { Name = "Summary", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 2 }, g)
 	local scaleObj = Ui.make("UIScale", { Scale = 1 }, root)
 	-- the tap-outside layer: a light dim, so the world still shows through
 	local dim = Ui.make("TextButton", {
@@ -136,22 +139,41 @@ local function draw(done: () -> ()): View
 		Name = "Panel", BackgroundColor3 = Ui.rgb(Theme7.colours.ink), BackgroundTransparency = UnlockSummary.CARD, BorderSizePixel = 0,
 		Size = UDim2.fromOffset(200, 120), ZIndex = 4, Active = true,
 	}, root)
-	Ui.corner(panel, 18)
-	Ui.stroke(panel, 2, 0xFFFFFF, 0.65)
+	Ui.corner(panel, 26)
+	Ui.gradient(panel, 0x5A4BD8, 0x241A66, 90)
+	local edge = Ui.stroke(panel, 4, 0xFFFFFF, 0)
+	TierArt.gradient(edge, TierArt.look.Gold.rim, 60, 5)
+	-- light turning slowly behind the card: a prize, not a form
+	if not Motion.isLowEffects() then
+		local rays = TierArt.image("rays_12", panel, 1, 0xFFE27A, 3, 0.62)
+		if rays then
+			rays.Size = UDim2.fromScale(1.7, 1.7)
+			local sq = Instance.new("UIAspectRatioConstraint")
+			sq.DominantAxis = Enum.DominantAxis.Width
+			sq.Parent = rays
+			if not Motion.isReduced() then
+				Motion.loop(rays, 26, "linear", { Rotation = 360 })
+			end
+		end
+	end
 	-- a tap on the card is an interaction (it restarts the idle clock), never a close
 	local sink = Ui.make("TextButton", {
 		Name = "Sink", Text = "", AutoButtonColor = false, BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 4,
 	}, panel)
 	local head = Ui.make("Frame", { Name = "Header", BackgroundTransparency = 1, ZIndex = 5 }, panel)
-	local headIcon = Ui.icon("sparkle", 30, nil, head)
+	local headIcon = Ui.icon("chest_open", 40, nil, head)
 	headIcon.Name = "HeadIcon"
 	headIcon.AnchorPoint = Vector2.new(0, 0.5)
-	headIcon.Position = UDim2.new(0, 2, 0.5, 0)
+	headIcon.Position = UDim2.new(0, 0, 0.5, 0)
 	headIcon.ZIndex = 6
 	local headCount = Ui.text({
 		Name = "Count", text = "", type = "title", font = "hero", fit = true, minSize = 14, align = Enum.TextXAlignment.Left,
-		Size = UDim2.new(1, -40, 1, 0), Position = UDim2.fromOffset(40, 0), ZIndex = 6,
+		Size = UDim2.new(1, -50, 1, 0), Position = UDim2.fromOffset(50, 0), ZIndex = 6,
 	}, head)
+	TierArt.gradient(headCount, TierArt.look.Gold.text, 90, nil)
+	if not Motion.isReduced() then
+		Motion.loop(headIcon, 0.6, "sine", { Rotation = 8 }, true)
+	end
 	local grid = Ui.make("ScrollingFrame", {
 		Name = "Grid", BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 0, ZIndex = 5,
 		ScrollingDirection = Enum.ScrollingDirection.Y, ClipsDescendants = true, CanvasSize = UDim2.fromOffset(0, 0),
@@ -222,7 +244,7 @@ local function draw(done: () -> ()): View
 				holder:Destroy() -- rebuilt at its new cell and size (a stacked count may have changed)
 			end
 			holder = Ui.make("Frame", {
-				Name = "Tile_" .. i, BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.88, BorderSizePixel = 0,
+				Name = "Tile_" .. i, BackgroundColor3 = Ui.rgb(rampFor(t).edge), BorderSizePixel = 0,
 				Position = UDim2.fromOffset(cell.x, cell.y), Size = UDim2.fromOffset(cell.w, cell.h), ZIndex = 6,
 			}, grid)
 			local h = holder :: GuiObject
@@ -230,18 +252,29 @@ local function draw(done: () -> ()): View
 			h:SetAttribute("TileKind", t.kind)
 			h:SetAttribute("Sig", sig)
 			tileViews[t.key] = h
-			Ui.corner(h, 14)
-			Ui.stroke(h, if Model.rank(t.kind) >= 85 then 3 else 2, accentFor(t), 0.15)
-			local iconSize = math.floor(cell.w * (if word then 0.56 else 0.7))
+			Ui.corner(h, 18)
+			local ramp = rampFor(t)
+			local big = Model.rank(t.kind) >= 85
+			local ink = Ui.stroke(h, 3, Theme7.colours.ink, 0)
+			ink.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			local face = Ui.make("Frame", { Name = "Face", BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, Size = UDim2.new(1, 0, 1, -6), ClipsDescendants = true, ZIndex = 6 }, h)
+			Ui.corner(face, 18)
+			if big then
+				TierArt.gradient(face, TierArt.look.Gold.face, 70, nil)
+			else
+				Ui.gradient(face, ramp.top, ramp.bottom, 90)
+			end
+			TierArt.image("glow_soft", face, 1.25, 0xFFFFFF, 6, 0.45)
+			local iconSize = math.floor(cell.w * (if word then 0.64 else 0.74))
 			local ic = Ui.icon(t.icon, iconSize, nil, h)
 			ic.Name = "Icon"
 			ic.AnchorPoint = Vector2.new(0.5, 0.5)
-			ic.Position = if word then UDim2.fromScale(0.5, 0.4) else UDim2.fromScale(0.5, 0.5)
+			ic.Position = if word then UDim2.fromScale(0.5, 0.39) else UDim2.fromScale(0.5, 0.47)
 			ic.ZIndex = 7
 			if word then
 				local wl = Ui.text({
 					Name = "Word", text = word :: string, type = "label", font = "hero", fit = true, minSize = Model.WORD_PX,
-					AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -4), Size = UDim2.new(1, -8, 0.28, 0), ZIndex = 8,
+					AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -8), Size = UDim2.new(1, -8, 0.26, 0), ZIndex = 8,
 				}, h)
 				if wl and wl:IsA("TextLabel") then
 					wl.TextTruncate = Enum.TextTruncate.None
@@ -328,10 +361,7 @@ local function draw(done: () -> ()): View
 			local list = Model.close(st) -- from now, new tiles start the next panel
 			sfx("uiClose", "uiOpen", 0.5)
 			Motion.tween(dim, 0.18, "exit", { BackgroundTransparency = 1 })
-			Motion.tween(panel, 0.18, "exit", { BackgroundTransparency = 1 })
-			for _, tv in tileViews do
-				Motion.tween(tv, 0.18, "exit", { BackgroundTransparency = 1 })
-			end
+			Motion.tween(Motion.scaleOf(panel), 0.18, "backIn", { Scale = 0 })
 			task.delay(0.2, function()
 				panel.Visible = false
 			end)
@@ -385,7 +415,7 @@ local function draw(done: () -> ()): View
 	Motion.popIn(panel, { from = 0.7 })
 	if not Motion.isReduced() then
 		local p = panel.AbsolutePosition + panel.AbsoluteSize / 2
-		Motion.confetti(Vector2.new(p.X, p.Y), if Motion.isLowEffects() then 10 else 24, { Theme7.accent.gold.base, 0xFF4F6D, 0x3DDC84, 0x4FA3FF })
+		Motion.confetti(Vector2.new(p.X, p.Y), if Motion.isLowEffects() then 12 else 40, { Theme7.accent.gold.base, 0xFF4F6D, 0x3DDC84, 0x4FA3FF })
 	end
 	-- one sound for the whole panel: the player's level fanfare when a level is on it, else the reveal chime
 	local hasLevel = false
@@ -472,6 +502,11 @@ function UnlockSummary.tick(): boolean
 		if left then
 			UnlockSummary.schedule(left + 0.03)
 		end
+		return false
+	end
+	-- a pet popup is up: let it finish first, so the two never share the screen (at most HOLD seconds)
+	if holdProbe() and now - st.lastAt < UnlockSummary.HOLD then
+		UnlockSummary.schedule(UnlockSummary.POLL)
 		return false
 	end
 	local lay = measure(math.min(#st.pending, Model.MAX_TILES + 1))

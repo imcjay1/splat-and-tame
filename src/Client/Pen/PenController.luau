@@ -115,7 +115,6 @@ local fullSet: { [number]: boolean } = {}
 local started = false
 local slowAcc = 0
 local scaledNow = 0
-local limiter = PenBudget.newLimiter()
 local tickCount = 0
 local lastCamPos = Vector3.zero
 
@@ -473,8 +472,9 @@ local function update(c: Creature, dt: number, now: number, full: boolean, playe
 end
 
 ------------------------------------------------------------------------ income
--- A coin pops above the highest earner on each income tick. CoinsSync arrives once a second, so the
--- 3 per second cap in PenBudget is a safety net more than a limit.
+-- look12 (Cameron: "see the coins pop above each pet in your pen as they earn, so you can see how much each
+-- produces"): every earning pet of ours pops its own coin and rate, staggered so the pen patters instead of flashing.
+-- Silent on purpose: a coin sound on passive income was reported as annoying. CoinsSync arrives once a second.
 local function onIncome(_coins: number, incomePerSecond: number)
 	if type(incomePerSecond) ~= "number" or incomePerSecond <= 0 then
 		return
@@ -486,32 +486,38 @@ local function onIncome(_coins: number, incomePerSecond: number)
 			break
 		end
 	end
-	if not mineView or #mineView.list == 0 then
+	if not mineView then
 		return
 	end
-	local camPos = lastCamPos
-	local values: { number } = {}
-	for i, c in mineView.list do
-		values[i] = if (c.home - camPos).Magnitude <= PenBudget.NEAR_RADIUS then c.value else 0
+	local earners: { Creature } = {}
+	for _, c in mineView.list do
+		if c.model:GetAttribute("PenRest") ~= true and not c.arrivalT and c.tier ~= "skip" then
+			table.insert(earners, c)
+		end
 	end
+	local total = numberAttr(mineView.folder, "PenValueTotal", 0)
+	local every = PenBudget.coinEvery(#earners)
 	tickCount += 1
-	local idx = PenBudget.topEarner(values, tickCount)
-	if not idx then
-		return
-	end
-	local c = mineView.list[idx]
-	local total = numberAttr(mineView.folder, "PenValueTotal", c.value)
-	local share = PenBudget.coinShare(c.value, total, incomePerSecond)
-	if share <= 0 or not PenBudget.allow(limiter, os.clock(), PenBudget.COINS_PER_SECOND) then
-		return
-	end
-	local head = Vector3.new(c.state.x, c.home.Y - c.foot + c.height + 1.2, c.state.z)
-	local popped = PenFx.coin(head, PenBudget.formatCoins(share))
-	if popped then
-		playSound("coinTick")
-	end
-	if popped and not low and not reduced and c.tier == "full" then
-		startAction(c, "bounce")
+	for i, c in earners do
+		if (tickCount + i) % every ~= 0 then
+			continue
+		end
+		c.value = numberAttr(c.model, "PenValue", c.value) -- an upgrade since it arrived
+		local share = PenBudget.coinShare(c.value, total, incomePerSecond)
+		if share <= 0 then
+			continue
+		end
+		task.delay(rand() * 0.8, function()
+			if c.dead then
+				return
+			end
+			local head = Vector3.new(c.state.x, c.home.Y - c.foot + c.height + 0.6, c.state.z)
+			local t = c.model:GetAttribute("LuckTier")
+			local popped = PenFx.coin(head, PenBudget.formatRate(share), if type(t) == "string" then t else nil)
+			if popped and not low and not reduced and c.tier == "full" and rand() < 0.25 then
+				startAction(c, "bounce")
+			end
+		end)
 	end
 end
 

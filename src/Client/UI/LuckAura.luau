@@ -1,28 +1,27 @@
 --!strict
 -- Pass 11 luck tiers (W3): the tier aura on the player's own Gold, Rainbow and Cosmic creatures (following pets and
 -- pen creatures). The finish keeps the body look; the tier is a glow plus drifting sparkles around it, in the tier
--- colour (Rainbow and Cosmic cycle colours). Event-driven: models are dressed when they appear or get their uid
--- attribute, and again when the pen changes. Own creatures only (other players' tiers are not on the wire, and the
--- Highlight budget is tight); one ParticleEmitter and one PointLight per creature.
+-- colour (Rainbow and Cosmic cycle colours). Event-driven: dressed on arrival, on an upgrade and when the
+-- pen changes. Own creatures only. The look itself is Pets/TierFx and Pets/PetDress.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local ClientState = require(script.Parent.ClientState)
+local Pets = script.Parent.Parent:WaitForChild("Pets")
+local PetDress = require(Pets:WaitForChild("PetDress")) :: any
+local TierFx = require(Pets:WaitForChild("TierFx")) :: any
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config")) :: any
-local Luck = require(Shared:WaitForChild("Logic"):WaitForChild("Luck")) :: any
 local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) :: any
 
 local LuckAura = {}
 
-local AURA = "LuckAura"
 -- PenUid: pen display copies (Server PenDisplay) carry PenUid, not PetUid; without it the pen never got its aura
 local UID_ATTRS = { "PetUid", "PenUid", World.CreatureAttributes.Uid }
 local TIER_ATTR: string = World.CreatureAttributes.LuckTier or "LuckTier"
-local SPARKLE = "rbxasset://textures/particles/sparkles_main.dds"
 
 local function tierByUid(): { [string]: string }
 	local out: { [string]: string } = {}
@@ -53,56 +52,34 @@ function LuckAura.tierFor(attrTier: any, uid: string?, tiers: { [string]: string
 	return if uid then tiers[uid] else nil
 end
 
+-- look12: the tier is the whole animal, not a few sparkles: the body (PetDress: gold skin, crown and wings from its
+-- stars) and the glow (TierFx). A follower's size and add-ons stay with PetController; only its body is redone here.
 local function dress(model: Model, tiers: { [string]: string })
 	local uid = uidOf(model)
 	local tier = LuckAura.tierFor(model:GetAttribute(TIER_ATTR), uid, tiers)
-	local old = model:FindFirstChild(AURA, true)
-	if tier == nil then
-		if old then
-			old:Destroy()
+	local follower = model:GetAttribute("PetClone") == true
+	if follower then
+		model:SetAttribute(TIER_ATTR, tier)
+	end
+	local creatureId = model:GetAttribute("PenCreatureId")
+	local star = model:GetAttribute("Star")
+	local finish = model:GetAttribute("Finish")
+	local base = string.format("%s|%s|%s|%s", tostring(tier), tostring(finish), tostring(star), tostring(model:GetAttribute("PenScale")))
+	if type(creatureId) == "string" and not follower then
+		if model:GetAttribute("Dressed") ~= base then
+			model:SetAttribute("Dressed", base)
+			local def = Config.CreatureById[creatureId]
+			local ok, err = pcall(PetDress.still, model, creatureId, if def then def.island or "Meadow" else "Meadow",
+				if type(finish) == "string" then finish else nil, if type(star) == "number" then star else 0)
+			if not ok then
+				warn("LuckAura: " .. tostring(err))
+			end
 		end
-		return
+	elseif follower and model:GetAttribute("Dressed") ~= base then
+		pcall(PetDress.reskin, model)
+		model:SetAttribute("Dressed", base)
 	end
-	if old and old:GetAttribute("Tier") == tier then
-		return
-	end
-	if old then
-		old:Destroy()
-	end
-	local root = model.PrimaryPart or model:FindFirstChildWhichIsA("BasePart", true)
-	if not root then
-		return
-	end
-	local c = Luck.tierOf(tier, Config.LuckTiers)
-	local colour = Color3.fromHex(string.format("%06x", c.colour))
-	local att = Instance.new("Attachment")
-	att.Name = AURA
-	att:SetAttribute("Tier", tier)
-	local p = Instance.new("ParticleEmitter")
-	p.Texture = SPARKLE
-	p.LightEmission = 1
-	p.Rate = if tier == "Cosmic" then 14 elseif tier == "Rainbow" then 10 else 6
-	p.Lifetime = NumberRange.new(0.8, 1.4)
-	p.Speed = NumberRange.new(0.6, 1.6)
-	p.SpreadAngle = Vector2.new(180, 180)
-	p.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.35), NumberSequenceKeypoint.new(1, 0) })
-	p.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(1, 1) })
-	if tier == "Gold" then
-		p.Color = ColorSequence.new(colour)
-	else
-		p.Color = ColorSequence.new({
-			ColorSequenceKeypoint.new(0, Color3.fromHex("ff4d4d")), ColorSequenceKeypoint.new(0.33, Color3.fromHex("ffe84d")),
-			ColorSequenceKeypoint.new(0.66, Color3.fromHex("4db8ff")), ColorSequenceKeypoint.new(1, colour),
-		})
-	end
-	p.Parent = att
-	local light = Instance.new("PointLight")
-	light.Color = colour
-	light.Range = if tier == "Gold" then 6 else 9
-	light.Brightness = if tier == "Cosmic" then 2.5 else 1.5
-	light.Shadows = false
-	light.Parent = att
-	att.Parent = root
+	TierFx.set(model, tier)
 end
 
 local function scan(root: Instance?)
@@ -121,14 +98,17 @@ local function watch(m: Instance)
 	if not m:IsA("Model") then
 		return
 	end
-	for _, a in { "PetUid", "PenUid", World.CreatureAttributes.Uid, TIER_ATTR } do
+	for _, a in { "PetUid", "PenUid", World.CreatureAttributes.Uid, TIER_ATTR, "Finish", "Star", "PenScale" } do
 		m:GetAttributeChangedSignal(a):Connect(function()
 			dress(m :: Model, tierByUid())
 		end)
 	end
-	if uidOf(m) or m:GetAttribute(TIER_ATTR) ~= nil then
-		dress(m, tierByUid())
-	end
+	-- a moment later: the parts of a new pen copy can land after the model itself
+	task.delay(0.2, function()
+		if m.Parent and (uidOf(m) or m:GetAttribute(TIER_ATTR) ~= nil) then
+			dress(m, tierByUid())
+		end
+	end)
 end
 
 function LuckAura.start()

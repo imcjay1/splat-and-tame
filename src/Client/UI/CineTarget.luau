@@ -119,7 +119,7 @@ CineTarget.FRAME_Y = 0.62
 -- The Mythic and Secret orbit ran half way round: handing the camera back then flew straight through the animal
 -- (seen in Studio). Half of it is a quarter turn, and the way back passes beside it.
 CineTarget.ORBIT_SHARE = 0.5
-CineTarget.DOCKED = { "SplatBuyPanel", "SplatPortalPanel", "SplatPrompt" } -- walk-up cards hidden while the camera orbits
+CineTarget.DOCKED = { "SplatBuyPanel", "SplatPortalPanel", "SplatPrompt", "SplatBossBar", "SplatXp", "SplatCombo" } -- walk-up cards hidden while the camera orbits
 CineTarget.CLEAR_RADIUS = 30 -- studs round the animal in which the other creatures are not drawn during the orbit
 function CineTarget.framedLookY(centreY: number, dist: number, fovDeg: number): number
 	local visible = 2 * dist * math.tan(math.rad(fovDeg) / 2)

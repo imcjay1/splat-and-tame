@@ -8,7 +8,7 @@ local BillboardRules = {}
 
 -- studs from the camera: near = closer than this it fades away; range = beyond this it is gone
 BillboardRules.KINDS = {
-	sign = { near = 14, range = 45 }, -- "Your Pen", "Free Plot" (World/PlotSigns)
+	sign = { near = 22, range = 45 }, -- "Your Pen", "Free Plot" (World/PlotSigns). look12: gone inside the pen, where every pet pops its own rate
 	stand = { near = 0, range = 30 }, -- upgrade stand boards (StandBoard.MAX_DISTANCE)
 	nest = { near = 4, range = 40 }, -- the Paint Nest's state sign
 	shop = { near = 0, range = 160 }, -- the plaza's pod shop sign (after EggShop opens)

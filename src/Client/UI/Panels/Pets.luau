@@ -118,7 +118,7 @@ local function slotCell(parent: Instance, api: any, slot: PetView.Slot, r: PageL
 	local hit = Ui.make("TextButton", { Name = "Hit", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), ZIndex = 12 }, holder)
 	local card = if slot.uid then byUid[slot.uid] else nil
 	if card then
-		PetCard.block(holder, api, { creatureId = card.creatureId, rarity = card.rarity, name = "", look = card.look, lookIcon = true, selected = card.uid == session.selected, z = 5 })
+		PetCard.block(holder, api, { creatureId = card.creatureId, rarity = card.rarity, name = "", look = card.look, tier = card.tier, lookIcon = true, selected = card.uid == session.selected, z = 5 })
 		Motion.press(hit, { face = holder })
 		hit.Activated:Connect(function()
 			api.audio.play("uiClick", 0.5)
