@@ -42,6 +42,9 @@ end
 -- afford it) moved to the gate approach card the player gets on walking up (PromptUi), so the sign is short and big.
 GateSigns.SIGN = { w = 236, h = 84, priceFont = 40, readyFont = 34 }
 
+-- gate11: studs toward the camera. At 0 the sign hung inside the arch (6 deep) and the stone cut through the words.
+GateSigns.FORWARD = 7
+
 local function paint(s: Sign, state: any, stage: any, gate: any)
 	local face = s.face
 	for _, ch in face:GetChildren() do
@@ -135,7 +138,7 @@ function GateSigns.attach(anchor: Part, stageId: string)
 		return
 	end
 	local bb = Ui.make("BillboardGui", {
-		Name = "GateSign", Adornee = anchor, Size = UDim2.fromOffset(236, 100), StudsOffset = Vector3.new(0, 9, 0),
+		Name = "GateSign", Adornee = anchor, Size = UDim2.fromOffset(236, 100), StudsOffset = Vector3.new(0, 9, GateSigns.FORWARD),
 		AlwaysOnTop = false, MaxDistance = SHOW_WITHIN, LightInfluence = 0, ResetOnSpawn = false, Active = false, Enabled = true,
 	}, Players.LocalPlayer:WaitForChild("PlayerGui"))
 	local block = Paint.block(bb, {
@@ -184,8 +187,10 @@ function GateSigns.init()
 		local char = Players.LocalPlayer.Character
 		local root = if char then char:FindFirstChild("HumanoidRootPart") else nil
 		for _, s in signs do
-			local near = root ~= nil and root:IsA("BasePart") and (root.Position - s.anchor.Position).Magnitude < SHOW_WITHIN + 20
-			if near then
+			local dist = if root ~= nil and root:IsA("BasePart") then (root.Position - s.anchor.Position).Magnitude else math.huge
+			-- gate11: up close the approach card (PromptUi) shows the same price, so the sign steps aside
+			s.gui.MaxDistance = if dist < Config.Economy.stage.gateRadius then 0.1 else SHOW_WITHIN
+			if dist < SHOW_WITHIN + 20 then
 				refresh(s)
 			end
 		end

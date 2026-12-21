@@ -163,6 +163,9 @@ local function buildBarrier(entry: Entry)
 		cf = if entry.gate:IsA("PVInstance") then entry.gate:GetPivot() else CFrame.new()
 		size = BarrierLogic.DEFAULT_SIZE
 	end
+	local lift: number
+	size, lift = BarrierLogic.fill(size)
+	cf = cf * CFrame.new(0, lift, 0)
 	local p = Instance.new("Part")
 	p.Name = "Barrier_" .. entry.stageId
 	p.Anchored = true
@@ -185,7 +188,7 @@ local function buildBarrier(entry: Entry)
 		sg.Name = "LockSign"
 		sg.Face = face
 		sg.AlwaysOnTop = false
-		sg.CanvasSize = Vector2.new(256, 320)
+		sg.CanvasSize = Vector2.new(256, 256 * size.y / size.x)
 		sg.LightInfluence = 0
 		-- pass 11 QA2 (wordless): the padlock picture, not the word LOCKED
 		local img = Instance.new("ImageLabel")
