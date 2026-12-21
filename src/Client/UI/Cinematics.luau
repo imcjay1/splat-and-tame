@@ -45,7 +45,9 @@ local TierWord = require(script.Parent.TierWord)
 local Theme7 = require(script.Parent.Theme7)
 local CardLayout = require(script.Parent.CardLayout)
 local CameraLease = require(script.Parent.CameraLease)
+local CameraClear = require(script.Parent.CameraClear)
 local CineTarget = require(script.Parent.CineTarget)
+local StandIn = require(script.Parent.StandIn)
 local Toasts = require(script.Parent.Toasts)
 local Ui = require(script.Parent.UiKit)
 
@@ -235,30 +237,6 @@ local function ensureGui()
 end
 
 ------------------------------------------------------------------------ creature lookup
-local function modelHolds(m: Instance, uid: string): boolean
-	return m:GetAttribute(World.CreatureAttributes.Uid) == uid
-end
-
-local function findCreature(uid: string): Model?
-	local live = Workspace:FindFirstChild(World.Folders.Creatures)
-	if live then
-		for _, m in live:GetChildren() do
-			if m:IsA("Model") and modelHolds(m, uid) then
-				return m
-			end
-		end
-	end
-	local pens = Workspace:FindFirstChild(World.Folders.PenCreatures)
-	local mine = if pens then pens:FindFirstChild(tostring(localPlayer.UserId)) else nil
-	if mine then
-		for _, m in mine:GetChildren() do
-			if m:IsA("Model") and modelHolds(m, uid) then
-				return m
-			end
-		end
-	end
-	return nil
-end
 
 -- Last known position and size of creatures. A tamed creature is usually gone from Workspace by the time the
 -- TameResult reaches the client, so the reveal orbits the spot it was last seen (QA test 2 issue 6: the camera used
@@ -302,130 +280,29 @@ RunService.Heartbeat:Connect(function(dt)
 	end
 end)
 
------------------------------------------------------------------------- stage copies (feel11)
--- The server removes a tamed creature as it is caught, so the reveal frames a client-only "stage" copy of it: the
--- wild model copied the moment the TameResult arrives, else the creature's template where it was last seen, else
--- beside the player (rewards, starters, hatches). Rules and order: CineTarget. A stage lives for its reveal only.
+------------------------------------------------------------------------ stage copies (feel11, live11)
+-- The server takes a tamed creature away as it is caught, so the reveal frames a client-only stand-in of it, shared
+-- with the popup above it (UI/StandIn: upright, complete, one per creature). Rules and order: CineTarget. This
+-- reveal's hold on it is `stages[uid]`; the last holder's drop removes it.
 local stages: { [string]: Model } = {}
-local stageFolder: Folder? = nil
-local function stageHost(): Folder
-	if stageFolder and stageFolder.Parent then
-		return stageFolder
-	end
-	local f = Instance.new("Folder")
-	f.Name = "CinematicStage" -- outside Creatures / PenCreatures so nothing mistakes it for a pet
-	f.Parent = Workspace
-	stageFolder = f
-	return f
-end
 
 local function alive(m: Instance?): boolean
 	return m ~= nil and m.Parent ~= nil
 end
 
--- Still, client-only: anchored, no collisions, no queries (the camera casts and the blaster never hit it), no
--- scripts, GUIs, sounds or attributes.
-local function prepStage(m: Model, at: CFrame?): Model?
-	for _, d in m:GetDescendants() do
-		if d:IsA("BasePart") then
-			d.Anchored = true
-			d.CanCollide = false
-			d.CanQuery = false
-			d.CanTouch = false
-		elseif d:IsA("LuaSourceContainer") or d:IsA("LayerCollector") or d:IsA("Sound") then
-			d:Destroy()
-		end
-	end
-	for a in m:GetAttributes() do
-		m:SetAttribute(a, nil)
-	end
-	if not m.PrimaryPart then
-		m.PrimaryPart = m:FindFirstChildWhichIsA("BasePart", true)
-	end
-	if not m.PrimaryPart then
-		m:Destroy()
-		return nil
-	end
-	m.Name = "CinematicStage"
-	if at then
-		m:PivotTo(at)
-	end
-	m.Parent = stageHost()
-	return m
-end
-
-local function templateOf(creatureId: any): Model?
-	local def = if type(creatureId) == "string" then Config.CreatureById[creatureId] else nil
-	local lib = game:GetService("ReplicatedStorage"):FindFirstChild("CreatureModels")
-	local src = if def and lib then lib:FindFirstChild(def.modelKey) else nil
-	return if src and src:IsA("Model") then src else nil
-end
-
--- Ground height under a point (the stage stands on the floor, not in the air), else the point itself.
-local function groundAt(pos: Vector3): Vector3
-	local params = RaycastParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
-	local ex: { Instance } = { stageHost() }
-	if localPlayer.Character then
-		table.insert(ex, localPlayer.Character)
-	end
-	params.FilterDescendantsInstances = ex
-	local hit = Workspace:Raycast(pos + Vector3.new(0, 6, 0), Vector3.new(0, -40, 0), params)
-	return if hit then hit.Position else pos
-end
-
--- A template copy standing on the ground at `pos` (bottom on the floor), facing the camera.
-local function templateStage(creatureId: any, pos: Vector3): Model?
-	local src = templateOf(creatureId)
-	if not src then
-		return nil
-	end
-	local ok, copy = pcall(function()
-		return src:Clone()
-	end)
-	if not ok or not copy then
-		return nil
-	end
-	local floor = groundAt(pos)
-	local cam = Workspace.CurrentCamera
-	local face = if cam then Vector3.new(cam.CFrame.Position.X, floor.Y, cam.CFrame.Position.Z) else floor + Vector3.zAxis
-	local at = if (face - floor).Magnitude > 0.1 then CFrame.lookAt(floor, face) else CFrame.new(floor)
-	local m = prepStage(copy, at)
-	if m then
-		local okB, cf, size = pcall(function()
-			return m:GetBoundingBox()
-		end)
-		if okB then
-			-- lift so the box's bottom rests on the floor
-			m:PivotTo(m:GetPivot() + Vector3.new(0, floor.Y - ((cf :: CFrame).Position.Y - (size :: Vector3).Y / 2), 0))
-		end
-	end
-	return m
-end
-
--- Copies the wild model now, while it still exists (play() calls this as the TameResult lands).
-local function stageFromLive(uid: string, live: Model): Model?
+local function takeStage(uid: string, creatureId: any, at: Vector3?, beside: boolean?): Model?
 	if alive(stages[uid]) then
 		return stages[uid]
 	end
-	local ok, copy = pcall(function()
-		return live:Clone()
-	end)
-	if not ok or not copy then
-		return nil
-	end
-	local m = prepStage(copy, live:GetPivot())
-	if m then
-		stages[uid] = m
-	end
+	local m = StandIn.hold(uid, creatureId, at, beside)
+	stages[uid] = m :: any
 	return m
 end
 
 local function dropStage(uid: string)
-	local m = stages[uid]
-	stages[uid] = nil
-	if m then
-		m:Destroy()
+	if stages[uid] then
+		stages[uid] = nil
+		StandIn.drop(uid)
 	end
 end
 
@@ -791,13 +668,11 @@ local function runOne(item: CinematicQueue.Item)
 	local extent = 4
 	local modelSize = Vector3.new(4, 4, 4)
 	local havePivot = false -- true once the pivot is the creature
-	local headY: number? = nil -- QA4: the head's height (Head part or a Head/Face attachment), for the face framing
 	local function resolveTarget(): Model?
 		local uid = result.uid
-		local live = findCreature(uid)
-		local wild = if live and not (Workspace:FindFirstChild(World.Folders.PenCreatures) and live:IsDescendantOf(Workspace:FindFirstChild(World.Folders.PenCreatures) :: Instance)) then live else nil
-		local snap = snaps[uid]
-		local hasArt = templateOf(result.creatureId) ~= nil
+		local wild = StandIn.findReal(uid) -- wild, or already in the server's bubble (live11)
+		local snap = snaps[uid] or snaps[StandIn.wildOf(uid)]
+		local hasArt = StandIn.template(result.creatureId) ~= nil
 		local pen = penCopy(uid)
 		local cands: { CineTarget.Cand } = {
 			{ kind = "stage", alive = alive(stages[uid]) },
@@ -811,27 +686,11 @@ local function runOne(item: CinematicQueue.Item)
 		if kind == "stage" then
 			return stages[uid]
 		elseif kind == "live" then
-			return stageFromLive(uid, wild :: Model)
+			return takeStage(uid, result.creatureId, nil, false)
 		elseif kind == "snap" then
-			local m = templateStage(result.creatureId, (snap :: Snap).pos)
-			if m then
-				stages[uid] = m
-			end
-			return m
+			return takeStage(uid, result.creatureId, (snap :: Snap).pos, false)
 		elseif kind == "beside" then
-			local char = localPlayer.Character
-			local root = if char then char:FindFirstChild("HumanoidRootPart") else nil
-			local at = if root and root:IsA("BasePart")
-				then (function()
-					local r, a = CineTarget.besideOffset()
-					return root.Position + root.CFrame.RightVector * r + root.CFrame.LookVector * a
-				end)()
-				else prevCf.Position + prevCf.LookVector * 8
-			local m = templateStage(result.creatureId, at)
-			if m then
-				stages[uid] = m
-			end
-			return m
+			return takeStage(uid, result.creatureId, nil, true)
 		elseif kind == "pen" then
 			return pen
 		end
@@ -846,18 +705,6 @@ local function runOne(item: CinematicQueue.Item)
 			if okB then
 				pivot, modelSize, havePivot = (cf :: CFrame).Position, size :: Vector3, true
 				extent = math.max(modelSize.X, modelSize.Y, modelSize.Z)
-				headY = nil
-				local head = m:FindFirstChild("Head", true)
-				if head and head:IsA("BasePart") then
-					headY = head.Position.Y
-				else
-					for _, d in m:GetDescendants() do
-						if d:IsA("Attachment") and (d.Name == "HeadAttachment" or d.Name == "FaceAttachment" or d.Name == "FaceFrontAttachment" or d.Name == "Head") then
-							headY = d.WorldPosition.Y
-							break
-						end
-					end
-				end
 			end
 		end
 	end
@@ -896,6 +743,55 @@ local function runOne(item: CinematicQueue.Item)
 	local camK: number? = nil -- smoothed pull-in factor (instant in, eased out)
 	local yawTarget, yawDelta, lastYawPick = 0, 0, -10 -- alternate orbit angle chosen by CameraRig.pickView
 	local liftTarget, liftNow = 0, 0 -- pass 11 QA1: studs above the wanted height when every angle there is occluded
+
+	-- live11: nothing between the camera and the animal. The player and the other creatures standing near it are not
+	-- drawn on this client while the camera orbits (they came back into the picture in Studio: the player filled half
+	-- the frame); stand and prop art in the line fades through CameraClear.
+	local unseen: { [BasePart]: boolean } = {}
+	local docked: { ScreenGui } = {} -- walk-up cards put away for the orbit (the BuyPanel covered the animal's face)
+	local viewCleared = false
+	local function clearNear()
+		local function hide(root: Instance?)
+			if root then
+				for _, d in root:GetDescendants() do
+					if d:IsA("BasePart") and d.LocalTransparencyModifier < 1 then
+						d.LocalTransparencyModifier = 1
+						unseen[d] = true
+					end
+				end
+			end
+		end
+		hide(localPlayer.Character)
+		for _, m in StandIn.host():GetChildren() do
+			if m ~= model then
+				hide(m) -- another reward's stand-in
+			end
+		end
+		for _, name in { World.Folders.Creatures, World.Folders.PenCreatures } do
+			local f = Workspace:FindFirstChild(name)
+			if f then
+				for _, m in f:GetDescendants() do
+					if m:IsA("Model") and m ~= model and m.PrimaryPart and (m:GetPivot().Position - pivot).Magnitude < math.max(CineTarget.CLEAR_RADIUS, extent * 4) then
+						hide(m)
+					end
+				end
+			end
+		end
+	end
+	local function clearView()
+		CameraClear.setSubject(nil)
+		for _, sg in docked do
+			sg.Enabled = true
+		end
+		table.clear(docked)
+		viewCleared = false
+		for p in unseen do
+			if p.Parent then
+				p.LocalTransparencyModifier = 0
+			end
+		end
+		table.clear(unseen)
+	end
 
 	local finished = Instance.new("BindableEvent")
 	local done = false
@@ -984,11 +880,7 @@ local function runOne(item: CinematicQueue.Item)
 				b.Enabled = true
 			end
 		end
-		-- the pet popup that follows puts its own copy back exactly where the stage stood
-		local st = stages[result.uid]
-		if st and st.Parent then
-			remember(result.uid, st)
-		end
+		clearView()
 		if model and model.Parent then
 			model:SetAttribute(World.ClientModelAttributes.CineTimeScale, nil)
 		end
@@ -1419,7 +1311,8 @@ local function runOne(item: CinematicQueue.Item)
 				local floor = CameraRig.floorFor(CameraRig.boundingRadius(modelSize.X, modelSize.Y, modelSize.Z))
 				local sil = CineTarget.silhouette(modelSize.X, modelSize.Y, modelSize.Z)
 				local dist = math.max(CineTarget.distanceFor(sil, camera.FieldOfView, CineTarget.fillFor(frame.dolly)), floor)
-				local ly = CineTarget.faceLookY(pivot.Y, modelSize.Y, headY)
+				-- live11: the animal in the lower middle of the frame, room above its head for the popup
+				local ly = CineTarget.framedLookY(pivot.Y, dist, camera.FieldOfView)
 				local look = Vector3.new(pivot.X, ly, pivot.Z)
 				local height = (ly - pivot.Y) + CineTarget.cameraRise(dist, ly, pivot.Y - modelSize.Y / 2)
 				local function spot(yaw: number, h: number): Vector3
@@ -1430,7 +1323,7 @@ local function runOne(item: CinematicQueue.Item)
 				-- wanted angle is cramped (a Secret against Thunderhead rock) every 0.15 s try the alternate orbit angles and
 				-- keep the clearest; the chosen angle eases in so the camera never snaps round.
 				local function cand(delta: number, lift: number): CameraRig.Candidate
-					local w = spot(baseYaw + frame.orbit + delta, height + lift)
+					local w = spot(baseYaw + frame.orbit * CineTarget.ORBIT_SHARE + delta, height + lift)
 					local wl = (w - look).Magnitude
 					local l, b = CameraRig.pullIn(wl, castHitLenR(look, w, model), floor)
 					-- pass 11 QA1: also look back from where the camera would really sit; a cast that starts inside a
@@ -1457,7 +1350,7 @@ local function runOne(item: CinematicQueue.Item)
 				end
 				yawDelta += (yawTarget - yawDelta) * math.clamp(dt * 5, 0, 1)
 				liftNow += (liftTarget - liftNow) * math.clamp(dt * 4, 0, 1)
-				local want = spot(baseYaw + frame.orbit + yawDelta, height + liftNow)
+				local want = spot(baseYaw + frame.orbit * CineTarget.ORBIT_SHARE + yawDelta, height + liftNow)
 				local wantLen = (want - look).Magnitude
 				local len, blocked = CameraRig.pullIn(wantLen, castHitLenR(look, want, model), floor)
 				if blocked then
@@ -1473,6 +1366,23 @@ local function runOne(item: CinematicQueue.Item)
 					pos += Vector3.new(math.noise(t * 25, 1) * shake, math.noise(t * 25, 2) * shake, math.noise(t * 25, 3) * shake)
 				end
 				camera.CFrame = prevCf:Lerp(CFrame.lookAt(pos, look), blend)
+				if model and model == stages[result.uid] then
+					StandIn.face(model, pos) -- its face, never its back, whatever angle was free
+				end
+				if not viewCleared or now - lastYawPick < dt then
+					if not viewCleared then
+						for _, name in CineTarget.DOCKED do
+							local sg = localPlayer.PlayerGui:FindFirstChild(name)
+							if sg and sg:IsA("ScreenGui") and sg.Enabled then
+								sg.Enabled = false
+								table.insert(docked, sg)
+							end
+						end
+					end
+					viewCleared = true
+					clearNear() -- again with each angle check: creatures walk in, and the default camera re-shows the player
+				end
+				CameraClear.setSubject(pivot)
 				if dof then
 					local fd, fr = CineTarget.focus((pos - look).Magnitude, CameraRig.boundingRadius(modelSize.X, modelSize.Y, modelSize.Z))
 					dof.FocusDistance, dof.InFocusRadius = fd, fr
@@ -1557,19 +1467,17 @@ function Cinematics.play(result: any, approved: boolean?)
 		return
 	end
 	-- the model may still be around right now; remember where it is before it is removed
-	local live = findCreature(result.uid)
-	if live then
-		remember(result.uid, live)
-		local pens = Workspace:FindFirstChild(World.Folders.PenCreatures)
-		if not (pens and live:IsDescendantOf(pens)) then
-			if stageFromLive(result.uid, live) then -- the server removes the real one any moment now
-				local uid = result.uid
-				task.delay(45, function()
-					if not Cinematics.isShowing(uid) then
-						dropStage(uid) -- a reveal dropped from the queue never leaves its copy standing
-					end
-				end)
-			end
+	StandIn.link(result.uid, result.wildUid)
+	local real = StandIn.findReal(result.uid)
+	if real then
+		remember(result.uid, real)
+		if takeStage(result.uid, result.creatureId, nil, false) then -- the server removes the real one any moment now
+			local uid = result.uid
+			task.delay(45, function()
+				if not Cinematics.isShowing(uid) then
+					dropStage(uid) -- a reveal dropped from the queue never leaves its copy standing
+				end
+			end)
 		end
 	end
 	if CinematicQueue.push(queue, result.uid, rarity.rank, result) and not running then
@@ -1590,7 +1498,7 @@ end
 -- Pass 11 pet popups: where a creature was last seen (position, size), so its popup can put a clone of it back
 -- there after the server has taken the real one away.
 function Cinematics.lastSeen(uid: string): (Vector3?, Vector3?)
-	local snap = snaps[uid]
+	local snap = snaps[uid] or snaps[StandIn.wildOf(uid)]
 	if snap and os.clock() - snap.at <= SNAP_MAX_AGE then
 		return snap.pos, snap.size
 	end

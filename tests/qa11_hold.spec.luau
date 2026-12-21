@@ -180,11 +180,11 @@ end)
 
 -- Pass 11 pet popups: the hold is for centre-screen items only. A world-anchored popup above a pet (luck spin, jackpot,
 -- shiny, new pet, hatch) is wordless feedback, so it still plays during the tutorial; it must stay world-anchored
--- (a BillboardGui, no ScreenGui, no buttons) so it can never become a centre card that dodges the hold.
+-- (seated on the animal every frame, no buttons; live11: on its own layer, as an AlwaysOnTop billboard never showed) so it can never become a centre card that dodges the hold.
 t.test("world-anchored pet popups play during the tutorial and stay off the screen layer", function()
 	local pop = fs.readFile("src/Client/UI/PetPopup.luau")
-	t.ok(string.find(pop, 'Instance.new("BillboardGui")', 1, true) ~= nil, "PetPopup is a BillboardGui")
-	for _, bad in { "ScreenGui", "TextButton", "Present.", "TutorialHold" } do
+	t.ok(string.find(pop, "cam:WorldToViewportPoint(t.last)", 1, true) ~= nil, "PetPopup follows the animal")
+	for _, bad in { "TextButton", "Present.", "TutorialHold" } do
 		t.ok(not string.find(pop, bad, 1, true), "PetPopup has no " .. bad)
 	end
 	local spin = fs.readFile("src/Client/UI/LuckSpin.luau")

@@ -151,8 +151,9 @@ end
 export type Cand = { kind: string, dist: number, onScreen: boolean }
 
 -- preference order; "character" is the fallback and is never preferred over a real animal on screen
-PetPopupModel.ANCHOR_ORDER = { "follow", "live", "pen", "snap", "beside" }
+PetPopupModel.ANCHOR_ORDER = { "stage", "follow", "live", "pen", "snap", "beside" }
 
+-- stage: the reveal's own stand-in, always first (one animal on screen, live11).
 -- The candidate to sit on (its index in cands) and whether that is the fallback. follow: the pet following the
 -- player; live: the tamed creature still in the world (PetPopup clones it so it outlives the server's removal); pen:
 -- a pen copy; snap: a clone where the creature was last seen; beside: a clone next to the player (a hatched pet with
@@ -301,6 +302,23 @@ end
 function PetPopupModel.pxAt(b: Board, d: number, viewH: number, fovDeg: number): number
 	local dd = math.max(d, PetPopupModel.NEAR)
 	return b.studs * viewH / (2 * dd * math.tan(math.rad(fovDeg / 2))) + b.offset
+end
+
+PetPopupModel.MAX_SHARE = 0.32 -- the popup's box is never more than this share of the screen height
+PetPopupModel.CINE_SHARE = 0.3 -- ... and this while a reveal has the camera (it frames the animal below it)
+PetPopupModel.EDGE = 6 -- px kept to every screen edge
+
+-- live11: where the popup's box goes: its bottom-centre on the point above the head (x, y px), its side px, kept whole
+-- inside the screen. A point behind the camera gets the middle of the upper half, so the reward is never lost.
+function PetPopupModel.seat(x: number, y: number, inFront: boolean, px: number, vw: number, vh: number, cine: boolean): (number, number, number)
+	local side = math.min(px, vh * (if cine then PetPopupModel.CINE_SHARE else PetPopupModel.MAX_SHARE))
+	if not inFront then
+		x, y = vw / 2, vh * 0.5
+	end
+	local e = PetPopupModel.EDGE
+	x = math.clamp(x, side / 2 + e, math.max(side / 2 + e, vw - side / 2 - e))
+	y = math.clamp(y, side + e, math.max(side + e, vh - e))
+	return x, y, side
 end
 
 return PetPopupModel

@@ -102,6 +102,12 @@ local function enter(character: Model)
 end
 
 local function firstPerson(character: Model): boolean
+	-- live11: a reveal hides the character while it has the camera; that is not first person (the viewmodel gun hung in
+	-- the corner of every big reveal)
+	local cam = Workspace.CurrentCamera
+	if cam and cam.CameraType == Enum.CameraType.Scriptable then
+		return false
+	end
 	local head = character:FindFirstChild("Head")
 	return head ~= nil and head:IsA("BasePart") and head.LocalTransparencyModifier > 0.5
 end

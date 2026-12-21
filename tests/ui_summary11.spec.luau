@@ -392,7 +392,7 @@ t.test("QA3: readable tiles and whole words at phone, iPad and two PC sizes", fu
 				t.ok(lay.tile * info.scale >= Model.TILE_MIN_PX - 0.5, string.format("%s n=%d tile %.0f screen px", tag, n, lay.tile * info.scale))
 				t.ok(lay.closeSize * info.scale >= 44 - 0.5, tag .. " X at least 44 px")
 				for _, f in FG.list() do
-					local w = Model.tileWord({ key = f.id, kind = "feature", icon = f.reveal.icon, label = f.reveal.words }, lay.tile)
+					local w = Model.tileWord({ key = f.id, kind = "feature", icon = f.reveal.icon, label = f.reveal.words, featureId = f.id }, lay.tile)
 					if w then
 						t.ok(Model.wordFits(w, lay.tile), tag .. " " .. w .. " fits")
 						t.ok(not string.find(w, "...", 1, true), tag .. " never cut")
@@ -401,7 +401,7 @@ t.test("QA3: readable tiles and whole words at phone, iPad and two PC sizes", fu
 			end
 		end
 	end
-	t.eq(Model.tileWord({ key = "a", kind = "feature", icon = "skills", label = "SHOOT FASTER" }, 72), "SHOOT", "a long label keeps its first word")
+	t.eq(Model.tileWord({ key = "a", kind = "feature", icon = "skills", label = "SHOOT FASTER" }, 72), nil, "live11: a phrase is never cut to its first word")
 	t.eq(Model.tileWord({ key = "b", kind = "level", icon = "level_up", count = 2, countPrefix = "Lv", label = "LEVEL" }, 72), "Lv 2", "numbers first")
 end)
 

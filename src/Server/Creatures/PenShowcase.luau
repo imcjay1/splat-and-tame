@@ -11,7 +11,7 @@ local PenShowcase = {}
 PenShowcase.MAX_MAIN = 18 -- earning pets displayed (cap; the rest of the pen is still owned and earning)
 PenShowcase.MAX_REST = 8 -- resting overflow pets displayed on the bench
 PenShowcase.MAX_SHOWN = PenShowcase.MAX_MAIN + PenShowcase.MAX_REST
-PenShowcase.FRONT_SIGN = 1 -- +1: visitors at local +z. Flip if the pen gate is on the other side.
+PenShowcase.FRONT_SIGN = 1 -- the front is local +z of the frame frontYaw returns (the gate), never of the raw pen floor
 
 -- Pen scale = wild rarity scale x this. Wild scales are 1, 1, 1.1, 1.2, 1.5, 2.5, 4, so the result is
 -- 1, 1, 1.1, 1.14, 1.2, 1.5, 1.8: close to wild for low rarities, rarer is a bit bigger, Secret not huge.
@@ -41,6 +41,20 @@ end
 
 function PenShowcase.isPedestal(rank: number, tier: string?): boolean
 	return rank >= PenShowcase.PEDESTAL_RANK or (tier ~= nil and tier ~= "Normal")
+end
+
+-- live11 (seen in Studio): the pen floors are all unrotated, but the gates are not: plots 1 to 3 and 5 to 7 have the
+-- arch on -z, plot 4 on -x and plot 8 on +x, so one sign could never suit all 8 and every pet had its back to the gate.
+-- The frame's yaw is turned, in quarter turns of the pen floor, until its local +z points at the gate. gateX, gateZ:
+-- the way to the gate from the pen's middle (PenDisplay reads it off the arch). Returns the yaw and whether the
+-- floor's width and depth swap in that frame.
+function PenShowcase.frontYaw(penYaw: number, gateX: number, gateZ: number): (number, boolean)
+	if gateX * gateX + gateZ * gateZ < 1e-6 then
+		return penYaw, false
+	end
+	local want = math.atan2(gateX, gateZ) -- local +z of a frame turned by yaw is (sin yaw, cos yaw)
+	local quarter = math.floor((want - penYaw) / (math.pi / 2) + 0.5) % 4
+	return penYaw + quarter * math.pi / 2, quarter % 2 == 1
 end
 
 -- Yaw (radians, CFrame.Angles(0, yaw, 0) convention) that faces a pet outward toward the visitors,

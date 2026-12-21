@@ -74,7 +74,7 @@ end)
 
 t.test("Cinematics frames through CineTarget, makes a stage copy, focuses DoF and drops the stage", function()
 	local src = fs.readFile("src/Client/UI/Cinematics.luau")
-	for _, s in { "CineTarget.pick(", "CineTarget.needsResolve(", "stageFromLive(", "DepthOfFieldEffect", "dropStage(result.uid)", "takeCamera = false" } do
+	for _, s in { "CineTarget.pick(", "CineTarget.needsResolve(", "takeStage(uid, result.creatureId", "DepthOfFieldEffect", "dropStage(result.uid)", "takeCamera = false" } do
 		t.ok(string.find(src, s, 1, true) ~= nil, s)
 	end
 	t.ok(not string.find(src, "pivot = root.Position + root.CFrame.LookVector * CinematicStyle.camera.fallbackDistance", 1, true), "no orbit round an empty spot")

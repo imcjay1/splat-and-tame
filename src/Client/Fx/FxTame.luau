@@ -25,6 +25,9 @@ local mine: { [string]: number } = {} -- uid -> os.clock() of the TameResult
 function FxTame.noteResult(result: any)
 	if type(result) == "table" and type(result.uid) == "string" then
 		mine[result.uid] = os.clock()
+		if type(result.wildUid) == "string" then
+			mine[result.wildUid] = os.clock() -- the bubble carries the wild creature's uid (live11)
+		end
 	end
 end
 

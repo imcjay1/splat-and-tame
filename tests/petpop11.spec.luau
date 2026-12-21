@@ -216,15 +216,16 @@ t.test("LuckSpin draws nothing on the screen itself any more", function()
 	end
 end)
 
-t.test("PetPopup: a world BillboardGui, never blocks input, no per-frame handler, self-destructs", function()
+t.test("PetPopup: follows the animal on its own layer, never blocks input, one transient handler, self-destructs", function()
 	local src = fs.readFile("src/Client/UI/PetPopup.luau")
-	t.ok(string.find(src, 'Instance.new("BillboardGui")', 1, true) ~= nil)
-	t.ok(string.find(src, "bb.AlwaysOnTop = true", 1, true) ~= nil)
-	t.ok(string.find(src, "bb.Active = false", 1, true) ~= nil)
+	t.ok(not string.find(src, 'Instance.new("BillboardGui")', 1, true), "live11: an AlwaysOnTop billboard never showed in a capture")
+	t.ok(string.find(src, "PetPopupModel.seat(", 1, true) ~= nil, "clamped to the screen")
+	t.ok(string.find(src, "f.Active = false", 1, true) ~= nil)
+	t.ok(string.find(src, "tracking:Disconnect()", 1, true) ~= nil, "the handler goes with the last popup")
 	t.ok(string.find(src, "PetPopupModel.billboard(", 1, true) ~= nil, "sized by the model")
 	t.ok(string.find(src, "bb:Destroy()", 1, true) ~= nil)
 	t.ok(string.find(src, "task.delay(look.hold + 8, cleanup)", 1, true) ~= nil, "a safety net always frees the slot")
-	for _, bad in { "ScreenGui", "TextButton", "ImageButton", "Heartbeat", "RenderStepped", "BindToRenderStep", "TutorialHold", "Present." } do
+	for _, bad in { "TextButton", "ImageButton", "Heartbeat", "BindToRenderStep", "TutorialHold", "Present." } do
 		t.ok(not string.find(src, bad, 1, true), "PetPopup has no " .. bad)
 	end
 	-- wordless: no copy strings, the only text is the multiplier

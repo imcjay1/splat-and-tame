@@ -82,9 +82,9 @@ end
 -- the look point was the box centre, not the face). Now the radius comes from the field of view: the creature's
 -- silhouette fills FILL_MIN..FILL_MAX of the screen height whatever the FOV, the dolly only moves inside that band,
 -- the look point sits between the box centre and the head, and the camera sits a little below the face, looking up.
-CineTarget.FILL_MIN = 0.45
-CineTarget.FILL_MAX = 0.55
-CineTarget.LOOK_UP_DEG = 6 -- the camera looks up at the face by this much
+CineTarget.FILL_MIN = 0.36 -- live11: was 0.45 to 0.55, no room for the popup above the head
+CineTarget.FILL_MAX = 0.42
+CineTarget.LOOK_UP_DEG = 2 -- the camera looks up at the face by this much
 CineTarget.GROUND_CLEAR = 1 -- studs the camera keeps above the bottom of the creature's box
 
 -- Height on screen of a box seen from the side: its height, or half its length when it is long and low (a snake).
@@ -110,6 +110,20 @@ function CineTarget.faceLookY(centreY: number, sizeY: number, headY: number?): n
 	local face = headY or (centreY + sizeY * 0.25)
 	face = math.clamp(face, centreY - sizeY * 0.5, centreY + sizeY * 0.5)
 	return centreY + (face - centreY) * 0.5
+end
+
+-- live11 (seen in Studio): the animal sat dead centre with its popup over its face or off the top. FRAME_Y is where
+-- its middle goes, as a share of the screen height from the top; the popup's box (PetPopupModel.CINE_SHARE) fits
+-- between the top letterbox bar and the head.
+CineTarget.FRAME_Y = 0.62
+-- The Mythic and Secret orbit ran half way round: handing the camera back then flew straight through the animal
+-- (seen in Studio). Half of it is a quarter turn, and the way back passes beside it.
+CineTarget.ORBIT_SHARE = 0.5
+CineTarget.DOCKED = { "SplatBuyPanel", "SplatPortalPanel", "SplatPrompt" } -- walk-up cards hidden while the camera orbits
+CineTarget.CLEAR_RADIUS = 30 -- studs round the animal in which the other creatures are not drawn during the orbit
+function CineTarget.framedLookY(centreY: number, dist: number, fovDeg: number): number
+	local visible = 2 * dist * math.tan(math.rad(fovDeg) / 2)
+	return centreY + (CineTarget.FRAME_Y - 0.5) * visible
 end
 
 -- Camera height relative to the look point at orbit distance `dist`: slightly below (looking up at the face), but

@@ -114,7 +114,7 @@ t.test("buy panel: its drawn bottom is 12 pt above the level badge's drawn top a
 end)
 
 ------------------------------------------------------------------------ 4. tame camera framing
-t.test("tame camera: the whole creature fills 45-55% of the screen height through the punch-in", function()
+t.test("tame camera: the whole creature fills 36-42% of the screen height (live11: room for the popup) through the punch-in", function()
 	local sizes = { { 3, 3, 3 }, { 2, 4, 2.5 }, { 6, 5, 9 }, { 12, 13, 12 }, { 10, 2, 2 } }
 	for _, sz in sizes do
 		local sx, sy, sz3 = sz[1], sz[2], sz[3]
@@ -125,7 +125,7 @@ t.test("tame camera: the whole creature fills 45-55% of the screen height throug
 				t.ok(fill >= CineTarget.FILL_MIN - 1e-9 and fill <= CineTarget.FILL_MAX + 1e-9)
 				local d = CineTarget.distanceFor(sil, fov, fill)
 				local share = CineTarget.screenShare(sil, d, fov)
-				t.ok(share >= 0.45 - 1e-6 and share <= 0.55 + 1e-6, string.format("%gx%gx%g dolly %.2f fov %d: %.3f", sx, sy, sz3, dolly, fov, share))
+				t.ok(share >= 0.36 - 1e-6 and share <= 0.42 + 1e-6, string.format("%gx%gx%g dolly %.2f fov %d: %.3f", sx, sy, sz3, dolly, fov, share))
 			end
 		end
 	end
@@ -138,7 +138,7 @@ t.test("tame camera: the whole creature fills 45-55% of the screen height throug
 	t.ok(11 + CineTarget.cameraRise(60, 11, 8) >= 8 + CineTarget.GROUND_CLEAR - 1e-9, "a far camera is clamped up")
 	local src = fs.readFile("src/Client/UI/Cinematics.luau")
 	t.ok(string.find(src, "CineTarget.distanceFor(sil, camera.FieldOfView, CineTarget.fillFor(frame.dolly))", 1, true) ~= nil, "FOV-based radius")
-	t.ok(string.find(src, 'm:FindFirstChild("Head", true)', 1, true) ~= nil, "head part or attachment")
+	t.ok(string.find(src, "CineTarget.framedLookY(pivot.Y, dist, camera.FieldOfView)", 1, true) ~= nil, "live11: framed low, popup above")
 end)
 
 ------------------------------------------------------------------------ 5. the first gate
