@@ -196,6 +196,11 @@ Net.onEvent("LevelUp", function(level: any, points: any, rewards: any)
 			Present.enqueue({
 				id = "levelUp:banner",
 				priority = Present.priority.normal,
+				-- pass 11 summary11: the level and its point are tiles on the one unlock summary (the banner is the fallback)
+				summary = {
+					{ key = "level", kind = "level", icon = "level_up", count = level, countPrefix = "Lv", value = level },
+					{ key = "skillpoint", kind = "skillpoint", icon = "skillpoint", count = 1 },
+				},
 				ttl = 30,
 				maxSeconds = 4,
 				show = function(done: () -> ())

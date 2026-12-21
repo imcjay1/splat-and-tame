@@ -145,6 +145,14 @@ local function onScreen(g: GuiObject): boolean
 end
 RevealCard.onScreen = onScreen
 
+-- The HUD button a feature's icon flies home to (UnlockSummary uses it too), nil when it has none.
+function RevealCard.target(featureId: string): GuiObject?
+	local ok, t = pcall(function(): GuiObject?
+		return if hudTarget then hudTarget(featureId) else defaultTarget(featureId)
+	end)
+	return if ok then t else nil
+end
+
 -- Seconds between the card starting to leave (the HUD is told to come back: the item stops counting as drawn) and
 -- the icon flying home, so the destination button is on screen when it lands.
 RevealCard.FLY_WAIT = 0.35
@@ -253,6 +261,10 @@ function RevealCard.show(featureId: string, onClose: (() -> ())?): boolean
 	Present.enqueue({
 		id = "reveal:" .. id,
 		priority = Present.priority.normal,
+		-- pass 11 summary11: a tile on the one unlock summary panel (the card below is the fallback); its icon flies
+		-- to the feature's HUD button when the panel closes
+		summary = { { key = "feature:" .. id, kind = "feature", icon = reveal.icon, label = reveal.words, featureId = id } },
+		summaryClosed = onClose,
 		-- drawn until it starts to leave: the HUD comes back for the fly-home (pass 11 QA2)
 		drawnProbe = function(): boolean
 			return leaving ~= nil and not (leaving :: () -> boolean)()

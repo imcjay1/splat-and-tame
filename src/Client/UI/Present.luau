@@ -31,6 +31,11 @@ export type Item = {
 	-- pointer but never hides the HUD, since nothing of ours is on screen
 	external: boolean?,
 	hudSeconds: number?, -- how long this item may keep the HUD hidden (default PresentQueue.config.hudHideMax)
+	-- pass 11 summary11: a reward or unlock that belongs on the ONE unlock summary panel (UnlockSummary) instead of a
+	-- card of its own: its tiles (UnlockSummaryModel.Tile). The item's show() is then never called; summaryClosed
+	-- runs when the panel that showed the tiles has closed (in place of the card's own onClose).
+	summary: { any }?,
+	summaryClosed: (() -> ())?,
 }
 
 local state = PresentQueue.new()
@@ -207,8 +212,26 @@ local function ensureLoop()
 	end)
 end
 
+-- pass 11 summary11: UnlockSummary installs this; it takes every item that carries summary tiles. It sits behind the
+-- first-session budget (push, not enqueue), so items the tutorial held are released straight into one summary.
+local collector: ((Item) -> boolean)? = nil
+function Present.setCollector(fn: ((Item) -> boolean)?)
+	collector = fn
+end
+function Present.hasCollector(): boolean
+	return collector ~= nil
+end
+
 -- Returns "queued", "updated" (the same id was waiting: this one replaces it) or "showing".
 local function push(item: Item): string
+	if item.summary ~= nil and collector then
+		local ok, taken = pcall(collector :: any, item)
+		if ok and taken then
+			return "queued"
+		elseif not ok then
+			warn("Present: summary collector failed for '" .. item.id .. "': " .. tostring(taken))
+		end
+	end
 	ensureLoop()
 	return PresentQueue.push(state, item.id, item.priority, item, os.clock(), item.ttl)
 end
@@ -220,6 +243,11 @@ function Present.enqueue(item: Item): string
 			return "queued"
 		end
 	end
+	return push(item)
+end
+
+-- An item the budget held, now let through (FirstSession, as the tutorial ends): it skips the budget.
+function Present.enqueueHeld(item: Item): string
 	return push(item)
 end
 
@@ -319,6 +347,11 @@ function Present.devState(): { [string]: any }
 		current = if state.current then state.current.id else nil, drawn = if state.current and state.current.id == drawnId then drawnId else nil, holds = holds, queued = queued,
 		hudHidden = wasBusy, busyFor = if busySince > 0 then os.clock() - busySince else 0,
 	}
+end
+
+-- tests (rbxmock has no scheduler): one pass of the loop
+Present._step = function()
+	step()
 end
 
 -- The HUD-hide signal (true only while a centre moment is drawn, or for HIDE_CAP while one is starting).
