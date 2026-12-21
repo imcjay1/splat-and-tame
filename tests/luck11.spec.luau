@@ -105,7 +105,10 @@ end)
 
 -- Engine with the pass 11 tiers installed (econ_env's shared engine stays as it was).
 local Config = table.clone(Env.Config)
-Config.LuckTiers = LuckTiers
+-- the W3 jackpot trigger is off in the live Config (Config.FirstSession.jackpot forces it on the 6th tame through
+-- input.forceTier); its own rule is still tested here with atTame = 3
+Config.LuckTiers = table.clone(LuckTiers)
+;(Config.LuckTiers :: any).jackpot = { atTame = 3, tier = "Rainbow" }
 local Engine = Env.Engine
 local E = Engine.create({ Config = Config, Logic = Env.Logic, PlayerData = PlayerData, QuestFlow = require("../src/Server/Data/QuestFlow"),
 	Pass4 = require("../src/Server/Data/Pass4"), LuckTier = require("../src/Server/Data/LuckTier") })

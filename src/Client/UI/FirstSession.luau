@@ -9,6 +9,7 @@ local Players = game:GetService("Players")
 local ClientState = require(script.Parent.ClientState)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
+local FeatureGateClient = require(script.Parent.FeatureGateClient)
 local FirstSessionArrival = require(script.Parent.FirstSessionArrival)
 local FirstSessionModel = require(script.Parent.FirstSessionModel)
 local FirstSessionPlan = require(script.Parent.FirstSessionPlan)
@@ -18,6 +19,7 @@ local Toasts = require(script.Parent.Toasts)
 local FirstSession = {}
 
 local st: FirstSessionModel.State? = nil
+local tutorialWatch: (boolean) -> ()
 local waiting: { [string]: { item: Present.Item, gen: number } } = {}
 local gen = 0
 
@@ -181,6 +183,49 @@ local function devHooks()
 	folder.Parent = player
 end
 
+-- Pass 11 (docs/ftue11.md): the wordless tutorial. While it runs, toasts are paused (they queue, nothing is lost) and
+-- the budget above holds every centre item. When FeatureGate says it is over, both are released: the queue plays its
+-- items one at a time, then the reveal cards of everything that opened meanwhile. Features only the client knows
+-- (Shop, Goals, Achievements, luck odds: not in Config.Unlocks, so no FeatureUnlocked event) get their reveal card
+-- here when they open during the session.
+local SERVER_FEATURES: { [string]: boolean } = {}
+for _, f in Deps.Config.Unlocks do
+	SERVER_FEATURES[f.id] = true
+end
+
+local function revealClientFeatures(before: { [string]: boolean }, now: { [string]: boolean })
+	local FG = FeatureGateClient.FeatureGate
+	for _, f in FG.list() do
+		if now[f.id] and not before[f.id] and f.aliasOf == nil and not SERVER_FEATURES[f.id] then
+			local okU, UC = pcall(function(): any
+				local ob = script.Parent.Parent:FindFirstChild("Onboarding")
+				return ob and require(ob:WaitForChild("UnlockCards", 5) :: any)
+			end)
+			if okU and UC then
+				UC.show(f.id)
+			end
+		end
+	end
+end
+
+function tutorialWatch(doneAtStart: boolean)
+	if not doneAtStart then
+		Toasts.setPaused(true, "tutorial")
+	end
+	local open = FeatureGateClient.openNow()
+	FeatureGateClient.onChanged(function()
+		local s = st
+		if s and not s.tutorialDone and FeatureGateClient.tutorialDone() then
+			FirstSessionModel.endTutorial(s, os.clock())
+			Toasts.setPaused(false, "tutorial")
+			report("TutorialDone", os.clock() - s.start, "gate")
+		end
+		local now = FeatureGateClient.openNow()
+		revealClientFeatures(open, now)
+		open = now
+	end)
+end
+
 function FirstSession.start()
 	local joinedAt = os.clock()
 	devHooks()
@@ -190,8 +235,10 @@ function FirstSession.start()
 		-- stats.sessions never reaches the client (PlayerData.toClientState), so it always read 1 and every session
 		-- got the quiet budget: a first session is now one that starts inside the budget window of play
 		local first = FirstSessionPlan.isFirst(s, FirstSessionModel.config.windowSeconds)
-		st = FirstSessionModel.new(first, os.clock())
+		local tutorialDone = FeatureGateClient.tutorialDone()
+		st = FirstSessionModel.new(first, os.clock(), tutorialDone)
 		Present.setBudget(hook)
+		tutorialWatch(tutorialDone)
 		Present.onCancel(function(id: string): boolean
 			if waiting[id] then
 				waiting[id] = nil

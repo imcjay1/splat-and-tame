@@ -41,35 +41,19 @@ local function hasEmoji(s: string): boolean
 	return false
 end
 
-t.test("every popup step has its card copy, every hint step a line", function()
+t.test("pass 11: the flow is wordless: no cards, hints carry numbers only", function()
 	for _, s in STEPS do
 		local v = Model.view(Copy, s, ctx({ tames = 3 }))
-		if s.popup then
-			t.ok(v.card ~= nil, "card for " .. s.id)
-			local card = v.card :: Model.Card
-			t.ok(#card.title > 0 and #card.body > 0 and #card.button > 0)
-			t.ok(not string.find(card.body, "{"), "filled: " .. s.id)
-		end
+		t.eq(v.card, nil, "no card for " .. s.id)
 		if s.hint then
-			t.ok(v.hint ~= nil and #(v.hint :: string) > 0, "hint for " .. s.id)
-			t.ok(not string.find(v.hint :: string, "{"), "filled hint: " .. s.id)
+			t.ok(v.hint ~= nil, "a bubble for " .. s.id)
+			t.ok(not string.find(v.hint :: string, "%a"), "no words in the " .. s.id .. " bubble: " .. tostring(v.hint))
 		end
 	end
-end)
-
-t.test("section 7 copy, word for word where it matters", function()
-	t.eq(Copy.cards.Welcome.title, "Welcome to Splat and Tame")
-	t.eq(Copy.cards.Welcome.button, "Let's go")
-	t.eq(Model.view(Copy, step("PenIntro"), ctx()).card.body, "Puff Bun earns coins every second, even while you explore.")
-	-- R1 Quiet first minute: GoalChip is a chip now (its card copy stays for a later return)
-	t.eq(Model.view(Copy, step("GoalChip"), ctx()).card, nil)
-	t.eq(Model.view(Copy, step("GoalChip"), ctx()).hint, "Your next goal is always shown at the top")
-	t.eq(Model.view(Copy, step("Welcome"), ctx({ input = "Touch" })).hint, "Hold the paint button to fire")
-	t.eq(Model.view(Copy, step("FirstShot"), ctx({ input = "Touch" })).hint, "Hold the paint button to fire")
-	t.eq(Model.view(Copy, step("FirstShot"), ctx({ input = "Mouse" })).hint, "Hold click to fire")
-	t.eq(Model.view(Copy, step("TameFive"), ctx({ tames = 3 })).hint, "Tame 5 more creatures (2/5)")
-	t.eq(Model.view(Copy, step("OpenGate"), ctx()).hint, "Open the gate to Clover Steps")
-	t.eq(Model.view(Copy, step("OpenGate3"), ctx()).hint, "Open the gate to Mushroom Hollow")
+	t.eq(Model.view(Copy, step("TameFive"), ctx({ tames = 3 })).hint, "2/5")
+	t.eq(Model.view(Copy, step("Welcome"), ctx({ input = "Touch" })).hint, "")
+	t.eq(Model.view(Copy, step("OpenGate"), ctx()).hint, "")
+	t.eq(Copy.stepDone, "", "the done flash is a tick, not a word")
 	t.eq(Copy.petCallout, "Your pet helps!")
 end)
 
@@ -120,12 +104,13 @@ end)
 
 t.test("a waiting step tells the player how to open it", function()
 	local v = Model.view(Copy, step("SkillsIntro"), ctx({ waitingLock = { kind = "Level", value = 3 } }))
-	t.eq(v.waiting, true); t.eq(v.card, nil); t.eq(v.hint, "Keep taming to reach level 3"); t.eq(v.guide.key, "Creatures")
+	t.eq(v.waiting, true); t.eq(v.card, nil); t.eq(v.hint, "3"); t.eq(v.guide.key, "Creatures")
 end)
 
 t.test("panel buttons on intro cards", function()
 	t.eq(Model.view(Copy, step("QuestsIntro"), ctx()).card, nil, "R1: Quests is a chip that points at its button")
-	t.eq(Model.view(Copy, step("PetsIntro"), ctx()).card.openPanel, "pets")
+	t.eq(Model.view(Copy, step("PetsIntro"), ctx()).card, nil, "pass 11: the Pets reveal card introduces it")
+	t.eq(Model.cardPanel.PetsIntro, "pets")
 	t.eq(Model.view(Copy, step("Welcome"), ctx()).card, nil, "R1: no card before the first tame")
 end)
 

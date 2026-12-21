@@ -24,7 +24,8 @@ local LuckTiers = {
 	stand = { perLevel = 0.1, maxLevel = 10, costBase = 400, costGrowth = 2.2 },
 	-- First-session jackpot (W1 hook): the account's atTame-th tame is forced to this tier, once ever. 0 = off
 	-- (W1 can then force it itself with input.forceTier = Luck.forceTier("Rainbow")).
-	jackpot = { atTame = 3, tier = "Rainbow" },
+	-- Off here (ftue/nolook11): Config.FirstSession.jackpot forces it on the 6th tame, about 60 s in, the TameFive beat.
+	jackpot = { atTame = 0, tier = "Rainbow" },
 	-- Server pushes LuckState at most this often for a stat change it did not cause (boost ending, pets swapped).
 	pushSeconds = 5,
 }

@@ -38,6 +38,7 @@ export type BindOpts = {
 	variant: string?, -- the fill to restore on unlock when the face did not record one (ui8 HUD PC 1)
 	padlockPt: number?, -- the padlock's size on SCREEN (pt), whatever the UI scale: HUD tiles ask for the book's 24 to 28
 	onLockedTap: (() -> ())?,
+	keepPadlock: boolean?, -- pass 11: show the padlock instead of hiding the button (default: locked = absent)
 }
 export type Binding = { unbind: () -> (), isLocked: () -> boolean }
 
@@ -48,7 +49,7 @@ local defaults: { [string]: boolean } = {}
 local names: { [string]: string } = {}
 local resolver: ((string, any) -> (boolean?, Requirement?))? = nil
 local listeners: { [string]: { (boolean) -> () } } = {}
-type Bound = { button: GuiObject, opts: BindOpts, overlay: GuiObject?, icon: GuiObject?, conn: RBXScriptConnection? }
+type Bound = { button: GuiObject, opts: BindOpts, overlay: GuiObject?, icon: GuiObject?, conn: RBXScriptConnection?, hidden: boolean? }
 local bound: { [string]: { Bound } } = {}
 local started = false
 
@@ -99,6 +100,13 @@ end
 
 local function removeOverlay(b: Bound, celebrate: boolean)
 	local overlay = b.overlay
+	-- pass 11 W2: a button hidden while locked comes back (FeatureGate: locked means absent)
+	if b.hidden then
+		b.hidden = false
+		if b.button.Parent then
+			b.button.Visible = true
+		end
+	end
 	-- the colour floods back: the face returns to the variant it had, and its art to full strength
 	if overlay and b.button.Parent then
 		-- LockModel.restoreVariant: the saved colour, else the one Ui.lockTile saved, the caller's, or the one the
@@ -330,6 +338,12 @@ local function buildOverlay(featureId: string, b: Bound)
 		label.Active = false
 	end
 	b.overlay, b.icon = overlay, icon
+	-- pass 11 W2 (Cameron, 21 Dec): "Any UI that the player has not unlocked should not be visible at all". Locked is
+	-- absent, not greyed or padlocked; a caller that really wants the padlock asks for keepPadlock.
+	if b.opts.keepPadlock ~= true and button.Visible then
+		b.hidden = true
+		button.Visible = false
+	end
 	b.conn = overlay.Activated:Connect(function()
 		onLockedTap(featureId, b)
 	end)

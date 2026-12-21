@@ -663,7 +663,8 @@ function Stands.init()
 		if root and root:IsA("BasePart") then
 			for _, e in entries do
 				local d = (e.at - root.Position).Magnitude
-				if d <= e.reach and d < nearD then
+				-- pass 11: a stand for a feature the player has not unlocked is absent (StandGate hides it)
+				if d <= e.reach and d < nearD and e.model:GetAttribute("FgHidden") ~= true then
 					near, nearD = e, d
 				end
 			end

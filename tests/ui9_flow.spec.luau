@@ -21,7 +21,7 @@ t.test("R1: no onboarding card before the first tame, and four in the first ten 
 		t.ok(s.popup or s.hint, s.id .. " still says something (a card or a chip)")
 	end
 	t.eq(before, 0, "nothing modal before the first tame")
-	t.eq(table.concat(cards, ","), "PenIntro,FirstUpgrade,SkillsIntro,PetsIntro", "the four cards R1 keeps")
+	t.eq(table.concat(cards, ","), "", "pass 11: no onboarding cards at all (FeatureGate reveal cards after the tutorial)")
 	local welcome = Onboarding.steps[1]
 	t.eq(welcome.id, "Welcome"); t.eq(welcome.done, "CreaturePainted"); t.eq(welcome.hint, true)
 end)
@@ -201,7 +201,7 @@ t.test("R1 with the retuned gate times: still at most 4 cards in the first ten m
 	end
 	t.eq(beforeTame, 0, "nothing modal before the first tame")
 	t.ok(cards <= FS.config.maxCards, "cards in the first ten minutes: " .. cards)
-	t.eq(cards, 4, "the four onboarding cards still show")
+	t.eq(cards, 0, "pass 11: no onboarding cards")
 	t.ok(#events >= 20, "the replay raised " .. #events .. " pop-ups")
 	t.eq(table.concat(held, ","), "boosts:favourite,onboard_ready", "only these wait for minute ten")
 end)

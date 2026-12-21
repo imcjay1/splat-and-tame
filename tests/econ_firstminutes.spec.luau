@@ -67,11 +67,13 @@ t.test("first upgrade under 2 minutes for 200 seeded players at a slow 12 s cade
 	t.ok(worst < 120, "slowest first upgrade at " .. worst .. " s")
 end)
 
-t.test("pass 4 first session: Clover Steps in 1.5 to 4 minutes, Mushroom Hollow in 3 to 7 (a 12 s cadence player)", function()
+t.test("pass 4 first session: Clover Steps in 1.5 to 4 minutes, Mushroom Hollow in 2.5 to 7 (a 12 s cadence player)", function()
 	local o = simulate(3, 12)
 	t.ok(o.stage2 > 0 and o.stage3 > 0, string.format("stage 2 at %d, stage 3 at %d", o.stage2, o.stage3))
 	t.ok(o.stage2 >= 90 and o.stage2 <= 240, "stage 2 at " .. o.stage2)
-	t.ok(o.stage3 >= 180 and o.stage3 <= 420, "stage 3 at " .. o.stage3)
+	-- pass 11: the free first hatch on entering Clover Steps (an Epic, Config.FirstSession.firstHatch) earns from then on,
+	-- so Mushroom Hollow comes up to half a minute sooner: 2.5 to 7 minutes
+	t.ok(o.stage3 >= 150 and o.stage3 <= 420, "stage 3 at " .. o.stage3)
 	t.ok(o.stage3 >= 3 * 12, "needs 3 tames first")
 end)
 

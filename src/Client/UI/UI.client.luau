@@ -157,6 +157,7 @@ end)
 -- Roblox's PlayerList covered the top-right HUD column; our compact list opens on Tab under the stage strip.
 Leaderboard.init(root)
 Stands.init()
+require(script.Parent.StandGate).init() -- pass 11: locked stands are absent
 require(UI.FindThings).init() -- pass 11: a sign over every egg altar, and the nearest-altar / stand arrow
 local StandSigns = require(UI.StandSigns)
 StandSigns.init(Stands.levelFor)
@@ -522,6 +523,17 @@ Net.onEvent("TameResult", function(result: any)
 		return
 	end
 	local rarity = Deps.Config.RarityById[result.rarity]
+	-- pass 11 (docs/ftue11.md): the first-session beats always get their own big moment. The first egg (a free pod on
+	-- entering Clover Steps, floored at Epic) plays the full hatch: drop, wobble, crack, burst. The jackpot tame plays
+	-- the full reveal even for a species already in the Index (CollectRule would make it a toast).
+	if result.firstHatch == true then
+		Hatch.play({ result }, { mode = "nest", eggId = "MeadowPod", art = "pod_meadow" })
+		return
+	end
+	if result.jackpot == true then
+		playReveal(result, { action = "reveal", kind = if result.isNewToIndex then "species" else "variant", scale = "full" })
+		return
+	end
 	local verdict = CollectRule.decide(collect, result, if rarity then rarity.rank else 1, Panels.isOpen())
 	if verdict.action == "reveal" then
 		playReveal(result, verdict)

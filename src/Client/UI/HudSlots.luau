@@ -22,6 +22,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local ClientState = require(script.Parent.ClientState)
 local Deps = require(script.Parent.Deps)
+local FeatureGateClient = require(script.Parent.FeatureGateClient)
 local Locks = require(script.Parent.Locks)
 local R = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("Retention4")) :: any
 local HudModel = require(script.Parent.HudModel)
@@ -73,7 +74,28 @@ local listeners: { () -> () } = {}
 local changePending = false
 local pollStarted = false
 
-local function fireChanged()
+-- Pass 11 W2 (FeatureGate): a slot whose feature is not unlocked is absent. It is left out of list() (so the rail
+-- closes up around it) and its holder is hidden; when the feature opens the rail re-flows and the slot appears.
+local function gated(id: string): boolean
+	return not FeatureGateClient.hudVisible(id)
+end
+
+local gateHooked = false
+local fireChanged: () -> ()
+local function hookGate()
+	if gateHooked then
+		return
+	end
+	gateHooked = true
+	FeatureGateClient.onChanged(function()
+		for id, e in entries do
+			e.holder.Visible = not gated(id)
+		end
+		fireChanged()
+	end)
+end
+
+function fireChanged()
 	-- coalesce a burst of registrations (Hud registers several at init) into one relayout
 	if changePending then
 		return
@@ -160,6 +182,8 @@ function HudSlots.register(spec: SlotSpec): Slot
 	local holder = face.Parent
 	holder.AnchorPoint = Vector2.new(0.5, 0.5)
 	holder.Name = "Slot_" .. spec.id
+	hookGate()
+	holder.Visible = not gated(spec.id)
 	if container then
 		holder.Parent = container
 	end
@@ -219,7 +243,9 @@ end
 function HudSlots.list(): { { id: string, order: number, button: any, holder: any, badge: any, featureId: string?, group: string } }
 	local raw = {}
 	for _, e in entries do
-		table.insert(raw, e)
+		if not gated(e.id) then
+			table.insert(raw, e)
+		end
 	end
 	local out = {}
 	for _, e in HudModel.sortSlots(raw) do

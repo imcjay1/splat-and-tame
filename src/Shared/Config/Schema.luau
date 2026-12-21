@@ -587,6 +587,28 @@ function Schema.validateFirstSession(f: any, finishes: { any }?, nestTiers: { an
 		or not tiers[sn.tier] or (sn.thenTier ~= nil and not tiers[sn.thenTier]) or not eggOk then
 		err("FirstSession.starterNest: minute 0..10, real nest tiers, an island pod of its poolIsland")
 	end
+	-- pass 11: the jackpot tame and the first hatch (optional so an older Config still validates)
+	local jp = f.jackpot
+	if jp ~= nil then
+		local TIERS = { Gold = true, Rainbow = true, Cosmic = true }
+		if type(jp) ~= "table" or type(jp.enabled) ~= "boolean" or type(jp.tame) ~= "number" or jp.tame < 2 or jp.tame > 20
+			or not TIERS[jp.tier] or type(jp.milestone) ~= "string" then
+			err("FirstSession.jackpot: enabled, tame 2..20, a luck tier (Gold, Rainbow, Cosmic), a milestone key")
+		end
+	end
+	local fh = f.firstHatch
+	if fh ~= nil then
+		local podOk = false
+		for _, e in eggs or {} do
+			if type(fh) == "table" and e.id == fh.eggId then
+				podOk = true
+			end
+		end
+		if type(fh) ~= "table" or type(fh.enabled) ~= "boolean" or type(fh.stageId) ~= "string" or not podOk
+			or (fh.minRarity ~= nil and P4_RANK[fh.minRarity] == nil) or type(fh.milestone) ~= "string" then
+			err("FirstSession.firstHatch: enabled, stageId, an island pod, a real minRarity, a milestone key")
+		end
+	end
 	local last = 0
 	for _, m in (if type(f.tomorrow) == "table" then f.tomorrow.minutes else nil) or {} do
 		if type(m) ~= "number" or m <= last or m > 60 then

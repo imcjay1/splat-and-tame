@@ -68,8 +68,23 @@ function Model.parseGuide(guide: string): Guide
 	return { kind = "World", key = guide }
 end
 
+-- Pass 11 (docs/ftue11.md): the whole flow is wordless. A 7-year-old with the sound off and no reading follows the
+-- arrow, the glowing target, the ghost hand and the icon in the coach bubble; the bubble carries numbers only (a
+-- counter such as "2/5", a level "3"), never a sentence. Feature intros are FeatureGate reveal cards (icon, demo, at
+-- most four words) after the tutorial, never onboarding cards.
+Model.wordless = true
+
 local function hintFor(copy: any, step: any, ctx: Ctx): string?
 	local id = step.id
+	if Model.wordless then
+		if id == "TameFive" then
+			return string.format("%d/5", Model.tameFiveHave(ctx.tames))
+		end
+		if not step.hint and id ~= "FirstShot" and id ~= "Welcome" then
+			return nil
+		end
+		return ""
+	end
 	-- R1: the Welcome step is the same "how to fire" chip (no card before the first tame)
 	if id == "FirstShot" or id == "Welcome" then
 		return if ctx.input == "Touch" then copy.hints.FirstShotTouch elseif ctx.input == "Pad" then copy.hints.FirstShotPad else copy.hints.FirstShotMouse
@@ -94,11 +109,12 @@ function Model.view(copy: any, step: any, ctx: Ctx): View
 	local id: string = step.id
 	if ctx.waitingLock then
 		local lock = ctx.waitingLock :: { kind: string, value: any }
-		local hint = if lock.kind == "Level" then Model.fill(copy.hints.WaitLevel, { level = lock.value }) else copy.hints.WaitStage
+		local hint = if Model.wordless then (if lock.kind == "Level" then tostring(lock.value) else "")
+			elseif lock.kind == "Level" then Model.fill(copy.hints.WaitLevel, { level = lock.value }) else copy.hints.WaitStage
 		return { id = id, card = nil, hint = hint, guide = { kind = "World", key = "Creatures" }, glance = false, waiting = true }
 	end
 	local card: Card? = nil
-	if step.popup then
+	if step.popup and not Model.wordless then
 		local c = copy.cards[id]
 		if c then
 			card = {
