@@ -1,8 +1,8 @@
 --!strict
 -- Paint bars over creatures (creatures/big1, replaces the pass 4 paint ring; the module keeps its name and API so
 -- every caller stays). Cameron could not see how much paint he had put on a creature. Now:
---   * a bar above every creature near you (the nearest Config.Combat.feedback.maxRings within BAR_RANGE, plus the
---     aimed one and any hit in the last ringShowSeconds), as wide as the creature's hit volume, never under
+--   * a bar above the creature you aim at and any you hit in the last ringShowSeconds (clean11: no longer every
+--     creature near you), as wide as the creature's hit volume, never under
 --     MIN_PX, filling in the painter's colour; big creatures get a thicker bar;
 --   * a boss bar pinned top-centre (BossBarModel) while you fight an Alpha or a big creature: name and percent,
 --     placed under the coin plate and stage banner (HudRects), clear of the HUD;
@@ -37,7 +37,6 @@ local A = World.CreatureAttributes
 local FB = Combat.feedback
 local T = Theme7
 local EMPTY = Color3.fromRGB(25, 22, 40)
-local BAR_RANGE = 90 -- studs: creatures this close get a bar even before you shoot them
 local MIN_PX = 46 -- a far bar never shrinks below this
 local SLOW_EVERY = 0.25
 local CAM_FADE = 0.6
@@ -117,7 +116,9 @@ local function wanted(model: Model, now: number): boolean
 	if not model.Parent or model:GetAttribute("Revealed") == true or paintOf(model) >= 1 then
 		return false
 	end
-	if model == aimed or nearSet[model] then
+	-- clean11 (Cameron 21 Dec: "white bars over creatures"): a bar only for the creature you aim at or have just hit;
+	-- creatures that are merely near get none, so the spawn view is not a row of empty bars
+	if model == aimed then
 		return true
 	end
 	local t = lastHit[model]
@@ -370,29 +371,6 @@ local function slowCamera(camPos: Vector3)
 	end
 end
 
----------------------------------------------------------------- picking the near bars
-local function slowNear(camPos: Vector3)
-	table.clear(nearSet)
-	local list: { { m: Model, d: number } } = {}
-	for _, inst in CollectionService:GetTagged(World.Tags.LiveCreature) do
-		local model = inst :: Model
-		local root = model.PrimaryPart
-		if root and model:GetAttribute("Revealed") ~= true and paintOf(model) < 1 then
-			local d = (root.Position - camPos).Magnitude
-			if d <= BAR_RANGE then
-				table.insert(list, { m = model, d = d })
-			end
-		end
-	end
-	table.sort(list, function(a, b)
-		return a.d < b.d
-	end)
-	local cap = if FxSettings.low() then math.max(2, FB.maxRings // 2) else FB.maxRings
-	for i = 1, math.min(cap, #list) do
-		nearSet[list[i].m] = true
-	end
-end
-
 local function step(dt: number)
 	local now = os.clock()
 	if now >= slowAt then
@@ -400,11 +378,8 @@ local function step(dt: number)
 		local cam = Workspace.CurrentCamera
 		if cam then
 			local camPos = cam.CFrame.Position
-			slowNear(camPos)
+			table.clear(nearSet)
 			slowCamera(camPos)
-			for model in nearSet do
-				attach(model)
-			end
 			if aimed and wanted(aimed, now) then
 				attach(aimed, true)
 			end

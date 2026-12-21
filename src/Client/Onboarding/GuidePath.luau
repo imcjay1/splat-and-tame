@@ -348,13 +348,24 @@ local function step()
 			end
 		end
 	end
-	updateEdge(if foot then foot + Vector3.new(0, tall * 0.5, 0) else nil)
 	if not (foot and root) then
+		updateEdge(if foot then foot + Vector3.new(0, tall * 0.5, 0) else nil)
 		hideAll()
 		return
 	end
 	local from = root.Position - Vector3.new(0, root.Size.Y / 2 + 2.6, 0) -- about the feet
 	local flatToGoal = Vector3.new(foot.X - from.X, 0, foot.Z - from.Z).Magnitude
+	-- clean11: one cue at a time (CueArbiter). The path, ring and edge arrow belong to the main arrow: they draw only
+	-- while it is the granted cue, and the arrow steps aside once the player is at the target
+	if main then
+		main.arrow.setVisible(not hiddenAll and GuideMath.arrowShown(flatToGoal))
+		if not main.arrow.granted() then
+			updateEdge(nil)
+			hideAll()
+			return
+		end
+	end
+	updateEdge(foot + Vector3.new(0, tall * 0.5, 0))
 	local alpha = GuideMath.pathAlpha(flatToGoal, hideWithin)
 	if alpha <= 0 or flatToGoal < 0.5 then
 		hideAll()

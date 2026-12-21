@@ -23,6 +23,7 @@ local UI = script.Parent.Parent:WaitForChild("UI")
 local Audio = require(UI:WaitForChild("Audio"))
 local ClientState = require(UI:WaitForChild("ClientState")) :: any
 local Guide = require(UI:WaitForChild("Guide"))
+local CueArbiter = require(UI:WaitForChild("CueArbiter"))
 local Motion = require(UI:WaitForChild("Motion"))
 local CameraLease = require(UI:WaitForChild("CameraLease")) :: any
 local Notify = require(UI:WaitForChild("Notify"))
@@ -435,6 +436,7 @@ local function render(prev: Cur)
 	local my = token
 	if cur.done then
 		Guide.setSuppressed(false)
+		CueArbiter.setTutorial(false) -- clean11: goal beams, the chest and the nest may guide again
 		setHint(nil)
 		if liveStep and prev.id == "GoalChip" then
 			Coach.ready()
@@ -447,6 +449,7 @@ local function render(prev: Cur)
 		return
 	end
 	Guide.setSuppressed(true)
+	CueArbiter.setTutorial(true) -- clean11: only the tutorial's own arrow or pointer while it runs
 	local advanced = liveStep and prev.id ~= "" and prev.id ~= cur.id and not prev.done
 	liveStep = true
 	if advanced then

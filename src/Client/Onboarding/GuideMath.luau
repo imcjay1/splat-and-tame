@@ -70,6 +70,13 @@ end
 
 -- A bouncing ball: height above rest and a squash scale (1 = round). Lands every `period` seconds; it stretches as
 -- it falls fast and squashes for a moment on landing, which is what makes it read as a bounce, not a float.
+-- clean11: the guide arrow stands over its target, never over the player. Within ARROW_NEAR studs (flat) the player
+-- is at the target: the arrow, path and ring step aside and the target itself (its glow) is the cue.
+GuideMath.ARROW_NEAR = 6
+function GuideMath.arrowShown(flatDistance: number, near: number?): boolean
+	return flatDistance > (near or GuideMath.ARROW_NEAR)
+end
+
 function GuideMath.bounce(t: number, period: number, height: number): (number, number, number)
 	local p = (t % period) / period -- 0 at a landing
 	local y = height * math.sin(math.pi * p)

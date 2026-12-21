@@ -14,6 +14,7 @@ local Workspace = game:GetService("Workspace")
 
 local Blocks7 = require(script.Parent.Blocks7)
 local Deps = require(script.Parent.Deps)
+local FeatureGateClient = require(script.Parent.FeatureGateClient)
 local HatchCopy = require(script.Parent.HatchCopy)
 local Motion = require(script.Parent.Motion)
 local Theme7 = require(script.Parent.Theme7)
@@ -55,7 +56,9 @@ local function ensureAnchor(): Part
 	gui.Name = "PodShopSign"
 	gui.Size = UDim2.fromOffset(210, 96)
 	gui.AlwaysOnTop = true
-	gui.MaxDistance = 320
+	gui.MaxDistance = 160 -- clean11: the hub plaza, not the whole map
+	-- clean11: absent until the pod shop is open (one less billboard over a fresh player's spawn)
+	gui.Enabled = FeatureGateClient.isUnlocked("EggShop")
 	gui.LightInfluence = 0
 	gui.ResetOnSpawn = false
 	gui.Adornee = part
@@ -126,6 +129,14 @@ function PodShopMarker.init()
 	end
 	CollectionService:GetInstanceAddedSignal(tag):Connect(function(inst)
 		task.defer(add, inst) -- a model's pivot is right once it is parented
+	end)
+	FeatureGateClient.onChanged(function()
+		local a = anchor
+		local gui = Players.LocalPlayer:FindFirstChild("PlayerGui")
+		local sign = gui and gui:FindFirstChild("PodShopSign")
+		if a and sign and sign:IsA("BillboardGui") then
+			sign.Enabled = FeatureGateClient.isUnlocked("EggShop")
+		end
 	end)
 end
 

@@ -16,6 +16,7 @@ local Deps = require(script.Parent.Deps)
 local FeatureGateClient = require(script.Parent.FeatureGateClient)
 local Format = require(script.Parent.Format)
 local Goals = require(script.Parent.Goals)
+local HudFit = require(script.Parent.HudFit)
 local HudModel = require(script.Parent.HudModel)
 local HudSlots = require(script.Parent.HudSlots)
 local Retention4 = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("Retention4")) :: any
@@ -206,19 +207,61 @@ local centreBusy = false -- a centre moment or a panel is up (applyCoinsOnly)
 local plateHidden = false
 local setGoalText: (string) -> () = function(_: string) end
 local lastGoalMain = ""
+local nextUnlockLine: string? = nil -- the goal card's second line (Hud.setNextUnlockLine)
 
 local function compactNow(): boolean
 	return hudRects ~= nil and hudRects.compact == true
 end
 
--- The goal holder's place inside the goal block: the whole pill, or the icon tab.
+-- clean11: the width the goal card's content needs (HudFit.goalW), at most its layout slot. The line is measured by
+-- a hidden twin at the starting size (so the fit never chases the shrink-to-fit in setGoalText).
+local function goalFitW(r: Rect): number
+	local info = layoutInfo
+	local m = els.goalMeasure
+	local scale = if info then math.max(info.scale, 0.01) else 1
+	local textW = 0
+	if m and lastGoalMain ~= "" then
+		local base: number = els.goalBaseSize or els.goalText.TextSize
+		m.TextSize = base
+		m.Text = lastGoalMain
+		textW = m.TextBounds.X / scale
+		if textW <= 0 then
+			textW = HudFit.estimate(lastGoalMain, base)
+		end
+		if nextUnlockLine and nextUnlockLine ~= "" and not hudRects.compact and FeatureGateClient.tutorialDone() then
+			m.TextSize = math.max(11, math.floor(base * 0.72))
+			m.Text = nextUnlockLine
+			textW = math.max(textW, m.TextBounds.X / scale)
+		end
+	end
+	local barOn = els.goalBar ~= nil and els.goalBar.frame.Visible
+	local tile = math.floor(r.h * 0.72)
+	local w = HudFit.goalW(r.h, tile, textW, if barOn then HudFit.GOAL_BAR_MIN else 0, hudRects.compact == true)
+	return math.min(r.w, w)
+end
+
+-- The goal holder's place inside the goal block: the pill hugging its content (clean11), or the icon tab.
 local function goalShape(collapsed: boolean): (number, number, number, number)
 	local r = hudRects.goal
 	if collapsed and hudRects.compact then
 		local tab = hudRects.goalTab
 		return tab.x - r.x, tab.y - r.y, tab.w, tab.h
 	end
-	return 0, 0, r.w, r.h
+	local w = goalFitW(r)
+	if hudRects.compact then
+		return r.w - w, 0, w, r.h -- beside the coin plate: it keeps its right edge
+	end
+	return 0, 0, w, r.h
+end
+
+-- Re-fits the goal card to its content now (no animation; a new goal's slide-in carries its own motion).
+local function refitGoal()
+	if not hudRects or not els.goalHolder or goalAnimating then
+		return
+	end
+	local x, y, w, h = goalShape(goalCollapsed)
+	els.goalHolder.Position = UDim2.fromOffset(x + w / 2, y + h / 2)
+	els.goalHolder.Size = UDim2.fromOffset(w, h)
 end
 
 -- ui8 HUD phone 4: the compact phone's "+" (more) and the folded objective tab carry no caption. The first time each
@@ -356,8 +399,8 @@ local function hugPlate()
 		m.Text = els.amount.Text
 		local textW = m.TextBounds.X / math.max(info.scale, 0.01)
 		if textW > 0 then
-			w = amountX + textW + (if incomeOn then 8 + incW + 10 else 12)
-			w = math.clamp(w, math.min(220, fullW), fullW)
+			-- clean11: the plate hugs the count (HudFit.coinW); a 0-coin plate is a coin and a "0", not a 220 slab
+			w = math.min(HudFit.coinW(h, textW, if incomeOn then incW else nil), fullW)
 		end
 	end
 	centre(els.pill, (fullW - w) / 2, 0, w, h)
@@ -448,6 +491,12 @@ local function buildGoal(root: Instance)
 	}, content)
 	-- QA ui7b N6: never trailing dots; setGoalText shrinks the text (and drops the next-unlock line) until it fits
 	els.goalText.TextTruncate = Enum.TextTruncate.None
+	-- clean11: the line's invisible twin, one line at the starting size, so the card can hug its words (goalFitW)
+	els.goalMeasure = Ui.make("TextLabel", {
+		Name = "GoalMeasure", BackgroundTransparency = 1, TextTransparency = 1, FontFace = els.goalText.FontFace,
+		TextSize = els.goalText.TextSize, Text = "", Size = UDim2.fromOffset(2000, 10), Position = UDim2.fromOffset(-4000, 0),
+		Active = false, TextWrapped = false,
+	}, face)
 	els.goalText:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
 		setGoalText(lastGoalMain)
 	end)
@@ -690,7 +739,6 @@ function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 
 	-- goal card
 	setBlock(els.goalBlock, rects.goal)
-	centre(els.goalHolder, 0, 0, rects.goal.w, rects.goal.h)
 	local gh = rects.goal.h
 	local tile = math.floor(gh * 0.72)
 	els.goalTileHolder.Size = UDim2.fromOffset(tile, tile)
@@ -1462,7 +1510,6 @@ end
 -- Pass 4 retention layer (Client/Retention): a goal that outranks the stage goals (something to claim, unspent
 -- skill points) and the always-visible next-unlock line under the goal.
 local goalOverride: Goals.Goal? = nil
-local nextUnlockLine: string? = nil
 local refreshGoalFn: () -> () = function() end
 
 local function richEscape(text: string): string
@@ -1513,6 +1560,7 @@ setGoalText = function(main: string)
 		end
 		withLine = false -- the objective matters more than the next-unlock hint
 	end
+	refitGoal()
 end
 
 -- pass 11 (docs/ftue11.md): during the wordless tutorial the goal card keeps its icon tile, bar and numbers only
@@ -1566,6 +1614,7 @@ local function applyGoalVisuals(g: Goals.Goal)
 	else
 		els.goalBar.frame.Visible = false
 	end
+	refitGoal()
 	local check = els.goalTile:FindFirstChild("Check")
 	if check then
 		check:Destroy()
@@ -1600,6 +1649,7 @@ local function playGoalComplete()
 			applyGoalVisuals(goal)
 			Motion.slideIn(group, "left", { distance = dist, dur = 0.32 })
 			goalAnimating = false
+			refitGoal()
 		end, { distance = dist, dur = 0.22 })
 	end)
 end
@@ -1632,11 +1682,15 @@ local function refreshGoal()
 		goalInitialised = true
 		setGoalText(goalTextFor(goal))
 		paintGoalReward()
+		local barWas = els.goalBar.frame.Visible
 		if goal.progress ~= nil then
 			els.goalBar.frame.Visible = true
 			els.goalBar.set(math.clamp(goal.progress, 0, 1), true)
 		else
 			els.goalBar.frame.Visible = false
+		end
+		if barWas ~= els.goalBar.frame.Visible then
+			refitGoal()
 		end
 	end
 	-- GoalCardSeen (Analytics.Funnel step 7): once the one-line card has been up for 2 s after income started,

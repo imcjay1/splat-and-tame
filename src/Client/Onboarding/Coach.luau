@@ -265,6 +265,18 @@ local function place(b: Bubble)
 		end
 		b.tail.Visible = false
 	end
+	-- clean11: no words (the done tick): a round badge the size of its icon, not a wide empty pill
+	if text == "" then
+		local sz = b.holder.Size
+		local side = sz.Y.Offset
+		b.holder.Position = UDim2.fromOffset(b.holder.Position.X.Offset + math.floor((sz.X.Offset - side) / 2), b.holder.Position.Y.Offset)
+		b.holder.Size = UDim2.fromOffset(side, side)
+		b.iconHolder.AnchorPoint = Vector2.new(0.5, 0.5)
+		b.iconHolder.Position = UDim2.fromScale(0.5, 0.5)
+	else
+		b.iconHolder.AnchorPoint = Vector2.new(0, 0.5)
+		b.iconHolder.Position = UDim2.new(0, 10, 0.5, 0)
+	end
 end
 
 -- The bubble's screen rect while it shows (the edge arrow keeps clear of it), else nil.
@@ -304,6 +316,11 @@ end
 function Coach.set(text: string?, icon: string?)
 	if icon then
 		currentIcon = icon
+	end
+	-- clean11: a wordless step has no line: no bubble at all (an empty white pill with a tick sat over the XP bar);
+	-- the world arrow or the HUD pointer is the one cue
+	if text == "" then
+		text = nil
 	end
 	if text == current then
 		return

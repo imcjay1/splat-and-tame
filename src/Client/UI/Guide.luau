@@ -199,9 +199,11 @@ function Guide.init()
 						e.top = topOf(e.target, pos)
 					end
 					e.arrow.setAt(Vector3.new(pos.X, e.top, pos.Z))
-					e.arrow.setVisible(not suppressed)
+					-- clean11: the arrow steps aside at the target, and the route line only draws while this beam's
+					-- arrow is the one cue on screen (CueArbiter)
+					e.arrow.setVisible(not suppressed and not near)
 					local ph = math.sin(t * (2 * math.pi / 1.2))
-					if root and not near and not suppressed then
+					if root and not near and not suppressed and e.arrow.granted() then
 						local ok, err = pcall(layRoute, e, root, pos, math.min(1, e.glowBase + ph * 0.08))
 						if not ok then
 							warn("Guide: " .. tostring(err))

@@ -12,6 +12,7 @@ local Workspace = game:GetService("Workspace")
 
 local Blocks7 = require(script.Parent.Blocks7)
 local ClientState = require(script.Parent.ClientState)
+local CueArbiter = require(script.Parent.CueArbiter)
 local Deps = require(script.Parent.Deps)
 local HatchCopy = require(script.Parent.HatchCopy)
 local NestModel = require(script.Parent.NestModel)
@@ -31,7 +32,7 @@ export type Hooks = { open: () -> (), toast: (text: string, tone: string) -> () 
 local hooks: Hooks? = nil
 
 type Spot = { part: BasePart, gui: BillboardGui, line: TextLabel, sub: TextLabel, icon: ImageLabel, prompt: ProximityPrompt, wobbling: boolean,
-	arrow: ImageLabel, tick: ImageLabel, dots: { Frame }, bobbing: boolean }
+	arrow: ImageLabel, tick: ImageLabel, dots: { Frame }, bobbing: boolean, cue: CueArbiter.Cue }
 local RING_DOTS = 12
 local spots: { [Instance]: Spot } = {}
 local told: { [string]: boolean } = {} -- "slot:startedAt" already announced as ready
@@ -85,7 +86,7 @@ local function build(inst: Instance)
 	gui.Name = "NestBoard"
 	gui.Size = UDim2.fromOffset(280, 110)
 	gui.StudsOffsetWorldSpace = Vector3.new(0, part.Size.Y / 2 + 3.2, 0)
-	gui.MaxDistance = 70
+	gui.MaxDistance = 40 -- clean11: BillboardRules "nest" (was 70)
 	gui.LightInfluence = 0
 	gui.ResetOnSpawn = false
 	gui.Adornee = part
@@ -182,13 +183,18 @@ local function build(inst: Instance)
 		end
 	end)
 	spots[inst] = { part = part, gui = gui, line = line, sub = sub, icon = icon :: ImageLabel, prompt = prompt, wobbling = false,
-		arrow = arrow, tick = tickIcon, dots = dots, bobbing = false }
+		arrow = arrow, tick = tickIcon, dots = dots, bobbing = false,
+		-- clean11: the nest's arrow is a guidance cue like any other: it draws only while CueArbiter grants it
+		cue = CueArbiter.cue("nest:" .. inst:GetFullName(), "nest", function(on: boolean)
+			arrow.Visible = on
+		end) }
 end
 
 local function drop(inst: Instance)
 	local s = spots[inst]
 	if s then
 		spots[inst] = nil
+		s.cue.drop()
 		s.gui:Destroy()
 		s.prompt:Destroy()
 	end
@@ -226,7 +232,7 @@ local function tick()
 		end
 		spot.tick.Visible = glyph.mode == "ready"
 		local wantArrow = glyph.mode == "empty"
-		spot.arrow.Visible = wantArrow
+		spot.cue.want(wantArrow)
 		if wantArrow ~= spot.bobbing then
 			spot.bobbing = wantArrow
 			Motion.cancelAll(spot.arrow)

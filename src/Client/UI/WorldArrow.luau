@@ -15,6 +15,7 @@ local Workspace = game:GetService("Workspace")
 local Motion = require(script.Parent.Motion)
 local Theme7 = require(script.Parent.Theme7)
 local M = require(script.Parent.WorldArrowModel)
+local CueArbiter = require(script.Parent.CueArbiter)
 local Paint = require(script.Parent.Parent:WaitForChild("Onboarding"):WaitForChild("Paint"))
 
 local WorldArrow = {}
@@ -23,19 +24,22 @@ export type Arrow = {
 	gui: BillboardGui,
 	setAt: (pos: Vector3) -> (),
 	setVisible: (on: boolean) -> (),
+	granted: () -> boolean,
 	setLook: (scale: number, alpha: number) -> (),
 	-- a frame above the arrow, `px` square, that bobs with it (the chest hint's chest disc)
 	badge: (px: number) -> Frame,
 	destroy: () -> (),
 }
 
-export type Opts = { ring: boolean? }
+-- kind: the CueArbiter priority kind (default from the name: Guide, GuideExtra, Stand, Chest, Guide_*)
+export type Opts = { ring: boolean?, kind: string? }
 
 type Live = {
 	gui: BillboardGui, anchor: Attachment, bob: Frame, art: Frame, badge: Frame?, ring: CylinderHandleAdornment?,
 	at: Vector3?, groundFor: Vector3?, visible: boolean, px: number, scale: number, alpha: number, badgePx: number, phase: number,
 }
 local live: { [BillboardGui]: Live } = {}
+local serial = 0
 local worldFolder: Folder? = nil
 local started = false
 local sizeClock = 0
@@ -189,7 +193,8 @@ function WorldArrow.new(name: string, opts: Opts?): Arrow
 			placeRing(l)
 		end
 	end
-	function api.setVisible(on: boolean)
+	-- clean11: the arrow only draws while CueArbiter grants it (one guidance cue on screen at a time)
+	local function draw(on: boolean)
 		if l.visible == on then
 			return
 		end
@@ -203,6 +208,15 @@ function WorldArrow.new(name: string, opts: Opts?): Arrow
 				l.ring.Visible = false
 			end
 		end
+	end
+	serial += 1
+	local cue = CueArbiter.cue("arrow:" .. name .. ":" .. serial, (opts and opts.kind) or CueArbiter.kindOfArrow(name), draw)
+	function api.setVisible(on: boolean)
+		cue.want(on)
+	end
+	-- is this arrow the one cue on screen?
+	function api.granted(): boolean
+		return cue.granted()
 	end
 	-- a dim guide (GuideModel styles): smaller and fainter
 	function api.setLook(scale: number, alpha: number)
@@ -238,6 +252,7 @@ function WorldArrow.new(name: string, opts: Opts?): Arrow
 		return b
 	end
 	function api.destroy()
+		cue.drop()
 		live[gui] = nil
 		gui:Destroy()
 		anchor:Destroy()
