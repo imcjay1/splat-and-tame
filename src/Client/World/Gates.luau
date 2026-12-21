@@ -122,7 +122,7 @@ local function buildPrompt(entry: Entry, parent: Part)
 	prompt.Parent = anchor
 	if PromptUi then
 		pcall(function()
-			PromptUi.style(prompt)
+			PromptUi.style(prompt, "StageGate")
 		end)
 	end
 	prompt.Triggered:Connect(function()

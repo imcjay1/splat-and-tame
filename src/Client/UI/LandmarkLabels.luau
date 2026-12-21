@@ -35,14 +35,14 @@ type Kind = { tag: string, icon: string, text: string?, feature: string?, merge:
 local World = Deps.World
 local KINDS: { [string]: Kind } = {
 	shop = { tag = World.Tags.EggStand, icon = "egg", text = "shop", feature = "EggShop", merge = true },
-	altar = { tag = World.Tags.EggAltar, icon = "egg", text = nil },
+	altar = { tag = World.Tags.EggAltar, icon = "egg", text = nil, feature = "EggShop" },
 	daily = { tag = World.Tags.DailyGiftChest, icon = "daily", text = "daily", feature = "DailyGift" },
 	rebirth = { tag = World.Tags.RebirthStand, icon = "rebirth", text = "rebirth", feature = "Rebirth" },
 	index = { tag = World.Tags.IndexBoard, icon = "index", text = "index", feature = "Index" },
 	leaderboard = { tag = World.Tags.Leaderboard, icon = "leaderboard", text = "leaderboard", merge = true },
 	luck = { tag = "LuckStand", icon = "stat_luck", text = "luck", feature = "luck_odds" },
-	portal = { tag = World.Tags.IslandGate, icon = "island", text = "portal" },
-	portal2 = { tag = "IslandPortal", icon = "island", text = "portal" },
+	portal = { tag = World.Tags.IslandGate, icon = "island", text = "portal", feature = "island_portal" },
+	portal2 = { tag = "IslandPortal", icon = "island", text = "portal", feature = "island_portal" },
 	skills = { tag = World.Tags.SkillShrine, icon = "skills", text = "skills", feature = "StatTree" },
 	forge = { tag = World.Tags.FusionForge, icon = "fuse", text = "forge", feature = "Fusion" },
 	custom = { tag = "LandmarkLabel", icon = "info", text = nil },

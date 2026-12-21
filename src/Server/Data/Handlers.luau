@@ -193,6 +193,18 @@ local function withTameAnnounce(player: Player, tame: { [string]: any })
 	DataService.announceTame(player, tame)
 end
 
+-- spawn11: what the client hides (FeatureGate) the server refuses too. nil = open; else the refusal to answer with.
+local function gate(player: Player, featureId: string): { [string]: any }?
+	local data = DataService.get(player)
+	if data == nil then
+		return { ok = false, code = "NotReady" }
+	end
+	if not FeatureGate.isUnlocked(data, featureId) then
+		return { ok = false, code = "Locked", data = { featureId = featureId } }
+	end
+	return nil
+end
+
 function Handlers.start()
 	Net.onInvoke("BuyUpgrade", function(player: Player, upgradeId: string, count: number?)
 		if count ~= nil and (count < 0 or count > 1000) then
@@ -236,6 +248,10 @@ function Handlers.start()
 	end)
 
 	Net.onInvoke("BuyStageEgg", function(player: Player, stageId: string)
+		local shut = gate(player, "EggShop")
+		if shut then
+			return shut
+		end
 		local data = DataService.get(player)
 		if data == nil then
 			return { ok = false, code = "NotReady" }
@@ -260,6 +276,10 @@ function Handlers.start()
 	-- 16 Dec: Open 3 / Open Max / Auto at an altar. Same checks as BuyStageEgg; every tame is announced (the
 	-- server-wide feed line for Legendary and better comes from withTameAnnounce).
 	Net.onInvoke("BuyStageEggs", function(player: Player, stageId: string, count: number)
+		local shut = gate(player, "EggShop")
+		if shut then
+			return shut
+		end
 		local data = DataService.get(player)
 		if data == nil then
 			return { ok = false, code = "NotReady" }
@@ -284,6 +304,10 @@ function Handlers.start()
 	end)
 
 	Net.onInvoke("BuyEgg", function(player: Player, slot: number)
+		local shut = gate(player, "EggShop")
+		if shut then
+			return shut
+		end
 		if not nearEggStand(player, slot) then
 			return { ok = false, code = "TooFar" }
 		end
@@ -299,6 +323,10 @@ function Handlers.start()
 	-- Pass 9: several pods of one kind in one call (Open 3, Open all). Same stand check as BuyEgg; every tame is
 	-- announced like a single buy.
 	Net.onInvoke("BuyEggs", function(player: Player, slot: number, count: number)
+		local shut = gate(player, "EggShop")
+		if shut then
+			return shut
+		end
 		if not nearEggStand(player, slot) then
 			return { ok = false, code = "TooFar" }
 		end
@@ -320,6 +348,10 @@ function Handlers.start()
 	end)
 
 	Net.onInvoke("ClaimDailyGift", function(player: Player)
+		local shut = gate(player, "DailyGift")
+		if shut then
+			return shut
+		end
 		local result = DataService.act(player, function(s, ctx)
 			return E.claimDaily(s, ctx)
 		end)
@@ -338,18 +370,30 @@ function Handlers.start()
 	end)
 
 	Net.onInvoke("ClaimIndexReward", function(player: Player, islandId: string)
+		local shut = gate(player, "Index")
+		if shut then
+			return shut
+		end
 		return DataService.act(player, function(s, ctx)
 			return E.claimIndexReward(s, ctx, islandId)
 		end)
 	end)
 
 	Net.onInvoke("Rebirth", function(player: Player, perkId: string?)
+		local shut = gate(player, "Rebirth")
+		if shut then
+			return shut
+		end
 		return DataService.act(player, function(s, ctx)
 			return E.rebirth(s, ctx, perkId)
 		end)
 	end)
 
 	Net.onInvoke("ClaimQuest", function(player: Player, questId: string)
+		local shut = gate(player, "Quests")
+		if shut then
+			return shut
+		end
 		return DataService.claimQuest(player, questId)
 	end)
 
@@ -371,6 +415,10 @@ function Handlers.start()
 	-- Pass 9 Paint Nest (R9): buy a pod and nest it; collect it once its time is up. Same stand check as BuyEgg for
 	-- the nesting buy; collecting happens at the nest (anywhere: the timer is the only gate, nothing can skip it).
 	Net.onInvoke("NestPod", function(player: Player, slot: number, tierId: string)
+		local shut = gate(player, "EggShop")
+		if shut then
+			return shut
+		end
 		if not nearEggStand(player, slot) then
 			return { ok = false, code = "TooFar" }
 		end

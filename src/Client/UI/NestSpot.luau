@@ -14,6 +14,7 @@ local Blocks7 = require(script.Parent.Blocks7)
 local ClientState = require(script.Parent.ClientState)
 local CueArbiter = require(script.Parent.CueArbiter)
 local Deps = require(script.Parent.Deps)
+local FeatureGateClient = require(script.Parent.FeatureGateClient)
 local HatchCopy = require(script.Parent.HatchCopy)
 local NestModel = require(script.Parent.NestModel)
 local Motion = require(script.Parent.Motion)
@@ -176,7 +177,7 @@ local function build(inst: Instance)
 	prompt.RequiresLineOfSight = false
 	prompt.Enabled = false -- on once a pod is nested (tick, NestModel.promptOn)
 	prompt.Parent = part
-	PromptUi.style(prompt) -- the shared Paintbox prompt card, like every other prompt
+	PromptUi.style(prompt, "PaintNest") -- the shared Paintbox prompt card, like every other prompt
 	prompt.Triggered:Connect(function()
 		if hooks then
 			hooks.open()
@@ -222,7 +223,7 @@ local function tick()
 	end
 	local glyph = NestModel.glyph(list)
 	local lit = NestModel.litDots(glyph.progress or 0, RING_DOTS)
-	local promptOn = NestModel.promptOn(list)
+	local promptOn = NestModel.promptOn(list) and FeatureGateClient.promptVisible("PaintNest")
 	for _, spot in spots do
 		spot.line.Text = glyph.time or ""
 		spot.sub.Text = ""

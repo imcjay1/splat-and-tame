@@ -22,6 +22,7 @@ local Config = require(Shared:WaitForChild("Config")) :: any
 local Net = require(Contracts:WaitForChild("Net")) :: any
 local World = require(Contracts:WaitForChild("World")) :: any
 local Analytics = require(Contracts:WaitForChild("Analytics")) :: any
+local FeatureGate = require(Shared:WaitForChild("Logic"):WaitForChild("FeatureGate"))
 local Logic = require(Shared:WaitForChild("Logic"):WaitForChild("Achievements"))
 
 local Bridge = require(script.Parent.SocialBridge)
@@ -193,6 +194,9 @@ local function onClaim(player: Player, achievementId: string): any
 	local d = Bridge.data(player)
 	if not d then
 		return fail("NotReady")
+	end
+	if not FeatureGate.isUnlocked(d, "Achievements") then
+		return fail("Locked") -- spawn11: hidden on the client, refused here
 	end
 	local why = Logic.canClaim(byId, achievementId, Logic.metrics(d, 0), d.achievements.claimed)
 	if why then

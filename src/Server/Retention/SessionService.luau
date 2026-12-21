@@ -19,6 +19,7 @@ local Events = require(Contracts:WaitForChild("Events")) :: any
 local Config = require(Shared:WaitForChild("Config")) :: any
 local S = require(Shared:WaitForChild("Logic"):WaitForChild("Sessions9")) :: any
 
+local FeatureGate = require(Shared:WaitForChild("Logic"):WaitForChild("FeatureGate"))
 local DataBridge = require(script.Parent.DataBridge)
 local StarterNestLogic = require(script.Parent.StarterNestLogic)
 
@@ -155,8 +156,12 @@ local function spinWheel(player: Player): any
 	if spinning[player] then
 		return { ok = false, code = "Busy" }
 	end
-	if not DataBridge.view(player) then
+	local view = DataBridge.view(player)
+	if not view then
 		return { ok = false, code = "NotReady" }
+	end
+	if not FeatureGate.isUnlocked(view, "DailyGift") then
+		return { ok = false, code = "Locked", data = { featureId = "DailyGift" } } -- spawn11: the wheel is a Daily tab
 	end
 	spinning[player] = true
 	local now = os.time()

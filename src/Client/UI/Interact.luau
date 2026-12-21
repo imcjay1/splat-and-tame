@@ -16,9 +16,9 @@ local WalkUp = require(script.Parent.WalkUp)
 
 local Interact = {}
 
-local function makePrompt(anchor: Part, props: { action: string, object: string?, distance: number?, hold: number? }): ProximityPrompt
+local function makePrompt(anchor: Part, props: { action: string, object: string?, distance: number?, hold: number?, gate: string }): ProximityPrompt
 	local p = Ui.prompt(anchor, props)
-	PromptUi.style(p)
+	PromptUi.style(p, props.gate)
 	return p
 end
 
@@ -128,12 +128,33 @@ local function runWalkUp(panels: any)
 	end)
 end
 
+-- spawn11 (prompt audit): the world build and the Luck stand's server script leave plain Roblox prompts in the world.
+-- `each(prompt)` runs on every one under a tagged instance that PromptUi has not styled, now and as they stream in.
+local function rawPrompts(tag: string, each: (ProximityPrompt) -> ())
+	local function look(d: Instance)
+		if d:IsA("ProximityPrompt") and not d:GetAttribute("SplatPromptUi") and d.Style == Enum.ProximityPromptStyle.Default
+			and not (d.Parent and d.Parent.Name == "InteractAnchor") then
+			each(d)
+		end
+	end
+	local function attach(inst: Instance)
+		for _, d in inst:GetDescendants() do
+			look(d)
+		end
+		inst.DescendantAdded:Connect(look)
+	end
+	for _, inst in CollectionService:GetTagged(tag) do
+		attach(inst)
+	end
+	CollectionService:GetInstanceAddedSignal(tag):Connect(attach)
+end
+
 function Interact.init(openPanel: (string, any?) -> (), panels: any?)
 	if panels then
 		runWalkUp(panels)
 	end
 	hook(Tags.EggStand, function(inst, anchor)
-		local prompt = makePrompt(anchor, { action = Copy.prompts.eggs.action, object = Copy.prompts.eggs.object, distance = Deps.World.EggStandBuyRadius })
+		local prompt = makePrompt(anchor, { gate = "EggStand", action = Copy.prompts.eggs.action, object = Copy.prompts.eggs.object, distance = Deps.World.EggStandBuyRadius })
 		local function open()
 			Audio.play("uiOpen", 0.7)
 			openPanel("eggs", { slot = inst:GetAttribute("Slot") })
@@ -146,19 +167,19 @@ function Interact.init(openPanel: (string, any?) -> (), panels: any?)
 		return Vector3.new(at.x, at.y, at.z), reach
 	end)
 	hook(Tags.DailyGiftChest, function(_, anchor)
-		local prompt = makePrompt(anchor, { action = Copy.prompts.daily.action, object = Copy.prompts.daily.object, distance = 12 })
+		local prompt = makePrompt(anchor, { gate = "DailyGiftChest", action = Copy.prompts.daily.action, object = Copy.prompts.daily.object, distance = 12 })
 		prompt.Triggered:Connect(function()
 			openPanel("daily")
 		end)
 	end)
 	hook(Tags.RebirthStand, function(_, anchor)
-		local prompt = makePrompt(anchor, { action = Copy.prompts.rebirth.action, object = Copy.prompts.rebirth.object, distance = 12 })
+		local prompt = makePrompt(anchor, { gate = "RebirthStand", action = Copy.prompts.rebirth.action, object = Copy.prompts.rebirth.object, distance = 12 })
 		prompt.Triggered:Connect(function()
 			openPanel("rebirth")
 		end)
 	end)
 	hook(Tags.IndexBoard, function(_, anchor)
-		local prompt = makePrompt(anchor, { action = Copy.prompts.index.action, object = Copy.prompts.index.object, distance = 12 })
+		local prompt = makePrompt(anchor, { gate = "IndexBoard", action = Copy.prompts.index.action, object = Copy.prompts.index.object, distance = 12 })
 		prompt.Triggered:Connect(function()
 			openPanel("index")
 		end)
@@ -178,13 +199,24 @@ function Interact.init(openPanel: (string, any?) -> (), panels: any?)
 			return
 		end
 		local egg = Deps.Config.StageEggById[stage.eggId]
-		local prompt = makePrompt(anchor, { action = Copy.prompts.stageEgg.action, object = if egg then egg.displayName else stage.displayName, distance = 14 })
+		local prompt = makePrompt(anchor, { gate = "EggAltar", action = Copy.prompts.stageEgg.action, object = if egg then egg.displayName else stage.displayName, distance = 14 })
 		local function open()
 			Audio.play("uiOpen", 0.7)
 			openPanel("stageEgg", { stageId = stageId })
 		end
 		prompt.Triggered:Connect(open)
 		autoOpen(prompt, "stageEgg", open, inst)
+	end)
+	-- the altar's own built-in prompt ("Interact") does nothing: ours above is the one
+	rawPrompts(Tags.EggAltar, function(p: ProximityPrompt)
+		p.Enabled = false
+	end)
+	-- the Luck stand's prompt is the server's (LuckService); it gets the shared card and the gate here
+	rawPrompts("LuckStand", function(p: ProximityPrompt)
+		p.ActionText = Copy.prompts.luck.action
+		p.ObjectText = Copy.prompts.luck.object
+		p:SetAttribute("PromptIcon", "stat_luck")
+		PromptUi.style(p, "LuckStand")
 	end)
 end
 

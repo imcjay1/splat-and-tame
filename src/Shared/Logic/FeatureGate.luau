@@ -10,6 +10,7 @@
 --   FeatureGate.list()                         every feature, in unlock order
 --   FeatureGate.get(featureId), FeatureGate.reveal(featureId), FeatureGate.register(def)
 --   FeatureGate.hud[slotId]                    the feature behind each HUD slot ("always" = never hidden)
+--   FeatureGate.prompts[gateId], .panels[name] the same for world prompts and panels (promptVisible, panelAllowed)
 --   FeatureGate.tutorialDone(data)             the wordless tutorial is over: reveal cards and the reward queue run
 --   FeatureGate.earlyPhase(data)               the first-session phase (tutorial through stage 3): every on-screen
 --                                              line is icons and numbers (UI/EarlyCopy, tests/qa11c_wordless)
@@ -44,7 +45,7 @@ local features: { Feature } = {
 	{ id = "StandPaint", rule = { stage = 2 }, reveal = { icon = "stat_paint", words = "Bigger splats", demo = "grow" }, surfaces = { "stand" } },
 	{ id = "OfflineEarnings", rule = { stage = 2 }, reveal = { icon = "clock", words = "Earn while away", demo = "coins" }, surfaces = { "pen board chip" } },
 	{ id = "Quests", rule = { stage = 2 }, reveal = { icon = "quests", words = "Quests give prizes", demo = "tap" }, surfaces = { "hud:quests" } },
-	{ id = "StatTree", rule = { level = 3 }, reveal = { icon = "skills", words = "Pick new powers", demo = "grow" }, surfaces = { "hud:skills" } },
+	{ id = "StatTree", rule = { level = 3, tutorial = true }, reveal = { icon = "skills", words = "Pick new powers", demo = "grow" }, surfaces = { "hud:skills" } },
 	{ id = "Achievements", rule = { stage = 3 }, reveal = { icon = "medal", words = "Earn medals", demo = "spin" }, surfaces = { "hud:achievements" } },
 	{ id = "Pets", rule = { stage = 3 }, reveal = { icon = "pets", words = "Pets fight with you", demo = "fly" }, surfaces = { "hud:pets" } },
 	{ id = "StandRange", rule = { stage = 3 }, reveal = { icon = "stat_range", words = "Reach further", demo = "grow" }, surfaces = { "stand" } },
@@ -63,7 +64,7 @@ local features: { Feature } = {
 	{ id = "Rebirth", rule = { stage = 36 }, reveal = { icon = "rebirth", words = "Rebirth for more", demo = "spin" }, surfaces = { "hud:rebirth", "rebirth stand" } },
 	-- pass 11 contract ids for the parallel builders (W3 luck odds panel, W4 one-page tree, W5 map pins)
 	{ id = "luck_odds", rule = { tames = 6, tutorial = true }, reveal = { icon = "stat_luck", words = "Your lucky odds", demo = "spin" }, surfaces = { "luck odds panel" } },
-	{ id = "skilltree", aliasOf = "StatTree", rule = { level = 3 }, reveal = { icon = "skills", words = "Pick new powers", demo = "grow" }, surfaces = { "skill tree screen" } },
+	{ id = "skilltree", aliasOf = "StatTree", rule = { level = 3, tutorial = true }, reveal = { icon = "skills", words = "Pick new powers", demo = "grow" }, surfaces = { "skill tree screen" } },
 	{ id = "map_pins", aliasOf = "TravelMap", rule = { stage = 5 }, reveal = { icon = "map", words = "Find eggs and stands", demo = "fly" }, surfaces = { "map panel pins" } },
 	-- pass 11 island11: the island portal on the summit (stage 20): its buy card and its guidance beam
 	{ id = "island_portal", rule = { stage = 20 }, reveal = { icon = "island", words = "Portal to new islands", demo = "fly" }, surfaces = { "summit island portal", "hub island arches" } },
@@ -80,6 +81,25 @@ FeatureGate.hud = {
 	quests = "Quests", pets = "Pets", skills = "StatTree", index = "Index", shop = "Shop", map = "TravelMap",
 	daily = "DailyGift", goals = "Goals", rebirth = "Rebirth", achievements = "Achievements",
 	settings = "always", players = "always",
+} :: { [string]: string }
+
+-- spawn11: every kind of world prompt and the feature that shows it ("always" = never hidden, "tutorial" = once the
+-- wordless tutorial is over). PromptUi.style takes one of these ids; a prompt with no id, or an id not listed, never
+-- shows (tests/spawn11.spec.luau reads every ProximityPrompt in src).
+FeatureGate.prompts = {
+	EggStand = "EggShop", EggAltar = "EggShop", DailyGiftChest = "DailyGift", RebirthStand = "Rebirth", IndexBoard = "Index",
+	SkillShrine = "StatTree", FusionForge = "Fusion", LuckStand = "luck_odds",
+	GroupBoard = "tutorial", PlayerCard = "tutorial", PaintNest = "tutorial",
+	StageGate = "always", StageChest = "always",
+} :: { [string]: string }
+
+-- spawn11: every panel and the feature behind it. Panels.open refuses a locked one whoever asks (a prompt, a toast,
+-- the goal card), and until the tutorial is over only the "always" ones open: no tutorial step uses a panel.
+FeatureGate.panels = {
+	quests = "Quests", pets = "Pets", skills = "StatTree", index = "Index", shop = "Shop", map = "TravelMap",
+	daily = "DailyGift", goals = "Goals", rebirth = "Rebirth", achievements = "Achievements",
+	eggs = "EggShop", stageEgg = "EggShop", nest = "tutorial", profile = "tutorial", offline = "tutorial", unlock = "tutorial",
+	settings = "always", more = "always",
 } :: { [string]: string }
 
 local function num(v: any, default: number): number
@@ -136,6 +156,8 @@ end
 function FeatureGate.isUnlocked(data: any, featureId: string): boolean
 	if featureId == "always" then
 		return true
+	elseif featureId == "tutorial" then
+		return FeatureGate.tutorialDone(data)
 	end
 	local f = byId[featureId]
 	if f == nil then
@@ -151,6 +173,21 @@ function FeatureGate.hudVisible(data: any, slotId: string): boolean
 		return false
 	end
 	return FeatureGate.isUnlocked(data, id)
+end
+
+-- May the world prompt of kind `gateId` show? No id, or one that is not listed: never.
+function FeatureGate.promptVisible(data: any, gateId: string?): boolean
+	local id = if gateId then FeatureGate.prompts[gateId] else nil
+	return id ~= nil and FeatureGate.isUnlocked(data, id)
+end
+
+-- May panel `name` open? A panel that is not listed never opens.
+function FeatureGate.panelAllowed(data: any, name: string): boolean
+	local id = FeatureGate.panels[name]
+	if id == nil then
+		return false
+	end
+	return id == "always" or (FeatureGate.tutorialDone(data) and FeatureGate.isUnlocked(data, id))
 end
 
 function FeatureGate.get(featureId: string): Feature?

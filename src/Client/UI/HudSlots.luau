@@ -184,6 +184,14 @@ function HudSlots.register(spec: SlotSpec): Slot
 	holder.Name = "Slot_" .. spec.id
 	hookGate()
 	holder.Visible = not gated(spec.id)
+	-- spawn11: UiKit shows a button's holder whenever its face is shown, and Locks shows the face as soon as the
+	-- server's rule opens (Index: the first tame), before FeatureGate's (the tutorial too). list() leaves a gated slot
+	-- out of the layout, so it drew half off the left edge at the rail's corner. Only the gate may show a slot.
+	holder:GetPropertyChangedSignal("Visible"):Connect(function()
+		if holder.Visible and gated(spec.id) then
+			holder.Visible = false
+		end
+	end)
 	if container then
 		holder.Parent = container
 	end

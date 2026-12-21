@@ -106,7 +106,7 @@ local function worldPos(prompt: ProximityPrompt): Vector3?
 end
 
 ------------------------------------------------------------------------ registry and keys
-type Reg = { id: string, prompt: ProximityPrompt, key: Enum.KeyCode, pad: Enum.KeyCode }
+type Reg = { id: string, gate: string?, prompt: ProximityPrompt, key: Enum.KeyCode, pad: Enum.KeyCode }
 local reg: { [ProximityPrompt]: Reg } = {}
 local shown: { [ProximityPrompt]: boolean } = {}
 local current: ProximityPrompt? = nil
@@ -840,7 +840,7 @@ local function choose()
 		for p in shown do
 			local r = reg[p]
 			local at = worldPos(p)
-			if r and at and p.Enabled and p.Parent and p:IsDescendantOf(Workspace) then
+			if r and at and p.Enabled and p.Parent and p:IsDescendantOf(Workspace) and FeatureGateClient.promptVisible(r.gate) then
 				local kind = lookOf(p)
 				local onScreen: boolean? = nil
 				if cam then
@@ -931,9 +931,14 @@ local function start()
 	end)
 end
 
+-- spawn11: prompts whose Enabled only the gate decides; for the rest the owner switches it too (a stand hidden by
+-- StandGate, a nest with nothing in it, an opened chest), and choose() alone keeps a locked one away.
+local GATE_OWNS_ENABLED = { DailyGiftChest = true, IndexBoard = true, SkillShrine = true, FusionForge = true, PlayerCard = true, EggAltar = true }
+
 -- Switch `prompt` to the shared Paintbox card. Idempotent. The prompt keeps its own Triggered handlers; PromptUi only
--- decides which one is live and draws it.
-function PromptUi.style(prompt: ProximityPrompt)
+-- decides which one is live and draws it. `gate` is its FeatureGate.prompts id: until that feature is open the prompt
+-- is absent (no card, no key, not enabled).
+function PromptUi.style(prompt: ProximityPrompt, gate: string)
 	if prompt:GetAttribute("SplatPromptUi") then
 		return
 	end
@@ -943,9 +948,20 @@ function PromptUi.style(prompt: ProximityPrompt)
 	nextId += 1
 	local key = if prompt.KeyboardKeyCode ~= NO_KEY then prompt.KeyboardKeyCode else Enum.KeyCode.E
 	local pad = if prompt.GamepadKeyCode ~= NO_KEY then prompt.GamepadKeyCode else Enum.KeyCode.ButtonX
-	reg[prompt] = { id = string.format("p%05d", nextId), prompt = prompt, key = key, pad = pad }
+	reg[prompt] = { id = string.format("p%05d", nextId), gate = gate, prompt = prompt, key = key, pad = pad }
 	giveKeys(prompt, false)
+	local unwatch: (() -> ())? = nil
+	if GATE_OWNS_ENABLED[gate] then
+		local function sync()
+			prompt.Enabled = FeatureGateClient.promptVisible(gate)
+		end
+		unwatch = FeatureGateClient.onChanged(sync)
+		sync()
+	end
 	prompt.Destroying:Connect(function()
+		if unwatch then
+			unwatch()
+		end
 		reg[prompt] = nil
 		shown[prompt] = nil
 		if current == prompt then

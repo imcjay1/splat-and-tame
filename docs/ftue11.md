@@ -69,3 +69,9 @@ Branch `ftue/nolook11`. Cameron, 21 Dec 2026: a 7-year-old with the sound off an
 - Island portals: no leftover glider pad art (Meadow_20, Candy_20, Crystal_20, Storm_01); the beacon is world-vertical (attachment set after parenting; the client re-sets old builds); level-gated gates give a "Reach level N" goal and never guide to the locked portal.
 - Goal card centre-anchored (it sat half a card right and was cut off). Summary tiles shorten big numbers (370K).
 - DevHooks: `tame`, `tamen`, `setlevel`, `setindex`, `fire` (Server/Data/DevCommands header).
+
+## Spawn, prompt and panel gates (fix/spawn11)
+- Spawning is the server's: `World/SpawnHold.server` turns `CharacterAutoLoads` off before anything yields and makes every character (first spawn, death, a character lost to the void). The first one waits for the player's own `RespawnLocation` (set from the plot, never the save), 6 s at most; a character made before the pad was known is moved to it. Rules in `Logic/SpawnHold`, tests in `tests/spawn11`.
+- `FeatureGate.prompts` lists every world prompt kind and `FeatureGate.panels` every panel. `PromptUi.style(prompt, gateId)` keeps a locked prompt away; `Panels.open` refuses a locked panel whoever asks, and every panel but Settings and More until the tutorial ends. The server refuses the same actions (`Locked`).
+- The Skills button, shrine and tree also wait for the tutorial (level 3 can come first).
+- A HUD slot shows only when FeatureGate says so (Locks showed Index after the first tame, before the layout had a place for it).

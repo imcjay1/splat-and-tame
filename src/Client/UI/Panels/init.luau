@@ -17,6 +17,7 @@ local BlasterLink = require(script.Parent.BlasterLink)
 local ClientEvents = require(script.Parent.ClientEvents)
 local ClientState = require(script.Parent.ClientState)
 local Deps = require(script.Parent.Deps)
+local FeatureGateClient = require(script.Parent.FeatureGateClient)
 local Layout = require(script.Parent.Layout)
 local PanelClose = require(script.Parent.PanelClose)
 local PanelNav = require(script.Parent.PanelNav)
@@ -630,6 +631,10 @@ end
 function Panels.open(name: string, args: any?)
 	local mod = modules[name]
 	if not mod then
+		return
+	end
+	-- spawn11: the one door every opener goes through (the Daily Gift chest's prompt opened Gifts mid-tutorial)
+	if not FeatureGateClient.panelAllowed(name) then
 		return
 	end
 	-- pass 11: a full-screen screen of its own (the one-page skill tree) takes over instead of the panel window

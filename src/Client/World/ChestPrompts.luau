@@ -34,7 +34,7 @@ end
 local function style(chest: Instance)
 	for _, d in chest:GetDescendants() do
 		if d:IsA("ProximityPrompt") then
-			if d.ActionText == "" then
+			if d.ActionText == "" or d.ActionText == "Interact" then -- "Interact" is a ProximityPrompt's default
 				d.ActionText = WorldCopy.chestAction
 			end
 			if d.ObjectText == "" then
@@ -42,7 +42,7 @@ local function style(chest: Instance)
 			end
 			if PromptUi then
 				pcall(function()
-					PromptUi.style(d)
+					PromptUi.style(d, "StageChest")
 				end)
 			end
 		end

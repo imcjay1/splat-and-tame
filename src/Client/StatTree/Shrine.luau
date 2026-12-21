@@ -1,7 +1,7 @@
 --!strict
 -- The Skill Shrine in the hub (Roblox runtime): anything tagged World.Tags.SkillShrine gets a walk-up prompt that
 -- opens the stat tree. The orchestrator places and tags the model; nothing here builds geometry. While the feature
--- is locked the prompt still shows, and using it says what unlocks Skills (TreeController.open goes through Locks).
+-- is locked the prompt is absent (spawn11: FeatureGate.prompts.SkillShrine).
 
 local CollectionService = game:GetService("CollectionService")
 
@@ -37,7 +37,7 @@ local function attach(inst: Instance)
 			local prompt: ProximityPrompt = Ui.prompt(made, {
 				action = TreeCopy.prompt.action, object = TreeCopy.prompt.object, distance = REACH + math.max(size.X, size.Z) / 2,
 			})
-			PromptUi.style(prompt)
+			PromptUi.style(prompt, "SkillShrine")
 			prompt.Triggered:Connect(function()
 				Audio.play("uiOpen", 0.7)
 				TreeController.open(nil)
