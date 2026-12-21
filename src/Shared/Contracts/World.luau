@@ -84,6 +84,7 @@ World.Tags = {
 	LandmarkFar = "LandmarkFar", -- attribute IslandId
 	SpawnZone = "SpawnZone", -- stage spawn Parts, attribute StageId (WorldService.getStageSpawnZones)
 	GliderPad = "GliderPad", -- attributes StageId, To (StageId it glides to)
+	IslandPortal = "IslandPortal", -- pass 11 island11: Part in an island portal doorway, attributes StageId (where it stands), To (StageId it opens and carries to), Back (true on the way-back portal on an island's stage 1); Shared/Logic/IslandPortal
 	Summit = "Summit", -- Part on each island summit, attribute Badge (badge key)
 	IslandFarLod = "IslandFarLod", -- Model ReplicatedStorage.WorldLod.<IslandId> (was Islands.<IslandId>.FarLod until 13 Dec 2026), attribute IslandId; the client shows a clone only beyond the hide distance and hides the island's Stages, Landmark and Shell massif cells and chunks locally meanwhile; Shell.Rim and Shell.Underside (Persistent, the island's outside) stay drawn (13 Dec 2026)
 	Board = "Board", -- Part: a world sign plate painted by Shared/Boards/BoardPainter (attributes BoardKind "portal"|"stage"|"plot", Key)

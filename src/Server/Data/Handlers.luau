@@ -13,6 +13,7 @@ local Config = require(Shared:WaitForChild("Config"))
 local Gates = require(Shared:WaitForChild("Logic"):WaitForChild("Gates"))
 local HomeStart = require(Shared:WaitForChild("Logic"):WaitForChild("HomeStart"))
 local FeatureGate = require(Shared:WaitForChild("Logic"):WaitForChild("FeatureGate"))
+local IslandPortal = require(Shared:WaitForChild("Logic"):WaitForChild("IslandPortal"))
 
 local DataService = require(script.Parent.DataService)
 local E = DataService.engine
@@ -63,6 +64,32 @@ local function homeDistance(player: Player): number?
 end
 
 local warnedNoTagged: { [string]: boolean } = {}
+-- Pass 11 island11: an island's stage 1 opens from its island portal (the summit portal of the island before: tag
+-- IslandPortal, attribute To) or from the hub's arch to that island (IslandGate, IslandId), so a player who finished an
+-- island can buy the next one where they stand (its own gate is out of reach on the next island). Logic/IslandPortal.
+local function nearIslandPortal(player: Player, stageId: string): boolean
+	if not IslandPortal.isIslandGate(stageId) then
+		return false
+	end
+	local pos = rootPosition(player)
+	if pos == nil then
+		return false
+	end
+	for _, inst in CollectionService:GetTagged(World.Tags.IslandPortal) do
+		local to = inst:GetAttribute("To")
+		if type(to) == "string" and IslandPortal.covers({ to = to }, stageId, distanceToInstance(inst, pos)) then
+			return true
+		end
+	end
+	for _, inst in CollectionService:GetTagged(World.Tags.IslandGate) do
+		local isl = inst:GetAttribute("IslandId")
+		if type(isl) == "string" and IslandPortal.covers({ islandId = isl }, stageId, distanceToInstance(inst, pos)) then
+			return true
+		end
+	end
+	return false
+end
+
 local function nearStageTagged(player: Player, tag: string, stageId: string, radius: number): boolean
 	local pos = rootPosition(player)
 	local any = false
@@ -201,7 +228,8 @@ function Handlers.start()
 		-- tutorial never sends a new player ~200 studs to Clover Steps; every other gate still needs the player there
 		local fromHome = HomeStart.gateFromHome((Config.FirstSession :: any).home, Config.StageById[stageId].order,
 			FeatureGate.tutorialDone(data), homeDistance(player))
-		if not fromHome and not nearStageTagged(player, World.Tags.StageGate, stageId, Config.Economy.stage.gateRadius) then
+		if not fromHome and not nearIslandPortal(player, stageId)
+			and not nearStageTagged(player, World.Tags.StageGate, stageId, Config.Economy.stage.gateRadius) then
 			return { ok = false, code = "TooFar" }
 		end
 		return DataService.unlockStage(player, stageId)

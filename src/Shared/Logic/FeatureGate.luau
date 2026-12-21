@@ -65,6 +65,8 @@ local features: { Feature } = {
 	{ id = "luck_odds", rule = { tames = 6, tutorial = true }, reveal = { icon = "stat_luck", words = "Your lucky odds", demo = "spin" }, surfaces = { "luck odds panel" } },
 	{ id = "skilltree", aliasOf = "StatTree", rule = { level = 3 }, reveal = { icon = "skills", words = "Pick new powers", demo = "grow" }, surfaces = { "skill tree screen" } },
 	{ id = "map_pins", aliasOf = "TravelMap", rule = { stage = 5 }, reveal = { icon = "map", words = "Find eggs and stands", demo = "fly" }, surfaces = { "map panel pins" } },
+	-- pass 11 island11: the island portal on the summit (stage 20): its buy card and its guidance beam
+	{ id = "island_portal", rule = { stage = 20 }, reveal = { icon = "island", words = "Portal to new islands", demo = "fly" }, surfaces = { "summit island portal", "hub island arches" } },
 }
 
 local byId: { [string]: Feature } = {}

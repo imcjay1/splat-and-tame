@@ -468,6 +468,8 @@ def storm_01(spec):
     kite_wreck(s, 36, -6, 90)
     group(s, -46, -22, 0, [(MARSH[0], 0, 0), (MARSH[1], 8, 4), ("N_Rock_M_B", -4, 8)])
     dress(s, [(VANE[0], -4, 20), ("St_RainBarrel_A", 14, 52), ("St_RainBarrel_B", 20, 52)])
+    # pass 11 island11: the way back to the Glassreach summit portal
+    s.func["islandPortal"] = {"p": [10, 0, 38], "yaw": 270, "to": "Crystal_20", "back": True}
     return finish(s, [(ROCKS, 3, {"spacing": 3})], budget=37000,
                   spawn=[{"p": [0, 0, 30], "size": [90, 12, 50]}, {"p": [-20, 0, -10], "size": [50, 12, 40]}])
 
