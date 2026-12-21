@@ -208,7 +208,10 @@ function TreeController.start()
 				tab = i
 			end
 		end
-		pcall(Panels.open, "skills", if tab then { tab = tab, branch = branch } else nil)
+		local okO, errO = pcall(Panels.open, "skills", if tab then { tab = tab, branch = branch } else nil)
+		if not okO then
+			warn("TreeController: opening the skill tree failed: " .. tostring(errO))
+		end
 	end)
 	opener = function(branch: string?)
 		openPanel(branch)

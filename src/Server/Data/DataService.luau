@@ -1128,6 +1128,43 @@ function DataService.devUnlock(player: Player, target: string): boolean
 	return okUnlock
 end
 
+-- Pass 11 QA1 dev hooks (Studio only). Tier luck pin and forced tier live on the session (never saved).
+function DataService.devLuck(player: Player, mult: number?): boolean
+	if not RunService:IsStudio() then
+		return false
+	end
+	local ok = false
+	DataService.act(player, function(s)
+		s.devTierLuck = mult
+		ok = true
+	end)
+	return ok
+end
+
+function DataService.devForceTier(player: Player, tier: string?): boolean
+	if not RunService:IsStudio() then
+		return false
+	end
+	local ok = false
+	DataService.act(player, function(s)
+		s.devForceTier = tier
+		ok = true
+	end)
+	return ok
+end
+
+-- Ends the wordless tutorial the way finishing it does (FeatureGate.tutorialDone reads onboarding.done).
+function DataService.devTutorialDone(player: Player): boolean
+	if not RunService:IsStudio() then
+		return false
+	end
+	local ok = false
+	DataService.act(player, function(s)
+		ok = E.setOnboarding(s, s.data.onboarding.step or 1, true)
+	end)
+	return ok
+end
+
 -- Dev only: plain-table summary for the tester's tooling.
 function DataService.devState(player: Player): { [string]: any }?
 	if not RunService:IsStudio() then

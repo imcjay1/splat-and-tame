@@ -77,7 +77,21 @@ CameraRig.RAY_OFFSETS = { { 0, 0 }, { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }
 -- Alternative orbit angles tried when the wanted one is cramped, in radians from the wanted yaw. Nearest first.
 CameraRig.YAW_DELTAS = { 0, 0.5, -0.5, 1.0, -1.0, 1.6, -1.6, math.pi }
 
-export type Candidate = { delta: number, len: number, wantLen: number, blocked: boolean }
+export type Candidate = { delta: number, len: number, wantLen: number, blocked: boolean, occluded: boolean?, lift: number? }
+
+-- Pass 11 QA1 (the jackpot ended inside a bush, screen flat green): heights tried above the wanted one, in studs, when
+-- every yaw at the wanted height is occluded. A candidate is occluded when the camera spot sits inside scenery or the
+-- line from the camera back to the subject hits something first (a ray that STARTS inside a bush never sees it, so the
+-- old look-to-camera cast alone missed bushes round the subject).
+CameraRig.LIFTS = { 0, 4, 8, 14 }
+
+-- True when the reverse cast (camera spot to look point) hit solid scenery before `share` of the way.
+function CameraRig.occluded(reverseHit: number?, wantLen: number, inside: boolean?, share: number?): boolean
+	if inside then
+		return true
+	end
+	return reverseHit ~= nil and reverseHit < wantLen * (share or 0.9)
+end
 
 -- Higher is clearer: the share of the wanted distance that survives the pull-in, minus a small cost for turning away
 -- from the wanted angle, with a heavy penalty for a spot that is still blocked at the floor.
@@ -86,7 +100,30 @@ function CameraRig.score(c: Candidate): number
 	if c.blocked then
 		s -= 1
 	end
+	if c.occluded then
+		s -= 2
+	end
+	s -= 0.03 * (c.lift or 0)
 	return s
+end
+
+-- Picks the clearest (yaw delta, lift) pair. The current pair is kept unless another beats it by more than `margin`.
+function CameraRig.pickView(cands: { Candidate }, curDelta: number, curLift: number, margin: number?): (number, number)
+	local bestD, bestL, bestScore = curDelta, curLift, -math.huge
+	local curScore = -math.huge
+	for _, c in cands do
+		local sc = CameraRig.score(c)
+		if c.delta == curDelta and (c.lift or 0) == curLift then
+			curScore = sc
+		end
+		if sc > bestScore + 1e-9 then
+			bestD, bestL, bestScore = c.delta, c.lift or 0, sc
+		end
+	end
+	if curScore > -math.huge and bestScore - curScore <= (margin or 0.08) then
+		return curDelta, curLift
+	end
+	return bestD, bestL
 end
 
 -- Picks the yaw delta with the clearest view. `current` is the delta in use now: it is kept unless another one beats

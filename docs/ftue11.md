@@ -30,3 +30,12 @@ Branch `ftue/nolook11`. Cameron, 21 Dec 2026: a 7-year-old with the sound off an
 | --- | --- | --- | --- |
 | main a83a350b (before) | 30.0 min | 10.2 min | 33.2% |
 | this branch | 30.6 min | 10.7 min | 33.4% |
+
+## QA1 fixes (fix/pass11-qa1)
+- Skill tree blank: RadialView read `T7.colour` (Theme7 has `colours`); swallowed pcalls in Panels/TreeController/RadialView now `warn`. `tests/qa11_theme_keys` checks every Theme7 field read in src/Client.
+- The tutorial hold covers every centre/top-centre producer: Present (FirstSessionModel), Toasts (paused), and `UI/TutorialHold` for the rest (Retention level-up banner, Banners, old-stage banner). `tests/qa11_hold` lists them.
+- Tutorial-phase text is icons and numbers only (`UI/TutorialText`): goal card next-unlock line and reward tail hidden, gate chip "640", stage title hidden, Continue is an arrow, nest sign is a pod, a bobbing arrow, a ring of dots and a clock. `tests/qa11_tutorial_text`.
+- Jackpot camera: occlusion is checked from the camera side and for a camera inside scenery; higher spots (`CameraRig.LIFTS`) are tried when every angle is occluded.
+- Players tile on every device; Stage Map icon-led with a reliable close (stale windows and cancelled closes end with no blur); plot signs move to the first spot clear of HUD blocks (`Hud.blockRects`, `HubSignLogic.pickSpot`).
+- Pen models carry `LuckTier` (World.CreatureAttributes); LuckAura finds pen copies by `PenUid`.
+- DevHooks (Studio only): `luck <mult>`, `tutorial_done`, `forcetier <tier>`. EconBudget `FirstHatch` source.

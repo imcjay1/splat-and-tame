@@ -30,7 +30,9 @@ local TAG = Deps.World.Tags.PaintNest or "PaintNest"
 export type Hooks = { open: () -> (), toast: (text: string, tone: string) -> () }
 local hooks: Hooks? = nil
 
-type Spot = { part: BasePart, gui: BillboardGui, line: TextLabel, sub: TextLabel, icon: ImageLabel, prompt: ProximityPrompt, wobbling: boolean }
+type Spot = { part: BasePart, gui: BillboardGui, line: TextLabel, sub: TextLabel, icon: ImageLabel, prompt: ProximityPrompt, wobbling: boolean,
+	arrow: ImageLabel, tick: ImageLabel, dots: { Frame }, bobbing: boolean }
+local RING_DOTS = 12
 local spots: { [Instance]: Spot } = {}
 local told: { [string]: boolean } = {} -- "slot:startedAt" already announced as ready
 
@@ -92,19 +94,57 @@ local function build(inst: Instance)
 	icon.BackgroundTransparency = 1
 	icon.Size = UDim2.fromOffset(44, 44)
 	icon.AnchorPoint = Vector2.new(0.5, 0)
-	icon.Position = UDim2.fromScale(0.5, 0)
+	icon.Position = UDim2.new(0.5, 0, 0, 8)
 	icon.Image = ""
 	icon.Parent = gui
+	-- pass 11 QA1: wordless sign. A ring of dots round the pod fills as it hatches; an arrow points down at the
+	-- empty nest; a tick shows when a pod is ready.
+	local dots: { Frame } = {}
+	for i = 1, RING_DOTS do
+		local a = (i - 1) / RING_DOTS * math.pi * 2 - math.pi / 2
+		local d = Instance.new("Frame")
+		d.Name = "RingDot" .. i
+		d.Size = UDim2.fromOffset(8, 8)
+		d.AnchorPoint = Vector2.new(0.5, 0.5)
+		d.Position = UDim2.new(0.5, math.cos(a) * 28, 0, 30 + math.sin(a) * 28)
+		d.BackgroundColor3 = Ui.rgb(T.colours.ink)
+		d.BorderSizePixel = 0
+		d.Visible = false
+		local c = Instance.new("UICorner")
+		c.CornerRadius = UDim.new(1, 0)
+		c.Parent = d
+		d.Parent = gui
+		table.insert(dots, d)
+	end
+	local arrow = Instance.new("ImageLabel")
+	arrow.Name = "Arrow"
+	arrow.BackgroundTransparency = 1
+	arrow.Size = UDim2.fromOffset(40, 40)
+	arrow.AnchorPoint = Vector2.new(0.5, 0)
+	arrow.Position = UDim2.fromOffset(140, 64)
+	arrow.Rotation = 90 -- arrow_right turned to point down at the nest
+	arrow.Image = Blocks7.Icons7.get("arrow_right")
+	arrow.Visible = false
+	arrow.Parent = gui
+	local tickIcon = Instance.new("ImageLabel")
+	tickIcon.Name = "Tick"
+	tickIcon.BackgroundTransparency = 1
+	tickIcon.Size = UDim2.fromOffset(30, 30)
+	tickIcon.AnchorPoint = Vector2.new(0.5, 0.5)
+	tickIcon.Position = UDim2.new(0.5, 26, 0, 46)
+	tickIcon.Image = Blocks7.Icons7.get("check")
+	tickIcon.Visible = false
+	tickIcon.Parent = gui
 	local line = Instance.new("TextLabel")
 	line.Name = "Line"
 	line.BackgroundTransparency = 1
 	line.Size = UDim2.new(1, 0, 0, 30)
-	line.Position = UDim2.fromOffset(0, 48)
+	line.Position = UDim2.fromOffset(0, 66)
 	line.FontFace = Blocks7.font(T.typeFont("heading"))
 	line.TextSize = 20
-	line.TextScaled = true -- "Hatching... 3:12 left" must fit the sign
+	line.TextScaled = true -- the hatch clock, "3:12" (pass 11: digits only)
 	line.TextColor3 = Color3.new(1, 1, 1)
-	line.Text = N.title
+	line.Text = ""
 	local stroke = Instance.new("UIStroke")
 	stroke.Thickness = 3
 	stroke.Color = Ui.rgb(T.colours.ink)
@@ -141,7 +181,8 @@ local function build(inst: Instance)
 			hooks.open()
 		end
 	end)
-	spots[inst] = { part = part, gui = gui, line = line, sub = sub, icon = icon :: ImageLabel, prompt = prompt, wobbling = false }
+	spots[inst] = { part = part, gui = gui, line = line, sub = sub, icon = icon :: ImageLabel, prompt = prompt, wobbling = false,
+		arrow = arrow, tick = tickIcon, dots = dots, bobbing = false }
 end
 
 local function drop(inst: Instance)
@@ -173,14 +214,27 @@ local function tick()
 			end
 		end
 	end
-	local bubble = NestModel.bubble(list, N, function(eggId: string): string?
-		local egg = Deps.Config.EggById[eggId]
-		return if egg then egg.displayName else nil
-	end)
+	local glyph = NestModel.glyph(list)
+	local lit = NestModel.litDots(glyph.progress or 0, RING_DOTS)
 	local promptOn = NestModel.promptOn(list)
 	for _, spot in spots do
-		spot.line.Text = bubble.line
-		spot.sub.Text = bubble.sub or ""
+		spot.line.Text = glyph.time or ""
+		spot.sub.Text = ""
+		for i, d in spot.dots do
+			d.Visible = glyph.mode == "growing"
+			d.BackgroundColor3 = Ui.rgb(if i <= lit then T.accent.gold.base else T.colours.ink)
+		end
+		spot.tick.Visible = glyph.mode == "ready"
+		local wantArrow = glyph.mode == "empty"
+		spot.arrow.Visible = wantArrow
+		if wantArrow ~= spot.bobbing then
+			spot.bobbing = wantArrow
+			Motion.cancelAll(spot.arrow)
+			spot.arrow.Position = UDim2.fromOffset(140, 64)
+			if wantArrow and not Motion.isReduced() then
+				Motion.loop(spot.arrow, 0.5, "sine", { Position = UDim2.fromOffset(140, 74) }, true)
+			end
+		end
 		if spot.prompt.Enabled ~= promptOn then
 			spot.prompt.Enabled = promptOn
 		end

@@ -438,7 +438,9 @@ local function takeoverName(): string?
 	for name, mod in modules do
 		if type(mod.takeoverOpen) == "function" then
 			local ok, open = pcall(mod.takeoverOpen)
-			if ok and open == true then
+			if not ok then
+				warn("Panels: " .. name .. " takeoverOpen failed: " .. tostring(open))
+			elseif open == true then
 				return name
 			end
 		end
@@ -503,6 +505,14 @@ end
 
 function Panels.close(instant: boolean?)
 	if not openName then
+		-- pass 11 QA1 (the Stage Map would not close, the blur stayed): a window still showing with no panel open
+		-- is a close that was lost mid-animation. Finish it now, so the X or a backdrop tap always clears the screen.
+		if rootFrame and rootFrame.Visible then
+			closeToken += 1
+			Motion.closeInstant(window, { backdrop = backdrop, blur = true })
+			rootFrame.Visible = false
+			Kit.clear(content)
+		end
 		return
 	end
 	local mod = modules[openName]
@@ -530,6 +540,15 @@ function Panels.close(instant: boolean?)
 			Kit.clear(content)
 		end
 	end, { backdrop = backdrop, blur = true })
+	-- watchdog: if the close tween was cancelled (a cinematic, a Present card, a takeover), still end closed with no
+	-- blur and no dim
+	task.delay(0.6, function()
+		if token == closeToken and not openName and rootFrame.Visible then
+			Motion.closeInstant(window, { backdrop = backdrop, blur = true })
+			rootFrame.Visible = false
+			Kit.clear(content)
+		end
+	end)
 end
 
 -- The one way to ask for a close: X, backdrop tap, Escape, the Roblox menu and gamepad B all land here.
@@ -541,6 +560,10 @@ function Panels.requestClose(source: string): boolean
 		return false
 	end
 	if PanelClose.decide(openName ~= nil, source) ~= "close" then
+		if openName == nil and rootFrame and rootFrame.Visible then
+			Panels.close(true) -- a stale window: the tap still clears it
+			return true
+		end
 		return false
 	end
 	Panels.close()
@@ -614,7 +637,10 @@ function Panels.open(name: string, args: any?)
 		if openName then
 			Panels.close(true)
 		end
-		pcall(mod.takeover, args)
+		local okT, errT = pcall(mod.takeover, args)
+		if not okT then
+			warn("Panels: " .. name .. " takeover failed: " .. tostring(errT))
+		end
 		return
 	end
 	-- one panel at a time (PanelNav.openDecision): the same button again closes it, another panel swaps in place

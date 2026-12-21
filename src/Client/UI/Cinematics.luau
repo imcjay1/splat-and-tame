@@ -371,6 +371,34 @@ local function castHitLenR(from: Vector3, to: Vector3, model: Model?): number?
 	return best
 end
 
+-- Pass 11 QA1: is a camera spot inside solid scenery (a bush, a rock)? Ignores the player, creatures, effects and
+-- see-through parts, like castHitLen.
+local function insideScenery(at: Vector3, model: Model?): boolean
+	local ex: { Instance } = {}
+	if localPlayer.Character then
+		table.insert(ex, localPlayer.Character)
+	end
+	for _, name in { World.Folders.Creatures, World.Folders.PenCreatures, "BlasterEffects", "SplatGuide" } do
+		local f = Workspace:FindFirstChild(name)
+		if f then
+			table.insert(ex, f)
+		end
+	end
+	if model then
+		table.insert(ex, model)
+	end
+	local op = OverlapParams.new()
+	op.FilterType = Enum.RaycastFilterType.Exclude
+	op.FilterDescendantsInstances = ex
+	op.MaxParts = 8
+	for _, p in Workspace:GetPartBoundsInRadius(at, CameraRig.RADIUS, op) do
+		if p.Transparency < 0.5 then
+			return true
+		end
+	end
+	return false
+end
+
 ------------------------------------------------------------------------ one cinematic
 -- Confetti colours per tier (spec 5.1 and 5.2).
 local function confettiPalette(rank: number, rarityId: string): { number }
@@ -640,7 +668,8 @@ local function runOne(item: CinematicQueue.Item)
 	local baseYaw = if flat.Magnitude > 0.1 then math.atan2(flat.X, flat.Z) else math.atan2(-prevCf.LookVector.X, -prevCf.LookVector.Z)
 	local lookupUntil = os.clock() + (if havePivot then 0.6 else 2.0) -- eggs and lures can spawn the model a moment late
 	local camK: number? = nil -- smoothed pull-in factor (instant in, eased out)
-	local yawTarget, yawDelta, lastYawPick = 0, 0, -10 -- alternate orbit angle chosen by CameraRig.pickYaw
+	local yawTarget, yawDelta, lastYawPick = 0, 0, -10 -- alternate orbit angle chosen by CameraRig.pickView
+	local liftTarget, liftNow = 0, 0 -- pass 11 QA1: studs above the wanted height when every angle there is occluded
 
 	local finished = Instance.new("BindableEvent")
 	local done = false
@@ -1165,27 +1194,40 @@ local function runOne(item: CinematicQueue.Item)
 				-- Wanted spot, then a radius-margin raycast from the look point: pull in before any wall (spec 5.2). When the
 				-- wanted angle is cramped (a Secret against Thunderhead rock) every 0.15 s try the alternate orbit angles and
 				-- keep the clearest; the chosen angle eases in so the camera never snaps round.
-				local function cand(delta: number): CameraRig.Candidate
-					local w = spot(baseYaw + frame.orbit + delta, height)
+				local function cand(delta: number, lift: number): CameraRig.Candidate
+					local w = spot(baseYaw + frame.orbit + delta, height + lift)
 					local wl = (w - look).Magnitude
 					local l, b = CameraRig.pullIn(wl, castHitLenR(look, w, model), floor)
-					return { delta = delta, len = l, wantLen = wl, blocked = b }
+					-- pass 11 QA1: also look back from where the camera would really sit; a cast that starts inside a
+					-- bush round the subject cannot see that bush
+					local at = look + (w - look) * (l / math.max(wl, 0.001))
+					local occ = CameraRig.occluded(castHitLen(at, look, model), l, insideScenery(at, model))
+					return { delta = delta, len = l, wantLen = wl, blocked = b, occluded = occ, lift = lift }
 				end
 				if now - lastYawPick >= 0.15 then
 					lastYawPick = now
 					local cands: { CameraRig.Candidate } = {}
-					for _, d in CameraRig.YAW_DELTAS do
-						table.insert(cands, cand(d))
+					for _, lift in CameraRig.LIFTS do
+						local clear = false
+						for _, d in CameraRig.YAW_DELTAS do
+							local c = cand(d, lift)
+							table.insert(cands, c)
+							clear = clear or (not c.blocked and not c.occluded)
+						end
+						if clear and lift >= liftTarget then
+							break -- the lowest height with a clear angle is enough (and never drop below the current one mid-shot)
+						end
 					end
-					yawTarget = CameraRig.pickYaw(cands, yawTarget)
+					yawTarget, liftTarget = CameraRig.pickView(cands, yawTarget, liftTarget)
 				end
 				yawDelta += (yawTarget - yawDelta) * math.clamp(dt * 5, 0, 1)
-				local want = spot(baseYaw + frame.orbit + yawDelta, height)
+				liftNow += (liftTarget - liftNow) * math.clamp(dt * 4, 0, 1)
+				local want = spot(baseYaw + frame.orbit + yawDelta, height + liftNow)
 				local wantLen = (want - look).Magnitude
 				local len, blocked = CameraRig.pullIn(wantLen, castHitLenR(look, want, model), floor)
 				if blocked then
 					-- still no room: back to the opening yaw and four studs higher
-					want = spot(baseYaw, height + CameraRig.RAISE)
+					want = spot(baseYaw, height + liftNow + CameraRig.RAISE)
 					wantLen = (want - look).Magnitude
 					len = CameraRig.pullIn(wantLen, castHitLenR(look, want, model), floor)
 				end

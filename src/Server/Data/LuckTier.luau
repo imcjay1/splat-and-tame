@@ -48,6 +48,10 @@ function LuckTier.install(E: Dict, host: Dict)
 	end
 
 	function E.tierLuck(s: Dict, ctx: Dict): number
+		-- pass 11 QA1: DevHooks "luck <mult>" (Studio only, session only, never saved) pins the tier luck
+		if finite(s.devTierLuck) and s.devTierLuck > 0 then
+			return s.devTierLuck
+		end
 		local st = LuckTier.state(s.data)
 		local add = { Luck.standBonus(cfg.stand, st.stand), tree(s, "TierLuck") }
 		for _, v in s.tierLuckSources or {} do
@@ -67,6 +71,10 @@ function LuckTier.install(E: Dict, host: Dict)
 		local forced = false
 		if type(input.forceTier) == "string" then
 			tier, forced = Luck.better(tier, Luck.forceTier(input.forceTier, cfg), cfg), true
+		end
+		-- pass 11 QA1: DevHooks "forcetier <tier>" (Studio only, session only): every tame lands exactly that tier
+		if type(s.devForceTier) == "string" then
+			tier, forced = Luck.forceTier(s.devForceTier, cfg), true
 		end
 		-- First-session jackpot: the account's jackpot.atTame-th tame (stats.tames counts the ones before this).
 		local jp = cfg.jackpot

@@ -7,6 +7,8 @@
 local Players = game:GetService("Players")
 
 local ClientState = require(script.Parent.ClientState)
+local FeatureGateClient = require(script.Parent.FeatureGateClient)
+local TutorialText = require(script.Parent.TutorialText)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
@@ -77,7 +79,8 @@ local function fitTitle()
 end
 
 local function setTitle(name: string)
-	titleFull = name
+	-- pass 11 QA1: the stage badge number and pips say where you are during the tutorial; the name comes after
+	titleFull = TutorialText.forTutorial(not FeatureGateClient.tutorialDone(), name)
 	fitTitle()
 end
 
@@ -174,6 +177,13 @@ function StageStrip.build(parent: Instance, h: Hooks)
 	local cHolder, cFace = Ui.surface({ Name = "ContinueVisual", radius = Theme.radius.normal, elevation = 1, fill = "gold", stroke = Theme.stroke.normal, ZIndex = 8 }, card)
 	els.contHolder, els.contFace = cHolder, cFace
 	els.contLabel = Ui.text({ Name = "Label", text = Copy.buttons.continue, font = "display", size = 20, fit = true, minSize = 12, colour = C.inkText, Size = UDim2.new(1, -10, 0, 22), Position = UDim2.fromOffset(5, 3), ZIndex = 9 }, cFace)
+	-- pass 11 QA1: during the wordless tutorial the Continue button is an arrow, no words
+	els.contArrow = Ui.icon("arrow_right", 26, nil, cFace)
+	els.contArrow.Name = "Arrow"
+	els.contArrow.AnchorPoint = Vector2.new(0.5, 0.5)
+	els.contArrow.Position = UDim2.fromScale(0.5, 0.5)
+	els.contArrow.ZIndex = 9
+	els.contArrow.Visible = false
 	els.contSub = Ui.text({ Name = "Sub", text = "", font = "heavy", size = 12, fit = true, minSize = 11, colour = C.inkText, outline = false, Size = UDim2.new(1, -10, 0, 14), Position = UDim2.fromOffset(5, 25), ZIndex = 9 }, cFace)
 	local hit = Ui.make("TextButton", { Name = "ContinueHit", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 12, Active = true }, card)
 	els.contHit = hit
@@ -360,12 +370,15 @@ function StageStrip.refresh()
 		elseif chipPhase == 2 then
 			tail = RewardAdapter.tail(nil, true)
 		end
-		if tail then
+		if tail and FeatureGateClient.tutorialDone() then
 			chipText = tail
 		end
 	else
 		chipText = Copy.stage.allOpen
 	end
+	-- pass 11 QA1: the gate chip is the gate icon and the price ("640") until the tutorial ends
+	local tutorialNow = not FeatureGateClient.tutorialDone()
+	chipText = TutorialText.forTutorial(tutorialNow, chipText)
 	-- a server event takes every other turn of the chip (on a compact phone: all of a pulse)
 	local showEvent = eventText ~= nil and flockText == nil
 		and (if compact and os.clock() < eventPulseUntil then true else eventTurn)
@@ -381,10 +394,10 @@ function StageStrip.refresh()
 		end
 	end
 	if flockText then
-		chipText = flockText
+		chipText = TutorialText.forTutorial(tutorialNow, flockText)
 		ready = false
 	elseif showEvent then
-		chipText = eventText :: string
+		chipText = TutorialText.forTutorial(tutorialNow, eventText :: string)
 	end
 	-- QA ui7c m9: the golden flock wears the flock icon, the gate its own
 	local wantIcon = if flockText then "flock" elseif showEvent then eventIcon else "gate"
@@ -447,8 +460,13 @@ function StageStrip.refresh()
 		local sub = if target and state.stageVisited and state.stageVisited[target.id]
 			then Copy.render(Copy.stage.continueTo, { stage = target.displayName })
 			else Copy.stage.continueFresh
-		els.contSub.Text = sub
-		els.contLabel.Text = Copy.buttons.continue
+		local tut = not FeatureGateClient.tutorialDone()
+		els.contSub.Text = if tut then "" else sub
+		els.contLabel.Text = if tut then "" else Copy.buttons.continue
+		els.contArrow.Visible = tut
+		if tut then
+			els.mapHint.Visible = false
+		end
 		Motion.cancelAll(els.contHolder)
 		Motion.breathe(els.contHolder, { glow = C.gold, peak = 1.04 })
 		Motion.shine(els.contFace, { period = 3.3 })

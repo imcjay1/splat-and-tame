@@ -16,6 +16,7 @@ local UserInputService = game:GetService("UserInputService")
 local Announce = require(script.Parent.UnlockAnnounce)
 local Audio = require(script.Parent.Audio)
 local ClientState = require(script.Parent.ClientState)
+local TutorialHold = require(script.Parent.TutorialHold)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
@@ -777,7 +778,7 @@ end
 -- drawn below the coin plate, so the HUD stays up, and it is skipped while a real centre moment is on screen.
 local smallHolder: Frame? = nil
 local function smallBanner(stage: any)
-	if Present.isBusy() then
+	if Present.isBusy() or TutorialHold.active() then -- pass 11 QA1: no top-centre text during the tutorial
 		return
 	end
 	if smallHolder then

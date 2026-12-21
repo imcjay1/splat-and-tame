@@ -259,7 +259,8 @@ return {
 
 			Blocks7.text(body, { Name = "Name", text = stage.displayName, token = "heading", form = form, align = Enum.TextXAlignment.Left, fit = true, Size = UDim2.fromOffset(w, C.nameH), Position = UDim2.fromOffset(C.pad, C.ys.name), ZIndex = 5 })
 			Blocks7.text(body, {
-				Name = "Where", text = Copy.render(M.stageOf, { island = isl.displayName, n = stage.index, total = count }), token = "label", form = form, colour = INK_SOFT,
+				-- pass 11 QA1: icon-led map, numbers not sentences ("3/20", not "Stage 3 of 20 on Puffmeadow")
+				Name = "Where", text = tostring(stage.index) .. "/" .. tostring(count), token = "label", form = form, colour = INK_SOFT,
 				align = Enum.TextXAlignment.Left, fit = true, Size = UDim2.fromOffset(w, C.subH), Position = UDim2.fromOffset(C.pad, C.ys.sub), ZIndex = 5,
 			})
 
@@ -268,31 +269,27 @@ return {
 				local row: Frame = Ui.make("Frame", { Name = "Chips", BackgroundTransparency = 1, Position = UDim2.fromOffset(C.pad, C.ys.chips), Size = UDim2.fromOffset(w, C.chipH), ZIndex = 5 }, body)
 				Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, VerticalAlignment = Enum.VerticalAlignment.Top, Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, row)
 				if look.look == "you" then
-					Blocks7.chip(row, { text = M.here, ramp = "gold", form = form, LayoutOrder = 1 })
+					Blocks7.chip(row, { text = "", ramp = "gold", icon = "star", form = form, LayoutOrder = 1 })
 				elseif reached then
-					Blocks7.chip(row, { text = M.gateOpen, ramp = "green", icon = "check", form = form, LayoutOrder = 1 })
+					Blocks7.chip(row, { text = "", ramp = "green", icon = "check", form = form, LayoutOrder = 1 })
 				elseif isNext then
-					Blocks7.chip(row, { text = M.gateNext, ramp = "paper", icon = "gate", form = form, LayoutOrder = 1 })
+					Blocks7.chip(row, { text = "", ramp = "paper", icon = "gate", form = form, LayoutOrder = 1 })
 				else
-					Blocks7.chip(row, { text = M.locked, ramp = "grey", icon = "lock", form = form, LayoutOrder = 1 })
+					Blocks7.chip(row, { text = "", ramp = "grey", icon = "lock", form = form, LayoutOrder = 1 })
 				end
 				if stage.eggId and w >= 220 then
-					Blocks7.chip(row, { text = M.pod, ramp = "paper", icon = "egg", form = form, LayoutOrder = 2 })
-				elseif action == "travel" then
-					Blocks7.chip(row, { text = M.visited, ramp = "paper", form = form, LayoutOrder = 2 })
+					Blocks7.chip(row, { text = "", ramp = "paper", icon = "egg", form = form, LayoutOrder = 2 })
 				end
 			end
 
 			-- the next gate and how close the coins are to it (one bar, never the widest thing on the panel)
-			local gateText: string
-			if nextStage == nil then
-				gateText = M.allOpen
-			elseif look.look == "locked" then
-				gateText = Copy.render(M.opensAfter, { stage = nextStage.displayName })
-			else
-				gateText = Copy.render(M.nextGate, { stage = nextStage.displayName })
-			end
-			Blocks7.text(body, { Name = "Gate", text = gateText, token = "label", form = form, align = Enum.TextXAlignment.Left, fit = true, Size = UDim2.fromOffset(w, C.gateH), Position = UDim2.fromOffset(C.pad, C.ys.gate), ZIndex = 5 })
+			-- pass 11 QA1: the gate row is an icon and the next stage's number (gate -> 4; all open: a tick)
+			local gateIcon = Blocks7.icon(if nextStage == nil then "check" elseif look.look == "locked" then "lock" else "gate", C.gateH, body)
+			gateIcon.Name = "GateIcon"
+			gateIcon.Position = UDim2.fromOffset(C.pad, C.ys.gate)
+			gateIcon.ZIndex = 5
+			local gateText = if nextStage then Model.nodeNumber(nextStage) else ""
+			Blocks7.text(body, { Name = "Gate", text = gateText, token = "label", form = form, align = Enum.TextXAlignment.Left, fit = true, Size = UDim2.fromOffset(w - C.gateH - 6, C.gateH), Position = UDim2.fromOffset(C.pad + C.gateH + 6, C.ys.gate), ZIndex = 5 })
 			if nextStage then
 				local cost = Model.coinCost(nextStage)
 				local coins = api.coins()
@@ -318,10 +315,13 @@ return {
 			if kind == "here" then
 				-- you are standing on it: no button at all
 				local note = Blocks7.well(body, { Name = "Here", Size = UDim2.fromOffset(w, C.btnH - 8), Position = UDim2.fromOffset(C.pad, C.btnY + 4), ZIndex = 5, radius = T.radius.button })
-				Blocks7.text(note, { text = M.here, token = "button", form = form, colour = T.accent.gold.onLight, fit = true, Size = UDim2.new(1, -12, 1, 0), Position = UDim2.fromOffset(6, 0), ZIndex = 6 })
+				local star = Blocks7.icon("star", C.btnH - 20, note)
+				star.AnchorPoint = Vector2.new(0.5, 0.5)
+				star.Position = UDim2.fromScale(0.5, 0.5)
+				star.ZIndex = 6
 			elseif kind == "travel" then
 				local bHolder = Blocks7.button(body, {
-					variant = "primary", text = M.travel, form = form, Size = btnSize, Position = btnPos, ZIndex = 6, audio = api.audio, Name = "Travel",
+					variant = "primary", text = "", icon = "arrow_right", form = form, Size = btnSize, Position = btnPos, ZIndex = 6, audio = api.audio, Name = "Travel",
 					onClick = function()
 						if StageActions.travel(stage.id) then
 							api.close()
@@ -332,7 +332,7 @@ return {
 			elseif kind == "continue" then
 				-- unlocked but never walked to, or the gate to open next: go to the furthest stage reached and walk on
 				Blocks7.button(body, {
-					variant = "primary", text = Copy.buttons.continue, icon = "arrow_right", form = form, Size = btnSize, Position = btnPos, ZIndex = 6, audio = api.audio, Name = "Continue",
+					variant = "primary", text = "", icon = "arrow_right", form = form, Size = btnSize, Position = btnPos, ZIndex = 6, audio = api.audio, Name = "Continue",
 					onClick = function()
 						if StageActions.continue() then
 							api.close()
@@ -343,7 +343,7 @@ return {
 				})
 			else
 				Blocks7.button(body, {
-					variant = "locked", text = M.locked, form = form, Size = btnSize, Position = btnPos, ZIndex = 6, audio = api.audio, Name = "Locked",
+					variant = "locked", text = "", icon = "lock", form = form, Size = btnSize, Position = btnPos, ZIndex = 6, audio = api.audio, Name = "Locked",
 					onRefused = function()
 						api.toasts.show("TravelStageLocked")
 					end,
