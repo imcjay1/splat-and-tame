@@ -62,8 +62,10 @@ local function paint(m: Model)
 	local attr = if who and feature then who:GetAttribute(World.UnlockAttributePrefix .. feature) else nil
 	local nextCost = if level < u.maxLevel then Deps.costs.upgradeCost(u, level + 1) else nil
 	dropServerPlates(m)
-	local view = BoardText.standSign(u.displayName, level, u.maxLevel, nextCost, attr, BoardPainter.ctx)
-	local key = table.concat({ view.name, view.level, view.price or "-", tostring(view.lockLine) }, "|")
+	-- coins only for stands I buy from (mine or an outpost's): the price goes green when I can pay it
+	local coins: number? = if who == lp then ClientState.coinsNow() else nil
+	local view = BoardText.standSign(u.displayName, level, u.maxLevel, nextCost, attr, BoardPainter.ctx, coins)
+	local key = table.concat({ view.name, view.level, view.price or "-", tostring(view.lockLine), view.state, view.pipsOn }, "|")
 	if key ~= signs[m] or not m:FindFirstChild("StandSign") then
 		signs[m] = key
 		local plate = BoardPainter.paintStand(m, id :: string, view)
@@ -129,6 +131,18 @@ function StandSigns.init(levelFor: ((string) -> number)?)
 		task.defer(StandSigns.repaint)
 	end)
 	ClientState.onChanged("upgrades", StandSigns.repaint)
+	-- buy / save colour follows my coins; coins tick often, so at most one repaint a quarter second
+	local pending = false
+	ClientState.onChanged("coins", function()
+		if pending then
+			return
+		end
+		pending = true
+		task.delay(0.25, function()
+			pending = false
+			StandSigns.repaint()
+		end)
+	end)
 	task.spawn(function()
 		ClientState.waitForReady()
 		StandSigns.repaint()
