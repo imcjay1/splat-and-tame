@@ -555,7 +555,10 @@ local function setCard(result: any, rarity: any, plan: any, preset: Celebration.
 	sizeCard()
 end
 
+local currentUid: string? = nil -- the reveal on screen now (PetPopup waits for it)
+
 local function runOne(item: CinematicQueue.Item)
+	currentUid = item.uid
 	ensureGui()
 	local g = gui :: ScreenGui
 	local result = item.payload
@@ -1083,7 +1086,8 @@ local function runOne(item: CinematicQueue.Item)
 
 		-- rays: on the creature in the big reveals, behind the card icon for Epic and Legendary
 		if rays then
-			if plan.id == "Mythic" or plan.id == "Secret" then
+			-- pass 11 pet popups: the screen card is gone, so the rays always sit on the creature
+			if true then
 				local ext = if cs and camera then math.clamp((extent / (2 * math.max((camera.CFrame.Position - pivot).Magnitude, 1) * math.tan(math.rad(camera.FieldOfView / 2)))) * screen.Y / scale, 80, vh * 0.9) else 220
 				ui.rayHost.Position = UDim2.fromOffset(anchorPx.X, anchorPx.Y)
 				ui.rayHost.Size = UDim2.fromOffset(ext * 2.6 / 2.2, ext * 2.6 / 2.2)
@@ -1127,7 +1131,6 @@ local function runOne(item: CinematicQueue.Item)
 		-- card: centre third, width inside the 9:16 crop
 		local big = rarity.rank >= 4
 		local pose = CinematicFx.cardPose(plan, preset, t, reduced)
-		ui.cardHolder.Visible = pose.alpha > 0.01
 		ui.card.GroupTransparency = 1 - pose.alpha * fade
 		ui.cardShadow.BackgroundTransparency = 1 - 0.6 * pose.alpha * fade
 		ui.cardScale.Scale = pose.scale
@@ -1137,8 +1140,13 @@ local function runOne(item: CinematicQueue.Item)
 		toastRowsSeen = math.max(toastRowsSeen, math.min(Toasts.rowCount(), hudRows))
 		local safeNow = HudFrame.safeTop(screen, toastRowsSeen, scale)
 		local centreY = if big then 0.70 * vh else CardLayout.centreY(vh, ui.cardH, safeNow)
-		ui.cardHolder.Position = UDim2.fromOffset(vw / 2, centreY + pose.dy)
-		ui.cardSpan = if pose.alpha > 0.01 then { top = centreY + pose.dy - ui.cardH / 2, bottom = centreY + pose.dy + ui.cardH / 2 } else nil
+		local centreX = vw / 2
+		-- Pass 11 pet popups (Cameron 21 Dec: "if a new pet is unlocked the UI should always pop up above the
+		-- animal"): the reveal's card is the world popup above the creature now (PetPopup, fired at the tame by
+		-- UI.client). This reveal keeps only its screen-level effects: letterbox, flash, rays, confetti, camera.
+		ui.cardHolder.Visible = false
+		ui.cardHolder.Position = UDim2.fromOffset(centreX, centreY + pose.dy)
+		ui.cardSpan = nil
 		-- tier word slam on the card (Legendary) and the row stagger (Mythic, Secret: 60 ms apart)
 		if slamStart and preset.tierSlam and not (plan.id == "Mythic" or plan.id == "Secret") then
 			local sc, shake = CinematicFx.slam(t - slamStart, 2, 0.18, preset.slamShake, reduced)
@@ -1161,10 +1169,10 @@ local function runOne(item: CinematicQueue.Item)
 		ui.skipHolder.Visible = frame.skipAvailable and not skipped
 		local barFrac = FxScreen.barFraction(layers.letterbox)
 		local margin = Layout.margins(nil, scale)
-		local cardH = ui.cardHolder.AbsoluteSize.Y / scale / math.max(pose.scale, 0.01)
+		local cardH = 0 -- the card is hidden (pet popups): the skip button may take any corner
 		local cardRect: SkipPlace.Rect? = nil
 		if cardH > 1 then
-			cardRect = { x = vw / 2 - cw / 2, y = centreY - cardH / 2, w = cw, h = cardH }
+			cardRect = { x = centreX - cw / 2, y = centreY - cardH / 2, w = cw, h = cardH }
 		end
 		local skipSize = ui.skipHolder.AbsoluteSize / scale
 		local spot, rect = SkipPlace.pick(
@@ -1334,6 +1342,33 @@ end
 
 function Cinematics.isPlaying(): boolean
 	return running or CinematicQueue.size(queue) > 0
+end
+
+-- Pass 11 pet popups: where a creature was last seen (position, size), so its popup can put a clone of it back
+-- there after the server has taken the real one away.
+function Cinematics.lastSeen(uid: string): (Vector3?, Vector3?)
+	local snap = snaps[uid]
+	if snap and os.clock() - snap.at <= SNAP_MAX_AGE then
+		return snap.pos, snap.size
+	end
+	return nil, nil
+end
+
+-- Pass 11 pet popups: true while this creature's reveal is playing or waiting, so its world popup comes after the
+-- card instead of on top of it.
+function Cinematics.isShowing(uid: string?): boolean
+	if uid == nil then
+		return false
+	end
+	if running and currentUid == uid then
+		return true
+	end
+	for _, it in queue.items do
+		if it.uid == uid then
+			return true
+		end
+	end
+	return false
 end
 
 Celebrations.init()

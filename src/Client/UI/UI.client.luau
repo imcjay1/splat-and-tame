@@ -113,6 +113,44 @@ LuckSpin.start(Net, function()
 	LuckOdds.open()
 end)
 task.spawn(require(UI.LuckAura).start) -- tier glow on our own Gold, Rainbow and Cosmic creatures
+-- Pass 11 pet popups: every per-pet reward (luck spin, jackpot, shiny, new pet, hatch, a repeat catch's +1) pops
+-- above the animal, and a new pet flies to the Pets button.
+local PetPopup = require(UI.PetPopup)
+-- it plays at the tame itself, above the creature (kept on screen as a client clone); only the hatch screen, which
+-- covers the world, makes it wait
+PetPopup.setBusyProbe(function(_uid: string?): boolean
+	return Hatch.isPlaying()
+end)
+PetPopup.setLastSeen(Cinematics.lastSeen)
+PetPopup.setPetsButton(function()
+	return Hud.buttonObject("pets")
+end)
+-- the wordless beat above a pet that is new to the player (a luck tier already gets its own spin)
+local function petPopupFor(result: any, kind: string?)
+	if type(result) ~= "table" then
+		return
+	end
+	local luck = LuckSpin.specFor(result)
+	if luck then
+		-- a hatched Gold or better spins above its pet too (PetPopup drops it if the TameResult already did)
+		if kind == "hatch" then
+			PetPopup.show(luck)
+		end
+		return
+	end
+	local rarity = Deps.Config.RarityById[result.rarity]
+	local look = (Theme.rarity :: any)[result.rarity]
+	local colour = if look then (if result.rarity == "Secret" then look.glow else look.base) else nil
+	local shiny = type(result.finish) == "string" and result.finish ~= "None"
+	local k = kind or (if shiny then "shiny" elseif result.isNewToIndex == true then "new" else nil)
+	if k == nil or rarity == nil then
+		return
+	end
+	PetPopup.show({ kind = k, uid = result.uid, creatureId = result.creatureId, colour = colour, rank = rarity.rank })
+end
+Hatch.onLanded(function(result: any)
+	petPopupFor(result, "hatch")
+end)
 
 Hud.init(root)
 Toasts.init(root)
@@ -499,23 +537,18 @@ local function playReveal(result: any, verdict: CollectRule.Verdict)
 	r.firstKind = verdict.kind
 	r.revealScale = verdict.scale
 	Cinematics.play(r, true)
+	petPopupFor(result)
 end
 
+-- A repeat catch (pass 11 pet popups): a small "+1" above the creature instead of a toast at the top of the screen.
+-- A Gold-or-better catch already gets its luck spin there.
 local function collectToast(result: any)
-	local creature = Deps.Config.CreatureById[result.creatureId]
-	local variant = CollectRule.variantOf(result)
-	local finishById = Deps.Config.FinishById
-	local finish = if variant and finishById then finishById[variant] else nil
-	local t = CollectRule.toast(result, if creature then creature.displayName else nil, if finish then finish.displayName else variant)
-	local entry = if t then Copy.toast(t.copyKey) else nil
-	if not t or not entry then
+	if type(result) ~= "table" or type(result.uid) ~= "string" or LuckSpin.specFor(result) ~= nil then
 		return
 	end
-	local c = CollectRule.config
-	-- Secret's base colour is near black (Theme.rarity): its glow reads as the tier on a small row
 	local look = (Theme.rarity :: any)[result.rarity]
-	local tint = if look then (if result.rarity == "Secret" then look.glow else look.base) else Deps.rarityColour(result.rarity)
-	Toasts.showCollect(t.key, CollectHook.decorate(result, Copy.render(entry.text, t.params)), tint, result.creatureId, c.toastSeconds, c.toastRows)
+	local colour = if look then (if result.rarity == "Secret" then look.glow else look.base) else Deps.rarityColour(result.rarity)
+	PetPopup.show({ kind = "caught", uid = result.uid, creatureId = result.creatureId, colour = colour })
 end
 
 Net.onEvent("TameResult", function(result: any)

@@ -85,4 +85,17 @@ t.test("the hold model: queue during the tutorial, one per id, release in order"
 	t.eq(Model.count(st), Model.MAX, "bounded")
 end)
 
+-- Pass 11 pet popups: the hold is for centre-screen items only. A world-anchored popup above a pet (luck spin, jackpot,
+-- shiny, new pet, hatch) is wordless feedback, so it still plays during the tutorial; it must stay world-anchored
+-- (a BillboardGui, no ScreenGui, no buttons) so it can never become a centre card that dodges the hold.
+t.test("world-anchored pet popups play during the tutorial and stay off the screen layer", function()
+	local pop = fs.readFile("src/Client/UI/PetPopup.luau")
+	t.ok(string.find(pop, 'Instance.new("BillboardGui")', 1, true) ~= nil, "PetPopup is a BillboardGui")
+	for _, bad in { "ScreenGui", "TextButton", "Present.", "TutorialHold" } do
+		t.ok(not string.find(pop, bad, 1, true), "PetPopup has no " .. bad)
+	end
+	local spin = fs.readFile("src/Client/UI/LuckSpin.luau")
+	t.ok(string.find(spin, "PetPopup.show", 1, true) ~= nil and not string.find(spin, "TutorialHold", 1, true), "LuckSpin is not held")
+end)
+
 return t.finish()
