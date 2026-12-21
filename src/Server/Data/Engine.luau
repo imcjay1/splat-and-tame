@@ -806,6 +806,17 @@ function Engine.create(deps: Deps)
 			and Config.FinishById[fsCfg.firstTameFinish] then
 			finish = fsCfg.firstTameFinish
 		end
+		-- Pass 11 (Config.FirstSession.jackpot): the "lucky" moment about a minute in. The account's Nth wild tame lands
+		-- as the jackpot finish (Gold) once, ever, marked in milestones. The client plays the jackpot reveal for it.
+		local jackpot = false
+		local jp = fsCfg and fsCfg.jackpot
+		if jp and jp.enabled == true and input.rollBand == true and input.source ~= "Egg" and d.stats.tames == (jp.tame - 1)
+			and type(d.milestones) == "table" and d.milestones[jp.milestone] ~= true and Config.FinishById[jp.finish] then
+			finish = L.Rolls.betterVariant(Tables, finish, jp.finish)
+			d.milestones[jp.milestone] = true
+			touch(s, "milestones")
+			jackpot = true
+		end
 
 		local owned = {
 			uid = input.uid or ctx.nextUid(),
@@ -911,6 +922,7 @@ function Engine.create(deps: Deps)
 			assist = if input.assist == true then true else nil, -- Team Tame helper (pass 9)
 			-- R3: the pity made this Legendary or better certain (a pity spawn, or the Mythic pity's forced roll)
 			guaranteed = if (input.source == "Pity" and rank0 >= LEGENDARY_RANK) or (forcedByPity and rank0 >= 6) then true else nil,
+	jackpot = if jackpot then true else nil, -- pass 11: the first-session lucky moment (Config.FirstSession.jackpot)
 		}
 
 		indexRewards(s, ctx, owned.rarity, isNew)
@@ -1578,6 +1590,22 @@ function Engine.create(deps: Deps)
 		d.stageVisited[stageId] = true
 		touch(s, "stageVisited")
 		local reward: Dict = {}
+		-- Pass 11 (Config.FirstSession.firstHatch): the first egg, a free pod on entering the tutorial's last stage,
+		-- floored at a high rarity so the first hatch is a big one. Once per account (milestones).
+		local fh = (Config :: any).FirstSession and (Config :: any).FirstSession.firstHatch
+		if fh and fh.enabled == true and fh.stageId == stageId and type(d.milestones) == "table" and d.milestones[fh.milestone] ~= true then
+			local egg = Config.EggById and Config.EggById[fh.eggId]
+			local input = if egg then rollEgg(s, ctx, egg.island, egg.luckBonus, fh.minRarity, fh.poolStage) else nil
+			if input then
+				d.milestones[fh.milestone] = true
+				touch(s, "milestones")
+				reward.egg = fh.eggId
+				reward.firstHatch = true
+				local res = hatched(s, E.grantTame(s, ctx, input))
+				res.firstHatch = true
+				reward.tame = res
+			end
+		end
 		for _, r in stage.firstEntry do
 			if r.kind == "Coins" then
 				-- 12 Dec: a fraction of the next gate (Logic/Progress), never seconds of income.
