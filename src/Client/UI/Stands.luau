@@ -26,6 +26,7 @@ local Toasts = require(script.Parent.Toasts)
 local Ui = require(script.Parent.UiKit)
 local Theme7 = require(script.Parent.Theme7)
 local Locks = require(script.Parent.Locks)
+local WalkUp = require(script.Parent.WalkUp)
 local WorldArrow = require(script.Parent.WorldArrow)
 local Onboarding = script.Parent.Parent:WaitForChild("Onboarding")
 local Paint = require(Onboarding:WaitForChild("Paint"))
@@ -60,6 +61,18 @@ local entries: { [Instance]: Entry } = {}
 local batch = BuyPanelModel.newBatch()
 local onLevel: (() -> ())? = nil -- StandSigns.repaint, so the world board moves with the prediction
 local panelEntry: Entry? = nil
+local walkState = WalkUp.new()
+local walkKeys: { [Instance]: string } = {}
+local walkN = 0
+local function walkKey(inst: Instance): string
+	local k = walkKeys[inst]
+	if not k then
+		walkN += 1
+		k = "stand:" .. walkN
+		walkKeys[inst] = k
+	end
+	return k
+end
 
 -- The ONE level every stand display uses (board, panel, toast): the replicated ClientState level, or the prediction
 -- while buys are in flight (never below the server's).
@@ -360,6 +373,7 @@ end
 
 -- want: 1, 10 or 0 (Max). Predicts at once, sends the exact count, reconciles on the reply.
 local function buy(e: Entry, want: number)
+	WalkUp.touch(walkState, os.clock()) -- approach11: a tap on Buy (even a refused one) keeps the panel open
 	local locked = e.refs.featureId ~= nil and Locks.isLocked(e.refs.featureId)
 	if locked then
 		BuyPanel.deny()
@@ -493,6 +507,7 @@ local function build(inst: Instance, id: string, upgrade: any, cf: CFrame, size:
 	inst.Destroying:Once(function()
 		entries[inst] = nil
 		watching[inst] = nil
+		walkKeys[inst] = nil
 		if panelEntry == e then
 			panelEntry = nil
 			BuyPanel.hide()
@@ -661,26 +676,38 @@ function Stands.init()
 				dists[e] = (anchor.Position - from).Magnitude
 			end
 		end
-		-- the buy panel: the nearest stand in reach opens it, walking out of reach closes it
-		local near: Entry? = nil
-		local nearD = math.huge
+		-- the buy panel: the nearest stand in reach opens it, walking away closes it. approach11: through the WalkUp
+		-- rule (open at the reach, close only 6 studs further out after 0.4 s and not while buying), so a player on the
+		-- edge of the reach no longer sees it blink open and shut every 0.15 s.
 		if root and root:IsA("BasePart") then
-			for _, e in entries do
-				local d = (e.at - root.Position).Magnitude
+			local targets: { [string]: WalkUp.Target } = {}
+			local byKey: { [string]: Entry } = {}
+			for inst, e in entries do
 				-- pass 11: a stand for a feature the player has not unlocked is absent (StandGate hides it)
-				if d <= e.reach and d < nearD and e.model:GetAttribute("FgHidden") ~= true then
-					near, nearD = e, d
+				if e.model:GetAttribute("FgHidden") ~= true then
+					local key = walkKey(inst)
+					targets[key] = { d = (e.at - root.Position).Magnitude, r = e.reach }
+					byKey[key] = e
 				end
 			end
-		end
-		if near ~= panelEntry then
-			if panelEntry then
+			local act = WalkUp.step(walkState, os.clock(), targets, true, false)
+			if act then
+				local near = if act.kind == "close" then nil else byKey[act.key]
+				if near ~= panelEntry then
+					if panelEntry then
+						flushBatch(true)
+					end
+					panelEntry = near
+					if near then
+						BuyPanel.show(panelSpec(near))
+					else
+						BuyPanel.hide()
+					end
+				end
+			elseif walkState.current == nil and panelEntry then
+				-- the stand went away (hidden or streamed out) while its panel was open
 				flushBatch(true)
-			end
-			panelEntry = near
-			if near then
-				BuyPanel.show(panelSpec(near))
-			else
+				panelEntry = nil
 				BuyPanel.hide()
 			end
 		end

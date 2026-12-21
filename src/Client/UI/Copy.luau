@@ -372,6 +372,7 @@ Copy.panels = {
 	volumeUp = "+",
 	settingsSkip = "Skip tame cinematics",
 	settingsRewardsFull = "Full reward pop-ups",
+	settingsAutoFire = "Auto fire on touch",
 	settingsOn = "On",
 	settingsOff = "Off",
 	shopTitle = "Shop",
@@ -958,6 +959,19 @@ Copy.blasters = {
 	revealButton = "See blasters",
 	revealLater = "Later",
 	revealToast = "{name}  x{mult}",
+}
+
+-- approach11: the compact world label over each landmark (LandmarkLabels). At most 2 words each (LandmarkModel.words).
+Copy.landmarks = {
+	shop = "Pod Shop",
+	daily = "Free Gift",
+	rebirth = "Rebirth",
+	index = "Index",
+	leaderboard = "Top Players",
+	luck = "Luck",
+	portal = "Travel",
+	skills = "Skills",
+	forge = "Fuse",
 }
 
 return Copy

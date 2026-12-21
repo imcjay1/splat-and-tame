@@ -26,7 +26,7 @@ local STAGE3_ORDER = 3
 
 -- SetSetting keys (anything else is ignored). alwaysSprint and autoRun: 14 Dec movement, PlayerData v4.
 -- uiSmall and uiLarge: pass 9 devices, additive settings (the "UI size" option: both off is Normal, never both on).
-local SETTINGS: { [string]: boolean } = { lowEffects = true, music = true, sfx = true, skipCinematics = true, reducedMotion = true, alwaysSprint = true, autoRun = true, uiSmall = true, uiLarge = true, rewardsFull = true }
+local SETTINGS: { [string]: boolean } = { lowEffects = true, music = true, sfx = true, skipCinematics = true, reducedMotion = true, alwaysSprint = true, autoRun = true, uiSmall = true, uiLarge = true, rewardsFull = true, autoFire = true }
 -- rewardsFull: 16 Dec reward bundling, additive (off = Compact reward pop-ups, the default).
 -- Comeback (pass 9 welcome-back boost) is the same x2 as Invite and never stacks past it (Engine.multipliers).
 local BOOST_FIELD: { [string]: string } = { Luck = "luckUntil", DoubleCoins = "doubleCoinsUntil", Invite = "inviteUntil", Comeback = "comebackUntil" }
