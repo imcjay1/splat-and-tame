@@ -3,7 +3,7 @@
 
 export type Creature = { id: string, incomePerSecond: number }
 export type Finish = { id: string, incomeMultiplier: number }
-export type Owned = { creatureId: string, finish: string, stageOrder: number?, islandId: string? }
+export type Owned = { creatureId: string, finish: string, stageOrder: number?, islandId: string?, tier: string? }
 export type Multipliers = {
 	rebirth: number,
 	doubleCoins: boolean,
@@ -16,6 +16,8 @@ export type Multipliers = {
 export type OfflineConfig = { offlineRate: number, offlineCapSeconds: number, offlineMinSeconds: number }
 
 local Income = {}
+-- Pass 11 luck tiers (Config.LuckTiers income, mirrored; tests/luck11.spec.luau pins it). No tier = x1.
+Income.tierIncome = { Gold = 1.5, Rainbow = 2.5, Cosmic = 4 } :: { [string]: number }
 
 function Income.creatureIncome(creature: Creature, finish: Finish): number
 	return creature.incomePerSecond * finish.incomeMultiplier
@@ -57,7 +59,8 @@ function Income.ownedIncome(
 		return 0
 	end
 	local scale = if scales ~= nil then Income.tableScale(owned.stageOrder, scales) else Income.stageScale(owned.stageOrder, incomeGrowth)
-	return Income.creatureIncome(c, f) * scale
+	local tierMult = if owned.tier ~= nil then Income.tierIncome[owned.tier] or 1 else 1
+	return Income.creatureIncome(c, f) * scale * tierMult
 end
 
 -- The pen-wide scalar: rebirth x (1 + index sets + pet Coins + bonus) x DoubleCoins x Invite. (Per-island chest

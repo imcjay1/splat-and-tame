@@ -53,6 +53,7 @@ local Logic = {
 local E = Engine.create({
 	Config = Config, Logic = Logic, PlayerData = PlayerData, QuestFlow = require(script.Parent.QuestFlow),
 	Pass4 = require(script.Parent.Pass4),
+	LuckTier = require(script.Parent.LuckTier), -- pass 11 luck tiers
 })
 
 local AUTOSAVE_SECONDS = 60 -- also the session-lock heartbeat (SessionLock.HEARTBEAT_SECONDS)
@@ -1017,6 +1018,29 @@ function DataService.setBonusSource(player: Player, name: string, coins: number,
 		DataService.act(player, function(sess)
 			E.setBonusSource(sess, name, coins, luck)
 		end)
+	end
+end
+
+-- Pass 11 luck tiers (Server/Data/LuckTier). luckState: what the odds panel shows (nil before the profile loads).
+function DataService.luckState(player: Player): { [string]: any }?
+	local s = loadedSession(player)
+	return if s and E.luckState then E.luckState(s, makeCtx()) else nil
+end
+
+function DataService.buyLuckStand(player: Player): { [string]: any }
+	if not E.buyLuckStand then
+		return { ok = false, code = "Invalid" }
+	end
+	return DataService.act(player, function(s, ctx)
+		return E.buyLuckStand(s, ctx)
+	end)
+end
+
+-- Any system's additive tier luck (0 removes it). W4's tree can instead feed the "TierLuck" stat.
+function DataService.setTierLuckSource(player: Player, name: string, amount: number)
+	local s = loadedSession(player)
+	if s and E.setTierLuckSource then
+		E.setTierLuckSource(s, name, amount)
 	end
 end
 

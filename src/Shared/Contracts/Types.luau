@@ -48,6 +48,7 @@ export type OwnedCreature = {
 	petXp: number, -- lifetime pet XP banked from tames
 	petLevel: number, -- pass 4: the pet's level (coins + XP), see Config.PetPower
 	star: number, -- pass 4: fusion stars 0..5
+	tier: string?, -- pass 11 luck tier (Config.LuckTiers): nil = Normal
 }
 
 -- Summed pet buffs after Config.Pets.caps (0.25 = +25%). In ClientState.petBuffs.
@@ -79,6 +80,11 @@ export type TameResult = {
 	-- pass 9 Team Tame (R7), optional and additive:
 	assist: boolean?, -- true: this player helped paint it and another player finished it (no Mythic/Secret upgrade roll)
 	teamUserIds: { number }?, -- the other players on a team tame (finisher and helpers), absent on a solo tame
+	-- pass 11 luck tiers (W3), optional and additive: the tier landed (Normal | Gold | Rainbow | Cosmic), the tier
+	-- luck it rolled at, and true when it was forced (first-session jackpot). The client plays the upgrade spin.
+	tier: string?,
+	tierLuck: number?,
+	tierForced: boolean?,
 }
 
 export type ResultCode =

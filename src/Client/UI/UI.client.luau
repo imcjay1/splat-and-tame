@@ -105,6 +105,15 @@ Motion.init({ fxLayer = fxLayer, hudFxLayer = hudFxLayer, getLayout = function()
 	return currentInfo
 end })
 
+-- Pass 11 luck tiers (W3): the upgrade spin on Gold-or-better tames and the odds panel (tap the spin to open it).
+local LuckOdds = require(UI.LuckOdds)
+local LuckSpin = require(UI.LuckSpin)
+LuckOdds.start(Net)
+LuckSpin.start(Net, function()
+	LuckOdds.open()
+end)
+task.spawn(require(UI.LuckAura).start) -- tier glow on our own Gold, Rainbow and Cosmic creatures
+
 Hud.init(root)
 Toasts.init(root)
 Banners.init(root)
