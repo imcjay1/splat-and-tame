@@ -34,7 +34,7 @@ end
 -- One copy flying in: a small rarity block.
 local function tile(parent: Instance, api: any, card: PetsModel.Card, size: number, z: number): Frame
 	local f = Ui.make("Frame", { Name = "Copy", BackgroundTransparency = 1, Size = UDim2.fromOffset(size, size), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = z }, parent)
-	PetCard.block(f, api, { creatureId = card.creatureId, rarity = card.rarity, name = "", z = z })
+	PetCard.block(f, api, { creatureId = card.creatureId, rarity = card.rarity, name = "", tier = card.tier, z = z })
 	return f
 end
 
@@ -63,7 +63,7 @@ function FuseCeremony.play(api: any, card: PetsModel.Card, action: string, subst
 	-- the pet in the middle
 	local hero = Ui.make("Frame", { Name = "Hero", BackgroundTransparency = 1, Size = UDim2.fromOffset(132, 132), AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromOffset(cx, cy), ZIndex = 44 }, overlay)
-	local heroBlock = PetCard.block(hero, api, { creatureId = card.creatureId, rarity = card.rarity, name = "", look = card.look, variant = card.variant, z = 44 })
+	local heroBlock = PetCard.block(hero, api, { creatureId = card.creatureId, rarity = card.rarity, name = "", look = card.look, variant = card.variant, tier = card.tier, z = 44 })
 	local heroImg: GuiObject = heroBlock.icon or hero
 	Motion.popIn(hero, { from = 0.7 })
 	api.audio.play("riser", 0.55)

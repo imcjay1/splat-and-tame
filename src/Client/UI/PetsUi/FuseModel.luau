@@ -48,7 +48,7 @@ end
 
 local function resultPower(card: any, deps: any, finish: string, star: number): number
 	return deps.D4.petPower(deps.power, deps.variants, {
-		rarity = card.rarity, finish = finish, petLevel = card.level, star = star, islandId = card.islandId, stageIndex = card.stageIndex,
+		rarity = card.rarity, finish = finish, petLevel = card.level, star = star, islandId = card.islandId, stageIndex = card.stageIndex, tier = card.tier,
 	})
 end
 

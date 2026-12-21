@@ -25,7 +25,12 @@ local FxScreen = require(script.Parent.FxScreen)
 local Motion = require(script.Parent.Motion)
 local PetPopupModel = require(script.Parent.PetPopupModel)
 local StandIn = require(script.Parent.StandIn)
+local TierArt = require(script.Parent.TierArt)
 local Ui: any = require(script.Parent.UiKit)
+
+local Pets = script.Parent.Parent:WaitForChild("Pets")
+local PetDress = require(Pets:WaitForChild("PetDress")) :: any
+local TierFx = require(Pets:WaitForChild("TierFx")) :: any
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config")) :: any
@@ -46,6 +51,7 @@ export type Spec = {
 
 local RAINBOW = { 0xFF4D4D, 0xFFB23D, 0xFFE84D, 0x4DE07A, 0x4DB8FF, 0x9A6BFF, 0xFF5FD2 }
 local UID_ATTRS = { "PetUid", "PenUid", World.CreatureAttributes.Uid }
+local TIER_STEP: { [string]: number } = { Gold = 1, Rainbow = 2, Cosmic = 3 } -- rungs of the climb
 local BUSY_WAIT = 12 -- seconds a popup waits for a cinematic or hatch on the same pet before it plays anyway
 
 local queue = PetPopupModel.newQueue()
@@ -271,18 +277,6 @@ local function resolve(uid: string?, creatureId: string?): Anchor?
 	return { model = m, part = p, top = top, fallback = fallback, held = held }
 end
 
-local function gradient(parent: Instance, rot: number): UIGradient
-	local pts = {}
-	for k, hex in RAINBOW do
-		table.insert(pts, ColorSequenceKeypoint.new((k - 1) / (#RAINBOW - 1), Ui.rgb(hex)))
-	end
-	local g = Instance.new("UIGradient")
-	g.Color = ColorSequence.new(pts)
-	g.Rotation = rot
-	g.Parent = parent
-	return g
-end
-
 local function frame(props: { [string]: any }, parent: Instance): Frame
 	local f = Instance.new("Frame")
 	f.BorderSizePixel = 0
@@ -300,89 +294,68 @@ local function round(f: GuiObject)
 	c.Parent = f
 end
 
-local function iconInto(parent: GuiObject, spec: Spec)
+-- The pet, big enough to break out over the medal's rim, with a soft shadow of itself so it stands off the face.
+local function iconInto(parent: GuiObject, spec: Spec): GuiObject
 	local ic = CreatureIcon.iconFor(Config.Icons, spec.creatureId, true)
-	local img: any
-	if ic then
-		img = Instance.new("ImageLabel")
-		img.BackgroundTransparency = 1
-		img.Image = ic.image
-		img.ScaleType = Enum.ScaleType.Fit
-		img.Parent = parent
-	else
-		local key = if spec.kind == "luck" or spec.kind == "jackpot" then "stat_luck" else "pets"
-		img = Ui.icon(key, 48, 0xFFFFFF, parent)
+	local function make(z: number, off: number): any
+		local img: any
+		if ic then
+			img = Instance.new("ImageLabel")
+			img.BackgroundTransparency = 1
+			img.Image = ic.image
+			img.ScaleType = Enum.ScaleType.Fit
+			img.Parent = parent
+		else
+			img = Ui.icon(if spec.kind == "luck" or spec.kind == "jackpot" then "stat_luck" else "pets", 48, 0xFFFFFF, parent)
+		end
+		img.AnchorPoint = Vector2.new(0.5, 0.5)
+		img.Position = UDim2.fromScale(0.5, 0.47 + off)
+		img.Size = UDim2.fromScale(0.98, 0.98)
+		img.ZIndex = z
+		return img
 	end
-	img.AnchorPoint = Vector2.new(0.5, 0.5)
-	img.Position = UDim2.fromScale(0.5, 0.5)
-	img.Size = UDim2.fromScale(0.66, 0.66)
-	img.ZIndex = 6
+	if ic then
+		local shade = make(6, 0.05)
+		shade.ImageColor3 = Ui.rgb(0x1B1D42)
+		shade.ImageTransparency = 0.65
+	end
+	return make(7, 0)
 end
 
--- The sparkle burst: small diamonds thrown out from the badge, fading and shrinking (tweens, then destroyed).
+-- The burst: four-point sparkles of mixed sizes thrown out from behind the medal, spinning and shrinking.
 local function sparkles(parent: GuiObject, n: number, colour: number, rainbow: boolean)
 	if Motion.isReduced() then
 		n = math.min(n, 6)
+	elseif Motion.isLowEffects() then
+		n = math.min(n, 12)
 	end
 	for k = 1, n do
-		local a = (k / n) * math.pi * 2 + math.random() * 0.4
-		local r = 0.55 + math.random() * 0.45
-		local s = frame({
-			Name = "Spark", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Rotation = 45,
-			Size = UDim2.fromScale(0.09, 0.09), ZIndex = 8,
-			BackgroundColor3 = Ui.rgb(if rainbow then RAINBOW[(k % #RAINBOW) + 1] elseif k % 3 == 0 then 0xFFFFFF else colour),
-		}, parent)
-		local life = 0.45 + math.random() * 0.35
-		Motion.tween(s, life, "decel", {
-			Position = UDim2.fromScale(0.5 + math.cos(a) * r, 0.5 + math.sin(a) * r), Size = UDim2.fromScale(0.02, 0.02),
-			BackgroundTransparency = 1, Rotation = 45 + 180,
-		})
-		task.delay(life + 0.05, function()
+		local a = (k / n) * math.pi * 2 + math.random() * 0.5
+		local r = 0.75 + math.random() * 0.75
+		local size = 0.14 + math.random() * 0.2
+		local tint = if rainbow then RAINBOW[(k % #RAINBOW) + 1] elseif k % 3 == 0 then 0xFFFFFF else colour
+		local s = TierArt.image("sparkle_4pt", parent, size, tint, 9)
+		if not s then
+			return
+		end
+		s.Position = UDim2.fromScale(0.5 + math.cos(a) * 0.35, 0.5 + math.sin(a) * 0.35)
+		local life = 0.6 + math.random() * 0.5
+		Motion.tween(s, life, "decel", { Position = UDim2.fromScale(0.5 + math.cos(a) * r, 0.5 + math.sin(a) * r), Rotation = math.random(-180, 180) })
+		Motion.tween(s, life * 0.5, "exit", { Size = UDim2.fromScale(0, 0) }, life * 0.5)
+		task.delay(life + 0.1, function()
 			s:Destroy()
 		end)
 	end
 end
 
--- Twelve rays from six bars in a CanvasGroup (so the group rotates as one); rainbow gets a cycling gradient.
-local function rays(parent: GuiObject, colour: number, look: PetPopupModel.Look): CanvasGroup
-	local g = Instance.new("CanvasGroup")
-	g.Name = "Rays"
-	g.BackgroundTransparency = 1
-	g.AnchorPoint = Vector2.new(0.5, 0.5)
-	g.Position = UDim2.fromScale(0.5, 0.5)
-	g.Size = UDim2.fromScale(1.75, 1.75)
-	g.GroupTransparency = 1
-	g.ZIndex = 2
-	g.Parent = parent
-	for k = 0, 5 do
-		frame({ AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 0.08),
-			Rotation = k * 30, BackgroundColor3 = Ui.rgb(colour), BackgroundTransparency = 0.25, ZIndex = 2 }, g)
-	end
-	local soft = Instance.new("UIGradient")
-	soft.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.5, 0.1), NumberSequenceKeypoint.new(1, 1) })
-	if look.rainbow then
-		local rg = gradient(g, 0)
-		Motion.loop(rg, 1.6, "linear", { Rotation = 360 })
-		soft:Destroy()
-	else
-		soft.Parent = g
-	end
-	Motion.tween(g, 0.3, "standard", { GroupTransparency = 0.15 })
-	if not Motion.isReduced() then
-		Motion.loop(g, look.raySeconds, "linear", { Rotation = 360 })
-	end
-	return g
-end
-
-local function starfield(parent: GuiObject, n: number)
-	for k = 1, n do
-		local s = frame({
-			Name = "Star", AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 1, BackgroundColor3 = Ui.rgb(if k % 2 == 0 then 0xFFFFFF else 0xB9A8FF),
-			Position = UDim2.fromScale(0.5 + (math.random() - 0.5) * 1.9, 0.5 + (math.random() - 0.5) * 1.6),
-			Size = UDim2.fromScale(0.035 + math.random() * 0.03, 0.035 + math.random() * 0.03), BackgroundTransparency = 1, Rotation = 45,
-		}, parent)
-		Motion.tween(s, 0.3, "standard", { BackgroundTransparency = 0.1 }, k * 0.03)
-		Motion.loop(s, 0.5 + math.random() * 0.6, "sine", { BackgroundTransparency = 0.8 }, true)
+-- A ring that opens out from the medal: every step up sends one.
+local function shockwave(parent: GuiObject, colour: number, reach: number)
+	local ring = TierArt.image("glow_ring", parent, 0.8, colour, 3, 0)
+	if ring then
+		Motion.tween(ring, 0.55, "decel", { Size = UDim2.fromScale(reach, reach), ImageTransparency = 1 })
+		task.delay(0.6, function()
+			ring:Destroy()
+		end)
 	end
 end
 
@@ -395,12 +368,20 @@ local function finished(key: string)
 	end
 end
 
+-- look12 (Cameron: "these pop ups need to look much better by 100x ... the animation as luck increases"): a medal, not a
+-- circle. Two sheets of light turn against each other behind it, the face is the tier's own metal, rainbow or night sky
+-- (TierArt, the same art as the inventory card), the pet breaks out over the rim, and a ribbon under it carries the
+-- coin and the multiplier. A lucky tame CLIMBS: Gold lands, then Rainbow, then Cosmic, one beat each, and the real
+-- animal below turns into each tier as it lands (PetDress, TierFx), so the luck is seen going up on the pet itself.
+local STEP = 0.62 -- seconds per rung of the climb
+
 local function play(key: string, spec: Spec, anchor: Anchor)
 	local c = Config.LuckTiers or Luck.DEFAULT_TIERS
 	local tier = spec.tier or "Normal"
 	local look = PetPopupModel.look(spec.kind, tier, spec.rank)
+	local lucky = spec.kind == "luck" or spec.kind == "jackpot"
 	local tierDef = Luck.tierOf(tier, c)
-	local colour: number = if spec.kind == "luck" or spec.kind == "jackpot" then tierDef.colour else (spec.colour or 0xFFE84D)
+	local colour: number = if lucky then tierDef.colour else (spec.colour or 0xFFE84D)
 	local cam = Workspace.CurrentCamera
 	local viewH = if cam then cam.ViewportSize.Y else 720
 	local board = PetPopupModel.billboard(viewH, if cam then cam.FieldOfView else 70, look)
@@ -414,72 +395,170 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 
 	local root = frame({ Name = "Root", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1) }, bb)
 	local scale = Instance.new("UIScale")
-	scale.Scale = 0.2
+	scale.Scale = 0
 	scale.Parent = root
-	local badge = frame({ Name = "Badge", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42), Size = UDim2.fromScale(0.62, 0.62) }, root)
+	local badge = frame({ Name = "Badge", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42), Size = UDim2.fromScale(0.6, 0.6) }, root)
 	local ratio = Instance.new("UIAspectRatioConstraint")
 	ratio.Parent = badge
-	if look.starfield then
-		starfield(badge, math.max(look.stars, 6))
+
+	-- light behind: a soft bloom and two counter-turning sheets of rays (hidden until something lands)
+	local bloom = TierArt.image("glow_soft", badge, 2.3, colour, 1, 0.35)
+	local raysBack = TierArt.image("rays_12", badge, 2.9, colour, 1, 1)
+	local raysFront = TierArt.image("rays_12", badge, 2.1, 0xFFFFFF, 2, 1)
+	if raysFront then
+		raysFront.Rotation = 15
 	end
-	-- the soft glow disc behind (tier colour), then the white disc with the rim
-	local glow = frame({ Name = "Glow", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.35, 1.35),
-		BackgroundColor3 = Ui.rgb(colour), BackgroundTransparency = 0.55, ZIndex = 3 }, badge)
-	round(glow)
-	local disc = frame({ Name = "Disc", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1),
-		BackgroundColor3 = Ui.rgb(0x1B1D42), ZIndex = 5 }, badge)
-	round(disc)
-	local rim = Instance.new("UIStroke")
-	rim.Thickness = look.rim
-	rim.Color = Ui.rgb(colour)
-	rim.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	rim.Parent = disc
-	iconInto(disc, spec)
+	if not reduced then
+		if raysBack then
+			Motion.loop(raysBack, look.raySeconds * 3, "linear", { Rotation = 360 })
+		end
+		if raysFront then
+			Motion.loop(raysFront, look.raySeconds * 4, "linear", { Rotation = -345 })
+		end
+	end
+
+	-- the medal: ink edge, coloured rim, white line, face, gloss
+	local function ringOf(name: string, size: number, hex: number, z: number): Frame
+		local f = frame({ Name = name, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(size, size),
+			BackgroundColor3 = Ui.rgb(hex), ZIndex = z }, badge)
+		round(f)
+		return f
+	end
+	ringOf("Edge", 1.12, 0x1B1D42, 4)
+	local rim = ringOf("Rim", 1.05, 0xFFFFFF, 4)
+	ringOf("Line", 0.86, 0xFFFFFF, 5)
+	local disc = ringOf("Disc", 0.8, 0xFFFFFF, 5)
+	local gloss = ringOf("Gloss", 0.7, 0xFFFFFF, 6)
+	gloss.Position = UDim2.fromScale(0.5, 0.4)
+	gloss.Size = UDim2.fromScale(0.62, 0.44)
+	local gl = Instance.new("UIGradient")
+	gl.Rotation = 90
+	gl.Transparency = NumberSequence.new(0.45, 1)
+	gl.Parent = gloss
+	local pet = iconInto(badge, spec)
+
+	-- paint the medal: a tier's art, or a rarity colour lit from above
+	local function paint(t: string?, hex: number)
+		for _, g in { disc, rim } do
+			for _, ch in g:GetChildren() do
+				if ch:IsA("UIGradient") or ch:IsA("ImageLabel") then
+					ch:Destroy()
+				end
+			end
+		end
+		local art = if t then TierArt.look[t] else nil
+		local base = Ui.rgb(hex)
+		local h, s, v = base:ToHSV()
+		if art then
+			TierArt.gradient(disc, art.face, 60, if art.moves and t == "Rainbow" then 5 else nil)
+			TierArt.gradient(rim, art.rim, 45, 2.2)
+			if t == "Cosmic" then
+				TierArt.stars(disc, 11, 5)
+			end
+		else
+			local g = Instance.new("UIGradient")
+			g.Rotation = 80
+			g.Color = ColorSequence.new(Color3.fromHSV(h, s * 0.45, 1), Color3.fromHSV(h, math.min(1, s * 1.1), v * 0.85))
+			g.Parent = disc
+			local g2 = Instance.new("UIGradient")
+			g2.Rotation = 80
+			g2.Color = ColorSequence.new(base:Lerp(Color3.new(1, 1, 1), 0.45), Color3.fromHSV(h, math.min(1, s * 1.1), v * 0.7))
+			g2.Parent = rim
+		end
+		local glow = if art then art.glow else hex
+		if bloom then
+			bloom.ImageColor3 = Ui.rgb(glow)
+		end
+		if raysBack then
+			raysBack.ImageColor3 = if t == "Rainbow" then Color3.new(1, 1, 1) else Ui.rgb(glow)
+			local old = raysBack:FindFirstChildOfClass("UIGradient")
+			if old then
+				old:Destroy()
+			end
+			if t == "Rainbow" and art then
+				TierArt.gradient(raysBack, art.face, 0, nil)
+			end
+		end
+	end
+
+	-- the ribbon under the medal: a coin and "x2.5", or "+1"
+	local ribbon = frame({ Name = "Ribbon", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.79), Size = UDim2.fromScale(0.62, 0.2),
+		BackgroundColor3 = Ui.rgb(0x1B1D42), ZIndex = 10, Visible = false }, root)
+	round(ribbon)
+	local rs = Instance.new("UIStroke")
+	rs.Thickness = 3
+	rs.Color = Color3.new(1, 1, 1)
+	rs.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	rs.Parent = ribbon
+	local rsTint: UIGradient? = nil
 	local mult = Instance.new("TextLabel")
 	mult.Name = "Mult"
 	mult.BackgroundTransparency = 1
-	mult.AnchorPoint = Vector2.new(0.5, 0)
-	mult.Position = UDim2.fromScale(0.5, 0.78)
-	mult.Size = UDim2.fromScale(0.9, 0.2)
+	mult.AnchorPoint = Vector2.new(0.5, 0.5)
+	mult.Position = UDim2.fromScale(0.5, 0.52)
+	mult.Size = UDim2.fromScale(0.86, 0.86)
 	mult.TextScaled = true
-	mult.FontFace = Ui.fontFace("display")
-	mult.TextColor3 = Ui.rgb(0xFFFFFF)
+	mult.FontFace = Ui.fontFace("hero")
+	mult.TextColor3 = Color3.new(1, 1, 1)
 	mult.Text = ""
-	mult.ZIndex = 9
-	mult.Visible = false
-	local ms = Instance.new("UIStroke")
-	ms.Thickness = 3
-	ms.Color = Ui.rgb(0x1B1D42)
-	ms.Parent = mult
-	mult.Parent = root
+	mult.ZIndex = 11
+	mult.Parent = ribbon
+	local textTint = Instance.new("UIGradient")
+	textTint.Rotation = 90
+	textTint.Parent = mult
+	if lucky then
+		local coin = Ui.coin(20, ribbon)
+		coin.AnchorPoint = Vector2.new(0.5, 0.5)
+		coin.SizeConstraint = Enum.SizeConstraint.RelativeYY
+		coin.Size = UDim2.fromScale(1.25, 1.25)
+		coin.Position = UDim2.fromScale(0.1, 0.5)
+		coin.ZIndex = 12
+		mult.Position = UDim2.fromScale(0.58, 0.52)
+		mult.Size = UDim2.fromScale(0.68, 0.86)
+	end
 
-	-- wordless corner badge: a star for a pet new to the player, a sparkle for a shiny
+	-- the ladder: three gems, lit as each tier lands (how far the luck went, and that there is more to find)
+	local gems: { ImageLabel } = {}
+	if lucky then
+		for i = 1, #TierArt.order do
+			local g = TierArt.image("sparkle_4pt", root, if i == 3 then 0.15 else 0.12, 0x1B1D42, 10, 0.35)
+			if g then
+				g.Position = UDim2.fromScale(0.5 + (i - 2) * 0.15, 0.95)
+				table.insert(gems, g)
+			end
+		end
+	end
+
+	-- a gold star tag for a pet new to the player, a sparkle for a shiny
 	local corner = if spec.kind == "new" or spec.kind == "hatch" then "star" elseif spec.kind == "shiny" then "sparkle" else nil
 	if corner then
-		local holder = frame({ Name = "Corner", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.86, 0.14), Size = UDim2.fromScale(0.42, 0.42),
-			BackgroundColor3 = Ui.rgb(0xFFC83D), ZIndex = 10 }, badge)
+		local holder = frame({ Name = "Corner", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.94, 0.1), Size = UDim2.fromScale(0.4, 0.4),
+			BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 10, Rotation = -10 }, badge)
 		round(holder)
+		TierArt.gradient(holder, TierArt.look.Gold.face, 70, nil)
 		local cs = Instance.new("UIStroke")
-		cs.Thickness = 2
-		cs.Color = Ui.rgb(0x1B1D42)
+		cs.Thickness = 3
+		cs.Color = Color3.new(1, 1, 1)
 		cs.Parent = holder
 		local ic: any = Ui.icon(corner, 24, 0xFFFFFF, holder)
 		ic.AnchorPoint = Vector2.new(0.5, 0.5)
 		ic.Position = UDim2.fromScale(0.5, 0.5)
-		ic.Size = UDim2.fromScale(0.7, 0.7)
+		ic.Size = UDim2.fromScale(0.8, 0.8)
 		ic.ZIndex = 11
 		local cscale = Instance.new("UIScale")
 		cscale.Scale = 0
 		cscale.Parent = holder
-		Motion.tween(cscale, 0.35, "back", { Scale = 1 }, 0.25)
+		Motion.tween(cscale, 0.35, "back", { Scale = 1 }, 0.35)
 		if not reduced then
-			Motion.loop(holder, 1.4, "sine", { Rotation = 12 }, true)
+			Motion.loop(holder, 0.8, "sine", { Rotation = 12 }, true)
 		end
 	end
 
 	-- pop in with overshoot
 	Motion.tween(scale, if reduced then 0.12 else 0.32, "back", { Scale = 1 })
-	local glowPulse = Motion.loop(glow, 0.7, "sine", { BackgroundTransparency = 0.8, Size = UDim2.fromScale(1.5, 1.5) }, true)
+	if bloom and not reduced then
+		Motion.loop(bloom, 0.8, "sine", { Size = UDim2.fromScale(2.7, 2.7) }, true)
+	end
 
 	local alive = true
 	local function cleanup()
@@ -487,9 +566,6 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 			return
 		end
 		alive = false
-		pcall(function()
-			glowPulse:cancel(false)
-		end)
 		untrack(tr)
 		bb:Destroy()
 		if anchor.held then
@@ -523,30 +599,104 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 		end
 	end
 
+	-- one white blink of the medal's face, a kick of scale, a ring and sparkles: what "it landed" looks like
+	local function hit(size: number, hex: number, n: number, rainbow: boolean)
+		local white = ringOf("Blink", 1.05, 0xFFFFFF, 8)
+		Motion.tween(white, 0.35, "standard", { BackgroundTransparency = 1 })
+		task.delay(0.4, function()
+			white:Destroy()
+		end)
+		shockwave(badge, hex, 2.6 + 0.4 * size)
+		sparkles(badge, n, hex, rainbow)
+		if not reduced then
+			scale.Scale = 0.72
+			Motion.tween(scale, 0.38, "back", { Scale = 1 + 0.06 * size })
+			Motion.punch(pet, 0.2)
+		end
+	end
+
+	-- the real animal takes the tier (only our own stand-in: a pen copy or follower is dressed from its save)
+	local function upgradeModel(t: string)
+		local m = anchor.model
+		if anchor.held and m:IsA("Model") and spec.creatureId then
+			m:SetAttribute("LuckTier", t)
+			pcall(PetDress.still, m, spec.creatureId, "Meadow", nil, 0)
+			TierFx.set(m, t)
+			TierFx.burst(m, t)
+		end
+	end
+
+	local function rung(i: number)
+		local t = TierArt.order[i]
+		local art = TierArt.look[t]
+		local def = Luck.tierOf(t, c)
+		paint(t, def.colour)
+		upgradeModel(t)
+		ribbon.Visible = true
+		if rsTint then
+			rsTint:Destroy()
+		end
+		rsTint = TierArt.gradient(rs, art.rim, 0, 2)
+		textTint.Color = TierArt.sequence(art.text)
+		textTint.Rotation = if t == "Rainbow" then 0 else 90
+		local from = if i > 1 then Luck.tierOf(TierArt.order[i - 1], c).power else 1
+		for k, v in PetPopupModel.countSteps(def.power, 6) do
+			task.delay(0.04 * k, function()
+				if alive then
+					mult.Text = PetPopupModel.multText(math.max(from, v))
+				end
+			end)
+		end
+		Motion.pop(ribbon, { peak = 1.25 })
+		local g = gems[i]
+		if g then
+			g.ImageColor3 = Color3.new(1, 1, 1)
+			g.ImageTransparency = 0
+			TierArt.gradient(g, art.face, 0, nil)
+			Motion.pop(g, { peak = 1.9 })
+		end
+		if raysBack then
+			Motion.tween(raysBack, 0.3, "standard", { ImageTransparency = 0.45 - 0.12 * i, Size = UDim2.fromScale(2.6 + 0.35 * i, 2.6 + 0.35 * i) })
+		end
+		if raysFront then
+			Motion.tween(raysFront, 0.3, "standard", { ImageTransparency = 0.75 - 0.1 * i })
+		end
+	end
+
+	-- the wind-up before a rung: the medal shivers and draws in
+	local function charge(seconds: number)
+		if reduced then
+			return
+		end
+		Motion.tween(scale, seconds, "exit", { Scale = 0.82 })
+		for k = 1, 6 do
+			task.delay(seconds * k / 6, function()
+				if alive then
+					badge.Rotation = if k == 6 then 0 elseif k % 2 == 0 then 5 else -5
+				end
+			end)
+		end
+	end
+
 	local function land()
 		if not alive then
 			return
 		end
 		sound(look.landSound, 1)
-		disc.BackgroundColor3 = Ui.rgb(if look.rainbow then 0xFFFFFF else colour)
-		if look.rainbow then
-			local g = gradient(rim, 0)
-			Motion.loop(g, 1.2, "linear", { Rotation = 360 })
-			gradient(disc, 45)
-		end
-		if look.rays then
-			rays(badge, colour, look)
-		end
-		if not reduced then
-			scale.Scale = 0.85
-			Motion.tween(scale, 0.3, "back", { Scale = look.peak })
-			task.delay(0.32, function()
-				if alive then
-					Motion.tween(scale, 0.25, "standard", { Scale = 1.1 })
+		if lucky and tier ~= "Normal" then
+			rung(TIER_STEP[tier] or 1)
+		else
+			paint(nil, colour)
+			if look.rays then
+				if raysBack then
+					Motion.tween(raysBack, 0.3, "standard", { ImageTransparency = 0.25 })
 				end
-			end)
+				if raysFront then
+					Motion.tween(raysFront, 0.3, "standard", { ImageTransparency = 0.6 })
+				end
+			end
 		end
-		sparkles(badge, look.sparkles, colour, look.rainbow)
+		hit(if lucky then (TIER_STEP[tier] or 1) else 0.5, if lucky then (TierArt.look[tier] or TierArt.look.Gold).glow else colour, look.sparkles, look.rainbow)
 		if look.screenFlash > 0 then
 			Motion.flash(colour, look.screenFlash, 0.6)
 			FxScreen.fadeEdge(colour, math.min(0.9, look.screenFlash + 0.35), 0.25)
@@ -558,67 +708,46 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 			Motion.shake(root, { amplitude = if tier == "Cosmic" or spec.kind == "jackpot" then 10 else 6 })
 		end
 		if spec.kind == "caught" then
-			mult.Visible = true
+			ribbon.Visible = true
+			ribbon.Size = UDim2.fromScale(0.42, 0.22)
+			rs.Color = Ui.rgb(colour)
 			mult.Text = "+1"
-			Motion.pop(mult, { peak = 1.4 })
+			Motion.pop(ribbon, { peak = 1.4 })
 		end
-		if look.punch and not reduced then
-			Motion.punch(badge, 0.18)
-		end
-		-- the number: how much stronger the pet is, counting up
-		if look.count and tierDef.power > 1 then
-			mult.Visible = true
-			local steps = PetPopupModel.countSteps(tierDef.power, 8)
-			for k, v in steps do
-				task.delay(0.05 * k, function()
-					if alive then
-						mult.Text = PetPopupModel.multText(v)
-						if k == #steps then
-							Motion.pop(mult, { peak = 1.3 })
-						end
-					end
-				end)
-			end
-		end
-		-- gentle bob while shown
+		-- gentle float while shown
 		if not reduced then
-			Motion.loop(badge, 0.9, "sine", { Position = UDim2.fromScale(0.5, 0.42 - 0.012 * look.bob) }, true)
+			Motion.loop(badge, 0.9, "sine", { Position = UDim2.fromScale(0.5, 0.42 - 0.006 * look.bob) }, true)
+			Motion.loop(pet, 0.7, "sine", { Rotation = 5 }, true)
 		end
 		task.delay(look.hold, leave)
 	end
 
 	if look.spin then
-		local plan = Luck.spinPlan(tier, c)
-		if #plan.ticks == 0 then
-			land()
-			return
-		end
-		local i = 0
-		local function tick()
-			i += 1
+		local top = TIER_STEP[tier] or 1
+		paint(nil, 0xB9C0D6) -- plain silver: where every pet starts
+		local function climb(i: number)
 			if not alive then
 				return
 			end
-			local t = Luck.tierOf(plan.ticks[i], c)
-			disc.BackgroundColor3 = Ui.rgb(t.colour)
-			rim.Color = Ui.rgb(t.colour)
-			glow.BackgroundColor3 = Ui.rgb(t.colour)
-			-- the tick climbs as the spin slows: the ear hears it getting closer
-			sound("LuckSpin", 0.5 + 0.5 * i / #plan.ticks)
-			if not reduced then
-				Motion.punch(disc, 0.05)
-			end
-			if i < #plan.ticks then
-				task.delay(plan.gaps[i], tick)
-			else
-				rim.Color = Ui.rgb(colour)
-				glow.BackgroundColor3 = Ui.rgb(colour)
-				land()
-			end
+			charge(STEP * 0.8)
+			sound("LuckSpin", 0.5 + 0.17 * i) -- each rung winds up louder
+			task.delay(STEP * 0.8, function()
+				if not alive then
+					return
+				end
+				if i >= top then
+					land()
+					return
+				end
+				rung(i)
+				hit(i, TierArt.look[TierArt.order[i]].glow, 6 + 4 * i, false)
+				sound("LuckLand_Gold", 0.5 + 0.15 * i)
+				task.delay(STEP * 0.75, climb, i + 1)
+			end)
 		end
-		task.delay(0.2, tick)
+		task.delay(0.25, climb, 1)
 	else
-		disc.BackgroundColor3 = Ui.rgb(colour)
+		paint(nil, colour)
 		task.delay(0.15, land)
 	end
 end

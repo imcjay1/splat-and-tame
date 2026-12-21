@@ -17,6 +17,8 @@ export type Deps = {
 	stageByOrder: { [number]: any }, -- Stage by Stage.order
 	xpBase: number, -- Config.Pets.xpBase
 	xpStep: number, -- Config.Pets.xpStep
+	incomeOf: ((entry: any) -> number)?, -- Logic/Income.ownedIncome of one pen entry (before the pen-wide multipliers)
+	incomeScale: number?, -- pen-wide multiplier right now, so every card adds up to the HUD's coins a second
 	tree: { [string]: number }?, -- Design4.treeStats of the player's ranks (PetBoost, PetUpgradeDiscount, FuseDiscount)
 }
 
@@ -29,6 +31,8 @@ export type Card = {
 	finish: string,
 	variant: string?, -- variant display name ("Shiny", "Gold", "Aurora", "Stormglass") or nil for a normal pet
 	look: string?, -- "Shiny" | "Gold" | nil: which badge and model dressing it gets
+	tier: string?, -- luck tier: "Gold" | "Rainbow" | "Cosmic", nil for Normal
+	income: number, -- coins a second this pet earns in the pen (0 when the deps carry no income rule)
 	trait: string,
 	power: number,
 	boosts: { [string]: number }, -- this pet's boosts before caps (own trait in full, a star share of the others)
@@ -136,6 +140,7 @@ function PetsModel.card(entry: any, state: any, deps: Deps, equippedSet: { [stri
 	local finish = entry.finish or "None"
 	local power = D4.petPower(cfg, deps.variants, {
 		rarity = entry.rarity, finish = finish, petLevel = level, star = star, islandId = islandId, stageOrder = math.floor(num(entry.stageOrder, 1)), stageIndex = stageIndex,
+		tier = entry.tier, -- look12: missing here, so a Rainbow pet showed a plain pet's power (the server always counted it)
 	})
 	local trait = def.petTrait or "Paint"
 	local boosts = D4.petBoosts(cfg, trait, power, star)
@@ -145,6 +150,8 @@ function PetsModel.card(entry: any, state: any, deps: Deps, equippedSet: { [stri
 	return {
 		uid = entry.uid, creatureId = entry.creatureId, name = def.displayName or entry.creatureId, rarity = entry.rarity,
 		rank = rarity.rank or 1, finish = finish, variant = if v then v.displayName else nil, look = PetsModel.lookOf(deps, finish),
+		tier = if type(entry.tier) == "string" and entry.tier ~= "Normal" then entry.tier else nil,
+		income = if deps.incomeOf then deps.incomeOf(entry) * num(deps.incomeScale, 1) else 0,
 		trait = trait, power = power, boosts = boosts, ownBoost = boosts[trait] or 0,
 		allShare = cfg.starAllTraitShare[star] or 0,
 		level = level, levelCap = cap, atCap = atCap,
@@ -326,6 +333,19 @@ function PetsModel.upgradePlan(card: Card, petXp: number, coins: number, maxLeve
 		bought += 1
 	end
 	return bought, spent, nil
+end
+
+-- "3.2/s", "140/s", "1.2K/s": coins a second on a card.
+function PetsModel.rate(v: number): string
+	local n = math.max(0, num(v, 0))
+	if n < 100 then
+		local r = math.floor(n * 10 + 0.5) / 10
+		if n > 0 and r == 0 then
+			r = 0.1
+		end
+		return (if r == math.floor(r) then tostring(math.floor(r)) else string.format("%.1f", r)) .. "/s"
+	end
+	return PetsModel.short(n) .. "/s"
 end
 
 -- Big-number text for power and prices: 950, 12.4K, 3.1M, 2.0B ...

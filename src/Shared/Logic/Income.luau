@@ -3,7 +3,7 @@
 
 export type Creature = { id: string, incomePerSecond: number }
 export type Finish = { id: string, incomeMultiplier: number }
-export type Owned = { creatureId: string, finish: string, stageOrder: number?, islandId: string?, tier: string? }
+export type Owned = { creatureId: string, finish: string, stageOrder: number?, islandId: string?, tier: string?, petLevel: number?, star: number? }
 export type Multipliers = {
 	rebirth: number,
 	doubleCoins: boolean,
@@ -18,6 +18,18 @@ export type OfflineConfig = { offlineRate: number, offlineCapSeconds: number, of
 local Income = {}
 -- Pass 11 luck tiers (Config.LuckTiers income, mirrored; tests/luck11.spec.luau pins it). No tier = x1.
 Income.tierIncome = { Gold = 1.5, Rainbow = 2.5, Cosmic = 4 } :: { [string]: number }
+
+-- look12 (Cameron 21 Dec: "each upgrade should increase this"): a pet's level and stars raise its coins too, so every
+-- upgrade (tier, finish, level, star) is worth buying for the pen. Softer than pet power (Config.PetPower 6% a level,
+-- x3.8 at 5 stars): coins compound through everything else. Nil or bad values read as level 1, 0 stars (x1).
+Income.levelBonus = 0.03
+Income.starMultiplier = { 1.2, 1.45, 1.75, 2.1, 2.5 } :: { number }
+
+function Income.upgradeMultiplier(petLevel: number?, star: number?): number
+	local l = if type(petLevel) == "number" and petLevel == petLevel then math.clamp(math.floor(petLevel), 1, 100) else 1
+	local s = if type(star) == "number" and star == star then math.clamp(math.floor(star), 0, #Income.starMultiplier) else 0
+	return (1 + Income.levelBonus * (l - 1)) * (if s > 0 then Income.starMultiplier[s] else 1)
+end
 
 function Income.creatureIncome(creature: Creature, finish: Finish): number
 	return creature.incomePerSecond * finish.incomeMultiplier
@@ -60,7 +72,7 @@ function Income.ownedIncome(
 	end
 	local scale = if scales ~= nil then Income.tableScale(owned.stageOrder, scales) else Income.stageScale(owned.stageOrder, incomeGrowth)
 	local tierMult = if owned.tier ~= nil then Income.tierIncome[owned.tier] or 1 else 1
-	return Income.creatureIncome(c, f) * scale * tierMult
+	return Income.creatureIncome(c, f) * scale * tierMult * Income.upgradeMultiplier(owned.petLevel, owned.star)
 end
 
 -- The pen-wide scalar: rebirth x (1 + index sets + pet Coins + bonus) x DoubleCoins x Invite. (Per-island chest

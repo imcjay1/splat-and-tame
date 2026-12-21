@@ -63,12 +63,12 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		return UDim2.fromOffset(r.x, r.y), UDim2.fromOffset(r.w, r.h)
 	end
 	local rarity = api.config.RarityById[card.rarity]
-	local rarityName = (if card.variant then card.variant .. " " else "") .. (if rarity then rarity.displayName or card.rarity else card.rarity)
+	local rarityName = (if card.tier then card.tier .. " " else "") .. (if card.variant then card.variant .. " " else "") .. (if rarity then rarity.displayName or card.rarity else card.rarity)
 
 	-- the creature: the shared rarity block (no name on it here: the name is beside or under it)
 	local artPos, artSize = at(L.art)
 	local artHolder = Ui.make("Frame", { Name = "Art", BackgroundTransparency = 1, Position = artPos, Size = artSize, ZIndex = 4 }, face)
-	local art = PetCard.block(artHolder, api, { creatureId = card.creatureId, rarity = card.rarity, name = "", look = card.look, variant = card.variant, z = 4 })
+	local art = PetCard.block(artHolder, api, { creatureId = card.creatureId, rarity = card.rarity, name = "", look = card.look, variant = card.variant, tier = card.tier, z = 4 })
 	local img = art.icon
 	local rarityChip = Ui.chip({
 		Name = "Rarity", text = rarityName, variant = "rarity:" .. card.rarity, width = L.rarity.w, height = L.rarity.h - T7.edge.chip,
@@ -98,14 +98,24 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 	-- three facts: power, the pet's own boost, its trait share. With a `power` rect (the one-page panel) power sits
 	-- beside the render as the big number, and the rows hold the other two.
 	local powerLabel: TextLabel? = nil
+	local incomeLabel: TextLabel? = nil -- look12: coins a second, live: a level or a fuse moves it at once
 	if L.power then
 		local pr = L.power
 		local row = Ui.make("Frame", { Name = "Power", BackgroundTransparency = 1, Position = UDim2.fromOffset(pr.x, pr.y), Size = UDim2.fromOffset(pr.w, pr.h), ZIndex = 6 }, face)
 		local ic = Ui.icon("stat_petpower", pr.h, nil, row)
 		ic.ZIndex = 7
-		local v = Kit.fit(row, PetsModel.short(card.power), Kit.type("bodyL"), P.ink, Enum.TextXAlignment.Left, UDim2.new(1, -(pr.h + 8), 1, 0), UDim2.fromOffset(pr.h + 8, 0))
+		local v = Kit.fit(row, PetsModel.short(card.power), Kit.type("bodyL"), P.ink, Enum.TextXAlignment.Left, UDim2.new(if card.income > 0 then 0.46 else 1, -(pr.h + 6), 1, 0), UDim2.fromOffset(pr.h + 6, 0))
 		v.ZIndex = 7
 		powerLabel = v
+		if card.income > 0 then
+			local coin = Ui.coin(pr.h, row)
+			coin.Position = UDim2.fromScale(0.48, 0)
+			coin.ZIndex = 7
+			local iv = Kit.fit(row, PetsModel.rate(card.income), Kit.type("bodyL"), P.ink, Enum.TextXAlignment.Left, UDim2.new(0.52, -(pr.h + 6), 1, 0), UDim2.new(0.48, pr.h + 6, 0, 0))
+			iv.Name = "Income"
+			iv.ZIndex = 7
+			incomeLabel = iv
+		end
 	end
 	local facts = {
 		{ icon = "stat_petpower", label = PetsCopy.ui7.power, value = PetsModel.short(card.power), power = true },
@@ -235,7 +245,7 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		local data = res.data or {}
 		local newLevel = if type(data.petLevel) == "number" then data.petLevel else before.level + levels
 		local entry = { uid = live.uid, creatureId = live.creatureId, rarity = live.rarity, finish = live.finish, petLevel = newLevel,
-			star = live.star, petXp = entryXp, islandId = live.islandId, stageOrder = live.stageOrder, tamedAt = live.tamedAt }
+			star = live.star, petXp = entryXp, islandId = live.islandId, stageOrder = live.stageOrder, tamedAt = live.tamedAt, tier = live.tier }
 		local nc = PetsModel.card(entry, api.state(), deps, { [live.uid] = live.equipped })
 		if nc then
 			live = nc
@@ -245,6 +255,11 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		if pl then
 			Motion.countTo(pl, before.power, live.power, 0.35, PetsModel.short)
 			Motion.punch(pl, 0.18 + math.min(0.2, gained * 0.03))
+		end
+		local il = incomeLabel
+		if il then
+			Motion.countTo(il, before.income, live.income, 0.35, PetsModel.rate)
+			Motion.punch(il, 0.18 + math.min(0.2, gained * 0.03))
 		end
 		Motion.floatText(Kit.centre(upBtn), PetsCopy.render(PetsCopy.detail.levelUp, { n = gained }), T7.accent.green.base, { size = 26 })
 		api.audio.play(if gained > 1 then "petLevelUp" else "upgradeBuy", 0.6)

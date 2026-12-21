@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Deps = require(script.Parent.Parent.Deps)
 local LockModel = require(script.Parent.Parent.LockModel)
 local Locks = require(script.Parent.Parent.Locks)
+local PenRest = require(script.Parent.Parent.PenRest)
 local PetsModel = require(script.Parent.PetsModel)
 local FuseModel = require(script.Parent.FuseModel)
 
@@ -40,6 +41,30 @@ local function treeFor(state: any): { [string]: number }
 	return cachedTree
 end
 
+-- look12: what each pet earns. One rule with the server (Logic/Income), scaled so the earning pets add up to the coins a
+-- second on the HUD whatever boosts are on.
+local incomeScales: { number } = {}
+for _, s in Config.Stages do
+	incomeScales[s.order] = s.incomeScale
+end
+local function incomeOf(entry: any): number
+	return Deps.Income.ownedIncome(entry, Config.CreatureById, Config.FinishById, nil, incomeScales)
+end
+local function incomeScale(state: any): number
+	local rate = tonumber(state.incomePerSecond) or 0
+	if rate <= 0 then
+		return 1
+	end
+	local rest = PenRest.get(state).set
+	local sum = 0
+	for _, o in state.pen or {} do
+		if not rest[o.uid] then
+			sum += incomeOf(o)
+		end
+	end
+	return if sum > 0 then rate / sum else 1
+end
+
 function PetsDeps.get(state: any): PetsModel.Deps
 	local rt = Config.RarityTables
 	return {
@@ -53,6 +78,8 @@ function PetsDeps.get(state: any): PetsModel.Deps
 		stageByOrder = stageByOrder,
 		xpBase = Config.Pets.xpBase,
 		xpStep = Config.Pets.xpStep,
+		incomeOf = incomeOf,
+		incomeScale = incomeScale(state),
 		tree = treeFor(state),
 	}
 end

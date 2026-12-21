@@ -31,43 +31,47 @@ local function c3(hex: number): Color3
 	return Color3.fromRGB(r, g, b)
 end
 
+-- Remembers every part's own look the first time it is seen (parts that stream in later join on the next dress).
 local function record(model: Model)
-	if originals[model] then
-		return
+	local map = originals[model]
+	if not map then
+		map = {}
+		originals[model] = map
+		baseScale[model] = model:GetScale()
 	end
-	local map: { [BasePart]: Orig } = {}
 	for _, d in model:GetDescendants() do
-		if d:IsA("BasePart") and not (d.Parent and d.Parent.Name == DRESS_FOLDER) then
-			local part = d :: BasePart
-			map[part] = {
+		if d:IsA("BasePart") and (map :: any)[d] == nil and not (d.Parent and d.Parent.Name == DRESS_FOLDER) then
+			local part = d :: BasePart;
+			(map :: any)[part] = {
 				textureId = if part:IsA("MeshPart") then (part :: MeshPart).TextureID else nil,
 				colour = part.Color, material = part.Material, reflectance = part.Reflectance,
 			}
 		end
 	end
-	originals[model] = map
-	baseScale[model] = model:GetScale()
+end
+
+local function restoreSurface(model: Model)
+	for part, o in (originals[model] or {}) :: { [BasePart]: Orig } do
+		if part.Parent then
+			if o.textureId ~= nil and part:IsA("MeshPart") then
+				(part :: MeshPart).TextureID = o.textureId
+			end
+			part.Color = o.colour
+			part.Material = o.material
+			part.Reflectance = o.reflectance
+		end
+	end
+	local old = model:FindFirstChild(HIGHLIGHT)
+	if old then
+		old:Destroy()
+	end
 end
 
 local function restore(model: Model)
-	local map = originals[model]
-	if map then
-		for part, o in map do
-			if part.Parent then
-				if o.textureId ~= nil and part:IsA("MeshPart") then
-					(part :: MeshPart).TextureID = o.textureId
-				end
-				part.Color = o.colour
-				part.Material = o.material
-				part.Reflectance = o.reflectance
-			end
-		end
-	end
-	for _, name in { DRESS_FOLDER, HIGHLIGHT } do
-		local old = model:FindFirstChild(name)
-		if old then
-			old:Destroy()
-		end
+	restoreSurface(model)
+	local addons = model:FindFirstChild(DRESS_FOLDER)
+	if addons then
+		addons:Destroy()
 	end
 	local root = model.PrimaryPart
 	local fx = root and root:FindFirstChild(FX_ATTACHMENT)
@@ -287,14 +291,43 @@ function PetDress.apply(model: Model, creatureId: string, islandId: string, opts
 	pcall(function()
 		model:ScaleTo(base * factor)
 	end)
+	local body = VariantSpec.bodyLook(v, model:GetAttribute("LuckTier"))
+	if body ~= "None" then
+		applySurface(model, creatureId, body, islandId, opts.highlight)
+	end
 	if v == "Shiny" or v == "Gold" then
-		applySurface(model, creatureId, v, islandId, opts.highlight)
 		if not hasFxLibrary() then
 			applySparkle(model, v, opts.phone, opts.low)
 		end
 	end
 	applyTier(model, creatureId, tier, v, islandId)
 	return factor
+end
+
+-- look12: only the body of an already dressed follower, after its luck tier becomes known (UI/LuckAura).
+function PetDress.reskin(model: Model)
+	if not originals[model] then
+		return -- PetController has not dressed it yet; its own dress reads the LuckTier attribute
+	end
+	restoreSurface(model)
+	local creatureId = model:GetAttribute("PetCreatureId")
+	local body = VariantSpec.bodyLook(VariantSpec.lookOf(model:GetAttribute("PetVariant")), model:GetAttribute("LuckTier"))
+	if body ~= "None" and type(creatureId) == "string" then
+		applySurface(model, creatureId, body, "Meadow", false)
+	end
+end
+
+-- look12: a model whose size is not ours to change (a pen copy the server lays out, the caught animal in a reveal):
+-- the body for its variant and luck tier, plus the crown, shards, wings and halo its stars have earned.
+function PetDress.still(model: Model, creatureId: string, islandId: string, finish: string?, star: number?)
+	record(model)
+	restore(model)
+	local v = VariantSpec.variantOf(finish)
+	local body = VariantSpec.bodyLook(v, model:GetAttribute("LuckTier"))
+	if body ~= "None" then
+		applySurface(model, creatureId, body, islandId, false)
+	end
+	applyTier(model, creatureId, VariantSpec.fuseTier(star), body, islandId)
 end
 
 return PetDress
