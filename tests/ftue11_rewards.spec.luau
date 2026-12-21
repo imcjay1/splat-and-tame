@@ -1,6 +1,6 @@
 --!strict
 -- Pass 11 W1: the first-ten-minute reward beats on the server. The 6th wild tame is the jackpot (Gold, once per
--- account), and entering Meadow_02 hatches a free pod floored at Epic (once per account).
+-- account, a Rainbow luck tier through W3's forceTier), and entering Meadow_02 hatches a free pod floored at Epic (once per account).
 local t = require("./lib/t")
 local Env = require("./lib/econ_env")
 local Schema = require("../src/Shared/Config/Schema")
@@ -9,6 +9,20 @@ local Finishes = require("../src/Shared/Config/Finishes") :: any
 local Retention = require("../src/Shared/Config/Retention") :: any
 local Eggs = require("../src/Shared/Config/Eggs") :: any
 local Onboarding = require("../src/Shared/Config/Onboarding") :: any
+local PlayerData = require("../src/Shared/Contracts/PlayerData")
+-- the engine with W3's luck tiers wired in, as the live server has it
+local LConfig = table.clone(Env.Config)
+;(LConfig :: any).LuckTiers = require("../src/Shared/Config/LuckTiers")
+local LE = Env.Engine.create({ Config = LConfig, Logic = Env.Logic, PlayerData = PlayerData, QuestFlow = require("../src/Server/Data/QuestFlow"),
+	Pass4 = require("../src/Server/Data/Pass4"), LuckTier = require("../src/Server/Data/LuckTier") })
+local function ltame(s: any, ctx: any, extra: any): any
+	local c = Env.Config.CreatureById.PuffBun
+	local input: any = { creatureId = "PuffBun", rarity = c.rarity, finish = "None", islandId = c.island or "Meadow", source = "Tag", oddsOneIn = 2, luck = 1 }
+	for k, v in extra do
+		input[k] = v
+	end
+	return LE.grantTame(s, ctx, input)
+end
 
 t.test("Config.FirstSession jackpot and firstHatch validate; bad values are refused", function()
 	local errs: { string } = {}
@@ -17,7 +31,7 @@ t.test("Config.FirstSession jackpot and firstHatch validate; bad values are refu
 	end)
 	t.eq(#errs, 0, table.concat(errs, "; "))
 	local bad = table.clone(FS)
-	bad.jackpot = { enabled = true, tame = 1, finish = "Nope", milestone = "x" }
+	bad.jackpot = { enabled = true, tame = 1, tier = "Nope", milestone = "x" }
 	bad.firstHatch = { enabled = true, stageId = "Meadow_02", eggId = "NoPod", minRarity = "Huge", milestone = "y" }
 	local n = 0
 	Schema.validateFirstSession(bad, Finishes, Retention.nest.tiers, Eggs.Eggs, function()
@@ -26,26 +40,31 @@ t.test("Config.FirstSession jackpot and firstHatch validate; bad values are refu
 	t.eq(n, 2, "both refused")
 end)
 
-t.test("the jackpot tame lands Gold exactly once, on the configured tame", function()
+t.test("the jackpot tame lands the Rainbow tier exactly once, on the configured tame", function()
 	local s = Env.newSession()
 	local ctx = Env.ctxAt(Env.NOW)
+	ctx.tierRng = function()
+		return 0.99 -- every natural tier roll is Normal
+	end
 	local jp = FS.jackpot
 	local results = {}
 	for i = 1, jp.tame + 3 do
-		results[i] = Env.tame(s, ctx, "PuffBun", "None", { stageOrder = 1, firstEver = i == 1, rollBand = true })
+		results[i] = ltame(s, ctx, { stageOrder = 1, firstEver = i == 1, rollBand = true })
 	end
 	for i, r in results do
 		if i == jp.tame then
-			t.eq(r.finish, jp.finish, "the jackpot tame is " .. jp.finish)
+			t.eq(r.tier, jp.tier, "the jackpot tame lands the " .. jp.tier .. " tier")
+			t.eq(r.tierForced, true, "forced through the luck roll")
 			t.eq(r.jackpot, true, "flagged for the client reveal")
 		else
 			t.eq(r.jackpot, nil, "tame " .. i .. " is not the jackpot")
+			t.ok(r.tierForced ~= true, "tame " .. i .. " is not forced")
 		end
 	end
 	t.eq(s.data.milestones[jp.milestone], true, "marked")
 	-- a rejoin with the milestone set never repeats it
 	s.data.stats.tames = jp.tame - 1
-	local again = Env.tame(s, ctx, "PuffBun", "None", { stageOrder = 1, rollBand = true })
+	local again = ltame(s, ctx, { stageOrder = 1, rollBand = true })
 	t.eq(again.jackpot, nil, "never twice")
 end)
 

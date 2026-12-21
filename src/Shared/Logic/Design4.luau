@@ -49,7 +49,10 @@ function Design4.petAttackSeconds(attack: any, treePetAttackSpeed: number): numb
 end
 
 ------------------------------------------------------------------------ pets
-export type PetInfo = { rarity: string, finish: string, petLevel: number, star: number, islandId: string?, stageIndex: number? }
+export type PetInfo = { rarity: string, finish: string, petLevel: number, star: number, islandId: string?, stageIndex: number?, tier: string? }
+
+-- Pass 11 luck tiers (Config.LuckTiers power, mirrored; tests/luck11.spec.luau pins it). No tier = x1.
+Design4.tierPower = { Gold = 1.5, Rainbow = 2.5, Cosmic = 4 } :: { [string]: number }
 
 function Design4.variantMultiplier(variants: { any }, finish: string): number
 	for _, v in variants do
@@ -74,7 +77,7 @@ function Design4.petPower(cfg: any, variants: { any }, pet: PetInfo): number
 	local island = cfg.islandPower[pet.islandId or "Meadow"] or 1
 	local index = math.clamp(math.floor(num(pet.stageIndex, 1)), 1, 20)
 	local power = 100 * base * Design4.variantMultiplier(variants, pet.finish) * (1 + cfg.levelBonus * (level - 1)) * cfg.starMultiplier[star]
-		* island * cfg.stagePowerGrowth ^ (index - 1)
+		* island * cfg.stagePowerGrowth ^ (index - 1) * (if pet.tier ~= nil then Design4.tierPower[pet.tier] or 1 else 1)
 	return math.floor(power + 0.5)
 end
 

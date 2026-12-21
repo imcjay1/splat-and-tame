@@ -27,6 +27,8 @@ function StandGate.featureOf(inst: Instance): string?
 		return "EggShop"
 	elseif tags.RebirthStand and CollectionService:HasTag(inst, tags.RebirthStand) then
 		return "Rebirth"
+	elseif CollectionService:HasTag(inst, "LuckStand") then
+		return "luck_odds" -- W3's walk-up Luck stand opens the odds panel: absent until the odds unlock
 	end
 	return nil
 end
@@ -37,7 +39,9 @@ local function setShown(inst: Instance, shown: boolean)
 		return
 	end
 	inst:SetAttribute("FgHidden", not shown)
-	for _, d in inst:GetDescendants() do
+	local all = inst:GetDescendants()
+	table.insert(all, inst) -- a stand may be a single part (W3's LuckStand)
+	for _, d in all do
 		if d:IsA("BasePart") then
 			d.LocalTransparencyModifier = if shown then 0 else 1
 			if not shown then
@@ -100,7 +104,7 @@ function StandGate.init()
 	end
 	started = true
 	local tags = Deps.World.Tags
-	for _, tag in { tags.UpgradeStand, tags.EggStand, tags.RebirthStand } do
+	for _, tag in { tags.UpgradeStand, tags.EggStand, tags.RebirthStand, "LuckStand" } do
 		if tag then
 			for _, inst in CollectionService:GetTagged(tag) do
 				watch(inst)

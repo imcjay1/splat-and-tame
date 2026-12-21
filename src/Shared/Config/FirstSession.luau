@@ -19,7 +19,7 @@ export type FirstSession = {
 	firstTameFinish: string?,
 	starterNest: { enabled: boolean, minute: number, tier: string, eggId: string, poolIsland: string, thenTier: string? },
 	tomorrow: { minutes: { number } },
-	jackpot: { enabled: boolean, tame: number, finish: string, milestone: string }?,
+	jackpot: { enabled: boolean, tame: number, tier: string, milestone: string }?,
 	firstHatch: { enabled: boolean, stageId: string, eggId: string, minRarity: string?, poolStage: number?, milestone: string }?,
 }
 
@@ -28,9 +28,9 @@ local FirstSession: FirstSession = {
 	firstTameFinish = "WetPaint",
 	starterNest = { enabled = true, minute = 3, tier = "Quick", eggId = "MeadowPod", poolIsland = "Meadow", thenTier = "Overnight" },
 	tomorrow = { minutes = { 11.5, 21.5 } },
-	-- pass 11 (docs/ftue11.md): the account's 6th wild tame (about a minute in, the TameFive step) lands Gold once, with
+	-- pass 11 (docs/ftue11.md): the account's 6th wild tame (about a minute in, the TameFive step) lands a Rainbow luck tier once, with
 	-- the jackpot reveal; entering Meadow_02 (the end of the wordless tutorial) hatches a free pod floored at Epic (rolled from Meadow_06, the first band that has Epic).
-	jackpot = { enabled = true, tame = 6, finish = "Prism", milestone = "ftue:jackpot" },
+	jackpot = { enabled = true, tame = 6, tier = "Rainbow", milestone = "ftue:jackpot" },
 	firstHatch = { enabled = true, stageId = "Meadow_02", eggId = "MeadowPod", minRarity = "Epic", poolStage = 6, milestone = "ftue:firstHatch" },
 }
 

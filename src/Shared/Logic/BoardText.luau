@@ -1,6 +1,6 @@
 --!strict
 -- Pure text and layout rules for the world boards: hub plot signs, portal name plates and stage gate signs.
--- No requires, no Roblox globals (Lune tests load it by path). BoardPainter draws what this decides.
+-- No Roblox globals (Lune tests load it by path). BoardPainter draws what this decides.
 
 local BoardText = {}
 
@@ -15,6 +15,9 @@ BoardText.SOCKETS = {
 	plot = { size = { 7, 2.2 }, centre = { 0, 8.25, -14 } }, -- P_PenFence_A plateFront (plate 7 x 2.5 studs)
 	stand = { size = { 7, 4 }, centre = { 0, 7, 3.0 }, back = true }, -- O_UpgradeStand plateBack: faces +Z (SurfaceGui Face = Back)
 }
+
+-- Upgrade id -> Icons7 key of the stat picture on its board (PenSpace has none: the board draws a fence).
+BoardText.STAND_ICON = { FireRate = "stat_firerate", BlasterRange = "stat_range", PetRange = "stat_range", PaintStrength = "stat_paint", PetPower = "stat_petpower" }
 
 -- Upgrade id -> the Unlocks feature that gates its stand (Engine and Retention use the same map).
 BoardText.STAND_FEATURE = { FireRate = "StandFireRate", PaintStrength = "StandPaint", BlasterRange = "StandRange", PenSpace = "StandPen", PetRange = "StandPetRange", PetPower = "StandPetPower" }
@@ -123,7 +126,37 @@ function BoardText.unlockLine(attr: any, ctx: Ctx): string?
 	return nil
 end
 
-export type StandSign = { name: string, locked: boolean, lockLine: string?, level: string, price: string?, isMax: boolean }
+BoardText.PIPS = 5 -- progress pips on a stand board
+
+-- Filled pips out of PIPS: the level's share of the max, at least one once bought, all when maxed.
+function BoardText.pips(level: number, maxLevel: number): number
+	if maxLevel <= 0 then
+		return 0
+	end
+	if level >= maxLevel then
+		return BoardText.PIPS
+	end
+	return math.clamp(math.floor(level / maxLevel * BoardText.PIPS), if level >= 1 then 1 else 0, BoardText.PIPS - 1)
+end
+
+export type Look = { state: string, pipsOn: number, canBuy: boolean }
+-- state: "locked" | "max" | "buy" (coins cover the price) | "save" (not yet). coins nil = not known (another player's).
+function BoardText.standLook(level: number, maxLevel: number, cost: number?, coins: number?, locked: boolean): Look
+	if locked then
+		return { state = "locked", pipsOn = 0, canBuy = false }
+	end
+	local on = BoardText.pips(level, maxLevel)
+	if level >= maxLevel or cost == nil then
+		return { state = "max", pipsOn = BoardText.PIPS, canBuy = false }
+	end
+	local can = coins == nil or coins >= cost
+	return { state = if can then "buy" else "save", pipsOn = on, canBuy = can }
+end
+
+export type StandSign = {
+	name: string, locked: boolean, lockLine: string?, level: string, price: string?, isMax: boolean,
+	levelNum: string, pips: number, pipsOn: number, state: string, -- state: "locked" | "max" | "buy" | "save"
+}
 
 -- What an upgrade stand board shows. `level` is the owner's level, `nextCost` the price of the next level (nil at max).
 -- "Plot3" -> 3 (the Plots.PlotN model name); nil for anything else.
@@ -163,10 +196,16 @@ function BoardText.ownerOfPlot(players: { any }, index: number?, indexAttr: stri
 	return nil
 end
 
-function BoardText.standSign(name: string, level: number, maxLevel: number, nextCost: number?, unlockAttr: any, ctx: Ctx): StandSign
+-- `coins` (pass 11): the viewer's coins when the stand is theirs to buy from, else nil. It only decides buy / save.
+function BoardText.standSign(name: string, level: number, maxLevel: number, nextCost: number?, unlockAttr: any, ctx: Ctx, coins: number?): StandSign
 	local lockLine = BoardText.unlockLine(unlockAttr, ctx)
 	local isMax = level >= maxLevel
+	local look = BoardText.standLook(level, maxLevel, nextCost, coins, lockLine ~= nil)
 	return {
+		levelNum = if isMax then "MAX" else tostring(level),
+		pips = BoardText.PIPS,
+		pipsOn = look.pipsOn,
+		state = look.state,
 		name = name,
 		locked = lockLine ~= nil,
 		lockLine = lockLine,

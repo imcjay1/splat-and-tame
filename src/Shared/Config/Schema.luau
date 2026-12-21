@@ -588,15 +588,10 @@ function Schema.validateFirstSession(f: any, finishes: { any }?, nestTiers: { an
 	-- pass 11: the jackpot tame and the first hatch (optional so an older Config still validates)
 	local jp = f.jackpot
 	if jp ~= nil then
-		local finOk = false
-		for _, fin in finishes or {} do
-			if fin.id == jp.finish then
-				finOk = true
-			end
-		end
+		local TIERS = { Gold = true, Rainbow = true, Cosmic = true }
 		if type(jp) ~= "table" or type(jp.enabled) ~= "boolean" or type(jp.tame) ~= "number" or jp.tame < 2 or jp.tame > 20
-			or not finOk or type(jp.milestone) ~= "string" then
-			err("FirstSession.jackpot: enabled, tame 2..20, a real finish, a milestone key")
+			or not TIERS[jp.tier] or type(jp.milestone) ~= "string" then
+			err("FirstSession.jackpot: enabled, tame 2..20, a luck tier (Gold, Rainbow, Cosmic), a milestone key")
 		end
 	end
 	local fh = f.firstHatch

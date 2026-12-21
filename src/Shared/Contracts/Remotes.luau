@@ -478,6 +478,23 @@ local Remotes: { [string]: RemoteSpec } = {
 		owner = "Economy",
 		notes = "Sent once a second. UI interpolates coins between syncs. Authoritative coins also arrive in StatePatch on any spend.",
 	},
+	-- Pass 11 luck tiers (W3)
+	BuyLuckStand = {
+		kind = "Function",
+		dir = "C2S",
+		args = {},
+		limit = { perSecond = 4, burst = 6 },
+		owner = "Economy",
+		returns = "{ level: integer, spent: number, coins: number }",
+		notes = "One Luck stand level (Config.LuckTiers.stand). Codes: NotEnoughCoins, MaxLevel, NotReady. Sold from the odds panel and LuckStand-tagged parts.",
+	},
+	LuckState = {
+		kind = "Event",
+		dir = "S2C",
+		args = { { name = "state", type = "table" }, { name = "open", type = "boolean?" } },
+		owner = "Economy",
+		notes = "{ luck, chances { Normal, Gold, Rainbow, Cosmic }, stand, standMax, standCost, standPer, boostUntil, upgrades }. Sent on join, after a tame or stand buy, and when the tier luck changes (boost ends, pets swapped). open = true: a LuckStand prompt asked to open the odds panel.",
+	},
 	TameResult = {
 		kind = "Event",
 		dir = "S2C",
