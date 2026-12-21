@@ -24,6 +24,7 @@ local PlotSigns = {}
 local PA = World.PlotAttributes
 local WATCHED = { PA.OwnerUserId, PA.OwnerName, PA.Income, PA.StageRows, PA.DecorTier }
 local TICK_SECONDS = 4
+local startedAt = os.clock()
 local FLASH_SECONDS = 4
 local GOLD = Color3.fromRGB(255, 226, 92)
 
@@ -114,7 +115,8 @@ local function update(s: Sign)
 	local uid = ownerOf(plot)
 	local mine = uid == player.UserId
 	local rows, tier = numberAttr(plot, PA.StageRows, PetStage.MIN_ROWS), numberAttr(plot, PA.DecorTier, 0)
-	if mine and s.lastRows ~= nil and (rows > s.lastRows or tier > (s.lastTier or 0)) then
+	-- onb2: not while the plot is still being handed over at the start of a session ("Plot upgraded!" greeted new players)
+	if mine and os.clock() - startedAt > 15 and s.lastRows ~= nil and (rows > s.lastRows or tier > (s.lastTier or 0)) then
 		s.flashUntil = os.clock() + FLASH_SECONDS
 		task.delay(0.6, sparkle, s) -- as the new step arrives
 	end

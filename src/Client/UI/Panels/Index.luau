@@ -212,6 +212,8 @@ local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, o
 		goalChip(true)
 	else
 		local busy = false
+		-- onb2: a button is never under a touch target tall, so it is centred on the chip's row (it hung over the tiles below)
+		local claimH = math.max(api.minTouch or 0, goal.h - T7.edge.button)
 		local btn: any
 		btn = Kit.action(card, api, Copy.panels.indexClaim, true, function()
 			if busy then
@@ -233,7 +235,7 @@ local function setCard(content: Instance, api: any, g: PanelModels.IndexGroup, o
 			Motion.confetti(at, 30, { p1 or 0xFFC93C, p2 or 0xFFFFFF, 0xFFFFFF, C.coin }, {})
 			Motion.floatText(at, boost, C.good, {})
 			api.toasts.show("IndexRewardClaimed")
-		end, { variant = "gold", width = goal.w, height = goal.h - T7.edge.button, size = Kit.type("label"), Position = UDim2.fromOffset(goal.x, goal.y), breathe = true, shine = true })
+		end, { variant = "gold", width = goal.w, height = claimH, size = Kit.type("label"), Position = UDim2.fromOffset(goal.x, goal.y + math.floor((goal.h - claimH - T7.edge.button) / 2)), breathe = true, shine = true })
 	end
 	return Kit.holder(card)
 end

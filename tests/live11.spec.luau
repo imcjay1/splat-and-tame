@@ -227,17 +227,17 @@ t.test("summary words: every feature has one chosen word that fits the smallest 
 	t.eq(SM.tileWord({ key = "a", kind = "feature", icon = "x", label = "Your lucky odds" }, 96), nil, "an unknown phrase is icon only")
 end)
 
-t.test("summary: 28 unlocks draw 8 tiles and +20; the header still counts 28", function()
+t.test("summary: 28 unlocks draw 4 tiles and +24; the header still counts 28", function()
 	local list = {}
 	for i = 1, 28 do
 		list[i] = { key = "k" .. i, kind = "feature", icon = "x", value = i }
 	end
 	local c = SM.capped(list)
 	t.eq(#c, SM.MAX_TILES + 1)
-	t.eq(SM.tileWord(c[#c], SM.TILE_MIN), "+20")
+	t.eq(SM.tileWord(c[#c], SM.TILE_MIN), "+24")
 	t.eq(#SM.capped({ list[1], list[2] }), 2)
-	local nine = table.move(list, 1, 9, 1, {})
-	t.eq(#SM.capped(nine), 9, "a +1 tile would hide the very tile it replaces")
+	local five = table.move(list, 1, 5, 1, {})
+	t.eq(#SM.capped(five), 5, "a +1 tile would hide the very tile it replaces")
 	t.ok(has("src/Client/UI/UnlockSummary.luau", "tostring(#all)"))
 end)
 

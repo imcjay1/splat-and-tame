@@ -19,6 +19,7 @@ local CombatCopy = require(script.Parent.CombatCopy)
 local FxSettings = require(script.Parent.FxSettings)
 local JuiceMath = require(script.Parent.JuiceMath)
 local Sfx = require(script.Parent.Sfx)
+local StateView = require(script.Parent.StateView)
 
 local Client = script.Parent.Parent
 local UI = Client:WaitForChild("UI")
@@ -170,6 +171,9 @@ end
 
 -- From the server (Remotes.ComboState) after every blaster tame.
 function ComboMeter.onState(combo: number, coins: number, banked: number, window: number)
+	if not StateView.tutorialDone() then
+		return -- onb1: the first minutes show one thing at a time; the bonus coins still land
+	end
 	local now = os.clock()
 	local wasLive = meter.phase == "Live"
 	if JuiceMath.meterTame(meter, combo, coins, window, now) then

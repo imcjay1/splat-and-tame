@@ -142,14 +142,14 @@ t.test("buy panel: bottom-centre above the XP bar, clear of the HUD and thumbs, 
 		local hud = L.hud(info, 6, OPTS)
 		local z = L.phoneZones(info)
 		local ctx = {
-			viewW = info.viewW, viewH = info.viewH, form = info.form, compact = info.compact, xpTop = PM.xpClearTop(hud.xp, hud.xpScale),
+			viewW = info.viewW, viewH = info.viewH, form = info.form, compact = info.compact, xpTop = BPM.dockTop(PM.xpClearTop(hud.xp, hud.xpScale), info.viewH, info.compact),
 			stickRight = z.stick.x + z.stick.w, jumpLeft = z.jump.x, margin = 8, scale = info.scale,
 		}
 		local R = BPM.layout(ctx, PM.dock)
 		local card = R.card
 		t.ok(card.x >= 8 and card.x + card.w <= ctx.viewW - 8, s.name .. ": inside sideways")
 		t.ok(card.y >= 0, s.name .. ": on screen")
-		t.ok(card.y + card.h + PM.EDGE + 3 + 12 <= ctx.xpTop + 3 + 1e-6, s.name .. ": clear of the XP bar")
+		t.ok(card.y + card.h + PM.EDGE + 3 <= info.viewH and card.y + card.h + PM.EDGE + 3 + 12 <= ctx.xpTop + 3 + 1e-6, s.name .. ": clear of the XP bar, or on the bottom edge where the bar steps aside")
 		-- paint (the blaster meter, out on stages) and tip (gives way to a walk-up card) share the dock band with the
 		-- prompt card by design, and board is the players list column (opened on demand, over everything); everything
 		-- else must stay clear
@@ -171,6 +171,53 @@ t.test("buy panel: bottom-centre above the XP bar, clear of the HUD and thumbs, 
 		end
 		t.ok(R.title.w >= 100, s.name .. ": room for the name (" .. R.title.w .. ")")
 	end
+end)
+
+t.test("onb2: every buy button says how many and the exact price, and is red only when the coins are short", function()
+	local up = { maxLevel = 12 }
+	local costs: any = {
+		upgradeCost = function(_: any, lv: number): number return lv * 10 end,
+		upgradeValue = function(): number return 0 end,
+	}
+	costs.bulkBuy = function(u: any, level: number, coins: number, want: number): (number, number)
+		local n, total = 0, 0
+		while n < (if want <= 0 then u.maxLevel - level else math.min(want, u.maxLevel - level)) do
+			local c = costs.upgradeCost(u, level + n + 1)
+			if total + c > coins then break end
+			total += c
+			n += 1
+		end
+		return n, total
+	end
+	local o = BPM.offers(costs, up, 1, 60, "Max") -- costs 20, 30, 40...
+	t.eq(o.one.cost, 20); t.ok(o.one.ok)
+	t.eq(o.ten.cost, 650); t.ok(not o.ten.ok, "x10 is red")
+	t.eq(o.max.label, "Max x2"); t.eq(o.max.cost, 50); t.ok(o.max.ok)
+	local broke = BPM.offers(costs, up, 1, 5, "Max")
+	t.ok(not broke.one.ok and not broke.max.ok); t.eq(broke.max.cost, 20, "Max shows the next price when it buys nothing")
+	t.eq(BPM.offers(costs, up, 9, 0, "Max").ten.label, "x3", "fewer than ten levels left")
+end)
+
+t.test("onb2: a coin correction under a second of income is not a spend; a price is", function()
+	local HM = require("../src/Client/UI/HudModel") :: any
+	t.eq(HM.classifyCoinChange(100, 98, 0.1, 7.5), "none")
+	t.eq(HM.classifyCoinChange(100, 60, 0.1, 7.5), "spend")
+end)
+
+t.test("onb2: a phone window fills the screen from the top bar row, and toasts sit in that row off the crosshair", function()
+	local Kit7 = require("../src/Client/UI/Kit7") :: any
+	for _, v in { { 750, 381 }, { 844, 390 }, { 667, 375 } } do
+		local info = L.compute(v[1], v[2], true, nil)
+		local old = Kit7.shell(info.form, info.viewW, info.viewH, info.scale, info.margin)
+		local new = Kit7.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, nil, false, nil, false, true)
+		t.ok(new.h >= old.h and new.w >= old.w and new.y <= 4, v[1] .. ": bigger")
+		t.ok(new.y + new.h + Kit7.shellUnder(info.form) <= info.viewH and new.x >= 0 and new.x + new.w <= info.viewW, v[1] .. ": on screen")
+	end
+	local info = L.compute(750, 323, true, nil)
+	local hud = L.hud(info, 6, OPTS)
+	local r = L.toastBarLane(info, hud.toasts, 208, 58)
+	t.ok(r.x * info.scale >= 208 and r.x + r.w <= info.viewW and r.y < 0, "right of Roblox's buttons, above the HUD")
+	t.eq(L.toastBarLane(info, hud.toasts, nil, nil), hud.toasts, "no top bar known: the old lane")
 end)
 
 return t.finish()

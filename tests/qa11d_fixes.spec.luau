@@ -97,19 +97,20 @@ t.test("buy panel: its drawn bottom is 12 pt above the level badge's drawn top a
 			local hud = L.hud(info, n, OPTS)
 			local z = L.phoneZones(info)
 			local ctx = {
-				viewW = info.viewW, viewH = info.viewH, form = info.form, compact = info.compact, xpTop = PM.xpClearTop(hud.xp, hud.xpScale),
+				viewW = info.viewW, viewH = info.viewH, form = info.form, compact = info.compact, xpTop = BPM.dockTop(PM.xpClearTop(hud.xp, hud.xpScale), info.viewH, info.compact),
 				stickRight = z.stick.x + z.stick.w, jumpLeft = z.jump.x, margin = 8, scale = info.scale,
 			}
 			local card = BPM.layout(ctx, PM.dock).card
 			local k = hud.xpScale or 1
 			local badgeTop = hud.xp.y + hud.xp.h / 2 - (XpModel.HEIGHT * k) / 2 - 3 * k
 			local drawnBottom = card.y + card.h + PM.EDGE + 3
-			t.ok(drawnBottom + 12 <= badgeTop + 1e-6, string.format("%s (%d slots): panel bottom %.1f, badge top %.1f", s.name, n, drawnBottom, badgeTop))
+			-- onb2: on a compact phone the bar steps aside (Hud.coverXp), so there the card only has to stay on screen
+			t.ok(if info.compact then drawnBottom <= info.viewH else drawnBottom + 12 <= badgeTop + 1e-6, string.format("%s (%d slots): panel bottom %.1f, badge top %.1f", s.name, n, drawnBottom, badgeTop))
 			t.ok(card.y >= 0, s.name .. ": on screen")
 		end
 	end
 	for _, f in { "BuyPanel", "PromptUi", "PortalPanel" } do
-		t.ok(has("src/Client/UI/" .. f .. ".luau", "xpTop = PromptModel.xpClearTop(hud.xp, hud.xpScale)"), f .. " docks clear of the badge")
+		t.ok(has("src/Client/UI/" .. f .. ".luau", "PromptModel.xpClearTop(hud.xp, hud.xpScale)"), f .. " docks clear of the badge")
 	end
 end)
 

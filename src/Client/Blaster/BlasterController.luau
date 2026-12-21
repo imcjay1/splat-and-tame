@@ -267,9 +267,16 @@ local function aimPointOf(model: Model): Vector3
 	return model:GetPivot().Position + Vector3.new(0, off, 0)
 end
 
+local function walking(): boolean
+	local ch = player.Character
+	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+	return hum ~= nil and hum.MoveDirection.Magnitude > 0.1
+end
+
 local function wantsToFire(): boolean
 	return mouseHeld or padHeld or worldTouch ~= nil or Reticle.fireButtonHeld()
-		or TouchAssist.autoFire(lastKind, StateView.autoFire(), aimUid ~= nil, os.clock() - lockSince)
+		or TouchAssist.autoFire(lastKind, StateView.autoFire(), aimUid ~= nil, os.clock() - lockSince,
+			TouchAssist.playing(StateView.tames(), os.clock() - lastInputAt, walking()))
 end
 
 -- The painter's colour for a creature, else ours. CreatureHit and the paint ring use it.
@@ -775,6 +782,7 @@ local function updateReticle()
 	local drawCross, iconOn = PointerMode.decide(show, mouse, locked, over)
 	Reticle.setVisible(drawCross)
 	Reticle.setTouchMode(lastKind == "Touch")
+	Reticle.setTeach(StateView.tames() < TouchAssist.HAND_TAMES)
 	-- the reticle replaces the arrow on PC while the blaster is live (menus give the arrow back)
 	local hideIcon = not iconOn
 	if hideIcon ~= mouseIconHidden then

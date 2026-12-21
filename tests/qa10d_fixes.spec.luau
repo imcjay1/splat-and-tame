@@ -25,7 +25,7 @@ t.test("the More sheet: every tile reachable, 44 pt or more, inside the band, at
 			local g = MoreModel.grid(cw, b.contentH, n, info.minTouch, Kit7.space("sibling"), Kit7.bleed("tile").side)
 			local where = string.format("%dx%d, %d tiles", v[1], v[2], n)
 			t.eq(#g.rects, n, where)
-			t.ok(g.cols == 3 or g.cols == 4, where .. ": 3 or 4 columns")
+			t.ok(g.rows <= 2, where .. ": two rows at most, all on screen")
 			for i, r in g.rects do
 				t.ok(r.w * info.scale >= 44 - 1e-6 and r.h * info.scale >= 44 - 1e-6, where .. ": tile " .. i .. " under 44 pt")
 				t.ok(r.x >= 0 and r.x + r.w <= cw + 1e-6 and r.y >= 0 and r.y + r.h <= b.contentH + 1e-6,

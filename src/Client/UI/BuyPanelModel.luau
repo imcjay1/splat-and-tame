@@ -14,49 +14,70 @@ export type Item = { name: string, rect: Rect, bleed: { top: number, side: numbe
 export type DockCtx = { viewW: number, viewH: number, form: string, compact: boolean?, xpTop: number, stickRight: number?, jumpLeft: number?, margin: number?, scale: number? }
 
 ------------------------------------------------------------------------ layout
+-- onb2 (Cameron 21 Dec: "the popup doesn't show you the price for 1x or 10x, it should be red if you can't afford"):
+-- every button is two lines, how many over what it costs, so no separate price chip. `one` (a new player's first
+-- upgrade, an island portal) is a single wide button.
 BuyPanelModel.PAD = 12
 BuyPanelModel.IN = 8
-BuyPanelModel.W = { 360, 400, 420 } -- phone, tablet, desktop (design px)
-BuyPanelModel.ICON = 40
-BuyPanelModel.HEAD = 51 -- header row height (two text lines; the icon tile and its outline fit with the 8 pt gap)
-BuyPanelModel.PRICE_W = 88
-BuyPanelModel.BTN = 44 -- design px floor; scaled to 44 pt
+BuyPanelModel.W = { 380, 420, 440 } -- phone, tablet, desktop (design px)
+BuyPanelModel.ICON = 44
+BuyPanelModel.HEAD = 48 -- header row height (two text lines beside the icon tile)
+BuyPanelModel.BTN = { 60, 64, 64 } -- two lines of text; never under 44 pt on screen
+BuyPanelModel.PHONE_BOTTOM = 6 -- phone: the XP bar steps aside while a card is up, so the card sits on the bottom edge
 
-export type PanelRects = { card: Rect, icon: Rect, title: Rect, stat: Rect, price: Rect, buy1: Rect, buy10: Rect, max: Rect, items: { Item } }
+export type PanelRects = { card: Rect, icon: Rect, title: Rect, stat: Rect, buy1: Rect, buy10: Rect, max: Rect, items: { Item } }
 
 local function pick(t: { number }, form: string): number
 	return t[if form == "tablet" then 2 elseif form == "desktop" then 3 else 1]
 end
 
-function BuyPanelModel.layout(ctx: DockCtx, dock: (DockCtx, number, number) -> Rect): PanelRects
+-- The line a buy card docks above: the XP bar's drawn top, or the screen's bottom edge on a compact phone.
+function BuyPanelModel.dockTop(xpTop: number, viewH: number, compact: boolean?): number
+	return if compact then viewH + BuyPanelModel.PHONE_BOTTOM else xpTop
+end
+
+function BuyPanelModel.layout(ctx: DockCtx, dock: (DockCtx, number, number) -> Rect, one: boolean?): PanelRects
 	local P, IN = BuyPanelModel.PAD, BuyPanelModel.IN
-	local btnH = math.max(BuyPanelModel.BTN, math.ceil(44 / (ctx.scale or 1)))
-	local h = P + BuyPanelModel.HEAD + IN + btnH + P
+	local btnH = math.max(pick(BuyPanelModel.BTN, ctx.form), math.ceil(44 / (ctx.scale or 1)))
+	local h = P + BuyPanelModel.HEAD + IN + 3 + btnH + P
 	local card = dock(ctx, pick(BuyPanelModel.W, ctx.form), h)
 	local w = card.w
-	local icon = { x = P, y = P + 2, w = BuyPanelModel.ICON, h = BuyPanelModel.ICON }
-	local price = { x = w - P - BuyPanelModel.PRICE_W, y = P + 8, w = BuyPanelModel.PRICE_W, h = 28 }
+	local icon = { x = P, y = P, w = BuyPanelModel.ICON, h = BuyPanelModel.ICON }
 	local textX = icon.x + icon.w + IN + 3
-	local textW = price.x - IN - 2 - textX
+	local textW = w - P - textX
 	local title = { x = textX, y = P, w = textW, h = 22 }
-	local stat = { x = textX, y = P + 22 + IN, w = textW, h = 18 }
-	local by = P + BuyPanelModel.HEAD + IN
+	local stat = { x = textX, y = P + 22 + IN - 2, w = textW, h = 20 }
+	local by = P + BuyPanelModel.HEAD + IN + 3
 	local bw = math.floor((w - 2 * P - 2 * (IN + 6)) / 3)
-	local buy1 = { x = P, y = by, w = bw, h = btnH }
+	local buy1 = { x = P, y = by, w = if one then w - 2 * P else bw, h = btnH }
 	local buy10 = { x = P + bw + IN + 6, y = by, w = bw, h = btnH }
 	local max = { x = P + 2 * (bw + IN + 6), y = by, w = bw, h = btnH }
 	local B3, B2, B0 = { top = 3, side = 3, bottom = 3 }, { top = 2, side = 2, bottom = 2 }, { top = 0, side = 0, bottom = 0 }
+	local items = {
+		{ name = "icon", rect = icon, bleed = B2 },
+		-- the name and the stat under it are one text block
+		{ name = "text", rect = { x = textX, y = P, w = textW, h = stat.y + stat.h - P }, bleed = B0 },
+		{ name = "buy1", rect = buy1, bleed = B3 },
+	}
+	if not one then
+		table.insert(items, { name = "buy10", rect = buy10, bleed = B3 })
+		table.insert(items, { name = "max", rect = max, bleed = B3 })
+	end
+	return { card = card, icon = icon, title = title, stat = stat, buy1 = buy1, buy10 = buy10, max = max, items = items }
+end
+
+------------------------------------------------------------------------ what each button says
+export type Offer = { label: string, cost: number, ok: boolean }
+-- Buy 1, Buy 10 (or the levels left when there are fewer) and Max: how many, the exact total, and whether the coins
+-- cover it. Max shows what the coins buy now, and the next level's price when that is nothing.
+function BuyPanelModel.offers(costs: Costs, upgrade: any, level: number, coins: number, maxWord: string): { one: Offer, ten: Offer, max: Offer }
+	local _, c1 = costs.bulkBuy(upgrade, level, math.huge, 1, false)
+	local n10, c10 = costs.bulkBuy(upgrade, level, math.huge, 10, false)
+	local nm, cm = costs.bulkBuy(upgrade, level, coins, 0, false)
 	return {
-		card = card, icon = icon, title = title, stat = stat, price = price, buy1 = buy1, buy10 = buy10, max = max,
-		items = {
-			{ name = "icon", rect = icon, bleed = B2 },
-			{ name = "title", rect = title, bleed = B0 },
-			{ name = "stat", rect = stat, bleed = B0 },
-			{ name = "price", rect = price, bleed = B2 },
-			{ name = "buy1", rect = buy1, bleed = B3 },
-			{ name = "buy10", rect = buy10, bleed = B3 },
-			{ name = "max", rect = max, bleed = B3 },
-		},
+		one = { label = "x1", cost = c1, ok = c1 <= coins },
+		ten = { label = "x" .. tostring(math.max(1, n10)), cost = c10, ok = c10 <= coins },
+		max = { label = if nm > 0 then maxWord .. " x" .. tostring(nm) else maxWord, cost = if nm > 0 then cm else c1, ok = nm > 0 },
 	}
 end
 

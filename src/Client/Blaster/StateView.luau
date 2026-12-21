@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Net = require(Shared:WaitForChild("Contracts"):WaitForChild("Net")) :: any
+local FeatureGate = require(Shared:WaitForChild("Logic"):WaitForChild("FeatureGate"))
 
 local StateView = {}
 
@@ -94,6 +95,19 @@ end
 function StateView.lowEffects(): boolean
 	local s = current()
 	return s ~= nil and s.settings ~= nil and s.settings.lowEffects == true
+end
+
+-- Pets caught on this account. Missing counts as a veteran's, so nothing is taught to someone whose save is still loading.
+function StateView.tames(): number
+	local s = current()
+	local v = s and s.stats and s.stats.tames
+	return if type(v) == "number" then v else math.huge
+end
+
+-- The wordless tutorial is over (Logic/FeatureGate): the combo card and the sprint tile wait for it.
+function StateView.tutorialDone(): boolean
+	local s = current()
+	return s ~= nil and FeatureGate.tutorialDone(s)
 end
 
 -- aim11: the Settings "Auto fire" row (touch fires by itself while a pet is locked). Missing counts as ON.

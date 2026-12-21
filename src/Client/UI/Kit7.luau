@@ -402,11 +402,13 @@ function Kit7.shellUnder(form: string?): number
 end
 Kit7.POPUP_MIN = { w = 380, h = 300 }
 Kit7.PHONE_LIFT = 4
+Kit7.BAR_TOP = 4 -- a phone window in the top bar row: px from the screen's top
+Kit7.BAR_W = 0.97 -- ... and its share of the safe width
 
 -- `popupBody`: a popup card that knows how tall its rows are asks for exactly that much body (polish pass 8: the
 -- welcome-back card was a fixed share of the screen, which dropped its art on PC and left paper under its button).
 -- `large`: the module asked for the large window (Theme7.largeCoverage); a popup ignores it.
-function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, margins: { top: number, bottom: number }?, clearTop: number?, popup: boolean?, popupBody: number?, large: boolean?): Shell
+function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, margins: { top: number, bottom: number }?, clearTop: number?, popup: boolean?, popupBody: number?, large: boolean?, barRow: boolean?): Shell
 	local p = T.component.panel
 	local w, h = T.panelSize(form, viewW, viewH, large == true and not popup)
 	-- large screens: the panel stops growing at Theme7.panelMax and stays centred (pass 9)
@@ -434,6 +436,15 @@ function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, 
 			local header0 = math.max(T.pick(p.header.height, form), close0 + p.close.inset)
 			h = math.ceil((header0 + 4 + 2 * T.pick(p.padding, form) + popupBody) / T.grid) * T.grid
 		end
+	end
+	if barRow and not popup then
+		-- onb2: a phone in landscape gave a fifth of its height to the strip Roblox's buttons sit in. The window now
+		-- starts up there (its header runs behind them, the title starts past them) and takes the whole height.
+		m = { top = Kit7.BAR_TOP, bottom = m.bottom }
+		lift = 0
+		maxH = viewH - m.top - math.max(m.bottom, under)
+		h = maxH
+		w = math.floor(viewW * Kit7.BAR_W / T.grid) * T.grid
 	end
 	local x = math.floor((viewW - w) / 2)
 	local y: number

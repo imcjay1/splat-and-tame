@@ -21,6 +21,7 @@ local Blocks7 = require(UI:WaitForChild("Blocks7")) :: any
 local Theme7 = require(UI:WaitForChild("Theme7")) :: any
 local Motion = require(UI:WaitForChild("Motion")) :: any
 local Layout = require(UI:WaitForChild("Layout")) :: any
+local FeatureGateClient = require(UI:WaitForChild("FeatureGateClient")) :: any
 
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")) :: any
 
@@ -239,7 +240,8 @@ function TouchButtons.update(allowed: boolean)
 		local resized = math.abs(b.frame.Size.X.Offset - r.w) > 0.5
 		b.frame.Position = UDim2.fromOffset(r.x, r.y)
 		b.frame.Size = UDim2.fromOffset(r.w, r.h)
-		local want = key ~= "autoRun" or autoOn
+		-- onb1: not in the tutorial: a new thumb gets the stick, the paint button and jump, nothing else to wonder about
+		local want = (key ~= "autoRun" or autoOn) and FeatureGateClient.isUnlocked("tutorial")
 		if want and key == "autoRun" and not autoPopped then
 			autoPopped = true -- its first appearance pops in; later shows are plain
 			Motion.popIn(b.frame)

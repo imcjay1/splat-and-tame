@@ -109,6 +109,27 @@ function RevealPreview.start()
 		end
 		show(f[1], if f[2] and f[2] ~= "" then f[2] else nil, f[3] ~= "repeat", opts)
 	end)
+	-- Studio only: open any panel from another script context to look at it: "pets", "shop|3" (tab), "" closes
+	me:GetAttributeChangedSignal("PanelPreview"):Connect(function()
+		local v = me:GetAttribute("PanelPreview")
+		if type(v) ~= "string" then
+			return
+		end
+		local Panels = require(script.Parent.Panels) :: any
+		local f = string.split(v, "|")
+		Panels.close(true)
+		if f[1] ~= "" then
+			local HudSlots = require(script.Parent.HudSlots) :: any
+			if HudSlots.get(f[1]) then
+				HudSlots.activate(f[1])
+			else
+				Panels.open(f[1])
+			end
+			if tonumber(f[2]) then
+				Panels.setTab(tonumber(f[2]))
+			end
+		end
+	end)
 end
 
 return RevealPreview

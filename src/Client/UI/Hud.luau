@@ -164,14 +164,14 @@ end
 
 -- Where coin floats spawn: just under the coins pill (or under the income sub-pill when it shows), clear of the
 -- amount, drifting down. Never over the number (QA 10 Dec issue 7).
-local function belowCoins(): Vector2
+local function belowCoins(share: number?): Vector2
 	local pill = els.pill
 	local bottom = pill.AbsolutePosition.Y + pill.AbsoluteSize.Y
 	local inc = els.incomeHolder
 	if inc and inc.Visible then
 		bottom = math.max(bottom, inc.AbsolutePosition.Y + inc.AbsoluteSize.Y)
 	end
-	return Vector2.new(pill.AbsolutePosition.X + pill.AbsoluteSize.X / 2, bottom + 14)
+	return Vector2.new(pill.AbsolutePosition.X + pill.AbsoluteSize.X * (share or 0.3), bottom + 14)
 end
 
 local function form(): string
@@ -279,9 +279,11 @@ end
 -- layer over the HUD (a block's CanvasGroup would clip them).
 local CAPTION_SECONDS = 5
 local captionShown: { [string]: boolean } = {}
+local doneSince = 0 -- when this session first saw the tutorial over
 local function showCaption(key: string, r: Rect, text: string)
 	local layer = els.captionLayer
-	if captionShown[key] or not layer or not layoutInfo then
+	-- onb1: not during the wordless first minutes (two labels sat on the coins while the first pet was being caught)
+	if captionShown[key] or not layer or not layoutInfo or doneSince == 0 or os.clock() - doneSince < 25 then
 		return
 	end
 	captionShown[key] = true
@@ -304,6 +306,31 @@ local function showCaption(key: string, r: Rect, text: string)
 			end)
 		end
 	end)
+end
+
+-- onb1: a new player sees coins, level and one thing to do. The goal card joins when it is the thing to tap (the first
+-- gate); More and the stage plate join when the tutorial ends.
+local function applyFirstMinutes()
+	if not (els.moreBlock and els.stripBlock and els.goalBlock) then
+		return
+	end
+	local st = ClientState.get()
+	if not st then
+		return
+	end
+	local done = FeatureGateClient.isUnlocked("tutorial")
+	if done and doneSince == 0 then
+		doneSince = os.clock()
+	end
+	local step = if type(st.onboarding) == "table" then (Config.Onboarding :: any).steps[st.onboarding.step] else nil
+	for blk, on in { [els.moreBlock] = done, [els.stripBlock] = done, [els.goalBlock] = done or (step ~= nil and step.id == (Config.Onboarding :: any).tutorialEnd) } do
+		if blk.inner.Visible ~= on then
+			blk.inner.Visible = on
+			if on and not hudHidden and blk == els.goalBlock then
+				Motion.popIn(els.goalHolder)
+			end
+		end
+	end
 end
 
 local function applyGoalFold(collapsed: boolean, instant: boolean?)
@@ -532,7 +559,8 @@ local function buildGoal(root: Instance)
 	tap.Activated:Connect(function()
 		Motion.squash(face, 0.08)
 		Audio.play("uiClick", 0.5)
-		if compactNow() then
+		if compactNow() and FeatureGateClient.isUnlocked("tutorial") then
+			-- onb1: in the tutorial the arrow says "tap this", so the first tap must do the thing (it only unfolded the card)
 			-- compact phones: a tap on the folded tab only opens it again
 			local was = goalCollapsed
 			expandGoal()
@@ -1322,6 +1350,25 @@ function Hud.setTipShowing(on: boolean)
 end
 
 -- The HUD's current layout rects (design px of the HUD frame), for the coach and the edge arrow.
+-- onb2: a walk-up card docks where the XP bar is on a phone (it covered the player from higher up), so the bar steps
+-- aside while one is open.
+local xpCovers: { [string]: boolean } = {}
+function Hud.coverXp(who: string, on: boolean)
+	xpCovers[who] = if on then true else nil
+	if els.xpBlock then
+		els.xpBlock.inner.Visible = not (compactNow() and next(xpCovers) ~= nil)
+	end
+end
+
+-- Where the coin plate ends, in full-screen px (0 while the HUD is away): popups over animals stay under it.
+function Hud.topRowBottom(): number
+	local pill = els.pill
+	if not pill or hudHidden or centreBusy then
+		return 0
+	end
+	return pill.AbsolutePosition.Y + pill.AbsoluteSize.Y + (game:GetService("GuiService"):GetGuiInset()).Y
+end
+
 function Hud.rects(): Layout.Hud?
 	return hudRects
 end
@@ -1809,7 +1856,9 @@ local function refreshPen()
 	els.penFull = v.full
 	if lastPenCount ~= nil and v.count > lastPenCount then
 		Motion.punch(els.penHolder, 0.1)
-		hudFloat(screenCentre(els.penHolder), "+1", Theme.grad.good.top)
+		if not els.penBlock.off then -- onb2: the pen chip is retired; its "+1" floated half off the screen's right edge
+			hudFloat(screenCentre(els.penHolder), "+1", Theme.grad.good.top)
+		end
 	end
 	lastPenCount = v.count
 end
@@ -2109,11 +2158,12 @@ local function settleBlocks()
 			end
 		end
 	end
+	applyFirstMinutes()
 	if compactNow() then
 		if entrancePlayed and not hudHidden and not centreBusy and els.moreBlock and not els.moreBlock.off then
 			showCaption("more", hudRects.more, Copy.ui7Hud.moreCaption)
 		end
-		if not goalCollapsed and not goalAnimating and now > goalExpandUntil then
+		if not goalCollapsed and not goalAnimating and now > goalExpandUntil and FeatureGateClient.isUnlocked("tutorial") then
 			applyGoalFold(true)
 		end
 		local n = 0
@@ -2276,7 +2326,7 @@ function Hud.init(root: Instance)
 		end
 		if rate > lastIncome and lastIncome > 0 then
 			Motion.punch(els.incomeHolder, 0.12)
-			hudFloat(belowCoins(), Copy.render(Copy.hud.incomeShort, { rate = Format.rate(rate - lastIncome) }), Theme.grad.good.top, true)
+			hudFloat(belowCoins(0.82), Copy.render(Copy.hud.incomeShort, { rate = Format.rate(rate - lastIncome) }), Theme.grad.good.top, true)
 		end
 		lastIncome = rate
 	end

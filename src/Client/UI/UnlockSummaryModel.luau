@@ -310,7 +310,8 @@ end
 
 -- live11: a 28-tile panel covered the screen. The best MAX_TILES are drawn, then one "+N" tile for the rest (they are
 -- all still unlocked; the header counts every one).
-UnlockSummaryModel.MAX_TILES = 8
+-- onb1: 8 to 4 (a new player got nine tiles at once at the first gate): one row with the "+N" tile
+UnlockSummaryModel.MAX_TILES = 4
 UnlockSummaryModel.MORE_KEY = "summary:more"
 function UnlockSummaryModel.capped(tiles: { Tile }): { Tile }
 	local n = #tiles

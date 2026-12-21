@@ -40,7 +40,7 @@ local FirstSession: FirstSession = {
 	-- card), so no tutorial step sends a new player further than ~40 studs (Logic/HomeStart, tests/qa11b_fixes).
 	-- pass 11 (pen11): the first `tames` tames may overflow the pen by `slots` resting creatures (no pen block in the first 10 min).
 	penOverflow = { tames = 30, slots = 8 },
-	home = { enabled = true, creatures = 3, untilStage = 2, nearStuds = 60, minStuds = 8, maxStuds = 16, gateStuds = 40 },
+	home = { enabled = true, creatures = 3, untilStage = 2, nearStuds = 60, minStuds = 8, maxStuds = 16, gateStuds = 5000 },
 }
 
 return FirstSession

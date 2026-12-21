@@ -80,12 +80,12 @@ t.test("camera help: friction near a lock, pull only while moving, never fights 
 end)
 
 t.test("auto-fire: touch only, setting on, locked past the dwell", function()
-	t.ok(TA.autoFire("Touch", true, true, 0.5))
-	t.ok(not TA.autoFire("Touch", false, true, 0.5), "respects the Settings toggle")
-	t.ok(not TA.autoFire("Mouse", true, true, 0.5), "never on mouse")
-	t.ok(not TA.autoFire("Gamepad", true, true, 0.5))
-	t.ok(not TA.autoFire("Touch", true, false, 0.5), "needs a lock")
-	t.ok(not TA.autoFire("Touch", true, true, 0.05), "a drive-by look does not fire")
+	t.ok(TA.autoFire("Touch", true, true, 0.5, true))
+	t.ok(not TA.autoFire("Touch", false, true, 0.5, true), "respects the Settings toggle")
+	t.ok(not TA.autoFire("Mouse", true, true, 0.5, true), "never on mouse")
+	t.ok(not TA.autoFire("Gamepad", true, true, 0.5, true))
+	t.ok(not TA.autoFire("Touch", true, false, 0.5, true), "needs a lock")
+	t.ok(not TA.autoFire("Touch", true, true, 0.05, true), "a drive-by look does not fire")
 end)
 
 ------------------------------------------------------------------------ jittery touch simulation
@@ -170,6 +170,15 @@ t.test("simulated jittery touch aim: the new assist hits far more than none or t
 	t.ok(new > old + 0.15, "new beats old by at least 15 points")
 	t.ok(old > none, "old beats none")
 	t.ok(new >= 0.6, "new lands at least 60% of shots")
+end)
+
+t.test("onb1: auto-fire never plays the game: the first pets are pressed for, and an idle player catches nothing", function()
+	t.ok(not TA.playing(0, 0, true), "a brand-new player presses the button")
+	t.ok(not TA.playing(1, 0, true))
+	t.ok(TA.playing(2, 0.5, false), "then it helps")
+	t.ok(not TA.playing(50, 10, false), "standing idle")
+	t.ok(TA.playing(50, 10, true), "a thumb resting on the stick is walking")
+	t.ok(not TA.autoFire("Touch", true, true, 0.5, false))
 end)
 
 t.test("autoFire setting: old saves gain it ON, the server accepts it, the Settings row defaults ON", function()

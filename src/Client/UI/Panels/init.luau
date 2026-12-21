@@ -36,6 +36,7 @@ local C = Theme.colours :: any
 local LOCK = "panel"
 local PAD = PanelModels.WINDOW_PAD
 local Theme7 = require(script.Parent.Theme7)
+local HudSlots = require(script.Parent.HudSlots) :: any
 local Kit7 = require(script.Parent.Kit7)
 local Assets = require(script.Parent.Assets)
 Kit7.use(Theme7)
@@ -107,6 +108,7 @@ local api: any
 -- voxel teeth (Ui.header), and the close button sits INSIDE the header.
 local shell: Kit7.Shell = Kit7.shell("phone", 540, 440, 1, nil)
 local headerRight: Frame? = nil
+local shellBar = false -- a phone window that starts in the top bar row (Kit7.shell barRow)
 
 -- The variant key for a panel's header: the island's colours when the panel is about one island, else the feature's
 -- colour (Theme7.feature), else whatever accent the module still names.
@@ -134,13 +136,77 @@ local function headerIcon(name: string?, mod: any): string?
 	return mod.icon
 end
 
+-- onb2 (Cameron 21 Dec: "easier to navigate", "integrated together"): screens that belong together switch from inside
+-- the header, one tap, instead of closing one and hunting for the next button. The open one is the title; the others
+-- are icon buttons beside it, with their red count.
+local GROUPS = {
+	{ "quests", "goals", "achievements", "daily" },
+	{ "pets", "index", "skills" },
+}
+local function siblings(name: string?): { string }
+	for _, g in GROUPS do
+		if table.find(g, name or "") then
+			local out = {}
+			for _, id in g do
+				if id ~= name and HudSlots.get(id) ~= nil and FeatureGateClient.hudVisible(id) and FeatureGateClient.panelAllowed(id) then
+					table.insert(out, id)
+				end
+			end
+			return out
+		end
+	end
+	return {}
+end
+
+-- Where the header's title may start (design px from the window's left): past Roblox's buttons in the top bar row.
+local function headerLead(): number
+	if not shellBar then
+		return 0
+	end
+	local ok, x = pcall(function(): number
+		return (GuiService :: any).TopbarInset.Min.X
+	end)
+	return if ok and type(x) == "number" then math.max(0, x / math.max(layoutInfo.scale, 0.01) - shell.x + 8) else 0
+end
+
+local function addSiblings(hd: any)
+	local ids = siblings(openName)
+	if #ids == 0 then
+		return
+	end
+	local side = math.min(shell.close, shell.header - 10)
+	local gap = 8 + 2 * Kit7.bleed("button").side
+	local text = hd.title :: TextLabel
+	local x = text.Position.X.Offset + math.ceil(text.TextBounds.X / math.max(layoutInfo.scale, 0.01)) + 20
+	if text.TextBounds.X < 1 then
+		x = text.Position.X.Offset + #text.Text * 13 + 20
+	end
+	for i, id in ids do
+		local info = HudSlots.info(id)
+		if info then
+			local face = Ui.button({
+				Name = "Go_" .. id, label = "", variant = "paper", icon = info.icon or id, layout = "stack", width = side, height = side, iconSize = math.floor(side * 0.7),
+				minSize = 40, Position = UDim2.fromOffset(x + (i - 1) * (side + gap), math.floor((shell.header - side) / 2) - 1), ZIndex = 5,
+				onClick = function()
+					HudSlots.activate(id) -- the tile's own action: some panels (Goals) register themselves on first use
+				end,
+			}, hd.frame)
+			local n = HudSlots.badgeCount(id)
+			if n > 0 then
+				Ui.badge(face, n)
+			end
+		end
+	end
+end
+
 local function setHeader(mod: any, args: any, animate: boolean)
 	local old = headerLayer
 	local layer = Ui.make("CanvasGroup", { Name = "HeaderLayer", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, shell.header + 4), ZIndex = 2 }, face)
 	local hd = Ui.header(layer, openName or "", mod.title or "", headerIcon(openName, mod), {
 		height = shell.header, iconSize = shell.icon, closeSpace = shell.close + shell.closeInset, padding = shell.padding,
-		variant = headerVariant(openName, mod, args),
+		variant = headerVariant(openName, mod, args), left = headerLead(),
 	})
+	task.defer(addSiblings, hd)
 	headerLayer = layer
 	headerRight = hd.right
 	api.headerRight = hd.right -- a panel may put one context plate here (points, coins, a streak chip)
@@ -615,7 +681,8 @@ local function sizeWindow()
 		local ok, v = pcall(mod.popupBody, info.form)
 		wantBody = if ok and type(v) == "number" then v else nil
 	end
-	shell = Kit7.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, if clearPx then clearPx / info.scale else nil, shellPopup, wantBody, shellLarge)
+	shell = Kit7.shell(info.form, info.viewW, info.viewH, info.scale, info.margin, if clearPx then clearPx / info.scale else nil, shellPopup, wantBody, shellLarge, info.compact == true)
+	shellBar = info.compact == true and not shellPopup
 	winW, winH = shell.w, shell.h
 	window.Size = UDim2.fromOffset(winW + 2 * PAD, winH + 2 * PAD)
 	window.Position = UDim2.fromOffset(shell.x + winW / 2, shell.y + winH / 2)

@@ -448,12 +448,15 @@ local function panelSpec(e: Entry): BuyPanel.Spec
 			local v = StandInfo.compute(e.upgrade, level, coinsLeft(e), Deps.costs, extra)
 			local stat = if v.isMax then Format.value(v.valueNow) .. " " .. v.unit
 				else Format.value(v.valueNow) .. " > " .. Format.value(v.valueNext :: number) .. " " .. v.unit
+			local of = BuyPanelModel.offers(Deps.costs, e.upgrade, level, coinsLeft(e), Copy.buyPanel.max)
+			local function face(o: BuyPanelModel.Offer): BuyPanel.Face
+				return { label = o.label, price = Format.coins(o.cost), ok = o.ok }
+			end
 			return {
 				icon = STAND_ICON[e.upgradeId] or "coin",
 				title = v.name .. " " .. Copy.render(Copy.stand.level, { level = v.level }),
 				stat = stat,
-				price = if v.isMax then Copy.stand.max else Format.coins(v.cost or 0),
-				canAfford = v.canAfford,
+				one = face(of.one), ten = face(of.ten), max = face(of.max),
 				isMax = v.isMax,
 			}
 		end,

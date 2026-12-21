@@ -88,27 +88,28 @@ local function build(content: Instance, api: any, card: any, mine: boolean)
 	end
 
 	-- best pets
-	local petsH = T.pick({ 84, 100, 108 }, form)
+	local petsH = T.pick({ 116, 124, 130 }, form)
 	local pets = Kit.card(content, petsH, "card", 3)
 	Blocks7.text(pets, { text = C.bestPets, token = "label", form = form, colour = T.colours.inkSoft, align = Enum.TextXAlignment.Left, Size = UDim2.fromOffset(120, 18), Position = UDim2.fromOffset(pad, pad - 2), ZIndex = 6 })
-	local petSize = petsH - 5 - pad - 24
+	local petTop = 32 -- under the "Best pets" line (the tiles sat on it)
+	local petSize = petsH - 5 - pad - petTop
 	if #card.pets == 0 then
-		Blocks7.text(pets, { text = C.noPets, token = "label", form = form, colour = T.colours.inkFaint, Size = UDim2.new(1, -2 * pad, 0, petSize), Position = UDim2.fromOffset(pad, 22), ZIndex = 6 })
+		Blocks7.text(pets, { text = C.noPets, token = "label", form = form, colour = T.colours.inkFaint, Size = UDim2.new(1, -2 * pad, 0, petSize), Position = UDim2.fromOffset(pad, petTop), ZIndex = 6 })
 	end
 	for i, pet in card.pets do
 		local rar = T.rarity[pet.rarity] or T.rarity.Common
 		local _, f = Blocks7.block(pets, {
 			top = rar.top, bottom = rar.bottom, edgeColour = rar.edge, radius = T.radius.button, outline = T.outline.thin, edge = T.edge.chip + 1,
-			Size = UDim2.fromOffset(petSize, petSize), Position = UDim2.fromOffset(pad + (i - 1) * (petSize + 12), 22), ZIndex = 5, Name = "Pet" .. i, bevel = false,
+			Size = UDim2.fromOffset(petSize, petSize), Position = UDim2.fromOffset(pad + (i - 1) * (petSize + 12), petTop), ZIndex = 5, Name = "Pet" .. i, bevel = false,
 		})
 		local img = Ui.creatureIcon(f, api.config.Icons, pet.creatureId, true, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.48), Size = UDim2.fromScale(0.82, 0.82), ZIndex = 6 })
 		if not img then
 			local fallback = Blocks7.icon("pets", math.floor(petSize * 0.6), f)
 			fallback.AnchorPoint, fallback.Position, fallback.ZIndex = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.48), 6
 		end
-		local tag = Blocks7.chip(pets, { text = Copy.render(C.petLevel, { level = pet.petLevel }), ramp = "paper", form = form, ZIndex = 7, Name = "Level",
-			AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromOffset(pad + (i - 1) * (petSize + 12) + petSize / 2, 22 + petSize + 6) })
-		local _t = tag
+		-- the level sits in the tile's corner; a full chip hid half the animal
+		Blocks7.text(f, { text = Copy.render(C.petLevel, { level = pet.petLevel }), token = "label", form = form, colour = T.colours.white, onColour = true,
+			Size = UDim2.new(1, -4, 0, 18), Position = UDim2.new(0, 2, 1, -19), ZIndex = 7, fit = true, Name = "Level" })
 	end
 
 	-- your own card: choose the title you wear

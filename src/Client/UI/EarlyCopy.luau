@@ -57,6 +57,7 @@ EarlyCopy.toasts = {
 	StageStamp = { icon = "medal", text = "+1" },
 	StageStampBackfill = { icon = "medal", text = "+{count}" },
 	StageStampBackfillPoints = { icon = "skillpoint", text = "+{points}" },
+	UpgradeBought = false, -- onb1: "+1  2" read as noise; the card itself counts up
 	PenFull = { icon = "pen_full", text = "{capacity}" },
 } :: { [string]: Entry | false }
 
@@ -103,7 +104,8 @@ function EarlyCopy.toast(key: string, text: string, params: { [string]: any }?):
 		return text, nil
 	end
 	local nums = EarlyCopy.numbers(text)
-	if nums ~= "" then
+	-- onb1: a bare "5" or "12" beside a tick means nothing to anyone; only a gain ("+120") or a multiplier reads alone
+	if string.find(nums, "+", 1, true) then
 		return nums, nil
 	end
 	return nil, nil
