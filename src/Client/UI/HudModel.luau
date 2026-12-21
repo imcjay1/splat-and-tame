@@ -211,7 +211,9 @@ export type CoinChange = "gain" | "spend" | "tick" | "none"
 function HudModel.classifyCoinChange(prevTarget: number, target: number, dt: number, rate: number): CoinChange
 	local delta = target - prevTarget
 	if delta < 0 then
-		return if -delta >= 1 then "spend" else "none"
+		-- onb1: the server correcting the predicted income is not a spend (a red "-1" floated while painting). Anything
+		-- under about a second of income is drift; a real price is far above it.
+		return if -delta >= 1 and -delta > math.max(rate, 0) * 1.2 then "spend" else "none"
 	end
 	if delta == 0 then
 		return "none"

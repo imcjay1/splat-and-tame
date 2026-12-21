@@ -151,8 +151,8 @@ end
 
 function MovementLayout.reticleFire(jump: Rect): Rect
 	local js = jump.w
-	local size = math.floor(js * 1.05)
-	local cx, cy = jump.x + js / 2 - js * 1.2, jump.y + jump.h / 2 - js * 0.75
+	local size = math.clamp(math.floor(js * 1.25), 80, 118)
+	local cx, cy = jump.x + js / 2 - js * 1.3, jump.y + jump.h / 2 - js * 0.6
 	return { x = cx - size / 2, y = cy - size / 2, w = size, h = size }
 end
 

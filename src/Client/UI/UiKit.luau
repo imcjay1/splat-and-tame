@@ -1794,7 +1794,7 @@ end
 -- where the close button starts.
 -- opts: height, iconSize, closeSpace (px kept free at the right for the close button), variant (overrides the
 -- feature's ramp, e.g. "island:Candy").
-function Ui.header(parent: Instance, featureId: string, title: string, iconKey: string?, opts: { height: number?, iconSize: number?, closeSpace: number?, variant: string?, padding: number? }?): { frame: Frame, right: Frame, title: TextLabel, icon: GuiObject? }
+function Ui.header(parent: Instance, featureId: string, title: string, iconKey: string?, opts: { height: number?, iconSize: number?, closeSpace: number?, variant: string?, padding: number?, left: number? }?): { frame: Frame, right: Frame, title: TextLabel, icon: GuiObject? }
 	local o = opts or {}
 	local form = Ui.form()
 	local pc = Theme7.component.panel
@@ -1834,13 +1834,14 @@ function Ui.header(parent: Instance, featureId: string, title: string, iconKey: 
 	local pad = o.padding or Theme7.pick(pc.padding, form)
 	local iconSize = o.iconSize or Theme7.pick(pc.header.iconSize, form)
 	local icon: GuiObject? = nil
-	local x = pad
+	local lead = math.max(pad, o.left or 0) -- onb2: past Roblox's own buttons when the header shares their row
+	local x = lead
 	if iconKey then
 		local ic = Ui.icon(iconKey, iconSize, fill.label, frame)
-		ic.Position = UDim2.fromOffset(pad, math.floor((h - iconSize) / 2) - 3)
+		ic.Position = UDim2.fromOffset(lead, math.floor((h - iconSize) / 2) - 3)
 		ic.ZIndex = 4
 		icon = ic
-		x = pad + iconSize + 8
+		x = lead + iconSize + 8
 	end
 	local closeSpace = o.closeSpace or 0
 	local headerGap = Kit7.pad(Kit7.space("header"), Kit7.bleed("button"), Kit7.bleed("button"), "x")

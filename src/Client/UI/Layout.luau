@@ -390,7 +390,8 @@ Layout.COIN_OVERHANG = 0.375
 
 Layout.COMPACT = {
 	touch = 44, -- tiles; their gaps are the spacing tokens (Layout.tileGapPx)
-	coinW = 132, coinH = 30,
+	coinW = 156, coinH = 30, -- onb2: 132 to 156, "24.3K" ran under "+294/s"
+	coinSeat = 132, -- it still starts where a 132 pt plate centred would, so the objective beside it keeps its room
 	objMax = 260, objFrac = 0.30, -- the objective pill: at most this wide and this share of the width (brief: 40 %)
 	stageW = 148, -- the stage pill (touch tall): room for a ten-letter name at 14 pt (ui8 HUD phone 2)
 	gateW = 230, gateH = 28, -- the gate detail under the stage pill
@@ -427,8 +428,8 @@ function Layout.fireButton(info: Info): Rect
 	else
 		jx, jy, js = w - 170, h - 210, 120
 	end
-	local size = math.floor(js * 1.05)
-	local cx, cy = jx + js / 2 - js * 1.2, jy + js / 2 - js * 0.75
+	local size = math.clamp(math.floor(js * 1.25), 80, 118)
+	local cx, cy = jx + js / 2 - js * 1.3, jy + js / 2 - js * 0.6
 	local top = cy - size / 2 - 22
 	return { x = (cx - size / 2) / s, y = (top - Layout.TOP_BAR_PT) / s, w = size / s, h = (size + 22) / s }
 end
@@ -465,7 +466,7 @@ function Layout.hudCompact(info: Info, buttonCount: number, opts: { quest: boole
 	local railRows = math.ceil(mainN / railCols)
 	local side = { x = m.left, y = m.top, w = railCols * T + (railCols - 1) * g, h = railRows * T + (railRows - 1) * gv }
 
-	local coins = { x = (W - p(K.coinW)) / 2, y = m.top, w = p(K.coinW), h = p(K.coinH) }
+	local coins = { x = (W - p(K.coinSeat)) / 2, y = m.top, w = p(K.coinW), h = p(K.coinH) }
 	-- the objective pill sits beside the coin plate, between the rail and the plate, and folds towards it. (Under the
 	-- plate it would cross the centre box on every compact phone once the 8 pt gaps are kept.) QA ui7c M6: it ends
 	-- short of the coin that overhangs the plate's left end.
@@ -863,6 +864,23 @@ function Layout.plateInHeader(shell: any, panelScale: number, hudScale: number, 
 	local sx = closeLeft - 8 * ps - targetW
 	local sy = headerTop + (headerH - targetH) / 2
 	return { x = sx / hudScale, y = (sy - insetTopPx) / hudScale, scale = k, screen = { x = sx, y = sy, w = targetW, h = targetH } }
+end
+
+-- onb2: a phone toast's lane in the free part of the top bar row (right of Roblox's buttons, which end at barX screen
+-- px; the row is barH px tall and sits just above the HUD's own frame, so y is negative). Falls back to `lane`.
+function Layout.toastBarLane(info: Info, lane: Rect, barX: number?, barH: number?): Rect
+	if not barX or not barH or barH < 40 then
+		return lane
+	end
+	local s = info.scale
+	local x0, x1 = barX / s + 8, info.viewW - info.margin.right
+	if x1 - x0 < 260 then
+		return lane
+	end
+	local w = math.min(lane.w, x1 - x0)
+	-- centred over the coins when that clears the buttons
+	local x = math.clamp((info.viewW - w) / 2, x0, x1 - w)
+	return { x = x, y = -barH / s + 8, w = w, h = lane.h }
 end
 
 -- Cell (column, row) of tile i in a grid of `cols` columns, row-first. Pure.

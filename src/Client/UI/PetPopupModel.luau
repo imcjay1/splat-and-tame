@@ -310,13 +310,20 @@ PetPopupModel.EDGE = 6 -- px kept to every screen edge
 
 -- live11: where the popup's box goes: its bottom-centre on the point above the head (x, y px), its side px, kept whole
 -- inside the screen. A point behind the camera gets the middle of the upper half, so the reward is never lost.
-function PetPopupModel.seat(x: number, y: number, inFront: boolean, px: number, vw: number, vh: number, cine: boolean): (number, number, number)
+function PetPopupModel.seat(x: number, y: number, inFront: boolean, px: number, vw: number, vh: number, cine: boolean, top: number?): (number, number, number)
 	local side = math.min(px, vh * (if cine then PetPopupModel.CINE_SHARE else PetPopupModel.MAX_SHARE))
 	if not inFront then
 		x, y = vw / 2, vh * 0.5
 	end
 	local e = PetPopupModel.EDGE
 	x = math.clamp(x, side / 2 + e, math.max(side / 2 + e, vw - side / 2 - e))
+	-- onb1: `top` is the bottom of the HUD's top row (coins). A popup pushed up against it would cover the coins, so
+	-- there it is smaller and sits just under the row.
+	local t = top or 0
+	if t > 0 and y - side < t + e then
+		side = math.min(side, math.max(84, vh * 0.24))
+		y = math.max(y, t + side + e)
+	end
 	y = math.clamp(y, side + e, math.max(side + e, vh - e))
 	return x, y, side
 end

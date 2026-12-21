@@ -10,6 +10,7 @@ local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Icons7 = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Ui"):WaitForChild("Icons7")) :: any
 local Combat = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("Combat")) :: any
 local FeelMath = require(script.Parent.FeelMath)
 local HeldGuard = require(script.Parent.HeldGuard)
@@ -22,6 +23,9 @@ local WHITE = Color3.new(1, 1, 1)
 local INK = Color3.fromRGB(25, 22, 40)
 local CRIT = Color3.fromRGB(255, 196, 40)
 local TICK_GAP = 7
+local PAINT = Color3.fromRGB(255, 79, 163) -- the paint button: the brightest thing on the touch screen
+local MIN_FIRE = 80
+local PAINT_HELD = Color3.fromRGB(214, 45, 128)
 
 local gui: ScreenGui
 local root: Frame
@@ -34,6 +38,11 @@ local markerBars: { Frame } = {}
 local fireButton: Frame
 local fireInner: Frame
 local fireStroke: UIStroke
+local fireIcon: ImageLabel
+local teachArrow: ImageLabel
+local teachRing: Frame
+local teachStroke: UIStroke
+local teach = false -- a new player: rings and an arrow say "hold this"
 local fireInput: InputObject? = nil
 local fireLastEvent = 0
 local markerAt = -1
@@ -126,19 +135,53 @@ local function build()
 	fireButton.Name = "FireButton"
 	fireButton.AnchorPoint = Vector2.new(0.5, 0.5)
 	fireButton.Size = UDim2.fromOffset(84, 84)
-	fireButton.BackgroundColor3 = INK
-	fireButton.BackgroundTransparency = 0.45
+	fireButton.BackgroundColor3 = PAINT
+	fireButton.BackgroundTransparency = 0
 	fireButton.Active = true -- swallows the press so the camera does not also drag
 	fireButton.Visible = false
 	corner(fireButton, UDim.new(1, 0))
-	fireStroke = stroke(fireButton, WHITE, 3, 0.15)
+	fireStroke = stroke(fireButton, WHITE, 4, 0)
+	-- a soft light on the upper half and the splat picture: it reads as "paint", not as an empty ring
 	fireInner = Instance.new("Frame")
-	fireInner.AnchorPoint = Vector2.new(0.5, 0.5)
-	fireInner.Position = UDim2.fromScale(0.5, 0.5)
-	fireInner.Size = UDim2.fromScale(0.42, 0.42)
+	fireInner.Name = "Gloss"
+	fireInner.AnchorPoint = Vector2.new(0.5, 0)
+	fireInner.Position = UDim2.fromScale(0.5, 0.06)
+	fireInner.Size = UDim2.fromScale(0.78, 0.4)
 	fireInner.BackgroundColor3 = WHITE
+	fireInner.BackgroundTransparency = 0.78
+	fireInner.BorderSizePixel = 0
 	corner(fireInner, UDim.new(1, 0))
 	fireInner.Parent = fireButton
+	fireIcon = Instance.new("ImageLabel")
+	fireIcon.Name = "Icon"
+	fireIcon.BackgroundTransparency = 1
+	fireIcon.AnchorPoint = Vector2.new(0.5, 0.5)
+	fireIcon.Position = UDim2.fromScale(0.5, 0.5)
+	fireIcon.Size = UDim2.fromScale(0.66, 0.66)
+	fireIcon.Image = Icons7.get("branch_blaster")
+	fireIcon.ScaleType = Enum.ScaleType.Fit
+	fireIcon.ZIndex = 2
+	fireIcon.Parent = fireButton
+	teachRing = Instance.new("Frame")
+	teachRing.Name = "TeachRing"
+	teachRing.BackgroundTransparency = 1
+	teachRing.AnchorPoint = Vector2.new(0.5, 0.5)
+	teachRing.Position = UDim2.fromScale(0.5, 0.5)
+	teachRing.Size = UDim2.fromScale(1, 1)
+	teachRing.Visible = false
+	corner(teachRing, UDim.new(1, 0))
+	teachStroke = stroke(teachRing, WHITE, 5, 0)
+	teachRing.Parent = fireButton
+	teachArrow = Instance.new("ImageLabel")
+	teachArrow.Name = "TeachArrow"
+	teachArrow.BackgroundTransparency = 1
+	teachArrow.AnchorPoint = Vector2.new(0.5, 1)
+	teachArrow.Size = UDim2.fromScale(0.72, 0.72)
+	teachArrow.Image = Icons7.get("guide_arrow")
+	teachArrow.ScaleType = Enum.ScaleType.Fit
+	teachArrow.Visible = false
+	teachArrow.ZIndex = 3
+	teachArrow.Parent = fireButton
 	fireButton.Parent = gui
 
 	fireButton.InputBegan:Connect(function(input: InputObject)
@@ -169,14 +212,14 @@ local function placeFireButton()
 	local vp = gui.AbsoluteSize
 	if jump and jump:IsA("GuiObject") and jump.AbsoluteSize.X > 0 then
 		local js = jump.AbsoluteSize.X
-		local size = math.floor(js * 1.05)
+		local size = math.clamp(math.floor(js * 1.25), MIN_FIRE, 118) -- the main verb is the biggest target (75 px or more for small hands)
 		fireButton.Size = UDim2.fromOffset(size, size)
 		local c = jump.AbsolutePosition + jump.AbsoluteSize * 0.5
 		-- the jump button's ScreenGui may not ignore the inset; ours does
 		local inset = if tg and tg:IsA("ScreenGui") and not tg.IgnoreGuiInset then 36 else 0
-		fireButton.Position = UDim2.fromOffset(c.X - js * 1.2, c.Y + inset - js * 0.75)
+		fireButton.Position = UDim2.fromOffset(c.X - js * 1.3, c.Y + inset - js * 0.6)
 	else
-		local size = math.clamp(math.floor(math.min(vp.X, vp.Y) * 0.2), 70, 110)
+		local size = math.clamp(math.floor(math.min(vp.X, vp.Y) * 0.22), MIN_FIRE, 118)
 		fireButton.Size = UDim2.fromOffset(size, size)
 		fireButton.Position = UDim2.fromOffset(vp.X - size * 2.1, vp.Y - size * 1.9)
 	end
@@ -224,8 +267,8 @@ function Reticle.update(x: number, y: number, locked: boolean, colour: Color3, s
 	local ringSize = 40 - lockPulse * 12
 	lockRing.Size = UDim2.fromOffset(ringSize, ringSize)
 	if touchMode then
-		fireStroke.Color = if fireInput then colour else WHITE
-		fireInner.BackgroundColor3 = if fireInput then colour else WHITE
+		fireButton.BackgroundColor3 = if fireInput then PAINT_HELD else PAINT
+		fireIcon.Size = if fireInput then UDim2.fromScale(0.56, 0.56) else UDim2.fromScale(0.66, 0.66)
 	end
 end
 
@@ -285,6 +328,12 @@ function Reticle.fireButtonHeld(): boolean
 	return fireInput ~= nil and visible
 end
 
+-- A new player (nothing caught by hand yet): rings pulse out of the paint button and an arrow bounces over it until it
+-- is held. No words.
+function Reticle.setTeach(on: boolean)
+	teach = on
+end
+
 local lastPlace = -10
 local function step()
 	local now = os.clock()
@@ -300,6 +349,16 @@ local function step()
 			for _, b in markerBars do
 				b.BackgroundTransparency = alpha
 			end
+		end
+	end
+	if teachRing then
+		local show = teach and touchMode and fireInput == nil
+		teachRing.Visible, teachArrow.Visible = show, show
+		if show then
+			local u = (now % 1.1) / 1.1
+			teachRing.Size = UDim2.fromScale(1 + 0.7 * u, 1 + 0.7 * u)
+			teachStroke.Transparency = u
+			teachArrow.Position = UDim2.fromScale(0.5, -0.12 - 0.14 * math.abs(math.sin(now * 4)))
 		end
 	end
 	if touchMode and now - lastPlace > 1 then

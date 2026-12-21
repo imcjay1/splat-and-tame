@@ -267,6 +267,53 @@ function AltarModel.layout(W: number, H: number, sz: Sizes, b: Bleeds, nOdds: nu
 	}
 end
 
+-- onb2: the animals one egg can hatch, rarest first, with each one's own chance (its rarity's chance shared by that
+-- rarity's species here). At most `max`; the rarest always make it.
+AltarModel.MAX_PETS = 5
+export type Pet = { id: string, rarity: string, p: number }
+function AltarModel.pets(rows: { OddsRow }, species: { string }, rarityOf: (string) -> string?, max: number): { Pet }
+	local n: { [string]: number } = {}
+	for _, id in species do
+		local r = rarityOf(id)
+		if r then
+			n[r] = (n[r] or 0) + 1
+		end
+	end
+	local out: { Pet } = {}
+	for i = #rows, 1, -1 do
+		local row = rows[i]
+		for _, id in species do
+			if rarityOf(id) == row.rarity and #out < max then
+				table.insert(out, { id = id, rarity = row.rarity, p = row.p / n[row.rarity] })
+			end
+		end
+	end
+	return out
+end
+
+-- Where they go: one row over the chip and marker band of the right column (Auto lives under the egg now).
+function AltarModel.petTiles(L: Layout, n: number): { Rect }
+	local out: { Rect } = {}
+	if n <= 0 then
+		return out
+	end
+	local x, y = L.oddsTitle.x + 2, L.oddsTitle.y + 2
+	local w = L.oddsTitle.w - 4
+	local h = L.newMark.y + L.newMark.h - y
+	local tw = math.floor(math.min((w - (n - 1) * GAP) / n, h * 0.95))
+	for i = 1, n do
+		out[i] = rect(x + (i - 1) * (tw + GAP), y, tw, math.min(h, tw + 34))
+	end
+	return out
+end
+
+-- Auto: its word and switch in the egg card's bottom line, where "Luck x1" said nothing.
+function AltarModel.autoRow(L: Layout): (Rect, Rect)
+	local y = L.egg.y + L.luck.y + math.floor((L.luck.h - 36) / 2)
+	local sw = 64
+	return rect(L.egg.x + 14, y, L.egg.w - 28 - sw - 8, 36), rect(L.egg.x + L.egg.w - 14 - sw, y, sw, 36)
+end
+
 -- Bob of the pod (px, Motion.loop target): gentle, a fraction of its size.
 function AltarModel.bob(artSize: number): number
 	return math.max(3, math.floor(artSize * 0.04))

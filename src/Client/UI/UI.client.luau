@@ -121,6 +121,15 @@ local PetPopup = require(UI.PetPopup)
 PetPopup.setBusyProbe(function(_uid: string?): boolean
 	return Hatch.isPlaying()
 end)
+PetPopup.setTopClearProbe(function(): number
+	return Hud.topRowBottom()
+end)
+require(UI.BuyPanel).setDockHook(function(on: boolean)
+	Hud.coverXp("buy", on)
+end)
+require(UI.PortalPanel).setDockHook(function(on: boolean)
+	Hud.coverXp("portal", on)
+end)
 PetPopup.setLastSeen(Cinematics.lastSeen)
 PetPopup.setCinematicProbe(Cinematics.isPlaying)
 PetPopup.setPetsButton(function()
@@ -189,6 +198,11 @@ Present.setBlockedProbe(Panels.isOpen)
 -- pass 11 summary11: every reward and unlock card becomes a tile on ONE unlock summary panel (installs Present's collector)
 local UnlockSummary = require(UI.UnlockSummary) :: any
 UnlockSummary.setHoldProbe(PetPopup.active)
+-- onb2: the reward panel has the middle of the screen; an open buy card steps aside for it (it squeezed the panel into
+-- a tall strip at the left edge at the very first gate)
+UnlockSummary.setAvoidProbe(function()
+	return nil
+end)
 PetPopup.setPanelProbe(function(): boolean
 	return UnlockSummary._view() ~= nil
 end)
@@ -289,10 +303,25 @@ local function hudInsets(): any
 	local ok, r = pcall(function()
 		local tl = GuiService:GetGuiInset()
 		-- the device's left safe edge comes from CoreUISafeInsets itself; only the top bar can be checked here
-		return Layout.guardInsets(gui.AbsolutePosition.X, gui.AbsolutePosition.Y, tl.Y, 0)
+		-- AbsolutePosition counts from under the top bar (an inset gui reads 0, one that ignores the inset -58), so
+		-- the bar is added back. Without it every HUD sat a whole top bar too low (onb1: 15% of a phone's screen).
+		return Layout.guardInsets(gui.AbsolutePosition.X + tl.X, gui.AbsolutePosition.Y + tl.Y, tl.Y, 0)
 	end)
 	return if ok then r else nil
 end
+-- onb2: a phone's toasts sat on the crosshair and the player's head. The strip right of Roblox's own buttons is empty,
+-- so they show there, one at a time, above the HUD. Elsewhere (or if the strip is too narrow) the lane is Layout's.
+local function toastLane(info: Layout.Info, rects: any): (any, number)
+	if not rects.compact then
+		return rects.toasts, rects.toastRows
+	end
+	local ok, x0, barH = pcall(function(): (number, number)
+		local r = (GuiService :: any).TopbarInset
+		return r.Min.X, r.Height
+	end)
+	return Layout.toastBarLane(info, rects.toasts, if ok then x0 else nil, if ok then barH else nil), 1
+end
+
 local function applyLayout()
 	local size = gui.AbsoluteSize
 	if size.X < 10 or size.Y < 10 then
@@ -305,7 +334,10 @@ local function applyLayout()
 	root.Size = UDim2.fromScale(1 / info.scale, 1 / info.scale)
 	local rects = Layout.hud(info, Hud.buttonCount(), Hud.layoutOpts())
 	Hud.applyLayout(info, rects)
-	Toasts.applyLayout(rects.toasts, rects.toastRows)
+	do
+		local r, rows = toastLane(info, rects)
+		Toasts.applyLayout(r, rows)
+	end
 	Banners.applyLayout(info)
 	-- the coin plate stays while a panel is open, so the panel's top clears it (Cameron, 14 Dec)
 	Panels.setTopClear(function(): number?
@@ -664,7 +696,11 @@ local function seatToasts()
 	else
 		-- polish 8 (Toasts 4): always 8 px under the coin plate, so a toast and the plate can never overlap
 		-- a compact phone's lane is already under the whole top row (the objective sits beside the plate there)
-		Toasts.applyLayout(if rects.compact then rects.toasts else ToastQueue.underPlate(rects.toasts, rects.coins, info.viewW, info.margin.left), rects.toastRows)
+		if rects.compact then
+			Toasts.applyLayout(toastLane(info, rects))
+		else
+			Toasts.applyLayout(ToastQueue.underPlate(rects.toasts, rects.coins, info.viewW, info.margin.left), rects.toastRows)
+		end
 	end
 end
 local platePanel: string? = nil
@@ -716,9 +752,10 @@ end
 task.spawn(function()
 	while true do
 		task.wait(0.25)
+		require(UI.BuyPanel).setVisible(UnlockSummary._view() == nil)
 		local open = Panels.isOpen()
 		local cur = if open then Panels.current() else nil
-		Hud.setMoreOnTop(open and cur == "more") -- the More button stays on top of its own sheet and toggles it shut
+		Hud.setMoreOnTop(false) -- onb2: the Menu has its own X; the button on top of the header looked like a stray icon
 		if open ~= toastsOverPanel then
 			toastsOverPanel = open
 			seatToasts()

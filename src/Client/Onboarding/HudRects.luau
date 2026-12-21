@@ -55,6 +55,13 @@ local function collect(): { Rect }
 			end
 		end
 	end
+	-- onb1: the coin plate is not a button, so the behind-you arrow and the coach's tick both sat on the coins
+	local plateRoot = hud and hud:FindFirstChild("Root")
+	local plate = plateRoot and plateRoot:FindFirstChild("Coins")
+	local pill = plate and plate:FindFirstChild("Pill", true)
+	if pill and pill:IsA("GuiObject") and shown(pill) then
+		table.insert(out, rectOf(pill))
+	end
 	-- HudSlots tiles (their holders are a little larger than the button faces)
 	local mod = UI:FindFirstChild("HudSlots")
 	if mod and mod:IsA("ModuleScript") then
