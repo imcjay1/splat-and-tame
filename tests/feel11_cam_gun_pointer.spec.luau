@@ -81,24 +81,17 @@ t.test("Cinematics frames through CineTarget, makes a stage copy, focuses DoF an
 end)
 
 ------------------------------------------------------------------------ 2. blaster points forward
-t.test("nozzle points forward (-Z) and level after the hold raise, R15 and R6", function()
+t.test("nozzle points forward (-Z) and level at the hold target, R15 and R6", function()
+	local x, y, z = HPL.nozzleDir()
+	t.near(x, 0, 1e-6)
+	t.near(y, 0, 1e-6, "level, not down")
+	t.near(z, -1, 1e-6, "forward")
 	for _, r6 in { false, true } do
-		local x, y, z = HPL.nozzleDir(r6, math.rad(88))
-		t.near(x, 0, 1e-6, "no sideways")
-		t.ok(z < -0.99, "forward on " .. (if r6 then "R6" else "R15"))
-		t.ok(math.abs(y) < 0.05, "level, not down")
-		local _, y0 = HPL.nozzleDir(r6, 0)
-		t.near(y0, -1, 1e-9, "unraised hangs down (the reported bug)")
+		local tx, ty, tz = HPL.targetOffset(2, 1.6, 1, 1.2, 2.2, r6)
+		t.ok(tx > 1, "outside the torso, in line with the arm")
+		t.ok(ty > 0 and ty < 0.8, "shoulder height")
+		t.ok(tz < 0 and tz > -2.2, "ahead, inside full reach")
 	end
-end)
-
-t.test("the raise goes into the joint offset the Animator never writes", function()
-	t.eq(HPL.offsetProperty("Motor6D"), "C0")
-	t.eq(HPL.offsetProperty("AnimationConstraint"), "Attachment0")
-	t.eq(HPL.offsetProperty("Weld"), nil)
-	local src = fs.readFile("src/Client/Blaster/HoldPose.luau")
-	t.ok(string.find(src, "HoldPoseLogic.offsetProperty(", 1, true) ~= nil)
-	t.ok(string.find(src, "e.base:Lerp(CFrame.identity, e.weight)\n", 1, true) ~= nil, "Transform only fades the swing; no raise in it")
 end)
 
 ------------------------------------------------------------------------ 3. crosshair on top

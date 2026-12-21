@@ -26,31 +26,15 @@ local function classOf(i: any): string
 	return i.ClassName
 end
 
-t.test("1: the right shoulder is found as a Motor6D or an AnimationConstraint, R15 and R6", function()
-	for _, cls in { "Motor6D", "AnimationConstraint" } do
-		local j = node(cls)
-		local r15 = node("Model", { RightUpperArm = node("MeshPart", { RightShoulder = j }) })
-		local got, r6 = HPL.shoulderOf(r15, find, classOf)
-		t.ok(got == j and r6 == false, "R15 " .. cls)
-		local j6 = node(cls)
-		local rig6 = node("Model", { Torso = node("Part", { ["Right Shoulder"] = j6 }) })
-		local got6, isR6 = HPL.shoulderOf(rig6, find, classOf)
-		t.ok(got6 == j6 and isR6 == true, "R6 " .. cls)
-	end
-	-- anything else is not a shoulder
-	local bad = node("Model", { RightUpperArm = node("MeshPart", { RightShoulder = node("Weld") }) })
-	t.eq((HPL.shoulderOf(bad, find, classOf)), nil)
-	t.eq((HPL.shoulderOf(node("Model"), find, classOf)), nil)
-	-- the raise: about X on R15 (the tester's CFrame.Angles(rad(88), 0, 0)), about Z on R6
-	local x, y, z = HPL.raiseAngles(false, math.rad(88))
-	t.near(x, math.rad(88), 1e-9)
-	t.eq(y, 0)
-	t.eq(z, 0)
-	local x6, _, z6 = HPL.raiseAngles(true, 1)
-	t.eq(x6, 0)
-	t.eq(z6, 1)
+t.test("1: the right arm is found on R15 and R6, whatever joints hold it", function()
+	local a = node("MeshPart")
+	local function rig(m) return HPL.rigOf(function(n: string): any? return find(m, n) end) end
+	local r15 = rig(node("Model", { UpperTorso = node("MeshPart"), RightUpperArm = a, RightLowerArm = node("MeshPart"), RightHand = node("MeshPart") }))
+	t.ok(r15 ~= nil and r15.upper == a and r15.r6 == false and #r15.arm == 2, "R15")
+	local r6 = rig(node("Model", { Torso = node("Part"), ["Right Arm"] = a }))
+	t.ok(r6 ~= nil and r6.hand == a and r6.r6 == true, "R6")
+	t.eq(rig(node("Model", { UpperTorso = node("MeshPart"), RightUpperArm = a })), nil, "half an arm waits")
 	local hp = read("src/Client/Blaster/HoldPose.luau")
-	t.ok(string.find(hp, "HoldPoseLogic.shoulderOf(", 1, true) ~= nil and not string.find(hp, ':IsA("Motor6D")', 1, true), "HoldPose takes either joint")
 	t.ok(string.find(hp, "for _, p in Players:GetPlayers()", 1, true) ~= nil, "every player's character is posed")
 end)
 

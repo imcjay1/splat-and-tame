@@ -47,10 +47,12 @@ t.test("shared weld makes every blaster part massless with no collision, touch o
 	end
 end)
 
-t.test("hold pose runs client-side at render step Camera+1, not in Stepped", function()
+t.test("gun11: the hold pose is an engine-solved IKControl; no script ever writes a shoulder joint", function()
 	local src = fs.readFile("src/Client/Blaster/HoldPose.luau")
-	t.ok(string.find(src, "Enum.RenderPriority.Camera.Value + 1", 1, true) ~= nil)
-	t.ok(not string.find(src, "RunService.Stepped", 1, true))
+	t.ok(string.find(src, 'Instance.new("IKControl")', 1, true) ~= nil)
+	for _, s in { "BindToRenderStep", "Heartbeat", "Stepped", ".Transform =", "C0", "Attachment0" } do
+		t.ok(not string.find(src, s, 1, true), "no " .. s)
+	end
 end)
 
 return t.finish()
