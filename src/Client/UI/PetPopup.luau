@@ -6,8 +6,10 @@
 -- rotating rays behind the icon (rainbow gradient cycling for Rainbow, a starfield for Cosmic), a sparkle burst on
 -- landing, the multiplier counting up (x1.5 / x2.5 / x4), a gentle bob while shown, then it shrinks into the pet or
 -- flies to the HUD Pets button (new pets). Wordless: icons and numbers only.
--- Rules (PetPopupModel): one visible per pet (the rest wait, best first), at most 3 world popups at once; the anchor
--- is the live creature, the following pet or a pen copy close by and on screen, else the player's own character.
+-- Rules (PetPopupModel): one visible per pet (the rest wait, best first), at most 3 world popups at once. It plays at
+-- the tame itself: the anchor is the following pet, else the caught creature kept on screen as a client clone (the
+-- server removes the real one), a pen copy close by, a clone where it was last seen or beside the player (a hatch);
+-- the player's character only when no model can be found. Only the hatch screen (it covers the world) makes it wait.
 -- Never blocks input (nothing Active), never centre-screen, so it is allowed during the tutorial (it is wordless
 -- feedback, not a card: the tutorial hold covers centre-screen items only). Screen-level extras (flash, edge glow, shake)
 -- stay screen-level. No per-frame handler: tweens and task.delay only; every popup destroys itself.
@@ -36,6 +38,7 @@ export type Spec = {
 	creatureId: string?, -- for the pet icon
 	tier: string?, -- luck tier (Normal, Gold, Rainbow, Cosmic)
 	colour: number?, -- rim colour for non-luck kinds (rarity colour)
+	rank: number?, -- rarity rank (Common 1 .. Secret 7): rarer pets get a bigger moment
 }
 
 local RAINBOW = { 0xFF4D4D, 0xFFB23D, 0xFFE84D, 0x4DE07A, 0x4DB8FF, 0x9A6BFF, 0xFF5FD2 }
@@ -62,6 +65,9 @@ function PetPopup.setPetsButton(fn: () -> GuiObject?)
 end
 
 local function sound(key: string, volume: number?)
+	if key == "" then
+		return
+	end
 	local keys = Config.Sounds and Config.Sounds.keys
 	if type(keys) == "table" and keys[key] ~= nil then
 		pcall(Audio.play, key, volume)
@@ -103,26 +109,153 @@ local function rootPart(m: Instance): BasePart?
 	return nil
 end
 
-type Anchor = { model: Instance, part: BasePart, top: number, fallback: boolean }
+type Anchor = { model: Instance, part: BasePart, top: number, fallback: boolean, ghost: Model? }
 
--- Every model that is this pet (live creature, follower, pen copies) plus the character, scored and picked.
-local function resolve(uid: string?): Anchor?
+local lastSeen: (uid: string) -> (Vector3?, Vector3?) = function()
+	return nil, nil
+end
+
+-- Where a creature was last seen (Cinematics keeps the aim target's spot): the popup puts a clone of it back there.
+function PetPopup.setLastSeen(fn: (uid: string) -> (Vector3?, Vector3?))
+	lastSeen = fn
+end
+
+local ghostFolder: Folder? = nil
+local function ghosts(): Folder
+	if ghostFolder and ghostFolder.Parent then
+		return ghostFolder
+	end
+	local f = Instance.new("Folder")
+	f.Name = "PetPopupGhosts" -- client only, outside Creatures / PenCreatures so nothing else mistakes it for a pet
+	f.Parent = Workspace
+	ghostFolder = f
+	return f
+end
+
+-- A still, client-only copy that keeps the animal on screen for the popup's life (the server removes the tamed
+-- creature as it is caught). No code, no GUIs, no collisions, no attributes.
+local function prepGhost(m: Model, at: CFrame?, height: number?): Model?
+	for _, d in m:GetDescendants() do
+		if d:IsA("BasePart") then
+			d.Anchored = true
+			d.CanCollide = false
+			d.CanQuery = false
+			d.CanTouch = false
+		elseif d:IsA("LuaSourceContainer") or d:IsA("LayerCollector") or d:IsA("Sound") then
+			d:Destroy()
+		end
+	end
+	for a in m:GetAttributes() do
+		m:SetAttribute(a, nil)
+	end
+	if not m.PrimaryPart then
+		m.PrimaryPart = m:FindFirstChildWhichIsA("BasePart", true)
+	end
+	if not m.PrimaryPart then
+		m:Destroy()
+		return nil
+	end
+	m.Name = "PetPopupGhost"
+	if height then
+		pcall(function()
+			local _, size = m:GetBoundingBox()
+			if size.Y > 0.05 then
+				m:ScaleTo(m:GetScale() * height / size.Y)
+			end
+		end)
+	end
+	if at then
+		m:PivotTo(at)
+	end
+	m.Parent = ghosts()
+	return m
+end
+
+local function templateGhost(creatureId: string?, pos: Vector3, height: number): Model?
+	local def = if creatureId then Config.CreatureById[creatureId] else nil
+	local lib = ReplicatedStorage:FindFirstChild("CreatureModels")
+	local src = if def and lib then lib:FindFirstChild(def.modelKey) else nil
+	if not (src and src:IsA("Model")) then
+		return nil
+	end
 	local cam = Workspace.CurrentCamera
+	local face = if cam then Vector3.new(cam.CFrame.Position.X, pos.Y, cam.CFrame.Position.Z) else pos + Vector3.zAxis
+	local at = if (face - pos).Magnitude > 0.1 then CFrame.lookAt(pos, face) else CFrame.new(pos)
+	return prepGhost(src:Clone(), at, height)
+end
+
+-- A little hop for a fresh clone (tweened CFrameValue: no per-frame handler of our own).
+local function hop(m: Model)
+	if Motion.isReduced() then
+		return
+	end
+	local v = Instance.new("CFrameValue")
+	local base = m:GetPivot()
+	v.Value = base
+	v.Changed:Connect(function(cf)
+		if m.Parent then
+			m:PivotTo(cf)
+		end
+	end)
+	Motion.tween(v, 0.18, "decel", { Value = base + Vector3.new(0, 1.2, 0) })
+	task.delay(0.18, function()
+		Motion.tween(v, 0.22, "standard", { Value = base })
+		task.delay(0.25, function()
+			v:Destroy()
+		end)
+	end)
+end
+
+-- Shrinks a clone away in a few steps, then destroys it.
+local function dropGhost(m: Model?)
+	if not m then
+		return
+	end
+	local s0 = m:GetScale()
+	for k = 1, 5 do
+		task.delay(0.06 * k, function()
+			if m.Parent then
+				pcall(function()
+					m:ScaleTo(math.max(0.05, s0 * (1 - k / 5)))
+				end)
+				if k == 5 then
+					m:Destroy()
+				end
+			end
+		end)
+	end
+end
+
+local function screenCheck(pos: Vector3): (number, boolean)
+	local cam = Workspace.CurrentCamera
+	if not cam then
+		return math.huge, false
+	end
+	local v, vis = cam:WorldToViewportPoint(pos)
+	return (cam.CFrame.Position - pos).Magnitude, vis and v.Z > 0
+end
+
+-- Every model that is this pet (follower, live creature, pen copies), where it was last seen and a spot beside the
+-- player, plus the character; scored and picked by PetPopupModel.pickAnchor. A live creature or a spot becomes a
+-- client clone so the animal stays visible until the popup has gone.
+local function resolve(uid: string?, creatureId: string?): Anchor?
 	local models: { Instance } = {}
+	local spots: { [number]: { pos: Vector3, height: number } } = {}
 	local cands: { PetPopupModel.Cand } = {}
 	local function add(m: Instance, kind: string)
 		local p = rootPart(m)
 		if not p then
 			return
 		end
-		local d, on = math.huge, false
-		if cam then
-			local v, vis = cam:WorldToViewportPoint(p.Position)
-			d = (cam.CFrame.Position - p.Position).Magnitude
-			on = vis and v.Z > 0
-		end
+		local d, on = screenCheck(p.Position)
 		table.insert(models, m)
 		table.insert(cands, { kind = kind, dist = d, onScreen = on })
+	end
+	local function addSpot(pos: Vector3, height: number, kind: string)
+		local d, on = screenCheck(pos)
+		table.insert(models, Workspace)
+		table.insert(cands, { kind = kind, dist = d, onScreen = on })
+		spots[#cands] = { pos = pos, height = height }
 	end
 	if uid then
 		local wild = Workspace:FindFirstChild(World.Folders.Creatures)
@@ -142,8 +275,16 @@ local function resolve(uid: string?): Anchor?
 				end
 			end
 		end
+		local pos, size = lastSeen(uid)
+		if pos and creatureId then
+			addSpot(pos, if size then math.max(1.5, size.Y) else 3, "snap")
+		end
 	end
 	local ch = Players.LocalPlayer.Character
+	local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
+	if creatureId and hrp and hrp:IsA("BasePart") then
+		addSpot(hrp.Position + hrp.CFrame.RightVector * 4 + hrp.CFrame.LookVector * 3, 2.6, "beside")
+	end
 	if ch then
 		add(ch, "character")
 	end
@@ -152,13 +293,43 @@ local function resolve(uid: string?): Anchor?
 		return nil
 	end
 	local m = models[i]
+	local ghost: Model? = nil
+	if cands[i].kind == "live" and m:IsA("Model") then
+		-- keep the caught creature on screen: the server takes the real one away
+		local ok, copy = pcall(function()
+			return m:Clone()
+		end)
+		if ok and copy then
+			ghost = prepGhost(copy, m:GetPivot(), nil)
+		end
+		if ghost == nil then
+			local cf, size = m:GetBoundingBox()
+			ghost = templateGhost(creatureId, cf.Position, size.Y)
+		end
+	elseif spots[i] then
+		ghost = templateGhost(creatureId, spots[i].pos, spots[i].height)
+		if ghost == nil then
+			-- no art for it: the character takes the popup
+			if ch then
+				m = ch
+				fallback = true
+			else
+				return nil
+			end
+		else
+			hop(ghost)
+		end
+	end
+	if ghost then
+		m = ghost
+	end
 	local p = rootPart(m) :: BasePart
 	local top = 2.5
 	if m:IsA("Model") then
 		local cf, size = m:GetBoundingBox()
 		top = (cf.Position.Y + size.Y / 2) - p.Position.Y
 	end
-	return { model = m, part = p, top = top, fallback = fallback }
+	return { model = m, part = p, top = top, fallback = fallback, ghost = ghost }
 end
 
 local function gradient(parent: Instance, rot: number): UIGradient
@@ -288,7 +459,7 @@ end
 local function play(key: string, spec: Spec, anchor: Anchor)
 	local c = Config.LuckTiers or Luck.DEFAULT_TIERS
 	local tier = spec.tier or "Normal"
-	local look = PetPopupModel.look(spec.kind, tier)
+	local look = PetPopupModel.look(spec.kind, tier, spec.rank)
 	local tierDef = Luck.tierOf(tier, c)
 	local colour: number = if spec.kind == "luck" or spec.kind == "jackpot" then tierDef.colour else (spec.colour or 0xFFE84D)
 	local cam = Workspace.CurrentCamera
@@ -353,6 +524,30 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 	ms.Parent = mult
 	mult.Parent = root
 
+	-- wordless corner badge: a star for a pet new to the player, a sparkle for a shiny
+	local corner = if spec.kind == "new" or spec.kind == "hatch" then "star" elseif spec.kind == "shiny" then "sparkle" else nil
+	if corner then
+		local holder = frame({ Name = "Corner", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.86, 0.14), Size = UDim2.fromScale(0.42, 0.42),
+			BackgroundColor3 = Ui.rgb(0xFFC83D), ZIndex = 10 }, badge)
+		round(holder)
+		local cs = Instance.new("UIStroke")
+		cs.Thickness = 2
+		cs.Color = Ui.rgb(0x1B1D42)
+		cs.Parent = holder
+		local ic: any = Ui.icon(corner, 24, 0xFFFFFF, holder)
+		ic.AnchorPoint = Vector2.new(0.5, 0.5)
+		ic.Position = UDim2.fromScale(0.5, 0.5)
+		ic.Size = UDim2.fromScale(0.7, 0.7)
+		ic.ZIndex = 11
+		local cscale = Instance.new("UIScale")
+		cscale.Scale = 0
+		cscale.Parent = holder
+		Motion.tween(cscale, 0.35, "back", { Scale = 1 }, 0.25)
+		if not reduced then
+			Motion.loop(holder, 1.4, "sine", { Rotation = 12 }, true)
+		end
+	end
+
 	-- pop in with overshoot
 	Motion.tween(scale, if reduced then 0.12 else 0.32, "back", { Scale = 1 })
 	local glowPulse = Motion.loop(glow, 0.7, "sine", { BackgroundTransparency = 0.8, Size = UDim2.fromScale(1.5, 1.5) }, true)
@@ -367,6 +562,7 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 			glowPulse:cancel(false)
 		end)
 		bb:Destroy()
+		dropGhost(anchor.ghost)
 		finished(key)
 	end
 	-- safety net: whatever happens, the popup is gone and its slot freed
@@ -428,6 +624,11 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 		end
 		if look.shake and not reduced then
 			Motion.shake(root, { amplitude = if tier == "Cosmic" or spec.kind == "jackpot" then 10 else 6 })
+		end
+		if spec.kind == "caught" then
+			mult.Visible = true
+			mult.Text = "+1"
+			Motion.pop(mult, { peak = 1.3 })
 		end
 		-- the number: how much stronger the pet is, counting up
 		if look.count and tierDef.power > 1 then
@@ -496,7 +697,7 @@ start = function(key: string, spec: Spec)
 			task.delay(0.25, go)
 			return
 		end
-		local anchor = resolve(spec.uid)
+		local anchor = resolve(spec.uid, spec.creatureId)
 		if not anchor then
 			finished(key)
 			return

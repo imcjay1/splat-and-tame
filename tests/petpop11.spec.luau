@@ -1,31 +1,46 @@
 --!strict
 -- Pass 11 pet popups (ui/petpop11): every per-pet reward pops ABOVE the animal (Cameron 21 Dec), one world-anchored
 -- system (PetPopup + PetPopupModel). Anchor choice, queueing and stacking limits, tier escalation, the off-screen
--- fallback, the card-above-the-creature maths, and an audit that every producer is routed.
+-- fallback, and an audit that every producer is routed.
 local t = require("./lib/t")
 local fs = require("@lune/fs")
 local M = require("../src/Client/UI/PetPopupModel") :: any
 
 ------------------------------------------------------------------------ anchor
-t.test("anchor: the live creature first, then the following pet, then a pen copy, nearest of each", function()
+t.test("anchor: the following pet, then the caught creature, a pen copy, its last spot, a spot beside the player", function()
 	local cands = {
 		{ kind = "character", dist = 12, onScreen = true },
+		{ kind = "beside", dist = 14, onScreen = true },
+		{ kind = "snap", dist = 25, onScreen = true },
 		{ kind = "pen", dist = 30, onScreen = true },
-		{ kind = "follow", dist = 20, onScreen = true },
 		{ kind = "live", dist = 50, onScreen = true },
+		{ kind = "follow", dist = 20, onScreen = true },
 	}
+	local order = {}
+	for _ = 1, 5 do
+		local i, fb = M.pickAnchor(cands)
+		t.eq(fb, false)
+		table.insert(order, cands[i :: number].kind)
+		cands[i :: number].onScreen = false
+	end
+	t.eq(table.concat(order, ","), "follow,live,pen,snap,beside")
 	local i, fb = M.pickAnchor(cands)
-	t.eq(i, 4); t.eq(fb, false)
-	cands[4].onScreen = false
-	i = M.pickAnchor(cands)
-	t.eq(i, 3, "follower when the live one is off screen")
-	table.insert(cands, { kind = "pen", dist = 10, onScreen = true })
-	cands[3].dist = 999
-	i = M.pickAnchor(cands)
-	t.eq(i, 5, "the nearest pen copy, the follower being too far")
+	t.eq(cands[i :: number].kind, "character"); t.eq(fb, true, "the character only when no model is left")
+	-- the nearest of a kind
+	i = M.pickAnchor({ { kind = "pen", dist = 40, onScreen = true }, { kind = "pen", dist = 10, onScreen = true } })
+	t.eq(i, 2)
 end)
 
-t.test("off-screen or gone: the popup plays above the player's character", function()
+t.test("a caught creature that left the screen still gets its popup on a clone, not on the character", function()
+	local i, fb = M.pickAnchor({
+		{ kind = "live", dist = 30, onScreen = false },
+		{ kind = "snap", dist = 30, onScreen = true },
+		{ kind = "character", dist = 14, onScreen = true },
+	})
+	t.eq(i, 2); t.eq(fb, false)
+end)
+
+t.test("off-screen or gone with no art at all: the popup plays above the player's character", function()
 	local i, fb = M.pickAnchor({
 		{ kind = "live", dist = 30, onScreen = false },
 		{ kind = "pen", dist = M.MAX_DIST + 1, onScreen = true },
@@ -84,6 +99,22 @@ t.test("queue: a waiting pet gets the slot another pet frees", function()
 	local k = M.finish(q, "b")
 	t.eq(k, "d")
 	t.eq(q.count, 3)
+end)
+
+t.test("a repeat catch's +1 never waits: it shows now or not at all", function()
+	local q = M.newQueue()
+	t.eq(M.push(q, "a", { kind = "caught" }), "show")
+	t.eq(M.push(q, "a", { kind = "caught" }), "dropped")
+	M.push(q, "b", { kind = "new" }); M.push(q, "c", { kind = "new" })
+	t.eq(M.push(q, "d", { kind = "caught" }), "dropped", "no slot: dropped")
+	local c = M.look("caught")
+	t.ok(c.size < M.look("new").size and c.hold < M.look("new").hold, "small and quick")
+	t.eq(c.landSound, "", "quiet")
+end)
+
+t.test("rarer pets get a bigger popup", function()
+	local common, legend = M.look("new", nil, 1), M.look("new", nil, 5)
+	t.ok(legend.size > common.size and legend.sparkles > common.sparkles and legend.raySeconds < common.raySeconds)
 end)
 
 t.test("the same popup never plays twice for a pet (two producers, one tame)", function()
@@ -148,20 +179,6 @@ t.test("billboard: readable on phone 844x390 through PC 1280x720, near and far",
 	t.ok(M.billboard(720, 70, M.look("jackpot", "Cosmic")).px > M.billboard(720, 70, M.look("luck", "Gold")).px, "bigger tier, bigger badge on PC")
 end)
 
------------------------------------------------------------------------- the tame card (Cinematics) above the creature
-t.test("card above the creature: centred over the head, inside the safe area, nil when off screen", function()
-	local x, y, fits = M.cardAbove({ X = 400, Y = 300 }, 300, 120, 844, 390, 40, 16, 18)
-	t.eq(x, 400); t.eq(y, 300 - 18 - 60); t.eq(fits, true)
-	x, y, fits = M.cardAbove({ X = 20, Y = 120 }, 300, 120, 844, 390, 40, 16, 18)
-	t.eq(x, 16 + 150, "clamped to the left margin")
-	t.eq(y, 40 + 60 + 4, "clamped under the safe top")
-	t.eq(fits, false)
-	x, y = M.cardAbove(nil, 300, 120, 844, 390, 40, 16, 18)
-	t.eq(x, nil); t.eq(y, nil)
-	x = M.cardAbove({ X = 0 / 0, Y = 5 }, 300, 120, 844, 390, 40, 16, 18)
-	t.eq(x, nil, "NaN head is unknown")
-end)
-
 ------------------------------------------------------------------------ producers
 -- file, the token that proves it routes through the pet popup (or sits above the animal), what it shows
 local PRODUCERS: { { string } } = {
@@ -169,9 +186,12 @@ local PRODUCERS: { { string } } = {
 	{ "src/Client/UI/LuckSpin.luau", 'kind = if result.tierForced == true then "jackpot" else "luck"', "first-session jackpot" },
 	{ "src/Client/UI/UI.client.luau", 'Hatch.onLanded(function', "egg hatch result above the hatched pet" },
 	{ "src/Client/UI/UI.client.luau", '"shiny" elseif result.isNewToIndex == true then "new"', "shiny and new pet caught" },
-	{ "src/Client/UI/UI.client.luau", "petPopupFor(result)", "after each first-time reveal" },
-	{ "src/Client/UI/Cinematics.luau", "PetPopupModel.cardAbove(", "the tame reveal card sits above the creature" },
+	{ "src/Client/UI/UI.client.luau", "petPopupFor(result)", "at each first-time reveal" },
+	{ "src/Client/UI/UI.client.luau", 'PetPopup.show({ kind = "caught"', "a repeat catch's +1 (was a top toast)" },
+	{ "src/Client/UI/UI.client.luau", "return Hatch.isPlaying()", "only the hatch screen makes a popup wait" },
+	{ "src/Client/UI/Cinematics.luau", "ui.cardHolder.Visible = false", "the reveal's screen card is gone (screen effects only)" },
 	{ "src/Client/UI/HatchModel.luau", "local podY = y0 + cardH + cardBleed + 12", "hatch screen: the card above the hatched pet" },
+	{ "src/Client/Blaster/TameMoment.luau", "Sfx.cue(SND.newSpecies, pos)", "NEW SPECIES: stinger only, the star popup is PetPopup" },
 }
 
 t.test("every per-pet producer is routed above the animal", function()
@@ -179,6 +199,14 @@ t.test("every per-pet producer is routed above the animal", function()
 		local src = fs.readFile(p[1])
 		t.ok(string.find(src, p[2], 1, true) ~= nil, p[1] .. " routes " .. p[3] .. " via " .. p[2])
 	end
+end)
+
+t.test("no worded pet stamp or pet toast is left", function()
+	local tm = fs.readFile("src/Client/Blaster/TameMoment.luau")
+	t.ok(not string.find(tm, "CombatCopy.newSpecies", 1, true), "no NEW SPECIES text")
+	local ui = fs.readFile("src/Client/UI/UI.client.luau")
+	t.ok(not string.find(ui, "Toasts.showCollect", 1, true), "repeat catches no longer toast at the top")
+	t.ok(not string.find(ui, "Cinematics.isShowing", 1, true), "popups do not wait for the reveal")
 end)
 
 t.test("LuckSpin draws nothing on the screen itself any more", function()

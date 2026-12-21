@@ -3,8 +3,8 @@
 --   * the creature spins (CreatureHit.spin) and glows in its rarity colour (one pooled Highlight per tame, max 3);
 --   * at the end of the spin it pops into a paint burst sized by rarity (JuiceMath.burstCount); Rare and up add a
 --     spark shower and a bigger stinger;
---   * a creature tamed for the first time gets a NEW SPECIES stamp (gold Paintbox block on a BillboardGui) that
---     slams in over it, holds and fades (Config.Combat.feedback.newSpeciesSeconds); a team tame gets a TEAM TAME
+--   * a creature tamed for the first time plays the new-species stinger; its wordless star popup is UI/PetPopup
+--     (pass 11: the worded NEW SPECIES stamp is gone); a team tame gets a TEAM TAME
 --     stamp (teal) with a puff in each member's paint colour. Stamps queue one behind the other.
 -- Client-local and cosmetic. Reduced motion skips the spin and the slam (the glow, burst and stamp still show);
 -- low effects halves the burst.
@@ -275,9 +275,14 @@ local function enqueue(st: Stamp)
 	end
 end
 
--- A creature tamed for the first time (TameResult.isNewToIndex).
+-- A creature tamed for the first time (TameResult.isNewToIndex). Pass 11 pet popups (wordless rule): the worded
+-- NEW SPECIES stamp is gone; the new pet's world popup above the creature (UI/PetPopup "new": the pet's icon with a
+-- gold star badge) is the stamp now. The stinger still plays here, at the creature.
 function TameMoment.newSpecies()
-	enqueue({ text = CombatCopy.newSpecies, ramp = "gold", sound = SND.newSpecies })
+	local pos = stampPos()
+	if pos then
+		Sfx.cue(SND.newSpecies, pos)
+	end
 end
 
 -- A team tame (TameResult.teamUserIds): the TEAM TAME stamp and a puff in every member's colour (this player too).

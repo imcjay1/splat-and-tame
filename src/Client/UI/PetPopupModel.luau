@@ -3,13 +3,12 @@
 -- animal (Cameron 21 Dec: "the luck pop up should show above the animal, not on top of the screen; same for any
 -- other pet UI"). Lune-tested (tests/petpop11.spec.luau):
 --   * look(kind, tier)    how big, how long and how loud each popup is; Gold < Rainbow < Cosmic, jackpot on top.
---   * pickAnchor(cands)   which model the popup sits on: the live creature, the following pet, a pen copy close by,
---                          else the player's own character (the off-screen / gone fallback).
+--   * pickAnchor(cands)   which model the popup sits on: the following pet, the tamed creature (kept alive as a
+--                          client clone for the popup's life), a pen copy close by, a clone where it was last seen,
+--                          a clone beside the player (a hatched pet), and only with no model at all the character.
 --   * queue               one visible per pet (the rest wait behind it, best first), at most 3 world popups at once.
 --   * billboard(viewH)    the BillboardGui's size (a pixel part plus a small part in studs) so it reads on phone
 --                          through PC, near or far.
---   * cardAbove(...)      the screen-space version for the tame card (Cinematics): centred above the creature's
---                          head, clamped inside the safe area; nil when the creature is not on screen.
 -- Wordless: icons and numbers only (a 7-year-old with the sound off).
 
 local PetPopupModel = {}
@@ -20,7 +19,7 @@ PetPopupModel.MAX_DIST = 140 -- studs: an anchor further than this is treated as
 PetPopupModel.REF_DIST = 24 -- studs: the distance the popup's target pixel size is set for
 
 -- every kind a producer may show (tests/petpop11 checks each producer uses one of these)
-PetPopupModel.KINDS = { "luck", "jackpot", "shiny", "new", "hatch" }
+PetPopupModel.KINDS = { "luck", "jackpot", "shiny", "new", "hatch", "caught" }
 
 local TIER_RANK: { [string]: number } = { Normal = 0, Gold = 1, Rainbow = 2, Cosmic = 3 }
 PetPopupModel.TIER_RANK = TIER_RANK
@@ -55,10 +54,19 @@ end
 
 -- The look per kind and tier. Escalation: every step up is bigger, holds longer, throws more sparkles and spins its
 -- rays faster; Rainbow cycles colours, Cosmic adds a starfield. The jackpot is its tier's look plus one more step.
-function PetPopupModel.look(kind: string, tier: string?): Look
+function PetPopupModel.look(kind: string, tier: string?, rarityRank: number?): Look
 	local l = base()
 	local rank = TIER_RANK[tier or "Normal"] or 0
-	if kind == "new" or kind == "hatch" then
+	if kind == "caught" then
+		-- a repeat catch: small, quick, quiet, "+1"
+		l.size = 64
+		l.peak = 1.15
+		l.hold = 0.8
+		l.sparkles = 6
+		l.bob = 2
+		l.landSound = ""
+		return l
+	elseif kind == "new" or kind == "hatch" then
 		l.flyTo = "pets"
 		l.rays = true
 		l.sparkles = 12
@@ -89,6 +97,15 @@ function PetPopupModel.look(kind: string, tier: string?): Look
 		l.bob = 4 + rank
 		l.shake = rank >= 2
 		l.screenFlash = if rank >= 2 then 0.25 + 0.15 * (rank - 2) else 0
+	end
+	-- a rarer pet (Common 1 .. Secret 7) is a bigger moment too: a little larger, more sparkles, faster rays
+	local rr = math.clamp(rarityRank or 1, 1, 7) - 1
+	if rr > 0 and kind ~= "caught" then
+		l.size += 3 * rr
+		l.sparkles += 2 * rr
+		l.hold += 0.1 * rr
+		l.raySeconds = math.max(1, l.raySeconds - 0.25 * rr)
+		l.rays = true
 	end
 	if kind == "jackpot" then
 		l.size += 16
@@ -131,10 +148,13 @@ end
 export type Cand = { kind: string, dist: number, onScreen: boolean }
 
 -- preference order; "character" is the fallback and is never preferred over a real animal on screen
-PetPopupModel.ANCHOR_ORDER = { "live", "follow", "pen" }
+PetPopupModel.ANCHOR_ORDER = { "follow", "live", "pen", "snap", "beside" }
 
--- The candidate to sit on (its index in cands) and whether that is the fallback. A real animal must be on screen and
--- within MAX_DIST; otherwise the player's character takes the popup (still world-anchored, never centre-screen).
+-- The candidate to sit on (its index in cands) and whether that is the fallback. follow: the pet following the
+-- player; live: the tamed creature still in the world (PetPopup clones it so it outlives the server's removal); pen:
+-- a pen copy; snap: a clone where the creature was last seen; beside: a clone next to the player (a hatched pet with
+-- no model near). Each must be on screen and within MAX_DIST. Only when there is no model at all does the player's
+-- character take the popup (fallback = true).
 function PetPopupModel.pickAnchor(cands: { Cand }): (number?, boolean)
 	for _, kind in PetPopupModel.ANCHOR_ORDER do
 		local best: number? = nil
@@ -192,6 +212,9 @@ function PetPopupModel.push(q: Queue, key: string, item: Item): string
 		q.active[key] = true
 		q.count += 1
 		return "show"
+	end
+	if item.kind == "caught" then
+		return "dropped" -- a repeat catch is only worth showing now; it never waits
 	end
 	local list = q.waiting[key]
 	if list == nil then
@@ -275,21 +298,6 @@ end
 function PetPopupModel.pxAt(b: Board, d: number, viewH: number, fovDeg: number): number
 	local dd = math.max(d, PetPopupModel.NEAR)
 	return b.studs * viewH / (2 * dd * math.tan(math.rad(fovDeg / 2))) + b.offset
-end
-
------------------------------------------------------------------------- screen card above the creature
--- Centre of a w x h card above the head point (screen px), inside [margin, vw - margin] and below safeTop. nil when
--- the head is unknown (behind the camera or gone): the caller keeps its own placement. fits = false when the card
--- had to be pushed down onto the creature (not enough room above).
-function PetPopupModel.cardAbove(head: any, w: number, h: number, vw: number, vh: number, safeTop: number, margin: number, gap: number): (number?, number?, boolean)
-	if head == nil or head.X ~= head.X or head.Y ~= head.Y then
-		return nil, nil, false
-	end
-	local cx = math.clamp(head.X, margin + w / 2, math.max(margin + w / 2, vw - margin - w / 2))
-	local want = head.Y - gap - h / 2
-	local top = safeTop + h / 2 + 4
-	local cy = math.clamp(want, top, math.max(top, vh - margin - h / 2))
-	return cx, cy, want >= top - 0.5
 end
 
 return PetPopupModel
