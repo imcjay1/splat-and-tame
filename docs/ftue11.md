@@ -18,7 +18,7 @@ Branch `ftue/nolook11`. Cameron, 21 Dec 2026: a 7-year-old with the sound off an
 ## Wordless tutorial
 - No onboarding cards at all (`popup = false` everywhere). The coach bubble shows an icon and numbers only ("2/5", "3"); the done flash is a tick and confetti.
 - The HUD goal card shows numbers only until the tutorial ends.
-- Until `FeatureGate.tutorialDone` (stage 2 open or the flow skipped), FirstSessionModel holds every Present item (no toast downgrades) and Toasts are paused (owner "tutorial"). Reveals (tame cinematics, the jackpot, the hatch, LuckSpin) are not queue items and still play.
+- Until `FeatureGate.tutorialDone` (stage 2 open or the flow skipped), FirstSessionModel holds every Present item (no toast downgrades) and Toasts are paused (owner "tutorial"). Reveals (tame cinematics, the jackpot, the hatch, LuckSpin) are not queue items and still play. World-anchored pet popups (PetPopup: luck spin, jackpot, shiny, new pet, hatch) sit above the animal and also play: the hold covers centre-screen items only.
 
 ## Hidden until unlocked
 - `src/Shared/Logic/FeatureGate.luau` is the single list: rule, reveal (Icons7 icon, demo kind, at most four words), surfaces, and `FeatureGate.hud` for every HUD slot.
@@ -40,6 +40,10 @@ Branch `ftue/nolook11`. Cameron, 21 Dec 2026: a 7-year-old with the sound off an
 - Pen models carry `LuckTier` (World.CreatureAttributes); LuckAura finds pen copies by `PenUid`.
 - DevHooks (Studio only): `luck <mult>`, `tutorial_done`, `forcetier <tier>`. EconBudget `FirstHatch` source.
 
+## Pet popups above the animal (ui/petpop11)
+- `UI/PetPopup` (runtime) + `UI/PetPopupModel` (pure, `tests/petpop11`): one BillboardGui above the pet's head, AlwaysOnTop, a pixel size plus a small part in studs (72 px to 45% of the screen height, phone to PC). Pop-in overshoot, tier rim glow, rotating rays, sparkle burst, multiplier count-up, bob, then shrink into the pet or fly to the HUD Pets button. Gold < Rainbow < Cosmic < jackpot (Rainbow cycles a rainbow gradient, Cosmic adds a starfield); rarer pets a step bigger. New pets carry a gold star badge, shinies a sparkle.
+- Plays at the tame. Anchor: following pet, then the caught creature kept alive as a client clone, a pen copy on screen within 140 studs, a clone where it was last seen, a clone beside the player (hatches), else the character. One visible per pet (best waiting first), 3 at most, never the same twice; a repeat catch's "+1" never waits. Only the hatch screen makes it wait.
+- Producers: LuckSpin (luck, jackpot), UI.client (new, shiny at the reveal; "+1" for repeat catches instead of the top toast), Hatch.onLanded (hatch). The reveal's screen card is hidden (letterbox, flash, rays, confetti and camera stay); the hatch screen puts its card above the pod; TameMoment's worded NEW SPECIES stamp is gone (stinger only).
 ## QA2 fixes (fix/pass11-qa2)
 - Present: an item may hide the HUD for at most `hudHideMax` (20 s) and warns the cause; `external` items (Roblox prompts such as the favourite prompt) never hide it; an item whose `drawnProbe` stays false is skipped after 4 s.
 - Stage Map: `Blocks7.button` returns two values, so `table.insert(findHolders, Blocks7.button(...))` threw once the pins opened (stage 5) and every tab rendered blank. `tests/lib/rbxmock.luau` renders client UI headless under Lune (reflection-checked property writes); `tests/qa11b_fixes` renders every island tab.

@@ -59,6 +59,9 @@ export type Ctx = { mode: string?, eggId: string?, art: string?, nest: boolean?,
 local hooks: Hooks? = nil
 local queue: { { results: { any }, ctx: Ctx, auto: boolean? } } = {}
 local running = false
+-- pass 11 pet popups: the best pet of the last hand-opened batch, and who wants it once the hatch screen closes
+local landedBest: any = nil
+local landedFn: ((any) -> ())? = nil
 local hatchesThisSession = 0
 local fastOn = false
 local auto: HatchModel.Auto? = nil
@@ -364,7 +367,8 @@ local function burst(stage: Frame, root: Frame, live: Live)
 		band.BackgroundColor3 = Ui.rgb(T.colours.ink)
 		band.BackgroundTransparency = 0.25
 		band.Size = UDim2.new(1, 0, 0, bandH)
-		band.Position = UDim2.fromOffset(0, math.max(8, live.col.pod.y - bandH - 8))
+		-- the pet's card is above the pod now (pass 11 pet popups), so the tier band sweeps under the pod
+		band.Position = UDim2.fromOffset(0, live.col.pod.y + live.col.pod.h + 8)
 		band.ZIndex = 26
 		band.Parent = stage
 		TierWord.build(band, { Name = "Rarity", Size = UDim2.fromScale(1, 1), ZIndex = 27, size = math.floor(bandH * 0.62), text = string.upper(rarityName), rarity = r.rarity })
@@ -932,6 +936,12 @@ local function runner()
 	Cursor.release(LOCK)
 	Present.release(LOCK)
 	running = false
+	-- the new pet gets its popup above the animal itself (PetPopup "hatch"), now the screen is clear
+	local best = landedBest
+	landedBest = nil
+	if best and landedFn then
+		task.spawn(landedFn :: any, best)
+	end
 end
 
 local function enqueue(entry: any)
@@ -962,7 +972,17 @@ function Hatch.play(results: any, ctx: Ctx?)
 	if #list == 0 then
 		return
 	end
+	for _, r in list do
+		if landedBest == nil or rankOf(r.rarity) > rankOf(landedBest.rarity) then
+			landedBest = r
+		end
+	end
 	enqueue({ results = list, ctx = ctx or {} })
+end
+
+-- fn(result) runs once per hatch screen with the best hand-opened pet, after the screen closes (not for Auto open).
+function Hatch.onLanded(fn: (any) -> ())
+	landedFn = fn
 end
 
 function Hatch.startAuto(eggId: string, art: string?)
