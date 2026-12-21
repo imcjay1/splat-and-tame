@@ -7,6 +7,7 @@
 local RunService = game:GetService("RunService")
 
 local Audio = require(script.Parent.Audio)
+local BuyPanel = require(script.Parent.BuyPanel)
 local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
 local Motion = require(script.Parent.Motion)
@@ -76,7 +77,7 @@ function UnlockCard.show(o: Opts): Handle
 	local words = Ui.make("Frame", { Name = "Words", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 6, Active = false, Visible = false }, mover)
 	Ui.text({ Name = "PetName", text = o.name, font = "hero", size = math.floor(H * 0.105), colour = Theme7.colours.white, fit = true, minSize = 12,
 		Size = UDim2.new(1, -16, 0, math.floor(H * 0.16)), Position = UDim2.new(0, 8, 1, -math.floor(H * 0.2)), ZIndex = 6 }, words)
-	local tag = Ui.chip({ Name = "Tier", text = o.tier, variant = "rarity:" .. o.rarity, width = math.max(96, #o.tier * 12 + 28), height = 34, AnchorPoint = Vector2.new(0.5, 0.5),
+	local tag = Ui.chip({ Name = "Tier", text = string.upper(o.tier), variant = "rarity:" .. o.rarity, width = math.max(104, #o.tier * 14 + 30), height = 36, size = 18, AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.new(0.5, 0, 0, 0), ZIndex = 8 }, words)
 	local tagScale = Ui.make("UIScale", { Name = "Beat", Scale = 0 }, tag)
 	local odds: any, oddsScale: any = nil, nil
@@ -86,6 +87,7 @@ function UnlockCard.show(o: Opts): Handle
 		oddsScale = Ui.make("UIScale", { Name = "Beat", Scale = 0 }, odds)
 	end
 
+	BuyPanel.setVisible(false) -- a stand's prices never sit under the card
 	local t0 = os.clock()
 	local skipAt: number? = nil
 	local landed, leaving, gone = false, false, false
@@ -113,6 +115,7 @@ function UnlockCard.show(o: Opts): Handle
 			leaving = true
 			pcall(o.onLeave)
 		end
+		BuyPanel.setVisible(true)
 		Motion.cancelAll(layer)
 		layer:Destroy()
 		ended:Fire()
@@ -201,7 +204,7 @@ function UnlockCard.show(o: Opts): Handle
 		local c = math.cos(p.turn)
 		turner.Size = UDim2.fromScale(math.max(math.abs(c), 0.04), 1)
 		front.Visible, back.Visible = c >= 0, c < 0
-		shade.BackgroundTransparency = 1 - 0.42 * p.dim
+		shade.BackgroundTransparency = 1 - 0.55 * p.dim
 		if halo then
 			halo.ImageTransparency = 1 - 0.75 * p.dim
 		end
