@@ -85,7 +85,7 @@ local function attach(other: Player)
 		prompt.KeyboardKeyCode = Enum.KeyCode.F
 		prompt.GamepadKeyCode = Enum.KeyCode.ButtonY
 		prompt.Parent = root
-		PromptUi.style(prompt)
+		PromptUi.style(prompt, "PlayerCard")
 		prompt.Triggered:Connect(function()
 			Deps.Net.send("ClientEvent", "ProfileViewed", string.format("%d|prompt", minutes()))
 			Panels.open("profile", { userId = other.UserId, source = "prompt" })

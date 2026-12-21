@@ -13,6 +13,7 @@ local Contracts = Shared:WaitForChild("Contracts")
 local Net = require(Contracts:WaitForChild("Net"))
 local Events = require(Contracts:WaitForChild("Events"))
 local Config = require(Shared:WaitForChild("Config"))
+local FeatureGate = require(Shared:WaitForChild("Logic"):WaitForChild("FeatureGate"))
 local DataService = require(script.Parent.DataService)
 
 local LuckService = {}
@@ -30,6 +31,12 @@ local function push(player: Player, open: boolean?)
 end
 LuckService.push = push
 
+-- spawn11: the stand is absent on the client until the odds unlock; the server says no as well
+local function standOpen(player: Player): boolean
+	local data = DataService.get(player)
+	return data ~= nil and FeatureGate.isUnlocked(data, "luck_odds")
+end
+
 local function wireStand(part: Instance)
 	if not part:IsA("BasePart") or part:FindFirstChild("LuckStandPrompt") then
 		return
@@ -43,7 +50,9 @@ local function wireStand(part: Instance)
 	prompt.RequiresLineOfSight = false
 	prompt.Parent = part
 	prompt.Triggered:Connect(function(player: Player)
-		push(player, true)
+		if standOpen(player) then
+			push(player, true)
+		end
 	end)
 end
 
@@ -53,6 +62,9 @@ function LuckService.start()
 		return
 	end
 	Net.onInvoke("BuyLuckStand", function(player: Player)
+		if not standOpen(player) then
+			return { ok = false, code = "Locked", data = { featureId = "luck_odds" } }
+		end
 		local res = DataService.buyLuckStand(player)
 		if type(res) == "table" and res.ok then
 			push(player)

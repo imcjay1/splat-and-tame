@@ -1,7 +1,7 @@
 --!strict
 -- The Fusion Forge in the hub (Roblox runtime): anything tagged World.Tags.FusionForge gets a walk-up prompt that
 -- opens the Pets panel on the Fuse tab. The orchestrator places and tags the model; nothing here builds geometry.
--- While Fusion is locked the prompt still shows, and using it says what unlocks Fusion instead of opening.
+-- While Fusion is locked the prompt is absent (spawn11: FeatureGate.prompts.FusionForge).
 
 local CollectionService = game:GetService("CollectionService")
 
@@ -35,7 +35,7 @@ local function attach(inst: Instance, open: () -> ())
 			local prompt: ProximityPrompt = Ui.prompt(made, {
 				action = PetsCopy.forge.action, object = PetsCopy.forge.object, distance = REACH + math.max(size.X, size.Z) / 2,
 			})
-			PromptUi.style(prompt)
+			PromptUi.style(prompt, "FusionForge")
 			prompt.Triggered:Connect(function()
 				if Locks.isLocked("Fusion") then
 					Audio.play("denied", 0.5)

@@ -241,6 +241,12 @@ local function goalFitW(r: Rect): number
 	local barOn = els.goalBar ~= nil and els.goalBar.frame.Visible
 	local tile = math.floor(r.h * 0.72)
 	local w = HudFit.goalW(r.h, tile, textW, if barOn then HudFit.GOAL_BAR_MIN else 0, hudRects.compact == true)
+	if goalRewardOn and m then
+		m.TextSize = 12 -- els.goalReward's size
+		m.Text = els.goalReward.Text
+		local tailW = m.TextBounds.X / scale
+		w = math.max(w, HudFit.goalRewardCardW(if tailW > 0 then tailW else HudFit.estimate(els.goalReward.Text, 12)))
+	end
 	return math.min(r.w, w)
 end
 
@@ -1499,6 +1505,7 @@ local function paintGoalReward()
 	goalRewardOn = text ~= nil
 	if text and els.goalReward.Text ~= text then
 		els.goalReward.Text = text
+		refitGoal()
 	end
 	els.goalBar.frame.Size = if text then UDim2.new(0.5, -50, 0, 10) else UDim2.new(1, -90, 0, 10)
 end
@@ -1556,15 +1563,23 @@ setGoalText = function(main: string)
 	local compact = compactNow()
 	local minSize = if compact then math.max(9, math.floor(base * 0.6)) else 12
 	local withLine = not compact and not goalRewardOn and not barOn
-	for _ = 1, 2 do
+	if compact then
+		label.TextWrapped = false -- one line while it stays readable; the second pass below wraps to two
+	end
+	for pass = 1, 2 do
 		local size = base
+		local floorSize = if compact and pass == 1 then HudFit.compactOneLineMin(base) else minSize
 		while true do
 			label.TextSize = size
 			label.Text = if withLine then cardText(main) else richEscape(main)
-			if label.TextFits or size <= minSize then
+			if label.TextFits or size <= floorSize then
 				break
 			end
 			size -= 1
+		end
+		if compact and pass == 1 and not label.TextFits then
+			label.TextWrapped = true
+			continue
 		end
 		if label.TextFits or not withLine or not nextUnlockLine then
 			break

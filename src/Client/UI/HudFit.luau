@@ -38,6 +38,21 @@ function HudFit.goalW(h: number, tile: number, textW: number, barW: number, comp
 	return math.ceil(lead + math.max(textW, barW) + HudFit.PAD + 2)
 end
 
+-- spawn11: the reward tail ("Pet slot: 2 stages") sits in the card's right half, REWARD_LEAD short of its middle. The
+-- card hugged only the line and the bar, so a short goal left the tail about 50 px and it was cut off: the card's width
+-- that gives a tail of `rewardW` its room (0: no tail).
+HudFit.REWARD_LEAD = 44
+function HudFit.goalRewardCardW(rewardW: number): number
+	return if rewardW <= 0 then 0 else math.ceil(2 * (rewardW + HudFit.REWARD_LEAD))
+end
+
+-- spawn11: a compact phone's goal line is one line until it would drop under this share of its starting size; then it
+-- wraps to two, because a long goal in the 180 pt pill ran off the pill's right end at 844x390.
+HudFit.COMPACT_ONE_LINE = 0.8
+function HudFit.compactOneLineMin(base: number): number
+	return math.max(9, math.floor(base * HudFit.COMPACT_ONE_LINE))
+end
+
 -- The gate chip: the gate icon, the price ("640").
 function HudFit.chipW(h: number, iconW: number, textW: number): number
 	local lead = if iconW > 0 then 10 + iconW + 6 else 6

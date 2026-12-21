@@ -46,6 +46,14 @@ function FeatureGateClient.hudVisible(slotId: string): boolean
 	return FeatureGate.hudVisible(ClientState.get(), slotId)
 end
 
+function FeatureGateClient.promptVisible(gateId: string?): boolean
+	return FeatureGate.promptVisible(ClientState.get(), gateId)
+end
+
+function FeatureGateClient.panelAllowed(name: string): boolean
+	return FeatureGate.panelAllowed(ClientState.get(), name)
+end
+
 local function apply(b: Bound)
 	if b.obj.Parent == nil then
 		return

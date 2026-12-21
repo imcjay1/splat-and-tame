@@ -253,6 +253,7 @@ Copy.prompts = {
 	daily = { action = "Claim", object = "Daily Gift" },
 	rebirth = { action = "Rebirth", object = "Rebirth" },
 	index = { action = "Open", object = "Creature Index" },
+	luck = { action = "Open", object = "Luck" },
 	eggs = { action = "Open", object = "Pods" },
 	unlock = { action = "Unlock" }, -- object is the stage name (Unlock panel)
 	gate = { action = "Open gate", object = "{name}" }, -- World's gate prompt; name is the stage name

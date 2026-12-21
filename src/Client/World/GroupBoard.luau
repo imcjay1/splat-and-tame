@@ -195,7 +195,7 @@ local function onBoard(m: Instance)
 		local pu = promptUi()
 		if pu then
 			pcall(function()
-				pu.style(p)
+				pu.style(p, "GroupBoard")
 			end)
 		end
 		prompt = p
