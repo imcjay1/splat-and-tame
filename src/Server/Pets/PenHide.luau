@@ -36,9 +36,9 @@ function PenHide.install(getEquipped: (Player) -> { string }): boolean
 	end
 	local display = PenDisplay :: any
 	local original = display.sync
-	display.sync = function(player: Player, penList: { any }, penPart: BasePart?)
+	display.sync = function(player: Player, penList: { any }, penPart: BasePart?, resting: { string }?)
 		local equipped = getEquipped(player)
-		return original(player, PetRules.penWithoutEquipped(penList, equipped), penPart)
+		return original(player, PetRules.penWithoutEquipped(penList, equipped), penPart, resting)
 	end
 	installed = true
 	return true

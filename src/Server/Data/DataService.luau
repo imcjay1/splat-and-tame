@@ -1215,6 +1215,15 @@ function DataService.getProgress(player: Player): { [string]: any }?
 	}
 end
 
+-- Uids resting in the pen (over capacity). Cheap: used by the pen display every sync.
+function DataService.getResting(player: Player): { string }
+	local s = loadedSession(player)
+	if not s then
+		return {}
+	end
+	return E.restingUids(s)
+end
+
 function DataService.getRebirthInfo(player: Player): { [string]: any }?
 	local s = loadedSession(player)
 	return if s then E.rebirthInfo(s) else nil
