@@ -96,8 +96,8 @@ local function rootPart(): BasePart?
 end
 
 -- `small`: the extra markers over the next nearest creatures are a size down
-local function makeMarker(t: Instance, small: boolean): Marker
-	local arrow = WorldArrow.new(if small then "GuideExtra" else "Guide")
+local function makeMarker(t: Instance, small: boolean, kind: string?): Marker
+	local arrow = WorldArrow.new(if small then "GuideExtra" else "Guide", { kind = kind })
 	arrow.setLook(if small then 0.65 else 1, 0)
 	return { target = t, arrow = arrow }
 end
@@ -471,7 +471,9 @@ function GuidePath.init()
 end
 
 -- Points the path, ring and arrow at `inst` (a Model or BasePart). Same target again keeps the live guide.
-function GuidePath.point(inst: Instance, opts: { hideWithin: number? }?)
+-- opts.kind: the CueArbiter kind (default "tutorial": the onboarding Director). Other callers name theirs (the pod
+-- walk "podGuide", a goal-card tap "goal"), so during the tutorial only the Director's home targets can guide.
+function GuidePath.point(inst: Instance, opts: { hideWithin: number?, kind: string? }?)
 	if target == inst then
 		return
 	end
@@ -480,7 +482,7 @@ function GuidePath.point(inst: Instance, opts: { hideWithin: number? }?)
 	recolour()
 	target = inst
 	hideWithin = (opts and opts.hideWithin) or BEAM.fadeDistance
-	main = makeMarker(inst, false)
+	main = makeMarker(inst, false, opts and opts.kind)
 	main.arrow.setVisible(not hiddenAll)
 end
 

@@ -44,6 +44,7 @@ type Entry = { id: string, kind: string, prio: number, order: number, wanted: bo
 local entries: { [string]: Entry } = {}
 local orderSeq = 0
 local tutorialRunning = false
+local tutorialSources: { [string]: boolean } = {}
 local winnerId: string? = nil
 
 function CueArbiter.kindOfArrow(name: string): string
@@ -139,12 +140,16 @@ function CueArbiter.cue(id: string, kind: string, apply: ((boolean) -> ())?): Cu
 	return api :: Cue
 end
 
--- The tutorial is running: only its own cues may show.
-function CueArbiter.setTutorial(on: boolean)
-	if tutorialRunning == on then
+-- The tutorial is running: only its own cues may show. Two sources say so: the onboarding flow ("flow", Director)
+-- and the wordless-tutorial gate ("gate", FeatureGate.tutorialDone: the first gate not yet open). Either one is
+-- enough, so a goal beam to the far gate never shows between the flow's last step and the gate opening.
+function CueArbiter.setTutorial(on: boolean, source: string?)
+	tutorialSources[source or "flow"] = on or nil
+	local now = next(tutorialSources) ~= nil
+	if tutorialRunning == now then
 		return
 	end
-	tutorialRunning = on
+	tutorialRunning = now
 	resolve()
 end
 
@@ -168,6 +173,7 @@ function CueArbiter._reset()
 	entries = {}
 	orderSeq = 0
 	tutorialRunning = false
+	tutorialSources = {}
 	winnerId = nil
 end
 

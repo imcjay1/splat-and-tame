@@ -340,6 +340,16 @@ end)
 Panels.setHudHitTest(Hud.sideRects) -- a side-button tap while a panel is open switches to that panel
 Guide.init()
 ChestHint.init()
+-- clean11: one guidance cue, and only the tutorial's own (home targets, the goal card) until the first gate opens
+do
+	local CueArbiter = require(script.Parent.CueArbiter)
+	local FeatureGateClient = require(script.Parent.FeatureGateClient)
+	local function syncTutorial()
+		CueArbiter.setTutorial(not FeatureGateClient.tutorialDone(), "gate")
+	end
+	syncTutorial()
+	FeatureGateClient.onChanged(syncTutorial)
+end
 PadNav.init(Panels, Hud.sideGroup, Hud.utilityGroup)
 DevChecks.run()
 

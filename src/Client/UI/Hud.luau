@@ -208,6 +208,10 @@ local plateHidden = false
 local setGoalText: (string) -> () = function(_: string) end
 local lastGoalMain = ""
 local nextUnlockLine: string? = nil -- the goal card's second line (Hud.setNextUnlockLine)
+-- clean11 (QA p11c_10: "Pets unlocks at Mushroom Hollow" ran into "Free egg in 3 stages"): the card's bottom row holds
+-- ONE thing. The goal's own bar and reward tail win; the next-unlock line shows only when neither does.
+local goalRewardOn = false
+local goalLineShown = false
 
 local function compactNow(): boolean
 	return hudRects ~= nil and hudRects.compact == true
@@ -228,7 +232,7 @@ local function goalFitW(r: Rect): number
 		if textW <= 0 then
 			textW = HudFit.estimate(lastGoalMain, base)
 		end
-		if nextUnlockLine and nextUnlockLine ~= "" and not hudRects.compact and FeatureGateClient.tutorialDone() then
+		if goalLineShown and nextUnlockLine and nextUnlockLine ~= "" then
 			m.TextSize = math.max(11, math.floor(base * 0.72))
 			m.Text = nextUnlockLine
 			textW = math.max(textW, m.TextBounds.X / scale)
@@ -1479,6 +1483,7 @@ end
 local function paintGoalReward()
 	if compactNow() then
 		els.goalReward.Visible = false -- one line on a compact phone; the stage pill's detail shows the reward
+		goalRewardOn = false
 		return
 	end
 	local text: string? = nil
@@ -1487,6 +1492,7 @@ local function paintGoalReward()
 		text = goalTail(goal.stageId, goalRewardAlt)
 	end
 	els.goalReward.Visible = text ~= nil
+	goalRewardOn = text ~= nil
 	if text and els.goalReward.Text ~= text then
 		els.goalReward.Text = text
 	end
@@ -1537,14 +1543,15 @@ setGoalText = function(main: string)
 	end
 	lastGoalMain = main
 	local base: number = els.goalBaseSize or label.TextSize
-	local key = table.concat({ main, nextUnlockLine or "", tostring(base), tostring(compactNow()), tostring(label.AbsoluteSize.X), tostring(label.AbsoluteSize.Y) }, "|")
+	local barOn = els.goalBar ~= nil and els.goalBar.frame.Visible
+	local key = table.concat({ main, nextUnlockLine or "", tostring(base), tostring(compactNow()), tostring(label.AbsoluteSize.X), tostring(label.AbsoluteSize.Y), tostring(goalRewardOn), tostring(barOn) }, "|")
 	if key == goalFitKey then
 		return
 	end
 	goalFitKey = key
 	local compact = compactNow()
 	local minSize = if compact then math.max(9, math.floor(base * 0.6)) else 12
-	local withLine = not compact
+	local withLine = not compact and not goalRewardOn and not barOn
 	for _ = 1, 2 do
 		local size = base
 		while true do
@@ -1560,6 +1567,7 @@ setGoalText = function(main: string)
 		end
 		withLine = false -- the objective matters more than the next-unlock hint
 	end
+	goalLineShown = withLine and nextUnlockLine ~= nil and nextUnlockLine ~= "" and FeatureGateClient.tutorialDone()
 	refitGoal()
 end
 
@@ -1606,7 +1614,6 @@ local function applyGoalVisuals(g: Goals.Goal)
 	icon.Position = UDim2.fromScale(0.5, 0.5)
 	icon.ZIndex = 5
 	els.goalAccent.BackgroundColor3 = Ui.rgb(accent.top)
-	setGoalText(goalTextFor(g))
 	paintGoalReward()
 	if g.progress ~= nil then
 		els.goalBar.frame.Visible = true
@@ -1614,6 +1621,7 @@ local function applyGoalVisuals(g: Goals.Goal)
 	else
 		els.goalBar.frame.Visible = false
 	end
+	setGoalText(goalTextFor(g)) -- after the bar and the tail: they decide whether the next-unlock line fits
 	refitGoal()
 	local check = els.goalTile:FindFirstChild("Check")
 	if check then
@@ -1680,18 +1688,14 @@ local function refreshGoal()
 		end
 	elseif not goalAnimating then
 		goalInitialised = true
-		setGoalText(goalTextFor(goal))
 		paintGoalReward()
-		local barWas = els.goalBar.frame.Visible
 		if goal.progress ~= nil then
 			els.goalBar.frame.Visible = true
 			els.goalBar.set(math.clamp(goal.progress, 0, 1), true)
 		else
 			els.goalBar.frame.Visible = false
 		end
-		if barWas ~= els.goalBar.frame.Visible then
-			refitGoal()
-		end
+		setGoalText(goalTextFor(goal)) -- refits the card (after the bar and the tail, which decide the second line)
 	end
 	-- GoalCardSeen (Analytics.Funnel step 7): once the one-line card has been up for 2 s after income started,
 	-- so the server's forward-only funnel never skips FirstTame or FirstIncome.
@@ -2230,6 +2234,7 @@ function Hud.init(root: Instance)
 			goalRewardAlt = not goalRewardAlt
 			if goalInitialised and not goalAnimating then
 				paintGoalReward()
+				setGoalText(lastGoalMain) -- the tail may have come or gone: the second line follows (clean11)
 			end
 		end
 	end)

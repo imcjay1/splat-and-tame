@@ -167,7 +167,7 @@ function PodShopMarker.point(seconds: number?)
 	pointToken += 1
 	local my = pointToken
 	local gp: any = GuidePath
-	gp.point(target, { hideWithin = 14 })
+	gp.point(target, { hideWithin = 14, kind = "podGuide" })
 	task.delay(seconds or 12, function()
 		if pointToken == my and gp.current() == target then
 			gp.clear()

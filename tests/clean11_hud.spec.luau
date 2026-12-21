@@ -200,6 +200,87 @@ t.test("2: every guidance producer goes through the arbiter", function()
 	t.ok(has(read("src/Client/UI/PodShopMarker.luau"), 'FeatureGateClient.isUnlocked("EggShop")'), "no pod shop sign before the shop opens")
 end)
 
+------------------------------------------------------------------------ 2b
+-- Tester (p11c): the guide sent a new player ~205 studs to Clover Steps although the goal card opens it from home.
+local serde = require("@lune/serde")
+local hub = serde.decode("json", read("assets/world/layouts/Hub/hub.json")) :: any
+local Onboarding = require("../src/Shared/Config/Onboarding") :: any
+local home = (require("../src/Shared/Config/FirstSession") :: any).home
+local Zones = require("../src/Server/Creatures/Zones") :: any
+
+t.test("2b: during the tutorial only home cues guide; every guided target <= 40 studs from the pad (8 plots)", function()
+	-- only the tutorial's own kinds may win while either tutorial source is on
+	CueArbiter._reset()
+	local gate = CueArbiter.cue("gate", "goal", nil)
+	local pod = CueArbiter.cue("pod", "podGuide", nil)
+	local tap = CueArbiter.cue("tap", "goal", nil)
+	gate.want(true)
+	pod.want(true)
+	tap.want(true)
+	CueArbiter.setTutorial(true, "gate") -- the flow has finished, the first gate is not open yet
+	t.eq(CueArbiter.winner(), nil, "no beam to the far gate, no pod walk, no tap guide until the gate opens")
+	local pointer = CueArbiter.cue("hud", "hud", nil)
+	pointer.want(true)
+	t.eq(CueArbiter.winner(), "hud", "the goal-card pointer is the one cue")
+	CueArbiter.setTutorial(false, "gate")
+	t.eq(CueArbiter.winner(), "hud")
+	pointer.want(false)
+	t.ok(CueArbiter.winner() ~= nil, "after the tutorial the goal cues come back")
+	CueArbiter._reset()
+	-- the producers: only the Director's GuidePath is a tutorial cue
+	t.ok(has(read("src/Client/UI/UI.client.luau"), 'CueArbiter.setTutorial(not FeatureGateClient.tutorialDone(), "gate")'), "the gate source")
+	t.ok(has(read("src/Client/Retention/Retention.client.luau"), 'GuidePath.point(target, { kind = "goal" })'), "goal-card tap guide is a goal cue")
+	t.ok(has(read("src/Client/UI/PodGuide.luau"), 'kind = "podGuide"'), "pod walk")
+	t.ok(has(read("src/Client/UI/PodShopMarker.luau"), 'kind = "podGuide"'), "pod shop hint")
+	t.eq(CueArbiter.kindOfArrow("Guide_gate"), "goal", "the next-gate beam is a goal cue")
+	-- the Director's guide targets for every tutorial step, on every plot
+	local endIdx = 0
+	for i, st in Onboarding.steps do
+		if st.id == Onboarding.tutorialEnd then
+			endIdx = i
+		end
+	end
+	local function flat(a: { number }, b: { number }): number
+		return math.sqrt((a[1] - b[1]) ^ 2 + (a[3] - b[3]) ^ 2)
+	end
+	local worst, plots = 0, 0
+	for id, pl in hub.functional.plots do
+		plots += 1
+		local sp = pl.spawn.p
+		local z = pl.startSpawnZone
+		local zone = Zones.make(z.p[1], z.p[2], z.p[3], z.size[1], z.size[2], z.size[3], math.rad(z.yaw or 0))
+		for i = 1, endIdx do
+			local g = Onboarding.steps[i].guide
+			local far = 0
+			if g == "FirstCreature" or g == "Creatures" then
+				for _, dist in { 10, home.maxStuds } do
+					for _, side in { 5, -5 } do
+						local x, w = Zones.firstTamePoint(zone, sp[1], sp[3], dist, side)
+						far = math.max(far, flat({ x, 0, w }, sp))
+					end
+				end
+			elseif string.match(g, "^Stand:") then
+				for _, stn in pl.stands do
+					if stn.upgradeId == string.match(g, "^Stand:(%w+)$") then
+						far = flat(stn.p, sp)
+					end
+				end
+			end
+			worst = math.max(worst, far)
+			t.ok(far <= 40, string.format("%s step %d (%s): %.1f studs", id, i, g, far))
+		end
+	end
+	t.eq(plots, 8, "all 8 plots")
+	t.ok(worst <= 40, string.format("worst %.1f studs", worst))
+end)
+
+t.test("2c: the goal card's bottom row holds one thing (no next-unlock line over the reward tail)", function()
+	local hud = read("src/Client/UI/Hud.luau")
+	t.ok(has(hud, "local withLine = not compact and not goalRewardOn and not barOn"), "the line yields to the bar and the tail")
+	t.ok(has(hud, "goalRewardOn = text ~= nil"), "the tail is tracked")
+	t.ok(has(hud, "if goalLineShown and nextUnlockLine"), "the fit measures the line only when it shows")
+end)
+
 ------------------------------------------------------------------------ 3
 t.test("3: billboard distance rules", function()
 	for kind, k in BillboardRules.KINDS do
