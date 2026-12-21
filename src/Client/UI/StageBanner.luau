@@ -727,6 +727,11 @@ function StageBanner.summaryTiles(stage: any): { any }
 	local key = "island_" .. string.lower(if island then tostring(island.id) else "meadow")
 	local icon = if ISLAND_ICONS[key] then key else "gate"
 	local tiles: { any } = { { key = "stage:" .. tostring(stage.id), kind = "stage", icon = icon, count = stage.index, countPrefix = "", value = stage.order or stage.index } }
+	-- island11: a new island (bought at its portal) is the top tile of the summary, in the island's own colour
+	if stage.index == 1 and (stage.order or 1) > 1 and island then
+		local pal = island.palette
+		tiles[1] = { key = "island:" .. tostring(island.id), kind = "island", icon = icon, value = stage.order, accent = if pal then pal[1] else nil }
+	end
 	local okC, coins = pcall(RewardAdapter.firstEntryCoins, stage.id)
 	if okC and type(coins) == "number" and coins > 0 then
 		table.insert(tiles, { key = "coins", kind = "coins", icon = "coin", count = coins })

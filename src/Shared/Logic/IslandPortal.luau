@@ -16,10 +16,10 @@
 local IslandPortal = {}
 
 IslandPortal.ISLAND_ORDER = { "Meadow", "Candy", "Crystal", "Storm" } -- Config.Islands travel order (Home is 0)
-IslandPortal.NEAR = 14 -- studs: the buy card docks within this of the portal...
-IslandPortal.FAR = 19 -- ...and only goes once the player is this far (no open/close flicker at the edge)
+IslandPortal.NEAR = 14 -- studs: the buy card's walk-up radius R (UI/WalkUp: opens within R, closes past R + 6)
 IslandPortal.ENTER = 4.5 -- studs from the doorway centre (flat): walking in carries an open portal's traveller
-IslandPortal.RADIUS = 24 -- the server's UnlockStage reach from a portal (same as Economy.stage.gateRadius)
+IslandPortal.RADIUS = 24 -- the server's UnlockStage reach from a portal: at least NEAR + WalkUp.CLOSE_EXTRA (6) + 2, so a
+-- buy from a card that is still open is never refused (tests/world_island11.spec.luau pins it)
 IslandPortal.TRAVEL_COOLDOWN = 4 -- seconds before the same player can be carried again (arrivals never bounce back)
 IslandPortal.FEATURE = "island_portal" -- FeatureGate id: the buy card and the beacon guidance wait for it
 
@@ -111,22 +111,16 @@ function IslandPortal.state(v: View): string
 	return "short"
 end
 
--- The buy card: shown while near (hysteresis: opens within NEAR, closes past FAR), never for an open or far portal,
--- never before the feature is unlocked.
-function IslandPortal.cardShown(state: string, dist: number, wasShown: boolean, featureOpen: boolean): boolean
-	if not featureOpen or state == "open" or state == "far" then
-		return false
-	end
-	if wasShown then
-		return dist <= IslandPortal.FAR
-	end
-	return dist <= IslandPortal.NEAR
+-- May the buy card show at all (UI/WalkUp decides when, from distance): never for an open or far portal, never before
+-- the feature is unlocked.
+function IslandPortal.cardEligible(state: string, featureOpen: boolean): boolean
+	return featureOpen and (state == "buy" or state == "short")
 end
 
 -- Walking into an open portal carries the player: within ENTER of the doorway (flat), a live character, not busy
 -- and not inside the cooldown since the last hop.
 function IslandPortal.shouldHop(state: string, flatDist: number, dy: number, now: number, lastHop: number, busy: boolean): boolean
-	return state == "open" and not busy and flatDist <= IslandPortal.ENTER and math.abs(dy) <= 6
+	return state == "open" and not busy and flatDist <= IslandPortal.ENTER and math.abs(dy) <= 9
 		and now - lastHop >= IslandPortal.TRAVEL_COOLDOWN
 end
 
@@ -156,7 +150,7 @@ end
 -- Does a server-side portal record cover an UnlockStage for stageId from `dist` studs away?
 --   rec = { to: string?, islandId: string? }: an IslandPortal (To) or a hub IslandGate (IslandId).
 function IslandPortal.covers(rec: { to: string?, islandId: string? }, stageId: string, dist: number?): boolean
-	if dist == nil or dist > IslandPortal.RADIUS then
+	if dist == nil or dist > IslandPortal.RADIUS or not IslandPortal.isIslandGate(stageId) then
 		return false
 	end
 	if rec.to ~= nil then
