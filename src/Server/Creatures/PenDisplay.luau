@@ -1,12 +1,13 @@
 --!strict
--- Shows each player's owned creatures wandering on their pen floor (Workspace.PenCreatures.<userId>).
--- Display only: the pen contents live in DataService; this reads them and mirrors up to PenShowcase.MAX_SHOWN.
+-- Stands each player's pets on the pet stage of their plot (Workspace.PenCreatures.<userId>; the steps themselves are
+-- World/PlotStage). Display only: the pen contents live in DataService; this mirrors the best PetStage.MAX_SHOWN.
 --
--- Showcase layout (PenShowcase): near wild size, best in the front row, resting overflow on a back bench,
--- Epic+ and luck-tier pets stand still on a glowing plinth facing the visitors. Layout attributes:
---   PenCell (Vector3 wander box), PenStill, PenRest, PenPedestal, PenFaceYaw, PenScale, PenLayoutRev
+-- isle5: Logic/PetStage gives every pet its step and its size: the best earner is a giant in the middle of the top
+-- step with a pillar of light when it is Epic or luckier, resting overflow fills in at the front. Client/Pen then
+-- walks and flies each one about on its own step. Layout attributes: PenFloorY (its step), PenHidden (no room), PenCell
+-- (its place on the step), PenRest, PenPedestal, PenHero, PenFaceYaw, PenScale, PenLayoutRev; folder: PenStageTop.
 -- Placement only. Models are put at a home position once and left anchored there; the server never
--- moves them again. All wandering, hopping and arrival effects run on each client (src/Client/Pen)
+-- moves them again. All bobbing, bouncing and arrival effects run on each client (src/Client/Pen)
 -- as a local offset from that home, so there is nothing to replicate per frame and nothing to fight.
 -- The client reads these attributes (set before parenting, so they arrive with the model):
 --   model: PenHome (Vector3, pivot at home), PenRadius, PenHeight, PenFoot (pivot above the lowest
@@ -23,8 +24,8 @@ local Config = require(Shared:WaitForChild("Config")) :: any
 local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) :: any
 
 local Income = require(Shared:WaitForChild("Logic"):WaitForChild("Income")) :: any
+local PetStage = require(Shared:WaitForChild("Logic"):WaitForChild("PetStage"))
 
-local Zones = require(script.Parent.Zones)
 local CreatureModels = require(script.Parent.CreatureModels)
 local VoxelKitAdapter = require(script.Parent.VoxelKitAdapter)
 local Placement = require(script.Parent.Placement)
@@ -43,7 +44,7 @@ type Entity = {
 	rank: number,
 	tier: string?,
 	rarityColour: number,
-	scale0: number, -- model scale after the extent cap, before any layout shrink
+	scale0: number, -- model scale as built, before the stage sizes it
 	radius0: number, -- any-yaw radius at scale0
 	foot0: number,
 	height0: number,
@@ -63,13 +64,14 @@ type PlayerPen = {
 	folder: Folder,
 	entities: { [string]: Entity },
 	list: { Entity },
-	zones: { Zones.Zone },
+	rows: number, -- steps of the stage the pets stand on (Logic/PetStage)
 	topY: number,
 	primed: boolean, -- true once the first fill has finished; later adds are arrivals
 	centre: Vector3,
 	size: Vector3,
 	yaw: number,
 	plinths: Folder?,
+	beam: Part?,
 	rev: number,
 	dirty: boolean,
 }
@@ -91,27 +93,30 @@ local function penFolder(): Folder
 	return f :: Folder
 end
 
--- The way from the pen's middle to its gate arch: the pen fence art looks at it (P_PenFence_Duo: the arch and its name
--- board are on its front, -z, side); with no fence art, away from the spawn pad, which is always at the back.
-local function gateDirection(penPart: BasePart): Vector3
+local function plotOf(penPart: BasePart): Instance?
 	local plot: Instance? = penPart.Parent
 	while plot and plot.Parent and plot.Parent.Name ~= World.Folders.Plots do
 		plot = plot.Parent
 	end
-	if plot and plot.Parent then
-		for _, d in plot:GetDescendants() do
-			if d:IsA("Model") and string.sub(d.Name, 1, 10) == "P_PenFence" then
-				local look = d:GetPivot().LookVector
-				return Vector3.new(look.X, 0, look.Z)
-			end
-		end
-		local spawnPad = plot:FindFirstChild(World.PlotParts.SpawnLocation, true)
-		if spawnPad and spawnPad:IsA("BasePart") then
-			local away = penPart.Position - spawnPad.Position
-			return Vector3.new(away.X, 0, away.Z)
-		end
+	return if plot and plot.Parent then plot else nil
+end
+
+-- The way the stage faces: from its middle toward the plot's spawn pad, which is on the street (isle5).
+local function frontDirection(penPart: BasePart): Vector3
+	local plot = plotOf(penPart)
+	local spawnPad = plot and plot:FindFirstChild(World.PlotParts.SpawnLocation, true)
+	if spawnPad and spawnPad:IsA("BasePart") then
+		local d = spawnPad.Position - penPart.Position
+		return Vector3.new(d.X, 0, d.Z)
 	end
 	return Vector3.zero
+end
+
+-- Steps the stage has now (World.PlotDecor stamps it on the plot; PlotStage builds them).
+local function rowsOf(penPart: BasePart): number
+	local plot = plotOf(penPart)
+	local n = plot and plot:GetAttribute(World.PlotAttributes.StageRows)
+	return if type(n) == "number" then n else PetStage.MIN_ROWS
 end
 
 local function getPen(player: Player, penPart: BasePart): PlayerPen
@@ -123,7 +128,7 @@ local function getPen(player: Player, penPart: BasePart): PlayerPen
 	folder.Name = tostring(player.UserId)
 	folder.Parent = penFolder()
 	local _, floorYaw = penPart.CFrame:ToEulerAnglesYXZ()
-	local gate = gateDirection(penPart)
+	local gate = frontDirection(penPart)
 	local yaw, swap = PenShowcase.frontYaw(floorYaw, gate.X, gate.Z)
 	local size = if swap then Vector3.new(penPart.Size.Z, penPart.Size.Y, penPart.Size.X) else penPart.Size
 	local top = penPart.Position.Y + penPart.Size.Y * 0.5
@@ -131,13 +136,14 @@ local function getPen(player: Player, penPart: BasePart): PlayerPen
 		folder = folder,
 		entities = {},
 		list = {},
-		zones = { Zones.make(penPart.Position.X, top, penPart.Position.Z, size.X, 0, size.Z, yaw) },
+		rows = rowsOf(penPart),
 		topY = top,
 		primed = false,
 		centre = Vector3.new(penPart.Position.X, top, penPart.Position.Z),
 		size = size,
 		yaw = yaw,
 		plinths = nil,
+		beam = nil,
 		rev = 0,
 		dirty = false,
 	}
@@ -203,7 +209,7 @@ local function add(pen: PlayerPen, owned: any, rest: boolean)
 		return
 	end
 	local rarity = rarityOf(owned, def)
-	-- near wild size; rarer is a bit bigger (PenShowcase.RARITY_PEN_FACTOR)
+	-- a starting size only: relayout scales every pet to its place on the stage (PetStage.layout)
 	local scale = PenShowcase.penScale(rarity.rank, rarity.scale * VoxelKitAdapter.defaultScale(def.id))
 	local model = CreatureModels.build(def, rarity, scale)
 	model:SetAttribute("PenUid", owned.uid)
@@ -213,20 +219,6 @@ local function add(pen: PlayerPen, owned: any, rest: boolean)
 	-- pass 11 QA1: the luck tier rides on the model (LuckAura dresses it; absent for Normal)
 	if tier then
 		model:SetAttribute(World.CreatureAttributes.LuckTier, tier)
-	end
-	-- Pen copies only: cap the footprint per rarity so a Secret (20 studs wild) does not fill the pen. The
-	-- wild model is a separate clone and keeps full size. Measured on the oriented box and capped at its
-	-- diagonal, so the cap holds at every yaw. A second pass catches any rounding or a clamped ScaleTo.
-	local maxExtent = PenShowcase.maxExtent(rarity.rank)
-	for _ = 1, 2 do
-		local m = CreatureModels.measure(model)
-		local fit = PenFootprint.orientedFactor(m.extentX, m.extentZ, maxExtent)
-		if fit >= 1 then
-			break
-		end
-		pcall(function()
-			model:ScaleTo(model:GetScale() * fit)
-		end)
 	end
 	model:SetAttribute("InPen", true)
 	local pedestal = PenShowcase.isPedestal(rarity.rank, tier)
@@ -331,16 +323,52 @@ local function setPlinth(pen: PlayerPen, e: Entity, pos: Vector3?, radius: numbe
 	glow.CFrame = CFrame.new(pos.X, pos.Y + 0.06, pos.Z) * flat
 end
 
--- Pen-local (lx, lz) to world, same convention as Zones: (lx*cos + lz*sin, -lx*sin + lz*cos)
+-- Pen-local (lx, lz) to world, frame turned by the yaw: (lx*cos + lz*sin, -lx*sin + lz*cos)
 local function toWorld(pen: PlayerPen, lx: number, lz: number): (number, number)
 	local c, s = math.cos(pen.yaw), math.sin(pen.yaw)
 	return pen.centre.X + lx * c + lz * s, pen.centre.Z - lx * s + lz * c
 end
 
--- Place every pet on its showcase cell. Best income in the front row, resting overflow on the back bench.
--- Only pets whose cell changed get new attributes (PenLayoutRev bump), so a settled pen stays untouched.
+-- The pillar of light over a plot's best pet, when it is worth showing off (Epic and above, or any luck tier): it is
+-- what other players see from the far end of the street.
+local BEAM_H = 90
+local function setBeam(pen: PlayerPen, e: Entity?, pos: Vector3, radius: number) -- pos: over its head, so the light never washes the pet out
+	local beam = pen.beam
+	if not e or not (e.rank >= PenShowcase.PEDESTAL_RANK or e.tier ~= nil) or e.rest then
+		if beam then
+			beam:Destroy()
+			pen.beam = nil
+		end
+		return
+	end
+	if not beam or not beam.Parent then
+		beam = Instance.new("Part")
+		beam.Name = "BestPetBeam"
+		beam.Shape = Enum.PartType.Cylinder
+		beam.Material = Enum.Material.Neon
+		beam.Transparency = 0.86
+		beam.Anchored = true
+		beam.CanCollide = false
+		beam.CanQuery = false
+		beam.CanTouch = false
+		beam.CastShadow = false
+		beam.Parent = plinthFolder(pen)
+		pen.beam = beam
+	end
+	local b = beam :: Part
+	local col = PenShowcase.plinthColour(e.tier, e.rarityColour)
+	b.Color = Color3.new(col[1], col[2], col[3])
+	local r = math.clamp(radius * 0.8, 3, 7)
+	b.Size = Vector3.new(BEAM_H, r * 2, r * 2)
+	b.CFrame = CFrame.new(pos.X, pos.Y + BEAM_H / 2, pos.Z) * CFrame.Angles(0, 0, math.pi / 2)
+end
+
+-- Place every pet on its step of the stage: the best earner is the giant in the middle of the top step, the rest come
+-- down from there (PetStage.layout). Only pets whose place changed get new attributes (PenLayoutRev bump), so a
+-- settled stage stays untouched.
 local function relayout(pen: PlayerPen)
 	pen.dirty = false
+	pen.folder:SetAttribute("PenStageTop", pen.topY + PetStage.rowTop(pen.rows)) -- flyers on tour clear it
 	local order = table.clone(pen.list)
 	table.sort(order, function(a, b)
 		if a.rest ~= b.rest then
@@ -353,19 +381,17 @@ local function relayout(pen: PlayerPen)
 		end
 		return a.uid < b.uid
 	end)
-	local items: { PenShowcase.Item } = {}
+	local items: { PetStage.Item } = {}
 	local byId: { [string]: Entity } = {}
 	for _, e in order do
 		byId[e.uid] = e
-		local r = e.radius0
-		if e.rest then
-			r = math.min(r * PenShowcase.REST_SCALE, PenShowcase.REST_RADIUS)
-		end
-		table.insert(items, { id = e.uid, radius = r, rank = e.rank, still = e.pedestal or e.rest, rest = e.rest })
+		table.insert(items, { id = e.uid, radius = e.radius0, height = e.height0, rank = if e.rest then 1 else e.rank })
 	end
-	local cells = PenShowcase.layout(items, pen.size.X, pen.size.Z)
 	local placed: { [string]: boolean } = {}
-	for _, cell in cells do
+	if #items == 0 then
+		setBeam(pen, nil, Vector3.zero, 0)
+	end
+	for _, cell in PetStage.layout(items, pen.rows) do
 		local e = byId[cell.id]
 		placed[cell.id] = true
 		local f = cell.radius / math.max(e.radius0, 1e-3)
@@ -380,12 +406,13 @@ local function relayout(pen: PlayerPen)
 		local lift = if e.restHover then Placement.hoverLift(e.restHover, model:GetScale()) else 0
 		local plinthLift = if e.pedestal then PLINTH_H else 0
 		local x, z = toWorld(pen, cell.lx, cell.lz)
-		local y = Placement.pivotY(pen.topY, foot, lift) + (if e.airborne then e.airLift else 0.05) + plinthLift
+		local floorY = pen.topY + cell.y
+		local y = Placement.pivotY(floorY, foot, lift) + 0.05 + plinthLift
 		local home = Vector3.new(x, y, z)
-		local changed = e.home == nil or (e.home - home).Magnitude > 0.05
+		local changed = e.home == nil or ((e.home :: Vector3) - home).Magnitude > 0.05
+			or math.abs((model:GetAttribute("PenRadius") :: any or 0) - cell.radius) > 0.01
 		e.home = home
 		e.cellSx, e.cellSz = cell.sx, cell.sz
-		e.rest = cell.rest
 		if changed then
 			model:PivotTo(CFrame.new(home))
 			model:SetAttribute("PenScale", model:GetScale())
@@ -394,17 +421,28 @@ local function relayout(pen: PlayerPen)
 			model:SetAttribute("PenHeight", e.height0 * f)
 			model:SetAttribute("PenFoot", foot)
 			model:SetAttribute("PenCell", Vector3.new(cell.sx, 0, cell.sz))
+			model:SetAttribute("PenFloorY", floorY) -- the step it lives on; set before the rev the client reads on
+			model:SetAttribute("PenHero", cell.hero)
+			model:SetAttribute("PenPedestal", e.pedestal)
+			model:SetAttribute("PenRest", e.rest)
 			pen.rev += 1
 			model:SetAttribute("PenLayoutRev", pen.rev)
 		end
-		model:SetAttribute("PenStill", cell.still)
-		model:SetAttribute("PenRest", cell.rest)
+		model:SetAttribute("PenHidden", false)
+		model:SetAttribute("PenRest", e.rest)
 		model:SetAttribute("PenPedestal", e.pedestal)
-		setPlinth(pen, e, Vector3.new(x, pen.topY, z), cell.radius)
+		model:SetAttribute("PenHero", cell.hero)
+		local floorPos = Vector3.new(x, floorY, z)
+		setPlinth(pen, e, floorPos, cell.radius)
+		if cell.hero then
+			setBeam(pen, e, floorPos + Vector3.new(0, e.height0 * f + 3, 0), cell.radius)
+		end
 	end
-	-- anything the layout could not fit stays hidden under the floor-level centre rather than overlapping
+	-- anything the stage has no place for stays hidden under the map rather than overlapping
 	for uid, e in pen.entities do
 		if not placed[uid] then
+			-- the client walks pets about on its own, so it has to be told to leave this one down there
+			e.model:SetAttribute("PenHidden", true)
 			e.model:PivotTo(CFrame.new(pen.centre.X, pen.topY - 60, pen.centre.Z))
 			setPlinth(pen, e, nil, 0)
 		end
@@ -434,18 +472,22 @@ function PenDisplay.sync(player: Player, penList: { any }, penPart: BasePart?, r
 	end)
 	local wanted: { [string]: any } = {}
 	local order: { any } = {}
-	local nMain, nRest = 0, 0
-	for _, owned in ranked do
-		local isRest = restSet[owned.uid] == true
-		if isRest and nRest < PenShowcase.MAX_REST then
-			nRest += 1
-			wanted[owned.uid] = owned
-			table.insert(order, owned)
-		elseif not isRest and nMain < PenShowcase.MAX_MAIN then
-			nMain += 1
-			wanted[owned.uid] = owned
-			table.insert(order, owned)
+	-- earners first, then as many resting ones as the stage still has room for
+	for pass = 1, 2 do
+		for _, owned in ranked do
+			if #order >= PetStage.MAX_SHOWN then
+				break
+			end
+			if (restSet[owned.uid] == true) == (pass == 2) then
+				wanted[owned.uid] = owned
+				table.insert(order, owned)
+			end
 		end
+	end
+	local rows = rowsOf(penPart)
+	if rows ~= pen.rows then
+		pen.rows = rows
+		pen.dirty = true
 	end
 	for uid in pen.entities do
 		if not wanted[uid] then
@@ -464,7 +506,11 @@ function PenDisplay.sync(player: Player, penList: { any }, penPart: BasePart?, r
 		local have = pen.entities[owned.uid]
 		local isRest = restSet[owned.uid] == true
 		if have then
+			local was = have.model:GetAttribute("PenValue")
 			stampUpgrades(have.model, owned) -- a level, star or fuse since the copy was made
+			if have.model:GetAttribute("PenValue") ~= was then
+				pen.dirty = true -- it may have earned a better step
+			end
 			-- pass 11 QA1: a tier that changed after the copy was made (DevHooks forcetier) follows on the model
 			local want = tierOf(owned)
 			if have.tier ~= want then

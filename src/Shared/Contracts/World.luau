@@ -114,6 +114,7 @@ World.PlotAttributes = {
 	OwnerUserId = "PlotOwnerUserId", -- integer, 0 when the plot is free
 	OwnerName = "PlotOwnerName", -- string DisplayName, "" when free
 	Income = "PlotIncome", -- number coins per second of the owner's pen (refreshed every Config.PlotDecor.incomeRefreshSeconds)
+	StageRows = "PlotStageRows", -- integer: steps of the pet stage (Logic/PetStage.rowsFor)
 	DecorTier = "PlotDecorTier", -- integer 0..#Config.PlotDecor.penLevel: decoration pieces with Role decor<n> show when n <= tier
 }
 

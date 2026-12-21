@@ -5,6 +5,7 @@ local t = require("./lib/t")
 local W = require("../src/Client/Pen/PenWander")
 local P = require("../src/Client/Pen/PenPose")
 local B = require("../src/Client/Pen/PenBudget")
+local F = require("../src/Client/Pen/PenFlight")
 
 local function seeded(seed: number): () -> number
 	local s = seed
@@ -15,7 +16,7 @@ local function seeded(seed: number): () -> number
 end
 
 ------------------------------------------------------------------ files
-for _, name in { "PenWander", "PenPose", "PenBudget" } do
+for _, name in { "PenWander", "PenPose", "PenBudget", "PenFlight" } do
 	t.test("pure: " .. name, function()
 		local src = fs.readFile("src/Client/Pen/" .. name .. ".luau")
 		t.ok(not string.find(src, "require%("), "no require")
@@ -170,6 +171,104 @@ t.test("shimmer is brief and periodic", function()
 	t.eq(P.shimmer(5, 0, 8, 0.9), 0)
 	t.near(P.shimmer(0.45, 0, 8, 0.9), 1, 1e-9)
 	t.near(P.shimmer(8.45, 0, 8, 0.9), 1, 1e-9)
+end)
+
+------------------------------------------------------------------ roaming
+t.test("walking only ever moves the way it faces", function()
+	local rand = seeded(13)
+	local r = W.rect(0, 0, 30, 24, 0.4)
+	local p = W.params(1.5)
+	local s = W.new(0, 0, 2, rand, p)
+	for _ = 1, 4000 do
+		local x, z = s.x, s.z
+		local moved = W.step(s, 1 / 30, p, r, rand, nil, nil)
+		if moved > 1e-6 then
+			t.near(W.angleDiff(s.yaw, W.yawTo(s.x - x, s.z - z)), 0, 1e-6, "no sliding or moonwalking")
+		end
+	end
+end)
+
+t.test("a walker goes round a body and never into it", function()
+	local rand = seeded(4)
+	local r = W.rect(0, 0, 40, 40, 0)
+	local s = W.new(-10, 0, -math.pi / 2, rand, W.params(1))
+	local bodies = { { id = 2, x = 0, z = 0, r = 2 } }
+	local arrived = false
+	for _ = 1, 900 do
+		local _, done = W.walk(s, 1 / 30, 10, 0, 2.5, 3.4, r, 1, 0.5, bodies, 1, 1.5)
+		t.ok(math.sqrt(s.x * s.x + s.z * s.z) >= 3.5 - 1e-6, "kept clear")
+		if done then
+			arrived = true
+			break
+		end
+	end
+	t.ok(arrived, "got there")
+end)
+
+t.test("overlapping pets may part but not close in", function()
+	local bodies = { { id = 2, x = 0, z = 0, r = 2 } }
+	t.eq(W.clear(bodies, 1, 2, 1, 0, 1.5, 0), true)
+	t.eq(W.clear(bodies, 1, 2, 1, 0, 0.5, 0), false)
+	t.eq(W.clear(bodies, 2, 2, 1, 0, 0.5, 0), true, "never blocked by itself")
+	t.eq(W.clear({ { id = -1, x = 0, z = 0, r = 2 } }, 1, 2, 5, 0, 1, 0), true, "nor by its own plinth")
+end)
+
+------------------------------------------------------------------ flight
+t.test("flight paths stay inside the fence", function()
+	local rand = seeded(9)
+	for _ = 1, 100 do
+		local p = F.plan(16, 12, 3, 6, 5, 1, nil, nil, rand)
+		for i = 0, 60 do
+			local x, z = F.point(p, i * 0.21)
+			t.ok(math.abs(x) <= 13 + 1e-6 and math.abs(z) <= 9 + 1e-6)
+		end
+	end
+	local tiny = F.plan(4, 4, 6, 6, 5, 1, nil, nil, rand)
+	local x, z = F.point(tiny, 1.3)
+	t.near(x, 0, 1e-9)
+	t.near(z, 0, 1e-9)
+end)
+
+t.test("chase is speed limited and arrives", function()
+	local x, h, z = 0, 0, 0
+	for i = 1, 100 do
+		local nx, nh, nz = F.chase(x, h, z, 6, 4, 8, 0.1, 5, 1)
+		t.ok(math.sqrt((nx - x) ^ 2 + (nz - z) ^ 2) <= 0.5 + 1e-9)
+		t.ok(math.abs(nh - h) <= 0.4 + 1e-9)
+		x, h, z = nx, nh, nz
+	end
+	t.near(x, 6, 1e-6)
+	t.near(h, 4, 1e-6)
+	t.near(z, 8, 1e-6)
+end)
+
+t.test("a swoop dips and recovers", function()
+	t.eq(F.swoop(8, 0), 8)
+	t.eq(F.swoop(8, 1), 8)
+	t.near(F.swoop(8, 0.5), F.LOW, 1e-9)
+end)
+
+------------------------------------------------------------------ turns
+t.test("plinth pets take turns one at a time and go round", function()
+	local rand = seeded(6)
+	local s = B.newStars(0)
+	t.eq(B.nextStar(s, { 3, 7 }, 0, rand), nil, "not straight away")
+	t.eq(B.nextStar(s, { 3, 7 }, 10, rand), 3)
+	t.eq(B.nextStar(s, { 3, 7 }, 11, rand), nil, "only one at a time")
+	B.endTurn(s, 12, rand)
+	t.eq(B.nextStar(s, { 3, 7 }, 20, rand), 7)
+	B.endTurn(s, 21, rand)
+	t.eq(B.nextStar(s, { 3, 7 }, 30, rand), 3)
+	t.eq(B.nextStar(s, { 7 }, 31, rand), nil, "a star that left frees the turn")
+	t.eq(s.current, nil)
+end)
+
+t.test("calm pets never chase or run up to each other", function()
+	local rand = seeded(8)
+	for _ = 1, 200 do
+		local k = B.pickIdle(rand, true, true)
+		t.ok(k ~= "chase" and k ~= "meet")
+	end
 end)
 
 ------------------------------------------------------------------ budget

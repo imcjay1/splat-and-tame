@@ -25,7 +25,7 @@ PenShowcase.GAP = 1.0
 PenShowcase.WANDER_SLACK = 2.5 -- extra cell width a walking pet may use
 PenShowcase.EDGE = 0.5
 PenShowcase.MIN_SHRINK = 0.45
-PenShowcase.FAR_LOD_STUDS = 120 -- beyond this the client skips animation (PenBudget.NEAR_RADIUS)
+PenShowcase.FAR_LOD_STUDS = 160 -- beyond this the client skips animation (PenBudget.NEAR_RADIUS)
 
 local function clampRank(rank: number): number
 	return math.clamp(math.floor(rank), 1, #PenShowcase.RARITY_PEN_FACTOR)

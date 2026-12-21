@@ -17,7 +17,9 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) :: any
 local Config = require(Shared:WaitForChild("Config")) :: any
+local PetStage = require(Shared:WaitForChild("Logic"):WaitForChild("PetStage"))
 local Logic = require(script.Parent.PlotDecorLogic)
+local PlotStage = require(script.Parent.PlotStage)
 local DataService = require(script.Parent.Parent:WaitForChild("Data"):WaitForChild("DataService")) :: any
 
 local PlotDecor = {}
@@ -28,6 +30,7 @@ local ATTR = {
 	name = PA.OwnerName or "PlotOwnerName",
 	income = PA.Income or "PlotIncome",
 	tier = PA.DecorTier or "PlotDecorTier",
+	rows = PA.StageRows or "PlotStageRows",
 }
 PlotDecor.Attributes = ATTR
 
@@ -38,7 +41,7 @@ local store: Folder? = nil
 local started = false
 
 local function cfg(): any
-	return Config.PlotDecor or { penLevel = { 3, 6, 10 }, rebirths = { 1, 2, 3 }, incomeRefreshSeconds = 2 }
+	return Config.PlotDecor or { penLevel = { 3, 6, 9, 12 }, rebirths = { 1, 2, 3, 5 }, incomeRefreshSeconds = 2 }
 end
 
 local function storeFolder(): Folder
@@ -104,6 +107,15 @@ local function incomeOf(p: Player): number
 	return Logic.cleanIncome(if ok then v else 0)
 end
 
+local function capacityOf(p: Player): number
+	local ok, v = pcall(function()
+		return DataService.act(p, function(s: any)
+			return DataService.engine.penCapacity(s)
+		end)
+	end)
+	return if ok and type(v) == "number" then v else 0
+end
+
 local function analytics(p: Player, tier: number, source: string)
 	pcall(function()
 		local server = script.Parent.Parent
@@ -133,11 +145,13 @@ local function refresh()
 		end
 		local owner = ownerOf(i)
 		local tier, income, uid, name = 0, 0, 0, ""
+		local rows = PetStage.MIN_ROWS
 		if owner then
 			local d = DataService.get(owner)
 			local pen = d and d.upgrades and d.upgrades.PenSpace
 			tier = Logic.tierFor(pen, d and d.rebirths, c)
 			income = incomeOf(owner)
+			rows = PetStage.rowsFor(capacityOf(owner), d and d.rebirths)
 			uid, name = owner.UserId, owner.DisplayName
 			local before = lastTier[uid]
 			if before ~= nil and tier > before then
@@ -159,6 +173,10 @@ local function refresh()
 		if plot:GetAttribute(ATTR.tier) ~= tier then
 			plot:SetAttribute(ATTR.tier, tier)
 		end
+		if plot:GetAttribute(ATTR.rows) ~= rows then
+			plot:SetAttribute(ATTR.rows, rows)
+		end
+		PlotStage.update(plot, rows, tier)
 		apply(plot, tier)
 	end
 end

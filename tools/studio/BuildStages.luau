@@ -1439,6 +1439,39 @@ function BuildStages.buildHub(force: boolean?): (Model?, any)
 	local function at(p: { number }, yaw: number?): CFrame
 		return CFrame.new(v3(p)) * CFrame.Angles(0, math.rad(yaw or 0), 0)
 	end
+	-- isle5: plain coloured ground (paths, kerbs, plot borders): thin, non-colliding plates over the lawn, and the big
+	-- name boards (tag BigSign; Client/World/BigSigns writes the words and the picture on both faces)
+	local function hexColour(h: string): Color3
+		return Color3.fromHex(h)
+	end
+	if #(f.parts or {}) > 0 then
+		local pave = newModel("Paving", hub, Enum.ModelStreamingMode.Persistent)
+		for _, q in f.parts do
+			local p = Instance.new("Part")
+			p.Name = q.name
+			p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = true, false, false, false, false
+			p.Material = (Enum.Material :: any)[q.material or "SmoothPlastic"]
+			p.TopSurface, p.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
+			p.Color = hexColour(q.colour)
+			p.Size = v3(q.s)
+			p.CFrame = CFrame.new(v3(q.c))
+			p.Parent = pave
+		end
+	end
+	if #(f.signs or {}) > 0 then
+		local folder = newModel("BigSigns", hub, Enum.ModelStreamingMode.Persistent)
+		for _, q in f.signs do
+			local p = Instance.new("Part")
+			p.Name = "Sign_" .. q.icon
+			p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = true, false, false, false, false
+			p.Material = Enum.Material.SmoothPlastic
+			p.Color = hexColour(q.colour)
+			p.Size = Vector3.new(q.size[1], q.size[2], 1)
+			p.CFrame = at(q.p, q.yaw)
+			p.Parent = folder
+			tag(p, "BigSign", { Text = q.text, Icon = q.icon, Colour = q.colour })
+		end
+	end
 	-- portals: the arch piece plus a Pad Part in the passage tagged IslandGate (Travel.luau)
 	local portals = newFolder("Portals", func)
 	for _, po in f.portals or {} do

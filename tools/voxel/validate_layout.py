@@ -913,6 +913,9 @@ def world_checks(L: dict, path: str, index: dict, check) -> None:
     far_check(os.path.basename(os.path.dirname(os.path.abspath(path))), sid, index, check)
 
 
+HUB_STAND_GAP = 11.0  # isle5: stands line both sides of the plot path, boards facing it
+
+
 def validate_hub(path: str) -> list[tuple[str, bool, str]]:
     """Hub checks: entry-clear (portals, Puff Bridge ends), bridge-walk, plot stands (O_UpgradeStand of their
     standOrder, 16 apart, standOrder left to right then front to back as seen from the spawn pad facing the plot front,
@@ -966,21 +969,21 @@ def validate_hub(path: str) -> list[tuple[str, bool, str]]:
                 kit_bad.append(f"{pid} slot {st.get('slot')} {k} ({uid})")
         for a_i, a in enumerate(stands):
             for b in stands[a_i + 1:]:
-                if np.hypot(a["p"][0] - b["p"][0], a["p"][2] - b["p"][2]) < STAND_GAP - 1e-6:
+                if np.hypot(a["p"][0] - b["p"][0], a["p"][2] - b["p"][2]) < HUB_STAND_GAP - 1e-6:
                     space_bad.append(f"{pid} {a.get('slot')}-{b.get('slot')}")
         fr = np.array(pl.get("front") or [0, 1], float)
         right = np.array([-fr[1], fr[0]])  # facing the front from the spawn pad
         sp = np.array(pl["spawn"]["p"], float)[[0, 2]]
         # left to right, then front to back, as seen from the spawn pad facing the plot front
         seen = [st.get("upgradeId") for st in sorted(stands, key=lambda st: (
-            round(float((np.array(st["p"])[[0, 2]] - sp) @ right)), -float((np.array(st["p"])[[0, 2]] - sp) @ fr)))]
+            round(float((np.array(st["p"])[[0, 2]] - sp) @ right)), float((np.array(st["p"])[[0, 2]] - sp) @ fr)))]
         # (pet reach) stands 5 and 6 stand beside the pen, off the left-to-right row of the first four
         seen = [u for u in seen if u in order[:4]]
         if seen != order[:len(seen)]:
             order_bad.append(f"{pid} {seen}")
         for st in stands:
             v = np.array(st["p"], float)[[0, 2]] - sp
-            if float(v @ fr) > 0 and abs(float(v @ right)) < float(v @ fr) + 6:
+            if float(v @ fr) > 0 and abs(float(v @ right)) < 16:  # isle5: a 32-stud lane from the pad to the pet stage
                 view_bad.append(f"{pid} slot {st.get('slot')}")
         start = surface_start(F, pl["spawn"]["p"][0], pl["spawn"]["p"][2], pl["spawn"]["p"][1])
         reached = F.flood([start], limit=lambda i, j, c=np.array(pl["centre"], float): (
@@ -988,12 +991,12 @@ def validate_hub(path: str) -> list[tuple[str, bool, str]]:
         reach_bad += [f"{pid} {b}" for b in reach_targets(F, reached, {}, index, stands)]
     check("stand-kit", not kit_bad, f"not an O_UpgradeStand of its standOrder: {kit_bad[:3]}" if kit_bad
           else "every plot stand is the O_UpgradeStand of its upgrade")
-    check("stand-spacing", not space_bad, f"closer than {STAND_GAP:.0f}: {space_bad[:4]}" if space_bad
-          else f"plot stands {STAND_GAP:.0f}+ apart")
+    check("stand-spacing", not space_bad, f"closer than {HUB_STAND_GAP:.0f}: {space_bad[:4]}" if space_bad
+          else f"plot stands {HUB_STAND_GAP:.0f}+ apart")
     check("stand-order", not order_bad, f"left to right from the spawn: {order_bad[:2]} (want {order})" if order_bad
-          else f"left to right, front to back from the spawn: {order}")
-    check("stand-view", not view_bad, f"in the first view ahead of the spawn pad: {view_bad[:4]}" if view_bad
-          else "no stand in the 90-degree view ahead of a spawn pad")
+          else f"left to right, nearest first from the spawn: {order}")
+    check("stand-view", not view_bad, f"in the lane ahead of the spawn pad: {view_bad[:4]}" if view_bad
+          else "a clear 32-stud lane from every spawn pad to its pet stage")
     check("reach", not reach_bad, f"unreachable from the spawn: {reach_bad[:4]}" if reach_bad
           else "every plot stand reachable from its spawn pad")
     lb = f.get("leaderboard")

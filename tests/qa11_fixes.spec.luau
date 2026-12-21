@@ -5,7 +5,6 @@
 local t = require("./lib/t")
 local fs = require("@lune/fs")
 local Rig = require("../src/Client/UI/CameraRig") :: any
-local HubSignLogic = require("../src/Client/World/HubSignLogic") :: any
 local LuckTier = require("../src/Server/Data/LuckTier") :: any
 local Luck = require("../src/Shared/Logic/Luck") :: any
 local LuckTiers = require("../src/Shared/Config/LuckTiers") :: any
@@ -49,7 +48,7 @@ t.test("5: Settings and Players show for a brand-new player on every device", fu
 	t.ok(string.find(hud, "local function wantsPlayersTile(): boolean\n\treturn true\nend", 1, true) ~= nil, "the Players tile is not touch-only")
 end)
 
-t.test("6: the Stage Map closes reliably and is icon-led; plot signs move off HUD cards", function()
+t.test("6: the Stage Map closes reliably and is icon-led", function()
 	local p = read("src/Client/UI/Panels/init.luau")
 	t.ok(string.find(p, "a close that was lost mid-animation", 1, true) ~= nil, "a stale window is closed by the next close")
 	t.ok(string.find(p, "watchdog: if the close tween was cancelled", 1, true) ~= nil, "a cancelled close still ends with no blur")
@@ -57,14 +56,6 @@ t.test("6: the Stage Map closes reliably and is icon-led; plot signs move off HU
 	for _, gone in { "M.gateOpen", "M.gateNext", "M.opensAfter", "M.nextGate", "M.visited", "M.travel", "M.stageOf", "text = M.here" } do
 		t.eq(string.find(map, gone, 1, true), nil, "no sentence: " .. gone)
 	end
-	-- plot signs: the side fence is covered by the goal card, so the sign moves to the first clear spot
-	local avoid = { { x = 0, y = 0, w = 300, h = 120 } }
-	local rects = { { x = 100, y = 50, w = 80, h = 30 }, { x = 120, y = 100, w = 80, h = 30 }, { x = 500, y = 60, w = 80, h = 30 } }
-	t.eq(HubSignLogic.pickSpot(rects, avoid, 8, 1), 3)
-	t.eq(HubSignLogic.pickSpot(rects, avoid, 8, 3), 3, "a clear spot is kept")
-	t.eq(HubSignLogic.pickSpot({ { x = 500, y = 300, w = 10, h = 10 } }, avoid, 8, 1), 1)
-	t.eq(#HubSignLogic.spots({ 4, 0 }, 8), 5)
-	t.ok(string.find(read("src/Client/World/PlotSigns.luau"), "Logic.pickSpot(rects, avoid, HUD_GAP, s.spot)", 1, true) ~= nil)
 	t.ok(string.find(read("src/Client/UI/Hud.luau"), "function Hud.blockRects()", 1, true) ~= nil)
 end)
 

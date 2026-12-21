@@ -820,8 +820,214 @@ class Hub:
         }
 
 
+# ---- isle5 (21 Dec, Cameron: "completely redesign the island ... expanding plots, much easier to navigate, too much
+# decoration ... hard to tell what anything is"): Main Street ----
+# One street down the middle (x -30 to 30), four plots a side facing each other over it, a shop square across its
+# middle (z 4 to 40), a travel row of portals by the Puff Bridge at the north end and the leaderboards at the south
+# end. Flat lawn, no hedges, no terraces: nothing taller than a player stands between the street and a pet stage.
+# The plots' stages are built at run time (src/Server/World/PlotStage, Logic/PetStage): they grow. functional.parts is
+# plain coloured ground (paths, kerbs), functional.signs the big name boards (src/Client/World/BigSigns draws them).
+STREET = 30          # half width
+PLOT_W, PLOT_D = 52, 110
+SQUARE_Z = (4, 40)
+PLOTS5 = {1: (-1, -22), 2: (1, -22), 3: (-1, 66), 4: (1, 66), 5: (-1, -74), 6: (1, -74), 7: (-1, 118), 8: (1, 118)}
+SAND, SAND2, KERB = "E9D7AE", "F6EBCB", "FFFFFF"
+PLOT_COLOURS = ["2F9BFF", "FF4FA3", "35C04A", "FF8A1F", "8B5CF6", "FFC21A", "19C7B5", "FF4D5E"]  # = PetStage.PLOT_COLOURS
+# plot-local: x across the frontage, z +55 at the street, -55 at the island's edge; the view from the pad is -z
+STAGE_FRONT_Z = -2
+PLOT5_LOCAL = [("P_SpawnPad_A", 0, 40, 0, "spawn"),
+               ("O_UpgradeStand_1_Lite", -20, 40, 90, "stand1"), ("O_UpgradeStand_2_Lite", -20, 29, 90, "stand2"),
+               ("O_UpgradeStand_3_Lite", 20, 40, 270, "stand3"), ("O_UpgradeStand_4_Lite", 20, 29, 270, "stand4"),
+               ("O_UpgradeStand_2_Lite", -20, 18, 90, "stand5"), ("O_UpgradeStand_1_Lite", 20, 18, 270, "stand6"),
+               ("P_GiftChest_A", 11, 49, 0, "dailyGift"), ("P_RebirthShrine_A", 20, 7, 270, "rebirth"),
+               ("P_IndexBoard_A", -20, 7, 90, "index"), ("P_PlotTrophy_A", 20, 50, 270, "luckStand")]
+NEST5, SHOW5 = (-17, 50), (-9, 52)
+
+
+class Hub5(Hub):
+    def __init__(self):
+        super().__init__()
+        self.parts, self.signs = [], []
+
+    def part(self, name, c, s, colour, material="SmoothPlastic", shape=None):
+        d = {"name": name, "c": [round(float(v), 2) for v in c], "s": [round(float(v), 2) for v in s], "colour": colour,
+             "material": material}
+        if shape:
+            d["shape"] = shape
+        self.parts.append(d)
+
+    def sign(self, text, icon, c, face, colour, size=(20, 5)):
+        """A big board (functional.signs): text and an Icons7 key on both faces, `face` the world yaw it looks along."""
+        self.signs.append({"text": text, "icon": icon, "p": [round(float(v), 2) for v in c], "yaw": face, "colour": colour,
+                           "size": list(size)})
+
+    def solid(self, k, x, z, yaw, scale=0.85, **kw):
+        pc = self.add(k, x, 0, z, yaw, **kw)
+        self.box_for(pc, scale, kw.get("note") or k)
+        return pc
+
+    def ground5(self):
+        for x in (-96, 0, 96):
+            for z in (-96, 0, 96):
+                self.add("H_Lawn_A", x, -4, z, 0, cls="ground")
+        self.slab([0, -2, 0], [288, 4, 288], "ground", "hub floor")
+        # the street, the square's cross street and the travel row's pavement: sand with a pale centre line and kerbs.
+        # Thin plates a hair over the lawn, each its own height so no two faces share a plane
+        self.part("Street", [0, 0.1, 18], [2 * STREET, 0.2, 244], SAND)
+        self.part("StreetLine", [0, 0.16, 18], [14, 0.22, 244], SAND2)
+        self.part("Square", [0, 0.12, sum(SQUARE_Z) / 2], [272, 0.24, SQUARE_Z[1] - SQUARE_Z[0]], SAND2)
+        self.part("TravelRow", [-22, 0.13, -121], [230, 0.24, 34], SAND2)
+        self.part("BridgeLane", [48, 0.15, -141], [20, 0.26, 6], SAND2)
+        for sx in (-1, 1):
+            for z0, z1 in ((-100, SQUARE_Z[0]), (SQUARE_Z[1], 140)):
+                self.part("Kerb", [sx * STREET, 0.25, (z0 + z1) / 2], [1, 0.5, z1 - z0], KERB)
+
+    def plots5(self):
+        plots = {}
+        for pid, (side, cz) in PLOTS5.items():
+            cx = side * (STREET + PLOT_D / 2)
+            view = (side, 0)
+            yaw = yaw_for((0, -1), view)
+            R = rot(yaw)
+            o = np.array([cx, 0, cz], float)
+            P = f"Plot{pid}"
+            col = PLOT_COLOURS[pid - 1]
+
+            def w(lx, lz):
+                v = R @ np.array([lx, 0, lz], float) + o
+                return [round(float(v[0]), 2), 0, round(float(v[2]), 2)]
+
+            def box(lx, y, lz, sx, sy, sz):
+                q = w(lx, lz)
+                return [q[0], y, q[2]], np.abs(R) @ np.array([sx, sy, sz], float)
+            info = {"plotId": P, "centre": [cx, 0, cz], "yaw": yaw, "front": list(view)}
+            # the plot's own colour: a low border and a path from the street to the stage
+            for lx in (-25.4, 25.4):
+                self.part(f"{P}Border", *box(lx, 0.4, 0, 0.8, 0.8, PLOT_D - 2), col)
+            self.part(f"{P}Path", *box(0, 0.14, 27, 12, 0.28, 55), SAND2)
+            self.part(f"{P}Mat", *box(0, 0.2, 53, 16, 0.4, 4), col)
+            stands = []
+            for k, lx, lz, lyaw, role in PLOT5_LOCAL:
+                p = w(lx, lz)
+                extra = {"palette": STAND_PALETTE} if role.startswith("stand") else {}
+                pc = self.add(k, p[0], 0, p[2], (lyaw + yaw) % 360, cls="M", plot=P, role=role, **extra)
+                if role not in ("spawn", "luckStand"):
+                    self.box_for(pc, 0.8, f"{P} {role}")
+                if role.startswith("stand"):
+                    stands.append({"slot": int(role[-1]), "p": pc["p"], "yaw": pc["yaw"], "kit": k,
+                                   "note": "O_UpgradeStand: board faces the plot path"})
+                else:
+                    info[role] = {"p": pc["p"], "yaw": pc["yaw"]}
+            assign_upgrades(stands, info["spawn"]["p"])
+            info["stands"] = stands
+            pen = w(0, STAGE_FRONT_Z - 25)
+            size = np.abs(R) @ np.array([48, 1, 50], float)
+            info["pen"] = {"p": pen, "size": [round(float(v)) for v in size],
+                           "note": "the pet stage's ground (Logic/PetStage: 48 across, 50 deep), top at the lawn"}
+            ss = w(0, 28)
+            sz = np.abs(R) @ np.array([16, 6, 8], float)
+            info["startSpawnZone"] = {"p": [ss[0], 3, ss[2]], "size": [round(float(v)) for v in sz], "yaw": 0,
+                                      "note": "on the path between the pad and the stage"}
+            fr = next((st for st in stands if st.get("upgradeId") == "FireRate"), None)
+            nest, show = w(*NEST5), w(*SHOW5)
+            self.box_for(self.add("P_NestPedestal_A", nest[0], 0, nest[2], yaw, cls="S", plot=P, role="nest"), 0.85, f"{P} nest pedestal")
+            face = (yaw + 180) % 360
+            info["markers"] = [mk for mk in (
+                {"name": "Guide_StandFireRate", "p": [fr["p"][0], 3, fr["p"][2]], "size": [4, 6, 4], "tags": ["OnboardingTarget"],
+                 "attributes": {"GuideKey": "Stand:FireRate", "PlotIndex": pid}} if fr else None,
+                {"name": "Guide_Pen", "p": [w(0, 2)[0], 3, w(0, 2)[2]], "size": [6, 6, 6], "tags": ["OnboardingTarget"],
+                 "attributes": {"GuideKey": "Pen", "PlotIndex": pid}},
+                {"name": "NestSpot", "p": [nest[0], 3, nest[2]], "size": [3, 0.5, 3], "tags": ["PlotNestSpot", "PaintNest"],
+                 "attributes": {"PlotIndex": pid, "FaceYaw": face}},
+                {"name": "ShowcaseSpot", "p": [show[0], 0.5, show[2]], "size": [5, 1, 5], "tags": ["PlotShowcaseSpot"],
+                 "attributes": {"PlotIndex": pid, "FaceYaw": face}}) if mk]
+            plots[P] = info
+        return plots
+
+    def build(self):
+        self.ground5()
+        self.rock_edge()
+        self.islets()
+        self.puff_bridge()
+        plots = self.plots5()
+
+        # travel row: the portals in the order the islands open, the bridge to the first island beside them
+        pf = []
+        for isl, x, name, col in (("Meadow", 16, "PUFFMEADOW", "35C04A"), ("Candy", -20, "SUGAR SHELF", "FF4FA3"),
+                                  ("Crystal", -56, "GLASSREACH", "2F9BFF"), ("Storm", -92, "THUNDERHEAD", "8B5CF6")):
+            self.add(f"H_Portal_{isl}", x, 0, -130, 0, cls="XL", role="portal", islandId=isl)
+            for sx in (-10, 10):
+                self.slab([x + sx, 14.5, -130], [4, 29, 6], "prop", "portal pillar")
+            pf.append({"islandId": isl, "p": [x, 0, -130], "yaw": 0, "passage": "10 x 17 studs along local Z"})
+            self.sign(name, "island", [x, 31.8, -130], 180, col, (24, 5))
+        self.sign("CATCH PETS", "arrow_right", [48, 17, -143], 180, "FF8A1F", (22, 6))
+
+        # shop square: the Pod Shop and its pods west, fusing and skills east, the fountain in the middle
+        mid = sum(SQUARE_Z) / 2
+        self.add("H_HeroFountain_A", 0, 0, mid, 0, cls="XL", role="fountain")
+        self.slab([0, 1, mid], [23, 2, 23], "prop", "fountain basin")
+        self.slab([0, 15, mid], [10, 26, 10], "prop", "fountain spire")
+        shop = self.solid("H_EggShop_A", -84, mid, 270, 0.9, cls="XL", role="eggShop", note="egg shop")
+        self.sign("PET PODS", "egg", [-84, 23.8, mid], 90, "FF4FA3", (24, 6))
+        egg = []
+        for n, z in enumerate((8, 17, 27, 36)):
+            self.solid("O_EggAltar_A", -58, z, 270, 0.8, cls="M", role="eggStand", slot=n + 1, note="egg stand")
+            egg.append({"slot": n + 1, "p": [-58, 0, z], "yaw": 270})
+        inter = []
+        for k, name, role, x, z, yaw, prompt, text, icon, col, sy in (
+                ("H_FusionForge_A", "FusionForge", "fusionForge", 56, mid, 90, [12, 8, 12], "FUSE PETS", "fuse", "FF8A1F", 16.8),
+                ("H_SkillShrine_A", "SkillShrine", "skillShrine", 90, mid, 90, [12, 10, 12], "SKILLS", "skills", "8B5CF6", 30.3),
+                ("H_GroupBoard_A", "GroupBoard", "groupBoard", 122, mid, 90, [8, 8, 12], None, None, None, 0)):
+            pc = self.solid(k, x, z, yaw, 0.85, cls="L", role=role, note=name)
+            inter.append({"name": name, "role": role, "p": pc["p"], "yaw": yaw, "promptSize": prompt, "tags": [name], "attributes": {}})
+            if text:
+                self.sign(text, icon, [x, sy, z], 270, col, (20, 5))
+
+        # south end: the wall of fame closes the street
+        mounts = []
+        for n, (x, board) in enumerate(((-20, "TopIncome"), (0, "TotalTames"), (20, "Rebirths"))):
+            self.add("H_BoardMount_A", x, 0, 136, 0, cls="M", role="boardMount")
+            self.slab([x, 0.5, 136], [16, 1, 3], "prop", "board mount plinth")
+            for sx in (-7, 7):
+                self.slab([x + sx, 7.5, 136], [2, 13, 2], "prop", "board mount pillar")
+            mounts.append({"name": f"LeaderboardMount{n + 1}", "p": [x, 6, 135.4], "size": [12, 10, 0.4],
+                           "tags": ["LeaderboardMount", "Leaderboard"],
+                           "attributes": {"MountId": f"South{n + 1}", "FaceYaw": 0, "Board": board, "Note": "board faces -Z (north, up the street)"}})
+        self.sign("TOP PLAYERS", "leaderboard", [0, 18.4, 136], 0, "FFC21A", (26, 6))
+        lb = self.solid("H_Leaderboard_A", 84, -137, 180, 1.0, cls="L", role="leaderboard", note="leaderboard")
+
+        # the only dressing: lamps where two plots meet along the street, and big trees out of every sight line
+        for sx in (-1, 1):
+            for z in (-100, -48, SQUARE_Z[0], SQUARE_Z[1], 92):
+                self.add("H_Lantern_A", sx * STREET, 0, z, 0, cls="S", role="lantern")
+                self.slab([sx * STREET, 5, z], [1.2, 10, 1.2], "prop", "lantern post")
+        for k, x, z in (("N_Tree_Puff_L_A", -126, 22), ("N_Tree_Puff_L_A", 130, -122), ("N_Tree_Puff_M_B", -130, -122)):
+            self.add(k, x, 0, z, 0, cls="L", palette="Meadow", role="landmark")
+            self.slab([x, 5, z], [3, 10, 3], "prop", "tree trunk")
+        return {
+            "hubId": "Hub", "palette": "Hub",
+            "frame": "hub-local = world: centre (0, 0, 0), lawn top y 0, -Z north, studs (Config.Islands.Hub origin (-144, 0, -144), cell 96)",
+            "generator": "tools/voxel/compose/islands/hub.py",
+            "notes": ["isle5 Main Street: street x -30..30, 8 plots of 52 x 110 facing it, shop square z 4..40, travel row z -138..-104, leaderboards z 136.",
+                      "Pet stages are built at run time (Server/World/PlotStage) on each plot's Pen part; functional.parts is plain coloured ground.",
+                      "Pieces are art (solid false); collisionSlabs hold the floor, the bridge deck and one box per prop."],
+            "pieces": self.pieces, "collisionSlabs": self.slabs,
+            "functional": {
+                "plots": plots, "portals": pf, "eggShop": {"p": shop["p"], "yaw": shop["yaw"], "eggStands": egg},
+                "leaderboard": {"p": lb["p"], "yaw": lb["yaw"]}, "flockRing": {"p": [0, 0, mid], "radius": 17},
+                "puffBridge": {"from": [48, 0, -144], "to": [48, 0, -240], "toStage": "Meadow_01", "width": BRIDGE_WALK,
+                               "mouth": BRIDGE_MOUTH, "note": "flat deck slab, top y 0; bridge-deck check"},
+                "interactables": inter, "markers": self.guide_markers() + mounts, "parts": self.parts, "signs": self.signs,
+                "fallBarriers": [{"c": [0, 6, -144.5], "s": [288, 12, 1], "gap": {"x": [40, 56]}},
+                                 {"c": [0, 6, 144.5], "s": [288, 12, 1]}, {"c": [-144.5, 6, 0], "s": [1, 12, 288]},
+                                 {"c": [144.5, 6, 0], "s": [1, 12, 288]}],
+            },
+            "shell": {"streaming": "Persistent", "pieces": self.shell},
+        }
+
+
 def build():
-    h = Hub()
+    h = Hub5()
     data = h.build()
     out = os.path.join(LAYOUTS, "Hub", "hub.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
