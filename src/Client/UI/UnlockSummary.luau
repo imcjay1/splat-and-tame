@@ -127,7 +127,7 @@ UnlockSummary._measure = measure
 
 local function draw(done: () -> ()): View
 	local g = ensure()
-	local root = Ui.make("Frame", { Name = "Summary", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 1 }, g)
+	local root = Ui.make("Frame", { Name = "Summary", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 2 }, g)
 	local scaleObj = Ui.make("UIScale", { Scale = 1 }, root)
 	-- the tap-outside layer: a light dim, so the world still shows through
 	local dim = Ui.make("TextButton", {
