@@ -103,6 +103,7 @@ type Creature = {
 	nextShimmerAt: number?,
 	shimmerLeft: number,
 	dead: boolean,
+	still: boolean, -- showcase pedestal or bench pet: holds its pose on its cell, no wandering
 }
 
 type PenView = { folder: Folder, userId: number, mine: boolean, rect: PenWander.Rect?, list: { Creature } }
@@ -162,6 +163,11 @@ local function trackModel(view: PenView, model: Model)
 	local radius = numberAttr(model, "PenRadius", 2)
 	-- without a pen rectangle (attribute missing) wander in a small square round the home
 	local rect = view.rect or PenWander.rect(home.X, home.Z, 12, 12, 0)
+	local cellAttr = model:GetAttribute("PenCell")
+	if typeof(cellAttr) == "Vector3" and view.folder then
+		-- showcase layout: wander only inside this pet's own cell, so pets never overlap
+		rect = PenWander.rect(home.X, home.Z, cellAttr.X, cellAttr.Z, numberAttr(view.folder, "PenYaw", 0))
+	end
 	local rarityId = model:GetAttribute("Rarity")
 	local rdef = if type(rarityId) == "string" then Config.RarityById[rarityId] else nil
 	local rank = if rdef then rdef.rank else 1
@@ -203,7 +209,14 @@ local function trackModel(view: PenView, model: Model)
 		nextShimmerAt = nil,
 		shimmerLeft = 0,
 		dead = false,
+		still = model:GetAttribute("PenStill") == true,
 	}
+	local faceYaw = model:GetAttribute("PenFaceYaw")
+	if type(faceYaw) == "number" then
+		-- face outward toward visitors
+		c.state.yaw = faceYaw
+		c.state.faceYaw = faceYaw
+	end
 	local delay = PenBudget.nextShimmerDelay(rank, rand)
 	if delay then
 		c.nextShimmerAt = now + delay
@@ -218,6 +231,30 @@ local function trackModel(view: PenView, model: Model)
 	end
 	byModel[model] = c
 	table.insert(view.list, c)
+	-- the server moves a pet to a new cell when the pen changes (new tame, rank change): follow it
+	model:GetAttributeChangedSignal("PenLayoutRev"):Connect(function()
+		local h = model:GetAttribute("PenHome")
+		if typeof(h) ~= "Vector3" or c.dead then
+			return
+		end
+		c.home = h
+		c.radius = numberAttr(model, "PenRadius", c.radius)
+		c.height = numberAttr(model, "PenHeight", c.height)
+		c.foot = numberAttr(model, "PenFoot", c.foot)
+		c.still = model:GetAttribute("PenStill") == true
+		local ns = numberAttr(model, "PenScale", c.baseScale)
+		if math.abs(ns - c.baseScale) > 1e-4 then
+			c.pivotPos = c.pivotPos * (ns / c.baseScale)
+			c.scale = ns
+			c.baseScale = ns
+		end
+		local cell = model:GetAttribute("PenCell")
+		if typeof(cell) == "Vector3" then
+			c.rect = PenWander.rect(h.X, h.Z, cell.X, cell.Z, numberAttr(view.folder, "PenYaw", 0))
+		end
+		c.params = PenWander.params(c.radius + 0.5)
+		c.state.x, c.state.z, c.state.tx, c.state.tz = h.X, h.Z, h.X, h.Z
+	end)
 	model.Destroying:Connect(function()
 		c.dead = true
 		byModel[model] = nil
@@ -339,7 +376,7 @@ local function update(c: Creature, dt: number, now: number, full: boolean, playe
 	end
 
 	local moved = 0
-	if not low and not c.arrivalT then
+	if not low and not c.arrivalT and not c.still then
 		moved = PenWander.step(s, dt, c.params, c.rect, rand, lookX, lookZ)
 		c.travelled += moved
 	end

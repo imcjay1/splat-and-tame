@@ -70,7 +70,7 @@ end)
 
 t.test("7: pen models carry LuckTier and the aura reads it", function()
 	local pd = read("src/Server/Creatures/PenDisplay.luau")
-	t.ok(string.find(pd, "model:SetAttribute(World.CreatureAttributes.LuckTier, owned.tier)", 1, true) ~= nil, "set on add")
+	t.ok(string.find(pd, "model:SetAttribute(World.CreatureAttributes.LuckTier, tier)", 1, true) ~= nil, "set on add")
 	t.ok(string.find(pd, "have.model:SetAttribute(World.CreatureAttributes.LuckTier, want)", 1, true) ~= nil, "follows a change")
 	local aura = read("src/Client/UI/LuckAura.luau")
 	t.ok(string.find(aura, '"PenUid"', 1, true) ~= nil, "pen copies are found by PenUid")
