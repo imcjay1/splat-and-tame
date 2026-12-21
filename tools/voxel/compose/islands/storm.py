@@ -462,7 +462,7 @@ def storm_01(spec):
     base(s, walk((3, 6), (3, 3), (0, 3)), "S", "W", (24, 36), ("S", -26, 32), (-48, -50, 90), waterfall=("N", -24))
     falls_in(s, "N", -24, note="Massif Falls into the landing pool")
     hero(s, "St_RodTower_A", -26, -14)
-    s.prop("O_GliderPad_A", 34, 22, 0, force=True, col="foot")
+    # QA4 (21 Dec): no glider pad art on the landing (it sat beside the way-back island portal; Storm_20 keeps its pad)
     storm_outpost(s, (44, -48), 0, [(22, -28), (36, -36), (52, -38), (32, -52)], (52, -20), 270, y=4)
     kite_wreck(s, -44, 14, 0)
     kite_wreck(s, 36, -6, 90)

@@ -476,7 +476,11 @@ local function buildGoal(root: Instance)
 	local blk = newBlock("Goal", root, 20, 2)
 	els.goalBlock = blk
 	-- pass 7 objective plate: an ink plate, a gold icon tile, the line in white and the next-unlock sub-line in gold
-	local holder, face = Ui.plate({ Name = "Card" }, blk.inner)
+	-- QA4 (Studio: "Claim your milesto... / Make Gold unlocks at Spr..." cut off): every placement of this card
+	-- (refitGoal, applyGoalFold, the HUD watchdog) writes its CENTRE (x + w/2, y + h/2), but Ui.plate made the holder
+	-- with AnchorPoint (0, 0), so the card sat half its width right and half its height down, and the goal block's
+	-- CanvasGroup cut off its right side and its words. The holder is centre-anchored now.
+	local holder, face = Ui.plate({ Name = "Card", AnchorPoint = Vector2.new(0.5, 0.5) }, blk.inner)
 	els.goalHolder, els.goalFace = holder, face
 	-- pass 11 QA2: the tutorial's OpenGate step points here ("Hud:Goal"); Onboarding/Targets finds it by this tag
 	holder:SetAttribute("HudSlot", "goal")

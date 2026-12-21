@@ -103,6 +103,11 @@ function StageModel.gateView(state: any, stage: any, coins: number, ctx: GateCtx
 		elseif r.kind == "Upgrade" then
 			local have = (state.upgrades and state.upgrades[r.upgradeId or ""]) or 1
 			req = { kind = "Upgrade", ok = have >= (r.level or 0), have = have, need = r.level or 0, upgradeId = r.upgradeId }
+		elseif r.kind == "PlayerLevel" then
+			-- QA4: a level requirement (the island portals: Candy_01 needs level 12) was read as met, so the goal card
+			-- and the guide sent players to a portal they could not open
+			local have = state.level or 1
+			req = { kind = "PlayerLevel", ok = have >= (r.level or 0), have = have, need = r.level or 0 }
 		else
 			req = { kind = r.kind, ok = true, have = 0, need = 0 }
 		end

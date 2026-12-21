@@ -867,7 +867,7 @@ def crystal_20(spec):
     s.func["gliderPad"] = {"p": [44, 0, 168], "yaw": 270, "to": "Storm_01"}
     # pass 11 island11: the island portal, clear of the crystal by the old glider pad (replaces the glider)
     s.func["islandPortal"] = {"p": [44, 0, 142], "yaw": 0, "to": "Storm_01"}
-    s.prop("O_GliderPad_A", 44, 168, 270, solid=False, force=True, cls="func", role="gliderPad")
+    # QA4 (21 Dec): the leftover O_GliderPad_A art beside the island portal is gone
     s.occ += [(44, 168, 9)]
     s.keep += [(0, 128, 16)]
     s.outpost((-40, 160), 90, [(-48, 114), (-32, 114), (-48, 130), (-32, 130)], altar_xz=(-24, 160), altar_yaw=90, stand_yaw=90)

@@ -36,6 +36,8 @@ local CollectionService = game:GetService("CollectionService")
 local PhysicsService = game:GetService("PhysicsService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+-- QA4: the island portal beacon geometry (pure, shared with the client)
+local IslandPortal = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("IslandPortal")) :: any
 local ServerStorage = game:GetService("ServerStorage")
 
 local BuildStages = {}
@@ -597,22 +599,31 @@ local function buildIslandPortal(func: Instance, at: CFrame, stageId: string, po
 	swirl.Transparency = 0.35
 	local door = invisiblePart("Doorway", Vector3.new(10, 16, 4), at * CFrame.new(0, 8.6, 0), m)
 	tag(door, "IslandPortal", { StageId = stageId, To = to, Back = po.back == true })
+	-- QA4: world-vertical ends, set AFTER parenting (the keystone is turned 45 degrees; a WorldPosition set on an
+	-- unparented attachment became a tilted local offset: the diagonal streak). Shared/Logic/IslandPortal.BEACON.
+	local B = IslandPortal.BEACON
+	local e0, e1 = IslandPortal.beaconEnds(key.Position.X, key.Position.Y, key.Position.Z)
 	local a0 = Instance.new("Attachment")
 	a0.Name = "BeaconFrom"
-	a0.Position = Vector3.new(0, 3, 0)
 	a0.Parent = key
+	a0.WorldPosition = Vector3.new(e0[1], e0[2], e0[3])
 	local a1 = Instance.new("Attachment")
 	a1.Name = "BeaconTo"
-	a1.WorldPosition = key.Position + Vector3.new(0, 400, 0)
 	a1.Parent = key
+	a1.WorldPosition = Vector3.new(e1[1], e1[2], e1[3])
 	local beam = Instance.new("Beam")
 	beam.Name = "Beacon"
 	beam.Attachment0, beam.Attachment1 = a0, a1
-	beam.Width0, beam.Width1 = 4, 2
+	beam.Width0, beam.Width1 = B.width.beacon[1], B.width.beacon[2]
 	beam.FaceCamera = true
 	beam.LightEmission = 1
+	beam.Brightness = B.brightness
 	beam.Color = ColorSequence.new(PORTAL_TRIM)
-	beam.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.15), NumberSequenceKeypoint.new(1, 1) })
+	local kps = {}
+	for _, k in B.transparency do
+		table.insert(kps, NumberSequenceKeypoint.new(k[1], k[2]))
+	end
+	beam.Transparency = NumberSequence.new(kps)
 	beam.Segments = 1
 	beam.Enabled = false
 	beam.Parent = key
@@ -831,7 +842,7 @@ function BuildStages.buildStage(stageId: string, layoutOverride: any?): (Model, 
 	end
 	local gp = rolePiece(placed, "gliderPad", nil)
 	local glider = f.gliderPad or (gp and { p = gp.pc.p, yaw = gp.pc.yaw })
-	-- pass 11 island11: an island portal replaces the summit glider (the pad art stays as the portal's floor)
+	-- pass 11 island11: an island portal replaces the summit glider (QA4: the leftover pad art is gone from those summits)
 	if glider and not f.islandPortal then
 		local part = invisiblePart("GliderPad", Vector3.new(8, 1, 8), padTop(glider.p, glider.yaw, "gliderPad", glider.kit or DEFAULT_KIT.glider), func)
 		part.CanTouch = true

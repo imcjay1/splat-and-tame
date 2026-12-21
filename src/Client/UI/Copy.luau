@@ -171,6 +171,7 @@ Copy.goals = {
 	TamesFor = "Tame {n} {n|creature|creatures} to open {stage}",
 	UpgradeFor = "Raise {upgrade} to level {level} for {stage}",
 	IndexFor = "Find {n} {island} species for {stage}",
+	LevelFor = "Reach level {level} for {stage}",
 	RebirthFor = "Rebirth {n} {n|time|times} to open {stage}",
 	SaveFor = "Save {coins} coins for {stage}",
 	UnlockReady = "Open {stage} at its gate",

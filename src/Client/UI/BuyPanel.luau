@@ -38,6 +38,7 @@ local scaleObj: UIScale? = nil
 local current: Spec? = nil
 local refs: any = nil
 local holdToken = 0
+local lastActive = -math.huge -- QA4: os.clock() of the last show, hide or buy (UI/OpenGuard fall-through rule)
 
 local function ensure(): (ScreenGui, Frame)
 	if gui and gui.Parent and root then
@@ -62,7 +63,7 @@ local function dockCtx(): any
 	local hud = Layout.hud(info, 6, OPTS)
 	local z = Layout.phoneZones(info)
 	return {
-		viewW = info.viewW, viewH = info.viewH, form = info.form, compact = info.compact, xpTop = hud.xp.y,
+		viewW = info.viewW, viewH = info.viewH, form = info.form, compact = info.compact, xpTop = PromptModel.xpClearTop(hud.xp, hud.xpScale),
 		stickRight = z.stick.x + z.stick.w, jumpLeft = z.jump.x, margin = 8, scale = info.scale,
 	}
 end
@@ -77,6 +78,7 @@ local function startHold()
 	if not spec then
 		return
 	end
+	lastActive = os.clock()
 	stopHold()
 	local token = holdToken
 	spec.buy(1)
@@ -148,11 +150,13 @@ local function build()
 	b1.MouseLeave:Connect(stopHold)
 	b10.Activated:Connect(function()
 		if current then
+			lastActive = os.clock()
 			current.buy(10)
 		end
 	end)
 	bm.Activated:Connect(function()
 		if current then
+			lastActive = os.clock()
 			current.buy(0)
 		end
 	end)
@@ -206,6 +210,7 @@ local function onAction(_: string, state: Enum.UserInputState, input: InputObjec
 	end
 	if input.KeyCode == Enum.KeyCode.ButtonY then
 		if state == Enum.UserInputState.Begin then
+			lastActive = os.clock()
 			current.buy(0)
 		end
 		return Enum.ContextActionResult.Sink
@@ -224,6 +229,7 @@ function BuyPanel.show(spec: Spec)
 	end
 	stopHold()
 	current = spec
+	lastActive = os.clock()
 	build()
 	BuyPanel.refresh()
 	Motion.popIn(refs.holder, { from = 0.9 })
@@ -236,6 +242,7 @@ function BuyPanel.hide(key: string?)
 	end
 	stopHold()
 	current = nil
+	lastActive = os.clock()
 	ContextActionService:UnbindAction(ACTION)
 	if refs and refs.holder then
 		refs.holder:Destroy()
@@ -263,6 +270,15 @@ function BuyPanel.rect(): { x: number, y: number, w: number, h: number }?
 	end)
 	local inset = if okI and topLeft then topLeft else Vector2.zero
 	return { x = p.X + inset.X, y = p.Y + inset.Y, w = sz.X, h = sz.Y }
+end
+
+-- QA4: is the panel up, and seconds since it last showed, hid or bought (UI/OpenGuard).
+function BuyPanel.isOpen(): boolean
+	return current ~= nil and BuyPanel.rect() ~= nil
+end
+
+function BuyPanel.sinceActive(): number
+	return os.clock() - lastActive
 end
 
 function BuyPanel.setVisible(on: boolean)

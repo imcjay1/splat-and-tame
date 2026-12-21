@@ -791,6 +791,7 @@ local function runOne(item: CinematicQueue.Item)
 	local extent = 4
 	local modelSize = Vector3.new(4, 4, 4)
 	local havePivot = false -- true once the pivot is the creature
+	local headY: number? = nil -- QA4: the head's height (Head part or a Head/Face attachment), for the face framing
 	local function resolveTarget(): Model?
 		local uid = result.uid
 		local live = findCreature(uid)
@@ -845,6 +846,18 @@ local function runOne(item: CinematicQueue.Item)
 			if okB then
 				pivot, modelSize, havePivot = (cf :: CFrame).Position, size :: Vector3, true
 				extent = math.max(modelSize.X, modelSize.Y, modelSize.Z)
+				headY = nil
+				local head = m:FindFirstChild("Head", true)
+				if head and head:IsA("BasePart") then
+					headY = head.Position.Y
+				else
+					for _, d in m:GetDescendants() do
+						if d:IsA("Attachment") and (d.Name == "HeadAttachment" or d.Name == "FaceAttachment" or d.Name == "FaceFrontAttachment" or d.Name == "Head") then
+							headY = d.WorldPosition.Y
+							break
+						end
+					end
+				end
 			end
 		end
 	end
@@ -876,7 +889,6 @@ local function runOne(item: CinematicQueue.Item)
 			end
 		end
 	end
-	local style = CinematicStyle.camera
 	local startOffset = prevCf.Position - pivot
 	local flat = Vector3.new(startOffset.X, 0, startOffset.Z)
 	local baseYaw = if flat.Magnitude > 0.1 then math.atan2(flat.X, flat.Z) else math.atan2(-prevCf.LookVector.X, -prevCf.LookVector.Z)
@@ -1402,11 +1414,14 @@ local function runOne(item: CinematicQueue.Item)
 			camera.FieldOfView = prevFov + frame.fovDelta * blend * (if reduced then 0.5 else 1)
 			if plan.camera == "Orbit" then
 				camera.CameraType = Enum.CameraType.Scriptable
-				local dist = CameraRig.distance(modelSize.X, modelSize.Y, modelSize.Z, frame.dolly, style)
+				-- QA4: FOV-based radius, the whole silhouette at 45-55% of the screen height (the dolly moves inside
+				-- that band), looking slightly up at the face (CineTarget framing rules)
 				local floor = CameraRig.floorFor(CameraRig.boundingRadius(modelSize.X, modelSize.Y, modelSize.Z))
-				local height = math.max(style.minHeight, extent * style.heightScale)
-				local lx, ly, lz = CineTarget.lookPoint(pivot.X, pivot.Y, pivot.Z, modelSize.Y)
-				local look = Vector3.new(lx, ly, lz) -- the pivot is the box centre now, not the feet
+				local sil = CineTarget.silhouette(modelSize.X, modelSize.Y, modelSize.Z)
+				local dist = math.max(CineTarget.distanceFor(sil, camera.FieldOfView, CineTarget.fillFor(frame.dolly)), floor)
+				local ly = CineTarget.faceLookY(pivot.Y, modelSize.Y, headY)
+				local look = Vector3.new(pivot.X, ly, pivot.Z)
+				local height = (ly - pivot.Y) + CineTarget.cameraRise(dist, ly, pivot.Y - modelSize.Y / 2)
 				local function spot(yaw: number, h: number): Vector3
 					local ox, oz = CameraRig.orbitOffset(yaw, dist)
 					return pivot + Vector3.new(ox, h, oz)

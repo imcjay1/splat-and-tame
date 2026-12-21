@@ -220,6 +220,18 @@ end)
 Leaderboard.init(root)
 Stands.init()
 require(script.Parent.StandGate).init() -- pass 11: locked stands are absent
+require(script.Parent.CameraClear).init() -- QA4: stand, altar and portal art never hides the player from the camera
+-- QA4: full-screen panels open only from a deliberate tap, never over another panel or the BuyPanel (UI/OpenGuard)
+do
+	local BuyPanelMod = require(script.Parent.BuyPanel)
+	require(script.Parent.OpenGuard).setProbes({
+		current = function(): string?
+			return Panels.current()
+		end,
+		buyPanelOpen = BuyPanelMod.isOpen,
+		sinceBuyPanel = BuyPanelMod.sinceActive,
+	})
+end
 require(UI.FindThings).init() -- pass 11: a sign over every egg altar, and the nearest-altar / stand arrow
 local StandSigns = require(UI.StandSigns)
 StandSigns.init(Stands.levelFor)

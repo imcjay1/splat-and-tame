@@ -187,6 +187,24 @@ local function fxFor(p: Portal)
 	local key = m and m:FindFirstChild("Keystone")
 	local beam = key and key:FindFirstChild("Beacon")
 	p.beam = if beam and beam:IsA("Beam") then beam else nil
+	-- QA4: make the beacon world-vertical whatever the build (old builds stored a tilted top end: a diagonal streak)
+	if p.beam and key and key:IsA("BasePart") then
+		local b = p.beam :: Beam
+		local e0, e1 = IslandPortal.beaconEnds(key.Position.X, key.Position.Y, key.Position.Z)
+		if b.Attachment0 then
+			b.Attachment0.WorldPosition = Vector3.new(e0[1], e0[2], e0[3])
+		end
+		if b.Attachment1 then
+			b.Attachment1.WorldPosition = Vector3.new(e1[1], e1[2], e1[3])
+		end
+		local kps = {}
+		for _, k in IslandPortal.BEACON.transparency do
+			table.insert(kps, NumberSequenceKeypoint.new(k[1], k[2]))
+		end
+		b.Transparency = NumberSequence.new(kps)
+		b.Brightness = IslandPortal.BEACON.brightness
+		b.FaceCamera = true
+	end
 	local tint = tintOf(p.to)
 	p.emitter = Ui.make("ParticleEmitter", {
 		Name = "PortalSwirl", Texture = SPARKLE, Color = ColorSequence.new(tint, Color3.new(1, 1, 1)), LightEmission = 1,
@@ -226,11 +244,12 @@ local function applyLook(p: Portal, state: string, cost: number)
 		p.beaconShown = beacon
 		local b = p.beam :: Beam
 		b.Enabled = beacon ~= nil
+		local W = IslandPortal.BEACON.width
 		if beacon == "beacon" then
-			b.Width0, b.Width1 = 4, 2
+			b.Width0, b.Width1 = W.beacon[1], W.beacon[2]
 			b.Color = ColorSequence.new(GOLD)
 		elseif beacon == "thread" then
-			b.Width0, b.Width1 = 0.8, 0.4
+			b.Width0, b.Width1 = W.thread[1], W.thread[2]
 			b.Color = ColorSequence.new(tintOf(p.to))
 		end
 	end
@@ -368,7 +387,7 @@ local function unlockSequence(p: Portal)
 		local b = p.beam :: Beam
 		b.Enabled = true
 		b.Color = ColorSequence.new(GOLD, tint)
-		b.Width0, b.Width1 = 8, 4
+		b.Width0, b.Width1 = IslandPortal.BEACON.width.burst[1], IslandPortal.BEACON.width.burst[2]
 	end
 	-- burst
 	at(S.burst)

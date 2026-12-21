@@ -155,6 +155,9 @@ function Goals.current(state: any, ctx: Ctx): Goal
 			elseif not r.ok and r.kind == "IndexSpecies" then
 				local isl = r.islandId or stage.island
 				return { id = "IndexFor", params = { n = r.need, island = isl, stage = stage.displayName }, progress = r.have / math.max(r.need, 1), stageId = stage.id }
+			elseif not r.ok and r.kind == "PlayerLevel" then
+				-- QA4: reach the level first (tames give XP); never "open it at its gate" before the level is there
+				return { id = "LevelFor", params = { level = r.need, stage = stage.displayName }, progress = r.have / math.max(r.need, 1), stageId = stage.id }
 			elseif not r.ok and r.kind == "Rebirths" then
 				return { id = "RebirthFor", params = { n = r.need, stage = stage.displayName }, progress = r.have / math.max(r.need, 1), stageId = stage.id }
 			end
