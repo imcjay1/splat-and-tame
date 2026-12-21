@@ -10,18 +10,24 @@
 -- the tame itself: the anchor is the reveal's stand-in, the following pet, else the caught creature kept on screen as a
 -- client stand-in (StandIn: the server takes the real one away), a pen copy, its last spot or beside the player (a hatch);
 -- the player's character only when no model can be found. Only the hatch screen (it covers the world) makes it wait.
+-- 21 Dec: a first catch is told by the unlock moment itself (Cinematics), so "new" and "shiny" step aside for an animal
+-- that is having one, and every other popup waits while it plays and while a Legendary or better has the screen; it
+-- then plays on the same animal, which stays standing for it. A popup never opens before its picture has loaded.
 -- Never blocks input (nothing Active), never centre-screen, so it is allowed during the tutorial (it is wordless
 -- feedback, not a card: the tutorial hold covers centre-screen items only). Screen-level extras (flash, edge glow, shake)
 -- stay screen-level. One frame handler, connected only while a popup is up; every popup destroys itself.
 
+local ContentProvider = game:GetService("ContentProvider")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Audio = require(script.Parent.Audio)
+local CinematicState = require(script.Parent.CinematicState)
 local CreatureIcon = require(script.Parent.CreatureIcon)
 local FxScreen = require(script.Parent.FxScreen)
+local Perform = require(script.Parent.CinematicPerform)
 local Motion = require(script.Parent.Motion)
 local PetPopupModel = require(script.Parent.PetPopupModel)
 local StandIn = require(script.Parent.StandIn)
@@ -31,6 +37,7 @@ local Ui: any = require(script.Parent.UiKit)
 local Pets = script.Parent.Parent:WaitForChild("Pets")
 local PetDress = require(Pets:WaitForChild("PetDress")) :: any
 local TierFx = require(Pets:WaitForChild("TierFx")) :: any
+local RareSetFx = require(script.Parent.Parent:WaitForChild("Fx"):WaitForChild("RareSetFx"))
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config")) :: any
@@ -53,6 +60,8 @@ export type Spec = {
 local RAINBOW = { 0xFF4D4D, 0xFFB23D, 0xFFE84D, 0x4DE07A, 0x4DB8FF, 0x9A6BFF, 0xFF5FD2 }
 local UID_ATTRS = { "PetUid", "PenUid", World.CreatureAttributes.Uid }
 local TIER_STEP: { [string]: number } = { Gold = 1, Rainbow = 2, Cosmic = 3 } -- rungs of the climb
+local MOMENT_WAIT = 40 -- seconds a popup waits for unlock moments (a queue of long ones) before it plays anyway
+local PICTURE_WAIT = 0.7 -- seconds it waits for its icon to load
 local BUSY_WAIT = 12 -- seconds a popup waits for a cinematic or hatch on the same pet before it plays anyway
 
 local queue = PetPopupModel.newQueue()
@@ -123,7 +132,8 @@ function PetPopup.setCinematicProbe(fn: () -> boolean)
 	inCinematic = fn
 end
 
-type Track = { holder: Frame, part: BasePart, lift: number, last: Vector3, board: PetPopupModel.Board }
+-- still: a point that does not move, for a stand-in (its head bobs and hops; a popup that followed it would shake)
+type Track = { holder: Frame, part: BasePart, still: Vector3?, lift: number, last: Vector3, board: PetPopupModel.Board }
 local tracks: { [Track]: boolean } = {}
 local tracking: RBXScriptConnection? = nil
 
@@ -132,7 +142,9 @@ local function seat(t: Track)
 	if not cam then
 		return
 	end
-	if t.part.Parent then
+	if t.still then
+		t.last = t.still + Vector3.new(0, t.lift, 0)
+	elseif t.part.Parent then
 		t.last = t.part.Position + Vector3.new(0, t.lift, 0)
 	end
 	local vp = cam.ViewportSize
@@ -188,7 +200,7 @@ local function rootPart(m: Instance): BasePart?
 	return nil
 end
 
-type Anchor = { model: Instance, part: BasePart, top: number, fallback: boolean, held: string? }
+type Anchor = { model: Instance, part: BasePart, still: Vector3?, top: number, fallback: boolean, held: string? }
 
 local lastSeen: (uid: string) -> (Vector3?, Vector3?) = function()
 	return nil, nil
@@ -287,6 +299,11 @@ local function resolve(uid: string?, creatureId: string?): Anchor?
 		local cf, size = m:GetBoundingBox()
 		top = (cf.Position.Y + size.Y / 2) - p.Position.Y
 	end
+	local actor = StandIn.actor(held)
+	if actor then
+		-- its own floor point and size: the pose changes every frame
+		return { model = m, part = p, still = actor.base.Position, top = actor.size.Y * 1.12 + Perform.altitude(actor.move, actor.size.Y), fallback = fallback, held = held }
+	end
 	return { model = m, part = p, top = top, fallback = fallback, held = held }
 end
 
@@ -308,7 +325,7 @@ local function round(f: GuiObject)
 end
 
 -- The pet, big enough to break out over the medal's rim, with a soft shadow of itself so it stands off the face.
-local function iconInto(parent: GuiObject, spec: Spec): GuiObject
+local function iconInto(parent: GuiObject, spec: Spec): any
 	local ic = CreatureIcon.iconFor(Config.Icons, spec.creatureId, true)
 	local function make(z: number, off: number): any
 		local img: any
@@ -404,7 +421,7 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 	-- the box's bottom edge just clears the head and follows it (seat)
 	local lift = anchor.top + 0.4
 	local bb = frame({ Name = "PetPopup_" .. spec.kind, BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1) }, host())
-	local tr: Track = { holder = bb, part = anchor.part, lift = lift, last = anchor.part.Position + Vector3.new(0, lift, 0), board = board }
+	local tr: Track = { holder = bb, part = anchor.part, still = anchor.still, lift = lift, last = (anchor.still or anchor.part.Position) + Vector3.new(0, lift, 0), board = board }
 	track(tr)
 
 	local root = frame({ Name = "Root", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1) }, bb)
@@ -450,6 +467,7 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 	gl.Transparency = NumberSequence.new(0.45, 1)
 	gl.Parent = gloss
 	local pet = iconInto(badge, spec)
+	local picture = pet
 
 	-- paint the medal: a tier's art, or a rarity colour lit from above
 	local function paint(t: string?, hex: number)
@@ -576,7 +594,16 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 		end
 	end
 
-	-- pop in with overshoot
+	-- pop in with overshoot, once the picture is there
+	scale.Scale = 0
+	local asked = os.clock()
+	while picture:IsA("ImageLabel") and not picture.IsLoaded and os.clock() - asked < PICTURE_WAIT do
+		task.wait()
+	end
+	if not bb.Parent then
+		return
+	end
+	scale.Scale = 0.2
 	Motion.tween(scale, if reduced then 0.12 else 0.32, "back", { Scale = 1 })
 	if bloom and not reduced then
 		Motion.loop(bloom, 0.8, "sine", { Size = UDim2.fromScale(2.7, 2.7) }, true)
@@ -735,6 +762,11 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 			Motion.shake(root, { amplitude = if tier == "Cosmic" or spec.kind == "jackpot" then 10 else 6 })
 		end
 		if spec.kind == "caught" then
+			-- the short version of its unlock: a pop of its own paint where it stands
+			local at = anchor.still
+			if at and spec.creatureId then
+				pcall(RareSetFx.pop, spec.creatureId, at, anchor.top, spec.rank or 1)
+			end
 			ribbon.Visible = true
 			ribbon.Size = UDim2.fromScale(0.42, 0.22)
 			rs.Color = Ui.rgb(colour)
@@ -780,30 +812,52 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 end
 
 start = function(key: string, spec: Spec)
-	-- a cinematic or the hatch screen has this pet: wait (polled, not per frame) until it is done
-	local waited = 0
-	local function go()
-		if panelOpen() and spec.kind == "caught" then
-			finished(key) -- a repeat catch is only worth showing now
-			return
-		end
-		if (busy(spec.uid) or panelOpen()) and waited < BUSY_WAIT then
-			waited += 0.25
-			task.delay(0.25, go)
-			return
-		end
-		local anchor = resolve(spec.uid, spec.creatureId)
-		if not anchor then
-			finished(key)
-			return
-		end
-		local ok, err = pcall(play, key, spec, anchor)
-		if not ok then
-			warn("PetPopup: " .. tostring(err))
-			finished(key)
-		end
+	-- one frame first: this tame's unlock moment may only be about to be queued (listener order)
+	task.wait()
+	local uid = spec.uid
+	if uid and (spec.kind == "new" or spec.kind == "shiny") and CinematicState.covers(uid) then
+		finished(key) -- the moment says it, bigger
+		return
 	end
-	go()
+	local t0 = os.clock()
+	local kept = false
+	if uid and CinematicState.covers(uid) then
+		-- this very animal is on: hold on to it, so it is still standing there when its moment ends
+		CinematicState.wait(uid, true)
+		kept = StandIn.hold(uid, spec.creatureId, nil, false) ~= nil
+		while CinematicState.covers(uid) and os.clock() - t0 < MOMENT_WAIT do
+			task.wait(0.1)
+		end
+		CinematicState.wait(uid, false)
+	end
+	-- a Legendary or better has the screen, or the hatch does: wait (polled, not per frame) until it is done
+	while CinematicState.stage() and os.clock() - t0 < MOMENT_WAIT do
+		task.wait(0.2)
+	end
+	local t1 = os.clock()
+	if panelOpen() and spec.kind == "caught" then
+		if kept and uid then
+			StandIn.drop(uid)
+		end
+		finished(key) -- a repeat catch is only worth showing now
+		return
+	end
+	while (busy(uid) or panelOpen()) and os.clock() - t1 < BUSY_WAIT do
+		task.wait(0.25)
+	end
+	local anchor = resolve(uid, spec.creatureId)
+	if kept and uid then
+		StandIn.drop(uid) -- resolve has its own hold now
+	end
+	if not anchor then
+		finished(key)
+		return
+	end
+	local ok, err = pcall(play, key, spec, anchor)
+	if not ok then
+		warn("PetPopup: " .. tostring(err))
+		finished(key)
+	end
 end
 
 -- Show a popup above the pet. Returns "show", "queued" or "dropped" (PetPopupModel.push).
@@ -813,6 +867,12 @@ function PetPopup.show(spec: Spec): string
 	end
 	local key = spec.uid or "self"
 	StandIn.link(spec.uid, spec.wildUid)
+	local icon = CreatureIcon.iconFor(Config.Icons, spec.creatureId, true)
+	if icon then
+		task.spawn(function()
+			pcall(ContentProvider.PreloadAsync, ContentProvider, { icon.image }) -- asked for now, needed in a moment
+		end)
+	end
 	if spec.uid and not PetPopupModel.firstTime(queue, key, spec.kind) then
 		return "dropped"
 	end

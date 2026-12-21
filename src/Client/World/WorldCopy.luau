@@ -7,17 +7,9 @@ return {
 	gateObject = "{name}",
 	chestAction = "Open chest",
 	chestObject = "Paint Chest",
-	-- pass 9 hub: H_WayPost signpost boards (hub.json role waypost:<upper>:<lower>)
-	signs = {
-		Bridge = "Puff Bridge",
-		Plaza = "Plaza",
-		Shop = "Pod Shop",
-		Plots = "Home Plots",
-		Portals = "Portals",
-	},
-	-- pass 9 hub: the sign over each pen ({name} = the owner's display name, {rate} = coins per second)
-	penOwner = "{name}'s Pen",
-	penYours = "Your Pen",
+	-- isle5: the name plate on each pet stage ({name} = the owner's display name, {rate} = coins per second)
+	penOwner = "{name}'s Pets",
+	penYours = "Your Pets",
 	penRate = "+{rate} / sec",
 	penFree = "Free Plot",
 	plotUpgraded = "Plot upgraded!",

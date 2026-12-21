@@ -14,6 +14,9 @@ local Workspace = game:GetService("Workspace")
 local FxKit = require(script.Parent.FxKit)
 local FxRarity = require(script.Parent.FxRarity)
 
+-- Which animals are getting their own unlock moment right now (UI/CinematicState, plain state with no requires).
+local State = require(script.Parent.Parent:WaitForChild("UI"):WaitForChild("CinematicState"))
+
 local Cfg = FxKit.cfg
 local player = Players.LocalPlayer
 
@@ -191,8 +194,9 @@ function FxTame.arrive(pos: Vector3, rarity: string?, scale: number?)
 end
 
 ---------------------------------------------------------------- the whole moment
--- Fx.play("tame", { pos?, part?, rarity, colour?, scale? }): splat at pos (or the part), swirl and trail on
--- the part when given, the landing burst when the part goes away.
+-- Fx.play("tame", { pos?, part?, rarity, colour?, scale?, quiet? }): splat at pos (or the part), swirl and trail on
+-- the part when given, the landing burst when the part goes away. quiet: the animal is having its unlock moment on
+-- the spot (Fx/RareSetFx paints that), so nothing swirls round a bubble the player cannot see; only the landing plays.
 function FxTame.play(opts: any)
 	local part: BasePart? = if typeof(opts.part) == "Instance" and opts.part:IsA("BasePart") then opts.part else nil
 	local pos: Vector3? = if typeof(opts.pos) == "Vector3" then opts.pos elseif part then part.Position else nil
@@ -201,10 +205,16 @@ function FxTame.play(opts: any)
 	end
 	local scale = opts.scale or 1
 	local paint = if type(opts.colour) == "number" then FxKit.c3(opts.colour) elseif typeof(opts.colour) == "Color3" then opts.colour else nil
-	FxTame.splat(pos, opts.rarity, scale, paint)
+	local quiet = opts.quiet == true
+	if not quiet then
+		FxTame.splat(pos, opts.rarity, scale, paint)
+	end
 	if part then
-		FxTame.swirl(part, opts.rarity, scale)
-		local stop = FxTame.trail(part, opts.rarity, scale)
+		local stop = function() end
+		if not quiet then
+			FxTame.swirl(part, opts.rarity, scale)
+			stop = FxTame.trail(part, opts.rarity, scale)
+		end
 		local last = part.Position
 		FxKit.every(function(_dt, age)
 			if part.Parent and part:IsDescendantOf(Workspace) and age < 12 then
@@ -245,6 +255,7 @@ local function onBubbleModel(model: Instance)
 				part = bubble,
 				rarity = if type(rarity) == "string" then rarity else "Common",
 				scale = if own then 1 else Cfg.othersScale,
+				quiet = own and State.covers(uid),
 				colour = if own then player:GetAttribute("PaintColour") else nil,
 			})
 		end)

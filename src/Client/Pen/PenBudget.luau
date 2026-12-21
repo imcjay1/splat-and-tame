@@ -8,7 +8,7 @@
 local PenBudget = {}
 
 PenBudget.MAX_FULL = 8
-PenBudget.NEAR_RADIUS = 120 -- studs from the camera; beyond this nothing animates
+PenBudget.NEAR_RADIUS = 160 -- studs from the camera; beyond this nothing animates
 PenBudget.SLOW_INTERVAL = 0.1 -- 10 Hz
 PenBudget.COIN_EVERY = 2 -- seconds between one pet's coin pops ...
 PenBudget.COINS_AT_ONCE = 8 -- ... stretched so no more than this many pop per second in a big pen
@@ -127,8 +127,9 @@ function PenBudget.formatCoins(n: number): string
 		return string.format("+%.1fB", n / 1e9)
 	elseif n >= 1e6 then
 		return string.format("+%.1fM", n / 1e6)
-	elseif n >= 1e4 then
-		return string.format("+%.1fK", n / 1e3)
+	elseif n >= 1e3 then
+		-- "+8K", not "+8000" (isle5)
+		return (string.gsub(string.format("+%.1fK", n / 1e3), "%.0K", "K"))
 	elseif n >= 100 or math.abs(n - math.floor(n + 0.5)) < 0.05 then
 		return string.format("+%d", math.floor(n + 0.5))
 	end
@@ -156,6 +157,64 @@ function PenBudget.nextShimmerDelay(rank: number, rand: () -> number): number?
 	end
 	local base = if rank >= 7 then 4 elseif rank == 6 then 6 else 8
 	return base + rand() * base
+end
+
+-- What a roaming walker does when it has stood long enough. calm (reduced motion or Low effects) never chases
+-- or runs up to a neighbour; alone there is nobody to do either with.
+function PenBudget.pickIdle(rand: () -> number, calm: boolean, hasPartner: boolean): string
+	local r = rand()
+	if r < 0.62 then
+		return "walk"
+	elseif r < 0.72 then
+		return "look"
+	elseif r < 0.82 then
+		return "eat"
+	elseif r < 0.88 then
+		return "play"
+	end
+	if calm or not hasPartner then
+		return "walk"
+	end
+	return if r < 0.96 then "meet" else "chase"
+end
+
+------------------------------------------------------------------------ one star at a time
+-- The plinth pets take turns to show off, so a pen of rares never turns into everyone moving at once.
+PenBudget.STAR_GAP = 2.5 -- seconds between turns, plus up to as much again
+PenBudget.STAR_MAX_TURN = 30 -- a turn that never reports back (blocked, far away) is dropped
+
+export type Stars = { current: number?, since: number, nextAt: number, last: number }
+
+function PenBudget.newStars(now: number): Stars
+	return { current = nil, since = now, nextAt = now + PenBudget.STAR_GAP, last = 0 }
+end
+
+function PenBudget.endTurn(s: Stars, now: number, rand: () -> number)
+	s.current = nil
+	s.nextAt = now + PenBudget.STAR_GAP * (1 + rand())
+end
+
+-- ids: the plinth pets able to perform, ascending. Returns the id whose turn starts now, or nil. Turns go round.
+function PenBudget.nextStar(s: Stars, ids: { number }, now: number, rand: () -> number): number?
+	local cur = s.current
+	if cur then
+		if now - s.since >= PenBudget.STAR_MAX_TURN or not table.find(ids, cur) then
+			PenBudget.endTurn(s, now, rand)
+		end
+		return nil
+	end
+	if now < s.nextAt or #ids == 0 then
+		return nil
+	end
+	local pick = ids[1]
+	for _, id in ids do
+		if id > s.last then
+			pick = id
+			break
+		end
+	end
+	s.current, s.since, s.last = pick, now, pick
+	return pick
 end
 
 function PenBudget.isFreshArrival(age: number, window: number): boolean

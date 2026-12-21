@@ -1,7 +1,8 @@
 --!strict
 -- Pen creature wandering, on the XZ plane. Pure: no requires, no Roblox globals.
 -- A pen creature idles, sometimes turns on the spot, then walks to a nearby point inside the pen,
--- and turns to face a look target (the player, or a new arrival) when it is given one.
+-- and turns to face a look target (the player, or a new arrival) when it is given one. Walking is
+-- always along the way it faces (no sliding, no moonwalking) and steers round other bodies.
 --
 -- Yaw convention matches CFrame.Angles(0, yaw, 0): it looks along (-sin yaw, -cos yaw), the same as
 -- the server's Steering. Pen rectangles use the Zones convention: local (lx, lz) -> world
@@ -33,7 +34,11 @@ export type State = {
 	tx: number,
 	tz: number,
 	faceYaw: number, -- where an idle creature wants to face when it has no look target
+	side: number, -- which way it last went round an obstacle (1 or -1), so it does not dither
 }
+
+-- Something a walker must not walk into: another pet, or a plinth. A plinth carries its owner's id negated.
+export type Body = { id: number, x: number, z: number, r: number }
 
 PenWander.DEFAULT_PARAMS = {
 	margin = 1.5,
@@ -65,30 +70,30 @@ function PenWander.rect(cx: number, cz: number, sx: number, sz: number, yaw: num
 	return { cx = cx, cz = cz, hx = sx * 0.5, hz = sz * 0.5, cos = math.cos(yaw), sin = math.sin(yaw) }
 end
 
-local function toLocal(r: Rect, x: number, z: number): (number, number)
+function PenWander.toLocal(r: Rect, x: number, z: number): (number, number)
 	local dx, dz = x - r.cx, z - r.cz
 	return dx * r.cos - dz * r.sin, dx * r.sin + dz * r.cos
 end
 
-local function toWorld(r: Rect, lx: number, lz: number): (number, number)
+function PenWander.toWorld(r: Rect, lx: number, lz: number): (number, number)
 	return r.cx + lx * r.cos + lz * r.sin, r.cz - lx * r.sin + lz * r.cos
 end
 
 -- Nearest point inside the rectangle shrunk by margin (never past the centre line).
 function PenWander.clamp(r: Rect, x: number, z: number, margin: number): (number, number)
-	local lx, lz = toLocal(r, x, z)
+	local lx, lz = PenWander.toLocal(r, x, z)
 	local mx, mz = math.max(0, r.hx - margin), math.max(0, r.hz - margin)
-	return toWorld(r, math.clamp(lx, -mx, mx), math.clamp(lz, -mz, mz))
+	return PenWander.toWorld(r, math.clamp(lx, -mx, mx), math.clamp(lz, -mz, mz))
 end
 
 function PenWander.contains(r: Rect, x: number, z: number, margin: number): boolean
-	local lx, lz = toLocal(r, x, z)
+	local lx, lz = PenWander.toLocal(r, x, z)
 	return math.abs(lx) <= math.max(0, r.hx - margin) + 1e-6 and math.abs(lz) <= math.max(0, r.hz - margin) + 1e-6
 end
 
 function PenWander.randomPoint(r: Rect, margin: number, rand: () -> number): (number, number)
 	local mx, mz = math.max(0, r.hx - margin), math.max(0, r.hz - margin)
-	return toWorld(r, (rand() * 2 - 1) * mx, (rand() * 2 - 1) * mz)
+	return PenWander.toWorld(r, (rand() * 2 - 1) * mx, (rand() * 2 - 1) * mz)
 end
 
 -- A walk target between minStep and maxStep from (x, z) and inside the rectangle. Tries a few
@@ -139,6 +144,78 @@ function PenWander.wantsLook(dist: number, wasLooking: boolean, enter: number, l
 	return dist <= enter
 end
 
+------------------------------------------------------------------------ walking
+-- True when moving from (x0, z0) to (x1, z1) stays clear of every other body. A pet already too close (a new
+-- layout can do that) may still move as long as it does not close in further, so nothing gets wedged.
+function PenWander.clear(bodies: { Body }, selfId: number, radius: number, x0: number, z0: number, x1: number, z1: number): boolean
+	for _, b in bodies do
+		if b.id ~= selfId and b.id ~= -selfId then
+			local need = radius + b.r
+			local ax, az = x1 - b.x, z1 - b.z
+			local d1 = ax * ax + az * az
+			local bx, bz = x0 - b.x, z0 - b.z
+			if d1 < need * need and d1 < bx * bx + bz * bz - 1e-9 then
+				return false
+			end
+		end
+	end
+	return true
+end
+
+local DETOURS = { 0, 0.7, -0.7, 1.4, -1.4, 2.1, -2.1 }
+
+-- One step towards (tx, tz): turn first, then move along the heading only. Returns the distance moved, whether it
+-- has arrived, and whether something (wall or body) is in the way.
+function PenWander.walk(s: State, dt: number, tx: number, tz: number, speed: number, turnRate: number, r: Rect, margin: number, arrive: number, bodies: { Body }?, selfId: number?, radius: number?): (number, boolean, boolean)
+	local dx, dz = tx - s.x, tz - s.z
+	local dist = math.sqrt(dx * dx + dz * dz)
+	if dist <= arrive then
+		return 0, true, false
+	end
+	local want = PenWander.yawTo(dx, dz)
+	local id, body = selfId or 0, radius or 0
+	-- a pet that starts outside (bigger after a relayout) must be allowed to walk back in
+	local inside = PenWander.contains(r, s.x, s.z, margin)
+	local probe = math.min(dist, math.max(1.5, speed * 0.6))
+	local near = math.min(probe, speed * dt)
+	local chosen: number? = nil
+	for _, off in DETOURS do
+		local h = want + off * s.side
+		local fx, fz = -math.sin(h), -math.cos(h)
+		local px, pz = s.x + fx * probe, s.z + fz * probe
+		-- the very next step must be clear too: a long probe can pass a tangent that a short step would cut into
+		if (not inside or PenWander.contains(r, px, pz, margin))
+			and (bodies == nil or (PenWander.clear(bodies, id, body, s.x, s.z, px, pz)
+				and PenWander.clear(bodies, id, body, s.x, s.z, s.x + fx * near, s.z + fz * near))) then
+			chosen = h
+			if off < 0 then
+				s.side = -s.side
+			end
+			break
+		end
+	end
+	if chosen == nil then
+		s.yaw = PenWander.turnToward(s.yaw, want, turnRate * dt)
+		return 0, false, true
+	end
+	s.yaw = PenWander.turnToward(s.yaw, chosen, turnRate * dt)
+	-- tighter alignment close to the target, so it cannot circle it for ever
+	local limit = if dist < 1.5 then 0.25 else 0.6
+	if math.abs(PenWander.angleDiff(s.yaw, chosen)) > limit then
+		return 0, false, false
+	end
+	local step = math.min(dist, speed * dt)
+	local nx, nz = s.x - math.sin(s.yaw) * step, s.z - math.cos(s.yaw) * step
+	if inside and not PenWander.contains(r, nx, nz, margin) then
+		return 0, false, true
+	end
+	if bodies and not PenWander.clear(bodies, id, body, s.x, s.z, nx, nz) then
+		return 0, false, true
+	end
+	s.x, s.z = nx, nz
+	return step, false, false
+end
+
 ------------------------------------------------------------------------ state machine
 function PenWander.new(x: number, z: number, yaw: number, rand: () -> number, p: Params): State
 	return {
@@ -150,6 +227,7 @@ function PenWander.new(x: number, z: number, yaw: number, rand: () -> number, p:
 		tx = x,
 		tz = z,
 		faceYaw = yaw,
+		side = 1,
 	}
 end
 
@@ -186,23 +264,11 @@ function PenWander.step(s: State, dt: number, p: Params, r: Rect, rand: () -> nu
 		return 0
 	end
 
-	-- Walk: turn first, then go; a big heading error means a pivot on the spot
-	local dx, dz = s.tx - s.x, s.tz - s.z
-	local dist = math.sqrt(dx * dx + dz * dz)
-	if dist <= p.arriveDist then
+	local moved, arrived, blocked = PenWander.walk(s, dt, s.tx, s.tz, p.speed, p.turnRate, r, p.margin, p.arriveDist)
+	if arrived or blocked then
 		startIdle(s, p, rand)
-		return 0
 	end
-	local want = PenWander.yawTo(dx, dz)
-	s.yaw = PenWander.turnToward(s.yaw, want, turn)
-	if math.abs(PenWander.angleDiff(s.yaw, want)) > 0.7 then
-		return 0
-	end
-	local step = math.min(dist, p.speed * dt)
-	local nx, nz = PenWander.clamp(r, s.x + dx / dist * step, s.z + dz / dist * step, p.margin)
-	local mx, mz = nx - s.x, nz - s.z
-	s.x, s.z = nx, nz
-	return math.sqrt(mx * mx + mz * mz)
+	return moved
 end
 
 return PenWander

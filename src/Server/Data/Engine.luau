@@ -12,7 +12,7 @@
 type Dict = { [string]: any }
 -- QuestFlow: 12 Dec quests, optional (no hooks without it). Pass4: pass 4 rules (Server/Data/Pass4), optional the
 -- same way so older test set-ups still build an Engine.
-export type Deps = { Config: any, Logic: any, PlayerData: any, QuestFlow: any?, Pass4: any?, LuckTier: any? }
+export type Deps = { Config: any, Logic: any, PlayerData: any, QuestFlow: any?, Pass4: any?, LuckTier: any?, IsReady: ((creature: any) -> boolean)? }
 export type ActionResult = { ok: boolean, code: string, data: any? }
 
 local Engine = {}
@@ -625,6 +625,45 @@ function Engine.create(deps: Deps)
 	end
 
 	------------------------------------------------------------------ tames
+	-- A species with no model must never be rolled. deps.IsReady answers that; without it (tests) all are ready.
+	local function rollable(): { any }
+		local isReady = deps.IsReady
+		if isReady == nil then
+			return Config.Creatures
+		end
+		local out = {}
+		for _, c in Config.Creatures do
+			if isReady(c) then
+				table.insert(out, c)
+			end
+		end
+		return out
+	end
+
+	-- A stage's weights and species without the unready ones; a rarity left with no species drops out.
+	local function readyStage(weights: { [string]: number }, species: { string }): ({ [string]: number }, { string })
+		local isReady = deps.IsReady
+		if isReady == nil then
+			return weights, species
+		end
+		local list: { string } = {}
+		local has: { [string]: boolean } = {}
+		for _, id in species do
+			local c = Config.CreatureById[id]
+			if c and isReady(c) then
+				table.insert(list, id)
+				has[c.rarity] = true
+			end
+		end
+		local out: { [string]: number } = {}
+		for rarity, w in weights do
+			if has[rarity] then
+				out[rarity] = w
+			end
+		end
+		return out, list
+	end
+
 	-- Stage the tame counts for (world spec 4.5.1): the caller's stageOrder when it is a real stage, else a
 	-- hub egg: the player's highest stage minus Economy.stage.hubEggStageOffset, never below stage 1.
 	local function tameStageOrder(s: Dict, requested: any): number
@@ -749,22 +788,30 @@ function Engine.create(deps: Deps)
 			-- ceiling, and the Shiny and Gold odds of that island.
 			local island, index = stage.island, stage.index
 			local rank = Config.RarityById[rarity].rank
+			-- Set 3: stage-locked species need the creature to have stood on this very stage (Creatures passes
+			-- tameStageId; flocks never count, and a capped stage order no longer matches)
+			local here = input.source ~= "Flock" and input.tameStageId == stage.id
 			-- Team Tame assists (pass 9, R7) never roll the upgrade: the finisher keeps the Mythic or Secret chance
 			if rank < 6 and input.source ~= "Alpha" and input.assist ~= true then
 				local every = L.Rolls.pityThreshold(Config.Rarities, Tables, island, index, "Mythic")
 				local force = every > 0 and (d.pity.sinceMythic or 0) + 1 >= every
-				local upgrade = L.Rolls.rollTameUpgradeAt(Config.Rarities, Tables, island, index, luck, ctx.rng, force)
-				if upgrade ~= nil then
-					rarity, creatureId = upgrade, L.Rolls.pickRareSpecies(Config.Creatures, upgrade, ctx.rng)
-					oddsOneIn = L.Rolls.bandOddsOneIn(Config.Rarities, Tables, stage.rarityWeights, rarity, island, index, luck)
+				local pool = rollable()
+				local upgrade, lockedOnly, openOneIn, generalOnly = L.Rolls.rollStageUpgrade(Config.Rarities, Tables, pool, stage, here, luck, ctx.rng, force)
+				local pick = if upgrade ~= nil then L.Rolls.pickRareSpecies(pool, upgrade, ctx.rng, island, if here and not generalOnly then stage.id else nil, lockedOnly) else nil
+				if pick ~= nil then
+					rarity, creatureId = upgrade :: string, pick
+					oddsOneIn = openOneIn or L.Rolls.bandOddsOneIn(Config.Rarities, Tables, stage.rarityWeights, rarity, island, index, luck)
 					bandUpgraded = true
 					forcedByPity = force
 				end
 			end
 			-- Ceiling backstop: nothing above the band's best rarity is ever handed out, from any source (a
 			-- lure, a pity spawn, a flock or an old island-less roll). It becomes the best the stage can give.
-			if input.allowAboveCeiling ~= true and not L.Rolls.allowedAt(Config.Rarities, Tables, island, index, rarity) then
-				local id, r = L.Rolls.pickAtOrBelow(Config.Rarities, Config.Creatures, stage.species, L.Rolls.ceilingRank(Config.Rarities, Tables, island, index), ctx.rng)
+			local def = Config.CreatureById[creatureId]
+			local lockedHere = here and L.Rolls.lockedTo(def, stage.id)
+			local strayed = def.rareStages ~= nil and not lockedHere
+			if input.allowAboveCeiling ~= true and (strayed or (not lockedHere and not L.Rolls.allowedAt(Config.Rarities, Tables, island, index, rarity))) then
+				local id, r = L.Rolls.pickAtOrBelow(Config.Rarities, rollable(), stage.species, L.Rolls.ceilingRank(Config.Rarities, Tables, island, index), ctx.rng)
 				if id ~= nil and r ~= nil then
 					creatureId, rarity, bandUpgraded, forcedByPity = id, r, false, false
 					oddsOneIn = L.Rolls.bandOddsOneIn(Config.Rarities, Tables, stage.rarityWeights, rarity, island, index, luck)
@@ -1174,7 +1221,8 @@ function Engine.create(deps: Deps)
 		if pass4 then
 			pMythic, pSecret = L.Rolls.bandUpgradeChances(Config.Rarities, Tables, stage.island, stage.index, luck)
 		end
-		return L.PodOdds.wire(L.PodOdds.rows(Config.Rarities, Config.Creatures, weights, species, luck, pMythic, pSecret))
+		weights, species = readyStage(weights, species)
+		return L.PodOdds.wire(L.PodOdds.rows(Config.Rarities, rollable(), weights, species, luck, pMythic, pSecret))
 	end
 
 	-- One roll from a stage's own species list and weights, then that band's Mythic and Secret roll and the
@@ -1196,21 +1244,27 @@ function Engine.create(deps: Deps)
 		if next(weights) == nil then
 			return nil
 		end
+		weights, species = readyStage(weights, species)
+		if next(weights) == nil then
+			return nil
+		end
 		local rarity = L.Rolls.pickStageRarity(Config.Rarities, weights, luck, ctx.rng)
 		local creatureId = L.Rolls.pickStageSpecies(Config.Creatures, species, rarity, if useSpotlight then stage.spotlight else nil, ctx.rng)
 		local oddsOneIn
 		if pass4 then
 			local upgrade = L.Rolls.rollTameUpgradeAt(Config.Rarities, Tables, stage.island, stage.index, luck, ctx.rng, false)
-			if upgrade then
-				rarity = upgrade
-				creatureId = L.Rolls.pickRareSpecies(Config.Creatures, upgrade, ctx.rng)
+			-- no stageId: a pod never gives a stage-locked species
+			local pick = if upgrade then L.Rolls.pickRareSpecies(rollable(), upgrade, ctx.rng, stage.island) else nil
+			if pick then
+				rarity, creatureId = upgrade :: string, pick
 			end
 			oddsOneIn = L.Rolls.bandOddsOneIn(Config.Rarities, Tables, weights, rarity, stage.island, stage.index, luck)
 		else
 			local upgrade = L.Rolls.rollTameUpgrade(Config.Rarities, luck, ctx.rng)
-			if upgrade then
-				rarity = upgrade
-				creatureId = L.Rolls.pickRareSpecies(Config.Creatures, upgrade, ctx.rng)
+			-- no stageId: a pod never gives a stage-locked species
+			local pick = if upgrade then L.Rolls.pickRareSpecies(rollable(), upgrade, ctx.rng, stage.island) else nil
+			if pick then
+				rarity, creatureId = upgrade :: string, pick
 			end
 			oddsOneIn = L.Rolls.stageOddsOneIn(Config.Rarities, weights, rarity, luck)
 		end

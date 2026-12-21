@@ -1,8 +1,8 @@
 --!strict
--- Plot decoration tiers (pass 9, world/hub9). Each plot's dressing (hub.json plot pieces with role decor1..decor3)
--- appears as its owner progresses: tier n shows when the owner's Pen Space level reaches penLevel[n] OR their rebirth
--- count reaches rebirths[n] (whichever comes first). Tier 0 (always shown) has no entry. Free plots show tier 0.
--- Read by src/Server/World/PlotDecor (via Logic in PlotDecorLogic). Economy owns the tuning.
+-- Plot tiers (pass 9, isle5). A plot's tier is the look of its pet stage (Logic/PetStage.THEMES: timber, stone, marble,
+-- gold, crystal). Tier n is reached when the owner's Pen Space level reaches penLevel[n] OR their rebirth count reaches
+-- rebirths[n], whichever comes first; a free plot shows tier 0. How many steps the stage has is separate: it follows
+-- the pen capacity (PetStage.rowsFor). Read by src/Server/World/PlotDecor (via PlotDecorLogic). Economy owns the tuning.
 
 export type PlotDecor = {
 	-- one entry per tier, tier 1 first; both lists the same length and non-decreasing
@@ -12,8 +12,8 @@ export type PlotDecor = {
 }
 
 local PlotDecor: PlotDecor = {
-	penLevel = { 3, 6, 10 }, -- tier 1 lanterns and tulips, tier 2 Kaizen banners and daisies, tier 3 trophy and flower bed
-	rebirths = { 1, 2, 3 },
+	penLevel = { 3, 6, 9, 12 }, -- stone, marble, gold, crystal
+	rebirths = { 1, 2, 3, 5 },
 	incomeRefreshSeconds = 2,
 }
 

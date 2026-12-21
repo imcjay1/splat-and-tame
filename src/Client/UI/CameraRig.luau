@@ -3,7 +3,7 @@
 -- scenery is in the way. No Roblox types, so Lune tests it. Cinematics does the raycasts and feeds the hit distance in.
 --
 -- The rules (QA test 2 issue 6, spec 5.2):
---  * the orbit radius scales with the model's bounding size, so a 1-stud Puff Bun and a 13-stud Tempest Whale both fit;
+--  * how far back it stands comes from CineTarget.distanceToFit, so a 1-stud Puff Bun and a 30-stud Secret both fit;
 --  * the camera is never inside the creature (a floor derived from its bounding radius) and never closer than 4 studs;
 --  * a wall between the look point and the wanted camera spot pulls the camera in to 1.5 studs before the hit;
 --  * if even that is closer than the floor, the caller keeps the opening yaw and lifts the camera by 4 studs.
@@ -20,30 +20,9 @@ function CameraRig.boundingRadius(sx: number, sy: number, sz: number): number
 	return 0.5 * math.sqrt(sx * sx + sy * sy + sz * sz)
 end
 
--- Distance that frames the creature at dolly 1. style = CinematicStyle.camera (minDistance, distanceScale, maxDistance).
-function CameraRig.frameDistance(extent: number, style: { minDistance: number, distanceScale: number, maxDistance: number }): number
-	return math.clamp(math.max(style.minDistance, extent * style.distanceScale), style.minDistance, style.maxDistance)
-end
-
 -- The closest the camera may get to the look point for a model of this bounding radius.
 function CameraRig.floorFor(boundRadius: number): number
 	return math.max(CameraRig.MIN_CLEAR, boundRadius * CameraRig.BODY_MARGIN + 1.5)
-end
-
--- Orbit radius for a model of size (sx, sy, sz) at a dolly multiplier. Never below the floor.
-function CameraRig.distance(sx: number, sy: number, sz: number, dolly: number, style: { minDistance: number, distanceScale: number, maxDistance: number }): number
-	local extent = math.max(sx, sy, sz, 0.5)
-	local want = CameraRig.frameDistance(extent, style) * dolly
-	return math.max(want, CameraRig.floorFor(CameraRig.boundingRadius(sx, sy, sz)))
-end
-
--- Framing size: the revealed creature's own bounding box when we have it, else the last-seen snapshot (which may be
--- a different, smaller creature that the reveal replaced). Zero or missing sizes fall back to the snapshot.
-function CameraRig.revealedSize(snapX: number, snapY: number, snapZ: number, revX: number?, revY: number?, revZ: number?): (number, number, number)
-	if revX and revY and revZ and revX > 0 and revY > 0 and revZ > 0 then
-		return revX, revY, revZ
-	end
-	return snapX, snapY, snapZ
 end
 
 -- wantedLen: length of the ray from the look point to the wanted camera spot. hitLen: distance to the first solid

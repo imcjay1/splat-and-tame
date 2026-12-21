@@ -231,6 +231,26 @@ local function run(player: Player, action: string, arg: any): { [string]: any }
 		state.ok = true
 		state.queued = n
 		return state
+	elseif action == "fillpen" then
+		-- isle5: n made-up pets of rising rarity (some lucky) straight into the pen, to look at a full stage
+		if not RunService:IsStudio() then
+			return { ok = false, error = "fillpen is Studio only" }
+		end
+		local n = math.clamp(math.floor(tonumber(arg) or 0), 1, 40)
+		local HttpService = game:GetService("HttpService")
+		DataService.act(player, function(s: any)
+			local first = s.data.pen[1]
+			if not first then
+				return
+			end
+			for i = 1, n do
+				local c = Config.Creatures[(i * 7) % #Config.Creatures + 1]
+				local p = table.clone(first)
+				p.uid, p.creatureId, p.rarity = HttpService:GenerateGUID(false), c.id, c.rarity
+				p.tier = if i % 6 == 0 then "Rainbow" elseif i % 5 == 0 then "Gold" else nil
+				table.insert(s.data.pen, p)
+			end
+		end)
 	elseif action == "setlevel" then
 		local n = tonumber(arg)
 		if not n or n < 1 or n > 10000 then
