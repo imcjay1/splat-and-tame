@@ -15,7 +15,8 @@ Stage layout, after normalise():
                     {tag, p, size} with p the bottom centre; tag containing "prop" means WorldProp)
   functional        waypoint, gateIn, gateOut, gateSign, spawnZones[], chest, eggAltar {p, yaw, eggId?, kit?},
                     stands[] {p, yaw, kit?, upgradeId?, slot?}, bouncePads[] {p, yaw?, kit?, launch}, gliderPad
-                    {p, yaw?, to?}, alphaSpot {p, radius?}, flockNest {p}, summit {p, badge?}, fallBarriers[] {c, s,
+                    {p, yaw?, to?}, islandPortal {p, yaw, to, back?} (pass 11: island ends, BuildStages builds the arch),
+                    alphaSpot {p, radius?}, flockNest {p}, summit {p, badge?}, fallBarriers[] {c, s,
                     edge?}, bridgeLanding {p}; hints kept as given: vista, outpost, landmark
 Island file, after normalise_island():
   island, palette, stageOrigins {StageId: [x, y, z]}, landmark {assembly?, islandLocal, yaw}

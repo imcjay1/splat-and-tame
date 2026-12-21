@@ -429,8 +429,14 @@ def validate(path: str) -> list[tuple[str, bool, str]]:
 # alpha-spot   every stage with an Alpha in Config.Stages has a functional.alphaSpot standing on the stage floor
 # egg-id       the egg altar's eggId equals Config.Stages eggId (and a stage with an eggId has an altar)
 # stand-spacing stands at least 16 studs apart (the server buys from the nearest stand within its radius)
+# island-portal (pass 11 island11) every island but the last has an island portal on its summit (stage 20) to the next
+#              island's stage 1, and every island but the first a way back on its stage 1 to the previous summit; the
+#              portal stands on floor a walker reaches from the waypoint, with its arch (PORTAL_HALF either side, 20
+#              studs up) clear of solid props, at least 12 studs from the waypoint (arrivals land there)
 
 STAND_GAP = 16.0
+ISLAND_ORDER = ["Meadow", "Candy", "Crystal", "Storm"]  # Config.Islands travel order (Home is 0)
+PORTAL_HALF = 6.0
 CORRIDOR_HALF = 3.0
 PROMPT_REACH = {"chest": 9.0, "eggAltar": 9.0, "stand": 8.0}
 PROMPT_UP = {"chest": 2.0, "eggAltar": 3.0}
@@ -797,6 +803,49 @@ def island_solids(path: str, sid: str) -> list[dict]:
     return out
 
 
+def portal_want(sid: str) -> dict | None:
+    """The island portal a stage must carry ({to, back}), or None."""
+    isl, n = sid.rsplit("_", 1)
+    if isl not in ISLAND_ORDER:
+        return None
+    k = ISLAND_ORDER.index(isl)
+    if int(n) == 20 and k + 1 < len(ISLAND_ORDER):
+        return {"to": f"{ISLAND_ORDER[k + 1]}_01", "back": False}
+    if int(n) == 1 and k > 0:
+        return {"to": f"{ISLAND_ORDER[k - 1]}_20", "back": True}
+    return None
+
+
+def portal_check(L: dict, f: dict, cols, F, reached, check) -> None:
+    sid = str(L.get("stageId"))
+    want = portal_want(sid)
+    po = f.get("islandPortal")
+    if want is None and not po:
+        return
+    if want is None:
+        check("island-portal", False, f"{sid} carries an island portal but is not an island end")
+        return
+    if not po:
+        check("island-portal", False, f"no functional.islandPortal (to {want['to']})")
+        return
+    p = np.array(po["p"], float)
+    bad = []
+    if po.get("to") != want["to"] or bool(po.get("back")) != want["back"]:
+        bad.append(f"to {po.get('to')!r} back {bool(po.get('back'))}, want {want['to']!r} back {want['back']}")
+    hits = reach.corridor_hits(cols, p, None, PORTAL_HALF, y0=0.5, y1=20)
+    if hits:
+        bad.append("arch blocked by " + ", ".join(sorted({c.note or c.group for c in hits})[:3]))
+    near = [1 for i, j, h in reached if abs(F.xz(i, j)[0] - p[0]) <= 4 and abs(F.xz(i, j)[1] - p[2]) <= 4
+            and abs(h - p[1]) <= 2]
+    if not near:
+        bad.append("no walked floor under it")
+    wp = f.get("waypoint")
+    if wp and np.hypot(p[0] - wp[0], p[2] - wp[2]) < 12:
+        bad.append("within 12 studs of the waypoint")
+    check("island-portal", not bad, "; ".join(bad) if bad else
+          f"to {po['to']} at {[float(v) for v in po['p']]}: reached on foot, arch clear")
+
+
 def world_checks(L: dict, path: str, index: dict, check) -> None:
     f = L.get("functional") or {}
     sid = str(L.get("stageId"))
@@ -851,6 +900,8 @@ def world_checks(L: dict, path: str, index: dict, check) -> None:
         have = alt.get("eggId") if alt else None
         if want or alt:
             check("egg-id", bool(alt) and have == want, f"altar eggId {have!r}, Config {want!r}")
+
+    portal_check(L, f, cols, F, reached if wp else set(), check)
 
     stands = f.get("stands") or []
     close = [(a.get("slot"), b.get("slot")) for k, a in enumerate(stands) for b in stands[k + 1:]

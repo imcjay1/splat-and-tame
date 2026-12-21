@@ -423,6 +423,8 @@ def crystal_01(spec):
     outpost_c(s, (-44, 22), 90, [(-34, 14), (-34, 30), (-50, 34), (-50, 50)], (-26, 24))
     clusters(s, [(40, -24), (-30, -36), (-48, -4), (36, -4)], big=["X_Crystal_L_A", "X_Crystal_L_B"], mid=None)
     lamps(s, [(14, 46), (14, 12), (-14, 12)])
+    # pass 11 island11: the way back to the Sugar Shelf summit portal
+    s.func["islandPortal"] = {"p": [-12, 0, 30], "yaw": 90, "to": "Candy_20", "back": True}
     return finish(s, groves=(3, PINE_M, BUSH + CRY_S), small=FLOWER[:1], n_small=3)
 
 
@@ -863,6 +865,8 @@ def crystal_20(spec):
     s.func["eggAltar"] = {"p": [0, 0, 0], "yaw": 90, "eggId": s.st.get("eggId")}
     s.chest(-12, -12, 180)
     s.func["gliderPad"] = {"p": [44, 0, 168], "yaw": 270, "to": "Storm_01"}
+    # pass 11 island11: the island portal, clear of the crystal by the old glider pad (replaces the glider)
+    s.func["islandPortal"] = {"p": [44, 0, 142], "yaw": 0, "to": "Storm_01"}
     s.prop("O_GliderPad_A", 44, 168, 270, solid=False, force=True, cls="func", role="gliderPad")
     s.occ += [(44, 168, 9)]
     s.keep += [(0, 128, 16)]

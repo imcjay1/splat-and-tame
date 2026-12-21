@@ -820,6 +820,8 @@ def candy_01(spec):
     dress(s, [("C_LicoriceReeds_A", 8, -34), ("C_ChocolateRock_M_A", 6, -46), ("C_GumdropBush_L_A", -10, -8),
               ("C_GumdropBush_M_B", 58, 8), ("C_GumdropBush_M_C", 52, 56)])
     trees(s, TREES, [(-52, 30, 0), (-52, 56, 0), (52, -22, 0), (-20, -50, 8), (-56, -50, 8)])
+    # pass 11 island11: the way back to the Puffmeadow summit portal
+    s.func["islandPortal"] = {"p": [-24, 0, 24], "yaw": 180, "to": "Meadow_20", "back": True}
     return finish(s, lane=POPS_M, groves=(3, POPS_L, BUSH_M), fill=("C_GumdropBush_M_A", "C_ChocolateRock_M_A"),
                   spawn=[{"p": [0, 0, 32], "size": [96, 12, 56]}, {"p": [-30, 0, -4], "size": [40, 12, 24]}])
 
@@ -1369,6 +1371,8 @@ def candy_20(spec):
         s.rects.append((x - 8, z - 8, x + 8, z + 8))
     s.add("O_GliderPad_A", 44, 0, 168, 270, cls="func", role="gliderPad")
     s.func["gliderPad"] = {"p": [44, 0, 168], "yaw": 270, "to": "Crystal_01"}
+    # pass 11 island11: the island portal (replaces the glider; BuildStages builds the arch, World/Portals buys and travels)
+    s.func["islandPortal"] = {"p": [44, 0, 168], "yaw": 0, "to": "Crystal_01"}
     s.occ += [(44, 168, 9)]
     s.keep += [(0, 128, 16)]
     s.outpost((-40, 160), 90, [(-42, 98), (-42, 114), (-42, 130), (-42, 146)], altar_xz=(-24, 160), altar_yaw=90, stand_yaw=90)
