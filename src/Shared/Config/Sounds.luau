@@ -7,7 +7,8 @@
 -- Sources (rule, 14 Dec): only audio free to use in any Roblox experience. That is Roblox's own uploads (creator
 -- "Roblox") and the licensed libraries Roblox hosts in the Creator Store audio library: APM Music ("APMOfficial",
 -- "Courtesy of APM Music") and Pro Sound Effects ("ProSoundEffects", "Courtesy of Pro Sound Effects"). Nothing paid,
--- nothing generated, nothing from other creators.
+-- nothing from other creators. Since 21 Dec the 27 "SnT11" sounds are our own (made with ElevenLabs, approved by Cameron,
+-- uploaded free to his account 442654982, sources in assets/audio/sfx11).
 --
 -- Key fields (all but id optional):
 --   id          "rbxassetid://<n>"; "" = none yet (then `fallback` plays, or nothing)
@@ -64,26 +65,26 @@ Sounds.volumes = { music = 0.3, ui = 0.5, coinTick = 0.35, penIncomeTick = 0.25,
 
 Sounds.keys = {
 	------------------------------------------------------------------ UI
-	uiClick = { id = "rbxassetid://15675032796", group = "UI", volume = 0.5, pitchVar = 0.04, volVar = 0.1, maxActive = 3, cooldown = 0.03 },
-	uiOpen = { id = "rbxassetid://15675024286", group = "UI", volume = 0.6, pitchVar = 0.03, maxActive = 2 },
-	uiClose = { id = "rbxassetid://15675037413", group = "UI", volume = 0.6, pitchVar = 0.03, maxActive = 2 },
+	uiClick = { id = "rbxassetid://105685404978579", group = "UI", volume = 0.5, pitchVar = 0.04, volVar = 0.1, maxActive = 3, cooldown = 0.03 },
+	uiOpen = { id = "rbxassetid://111691940434158", group = "UI", volume = 0.6, pitchVar = 0.03, maxActive = 2 },
+	uiClose = { id = "rbxassetid://82464881988881", group = "UI", volume = 0.6, pitchVar = 0.03, maxActive = 2 },
 	-- pass 9: a tab change is its own small sound, so it does not read as "a button did something"
-	uiTab = { id = "rbxassetid://15675085146", group = "UI", volume = 0.45, pitchVar = 0.03, maxActive = 2, cooldown = 0.05 },
+	uiTab = { id = "rbxassetid://110891682599853", group = "UI", volume = 0.45, pitchVar = 0.03, maxActive = 2, cooldown = 0.05 },
 	-- pass 9: switches. Played at pitch 1.12 for on and 0.9 for off (SoundService.toggle)
-	uiToggle = { id = "rbxassetid://15675059323", group = "UI", volume = 0.55, maxActive = 2, cooldown = 0.05 },
-	toast = { id = "rbxassetid://9119802009", group = "UI", volume = 0.6, pitchVar = 0.02, maxActive = 2 },
-	coinTick = { id = "rbxassetid://9126073064", group = "UI", volume = 0.35, pitchVar = 0.015, volVar = 0.1, comboStep = 0.5, comboMax = 9, comboWindow = 0.4, maxActive = 4 },
-	coinBurst = { id = "rbxassetid://9113704271", group = "SFX", volume = 0.9, trim = 0.85, maxActive = 3 },
-	upgradeBuy = { id = "rbxassetid://9040476898", group = "UI", volume = 0.85, trim = 0.85, maxActive = 2 },
-	denied = { id = "rbxassetid://15675075163", group = "UI", volume = 0.5, maxActive = 2, cooldown = 0.15 },
-	goalDone = { id = "rbxassetid://9045808250", group = "SFX", volume = 0.8, trim = 0.9, maxActive = 1 },
+	uiToggle = { id = "rbxassetid://71077962678764", group = "UI", volume = 0.55, maxActive = 2, cooldown = 0.05 },
+	toast = { id = "rbxassetid://100704220745978", group = "UI", volume = 0.6, pitchVar = 0.02, maxActive = 2 },
+	coinTick = { id = "rbxassetid://84195470196038", group = "UI", volume = 0.35, pitchVar = 0.015, volVar = 0.1, comboStep = 0.5, comboMax = 9, comboWindow = 0.4, maxActive = 4 },
+	coinBurst = { id = "rbxassetid://94939931069574", group = "SFX", volume = 0.9, trim = 0.85, maxActive = 3 },
+	upgradeBuy = { id = "rbxassetid://105680684754065", group = "UI", volume = 0.85, trim = 0.85, maxActive = 2 },
+	denied = { id = "rbxassetid://102104615523711", group = "UI", volume = 0.5, maxActive = 2, cooldown = 0.15 },
+	goalDone = { id = "rbxassetid://94284383954813", group = "SFX", volume = 0.8, trim = 0.9, maxActive = 1 },
 	flockTick = { id = "rbxassetid://15675059323", group = "UI", volume = 0.5, pitchVar = 0.03, maxActive = 2 },
 	penIncomeTick = { id = "rbxassetid://15675059323", group = "UI", volume = 0.25, pitchVar = 0.03, volVar = 0.1, maxActive = 2 },
 	-- pass 9: a generic "you got something" (a redeemed code, BoostRows); plays goalDone's sting until it has its own
-	reward = { id = "rbxassetid://9116422179", group = "SFX", volume = 0.7, trim = 0.85, maxActive = 1, cooldown = 0.3, fallback = "goalDone" },
+	reward = { id = "rbxassetid://101327032997756", group = "SFX", volume = 0.7, trim = 0.85, maxActive = 1, cooldown = 0.3, fallback = "goalDone" },
 	-- pass 9 (coordinator list, 14 Dec): achievement complete, a Team Tame toast, the Stage Stamp thud, the gate card's
 	-- "Hold to open" charge (stops if the hold is let go), and keys reserved for retention9's gift, spin and event start
-	achievementDone = { id = "rbxassetid://9043507891", group = "SFX", volume = 0.75, trim = 0.85, maxActive = 1, cooldown = 1, duck = 3, fallback = "goalDone" },
+	achievementDone = { id = "rbxassetid://100992821078873", group = "SFX", volume = 0.75, trim = 0.85, maxActive = 1, cooldown = 1, duck = 3, fallback = "goalDone" },
 	teamTame = { id = "rbxassetid://9045808250", group = "SFX", volume = 0.5, trim = 0.8, pitch = 1.08, maxActive = 1, cooldown = 2, fallback = "goalDone" },
 	stampThud = { id = "rbxassetid://9119909107", group = "SFX", volume = 0.75, pitch = 0.9, pitchVar = 0.03, maxActive = 1, cooldown = 0.2, fallback = "impact" },
 	gateHold = { id = "rbxassetid://9119816710", group = "SFX", volume = 0.45, pitch = 1.8, trim = 0.85, maxActive = 1, cooldown = 0.2 },
@@ -92,11 +93,11 @@ Sounds.keys = {
 	spinWin = { id = "", group = "SFX", volume = 0.85, maxActive = 1, duck = 3, fallback = "jingleEpic" },
 	eventStart = { id = "", group = "SFX", volume = 0.85, maxActive = 1, cooldown = 2, duck = 2, fallback = "gateFanfare" },
 	-- pass 9: the player's level-up celebration (Notify's staged LevelUp); ducks the music for its length
-	levelUpFanfare = { id = "rbxassetid://9039637427", group = "SFX", volume = 0.85, trim = 0.85, maxActive = 1, cooldown = 1, duck = 4, fallback = "goalDone" },
+	levelUpFanfare = { id = "rbxassetid://88910269486290", group = "SFX", volume = 0.85, trim = 0.85, maxActive = 1, cooldown = 1, duck = 4, fallback = "goalDone" },
 
 	------------------------------------------------------------------ cinematic beats
 	splatPop = { id = "rbxassetid://12222152", group = "SFX", volume = 0.9, maxActive = 2 },
-	tameCommon = { id = "rbxassetid://15675055424", group = "SFX", volume = 0.8, maxActive = 1 },
+	tameCommon = { id = "rbxassetid://113055859242379", group = "SFX", volume = 0.8, maxActive = 1 },
 	flashStinger = { id = "rbxassetid://15675043410", group = "SFX", volume = 0.9, trim = 0.9, maxActive = 1 },
 	freezeSuck = { id = "rbxassetid://9120768247", group = "SFX", volume = 0.9, trim = 0.9, maxActive = 1, duck = 2.5 },
 	riser = { id = "rbxassetid://9119816710", group = "SFX", volume = 1, trim = 0.85, maxActive = 1, duck = 3 },
@@ -110,8 +111,8 @@ Sounds.keys = {
 	------------------------------------------------------------------ tame jingle (pass 9): one note per rarity step
 	-- jingleNote climbs a major arpeggio, one more note per rarity rank (Sounds.jingle); Epic and up end on a sting.
 	jingleNote = { id = "rbxassetid://9119802009", group = "SFX", volume = 0.45, maxActive = 8 },
-	jingleEpic = { id = "rbxassetid://9045119921", group = "SFX", volume = 0.8, trim = 0.85, maxActive = 1, duck = 3 },
-	jingleLegendary = { id = "rbxassetid://1846147732", group = "SFX", volume = 0.85, trim = 0.85, maxActive = 1, duck = 5 },
+	jingleEpic = { id = "rbxassetid://77084779232879", group = "SFX", volume = 0.8, trim = 0.85, maxActive = 1, duck = 3 },
+	jingleLegendary = { id = "rbxassetid://136728211694563", group = "SFX", volume = 0.85, trim = 0.85, maxActive = 1, duck = 5 },
 
 	------------------------------------------------------------------ gameplay
 	blasterFire = { id = "rbxassetid://9119669618", group = "SFX", volume = 0.55, pitchVar = 0.06, volVar = 0.12, maxActive = 4 },
@@ -122,24 +123,24 @@ Sounds.keys = {
 	bubblePop = { id = "rbxassetid://9112872239", group = "SFX", pitch = 1.35, pitchVar = 0.12, volVar = 0.2, trim = 0.7, maxActive = 5 },
 	fleePuff = { id = "rbxassetid://15675012262", group = "SFX", pitch = 1.5, pitchVar = 0.1, volVar = 0.15, trim = 0.5, maxActive = 3 },
 	-- pass 9: coins landing on the player (chest coins and others' coin bursts): a quick bright tick that climbs
-	coinPickup = { id = "rbxassetid://9126073064", group = "SFX", volume = 0.4, pitch = 1.2, pitchVar = 0.02, volVar = 0.1, comboStep = 1, comboMax = 6, comboWindow = 0.35, maxActive = 4, cooldown = 0.04 },
+	coinPickup = { id = "rbxassetid://84195470196038", group = "SFX", volume = 0.4, pitchVar = 0.02, volVar = 0.1, comboStep = 1, comboMax = 6, comboWindow = 0.35, maxActive = 4, cooldown = 0.04 },
 	-- pass 9: a pet's attack lands (PetShotFx from your own pets): an airy flick, quiet so a team of four never nags
 	petAttack = { id = "rbxassetid://15674975792", group = "SFX", volume = 0.35, pitch = 1.4, pitchVar = 0.1, volVar = 0.2, trim = 0.8, maxActive = 3, cooldown = 0.12 },
 	-- pass 9: a Rare or better creature spawns near you (positional, from the creature)
-	rareSpawn = { id = "rbxassetid://9116422765", group = "SFX", volume = 0.8, pitchVar = 0.04, maxActive = 2, cooldown = 3 },
+	rareSpawn = { id = "rbxassetid://97752120126845", group = "SFX", volume = 0.8, pitchVar = 0.04, maxActive = 2, cooldown = 3 },
 	-- pass 9: the egg hatch (UI/Hatch plays these by name from HatchModel.SOUNDS; each falls back to an older key if
 	-- removed). Cracks climb while they keep coming; the reveal escalates by rarity (hatchReveal<Rarity>).
 	hatchDrop = { id = "rbxassetid://15675028888", group = "SFX", volume = 0.6, pitch = 1.1, pitchVar = 0.04, maxActive = 3 },
 	hatchWobble = { id = "rbxassetid://15675032796", group = "SFX", volume = 0.4, pitch = 0.75, pitchVar = 0.08, maxActive = 3, cooldown = 0.05 },
-	hatchCrack = { id = "rbxassetid://9113959343", group = "SFX", volume = 0.7, pitch = 1.15, pitchVar = 0.04, trim = 0.85, comboStep = 2, comboMax = 3, comboWindow = 1.2, maxActive = 3 },
+	hatchCrack = { id = "rbxassetid://74272529834510", group = "SFX", volume = 0.7, pitchVar = 0.04, trim = 0.85, comboStep = 2, comboMax = 3, comboWindow = 1.2, maxActive = 3 },
 	hatchRiser = { id = "rbxassetid://9119816710", group = "SFX", volume = 0.7, trim = 0.85, maxActive = 1, duck = 3 },
 	hatchBurst = { id = "rbxassetid://9116420738", group = "SFX", volume = 0.8, trim = 0.85, maxActive = 3, duck = 2.5 },
 	hatchNew = { id = "rbxassetid://15675016548", group = "SFX", volume = 0.7, maxActive = 1 },
-	hatchRevealCommon = { id = "rbxassetid://15675055424", group = "SFX", volume = 0.8, maxActive = 3 },
+	hatchRevealCommon = { id = "rbxassetid://113055859242379", group = "SFX", volume = 0.8, maxActive = 3 },
 	hatchRevealUncommon = { id = "rbxassetid://15675055424", group = "SFX", volume = 0.8, pitch = 1.12, maxActive = 3 },
-	hatchRevealRare = { id = "rbxassetid://9116422765", group = "SFX", volume = 0.8, maxActive = 3 },
-	hatchRevealEpic = { id = "rbxassetid://9045119921", group = "SFX", volume = 0.8, trim = 0.85, maxActive = 1, duck = 3 },
-	hatchRevealLegendary = { id = "rbxassetid://1846147732", group = "SFX", volume = 0.85, trim = 0.85, maxActive = 1, duck = 5 },
+	hatchRevealRare = { id = "rbxassetid://97752120126845", group = "SFX", volume = 0.8, maxActive = 3 },
+	hatchRevealEpic = { id = "rbxassetid://77084779232879", group = "SFX", volume = 0.8, trim = 0.85, maxActive = 1, duck = 3 },
+	hatchRevealLegendary = { id = "rbxassetid://136728211694563", group = "SFX", volume = 0.85, trim = 0.85, maxActive = 1, duck = 5 },
 	hatchRevealMythic = { id = "rbxassetid://9038514384", group = "SFX", volume = 0.85, trim = 0.9, maxActive = 1, duck = 4 },
 	hatchRevealSecret = { id = "rbxassetid://9038514384", group = "SFX", volume = 0.9, pitch = 0.9, trim = 0.9, maxActive = 1, duck = 5 },
 	-- pass 9: fuse success (Notify PetFused) and rebirth (the rebirths count going up)
@@ -163,7 +164,7 @@ Sounds.keys = {
 	thunder = { id = "rbxassetid://9120018172", group = "Ambient", pitch = 0.95, pitchVar = 0.05, trim = 0.85, maxActive = 2 },
 	gateFanfare = { id = "rbxassetid://1844584907", group = "SFX", volume = 0.9, trim = 0.9, maxActive = 1, duck = 2, fallback = "goalDone" },
 	stageBanner = { id = "rbxassetid://1848287311", group = "SFX", volume = 0.9, trim = 0.9, maxActive = 1, duck = 2.5, fallback = "goalDone" },
-	chestOpen = { id = "rbxassetid://9116421639", group = "SFX", volume = 0.9, trim = 0.85, maxActive = 2 },
+	chestOpen = { id = "rbxassetid://117547454204337", group = "SFX", volume = 0.9, trim = 0.85, maxActive = 2 },
 	petLevelUp = { id = "rbxassetid://9116424101", group = "SFX", volume = 0.7, trim = 0.8, maxActive = 2 },
 	gliderWhoosh = { id = "rbxassetid://9114156829", group = "SFX", volume = 0.9, trim = 0.8, maxActive = 1, fallback = "orbitWhoosh" },
 	-- no free boing under 1 s from an accepted creator turned up; the fallback keeps it audible
@@ -177,13 +178,13 @@ Sounds.keys = {
 
 	------------------------------------------------------------------ pass 11 (sfx11): ElevenLabs family, C major marimba/bell. id "" until the
 	-- upload lands (docs: briefs/sfx11_inventory.md); each plays its fallback meanwhile. Paste ids into these rows.
-	LuckSpin = { id = "", group = "SFX", volume = 0.8, maxActive = 1, fallback = "orbitWhoosh" },
-	LuckLand_Gold = { id = "", group = "SFX", volume = 0.9, maxActive = 1, duck = 2, fallback = "jingleEpic" },
-	LuckLand_Rainbow = { id = "", group = "SFX", volume = 0.95, maxActive = 1, duck = 3, fallback = "jingleLegendary" },
-	TreeNodeBuy = { id = "", group = "UI", volume = 0.7, maxActive = 2, fallback = "upgradeBuy" },
-	TreeBranchUnlock = { id = "", group = "SFX", volume = 0.8, maxActive = 1, duck = 1.5, fallback = "goalDone" },
-	Reveal = { id = "", group = "SFX", volume = 0.9, maxActive = 1, duck = 2.5, fallback = "flashStinger" },
-	Jackpot = { id = "", group = "SFX", volume = 1, maxActive = 1, duck = 5, fallback = "jingleLegendary" },
+	LuckSpin = { id = "rbxassetid://108943485939258", group = "SFX", volume = 0.8, maxActive = 1, fallback = "orbitWhoosh" },
+	LuckLand_Gold = { id = "rbxassetid://130988155227578", group = "SFX", volume = 0.9, maxActive = 1, duck = 2, fallback = "jingleEpic" },
+	LuckLand_Rainbow = { id = "rbxassetid://84051200723063", group = "SFX", volume = 0.95, maxActive = 1, duck = 3, fallback = "jingleLegendary" },
+	TreeNodeBuy = { id = "rbxassetid://111128090074440", group = "UI", volume = 0.7, maxActive = 2, fallback = "upgradeBuy" },
+	TreeBranchUnlock = { id = "rbxassetid://87581506666707", group = "SFX", volume = 0.8, maxActive = 1, duck = 1.5, fallback = "goalDone" },
+	Reveal = { id = "rbxassetid://114717652810335", group = "SFX", volume = 0.9, maxActive = 1, duck = 2.5, fallback = "flashStinger" },
+	Jackpot = { id = "rbxassetid://115491275059320", group = "SFX", volume = 1, maxActive = 1, duck = 5, fallback = "jingleLegendary" },
 
 	------------------------------------------------------------------ loops (beds)
 	rainLoop = { id = "rbxassetid://9112854469", group = "Ambient", trim = 0.25, loop = true },
