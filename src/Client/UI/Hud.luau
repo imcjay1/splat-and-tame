@@ -1766,7 +1766,7 @@ local function refreshPen()
 	local v = HudModel.pen(#state.pen, state.penCapacity or 0, PenRest.get(state).count)
 	-- over capacity: say how many creatures are resting (not earning) instead of just "Pen full"
 	els.penText.Text = if v.resting > 0 then Copy.render(Copy.hud.penResting, { n = v.resting })
-		elseif v.full then Copy.hud.penFull
+		elseif v.full then Copy.render(Copy.hud.pen, { count = v.count, cap = v.cap }) -- wordless: "14/14" + the full icon
 		elseif penHint and penHintShowing then penHint
 		else Copy.render(Copy.hud.pen, { count = v.count, cap = v.cap })
 	els.penBar.set(v.ratio, true)

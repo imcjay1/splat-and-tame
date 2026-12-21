@@ -251,7 +251,7 @@ t.test("Mythic pity: a Glassreach player gets one by 6,000 wild tames, an Alpha 
 	t.eq(m.data.pity.sinceMythic, 0)
 end)
 
-t.test("copies: every tame adds copies (1, 2 Shiny, 5 Gold), kept or not; a release adds 1", function()
+t.test("copies: every tame adds copies (1, 2 Shiny, 5 Gold), kept or not; a release adds 1", Env.hardPen(function()
 	local s, ctx = quiet(), ctxAt(NOW)
 	local r = Env.tame(s, ctx, "PuffBun")
 	t.eq(r.copies, 1); t.eq(r.copiesGained, 1)
@@ -273,7 +273,7 @@ t.test("copies: every tame adds copies (1, 2 Shiny, 5 Gold), kept or not; a rele
 	local uid = full.data.pen[1].uid
 	local rel = E.release(full, c2, uid)
 	t.ok(rel.ok); t.eq(rel.data.copies, full.data.copies[rel.data.creatureId])
-end)
+end))
 
 ------------------------------------------------------------------------------------------- player XP
 t.test("player XP: tames by rarity and island, x5 for a first catch, and every other reward path", function()

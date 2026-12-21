@@ -419,7 +419,7 @@ local function refreshGuides()
 		end
 		if not penNudged then
 			penNudged = true
-			Banners.showText(Copy.hud.penFullNudge, 0x3FE0D0, 4, 2)
+			-- pass 11: no sentence; the HUD pen chip (n/n, full icon, pulse) and the beam to the stand say it
 		end
 	else
 		Guide.clear("pen")

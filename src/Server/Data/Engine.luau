@@ -873,9 +873,16 @@ function Engine.create(deps: Deps)
 		touch(s, "stats")
 
 		local capacity = E.penCapacity(s)
-		local wasFull = #d.pen >= capacity
+		-- Pass 11 (FirstSession.penOverflow): during the first `tames` tames the pen holds `slots` extra creatures that
+		-- rest (earn nothing, so pacing is unchanged; Pen.earningSet) until Pen Space is bought. No hard pen block in
+		-- the first ~10 minutes and nothing is lost; the real "n/n" full signal still fires at the true capacity.
+		local ov = fsCfg and fsCfg.penOverflow
+		local overflow = if ov and d.stats.tames <= ov.tames then ov.slots else 0
+		local before = #d.pen
+		local addCap = capacity + overflow
+		local wasFull = before >= addCap
 		-- Stage-scaled income decides who is "weakest"; equipped pets are never replaced.
-		local res = L.Pen.add(d.pen, owned, capacity, baseIncomeOf, Config.Economy.releaseValueSeconds, equippedSet(s))
+		local res = L.Pen.add(d.pen, owned, addCap, baseIncomeOf, Config.Economy.releaseValueSeconds, equippedSet(s))
 		touch(s, "pen")
 
 		if res.releaseCoins > 0 then
@@ -897,6 +904,9 @@ function Engine.create(deps: Deps)
 		if pass4 then
 			local base = (Progression.tameXp[owned.rarity] or 0) * islandXp(stage.island)
 			gainedXp = xp(s, ctx, base * (if isNew then Progression.firstCatchMultiplier else 1), if isNew then "FirstCatch" else "Tame")
+		end
+		if overflow > 0 then
+			res.becameFull = before < capacity and #d.pen >= capacity
 		end
 		if res.becameFull then
 			E.funnel(s, Engine.Funnel.PenFull)

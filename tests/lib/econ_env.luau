@@ -105,4 +105,18 @@ function Env.openStages(s: any, order: number)
 	end
 	s.data.highestStage = math.max(s.data.highestStage, order)
 end
+-- Pass 11: the first tames may overflow the pen (FirstSession.penOverflow). Tests of the hard capacity rules wrap in this.
+function Env.hardPen(fn: () -> ()): () -> ()
+	return function()
+		local fs = (Config :: any).FirstSession
+		local saved = fs.penOverflow
+		fs.penOverflow = nil
+		local ok, e = pcall(fn)
+		fs.penOverflow = saved
+		if not ok then
+			error(e, 0)
+		end
+	end
+end
+
 return Env

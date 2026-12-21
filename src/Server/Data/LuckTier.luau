@@ -74,7 +74,7 @@ function LuckTier.install(E: Dict, host: Dict)
 		end
 		-- pass 11 QA1: DevHooks "forcetier <tier>" (Studio only, session only): every tame lands exactly that tier
 		if type(s.devForceTier) == "string" then
-			tier, forced = Luck.forceTier(s.devForceTier, cfg), true
+			tier = Luck.forceTier(s.devForceTier, cfg) -- not "forced": that flag is the jackpot beat only
 		end
 		-- First-session jackpot: the account's jackpot.atTame-th tame (stats.tames counts the ones before this).
 		local jp = cfg.jackpot
