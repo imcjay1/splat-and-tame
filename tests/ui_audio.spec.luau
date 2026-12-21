@@ -79,7 +79,7 @@ t.test("Sounds holds every key from sounds.json, with README volumes", function(
 	local n = 0
 	local seen: { [string]: boolean } = {}
 	-- "" is a key still to source (README "To source"): it must match Sounds.ids too
-	for key, id in string.gmatch(json, '"(%w+)"%s*:%s*"([^"]*)"') do
+	for key, id in string.gmatch(json, '"([%w_]+)"%s*:%s*"([^"]*)"') do
 		n += 1
 		seen[key] = true
 		t.eq((Sounds.ids :: any)[key], id, key)
