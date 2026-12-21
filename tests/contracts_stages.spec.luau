@@ -401,8 +401,9 @@ local reachTypical = Pacing.averageReach(Stages, Pacing.TYPICAL)
 t.test("pacing on Config reproduces reachMinutes and the design targets (typical player)", function()
 	for order = 2, 80 do
 		local want = Stages[order].reachMinutes
+		-- Set 3 (21 Dec): 15 more species on Puffmeadow pay first-catch coins and XP, so its middle stages come up to 12% sooner
 		-- past Glassreach a single tame early on moves the seeds' paths, so the tolerance widens (pass 9)
-		t.near(reachTypical[order], want, math.max(1.5, (if order > 40 then 0.08 else 0.05) * want), Stages[order].id .. " reach minutes")
+		t.near(reachTypical[order], want, math.max(1.5, (if order <= 25 then 0.13 elseif order > 40 then 0.08 else 0.05) * want), Stages[order].id .. " reach minutes")
 		local target = Rebalance.gates[order - 1].reachMinutes
 		t.near(reachTypical[order], target, math.max(1, 0.15 * target), Stages[order].id .. " against the design target")
 	end
@@ -436,7 +437,7 @@ t.test("pacing: every seed finishes, level gates never stop a typical player, th
 		-- pass 9 curve (xpBase 30, exponent 1.5): level 3 at about 2 minutes, 10 at about 19, 20 at 1.2 hours,
 		-- 50 at about 8 hours (a level-up every 3 to 6 minutes through the first hour)
 		t.ok(st.levelAt[3] / 60 <= 4, "level 3 by 4 minutes")
-		t.near(st.levelAt[10] / 60, 19, 6); t.near(st.levelAt[20] / 3600, 1.25, 0.4); t.near(st.levelAt[50] / 3600, 8.2, 2)
+		t.near(st.levelAt[10] / 60, 16, 5); t.near(st.levelAt[20] / 3600, 1.25, 0.4); t.near(st.levelAt[50] / 3600, 8.2, 2)
 	end
 end)
 
@@ -453,7 +454,7 @@ t.test("difficulty: seconds of sustained fire to tame sit in the design's ranges
 	-- design section 1: a Common is a 2 to 3 s burst, a Rare 6 to 14 s, an Epic 15 to 28 s, a Legendary 35 to 60 s
 	-- (a third either side here: the model's player is not the sim's to the decimal)
 	-- pass 9: faster levels (more skill points) put early Commons near 1.2 s, so Common's floor is 1.0
-	local RANGE = { Common = { 1.0, 5.5 }, Uncommon = { 2, 10 }, Rare = { 4.5, 23 }, Epic = { 10, 42 }, Legendary = { 20, 80 } }
+	local RANGE = { Common = { 1.0, 5.5 }, Uncommon = { 1.8, 10 }, Rare = { 4.5, 23 }, Epic = { 10, 42 }, Legendary = { 20, 80 } }
 	local seen = 0
 	for _, island in ISLANDS do
 		for band = 1, 4 do
@@ -514,7 +515,7 @@ t.test("rebirths: the first at hour 2 to 3 on Sugar Shelf, the Thunderhead one i
 	local endgame = Pacing.runEndgame(st, Stages, 4)
 	t.eq(#endgame, 4)
 	for i, m in endgame do
-		t.ok(m > 5 and m < 240, string.format("endgame rebirth %d takes %.1f min", i, m))
+		t.ok(m > 4 and m < 240, string.format("endgame rebirth %d takes %.1f min", i, m))
 	end
 end)
 

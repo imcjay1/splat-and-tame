@@ -50,7 +50,27 @@ local Logic = {
 	EconBudget = require(LogicFolder:WaitForChild("EconBudget")), -- pass 9 reward budget (session reward decay)
 }
 
+-- A species whose model is not in the place yet is never rolled (pods, rare upgrades, the ceiling backstop).
+-- An empty or absent folder is a bare dev place: allow everything, as Creatures/ArtReady does.
+local warnedNoModel = false
+local function hasModel(creature: any): boolean
+	local folder = game:GetService("ReplicatedStorage"):FindFirstChild("CreatureModels")
+	if folder == nil or #folder:GetChildren() == 0 then
+		return true
+	end
+	local model = folder:FindFirstChild(creature.modelKey)
+	if model ~= nil and model:IsA("Model") then
+		return true
+	end
+	if not warnedNoModel then
+		warnedNoModel = true
+		warn("DataService: no model for " .. creature.id .. "; species without one are left out of every roll")
+	end
+	return false
+end
+
 local E = Engine.create({
+	IsReady = hasModel,
 	Config = Config, Logic = Logic, PlayerData = PlayerData, QuestFlow = require(script.Parent.QuestFlow),
 	Pass4 = require(script.Parent.Pass4),
 	LuckTier = require(script.Parent.LuckTier), -- pass 11 luck tiers

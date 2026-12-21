@@ -557,7 +557,7 @@ end)
 t.test("species per stage: variety in every band, every allowed rarity present, nothing above the ceiling", function()
 	local firstSeen: { [string]: number } = {}
 	for _, st in Stages do
-		t.ok(#st.species >= (if st.order <= 2 then 1 else 5) and #st.species <= 13, st.id .. " has " .. #st.species .. " species")
+		t.ok(#st.species >= (if st.order <= 2 then 1 else 5) and #st.species <= 21, st.id .. " has " .. #st.species .. " species")
 		local ceiling = Rolls.ceilingRank(Rarities, Tables, st.island, st.index)
 		local last = 0
 		for _, id in st.species do

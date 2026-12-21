@@ -9,7 +9,7 @@ export type Deps = {
 	creatures: { any },
 	finishes: { any },
 	rollTameUpgrade: (rarities: { any }, luck: number, rng: () -> number) -> string?,
-	pickRareSpecies: (creatures: { any }, rarity: string, rng: () -> number) -> string,
+	pickRareSpecies: (creatures: { any }, rarity: string, rng: () -> number) -> string?,
 	rollFinish: (finishes: { any }, luck: number, rng: () -> number) -> string,
 	oddsOneIn: (rarities: { any }, rarity: string, available: { string }, luck: number) -> number,
 }
@@ -30,9 +30,10 @@ export type Plan = { creatureId: string, rarity: string, finish: string, oddsOne
 function TameLogic.resolve(d: Deps, i: Input): Plan
 	local upgrade = if i.noUpgrade then nil else d.rollTameUpgrade(d.rarities, i.luck, i.rng)
 	local creatureId, rarity = i.speciesId, i.speciesRarity
-	if upgrade ~= nil then
-		creatureId = d.pickRareSpecies(d.creatures, upgrade, i.rng)
-		rarity = upgrade
+	local pick = if upgrade ~= nil then d.pickRareSpecies(d.creatures, upgrade, i.rng) else nil
+	if pick ~= nil then
+		creatureId = pick
+		rarity = upgrade :: string
 	end
 	local finish = d.rollFinish(d.finishes, i.luck * i.finishLuckMultiplier, i.rng)
 	local odds = d.oddsOneIn(d.rarities, rarity, i.available, i.luck)
@@ -41,7 +42,7 @@ function TameLogic.resolve(d: Deps, i: Input): Plan
 		rarity = rarity,
 		finish = finish,
 		oddsOneIn = math.max(1, math.floor(odds + 0.5)),
-		upgraded = upgrade ~= nil,
+		upgraded = pick ~= nil,
 	}
 end
 

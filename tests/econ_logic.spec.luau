@@ -151,7 +151,7 @@ t.test("pickRareSpecies picks the right rarity, launch Mythic reachable", functi
 	end
 	t.ok(seen.HaloRam and not seen.RibbonKite)
 	t.ok(not seen.StormLeviathan)
-	t.ok(not pcall(Rolls.pickRareSpecies, creatures, "Common2", rng))
+	t.eq(Rolls.pickRareSpecies(creatures, "Common2", rng), nil, "an empty pool is not an error")
 end)
 
 t.test("finish roll distribution at luck 1", function()

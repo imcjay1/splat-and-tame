@@ -128,11 +128,12 @@ t.test("rolls: every stage rolls only its own species, at its own rarity weights
 	end
 end)
 
-t.test("rolls: Meadow_01 spawns only PuffBun", function()
+t.test("rolls: Meadow_01 spawns only its two starters", function()
 	local tbl = StageRolls.build(Stages[1], byId, allReady, rank)
 	local rng = seeded(3)
 	for _ = 1, 50 do
-		t.eq(StageRolls.pick(tbl, rng), "PuffBun")
+		local id = StageRolls.pick(tbl, rng)
+		t.ok(id == "PuffBun" or id == "Acornip", id)
 	end
 end)
 
@@ -175,8 +176,10 @@ t.test("rolls: pending species never roll on any stage, and rarities with none d
 	-- Pass 4 bands: Meadow_06 is the first stage with an Epic. Glimmerhorn (approved) stays, Hopsprout (pending) goes
 	local m6 = StageRolls.build(Stages[6], byId, ready, rank)
 	t.ok(table.find(StageRolls.rarities(m6), "Epic") ~= nil)
-	-- Meadow_12 has one Legendary, Bloomtrunk, and it is pending: no Legendary bucket
-	local m12 = StageRolls.build(Stages[12], byId, ready, rank)
+	-- a rarity whose every species is pending has no bucket: Meadow_12 without Bloomtrunk and Palettail
+	local fewer = table.clone(ready)
+	fewer.Palettail = false
+	local m12 = StageRolls.build(Stages[12], byId, fewer, rank)
 	t.ok(table.find(StageRolls.rarities(m12), "Legendary") == nil)
 end)
 

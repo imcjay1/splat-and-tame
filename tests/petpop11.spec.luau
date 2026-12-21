@@ -189,7 +189,7 @@ local PRODUCERS: { { string } } = {
 	{ "src/Client/UI/UI.client.luau", 'petPopupFor(result, "reveal")', "at each first-time reveal" },
 	{ "src/Client/UI/UI.client.luau", 'petPopupFor(result, "toast")', "a repeat catch's +1 (was a top toast)" },
 	{ "src/Client/UI/UI.client.luau", "return Hatch.isPlaying()", "only the hatch screen makes a popup wait" },
-	{ "src/Client/UI/Cinematics.luau", "ui.cardHolder.Visible = false", "the reveal's screen card is gone (screen effects only)" },
+	{ "src/Client/UI/PetPopup.luau", 'if uid and (spec.kind == "new" or spec.kind == "shiny") and CinematicState.covers(uid) then', "a first catch is told once: by its unlock moment, never by a popup as well" },
 	{ "src/Client/UI/HatchModel.luau", "local podY = y0 + cardH + cardBleed + 12", "hatch screen: the card above the hatched pet" },
 	{ "src/Client/Blaster/TameMoment.luau", "Sfx.cue(SND.newSpecies, pos)", "NEW SPECIES: stinger only, the star popup is PetPopup" },
 }

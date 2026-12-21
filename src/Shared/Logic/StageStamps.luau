@@ -16,6 +16,7 @@ export type Lookups = {
 	creatureById: { [string]: Creature },
 	rarityById: { [string]: Rarity },
 	maxRank: number, -- the rarest rank that counts (Epic = 4)
+	isReady: ((c: any) -> boolean)?, -- false for a species whose model is not in the place: it cannot spawn, so it never blocks a stamp
 }
 export type Progress = {
 	stageId: string,
@@ -46,7 +47,8 @@ function StageStamps.set(stage: Stage, lk: Lookups): { string }
 	for _, id in stage.species or {} do
 		local c = lk.creatureById[id]
 		local r = if c then lk.rarityById[c.rarity] else nil
-		if c and r and r.rank <= lk.maxRank and (weights[c.rarity] or 0) > 0 then
+		local ready = lk.isReady == nil or c == nil or lk.isReady(c)
+		if c and r and ready and r.rank <= lk.maxRank and (weights[c.rarity] or 0) > 0 then
 			table.insert(out, id)
 		end
 	end

@@ -3,7 +3,7 @@
 -- Daily label fit, glow ring scale, side-button hit test, rich banner faces.
 local fs = require("@lune/fs")
 local t = require("./lib/t")
-local SkipPlace = require("../src/Client/UI/SkipPlace")
+local CinematicLayout = require("../src/Client/UI/CinematicLayout")
 local ToastQueue = require("../src/Client/UI/ToastQueue")
 local PanelModels = require("../src/Client/UI/PanelModels")
 local TierStyle = require("../src/Client/UI/TierStyle")
@@ -82,24 +82,17 @@ t.test("rows kept through a pause keep their remaining time", function()
 	t.eq(#ToastQueue.update(q, 18), 1)
 end)
 
-t.test("Skip never overlaps the card, on phone, tablet and desktop sizes", function()
-	local sizes = { { 390, 844, 330, 328 }, { 844, 390, 330, 328 }, { 1024, 768, 379, 328 }, { 1482, 655, 379, 328 } }
-	for _, s in sizes do
-		local view = { w = s[1], h = s[2] }
-		local card = { x = view.w / 2 - s[3] / 2, y = 0.70 * view.h - s[4] / 2, w = s[3], h = s[4] }
-		local safe = { top = 60, bottom = 40, left = 8, right = 8 }
-		local _, r = SkipPlace.pick(view, { w = 150, h = 56 }, safe, card, nil)
-		local overlapX = math.min(r.x + r.w, card.x + card.w) > math.max(r.x, card.x)
-		local overlapY = math.min(r.y + r.h, card.y + card.h) > math.max(r.y, card.y)
-		t.ok(not (overlapX and overlapY), "overlap at " .. s[1] .. "x" .. s[2])
-		t.ok(r.x >= safe.left and r.x + r.w <= view.w - safe.right and r.y >= safe.top - 1 and r.y + r.h <= view.h - safe.bottom + 1, "inside safe area")
+t.test("Skip never overlaps the ribbon, the word or the plates, on phone, tablet and desktop sizes", function()
+	for _, s in { { 390, 844 }, { 844, 390 }, { 820, 1180 }, { 1180, 820 }, { 1280, 720 }, { 1482, 655 } } do
+		local l = CinematicLayout.stage(s[1], s[2], if s[2] > s[1] then 58 else 8, 16, 9, 56)
+		for _, r in { l.ribbon, l.word, l.chips } do
+			local ox = math.min(r.x + r.w, l.skip.x + l.skip.w) > math.max(r.x, l.skip.x)
+			local oy = math.min(r.y + r.h, l.skip.y + l.skip.h) > math.max(r.y, l.skip.y)
+			t.ok(not (ox and oy), "overlap at " .. s[1] .. "x" .. s[2])
+		end
+		t.ok(l.skip.x >= 0 and l.skip.x + l.skip.w <= s[1] and l.skip.y >= 0 and l.skip.y + l.skip.h <= s[2], "on screen")
+		t.ok(l.skip.h >= 48, "a thumb can hit it")
 	end
-end)
-
-t.test("Skip keeps its corner while it stays clear", function()
-	local view, safe = { w = 1482, h = 655 }, { top = 60, bottom = 40, left = 8, right = 8 }
-	local spot = SkipPlace.pick(view, { w = 150, h = 56 }, safe, nil, "bottomLeft")
-	t.eq(spot, "bottomLeft")
 end)
 
 t.test("Daily reward text fits on one line or reflows, never below 9", function()
@@ -149,7 +142,7 @@ t.test("tier title stays readable even under a 30 percent aurora wash (QA retest
 		end
 	end
 	local src = fs.readFile("src/Client/UI/Cinematics.luau")
-	t.ok(string.find(src, "TITLE_Z = FLASH_Z + 1", 1, true) ~= nil, "title is drawn above the flash")
+	t.ok(string.find(src, 'layer("SplatCinematic", 42)', 1, true) ~= nil, "the words are drawn above every flash (SplatFx, 40)")
 end)
 
 t.test("toast rows hide their shadow with the face", function()

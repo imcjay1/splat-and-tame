@@ -160,6 +160,8 @@ local REGISTRY: { [string]: { n: number, why: string } } = {
 	["UI/PadNav.luau"] = { n = 1, why = "gamepad selection ring breathe; early-outs when nothing is selected" },
 	["UI/PetsUi/DetailCard.luau"] = { n = 1, why = "transient: pet detail card spin" },
 	["UI/PetPopup.luau"] = { n = 1, why = "transient: seats the popup above its animal (live11), connected only while a popup is up" },
+	["UI/StandIn.luau"] = { n = 1, why = "transient: poses the unlock animal's stand-in, connected only while one is up" },
+	["Fx/RareSetFx.luau"] = { n = 1, why = "transient: paint, cubes and emblem of one unlock moment, unbound when it ends" },
 	["UI/Stands.luau"] = { n = 2, why = "stand focus at 6.7 Hz, affordability at 4 Hz (writes only on change)" },
 	["UI/Toasts.luau"] = { n = 1, why = "toast queue" },
 	["UI/WorldArrow.luau"] = { n = 1, why = "every guide arrow billboard (pixel bob each frame, distance size at 10 Hz) in one loop; GuidePath, Guide, Stands and ChestHint no longer bob their own" },

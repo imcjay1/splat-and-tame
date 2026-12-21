@@ -92,8 +92,10 @@ t.test("a fresh player sees 0 of n on Meadow_01, and the hint names what is miss
 	t.eq(E.stampHint(s, "Nowhere_99"), nil)
 end)
 
-t.test("the first PuffBun stamps Meadow_01 with coins, XP, a StageStamp notify and one event", function()
+t.test("the two starters stamp Meadow_01 with coins, XP, a StageStamp notify and one event", function()
 	local s, ctx = newSession(), ctxAt(NOW)
+	Env.tame(s, ctx, "Acornip", nil, { stageOrder = 1 })
+	t.eq(s.data.stamps.Meadow_01, nil, "one of two")
 	local coins0 = s.data.coins
 	Env.tame(s, ctx, "PuffBun", nil, { stageOrder = 1 })
 	t.eq(s.data.stamps.Meadow_01, true)
@@ -175,6 +177,7 @@ t.test("an old save without stamps gains the field, and the backfill on load cla
 		PuffBun = { count = 9, firstAt = NOW, finishes = { None = true } },
 		Clovertoe = { count = 3, firstAt = NOW, finishes = { None = true } },
 		Mudlet = { count = 2, firstAt = NOW, finishes = { None = true } },
+		Acornip = { count = 2, firstAt = NOW, finishes = { None = true } },
 	}
 	old.bonusPoints = 2
 	local m = PlayerData.migrate(old, NOW) :: any
@@ -219,8 +222,21 @@ t.test("backfill gives the skill points of the stamps it claims", function()
 	t.ok(s.queue.dirty.bonusPoints)
 end)
 
+t.test("a species with no model in the place yet never blocks a stamp (Cherrynip, Meadow_08)", function()
+	local st = Config.StageById.Meadow_08
+	t.ok(table.find(SS.set(st, lk), "Cherrynip") ~= nil)
+	local real = table.clone(lk) :: any
+	real.isReady = function(c: any): boolean
+		return c.id ~= "Cherrynip"
+	end
+	local set = SS.set(st, real)
+	t.eq(table.find(set, "Cherrynip"), nil)
+	t.eq(#set, #SS.set(st, lk) - 1)
+end)
+
 t.test("rebirth keeps stamps; a dev reset clears them and patches the path", function()
 	local s, ctx = newSession(), ctxAt(NOW)
+	Env.tame(s, ctx, "Acornip", nil, { stageOrder = 1 })
 	Env.tame(s, ctx, "PuffBun", nil, { stageOrder = 1 })
 	PlayerData.resetForRebirth(s.data, 0)
 	t.eq(s.data.stamps.Meadow_01, true)
@@ -233,7 +249,7 @@ end)
 t.test("hint and progress: missing in set order, old index entries without a count still count", function()
 	local st = Config.StageById.Meadow_02
 	local p = SS.progress(st, lk, { PuffBun = { firstAt = 1 } }, {})
-	t.eq(p.have, 1); t.eq(p.total, 3); t.eq(p.need, 2); t.eq(p.missing[1], "Clovertoe"); t.eq(p.complete, false)
+	t.eq(p.have, 1); t.eq(p.total, 4); t.eq(p.need, 3); t.eq(p.missing[1], "Clovertoe"); t.eq(p.complete, false)
 	local h = SS.hint(st, lk, nil, { Meadow_02 = true }) :: any
 	t.eq(h.stamped, true, "a claimed stamp reads as stamped")
 	t.eq(SS.hint(nil, lk, nil, nil), nil)

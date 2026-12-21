@@ -56,4 +56,5 @@ return {
 	Voltjaw = true,
 	Boltking = true,
 	Fortunepaw = true,
+	Cherrynip = true, -- Set 3: its four images are not uploaded yet
 } :: { [string]: boolean }

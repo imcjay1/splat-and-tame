@@ -1,4 +1,6 @@
 --!strict
+-- Framing maths of the unlock moments (Cinematics, CinematicCamera). Split from CineTarget on 21 Dec so two builders do
+-- not edit one file; CineTarget stays as it was for its other users.
 -- Pass 11 feel11 (Cameron 18:16: "the zoom in goes off pan, nowhere near the actual pet and you don't see anything").
 -- Pure rules for what the tame / new-species / jackpot camera frames. No Roblox types, so Lune tests it.
 --
@@ -121,10 +123,21 @@ CineTarget.FRAME_Y = 0.62
 CineTarget.ORBIT_SHARE = 0.5
 CineTarget.DOCKED = { "SplatBuyPanel", "SplatPortalPanel", "SplatPrompt", "SplatBossBar", "SplatXp", "SplatCombo" } -- walk-up cards hidden while the camera orbits
 CineTarget.CLEAR_RADIUS = 30 -- studs round the animal in which the other creatures are not drawn during the orbit
-function CineTarget.framedLookY(centreY: number, dist: number, fovDeg: number): number
+-- frameY: another place for its middle than FRAME_Y (the stage's layout leaves a gap for it, CinematicLayout.stage).
+function CineTarget.framedLookY(centreY: number, dist: number, fovDeg: number, frameY: number?): number
 	local visible = 2 * dist * math.tan(math.rad(fovDeg) / 2)
-	return centreY + (CineTarget.FRAME_Y - 0.5) * visible
+	return centreY + ((frameY or CineTarget.FRAME_Y) - 0.5) * visible
 end
+
+-- Distance at which a body w wide and h tall takes at most `fill` of the screen height and `fillW` of its width. On a
+-- phone held upright the width decides: a long animal framed by its height alone ran off both sides.
+function CineTarget.distanceToFit(w: number, h: number, fovDeg: number, aspect: number, fill: number, fillW: number): number
+	local tanHalf = math.tan(math.rad(math.clamp(fovDeg, 10, 120)) / 2)
+	local byHeight = (h / 2) / (math.max(fill, 0.05) * tanHalf)
+	local byWidth = (w / 2) / (math.max(fillW, 0.05) * tanHalf * math.max(aspect, 0.2))
+	return math.max(byHeight, byWidth)
+end
+CineTarget.TURN_DEG = 18 -- the animal stands this far off straight at the camera: three quarters, planted for good
 
 -- Camera height relative to the look point at orbit distance `dist`: slightly below (looking up at the face), but
 -- never under the box bottom + GROUND_CLEAR.

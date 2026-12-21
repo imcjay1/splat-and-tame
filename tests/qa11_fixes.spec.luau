@@ -36,8 +36,8 @@ t.test("4: an occluded camera spot loses to a clear one, raising the camera if e
 	local d2, l2 = Rig.pickView(cands2, 0, 0)
 	t.eq(l2, 0, "no lift when the wanted height is clear")
 	t.eq(d2, 0)
-	local cin = read("src/Client/UI/Cinematics.luau")
-	t.ok(string.find(cin, "CameraRig.occluded(castHitLen(at, look, model), l, insideScenery(at, model))", 1, true) ~= nil, "the orbit checks the view from the camera side")
+	local cin = read("src/Client/UI/CinematicCamera.luau")
+	t.ok(string.find(cin, "CameraRig.occluded(hitLen(at, look, ex), l, insideScenery(at, ex))", 1, true) ~= nil, "the orbit checks the view from the camera side")
 	t.ok(string.find(cin, "for _, lift in CameraRig.LIFTS do", 1, true) ~= nil, "it tries higher spots")
 end)
 

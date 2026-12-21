@@ -1,77 +1,77 @@
 --!strict
--- Pure timeline for the tame cinematics (spec: docs/research/rare-pet-presentation.md section 2).
--- plan() decides phases and animation tracks for one tame; sample(plan, t) returns everything the runtime
--- needs at time t (camera offsets, flash, card, colour fake-out). No Roblox types, so Lune tests it.
+-- Pure timing sheets for the unlock moments, one per rank (docs/unlock_moments.md explains them; this file is the
+-- source of truth). plan() picks and shapes the sheet for one tame; sample(plan, t) gives the continuous values the
+-- runtime needs at t (camera, screen layers, silhouette). No Roblox types and no requires, so Lune tests it.
 --
--- Tiers come from Config.Rarities[rarity].cinematic: Pop | Flash | Reveal | Mythic | Secret.
---   Pop      card only, no camera
---   Flash    short FOV punch + colour flash + card
---   Reveal   camera pull-in, 0.3x slow moment, stinger flash, card with odds
---   Mythic   freeze (0.2x feel) -> colour fake-out -> flash -> camera orbit -> card
---   Secret   as Mythic, longer fake-out, plus the sky takeover
+-- plan.id follows Config.Rarities[rarity].cinematic: Pop | Flash | Reveal | Mythic | Secret, plus Card (the sticker on
+-- its own: the skip setting, a full queue, or a repeat). plan.style says who owns the screen:
+--   sticker  a small ribbon above the animal, play goes on
+--   stage    HUD out, camera taken, Skip offered
 
 local CinematicTimeline = {}
 
 export type Phase = { name: string, t0: number, t1: number }
 export type Key = { number } -- { time, value }
-export type Plan = {
-	id: string, -- Pop | Flash | Reveal | Mythic | Secret | Card
-	rank: number?, -- Config.Rarities rank (1 Common .. 7 Secret); CinematicFx reads it to escalate the celebration
-	total: number,
-	phases: { Phase },
-	cardStart: number,
-	cardEnd: number,
-	skipFrom: number?, -- seconds from which the skip button works, nil = no skip button
-	camera: string, -- "None" | "Fov" | "Orbit"
-	fakeOut: { string }, -- rarity ids the splat colour cycles through
-	flashStart: number?,
-	flashEnd: number?,
-	sky: boolean,
-	lowEffects: boolean,
-	tracks: { fov: { Key }, dolly: { Key }, orbit: { Key }, shake: { Key } },
+export type Beats = { arrive: number, wind: number, flash: number, trick: number, hero: number, out: number }
+export type Ui = {
+	word: number, -- the tier word (stage) or tier tag (sticker) lands
+	ribbon: number, -- the ribbon opens from its middle
+	name: number, -- the first letter of the name pops
+	stamp: number, -- NEW, Guaranteed
+	odds: number,
+	income: number,
+	shine: number?,
+	confetti: number?,
 }
-
+export type Plan = {
+	id: string,
+	rank: number, -- Config.Rarities rank (1 Common .. 7 Secret)
+	style: string, -- "sticker" | "stage"
+	total: number,
+	beats: Beats,
+	ui: Ui,
+	phases: { Phase }, -- contiguous; "Flash" is the burst (Audio lands the tame jingle on it)
+	flashStart: number,
+	camera: string, -- "None" | "Nod" (field of view only) | "Stage" (takes the camera)
+	skipFrom: number?, -- seconds from which Skip works, nil = no Skip
+	fakeOut: { string }, -- rarity ids the silhouette's rim steps through before the burst
+	ticks: { number }, -- when each of them shows
+	silhouette: boolean, -- arrives as a dark shape that cracks open on the burst
+	lowEffects: boolean,
+	reduced: boolean,
+	confetti: number,
+	coins: number,
+	cues: { { any } }, -- { time, sound key, volume }
+	tracks: { fov: { Key }, push: { Key }, arc: { Key }, shake: { Key } },
+}
 export type Frame = {
 	phase: string,
 	done: boolean,
-	timeScale: number, -- how slowed the scene should feel (0.2 in the freeze)
-	splat: { visible: boolean, scale: number },
-	colourPos: number, -- 1-based position along plan.fakeOut (fractional = blending); 0 when no fake-out
-	tierMix: number, -- 0 = fake-out colour, 1 = the tier's own colour (after the flash)
-	flash: { alpha: number, toTier: number },
-	burst: number, -- 0..1 radial paint burst progress (0 when not bursting)
-	shake: number, -- 0..1 amplitude, already zero in low effects
-	fovDelta: number, -- degrees to add to the base FOV
-	dolly: number, -- camera distance multiplier (1 = base)
-	orbit: number, -- radians around the creature
-	card: { alpha: number, scale: number },
-	sky: number, -- 0..1 sky takeover strength
+	fovDelta: number, -- degrees added to the player's field of view
+	push: number, -- 0 the opening frame .. 1 the closest
+	arc: number, -- radians round the animal, from the angle picked at the start
+	shake: number, -- 0..1
+	vignette: number, -- 0..1
+	edge: number, -- 0..1 tier-coloured glow at the screen edge
+	drain: number, -- 0..1 how far the colour is held back before the burst
+	rim: string?, -- rarity id of the silhouette's rim now
+	silhouette: number, -- 1 a dark shape .. 0 the animal itself
+	glint: number, -- 0..1 the animal's own white flash as it opens
 	skipAvailable: boolean,
 }
-
-local function clamp01(x: number): number
-	return math.clamp(x, 0, 1)
-end
 
 local function seg(t: number, a: number, b: number): number
 	if b <= a then
 		return if t >= b then 1 else 0
 	end
-	return clamp01((t - a) / (b - a))
+	return math.clamp((t - a) / (b - a), 0, 1)
 end
-
 local function smooth(x: number): number
 	return x * x * (3 - 2 * x)
 end
 
-local function easeOutBack(x: number): number
-	local c1 = 1.70158
-	local c3 = c1 + 1
-	return 1 + c3 * (x - 1) ^ 3 + c1 * (x - 1) ^ 2
-end
-
 -- Piecewise track with smoothstep between keys.
-local function track(keys: { Key }, t: number): number
+function CinematicTimeline.track(keys: { Key }, t: number): number
 	local n = #keys
 	if n == 0 then
 		return 0
@@ -82,127 +82,151 @@ local function track(keys: { Key }, t: number): number
 	for i = 2, n do
 		local a, b = keys[i - 1], keys[i]
 		if t <= b[1] then
-			local k = smooth(seg(t, a[1], b[1]))
-			return a[2] + (b[2] - a[2]) * k
+			return a[2] + (b[2] - a[2]) * smooth(seg(t, a[1], b[1]))
 		end
 	end
 	return keys[n][2]
 end
-CinematicTimeline.track = track
+local track = CinematicTimeline.track
 
-local FAKE_MYTHIC = { "Common", "Rare", "Epic" } -- grey -> blue -> purple, per the brief
-local FAKE_SECRET = { "Common", "Rare", "Epic", "Legendary", "Mythic" }
-
-local function noTracks(): { fov: { Key }, dolly: { Key }, orbit: { Key }, shake: { Key } }
-	return { fov = {}, dolly = {}, orbit = {}, shake = {} }
-end
-
-export type Opts = {
-	cinematic: string,
-	seconds: number, -- Config.Rarities cinematicSeconds
-	rank: number,
-	repeatTame: boolean, -- creature already in the index
-	skipSetting: boolean, -- settings.skipCinematics
-	lowEffects: boolean,
-	quick: boolean?, -- queue is backed up: play the shortest card
-	reduced: boolean?, -- reduced motion: shorter fake-out, no orbit
+------------------------------------------------------------------------ the seven sheets
+type Sheet = {
+	beats: Beats, total: number, ui: Ui, confetti: number, coins: number, vignette: number, edge: number,
+	fake: { string }, arc: number, -- degrees either side
+	cues: { { any } },
 }
 
-local function cardOnly(opts: Opts): Plan
-	local total = if opts.rank >= 5 then 2.2 elseif opts.quick then 0.7 else math.clamp(opts.seconds, 0.8, 1.5)
-	return {
-		id = "Card", total = total,
-		phases = { { name = "Splat", t0 = 0, t1 = 0.15 }, { name = "Card", t0 = 0.15, t1 = total - 0.25 }, { name = "Out", t0 = total - 0.25, t1 = total } },
-		cardStart = 0.08, cardEnd = total, skipFrom = nil, camera = "None", fakeOut = {},
-		sky = false, lowEffects = opts.lowEffects, tracks = noTracks(), rank = opts.rank,
-	}
-end
+local SHEETS: { Sheet } = {
+	{ -- Common: a paint pop
+		beats = { arrive = 0, wind = 0.04, flash = 0.12, trick = 0.40, hero = 0.70, out = 0.92 }, total = 1.15,
+		ui = { word = 0.30, ribbon = 0.16, name = 0.20, stamp = 0.42, odds = 0.5, income = 0.50 },
+		confetti = 0, coins = 5, vignette = 0, edge = 0, fake = {}, arc = 0,
+		cues = { { 0.12, "splatPop", 0.8 }, { 0.2, "tameCommon", 0.7 } },
+	},
+	{ -- Uncommon: a double pop
+		beats = { arrive = 0, wind = 0.05, flash = 0.16, trick = 0.45, hero = 0.85, out = 1.18 }, total = 1.42,
+		ui = { word = 0.34, ribbon = 0.20, name = 0.24, stamp = 0.50, odds = 0.6, income = 0.60 },
+		confetti = 6, coins = 6, vignette = 0, edge = 0, fake = {}, arc = 0,
+		cues = { { 0.16, "splatPop", 0.9 }, { 0.24, "tameCommon", 0.8 }, { 0.45, "bubblePop", 0.6 } },
+	},
+	{ -- Rare: a colour splash
+		beats = { arrive = 0, wind = 0.10, flash = 0.32, trick = 0.60, hero = 1.25, out = 1.62 }, total = 1.90,
+		ui = { word = 0.42, ribbon = 0.38, name = 0.44, stamp = 0.72, odds = 0.8, income = 0.84, shine = 1.0, confetti = 0.44 },
+		confetti = 10, coins = 8, vignette = 0, edge = 0.18, fake = {}, arc = 0,
+		cues = { { 0.32, "splatPop", 1 }, { 0.36, "tameCommon", 0.8 }, { 0.6, "orbitWhoosh", 0.4 } },
+	},
+	{ -- Epic: the camera nods
+		beats = { arrive = 0, wind = 0.20, flash = 0.60, trick = 0.90, hero = 1.70, out = 2.25 }, total = 2.60,
+		ui = { word = 0.68, ribbon = 0.74, name = 0.82, stamp = 1.12, odds = 1.22, income = 1.36, shine = 1.5, confetti = 0.72 },
+		confetti = 18, coins = 10, vignette = 0.22, edge = 0.28, fake = {}, arc = 0,
+		cues = { { 0.05, "splatPop", 0.6 }, { 0.6, "flashStinger", 0.9 }, { 0.92, "orbitWhoosh", 0.5 } },
+	},
+	{ -- Legendary: the stage
+		beats = { arrive = 0, wind = 0.90, flash = 1.60, trick = 1.95, hero = 3.05, out = 4.15 }, total = 4.60,
+		ui = { word = 1.68, ribbon = 2.15, name = 2.25, stamp = 2.60, odds = 2.75, income = 3.05, shine = 3.3, confetti = 1.72 },
+		confetti = 30, coins = 16, vignette = 0.30, edge = 0.30, fake = {}, arc = 6,
+		cues = { { 0.05, "orbitWhoosh", 0.5 }, { 0.9, "freezeSuck", 0.7 }, { 1.6, "flashStinger", 1 }, { 1.68, "impact", 0.8 }, { 1.98, "orbitWhoosh", 0.6 } },
+	},
+	{ -- Mythic: the paint fights back
+		beats = { arrive = 0, wind = 1.20, flash = 2.40, trick = 2.80, hero = 4.30, out = 5.90 }, total = 6.40,
+		ui = { word = 2.50, ribbon = 3.30, name = 3.42, stamp = 3.85, odds = 4.0, income = 4.35, shine = 4.8, confetti = 2.55 },
+		confetti = 40, coins = 20, vignette = 0.36, edge = 0.34, fake = { "Common", "Rare", "Epic" }, arc = 9,
+		cues = { { 0.05, "orbitWhoosh", 0.5 }, { 1.2, "riser", 0.8 }, { 2.4, "impact", 1 }, { 2.42, "flashStinger", 0.9 }, { 2.85, "orbitWhoosh", 0.7 } },
+	},
+	{ -- Secret: hush, then everything
+		beats = { arrive = 0, wind = 1.40, flash = 3.00, trick = 3.45, hero = 5.30, out = 7.40 }, total = 8.00,
+		ui = { word = 3.12, ribbon = 4.30, name = 4.42, stamp = 4.90, odds = 5.05, income = 5.45, shine = 5.9, confetti = 3.15 },
+		confetti = 46, coins = 20, vignette = 0.42, edge = 0.36, fake = { "Common", "Rare", "Epic", "Legendary", "Mythic" }, arc = 12,
+		cues = { { 0.05, "freezeSuck", 0.8 }, { 1.4, "riser", 0.8 }, { 3.0, "impact", 1 }, { 3.02, "flashStinger", 1 }, { 3.5, "orbitWhoosh", 0.8 }, { 5.3, "orbitWhoosh", 0.5 } },
+	},
+}
+CinematicTimeline.HUSH = 0.14 -- seconds of stillness before the Secret burst
 
-function CinematicTimeline.plan(opts: Opts): Plan
-	local id = opts.cinematic
-	if opts.skipSetting or (opts.quick and id == "Pop") then
-		return cardOnly(opts)
-	end
-	local plan: Plan
-	if id == "Flash" then
-		local total = math.max(opts.seconds, 2)
-		plan = {
-			id = id, total = total,
-			phases = {
-				{ name = "Zoom", t0 = 0, t1 = 0.5 }, { name = "Flash", t0 = 0.5, t1 = 1.0 },
-				{ name = "Hold", t0 = 1.0, t1 = total - 0.3 }, { name = "Out", t0 = total - 0.3, t1 = total },
-			},
-			cardStart = 0.7, cardEnd = total, skipFrom = nil, camera = "Fov", fakeOut = {},
-			flashStart = 0.5, flashEnd = 1.0, sky = false, lowEffects = opts.lowEffects,
-			tracks = { fov = { { 0, 0 }, { 0.45, -9 }, { 1.0, 3 }, { total, 0 } }, dolly = {}, orbit = {}, shake = { { 0, 0 }, { 0.5, 0.4 }, { 0.9, 0 } } },
-		}
-	elseif id == "Reveal" then
-		local total = math.max(opts.seconds, 3.2)
-		plan = {
-			id = id, total = total,
-			phases = {
-				{ name = "PullIn", t0 = 0, t1 = 1.4 }, { name = "SlowMo", t0 = 1.4, t1 = 2.2 },
-				{ name = "Flash", t0 = 2.2, t1 = 2.7 }, { name = "Hold", t0 = 2.7, t1 = total - 0.3 },
-				{ name = "Out", t0 = total - 0.3, t1 = total },
-			},
-			cardStart = 2.5, cardEnd = total, skipFrom = nil, camera = "Orbit", fakeOut = {},
-			flashStart = 2.2, flashEnd = 2.7, sky = false, lowEffects = opts.lowEffects,
-			tracks = {
-				fov = { { 0, 0 }, { 1.4, -8 }, { 2.2, -10 }, { 2.35, 4 }, { total, -2 } },
-				dolly = { { 0, 1 }, { 1.4, 0.55 }, { total, 0.5 } },
-				orbit = if opts.reduced then {} else { { 0, 0 }, { 2.2, 0.1 }, { total, 0.7 } },
-				shake = if opts.reduced then {} else { { 0, 0 }, { 2.2, 0.2 }, { 2.4, 0.7 }, { 3.0, 0 } },
-			},
-		}
-	elseif id == "Mythic" or id == "Secret" then
-		local secret = id == "Secret"
-		local fakeEnd = if secret then 3.4 else 3.0
-		if opts.reduced then
-			fakeEnd = if secret then 2.4 else 2.0 -- shorter: the colour fake-out is the long part
+local IDS = { "Pop", "Pop", "Pop", "Flash", "Reveal", "Mythic", "Secret" }
+
+export type Opts = {
+	rank: number,
+	repeatTame: boolean?, -- already in the Index and no new variant
+	skipSetting: boolean?, -- settings.skipCinematics
+	lowEffects: boolean?,
+	quick: boolean?, -- the queue is backed up: play the sticker only
+	reduced: boolean?,
+	isFirst: boolean?, -- the player's very first tame: more coins
+}
+
+local function stretch(p: Plan, k: number)
+	local function each(tbl: any)
+		for key, v in tbl do
+			if type(v) == "number" then
+				tbl[key] = v * k
+			end
 		end
-		local flashEnd = fakeEnd + 1.0
-		local total = if opts.reduced then flashEnd + 2.0 else math.max(opts.seconds, flashEnd + 2.2)
-		local cardStart = if secret then 5.4 else 4.6
-		cardStart = math.min(cardStart, total - 1.6)
-		plan = {
-			id = id, total = total,
-			phases = {
-				{ name = "Freeze", t0 = 0, t1 = 1.0 }, { name = "FakeOut", t0 = 1.0, t1 = fakeEnd },
-				{ name = "Flash", t0 = fakeEnd, t1 = flashEnd }, { name = "Orbit", t0 = flashEnd, t1 = total - 0.4 },
-				{ name = "Out", t0 = total - 0.4, t1 = total },
-			},
-			cardStart = cardStart, cardEnd = total, skipFrom = nil, camera = "Orbit",
-			fakeOut = if secret then FAKE_SECRET else FAKE_MYTHIC,
-			flashStart = fakeEnd, flashEnd = flashEnd, sky = secret, lowEffects = opts.lowEffects,
-			tracks = {
-				fov = { { 0, 0 }, { 1.0, -4 }, { fakeEnd, -14 }, { fakeEnd + 0.25, 6 }, { flashEnd, -6 }, { total, -3 } },
-				dolly = { { 0, 1 }, { 1.0, 0.9 }, { fakeEnd, 0.7 }, { flashEnd, 0.8 }, { total - 0.4, 0.55 } },
-				orbit = if opts.reduced then {} else { { 0, 0 }, { flashEnd, 0 }, { total - 0.4, math.pi } }, -- reduced: hold the framing
-				shake = if opts.reduced then {} else { { 0, 0 }, { 1.0, 0.1 }, { fakeEnd, 1 }, { fakeEnd + 0.4, 0.5 }, { flashEnd, 0 } },
-			},
-		}
-	else -- Pop and anything unknown
-		local total = math.clamp(opts.seconds, 0.8, 1.5)
-		plan = {
-			id = "Pop", total = total,
-			phases = {
-				{ name = "Splat", t0 = 0, t1 = 0.18 }, { name = "Pop", t0 = 0.18, t1 = 0.45 },
-				{ name = "Hold", t0 = 0.45, t1 = total - 0.25 }, { name = "Out", t0 = total - 0.25, t1 = total },
-			},
-			cardStart = 0.1, cardEnd = total, skipFrom = nil, camera = "None", fakeOut = {},
-			sky = false, lowEffects = opts.lowEffects, tracks = noTracks(),
-		}
 	end
-	plan.rank = opts.rank
-	-- skip: always offered on repeats after 1 s; a first-time reveal can only be skipped once its card is up
-	if plan.total > 1.6 then
-		local from = if opts.repeatTame then 1.0 else plan.cardStart
-		plan.skipFrom = math.max(1.0, from)
+	p.total *= k
+	each(p.beats)
+	each(p.ui)
+	for _, c in p.cues do
+		c[1] *= k
 	end
-	return plan
 end
 
-local function phaseAt(plan: Plan, t: number): string
+function CinematicTimeline.plan(o: Opts): Plan
+	local rank = math.clamp(math.floor(o.rank), 1, 7)
+	local s = SHEETS[rank]
+	local low, reduced = o.lowEffects == true, o.reduced == true
+	-- the sticker alone: Epic and up use the Rare sheet at their own rank, so they still read as something special
+	local card = o.skipSetting == true or o.quick == true or (o.repeatTame == true and rank >= 4)
+	if card then
+		s = SHEETS[math.min(rank, 3)]
+	end
+	local stage = rank >= 5 and not card
+	local cues: { { any } } = {}
+	for _, c in s.cues do
+		table.insert(cues, { c[1], c[2], c[3] })
+	end
+	local p: Plan = {
+		id = if card then "Card" else IDS[rank], rank = rank, style = if stage then "stage" else "sticker", total = s.total,
+		beats = table.clone(s.beats), ui = table.clone(s.ui), phases = {}, flashStart = s.beats.flash,
+		camera = if stage then "Stage" elseif rank == 4 and not card then "Nod" else "None",
+		skipFrom = nil, fakeOut = table.clone(s.fake), ticks = {}, silhouette = rank >= 4 and not card,
+		lowEffects = low, reduced = reduced,
+		confetti = if reduced or card then 0 elseif low then s.confetti // 2 else s.confetti,
+		coins = if low then math.min(s.coins, 5) elseif o.isFirst and rank <= 2 then 18 else s.coins,
+		cues = cues, tracks = { fov = {}, push = {}, arc = {}, shake = {} },
+	}
+	if reduced and stage then
+		stretch(p, 0.7)
+	end
+	local b = p.beats
+	p.flashStart = b.flash
+	p.phases = {
+		{ name = "Arrive", t0 = 0, t1 = b.wind }, { name = "Wind", t0 = b.wind, t1 = b.flash },
+		{ name = "Flash", t0 = b.flash, t1 = b.trick }, { name = "Trick", t0 = b.trick, t1 = b.hero },
+		{ name = "Hero", t0 = b.hero, t1 = b.out }, { name = "Out", t0 = b.out, t1 = p.total },
+	}
+	local n = #p.fakeOut
+	for i = 1, n do
+		table.insert(p.ticks, b.wind + (i - 1) * (b.flash - b.wind) / n)
+	end
+	if p.camera == "Nod" and not reduced then
+		p.tracks.fov = { { 0, 0 }, { b.flash - 0.05, -6 }, { b.flash + 0.18, 2 }, { b.trick + 0.3, 0 } }
+		p.tracks.shake = if low then {} else { { b.flash - 0.01, 0 }, { b.flash, 0.25 }, { b.flash + 0.3, 0 } }
+	elseif stage and not reduced then
+		local a = math.rad(s.arc)
+		p.tracks.fov = { { 0, 0 }, { b.wind, -4 }, { b.flash - 0.05, -10 }, { b.flash + 0.2, -2 }, { b.trick + 0.4, -6 }, { b.out, -8 } }
+		p.tracks.push = { { 0, 0 }, { b.flash - 0.05, 0.8 }, { b.flash + 0.25, 0.25 }, { b.out, 1 } }
+		p.tracks.arc = { { 0, -a }, { b.flash, -a * 0.6 }, { b.out, a } }
+		local peak = 0.3 + 0.15 * (rank - 5)
+		p.tracks.shake = if low then {} else { { b.wind, 0 }, { b.flash - 0.16, peak * 0.4 }, { b.flash - 0.12, 0 }, { b.flash - 0.01, 0 }, { b.flash, peak }, { b.flash + 0.45, 0 } }
+	end
+	if stage then
+		-- a first reveal can be skipped once it has opened; a repeat after a second
+		p.skipFrom = if o.repeatTame then math.min(1, b.flash) else b.flash + 0.4
+	end
+	return p
+end
+
+function CinematicTimeline.phaseAt(plan: Plan, t: number): string
 	for _, p in plan.phases do
 		if t < p.t1 then
 			return p.name
@@ -211,117 +235,50 @@ local function phaseAt(plan: Plan, t: number): string
 	return plan.phases[#plan.phases].name
 end
 
-function CinematicTimeline.sample(plan: Plan, tIn: number): Frame
-	local t = math.clamp(tIn, 0, plan.total)
-	local name = phaseAt(plan, t)
-	local low = plan.lowEffects
-	local n = #plan.fakeOut
-	local big = plan.id == "Mythic" or plan.id == "Secret"
-
-	-- time scale feel
-	local timeScale = 1
-	if name == "Freeze" then
-		timeScale = 0.2
-	elseif name == "SlowMo" then
-		timeScale = 0.3
+-- 1-based index of the fake-out rim showing at t; 0 before the first and after the burst.
+function CinematicTimeline.tickIndex(plan: Plan, t: number): number
+	if t >= plan.beats.flash then
+		return 0
 	end
-
-	-- splat
-	local splatVisible = false
-	local splatScale = 1
-	if big then
-		splatVisible = t < (plan.flashStart or 0) + 0.15
-		local g = seg(t, 0, plan.flashStart or 1)
-		splatScale = 0.6 + 0.5 * g
-		if name == "FakeOut" then
-			splatScale += 0.08 * math.sin(t * 38) -- pulses while the paint fights back
-		end
-	elseif plan.id == "Pop" or plan.id == "Card" then
-		splatVisible = t < 0.45
-		splatScale = 0.5 + 0.9 * smooth(seg(t, 0, 0.3))
-	elseif plan.id == "Flash" then
-		splatVisible = t < 0.6
-		splatScale = 0.6 + 0.8 * smooth(seg(t, 0, 0.5))
-	end
-
-	-- colour fake-out
-	local colourPos = 0
-	if n > 0 then
-		local fakeStart = 1.0
-		local fakeStop = plan.flashStart or fakeStart
-		local p = seg(t, fakeStart, fakeStop)
-		colourPos = 1 + p * (n - 1)
-	end
-
-	-- flash
-	local flashAlpha, toTier, burst, tierMix = 0, 0, 0, 0
-	if plan.flashStart and plan.flashEnd then
-		local p = seg(t, plan.flashStart, plan.flashEnd)
-		if t >= plan.flashStart then
-			if p < 0.25 then
-				flashAlpha = p / 0.25
-			else
-				flashAlpha = 1 - (p - 0.25) / 0.75
-			end
-			toTier = p
-			tierMix = smooth(seg(p, 0.2, 0.7))
-			burst = p
-			if t >= plan.flashEnd then
-				tierMix, burst, toTier, flashAlpha = 1, 1, 1, 0
-			end
-		end
-		if plan.id == "Flash" or plan.id == "Reveal" then
-			flashAlpha *= 0.7 -- the smaller tiers never blind the player
-		end
-		if low then
-			flashAlpha *= 0.5
+	local idx = 0
+	for i, at in plan.ticks do
+		if t >= at then
+			idx = i
 		end
 	end
-
-	-- card
-	local cardIn = seg(t, plan.cardStart, plan.cardStart + 0.3)
-	local cardOut = 1 - seg(t, plan.total - 0.25, plan.total)
-	local cardAlpha = math.min(smooth(cardIn), cardOut)
-	local cardScale = 0.8 + 0.2 * easeOutBack(cardIn)
-
-	-- sky takeover (Secret): ramps in after the flash, fades before the end
-	local sky = 0
-	if plan.sky and plan.flashEnd then
-		sky = smooth(seg(t, plan.flashEnd - 0.5, plan.flashEnd + 1.0)) * (1 - smooth(seg(t, plan.total - 1.2, plan.total)))
-	end
-
-	return {
-		phase = name,
-		done = tIn >= plan.total,
-		timeScale = timeScale,
-		splat = { visible = splatVisible, scale = splatScale },
-		colourPos = colourPos,
-		tierMix = tierMix,
-		flash = { alpha = flashAlpha, toTier = toTier },
-		burst = burst,
-		shake = if low then 0 else clamp01(track(plan.tracks.shake, t)),
-		fovDelta = track(plan.tracks.fov, t),
-		dolly = if #plan.tracks.dolly > 0 then track(plan.tracks.dolly, t) else 1,
-		orbit = track(plan.tracks.orbit, t),
-		card = { alpha = cardAlpha, scale = cardScale },
-		sky = sky,
-		skipAvailable = plan.skipFrom ~= nil and t >= (plan.skipFrom :: number) and t < plan.total - 0.3,
-	}
+	return idx
 end
 
--- Colour (0xRRGGBB) of the splat. rarityColour(id) looks in Config.Rarities; lerp(a, b, t) mixes two ints.
-function CinematicTimeline.splatColour(plan: Plan, frame: Frame, tierColour: number, rarityColour: (string) -> number?, lerp: (number, number, number) -> number): number
-	local n = #plan.fakeOut
-	if n == 0 then
-		return tierColour
+function CinematicTimeline.sample(plan: Plan, tIn: number): Frame
+	local t = math.clamp(tIn, 0, plan.total)
+	local b = plan.beats
+	local s = SHEETS[if plan.id == "Card" then math.min(plan.rank, 3) else plan.rank]
+	local outK = 1 - smooth(seg(t, b.out, plan.total - 0.05))
+	local idx = CinematicTimeline.tickIndex(plan, t)
+	local sil = 0
+	if plan.silhouette then
+		sil = 1 - smooth(seg(t, b.flash, b.flash + 0.12))
 	end
-	local pos = math.clamp(frame.colourPos, 1, n)
-	local i = math.floor(pos)
-	local j = math.min(n, i + 1)
-	local a = rarityColour(plan.fakeOut[i]) or tierColour
-	local b = rarityColour(plan.fakeOut[j]) or tierColour
-	local mid = lerp(a, b, smooth(pos - i))
-	return lerp(mid, tierColour, frame.tierMix)
+	local glint = 0
+	if t >= b.flash and plan.rank >= 3 then
+		local peak = if plan.reduced then 0.25 else 0.85
+		glint = peak * (1 - smooth(seg(t, b.flash + 0.05, b.flash + 0.4)))
+	end
+	return {
+		phase = CinematicTimeline.phaseAt(plan, t),
+		done = tIn >= plan.total,
+		fovDelta = track(plan.tracks.fov, t),
+		push = track(plan.tracks.push, t),
+		arc = track(plan.tracks.arc, t),
+		shake = track(plan.tracks.shake, t),
+		vignette = s.vignette * smooth(seg(t, 0, math.max(b.wind, 0.2))) * outK * (if plan.style == "sticker" then 1 - smooth(seg(t, b.trick, b.hero)) else 1),
+		edge = if plan.id == "Card" then 0 else s.edge * smooth(seg(t, b.flash, b.flash + 0.1)) * (1 - smooth(seg(t, b.flash + 0.25, b.hero))),
+		drain = if plan.rank >= 6 and plan.style == "stage" then smooth(seg(t, b.wind * 0.5, b.flash - 0.2)) * (1 - seg(t, b.flash, b.flash + 0.12)) else 0,
+		rim = if t < b.flash and idx > 0 then plan.fakeOut[idx] else nil,
+		silhouette = sil,
+		glint = glint,
+		skipAvailable = plan.skipFrom ~= nil and t >= (plan.skipFrom :: number) and t < b.out,
+	}
 end
 
 return CinematicTimeline

@@ -10,7 +10,7 @@ local SM = require("../src/Client/UI/UnlockSummaryModel") :: any
 local FG = require("../src/Shared/Logic/FeatureGate") :: any
 local PS = require("../src/Server/Creatures/PenShowcase") :: any
 local CC = require("../src/Client/UI/CameraClearLogic") :: any
-local CT = require("../src/Client/UI/CineTarget") :: any
+local CT = require("../src/Client/UI/CineFrame") :: any
 local CFrame, Vector3 = roblox.CFrame, roblox.Vector3
 
 -- Plain tables with real CFrames: Lune hands out a new userdata for the same instance each time, so instances cannot
@@ -189,8 +189,8 @@ t.test("tame frame: the whole animal inside the bars with the popup's box above 
 end)
 
 t.test("the reveal hides the player, the walk-up cards and other animals, and gives them back", function()
-	local src = read("src/Client/UI/Cinematics.luau")
-	for _, s in { "hide(localPlayer.Character)", "CineTarget.DOCKED", "StandIn.face(model, pos)", "clearView()", "sg.Enabled = true" } do
+	local src = read("src/Client/UI/CinematicCamera.luau")
+	for _, s in { "hide(localPlayer.Character)", "CineTarget.DOCKED", "clearView(subject, model", "showAgain()", "sg.Enabled = true" } do
 		t.ok(string.find(src, s, 1, true) ~= nil, s)
 	end
 	t.ok(has("src/Client/Blaster/FirstPersonBlaster.luau", "Enum.CameraType.Scriptable"), "a hidden player in a reveal is not first person")

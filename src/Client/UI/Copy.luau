@@ -309,7 +309,7 @@ Copy.cinematic = {
 
 Copy.announce = {
 	RareTame = "{name} tamed a {finishPrefix}{creature} ({rarity}). {odds}",
-	SkyTakeover = "{name} tamed {creature}. The whole sky changed colour.",
+	SkyTakeover = "{name} tamed {creature}. What a catch!",
 	PaintStorm = "Paint Storm! Luck x{luck} for {time}",
 }
 
@@ -480,6 +480,7 @@ Copy.panels = {
 	indexDetailAnyIsland = "Any island",
 	indexHintIsland = "Not found yet. Look for it on {island}.",
 	indexHintAny = "Not found yet. It can turn up on any island if you are lucky.",
+	indexHintTop = "Not found yet. It only appears at the very top: {place}.",
 }
 
 -- ui8 HUD phone 2: the compact phone's stage pill has room for about ten letters. A name that will not fit at 14 px

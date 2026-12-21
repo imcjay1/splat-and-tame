@@ -241,7 +241,7 @@ t.test("R3: a pity Legendary is flagged guaranteed; an ordinary one is not", fun
 	t.eq(Env.tame(s, ctx, common :: string, nil, { source = "Pity" }).guaranteed, nil, "only Legendary or better")
 	local _ = E
 	t.ok(string.find(fs.readFile("src/Shared/Contracts/Types.luau"), "guaranteed: boolean?", 1, true) ~= nil, "TameResult.guaranteed")
-	local cin = fs.readFile("src/Client/UI/Cinematics.luau")
+	local cin = fs.readFile("src/Client/UI/Cinematics.luau") .. fs.readFile("src/Client/UI/CinematicCard.luau")
 	t.ok(string.find(cin, "result.guaranteed == true", 1, true) ~= nil and string.find(cin, "Copy.cinematic.guaranteed", 1, true) ~= nil, "the reveal stamps it")
 end)
 

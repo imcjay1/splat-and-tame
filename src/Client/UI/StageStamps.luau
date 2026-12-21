@@ -9,6 +9,7 @@
 --   StageStamps.hintText(hint) -> string?   "Catch 2 more species here for a stamp" (nil when stamped or no hint)
 
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local ClientState = require(script.Parent.ClientState)
 local ClientEvents = require(script.Parent.ClientEvents)
@@ -23,7 +24,12 @@ local Config = Deps.Config
 local SS = Deps.StageStamps
 local Rolls = Deps.Rolls
 local stampCfg = Config.Retention.stamps
-local lk = { creatureById = Config.CreatureById, rarityById = Config.RarityById, maxRank = SS.maxRank(Config.RarityById, stampCfg.maxRarity) }
+-- the server's rule (DataService.hasModel): a species whose model is not in the place is not asked for
+local function isReady(c: any): boolean
+	local folder = ReplicatedStorage:FindFirstChild("CreatureModels")
+	return folder == nil or #folder:GetChildren() == 0 or folder:FindFirstChild(c.modelKey) ~= nil
+end
+local lk = { creatureById = Config.CreatureById, rarityById = Config.RarityById, maxRank = SS.maxRank(Config.RarityById, stampCfg.maxRarity), isReady = isReady }
 local totalStamps: number = SS.total(Config.Stages, lk)
 
 function StageStamps.lookups(): any
