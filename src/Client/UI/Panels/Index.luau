@@ -554,11 +554,11 @@ local function openDetail(api: any, e: PanelModels.IndexEntry)
 	local labels: PanelModels.DetailLabels = {
 		island = Copy.panels.indexDetailIsland, caught = Copy.panels.indexDetailCaught, first = Copy.panels.indexDetailFirst,
 		income = Copy.panels.indexDetailIncome, anyIsland = Copy.panels.indexDetailAnyIsland, hintIsland = Copy.panels.indexHintIsland,
-		hintAny = Copy.panels.indexHintAny, unknown = Copy.panels.indexUnknown,
+		hintAny = Copy.panels.indexHintAny, unknown = Copy.panels.indexUnknown, hintTop = Copy.panels.indexHintTop,
 	}
 	local d = PanelModels.indexDetail(e, if isl then isl.displayName else nil, labels, function(n: number): string
 		return Format.rate(n) .. "/s"
-	end, Copy.render)
+	end, Copy.render, if e.onlyAt and cfg.StageById[e.onlyAt] then cfg.StageById[e.onlyAt].displayName else nil)
 	local rid = e.rarity
 	local rdef = cfg.RarityById[rid]
 

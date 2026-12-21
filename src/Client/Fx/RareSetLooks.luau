@@ -1,0 +1,137 @@
+--!strict
+-- The colours, emblem and finale of every animal's unlock, as pure data (no requires, no Roblox types). A pet that is
+-- not here still gets a moment: RareSetSpec builds one from its island, rarity and trait. Colours follow the art briefs
+-- in Config.Creatures, not the rarity: the rarity speaks through the ribbon, the animal through its paint.
+--   { main, light, deep, accent, emblem name, finale? }     finale nil = the island's own
+-- The first six rares and the pets of RevealData have their own hand-made rows and never read this table.
+
+local RareSetLooks = {}
+
+-- 9 x 9 voxel pictures. '.' empty, 1 main, 2 light, 3 deep, 4 accent. 20 to 60 cells, so a phone can hold one.
+RareSetLooks.emblems = {
+	bun = { ".11...11.", ".121.121.", ".121.121.", ".111.111.", ".1111111.", "113111311", "111141111", ".1122211.", "..11111.." },
+	paw = { "..11.11..", "..11.11..", "11.....11", "11.111.11", "..12221..", ".1222221.", ".1222221.", "..12.21..", "........." },
+	flower = { "...111...", "..11211..", ".1.121.1.", "111.4.111", "122444221", "111.4.111", ".1.121.1.", "..11211..", "...111..." },
+	leaf = { "......111", "....11121", "...112211", "..1122111", ".1122111.", ".1221111.", ".121111..", ".3111....", "33......." },
+	clover = { "..11.11..", ".1111111.", ".1121211.", "..11211..", "111131111", "112333211", "111131111", ".1113.11.", "....33..." },
+	shroom = { "...111...", "..11211..", ".1211121.", "112111211", "111121111", ".3.222.3.", "...222...", "...222...", "..22222.." },
+	drop = { "....1....", "....1....", "...111...", "..11111..", ".1121111.", ".1211111.", ".1211131.", "..11131..", "...111..." },
+	heart = { ".........", ".11...11.", "112111111", "121111111", "111111131", ".1111131.", "..11131..", "...131...", "....1...." },
+	star = { "....1....", "....1....", "...121...", "111222111", ".1122211.", "..12221..", "..11211..", ".11...11.", ".1.....1." },
+	sweet = { "1.......1", "11.....11", "1.11111.1", "..12141..", "..11211..", "..14121..", "1.11111.1", "11.....11", "1.......1" },
+	cake = { "....4....", "...222...", "..22222..", ".2212122.", ".2222222.", ".1111111.", ".3131313.", "..31313..", "..31313.." },
+	swirl = { "..11111..", ".1222221.", "112111211", "121222121", "121242121", "112112221", ".1211111.", "...222...", "....3...." },
+	gem = { "..11111..", ".1212121.", "112111211", "331111133", ".3311133.", "..33133..", "...333...", "....3....", "........." },
+	flake = { "....1....", ".1..1..1.", "..1.1.1..", "...121...", "111222111", "...121...", "..1.1.1..", ".1..1..1.", "....1...." },
+	fish = { ".........", "....11...", "1..1111..", "11.112111", "111111131", "11.111111", "1..1111..", "....11...", "........." },
+	shell = { "...111...", ".1121211.", ".1211121.", "121111121", "112111211", "113111311", ".3131313.", "..33333..", "...333..." },
+	wing = { "........1", "......111", "1...11121", "111112211", ".1122211.", ".112211..", "..1111...", "..111....", "...1....." },
+	horn = { "1.......1", "11.....11", ".1.....1.", ".11...11.", "1.1...1.1", "111...111", "..11111..", "...121...", "....4...." },
+	claw = { "..1..1..1", ".11.11.11", ".11.11.11", ".12.12.12", "11.11.11.", "12.12.12.", "1..1..1..", "1..1..1..", "........." },
+	crown = { ".........", "4...4...4", "1...1...1", "11.121.11", "111121111", "112111211", "111111111", "333333333", "........." },
+	bolt = { "....1111.", "...1121..", "...121...", "..1211...", ".1222211.", "...1121..", "...121...", "..11.....", "..1......" },
+	cloud = { ".........", "...111...", "..12211..", ".1222111.", "112211111", "111111111", ".3333333.", "..4..4...", ".4..4...." },
+	sail = { "....1....", "...121...", "..12121..", ".1212121.", ".1212121.", "112121211", "112121211", "333333333", ".3333333." },
+	halo = { "..44444..", ".4.....4.", "..44444..", "...111...", "..12211..", ".1221111.", ".1211111.", ".1111113.", "..11133.." },
+	wave = { ".........", "..111....", ".12211...", "121..11..", "11....1..", "1....1..1", "11..11.11", "111111111", "333333333" },
+} :: { [string]: { string } }
+
+-- Per island: what is in the air when nothing more special is.
+RareSetLooks.islandFinale = { Meadow = "petals", Candy = "sparkle", Crystal = "moondust", Storm = "comets" } :: { [string]: string }
+RareSetLooks.islandEmblem = { Meadow = "flower", Candy = "sweet", Crystal = "flake", Storm = "bolt" } :: { [string]: string }
+
+RareSetLooks.pets = {
+	------------------------------------------------------------------ Meadow
+	PuffBun = { 0xFFC9A0, 0xFFF4E2, 0xE8946A, 0xFF8FB0, "bun" },
+	Mudlet = { 0xF5A0B0, 0xFFD6DC, 0x6FA24E, 0x8FC265, "heart", "leaves" },
+	Emberbrush = { 0xFF7A2E, 0xFFD9A0, 0xC23E1C, 0xFFC23D, "paw", "sunrise" },
+	Glimmerhorn = { 0xC98B4E, 0xFFE9B8, 0x7A4B2A, 0x4FD6B8, "horn", "geysers" },
+	Hopsprout = { 0x6FD04A, 0xD6F7A8, 0x2F8F35, 0xFFD94A, "leaf", "leaves" },
+	Pebblit = { 0x9FB0A8, 0xE2EBE2, 0x5D7068, 0x7FC45A, "clover", "leaves" },
+	Burrowpup = { 0xB5804E, 0xF2D9AE, 0x6B4527, 0xFFB347, "paw", "leaves" },
+	Mossloth = { 0x7FA64A, 0xDDECA8, 0x4A6B2C, 0xB9F25C, "leaf", "leaves" },
+	Bloomtrunk = { 0x9FB4D8, 0xEAF1FF, 0x5B6FA0, 0xFF8FC0, "flower", "petals" },
+	Clovertoe = { 0x7BE06A, 0xDFFBB8, 0x38A043, 0xFF9CC8, "clover", "petals" },
+	Dandywing = { 0xFFDD55, 0xFFF9D8, 0xE6A92A, 0xFFFFFF, "wing", "moondust" },
+	Mushbelly = { 0xE2574C, 0xFFF0DC, 0x9A6B45, 0x8CC25A, "shroom", "leaves" },
+	Bonkle = { 0xF2D6A2, 0xFFF6E0, 0xC79A5E, 0xFFA078, "star", "petals" },
+	Frillbud = { 0x5FC45A, 0xD4F5B0, 0x2E8740, 0xFF86B8, "flower", "petals" },
+	Thistledome = { 0xE8B24A, 0xFFE9A8, 0xA8742A, 0xA06BE0, "shell", "petals" },
+	Bloomnewt = { 0xFF8FB8, 0xFFE0EC, 0xD0527E, 0xFFD84A, "flower", "petals" },
+	Puddlepaw = { 0xB07A4A, 0xF6DFC0, 0x6E4527, 0x7CC8F2, "wave", "geysers" },
+	Puffling = { 0xEFF4FF, 0xFFFFFF, 0xA8BEE4, 0xFFB08A, "cloud", "moondust" },
+	Hedgeback = { 0x5BAE4C, 0xCDEFA0, 0x2F6E36, 0xFF8FC0, "leaf", "petals" },
+	Islandback = { 0x4FA3E0, 0xE2F4FF, 0x2B5FA8, 0x7FD45A, "fish", "petals" },
+	BurrowpupT2 = { 0xB5804E, 0xF2D9AE, 0x6B4527, 0xE8524A, "paw", "leaves" },
+	BurrowpupT3 = { 0xB5804E, 0xF2D9AE, 0x7A2E4A, 0xFFC93C, "crown", "sparkle" },
+	Puffram = { 0xF2F6FF, 0xFFFFFF, 0x9FB6E0, 0xFFC23D, "horn", "moondust" },
+	------------------------------------------------------------------ Candy
+	Sherbet = { 0xFFA24A, 0xFFF0C8, 0xF0702E, 0xFF8FC7, "sweet", "sparkle" },
+	Gumdrop = { 0x7DEBC8, 0xE4FFF4, 0x36B090, 0xFF7EB8, "drop", "sparkle" },
+	Sugarflick = { 0xFFC2D8, 0xFFF4F8, 0xE8709E, 0xFF5FA8, "paw", "sparkle" },
+	Taffycat = { 0xFFB870, 0xFFF0D0, 0xD9784A, 0xFF78B4, "paw", "geysers" },
+	Jellybob = { 0xFF9ACB, 0xFFE8F4, 0xD4549A, 0xB48CFF, "drop", "sparkle" },
+	Mallowseal = { 0xFFF0F4, 0xFFFFFF, 0xF2A8C4, 0x9FE4D8, "cloud", "sparkle" },
+	Swirlpus = { 0xFF7EB0, 0xFFE4EE, 0xC23A7C, 0x7DEBC8, "swirl", "geysers" },
+	Sugarsphinx = { 0xE8A24E, 0xFFF0CC, 0xA8602C, 0xFF9CC8, "crown", "sparkle" },
+	Gumguppy = { 0xFF82B8, 0xFFDDEC, 0xD94A88, 0x8FF0D0, "fish", "sparkle" },
+	Mochipig = { 0xFFB4C4, 0xFFF0F2, 0xE0728E, 0x8FE8C8, "heart", "sparkle" },
+	Cupcrab = { 0xFFB088, 0xFFF0DC, 0xC4703E, 0xFF80B0, "cake", "sparkle" },
+	Gummiboo = { 0xFF5C78, 0xFFC8D2, 0xC22A4E, 0x8FF0C4, "heart", "sparkle" },
+	Jamclaw = { 0xE02E5E, 0xFFC0D0, 0x981840, 0xFFE45C, "claw", "geysers" },
+	Taffyhorse = { 0x7DEBC0, 0xE8FFF2, 0x35A888, 0xFFE869, "swirl", "sparkle" },
+	Shellcake = { 0x8AEFD0, 0xF0FFF8, 0x3FB094, 0xFF9CC4, "cake", "sparkle" },
+	Sprinkletops = { 0xFF9AB8, 0xFFF0F4, 0xD85A84, 0x7DF0D0, "horn", "sparkle" },
+	Gumdragon = { 0xA05CE0, 0xE8CCFF, 0x6428A0, 0xFFF06A, "swirl", "geysers" },
+	Sugarneck = { 0xE0A058, 0xFFECC8, 0x9C5E2C, 0xFF9FD0, "cloud", "sparkle" },
+	Gummigrizz = { 0xFF5070, 0xFFC4CE, 0xB82048, 0xFFE45C, "crown", "sparkle" },
+	Fortunepaw = { 0xFFF0D8, 0xFFFFFF, 0xE89AB0, 0xFFC93C, "paw", "sparkle" },
+	------------------------------------------------------------------ Crystal
+	Frostnip = { 0xD8E8FF, 0xFFFFFF, 0x9A9CE8, 0xC4A8FF, "flake", "moondust" },
+	Shardhorn = { 0x9AB0D8, 0xE4F0FF, 0x5A6CA8, 0x7DE8FF, "gem", "moondust" },
+	Glacier = { 0xCFEAFF, 0xFFFFFF, 0x6AA8E0, 0x7DF0FF, "flake", "moondust" },
+	Tundrabell = { 0x8FB8E8, 0xEAF6FF, 0x4E6CB0, 0xC8B4FF, "horn", "moondust" },
+	Glintpip = { 0x7CC4F4, 0xEAF8FF, 0x3C74C0, 0xFFE27A, "star", "moondust" },
+	Spiralshell = { 0xC4ACFF, 0xF4ECFF, 0x7E62D0, 0x9AF0FF, "swirl", "moondust" },
+	Lanternfin = { 0x4A6FD0, 0xC8DCFF, 0x283C8C, 0xFFF07A, "fish", "comets" },
+	Geodeback = { 0x9A6CE8, 0xE8D4FF, 0x5A349C, 0x7DF0FF, "gem", "sparkle" },
+	Floeneck = { 0x9AE4F0, 0xECFFFF, 0x4C9CC0, 0xC8C0FF, "wave", "moondust" },
+	Frostflit = { 0x8AD0FF, 0xEAF8FF, 0x4A80D0, 0xD0B4FF, "wing", "moondust" },
+	Facetkit = { 0xA4DCFF, 0xF0FBFF, 0x5C90DC, 0xCBA4FF, "gem", "moondust" },
+	Glaciblade = { 0x9AA4FF, 0xE4E8FF, 0x5460C8, 0x8CF0FF, "fish", "comets" },
+	Glintclaw = { 0xC09CFF, 0xF0E4FF, 0x7450C8, 0x7DF0E8, "claw", "sparkle" },
+	Rimewolf = { 0xE4F0FF, 0xFFFFFF, 0x86A4D8, 0x8CE8FF, "flake", "moondust" },
+	Frostfang = { 0xDCEBFF, 0xFFFFFF, 0x7898D0, 0x62E8F4, "claw", "moondust" },
+	Gemcloak = { 0x9C5CE0, 0xE8CCFF, 0x5C2C9C, 0xFF7CC8, "gem", "sparkle" },
+	Lumicoil = { 0x5FE0F0, 0xE0FFFF, 0x2C8CB8, 0xFF8CC4, "wave", "comets" },
+	Gemwing = { 0xC8B8FF, 0xF6F0FF, 0x7C68D0, 0x7DF0FF, "wing", "moondust" },
+	Lanterngator = { 0x5C9CE8, 0xD8ECFF, 0x2C5CA8, 0x9CF4FF, "crown", "moondust" },
+	Facetfox = { 0xA4DCFF, 0xF0FBFF, 0x5478D0, 0xD89CFF, "gem", "sparkle" },
+	------------------------------------------------------------------ Storm
+	Voltstripe = { 0xFFE14D, 0xFFF9C8, 0x4C5C74, 0x3FE0D0, "bolt", "comets" },
+	Nimbusneck = { 0xD4DEEC, 0xFFFFFF, 0x7088A8, 0xFFE46A, "cloud", "moondust" },
+	Thunderpaw = { 0x6C5CC8, 0xD0C8FF, 0x2A2858, 0xFFE84A, "paw", "comets" },
+	Stormmane = { 0x7C90B8, 0xE4ECFA, 0x3C4A6C, 0xFFE14D, "cloud", "comets" },
+	Zapwing = { 0x8CA0C0, 0xE4ECF8, 0x465670, 0xFFE94A, "wing", "comets" },
+	Rumblecrab = { 0x4CD0C0, 0xCCFFF6, 0x46566E, 0xFFE14D, "claw", "comets" },
+	Gustfin = { 0x9CC4E0, 0xEEF8FF, 0x4C7098, 0x5CF0E0, "fish", "comets" },
+	Thunderback = { 0x8494B0, 0xE0E8F4, 0x3E4A62, 0xFFE84A, "bolt", "comets" },
+	Boltcub = { 0xC4D0E4, 0xFFFFFF, 0x6C80A4, 0xFFDC3C, "bolt", "comets" },
+	Duskfin = { 0xB4C4DC, 0xF0F6FF, 0x54688C, 0xFFF070, "fish", "comets" },
+	Squallwing = { 0xB8C8DC, 0xF4F8FF, 0x5C7090, 0x40E0CC, "wing", "comets" },
+	Boltclub = { 0x7C8CA8, 0xDCE6F4, 0x3C4860, 0xFFE43C, "star", "comets" },
+	Sparkfrill = { 0x8CE4DC, 0xE8FFFC, 0x3E9C98, 0xFFEC5C, "sail", "comets" },
+	Thunderbeak = { 0xBCC8DC, 0xF6FAFF, 0x5E6E8C, 0xFFE03C, "bolt", "comets" },
+	Thunderhammer = { 0x5C80C4, 0xD4E4FF, 0x2C447C, 0x7CF0FF, "fish", "comets" },
+	Stormsail = { 0x3CC4B8, 0xD4FFFA, 0x54647C, 0xFFE84C, "sail", "geysers" },
+	Tempestacle = { 0x587CB8, 0xD4E6FF, 0x283C68, 0xFFEC54, "wave", "comets" },
+	Thunderjaw = { 0xACB8CC, 0xF4F8FF, 0x4C586E, 0xFFDC34, "crown", "comets" },
+	Voltjaw = { 0x7088B0, 0xE0ECFF, 0x344464, 0xFFE648, "crown", "comets" },
+	Boltking = { 0xC8D4E8, 0xFFFFFF, 0x5C6E94, 0xFFD834, "crown", "comets" },
+	------------------------------------------------------------------ the older bespoke three
+	HaloRam = { 0xF4F0FF, 0xFFFFFF, 0xB49CE8, 0xFF7CC0, "halo", "geysers" },
+	TempestWhale = { 0x7C94C8, 0xE8F2FF, 0x34406C, 0x8CF0FF, "cloud", "comets" },
+	AuroraRay = { 0x52F2A0, 0xE0FFF0, 0x5A3CC8, 0xFF6BD6, "wing", "trio" },
+} :: { [string]: { any } }
+
+return RareSetLooks

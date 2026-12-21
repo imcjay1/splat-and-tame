@@ -6,13 +6,20 @@
 --   StandIn.drop(uid)                                            the last holder gone: it shrinks away
 -- It is a copy of the real creature when the client can still see it (in Creatures, or in CreatureBubbles, where the
 -- server moves it BEFORE the TameResult arrives: the old lookup missed that folder every time and always fell back to
--- the bare template), else the template. Upright on the floor, facing the camera, in its rest pose (StandInPose).
+-- the bare template), else the template. Upright on the floor (StandInPose), planted: it turns to the camera once, when
+-- it is put down, and never again. It is alive: while nobody drives it, it hops and idles on its own clips
+-- (Fx/RareSetClip); Cinematics takes over with StandIn.drive and gives it back.
+--   StandIn.actor(uid)        its rig, base, size and the room it has
+--   StandIn.plant(uid, base)  put it down somewhere else, or facing another way
 -- While it stands, the real model in its bubble is hidden on this client (its sparkle trail still flies to the pen).
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
+local Clip = require(script.Parent.Parent:WaitForChild("Fx"):WaitForChild("RareSetClip"))
+local Perform = require(script.Parent.CinematicPerform)
 local Pose = require(script.Parent.StandInPose)
 local Scenery = require(script.Parent.Scenery)
 
@@ -24,10 +31,24 @@ local StandIn = {}
 
 StandIn.BUBBLES = "CreatureBubbles" -- CreatureService.bubblesFolder
 StandIn.MAX_DROP = 8 -- studs: a floor further below than this is not "the ground it was on" (a flyer over a gap)
+StandIn.STAGE_MAX = 10 -- studs: the biggest a revealed animal stands
 StandIn.MAX_LIFE = 60 -- seconds: whatever its holders do, it never stands longer
 
-type Entry = { model: Model, holds: number, hidden: { BasePart }, conns: { RBXScriptConnection } }
+export type Actor = {
+	rig: Clip.Rig,
+	base: CFrame, -- the floor point it stands on, facing forward
+	size: Vector3,
+	room: number, -- studs it may wander from there (0 = things stand close)
+	move: string, -- Config.Creatures movement
+	creatureId: string?,
+	lengths: { [string]: number }, -- its clips
+	driven: boolean, -- Cinematics poses it
+	born: number,
+}
+type Entry = { model: Model, holds: number, hidden: { BasePart }, quiet: { [Instance]: boolean }, conns: { RBXScriptConnection }, actor: Actor }
 local live: { [string]: Entry } = {}
+local leaving: { { actor: Actor, model: Model, at: number, from: number } } = {}
+StandIn.LEAVE = 0.24 -- seconds of its shrink at the end
 local folder: Folder? = nil
 
 function StandIn.host(): Folder
@@ -80,6 +101,17 @@ function StandIn.template(creatureId: any): Model?
 	local lib = ReplicatedStorage:FindFirstChild("CreatureModels")
 	local src = if def and lib then lib:FindFirstChild(def.modelKey) else nil
 	return if src and src:IsA("Model") then src else nil
+end
+
+-- The first six rares keep their Reveal clip as json beside the effects (Fx/RareReveals); newer pets carry it in Clips.
+local function revealData(creatureId: any): any
+	local folder = script.Parent.Parent.Fx:FindFirstChild("RareReveals")
+	local mod = if folder and type(creatureId) == "string" then folder:FindFirstChild(creatureId) else nil
+	if mod and mod:IsA("ModuleScript") then
+		local ok, data = pcall(require, mod)
+		return if ok and type(data) == "table" then data else nil
+	end
+	return nil
 end
 
 -- Creatures, players and stand-ins: never ground, never in the way.
@@ -145,7 +177,7 @@ local function clearSpot(at: Vector3, size: Vector3): Vector3
 	return first
 end
 
--- Turns the stand-in about its feet to look at a point (level).
+-- Turns a model about its feet to look at a point (level). Used once, as it is put down.
 function StandIn.face(m: Model, at: Vector3)
 	local p = m:GetPivot().Position
 	local flat = Vector3.new(at.X, p.Y, at.Z)
@@ -154,9 +186,19 @@ function StandIn.face(m: Model, at: Vector3)
 	end
 end
 
-local function place(m: Model, at: Vector3)
+local function place(m: Model, at: Vector3): number
 	local _, body = m:GetBoundingBox()
 	local floor = clearSpot(at, body)
+	-- how far it may run about: a body's width when that ring is clear, half of it, or not at all
+	local reach = math.clamp(math.max(body.X, body.Z) * 0.9, 1.5, 7)
+	local near = Scenery.near(floor, 30 + body.Magnitude / 2)
+	local room = 0
+	for _, k in { 1, 0.5 } do
+		if isClear(floor, body + Vector3.new(reach * 2 * k, 0, reach * 2 * k), near) then
+			room = reach * k
+			break
+		end
+	end
 	m:PivotTo(CFrame.new(floor))
 	local cam = Workspace.CurrentCamera
 	if cam then
@@ -164,6 +206,7 @@ local function place(m: Model, at: Vector3)
 	end
 	local cf, size = m:GetBoundingBox()
 	m:PivotTo(m:GetPivot() + Vector3.new(0, floor.Y - (cf.Position.Y - size.Y / 2), 0))
+	return room
 end
 
 -- Hides the real model for as long as the stand-in is up, so there is one animal on screen, not two.
@@ -172,6 +215,21 @@ local function hideReal(e: Entry, real: Model)
 		if d:IsA("BasePart") then
 			d.LocalTransparencyModifier = 1
 			table.insert(e.hidden, d)
+		elseif (d:IsA("ParticleEmitter") or d:IsA("Light") or d:IsA("Beam") or d:IsA("Trail") or d:IsA("Highlight")) and e.quiet[d] == nil then
+			-- its aura too: a hidden Secret left a 20-stud ball of haze and a light burning over the reveal (seen in Studio)
+			-- FxAura switches its own parts back on when it next looks, so they are held off, and handed back as it left them
+			e.quiet[d] = d.Enabled
+			local function off()
+				if d.Enabled then
+					e.quiet[d] = true
+					d.Enabled = false
+					if d:IsA("ParticleEmitter") then
+						d:Clear()
+					end
+				end
+			end
+			off()
+			table.insert(e.conns, d:GetPropertyChangedSignal("Enabled"):Connect(off))
 		end
 	end
 	for _, d in real:GetDescendants() do
@@ -184,8 +242,13 @@ local function besidePlayer(extent: number): Vector3?
 	local ch = Players.LocalPlayer.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if root and root:IsA("BasePart") then
-		local r, a = Pose.besideOffset(extent)
-		return root.Position + root.CFrame.RightVector * r + root.CFrame.LookVector * a
+		-- right and ahead as the player sees it, not as the character happens to be turned
+		local cam = workspace.CurrentCamera
+		local look = if cam then cam.CFrame.LookVector else root.CFrame.LookVector
+		look = Vector3.new(look.X, 0, look.Z)
+		look = if look.Magnitude > 0.05 then look.Unit else root.CFrame.LookVector
+		local r, a = Pose.besideOffset(extent, cam ~= nil and cam.ViewportSize.X > cam.ViewportSize.Y)
+		return root.Position + look:Cross(Vector3.yAxis) * r + look * a
 	end
 	return nil
 end
@@ -204,25 +267,84 @@ function StandIn.remove(uid: string)
 	for _, c in e.conns do
 		c:Disconnect()
 	end
+	for d, was in e.quiet do
+		if was and d.Parent then
+			(d :: any).Enabled = true
+		end
+	end
 	for _, p in e.hidden do
 		if p.Parent then
 			p.LocalTransparencyModifier = 0
 		end
 	end
-	local m = e.model
-	local s0 = m:GetScale()
-	for k = 1, 5 do
-		task.delay(0.05 * k, function()
-			if m.Parent then
-				if k == 5 then
-					m:Destroy()
-				else
-					pcall(function()
-						m:ScaleTo(math.max(0.05, s0 * (1 - k / 5)))
-					end)
-				end
-			end
-		end)
+	table.insert(leaving, { actor = e.actor, model = e.model, at = os.clock(), from = if e.actor.driven then e.actor.rig.sized / 1000 else 1 })
+end
+
+function StandIn.actor(uid: string?): Actor?
+	local e = if uid then live[uid] else nil
+	return if e and e.model.Parent then e.actor else nil
+end
+
+function StandIn.plant(uid: string, base: CFrame)
+	local e = live[uid]
+	if e then
+		e.actor.base = base
+	end
+end
+
+-- Hands the posing to the caller (true) or back to the stand-in's own idle (false).
+function StandIn.drive(uid: string, on: boolean)
+	local e = live[uid]
+	if e then
+		e.actor.driven = on
+		if not on then
+			e.actor.born = os.clock() - 1 -- straight to the idle, not the hello again
+		end
+	end
+end
+
+-- On its own: pops up, two glad hops, then its idle. Nothing here ever turns it to the camera.
+local function idle(a: Actor, now: number, dt: number, scale: number)
+	local t = now - a.born
+	local alt = Perform.altitude(a.move, a.size.Y)
+	local y = if alt > 0 then alt + alt * 0.16 * math.sin(t * 2.6) else 0
+	local grow = math.clamp(t / 0.2, 0.02, 1)
+	if t < 0.76 then
+		y += a.size.Y * 0.2 * math.abs(math.sin(t / 0.38 * math.pi)) * (1 - t * 0.6)
+	end
+	local clip, at = nil :: string?, 0
+	local celebrate = a.lengths.Celebrate
+	if celebrate and t < celebrate then
+		clip, at = "Celebrate", t
+	elseif a.lengths.Idle then
+		clip, at = "Idle", t % a.lengths.Idle
+	end
+	Clip.pose(a.rig, a.base * CFrame.new(0, y, 0), clip, at, { tall = 1 + 0.014 * math.sin(t * 2.6), scale = grow * scale, dt = dt })
+end
+
+local loop: RBXScriptConnection? = nil
+local function step(dt: number)
+	local now = os.clock()
+	for uid, e in live do
+		if not e.model.Parent then
+			live[uid] = nil
+		elseif not e.actor.driven then
+			idle(e.actor, now, dt, 1)
+		end
+	end
+	for i = #leaving, 1, -1 do
+		local l = leaving[i]
+		local k = (now - l.at) / StandIn.LEAVE
+		if k >= 1 or l.from < 0.05 or not l.model.Parent then
+			l.model:Destroy()
+			table.remove(leaving, i)
+		else
+			idle(l.actor, now, dt, math.max(0.02, l.from * (1 - k * k)))
+		end
+	end
+	if next(live) == nil and #leaving == 0 and loop then
+		loop:Disconnect() -- connected only while an animal is up
+		loop = nil
 	end
 end
 
@@ -244,21 +366,22 @@ function StandIn.hold(uid: string, creatureId: any, at: Vector3?, beside: boolea
 			local ok, c = pcall(function()
 				return real:Clone()
 			end)
-			copy = if ok and c and Pose.prepare(c) then c else nil
+			copy = if ok then c else nil
 		end
 	end
 	if not copy then
 		local src = StandIn.template(creatureId)
 		if src then
 			local c = src:Clone()
-			if Pose.prepare(c) then
-				copy = c
-				local rarity = Config.RarityById[(Config.CreatureById[creatureId] or {}).rarity]
-				if rarity and type(rarity.scale) == "number" then
-					c:ScaleTo(c:GetScale() * rarity.scale)
-				end
+			copy = c
+			local rarity = Config.RarityById[(Config.CreatureById[creatureId] or {}).rarity]
+			if rarity and type(rarity.scale) == "number" then
+				c:ScaleTo(c:GetScale() * rarity.scale)
 			end
 		end
+	end
+	if copy then
+		Pose.strip(copy) -- the bubble goes first: it must not count towards the animal's size
 	end
 	if copy and (beside or not spot) then
 		local _, size = copy:GetBoundingBox()
@@ -269,9 +392,27 @@ function StandIn.hold(uid: string, creatureId: any, at: Vector3?, beside: boolea
 		end
 		spot = besidePlayer(extent * k) or spot
 	end
+	if copy and not beside then
+		-- a giant is shown at STAGE_MAX studs: at its real size (a 35-stud Secret on the plot) the camera stood so far
+		-- back that stands and signs came between (seen in Studio). The camera frames it, so it looks no smaller.
+		local _, size = copy:GetBoundingBox()
+		local k = StandIn.STAGE_MAX / math.max(size.X, size.Y, size.Z, 0.1)
+		if k < 1 then
+			copy:ScaleTo(copy:GetScale() * k)
+		end
+	end
 	if not copy or not spot then
 		return nil
 	end
+	-- its joints and clips are read first; prepare then strips it to loose anchored parts that only we move
+	local def = if type(creatureId) == "string" then Config.CreatureById[creatureId] else nil
+	local art = StandIn.template(creatureId)
+	local rig = Clip.capture(copy, if art then art:FindFirstChild("Clips") else copy:FindFirstChild("Clips"), revealData(creatureId))
+	if not Pose.prepare(copy) then
+		copy:Destroy()
+		return nil
+	end
+	local _, size = copy:GetBoundingBox()
 	copy.Name = "StandIn"
 	for _, d in copy:GetDescendants() do
 		if d:IsA("BasePart") then
@@ -279,9 +420,18 @@ function StandIn.hold(uid: string, creatureId: any, at: Vector3?, beside: boolea
 		end
 	end
 	copy.Parent = StandIn.host()
-	place(copy, spot)
-	local e: Entry = { model = copy, holds = 1, hidden = {}, conns = {} }
+	local room = place(copy, spot)
+	local e: Entry = {
+		model = copy, holds = 1, hidden = {}, quiet = {}, conns = {},
+		actor = {
+			rig = rig, base = copy:GetPivot(), size = size, room = room, move = if def then def.movement else "Walk", creatureId = creatureId,
+			lengths = Clip.lengths(rig), driven = false, born = os.clock(),
+		},
+	}
 	live[uid] = e
+	if not loop then
+		loop = RunService.RenderStepped:Connect(step)
+	end
 	if real then
 		hideReal(e, real)
 	end

@@ -1,143 +1,335 @@
 --!strict
+-- The unlock moments (docs/unlock_moments.md): timing sheets, layout, the animal's performance, the queue and who
+-- waits for whom.
+local fs = require("@lune/fs")
 local t = require("./lib/t")
-local TL = require("../src/Client/UI/CinematicTimeline")
+local Layout = require("../src/Client/UI/CinematicLayout")
+local Perform = require("../src/Client/UI/CinematicPerform")
 local Q = require("../src/Client/UI/CinematicQueue")
-local Sounds = require("./lib/sounds") -- pass 9: UI.Sounds is built from Config.Sounds
+local State = require("../src/Client/UI/CinematicState")
+local TL = require("../src/Client/UI/CinematicTimeline")
+local CineTarget = require("../src/Client/UI/CineFrame")
 local Rarities = require("../src/Shared/Config/Rarities")
-local Theme = require("../src/Client/UI/Theme")
 
-local function opts(over: any): any
-	local o: any = { cinematic = "Mythic", seconds = 7, rank = 6, repeatTame = false, skipSetting = false, lowEffects = false }
-	for k, v in over do o[k] = v end
-	return o
+------------------------------------------------------------------------ sheets
+t.test("the seven lengths climb, stay inside the brief and match the page", function()
+	local want = { 1.15, 1.42, 1.90, 2.60, 4.60, 6.40, 8.00 }
+	for rank = 1, 7 do
+		t.near(TL.plan({ rank = rank }).total, want[rank], 1e-9, "rank " .. rank)
+	end
+end)
+
+t.test("plan ids follow Config.Rarities, and phases are contiguous with a Flash for the jingle", function()
+	for _, r in Rarities do
+		local p = TL.plan({ rank = r.rank })
+		t.eq(p.id, r.cinematic, r.id)
+		local last, flash = 0, false
+		for _, ph in p.phases do
+			t.near(ph.t0, last, 1e-9, r.id .. " gap at " .. ph.name)
+			t.ok(ph.t1 > ph.t0, r.id .. " empty " .. ph.name)
+			last = ph.t1
+			flash = flash or (ph.name == "Flash" and math.abs(ph.t0 - p.beats.flash) < 1e-9)
+		end
+		t.near(last, p.total, 1e-9)
+		t.ok(flash, r.id .. " Flash is the burst")
+	end
+end)
+
+t.test("beats and card beats run in order, one at a time, and leave time to read", function()
+	for rank = 1, 7 do
+		for _, reduced in { false, true } do
+			local p = TL.plan({ rank = rank, reduced = reduced })
+			local b, u = p.beats, p.ui
+			t.ok(b.arrive < b.wind and b.wind < b.flash and b.flash < b.trick and b.trick < b.hero and b.hero < b.out and b.out < p.total)
+			t.ok(u.ribbon >= b.flash - 1e-9 and u.word >= b.flash - 1e-9, "nothing before the burst")
+			t.ok(u.ribbon < u.name and u.name < u.stamp and u.stamp < u.odds + 0.2 and u.odds <= u.income + 0.11, "rank " .. rank)
+			t.ok(b.out - u.name >= (if rank <= 2 then 0.6 elseif reduced then 0.75 else 0.9), "the name can be read, rank " .. rank)
+		end
+	end
+end)
+
+t.test("only Legendary and up take the screen; only they offer Skip", function()
+	for rank = 1, 7 do
+		local p = TL.plan({ rank = rank })
+		t.eq(p.style, if rank >= 5 then "stage" else "sticker")
+		t.eq(p.camera, if rank >= 5 then "Stage" elseif rank == 4 then "Nod" else "None")
+		t.eq(p.skipFrom ~= nil, rank >= 5)
+	end
+	local p = TL.plan({ rank = 7 })
+	t.ok(not TL.sample(p, p.beats.flash).skipAvailable, "not before it opens")
+	t.ok(TL.sample(p, p.beats.flash + 0.5).skipAvailable)
+	t.ok(not TL.sample(p, p.beats.out + 0.1).skipAvailable, "not on the way out")
+end)
+
+t.test("each rank is at least as loud as the one below, and never blinding", function()
+	local prev = TL.plan({ rank = 1 })
+	for rank = 2, 7 do
+		local p = TL.plan({ rank = rank })
+		t.ok(p.confetti >= prev.confetti and p.coins >= prev.coins, "rank " .. rank)
+		prev = p
+	end
+	for rank = 1, 7 do
+		local p = TL.plan({ rank = rank })
+		for i = 0, 100 do
+			local f = TL.sample(p, p.total * i / 100)
+			t.ok(f.vignette <= 0.45 and f.edge <= 0.4 and math.abs(f.fovDelta) <= 10 + 1e-9 and math.abs(f.arc) <= math.rad(12) + 1e-9, "a small arc, never a turn round its back")
+		end
+		local last = TL.sample(p, p.total)
+		t.near(last.vignette, 0, 1e-9)
+		t.near(last.edge, 0, 1e-9)
+		t.near(last.shake, 0, 1e-9)
+		t.ok(last.done)
+	end
+end)
+
+t.test("the rim climbs three tiers for a Mythic and five for a Secret, then is gone", function()
+	for _, c in { { 6, 3 }, { 7, 5 } } do
+		local p = TL.plan({ rank = c[1] })
+		t.eq(#p.ticks, c[2])
+		for i, at in p.ticks do
+			t.ok(at >= p.beats.wind - 1e-9 and at < p.beats.flash)
+			t.eq(TL.sample(p, at + 0.01).rim, p.fakeOut[i])
+		end
+		t.eq(TL.sample(p, p.beats.flash).rim, nil)
+	end
+end)
+
+t.test("the silhouette is dark until the burst and open just after", function()
+	for rank = 4, 7 do
+		local p = TL.plan({ rank = rank })
+		t.eq(TL.sample(p, p.beats.flash - 0.01).silhouette, 1)
+		t.eq(TL.sample(p, p.beats.flash + 0.13).silhouette, 0)
+	end
+	t.eq(TL.sample(TL.plan({ rank = 2 }), 0.05).silhouette, 0, "a Common is never hidden")
+end)
+
+t.test("the Secret holds its breath: no shake in the hush", function()
+	local p = TL.plan({ rank = 7 })
+	t.near(TL.sample(p, p.beats.flash - 0.06).shake, 0, 1e-9)
+	t.ok(TL.sample(p, p.beats.flash + 0.02).shake > 0.3)
+end)
+
+t.test("skip setting, a full queue and a repeat give the sticker alone, for any rank", function()
+	for rank = 1, 7 do
+		for _, o in { { skipSetting = true }, { quick = true } } do
+			local p = TL.plan({ rank = rank, skipSetting = o.skipSetting, quick = o.quick })
+			t.eq(p.id, "Card")
+			t.eq(p.style, "sticker")
+			t.eq(p.camera, "None")
+			t.ok(p.total <= 1.9 + 1e-9)
+			t.eq(p.silhouette, false)
+		end
+	end
+	t.eq(TL.plan({ rank = 7, repeatTame = true }).style, "sticker")
+end)
+
+t.test("reduced motion: shorter, no camera move, no shake, no confetti; low effects: no shake, half the confetti", function()
+	for rank = 4, 7 do
+		local p = TL.plan({ rank = rank, reduced = true })
+		t.eq(#p.tracks.fov + #p.tracks.push + #p.tracks.arc + #p.tracks.shake, 0)
+		t.eq(p.confetti, 0)
+		if rank >= 5 then
+			t.near(p.total, TL.plan({ rank = rank }).total * 0.7, 1e-9)
+		end
+		local low = TL.plan({ rank = rank, lowEffects = true })
+		t.eq(#low.tracks.shake, 0)
+		t.ok(low.confetti <= TL.plan({ rank = rank }).confetti / 2)
+		t.ok(low.coins <= 5)
+	end
+	t.near(TL.plan({ rank = 7 }).total, 8, 1e-9, "a shaped plan never changes the sheet")
+	t.eq(TL.plan({ rank = 1, isFirst = true }).coins, 18)
+end)
+
+t.test("every sound cue is a key of Config.Sounds and inside the plan", function()
+	local Sounds = require("../src/Shared/Config/Sounds")
+	for rank = 1, 7 do
+		local p = TL.plan({ rank = rank })
+		for _, c in p.cues do
+			t.ok((Sounds.keys :: any)[c[2]] ~= nil, tostring(c[2]))
+			t.ok(c[1] >= 0 and c[1] < p.beats.out and c[3] > 0 and c[3] <= 1)
+		end
+	end
+end)
+
+------------------------------------------------------------------------ layout
+local SCREENS = { { 390, 844 }, { 844, 390 }, { 820, 1180 }, { 1180, 820 }, { 1280, 720 }, { 720, 1280 } }
+
+t.test("stage: word, animal, ribbon and plates never meet, on every screen, for the longest tier word", function()
+	for _, s in SCREENS do
+		local vw, vh = s[1], s[2]
+		for _, letters in { 6, 9 } do
+			local l = Layout.stage(vw, vh, if vh > vw then 58 else 8, 16, letters, if vw >= 1180 then 84 elseif vw >= 700 and vh >= 700 then 72 else 56)
+			local name = vw .. "x" .. vh
+			local top, bottom = (l.centreY - l.fill / 2) * vh, (l.centreY + l.fill / 2) * vh
+			t.ok(l.word.y >= 0 and l.word.y + l.word.h <= top + 1, name .. " word above the animal")
+			t.ok(bottom <= l.ribbon.y - Layout.STAMP + 1, name .. " animal above the ribbon and its stamp")
+			t.ok(l.ribbon.y + l.ribbon.h + 8 <= l.chips.y, name .. " plates under the ribbon")
+			t.ok(l.chips.y + l.chips.h <= vh - 16, name .. " plates on the screen")
+			t.ok(l.ribbon.w <= vw * 0.9 and l.chips.w <= vw, name)
+			t.ok(l.fill >= 0.18, name .. " the animal is big enough to see")
+			t.ok(l.wordSize * letters * 0.66 <= vw * 0.9, name .. " the word fits")
+		end
+	end
+end)
+
+t.test("sticker: steps the shortest way clear of the coin bar", function()
+	local bar = { x = 540, y = 60, w = 200, h = 45 }
+	for _, px in { 500, 560, 640, 700, 800 } do
+		local x, y = Layout.sticker(px, 130, true, 180, 80, 1280, 720, 0, bar)
+		t.ok(x >= bar.x + bar.w or x + 180 <= bar.x or y >= bar.y + bar.h, "clear at " .. px)
+	end
+	local x, y = Layout.sticker(200, 130, true, 180, 80, 1280, 720, 0, bar)
+	t.eq(x, 110, "not near it: left alone")
+	t.eq(y, 50)
+end)
+
+t.test("sticker: whole on the screen wherever the head is, and never lost behind the camera", function()
+	for _, s in SCREENS do
+		for _, p in { { -500, -500 }, { s[1] / 2, 30 }, { s[1] + 400, s[2] + 400 }, { 5, s[2] / 2 } } do
+			for _, front in { true, false } do
+				local x, y = Layout.sticker(p[1], p[2], front, 240, 100, s[1], s[2], 58)
+				t.ok(x >= 0 and x + 240 <= s[1] and y >= 58 and y + 100 <= s[2])
+			end
+		end
+	end
+	local x, y = Layout.sticker(400, 300, true, 200, 100, 1280, 720, 0)
+	t.eq(x, 300)
+	t.eq(y, 200)
+end)
+
+t.test("letters: side by side, centred, shrunk only when they must", function()
+	local at, w, k = Layout.letters({ 10, 20, 10 }, 100)
+	t.eq(k, 1)
+	t.eq(w, 40)
+	t.eq(at[1], -15)
+	t.eq(at[2], 0)
+	t.eq(at[3], 15)
+	local _, w2, k2 = Layout.letters({ 50, 50, 50 }, 75)
+	t.near(w2, 75, 1e-9)
+	t.near(k2, 0.5, 1e-9)
+	local none, w0 = Layout.letters({}, 75)
+	t.eq(#none, 0)
+	t.eq(w0, 0)
+end)
+
+t.test("framing: tall and long animals both fit the gap, on a phone held upright too", function()
+	for _, s in SCREENS do
+		local aspect = s[1] / s[2]
+		for _, body in { { 4, 4 }, { 12, 5 }, { 6, 14 }, { 30, 12 } } do
+			local d = CineTarget.distanceToFit(body[1], body[2], 60, aspect, 0.36, 0.7)
+			local tall = 2 * d * math.tan(math.rad(30))
+			t.ok(body[2] / tall <= 0.36 + 1e-9)
+			t.ok(body[1] / (tall * aspect) <= 0.7 + 1e-9)
+		end
+	end
+	t.eq(CineTarget.framedLookY(5, 10, 60), CineTarget.framedLookY(5, 10, 60, CineTarget.FRAME_Y), "the old call reads the same")
+end)
+
+------------------------------------------------------------------------ the performance
+local function params(rank: number, move: string, own: boolean, reduced: boolean?): any
+	local p = TL.plan({ rank = rank, reduced = reduced })
+	return {
+		move = move, rank = rank, stage = p.style == "stage", beats = p.beats, total = p.total, w = 5, h = 5, room = 4, side = 1, own = own,
+		burst = if own then 2 else nil, clipEnd = if own then 6 else nil, reduced = reduced == true, stays = false,
+	}
 end
 
-t.test("every Config rarity cinematic has a plan with a card that finishes on time", function()
-	for _, r in Rarities do
-		local plan = TL.plan(opts({ cinematic = r.cinematic, seconds = r.cinematicSeconds, rank = r.rank }))
-		t.ok(plan.total >= r.cinematicSeconds - 1e-9, r.id .. " total")
-		t.ok(plan.total <= r.cinematicSeconds + 1.0, r.id .. " not much longer than config")
-		local end_ = TL.sample(plan, plan.total)
-		t.ok(end_.done, r.id)
-		local mid = TL.sample(plan, plan.total - 0.3)
-		t.ok(mid.card.alpha > 0.5, r.id .. " card visible before the end")
-		t.ok(plan.total - plan.cardStart >= (if plan.id == "Pop" then 0.75 else 1.0), r.id .. " card stays up long enough to read")
-		-- phases are contiguous and ordered
-		local last = 0
-		for _, p in plan.phases do
-			t.near(p.t0, last, 1e-9, r.id .. " phase gap at " .. p.name)
-			t.ok(p.t1 >= p.t0)
-			last = p.t1
+local function turn(a: number, b: number): number
+	local d = (b - a) % (math.pi * 2)
+	return math.min(d, math.pi * 2 - d)
+end
+
+t.test("every body moves without a jump, at every rank", function()
+	for rank = 1, 7 do
+		for _, move in { "Walk", "Fly", "Hover" } do
+			for _, own in { false, true } do
+				local q = params(rank, move, own)
+				local prev = Perform.sample(q, 0)
+				local dt = 1 / 240
+				local n = math.floor(q.total / dt)
+				for i = 1, n do
+					local at = i * dt
+					local c = Perform.sample(q, at)
+					local where = string.format("rank %d %s own %s at %.3f", rank, move, tostring(own), at)
+					t.ok(math.abs(c.x - prev.x) + math.abs(c.y - prev.y) + math.abs(c.f - prev.f) < 0.55, where .. " step")
+					t.ok(turn(prev.yaw, c.yaw) < 0.4 and turn(prev.pitch, c.pitch) < 0.25 and turn(prev.roll, c.roll) < 0.25, where .. " turn")
+					t.ok(math.abs(c.tall - prev.tall) < 0.2, where .. " stretch")
+					t.ok(math.abs(c.scale - prev.scale) < 0.2, where .. " scale")
+					prev = c
+				end
+			end
 		end
-		t.near(last, plan.total, 1e-9, r.id .. " phases cover the total")
-		t.ok((Sounds.cues :: any)[plan.id] ~= nil, r.id .. " has sound cues")
 	end
 end)
 
-t.test("mythic: freeze at 0.2x, fake-out grey to blue to purple, flash, orbit 180 degrees", function()
-	local plan = TL.plan(opts({}))
-	t.eq(plan.total, 7)
-	local f0 = TL.sample(plan, 0.5)
-	t.eq(f0.phase, "Freeze"); t.near(f0.timeScale, 0.2, 1e-9)
-	t.ok(f0.splat.visible)
-	t.eq(f0.colourPos, 0 + 1, "stage 1 before the fake-out") -- 1 = Common
-	local early = TL.sample(plan, 1.5)
-	t.eq(early.phase, "FakeOut")
-	t.ok(early.colourPos > 1 and early.colourPos < 2, "between Common and Rare")
-	t.ok(early.shake > 0)
-	local late = TL.sample(plan, 2.9)
-	t.ok(late.colourPos > 2.5, "approaching Epic")
-	t.eq(#plan.fakeOut, 3)
-	t.eq(plan.fakeOut[1], "Common"); t.eq(plan.fakeOut[3], "Epic")
-	local peak = TL.sample(plan, 3.25)
-	t.eq(peak.phase, "Flash"); t.ok(peak.flash.alpha > 0.95)
-	local after = TL.sample(plan, 4.0)
-	t.eq(after.phase, "Orbit"); t.near(after.flash.alpha, 0, 1e-9); t.eq(after.tierMix, 1)
-	t.near(TL.sample(plan, 6.6).orbit, math.pi, 1e-6)
-	t.ok(TL.sample(plan, 5).orbit > 0.5)
-	t.ok(TL.sample(plan, 3.2).fovDelta < TL.sample(plan, 3.4).fovDelta, "FOV punches out at the flash")
-end)
-
-t.test("secret: longer fake-out through Legendary and Mythic colours, sky takeover", function()
-	local plan = TL.plan(opts({ cinematic = "Secret", seconds = 9, rank = 7 }))
-	t.eq(plan.total, 9)
-	t.eq(#plan.fakeOut, 5)
-	t.ok(plan.sky)
-	t.eq(TL.sample(plan, 1).sky, 0)
-	t.ok(TL.sample(plan, 6).sky > 0.9)
-	t.eq(TL.sample(plan, 9).sky, 0)
-end)
-
-t.test("card sits in the last part and the odds card appears after the flash", function()
-	for _, id in { "Mythic", "Secret" } do
-		local plan = TL.plan(opts({ cinematic = id, seconds = if id == "Mythic" then 7 else 9 }))
-		t.ok(plan.cardStart >= (plan.flashEnd :: number), id)
-		t.eq(TL.sample(plan, plan.cardStart - 0.05).card.alpha, 0)
-		t.ok(TL.sample(plan, plan.cardStart + 0.5).card.alpha > 0.95)
+t.test("it stays on its mark: inside its room, on or above the floor, facing front for the hero pose", function()
+	for rank = 1, 7 do
+		for _, move in { "Walk", "Fly", "Hover" } do
+			local q = params(rank, move, false)
+			for i = 0, 200 do
+				local at = q.total * i / 200
+				local c = Perform.sample(q, at)
+				t.ok(c.y >= -0.01, move .. " under the floor")
+				t.ok(c.scale > 0 and c.scale < 1.2)
+				if at > q.beats.wind then
+					t.ok(math.abs(c.x) <= q.room + 0.01 and math.abs(c.f) <= q.room * 1.2 + 0.01, move .. " wandered off")
+				end
+				if at > q.beats.hero + 0.01 and at < q.beats.out - 0.01 then
+					t.ok(turn(c.yaw, 0) < 0.01 and math.abs(c.x) < 0.01 and math.abs(c.f) < 0.01, move .. " hero pose")
+				end
+			end
+			t.ok(Perform.sample(q, q.total).scale < 0.05, "gone at the end")
+		end
 	end
 end)
 
-t.test("pop has no camera, no flash and a card from the start", function()
-	local plan = TL.plan(opts({ cinematic = "Pop", seconds = 1.2, rank = 1 }))
-	t.eq(plan.camera, "None")
-	local f = TL.sample(plan, 0.5)
-	t.eq(f.flash.alpha, 0); t.eq(f.fovDelta, 0); t.eq(f.dolly, 1)
-	t.ok(f.card.alpha > 0.9)
-	t.eq(plan.skipFrom, nil, "too short to need a skip button")
-end)
-
-t.test("skip rules: repeats from 1 s, first-time reveals once the card is up", function()
-	local rep = TL.plan(opts({ repeatTame = true }))
-	t.eq(rep.skipFrom, 1.0)
-	t.ok(not TL.sample(rep, 0.9).skipAvailable)
-	t.ok(TL.sample(rep, 1.1).skipAvailable)
-	t.ok(not TL.sample(rep, 6.9).skipAvailable, "no skip in the final fade")
-	local new = TL.plan(opts({ repeatTame = false }))
-	t.eq(new.skipFrom, new.cardStart)
-	t.ok(not TL.sample(new, 2).skipAvailable)
-	t.ok(TL.sample(new, 5).skipAvailable)
-end)
-
-t.test("settings.skipCinematics collapses to a card-only presentation", function()
-	local plan = TL.plan(opts({ skipSetting = true }))
-	t.eq(plan.id, "Card"); t.eq(plan.camera, "None")
-	t.near(plan.total, 2.2, 1e-9)
-	t.eq(#plan.fakeOut, 0)
-	local common = TL.plan(opts({ cinematic = "Pop", seconds = 1.0, rank = 1, skipSetting = true }))
-	t.ok(common.total <= 1.5)
-	local f = TL.sample(plan, 1)
-	t.eq(f.flash.alpha, 0); t.eq(f.shake, 0)
-end)
-
-t.test("low effects: no shake, flash halved, camera and card kept", function()
-	local full = TL.plan(opts({}))
-	local low = TL.plan(opts({ lowEffects = true }))
-	t.ok(TL.sample(full, 2.9).shake > 0.5)
-	t.eq(TL.sample(low, 2.9).shake, 0)
-	t.near(TL.sample(low, 3.25).flash.alpha, TL.sample(full, 3.25).flash.alpha * 0.5, 1e-9)
-	t.near(TL.sample(low, 6.6).orbit, math.pi, 1e-6)
-end)
-
-t.test("sampling out of range is safe", function()
-	local plan = TL.plan(opts({}))
-	local a, b = TL.sample(plan, -5), TL.sample(plan, 99)
-	t.eq(a.phase, "Freeze"); t.ok(b.done)
-	t.ok(not a.done)
-end)
-
-t.test("splat colour cycles then settles on the tier colour", function()
-	local plan = TL.plan(opts({}))
-	local colours: any = {}
-	for _, r in Rarities do colours[r.id] = r.colour end
-	local tier = colours.Mythic
-	local function at(time: number): number
-		return TL.splatColour(plan, TL.sample(plan, time), tier, function(id: string) return colours[id] end, Theme.lerpHex)
+t.test("with no room it does not wander", function()
+	local q = params(6, "Walk", false)
+	q.room = 0
+	for i = 0, 100 do
+		local at = q.total * i / 100
+		local c = Perform.sample(q, at)
+		t.near(c.x, 0, 1e-9)
+		t.near(c.f, 0, 1e-9)
 	end
-	t.eq(at(0.2), colours.Common)
-	t.ok(at(1.5) ~= colours.Common and at(1.5) ~= colours.Rare)
-	t.eq(at(5), tier)
 end)
 
+t.test("reduced motion: no travel, no spin; stays: no leap away", function()
+	local q = params(7, "Fly", false, true)
+	for i = 0, 100 do
+		local c = Perform.sample(q, q.total * i / 100)
+		t.eq(c.x + c.f + c.yaw + c.pitch + c.roll, 0)
+	end
+	local s = params(5, "Walk", false)
+	s.stays = true
+	t.eq(Perform.sample(s, s.total).scale, 1)
+end)
+
+t.test("clips: a pet's own Reveal lands its burst on the plan's; the rest use what they have", function()
+	for _, flash in { 0.12, 0.6, 1.6, 3.0 } do
+		t.near(Perform.revealTime(2, 6, flash, flash + 3, flash), 2, 1e-9)
+		t.ok(Perform.revealTime(2, 6, flash, flash + 3, 0) >= 0)
+		t.ok(Perform.revealTime(2, 6, flash, flash + 3, flash + 99) == 6)
+	end
+	t.eq((Perform.clip(params(7, "Walk", true), {}, 1) :: any).name, "Reveal")
+	local pack = { Idle = 2, Walk = 0.8, Run = 0.4, Spawn = 0.85, Celebrate = 1.2 }
+	local q = params(5, "Walk", false)
+	local b = q.beats
+	t.eq((Perform.clip(q, pack, 0.2) :: any).name, "Run", "comes in")
+	t.eq((Perform.clip(q, pack, b.wind + 0.1) :: any).name, "Idle")
+	t.eq((Perform.clip(q, pack, b.flash + 0.05) :: any).name, "Spawn")
+	t.eq((Perform.clip(q, pack, b.trick + 0.1) :: any).name, "Run")
+	t.eq((Perform.clip(q, pack, b.hero + 0.1) :: any).name, "Celebrate")
+	t.eq((Perform.clip(params(1, "Walk", false), pack, 0.2) :: any).name, "Celebrate")
+	t.eq(Perform.clip(q, {}, 1), nil, "a model with no clips is still moved as a whole")
+	for i = 0, 300 do
+		local at = q.total * i / 300
+		local c = Perform.clip(q, pack, at) :: any
+		t.ok(c.t >= 0 and c.t <= (pack :: any)[c.name] + 1e-9, c.name .. " inside its clip")
+	end
+end)
+
+------------------------------------------------------------------------ queue and waiting
 t.test("queue: de-duplicates by uid, big tames jump ahead, backlog collapses to quick cards", function()
 	local q = Q.new(2)
 	t.ok(Q.push(q, "a", 1, "A"))
@@ -145,9 +337,8 @@ t.test("queue: de-duplicates by uid, big tames jump ahead, backlog collapses to 
 	t.ok(Q.push(q, "b", 1, "B"))
 	t.ok(Q.push(q, "c", 2, "C"))
 	t.ok(Q.push(q, "d", 1, "D"))
-	local items = q.items
-	t.ok(not items[1].quick and not items[2].quick)
-	t.ok(items[3].quick and items[4].quick, "third and fourth are quick")
+	t.ok(not q.items[1].quick and not q.items[2].quick)
+	t.ok(q.items[3].quick and q.items[4].quick, "third and fourth are quick")
 	t.ok(Q.push(q, "big", 6, "BIG"))
 	t.eq((Q.pop(q) :: any).uid, "big", "mythic goes first")
 	t.ok(Q.push(q, "leg", 5, "LEG"))
@@ -159,19 +350,36 @@ end)
 
 t.test("queue: seen set is bounded", function()
 	local q = Q.new()
-	for i = 1, 100 do Q.push(q, "u" .. i, 1, i); Q.pop(q) end
+	for i = 1, 100 do
+		Q.push(q, "u" .. i, 1, i)
+		Q.pop(q)
+	end
 	t.ok(Q.push(q, "u1", 1, "again"), "old uids age out of the seen set")
 	t.ok(not Q.push(q, "u100", 1, "dup"))
 end)
 
+t.test("state: a claim covers the pet and the wild creature until it is released", function()
+	State.claim("pet", "wild")
+	t.ok(State.covers("pet") and State.covers("wild"))
+	State.claim("pet", "wild")
+	State.release("pet", "wild")
+	t.ok(State.covers("pet"), "counted")
+	State.release("pet", "wild")
+	t.ok(not State.covers("pet") and not State.covers("wild"))
+	State.release("pet", nil)
+	t.ok(not State.covers(nil))
+	State.wait("pet", true)
+	t.ok(State.wanted("pet"))
+	State.wait("pet", false)
+	t.ok(not State.wanted("pet"))
+end)
 
-t.test("reduced motion: no orbit or shake, card still visible for a second", function()
-	for _, r in { { "Reveal", 4, 5 }, { "Mythic", 7, 6 }, { "Secret", 9, 7 } } do
-		local plan = TL.plan(opts({ cinematic = r[1], seconds = r[2], rank = r[3], reduced = true }))
-		t.eq(#plan.tracks.orbit, 0)
-		t.eq(#plan.tracks.shake, 0)
-		t.ok(plan.cardEnd - plan.cardStart >= 1.0)
-	end
+t.test("the animal is never turned to the camera frame by frame", function()
+	local src = fs.readFile("src/Client/UI/Cinematics.luau")
+	t.ok(string.find(src, "StandIn.face", 1, true) == nil)
+	local stand = fs.readFile("src/Client/UI/StandIn.luau")
+	local _, n = string.gsub(stand, "StandIn%.face%(", "")
+	t.eq(n, 2, "defined once, used once, as it is put down")
 end)
 
 return t.finish()

@@ -1119,6 +1119,14 @@ function Schema.validate(c: Config): { string }
 			if cr.island ~= nil then
 				err("Creatures.%s: Mythic and Secret must have island = nil", cr.id)
 			end
+			for _, isl in cr.rareIslands or {} do
+				if not islandById[isl] or isl == "Home" then
+					err("Creatures.%s: rareIslands has unknown island %s", cr.id, tostring(isl))
+				end
+			end
+			if cr.rareStages ~= nil and #cr.rareStages == 0 then
+				err("Creatures.%s: rareStages must name a stage, or be left out", cr.id)
+			end
 			-- Cameron, 10 Dec: Mythic and Secret may be heavily rebuilt from a pack body ("rebuilt:<PackId>"),
 			-- never a plain recolour ("pack:<PackId>").
 			if cr.source ~= "original" and string.sub(cr.source, 1, 8) ~= "rebuilt:" then
@@ -1129,6 +1137,9 @@ function Schema.validate(c: Config): { string }
 			else
 				secret += 1
 			end
+		end
+		if r.rank <= 5 and cr.rareStages ~= nil then
+			err("Creatures.%s: rareStages is for Mythic and Secret only", cr.id)
 		end
 		if not (cr.incomePerSecond > 0) then
 			err("Creatures.%s: incomePerSecond must be > 0", cr.id)
@@ -1169,6 +1180,9 @@ function Schema.validate(c: Config): { string }
 		if rarityById[cr.rarity] then
 			if rung[cr.rarity] == nil then
 				rung[cr.rarity] = cr.incomePerSecond
+			elseif cr.rareStages ~= nil and cr.incomePerSecond < rung[cr.rarity] then
+				-- a summit-only prize on an early island may earn less than its rarity, so it cannot skip the next island
+				continue
 			elseif rung[cr.rarity] ~= cr.incomePerSecond then
 				err("Creatures.%s: incomePerSecond %s differs from other %s species (%s)", cr.id,
 					tostring(cr.incomePerSecond), cr.rarity, tostring(rung[cr.rarity]))
@@ -1763,6 +1777,44 @@ function Schema.validate(c: Config): { string }
 	end
 	if type(pets) == "table" and petSlots ~= pets.slotsMax then
 		err("Stages: PetSlot rewards (%d) must equal Pets.slotsMax (%s)", petSlots, tostring(pets.slotsMax))
+	end
+	-- Stage-locked species (Creature.rareStages): each named stage exists and can really roll that rarity, either
+	-- from its band or from its own rareOdds. rareOdds with no such species would do nothing, so it is an error.
+	local stageOf: { [string]: any } = {}
+	for _, st in stages do
+		stageOf[st.id] = st
+	end
+	local lockedAt: { [string]: boolean } = {}
+	for _, cr in c.Creatures do
+		for _, sid in cr.rareStages or {} do
+			local st = stageOf[sid]
+			if st == nil then
+				err("Creatures.%s: rareStages has unknown stage %s", cr.id, tostring(sid))
+				continue
+			end
+			local key = if cr.rarity == "Secret" then "secretOneIn" else "mythicOneIn"
+			lockedAt[sid .. ":" .. key] = true
+			local bands = if type(c.RarityTables) == "table" then c.RarityTables.bands[st.island] else nil
+			local band = if bands ~= nil then bands[math.clamp(math.floor((st.index - 1) / 5) + 1, 1, 4)] else nil
+			if band ~= nil then
+				local fromBand = band[key] > 0 and P4_RANK[band.ceiling] >= P4_RANK[cr.rarity]
+				if not fromBand and not (st.rareOdds ~= nil and (st.rareOdds[key] or 0) > 0) then
+					err("Creatures.%s: %s can never roll a %s", cr.id, sid, cr.rarity)
+				end
+			end
+		end
+	end
+	for _, st in stages do
+		if st.rareOdds ~= nil then
+			for _, key in { "mythicOneIn", "secretOneIn" } do
+				local n = st.rareOdds[key]
+				if type(n) ~= "number" or (n ~= 0 and n < 1000) then
+					err("Stages.%s: rareOdds.%s must be 0 or at least 1000", st.id, key)
+				elseif n > 0 and not lockedAt[st.id .. ":" .. key] then
+					err("Stages.%s: rareOdds.%s has no stage-locked species to give", st.id, key)
+				end
+			end
+		end
 	end
 	-- Every species Common..Legendary of a stage island spawns on at least one stage.
 	for _, cr in c.Creatures do

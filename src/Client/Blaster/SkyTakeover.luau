@@ -1,15 +1,17 @@
 --!strict
 -- Client side of the Secret tame announcement (Announcement kind SkyTakeover:
 -- { userId, displayName, creatureId, palette: {number}, duration }).
--- For `duration` seconds the sky shifts to the creature's palette (Lighting.Atmosphere plus a
--- ColorCorrection), then everything is restored; a tall Beam pillar marks the owner's plot and is
--- visible from anywhere. Camera cinematics stay with the Interface role.
+-- Cameron, 21 Dec: "much less effect to the sky, it's a bit over the top". It used to recolour the atmosphere, the
+-- ground and the light for ten seconds with aurora ribbons and an eight-stud pillar. Now a Secret is marked by one slim,
+-- soft beam over the owner's plot for a few seconds, which others can notice or not; only the owner's own screen
+-- takes a tint, of a few percent. The Atmosphere, the sky and the ground are never touched. The name stays because the
+-- contract's does. Camera and card belong to the Interface role.
 
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Contracts = Shared:WaitForChild("Contracts")
@@ -19,31 +21,15 @@ local World = require(Contracts:WaitForChild("World")) :: any
 local FxMath = require(script.Parent.FxMath)
 local FxAssets = require(script.Parent.FxAssets)
 local FxSettings = require(script.Parent.FxSettings)
-local VfxMath = require(script.Parent.VfxMath)
-local RunService = game:GetService("RunService")
 
 local SkyTakeover = {}
 
-local PILLAR_HEIGHT = 1200
-local PILLAR_WIDTH = 8
+SkyTakeover.SECONDS = 5 -- the longest it lasts, whatever the announcement asks for
+SkyTakeover.BEAM = { height = 70, width = 2.2, transparency = 0.55 }
+SkyTakeover.TINT = 0.04 -- owner only
 
-type Session = {
-	token: number,
-	atmosphere: Atmosphere,
-	createdAtmosphere: boolean,
-	original: { Color: Color3, Decay: Color3, Density: number, Haze: number, Glare: number },
-	cc: ColorCorrectionEffect,
-	pillarRoot: Part?,
-	ribbonRoots: { Part },
-	ribbonBeams: { Beam },
-	ribbonColours: { Color3 },
-	step: RBXScriptConnection?,
-	t0: number,
-	phases: { number },
-}
-
+type Session = { instances: { Instance } }
 local session: Session? = nil
-local tokenCounter = 0
 local started = false
 
 local function colour(hex: number): Color3
@@ -51,8 +37,8 @@ local function colour(hex: number): Color3
 	return Color3.fromRGB(r, g, b)
 end
 
-local function tween(instance: Instance, seconds: number, props: { [string]: any }, style: Enum.EasingStyle?)
-	TweenService:Create(instance, TweenInfo.new(math.max(0.05, seconds), style or Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), props):Play()
+local function tween(instance: Instance, seconds: number, props: { [string]: any })
+	TweenService:Create(instance, TweenInfo.new(math.max(0.05, seconds), Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), props):Play()
 end
 
 -- The owner's plot Pen if we can find it, else the owner's character, else nothing.
@@ -81,7 +67,19 @@ local function pillarPosition(userId: number): Vector3?
 	return nil
 end
 
-local function buildPillar(position: Vector3, main: Color3, accent: Color3): Part
+local function finish(s: Session)
+	for _, i in s.instances do
+		i:Destroy()
+	end
+	if session == s then
+		session = nil
+	end
+end
+
+-- One thin camera-facing beam that fades out long before the clouds, with a few sparkles at its foot. It opens and
+-- closes by width (Beam.Transparency cannot be tweened).
+local function buildBeam(s: Session, position: Vector3, main: Color3, accent: Color3, fadeIn: number, hold: number, fadeOut: number)
+	local look = SkyTakeover.BEAM
 	local root = Instance.new("Part")
 	root.Name = "SkyTakeoverPillar"
 	root.Anchored = true
@@ -92,216 +90,81 @@ local function buildPillar(position: Vector3, main: Color3, accent: Color3): Par
 	root.Size = Vector3.one
 	root.Position = position
 	local bottom = Instance.new("Attachment")
-	bottom.Position = Vector3.new(0, -2, 0)
 	bottom.Parent = root
 	local top = Instance.new("Attachment")
-	top.Position = Vector3.new(0, PILLAR_HEIGHT, 0)
+	top.Position = Vector3.new(0, look.height, 0)
 	top.Parent = root
-	-- two crossed beams so the pillar reads from every side
-	for i = 1, 2 do
-		local beam = Instance.new("Beam")
-		beam.Attachment0 = bottom
-		beam.Attachment1 = top
-		beam.Width0 = PILLAR_WIDTH
-		beam.Width1 = PILLAR_WIDTH * 0.6
-		beam.FaceCamera = i == 1
-		beam.LightEmission = 1
-		beam.LightInfluence = 0
-		beam.Segments = 1
-		beam.Color = ColorSequence.new(main, accent)
-		beam.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(1, 0.85) })
-		beam.Parent = root
+	local beam = Instance.new("Beam")
+	beam.Attachment0 = bottom
+	beam.Attachment1 = top
+	beam.Width0 = 0
+	beam.Width1 = 0
+	beam.FaceCamera = true
+	beam.LightEmission = 0.6
+	beam.LightInfluence = 0
+	beam.Segments = 1
+	beam.Color = ColorSequence.new(main:Lerp(Color3.new(1, 1, 1), 0.35), accent:Lerp(Color3.new(1, 1, 1), 0.35))
+	beam.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, look.transparency), NumberSequenceKeypoint.new(0.4, 0.75), NumberSequenceKeypoint.new(1, 1) })
+	beam.Parent = root
+	if not FxSettings.low() then
+		local sparks = Instance.new("ParticleEmitter")
+		sparks.Name = "BeamSparkles"
+		FxSettings.texture(sparks, FxAssets.sparkle_4pt or "")
+		sparks.Color = ColorSequence.new(accent)
+		sparks.LightEmission = 0.6
+		sparks.Lifetime = NumberRange.new(1, 1.8)
+		sparks.Speed = NumberRange.new(4, 8)
+		sparks.EmissionDirection = Enum.NormalId.Top
+		sparks.SpreadAngle = Vector2.new(8, 8)
+		sparks.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.6), NumberSequenceKeypoint.new(1, 0) })
+		sparks.Rate = 5
+		sparks.Parent = bottom
+		task.delay(fadeIn + hold, function()
+			sparks.Enabled = false
+		end)
 	end
-	-- sparkles rising up the pillar
-	local sparks = Instance.new("ParticleEmitter")
-	sparks.Name = "PillarSparks"
-	FxSettings.texture(sparks, FxAssets.sparkle_4pt)
-	sparks.Color = ColorSequence.new(accent:Lerp(Color3.new(1, 1, 1), 0.4))
-	sparks.LightEmission = 1
-	sparks.Lifetime = NumberRange.new(1.5, 2.5)
-	sparks.Speed = NumberRange.new(30)
-	sparks.EmissionDirection = Enum.NormalId.Top
-	sparks.SpreadAngle = Vector2.new(6, 6)
-	sparks.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 2.5), NumberSequenceKeypoint.new(1, 0) })
-	sparks.Rate = if FxSettings.low() then 8 else 20
-	sparks.Parent = bottom
 	root.Parent = Workspace
-	return root
-end
-
--- Three aurora ribbons high in the sky: Beams between two attachments on anchored invisible parts,
--- 500 to 700 studs up, spanning 1,200 studs, in the creature's palette.
-local function buildRibbons(s: Session, palette: { Color3 })
-	local cam = Workspace.CurrentCamera
-	local centre = if cam then cam.CFrame.Position else Vector3.zero
-	local rng = Random.new()
-	for i = 1, 3 do
-		local part = Instance.new("Part")
-		part.Name = "SkyRibbon" .. i
-		part.Anchored = true
-		part.CanCollide = false
-		part.CanTouch = false
-		part.CanQuery = false
-		part.Transparency = 1
-		part.Size = Vector3.one
-		local ang = (i - 1) / 3 * math.pi * 2 + rng:NextNumber() * 0.5
-		local dist = 200 + rng:NextNumber() * 250
-		part.Position = Vector3.new(centre.X + math.cos(ang) * dist, centre.Y + 500 + rng:NextNumber() * 200, centre.Z + math.sin(ang) * dist)
-		local along = Vector3.new(-math.sin(ang), 0.05 * (i - 2), math.cos(ang)).Unit
-		local a0 = Instance.new("Attachment")
-		a0.Position = -along * 600
-		a0.Parent = part
-		local a1 = Instance.new("Attachment")
-		a1.Position = along * 600
-		a1.Parent = part
-		local beam = Instance.new("Beam")
-		beam.Attachment0 = a0
-		beam.Attachment1 = a1
-		beam.Width0 = 90
-		beam.Width1 = 90
-		beam.CurveSize0 = 120
-		beam.CurveSize1 = -120
-		beam.Segments = 20
-		beam.FaceCamera = true
-		beam.LightEmission = 1
-		beam.LightInfluence = 0
-		beam.TextureSpeed = if FxSettings.reduced() then 0 else 0.15
-		beam.TextureMode = Enum.TextureMode.Stretch
-		if FxAssets.vfx_aurora_ribbon ~= "" then
-			beam.Texture = FxAssets.vfx_aurora_ribbon
+	table.insert(s.instances, root)
+	tween(beam, fadeIn, { Width0 = look.width, Width1 = look.width * 0.5 })
+	task.delay(fadeIn + hold, function()
+		if beam.Parent then
+			tween(beam, fadeOut, { Width0 = 0, Width1 = 0 })
 		end
-		local c1 = palette[(i - 1) % #palette + 1]
-		local c2 = palette[i % #palette + 1]
-		beam.Color = ColorSequence.new(c1, c2)
-		beam.Transparency = NumberSequence.new(1)
-		beam.Parent = part
-		part.Parent = Workspace
-		table.insert(s.ribbonRoots, part)
-		table.insert(s.ribbonBeams, beam)
-	end
-end
-
-local function stepRibbons(s: Session)
-	local t = os.clock() - s.t0
-	local w = VfxMath.phaseWeight(t, s.phases[1], s.phases[2], s.phases[3])
-	for i, beam in s.ribbonBeams do
-		local wave = 0.5 + 0.5 * math.sin(t * 0.8 + i * 2.1)
-		local tr = VfxMath.ribbonTransparency(w, wave)
-		beam.Transparency = NumberSequence.new({
-			NumberSequenceKeypoint.new(0, 1),
-			NumberSequenceKeypoint.new(0.5, tr),
-			NumberSequenceKeypoint.new(1, 1),
-		})
-	end
-end
-
-local function restore(s: Session, fadeOut: number)
-	tween(s.atmosphere, fadeOut, {
-		Color = s.original.Color, Decay = s.original.Decay, Density = s.original.Density,
-		Haze = s.original.Haze, Glare = s.original.Glare,
-	})
-	tween(s.cc, fadeOut, { TintColor = Color3.new(1, 1, 1), Saturation = 0, Brightness = 0, Contrast = 0 })
-end
-
-local function finish(s: Session)
-	if s.pillarRoot then
-		s.pillarRoot:Destroy()
-	end
-	if s.step then
-		s.step:Disconnect()
-	end
-	for _, r in s.ribbonRoots do
-		r:Destroy()
-	end
-	s.cc:Destroy()
-	if s.createdAtmosphere then
-		s.atmosphere:Destroy()
-	end
-	if session == s then
-		session = nil
-	end
+	end)
 end
 
 local function play(data: any)
 	if type(data) ~= "table" or type(data.palette) ~= "table" then
 		return
 	end
-	local duration = if type(data.duration) == "number" then data.duration else 10
-	local main = colour(data.palette[1] or 0x3C4A5C)
+	local asked = if type(data.duration) == "number" then data.duration else SkyTakeover.SECONDS
+	local duration = math.clamp(asked, 1, SkyTakeover.SECONDS)
+	local main = colour(data.palette[1] or 0xC9B6FF)
 	local accent = colour(data.palette[2] or data.palette[1] or 0x3FE0D0)
-
-	-- a new takeover replaces a running one: restore its sky first so originals are never lost
-	local previous = session
-	if previous then
-		previous.token = -1
-		finish(previous)
+	if session then
+		finish(session)
 	end
-
-	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere")
-	local created = false
-	if not atmosphere then
-		atmosphere = Instance.new("Atmosphere")
-		atmosphere.Density = 0.25
-		atmosphere.Haze = 0
-		atmosphere.Parent = Lighting
-		created = true
-	end
-	tokenCounter += 1
-	local cc = Instance.new("ColorCorrectionEffect")
-	cc.Name = "SkyTakeoverCC"
-	cc.Parent = Lighting
-	local s: Session = {
-		token = tokenCounter,
-		atmosphere = atmosphere :: Atmosphere,
-		createdAtmosphere = created,
-		original = {
-			Color = (atmosphere :: Atmosphere).Color,
-			Decay = (atmosphere :: Atmosphere).Decay,
-			Density = (atmosphere :: Atmosphere).Density,
-			Haze = (atmosphere :: Atmosphere).Haze,
-			Glare = (atmosphere :: Atmosphere).Glare,
-		},
-		cc = cc,
-		pillarRoot = nil,
-		ribbonRoots = {},
-		ribbonBeams = {},
-		ribbonColours = {},
-		step = nil,
-		t0 = os.clock(),
-		phases = { 0, 0, 0 },
-	}
+	local s: Session = { instances = {} }
 	session = s
-
 	local fadeIn, hold, fadeOut = FxMath.takeoverPhases(duration)
-	s.phases = { fadeIn, hold, fadeOut }
-	local palette: { Color3 } = {}
-	for _, hex in data.palette do
-		if type(hex) == "number" then
-			table.insert(palette, colour(hex))
-		end
-	end
-	if #palette == 0 then
-		palette = { main, accent }
-	end
-	buildRibbons(s, palette)
-	s.step = RunService.RenderStepped:Connect(function()
-		stepRibbons(s)
-	end)
-	tween(s.atmosphere, fadeIn, {
-		Color = main, Decay = accent, Density = math.max(s.original.Density, 0.45), Haze = 2.2, Glare = 0.6,
-	})
-	tween(cc, fadeIn, { TintColor = main:Lerp(Color3.new(1, 1, 1), 0.6), Saturation = 0.25, Brightness = -0.04, Contrast = 0.08 })
-
-	local pos = pillarPosition(if type(data.userId) == "number" then data.userId else 0)
+	local userId = if type(data.userId) == "number" then data.userId else 0
+	local pos = pillarPosition(userId)
 	if pos then
-		s.pillarRoot = buildPillar(pos, main, accent)
+		buildBeam(s, pos, main, accent, fadeIn, hold, fadeOut)
 	end
-
-	task.delay(fadeIn + hold, function()
-		if session == s then
-			restore(s, fadeOut)
-		end
-	end)
+	local me = Players.LocalPlayer
+	if me and me.UserId == userId and not FxSettings.reduced() then
+		local cc = Instance.new("ColorCorrectionEffect")
+		cc.Name = "SkyTakeoverCC"
+		cc.Parent = Lighting
+		table.insert(s.instances, cc)
+		tween(cc, fadeIn, { TintColor = Color3.new(1, 1, 1):Lerp(accent, SkyTakeover.TINT) })
+		task.delay(fadeIn + hold, function()
+			if cc.Parent then
+				tween(cc, fadeOut, { TintColor = Color3.new(1, 1, 1) })
+			end
+		end)
+	end
 	task.delay(duration, function()
 		if session == s then
 			finish(s)
@@ -309,7 +172,7 @@ local function play(data: any)
 	end)
 end
 
--- True while a takeover is running (the Golden Flock tint stands aside for it).
+-- True while a Secret's beam is up (the Golden Flock tint stands aside for it).
 function SkyTakeover.isActive(): boolean
 	return session ~= nil
 end

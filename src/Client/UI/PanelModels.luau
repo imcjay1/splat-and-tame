@@ -7,7 +7,8 @@ local PanelModels = {}
 ------------------------------------------------------------------------ index
 export type IndexEntry = {
 	id: string, name: string, rarity: string, rank: number, colour: number, found: boolean, count: number, finishes: number, firstAt: number,
-	income: number, island: string?, -- coins per second at Finish None, and the home island id (nil for Mythic and Secret)
+	income: number, island: string?, -- coins per second at Finish None, and the home island id (nil for Mythic and Secret),
+	onlyAt: string?, -- StageId of a summit-only species
 }
 export type IndexGroup = {
 	id: string, name: string, entries: { IndexEntry }, found: number, total: number,
@@ -45,7 +46,7 @@ function PanelModels.index(state: any, creatures: { any }, islands: { any }, rar
 					nFin += 1
 				end
 			end
-			table.insert(g.entries, { id = c.id, name = c.displayName, rarity = c.rarity, rank = r.rank, colour = r.colour, found = rec ~= nil, count = count, finishes = nFin, firstAt = if rec then rec.firstAt or 0 else 0, income = c.incomePerSecond or 0, island = c.island })
+			table.insert(g.entries, { id = c.id, name = c.displayName, rarity = c.rarity, rank = r.rank, colour = r.colour, found = rec ~= nil, count = count, finishes = nFin, firstAt = if rec then rec.firstAt or 0 else 0, income = c.incomePerSecond or 0, island = c.island, onlyAt = if c.rareStages then c.rareStages[1] else nil })
 		end
 	end
 	table.insert(groups, special)
@@ -687,7 +688,7 @@ end
 -- The detail popover: label/value rows for a found creature, or a hint for an undiscovered one. Labels and formatters
 -- are passed in (this file requires nothing). unix dates are shown in UTC as "12 Dec 2026".
 export type DetailLabels = {
-	island: string, caught: string, first: string, income: string, anyIsland: string, hintIsland: string, hintAny: string, unknown: string,
+	island: string, caught: string, first: string, income: string, anyIsland: string, hintIsland: string, hintAny: string, unknown: string, hintTop: string?,
 }
 export type DetailRow = { label: string, value: string }
 export type Detail = { found: boolean, title: string, rows: { DetailRow }, hint: string? }
@@ -696,9 +697,11 @@ function PanelModels.dateText(unix: number): string
 	return os.date("!%d %b %Y", unix) :: string
 end
 
-function PanelModels.indexDetail(e: IndexEntry, islandName: string?, labels: DetailLabels, rate: (number) -> string, render: (string, { [string]: any }) -> string): Detail
+function PanelModels.indexDetail(e: IndexEntry, islandName: string?, labels: DetailLabels, rate: (number) -> string, render: (string, { [string]: any }) -> string, topName: string?): Detail
 	if not e.found then
-		local hint = if islandName then render(labels.hintIsland, { island = islandName }) else labels.hintAny
+		local hint = if topName and labels.hintTop then render(labels.hintTop, { place = topName })
+			elseif islandName then render(labels.hintIsland, { island = islandName })
+			else labels.hintAny
 		return { found = false, title = labels.unknown, rows = {}, hint = hint }
 	end
 	local rows: { DetailRow } = {

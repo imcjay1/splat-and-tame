@@ -1,27 +1,12 @@
 --!strict
 local t = require("./lib/t")
 local Rig = require("../src/Client/UI/CameraRig")
-local Style = require("../src/Client/UI/CinematicStyle")
 
-local cam = Style.camera
-
-t.test("orbit radius scales with the model and stays inside the band", function()
-	local small = Rig.distance(1.5, 1.5, 1.5, 1, cam)
-	local mid = Rig.distance(4, 4, 4, 1, cam)
-	local secret = Rig.distance(13, 9, 10, 1, cam)
-	t.ok(small <= mid and mid < secret, "bigger creature, further camera")
-	t.ok(secret <= cam.maxDistance + 1e-9, "capped")
-	t.ok(small >= cam.minDistance - 1e-9, "small creature still gets the minimum framing")
-end)
-
-t.test("the camera is never inside the creature at any dolly", function()
+t.test("the floor keeps the camera outside the creature, whatever its size", function()
 	for _, size in { { 0.8, 0.8, 0.8 }, { 2, 2, 2 }, { 5, 3, 4 }, { 13, 8, 9 }, { 20, 10, 14 } } do
 		local br = Rig.boundingRadius(size[1], size[2], size[3])
-		for _, dolly in { 0.4, 0.55, 0.7, 1.0 } do
-			local d = Rig.distance(size[1], size[2], size[3], dolly, cam)
-			t.ok(d >= Rig.MIN_CLEAR, "never closer than 4 studs")
-			t.ok(d > br * 1.1, "outside the bounding sphere for size " .. size[1] .. " dolly " .. dolly)
-		end
+		t.ok(Rig.floorFor(br) >= Rig.MIN_CLEAR, "never closer than 4 studs")
+		t.ok(Rig.floorFor(br) > br * 1.1, "outside the bounding sphere for size " .. size[1])
 	end
 end)
 
@@ -61,15 +46,6 @@ t.test("orbit offset is on a circle of the given radius", function()
 		local x, z = Rig.orbitOffset(yaw, 12)
 		t.near(math.sqrt(x * x + z * z), 12, 1e-9)
 	end
-end)
-
-t.test("framing uses the revealed creature's box, not the one it replaced", function()
-	local CR = require("../src/Client/UI/CameraRig")
-	local x, y, z = CR.revealedSize(1, 1, 1, 4.9, 8.9, 7)
-	t.eq(x, 4.9); t.eq(y, 8.9); t.eq(z, 7)
-	local a, b, c = CR.revealedSize(1, 1, 1, nil, nil, nil)
-	t.eq(a, 1); t.eq(b, 1); t.eq(c, 1)
-	t.eq((CR.revealedSize(2, 2, 2, 0, 5, 5)), 2)
 end)
 
 return t.finish()

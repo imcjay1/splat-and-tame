@@ -1334,6 +1334,12 @@ end
 local SECRET_PALETTES: { [string]: { number } } = {
 	StormLeviathan = { 0x3C4A5C, 0x3FE0D0, 0xFFE14D },
 	AuroraRay = { 0x3FE0A0, 0x9B6BFF, 0x1B1B2F },
+	DawnPhoenix = { 0xE8344E, 0xFF8A2E, 0xFFE469 },
+	Huedra = { 0xFF3F8E, 0xFFC21F, 0x1FB4F5 },
+	EclipseDrake = { 0x14161F, 0xFF5A3C, 0xFFC14A },
+	Skyroot = { 0x5FBF5A, 0xFFE469, 0x8A5A34 },
+	Glasswyrm = { 0x2BB8F0, 0xFF4F9A, 0xFFC42E },
+	Zenithorn = { 0x1B2150, 0x7DF6FF, 0xFFE469 },
 }
 
 local function launchBubble(live: Live, player: Player)
@@ -1511,7 +1517,7 @@ end
 local function tameDeps(): TameLogic.Deps
 	return {
 		rarities = Config.Rarities,
-		creatures = Config.Creatures,
+		creatures = readyCreatures,
 		finishes = Config.Finishes,
 		rollTameUpgrade = Rolls.rollTameUpgrade,
 		pickRareSpecies = Rolls.pickRareSpecies,
@@ -1675,6 +1681,8 @@ local function tame(player: Player, live: Live)
 		-- Economy scales income and applies the band ceiling by this stage: never above the tamer's own
 		-- highest stage (a hub flock member drawn for a veteran stays within a newcomer's band)
 		stageOrder = SpawnLogic.tameStageOrder(live.stageOrder, highestStageOf(player)),
+		-- where the creature stood, for the summit-only species; a flock is never "on" a stage
+		tameStageId = if live.isFlock then nil else live.stageId,
 		source = source,
 		oddsOneIn = plan.oddsOneIn,
 		luck = luck,

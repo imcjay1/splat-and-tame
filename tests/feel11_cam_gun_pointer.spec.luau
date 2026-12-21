@@ -3,9 +3,8 @@
 -- crosshair is never under the UI.
 local t = require("./lib/t")
 local fs = require("@lune/fs")
-local CineTarget = require("../src/Client/UI/CineTarget")
+local CineTarget = require("../src/Client/UI/CineFrame")
 local Rig = require("../src/Client/UI/CameraRig")
-local Style = require("../src/Client/UI/CinematicStyle")
 local HPL = require("../src/Client/Blaster/HoldPoseLogic")
 local PointerMode = require("../src/Client/Blaster/PointerMode")
 
@@ -54,11 +53,13 @@ end)
 t.test("framing by size: every creature fills a readable share of the screen at the reveal's closest dolly", function()
 	for _, size in { { 1, 1, 1 }, { 1.5, 1.5, 1.5 }, { 3, 2.5, 3 }, { 5, 4, 5 }, { 13, 9, 10 } } do
 		local r = Rig.boundingRadius(size[1], size[2], size[3])
-		for _, dolly in { 0.55, 1.0 } do
-			local d = Rig.distance(size[1], size[2], size[3], dolly, Style.camera)
-			local f = CineTarget.fill(r, d, Style.camera.baseFov)
-			t.ok(f >= 0.08, ("size %g too small on screen at dolly %g (%.2f)"):format(size[1], dolly, f))
-			t.ok(f <= 1.0, ("size %g overflows the screen at dolly %g (%.2f)"):format(size[1], dolly, f))
+		for _, aspect in { 16 / 9, 390 / 844 } do -- a desktop and a phone held upright
+			-- the distance CinematicCamera uses, at its closest push
+			local wide, tall = math.max(size[1], size[3]), CineTarget.silhouette(size[1], size[2], size[3])
+			local d = math.max(CineTarget.distanceToFit(wide, tall, 70, aspect, 0.4, 0.8) * 0.95, Rig.floorFor(r))
+			local f = CineTarget.fill(r, d, 70)
+			t.ok(f >= 0.08, ("size %g too small on screen at aspect %g (%.2f)"):format(size[1], aspect, f))
+			t.ok(f <= 1.0, ("size %g overflows the screen at aspect %g (%.2f)"):format(size[1], aspect, f))
 			t.ok(d > r * 1.1, "camera outside the creature")
 		end
 	end
@@ -74,9 +75,12 @@ end)
 
 t.test("Cinematics frames through CineTarget, makes a stage copy, focuses DoF and drops the stage", function()
 	local src = fs.readFile("src/Client/UI/Cinematics.luau")
-	for _, s in { "CineTarget.pick(", "CineTarget.needsResolve(", "takeStage(uid, result.creatureId", "DepthOfFieldEffect", "dropStage(result.uid)", "takeCamera = false" } do
+	for _, s in { "CineTarget.pick(", "takeStage(uid, result.creatureId", "CinematicCamera.take(", "dropStage(uid)", "model ~= nil and not alive(model)" } do
 		t.ok(string.find(src, s, 1, true) ~= nil, s)
 	end
+	local cam = fs.readFile("src/Client/UI/CinematicCamera.luau")
+	t.ok(string.find(cam, "DepthOfFieldEffect", 1, true) ~= nil and string.find(cam, "CineTarget.focus(", 1, true) ~= nil, "DoF on the animal")
+	t.ok(string.find(src, "if onStage and model then\n\t\trig = CinematicCamera.take(", 1, true) ~= nil, "no animal, no camera")
 	t.ok(not string.find(src, "pivot = root.Position + root.CFrame.LookVector * CinematicStyle.camera.fallbackDistance", 1, true), "no orbit round an empty spot")
 end)
 

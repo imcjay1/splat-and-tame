@@ -139,8 +139,8 @@ t.test("Rolls: stage rarity and species come only from the stage's own list", fu
 	for _ = 1, 3000 do
 		if R.pickStageSpecies(Config.Creatures, hop.species, "Common", hop.spotlight, rng) == "Hopsprout" then hops += 1 end
 	end
-	-- Meadow_04's Commons are Puff Bun, Clovertoe and Hopsprout (spotlight): 3 of 5 shares
-	t.near(hops / 3000, 0.6, 0.04, "Hopsprout 3 of 5 shares")
+	-- Meadow_04's Commons are Puff Bun, Clovertoe, Acornip, Daisycalf and Hopsprout (spotlight): 3 of 7 shares
+	t.near(hops / 3000, 3 / 7, 0.04, "Hopsprout 3 of 7 shares")
 	t.ok(not pcall(R.pickStageSpecies, Config.Creatures, st.species, "Legendary", nil, rng))
 	t.eq(R.stageOddsOneIn(Config.Rarities, st.rarityWeights, "Common", 1), 1) -- 68 in 100
 	-- pass 4: Mythic odds are the band's (never on Meadow_08), not one number for the whole game

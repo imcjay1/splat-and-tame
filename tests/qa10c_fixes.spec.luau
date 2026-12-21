@@ -66,7 +66,7 @@ t.test("every client place that scripts the camera goes through the lease", func
 			end
 		end
 	end
-	for _, f in { "src/Client/Onboarding/Director.luau", "src/Client/UI/Cinematics.luau", "src/Client/UI/FirstSessionArrival.luau" } do
+	for _, f in { "src/Client/Onboarding/Director.luau", "src/Client/UI/CinematicCamera.luau", "src/Client/UI/FirstSessionArrival.luau" } do
 		local src = fs.readFile(f)
 		t.ok(string.find(src, "CameraLease.take(", 1, true) ~= nil and string.find(src, "CameraLease.release(", 1, true) ~= nil, f)
 	end

@@ -88,13 +88,15 @@ t.test("every creature has a pet trait, matching sections 4.3 and 5.4", function
 		Zapwing = "Speed", Rumblecrab = "Coins", Gustfin = "Reach", Thunderback = "Coins",
 		-- pass 4 pets (assets/creatures/pass4_manifest.json)
 		Clovertoe = "Speed", Dandywing = "Luck", Mushbelly = "Coins", Bonkle = "Paint", Frillbud = "Luck", Thistledome = "Coins", Bloomnewt = "Reach", Puddlepaw = "Coins", Puffling = "Coins", Hedgeback = "Paint", Islandback = "Coins", BurrowpupT2 = "Coins", BurrowpupT3 = "Coins", Puffram = "Coins", Gumguppy = "Speed", Mochipig = "Coins", Cupcrab = "Luck", Gummiboo = "Luck", Jamclaw = "Paint", Taffyhorse = "Reach", Shellcake = "Coins", Sprinkletops = "Paint", Gumdragon = "Paint", Sugarneck = "Luck", Gummigrizz = "Luck", Floeneck = "Luck", Frostflit = "Speed", Facetkit = "Reach", Glaciblade = "Reach", Glintclaw = "Speed", Rimewolf = "Paint", Frostfang = "Paint", Gemcloak = "Luck", Lumicoil = "Reach", Gemwing = "Luck", Lanterngator = "Coins", Facetfox = "Reach", Boltcub = "Paint", Duskfin = "Speed", Squallwing = "Reach", Boltclub = "Coins", Sparkfrill = "Paint", Thunderbeak = "Speed", Thunderhammer = "Reach", Stormsail = "Paint", Tempestacle = "Luck", Thunderjaw = "Coins", Voltjaw = "Paint", Boltking = "Paint", Fortunepaw = "Coins",
+		-- rares and Set 3 (21 Dec, SET3_HANDOFF.md)
+		Palettail = "Paint", Acornip = "Coins", Daisycalf = "Coins", Ladyblot = "Paint", Honeybumble = "Speed", Lilyhop = "Luck", Windmillow = "Reach", Kitewing = "Reach", Rootusk = "Coins", Crownbloom = "Luck", Cherrynip = "Coins", Cocoacalf = "Coins", Nightblot = "Paint", Rosebumble = "Speed", Sunsethop = "Luck", Duskmill = "Reach", Moonmoth = "Luck", Cosmolotl = "Reach", Huedra = "Paint", DawnPhoenix = "Coins", EclipseDrake = "Luck", Cloudmane = "Coins", Skyroot = "Luck", Macarousel = "Paint", Glasswyrm = "Reach", Zenithorn = "Luck",
 	}
 	local n = 0
 	for _, c in Creatures do
 		t.eq(c.petTrait, want[c.id], c.id)
 		n += 1
 	end
-	t.eq(n, 86)
+	t.eq(n, 112)
 end)
 
 t.test("render and follow numbers", function()

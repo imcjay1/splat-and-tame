@@ -52,7 +52,8 @@ function PodOdds.rows(rarities: { Rarity }, creatures: { Creature }, weights: { 
 		if r.spawnWeight == nil and p > 0 then
 			local ids: { string } = {}
 			for _, c in creatures do
-				if c.rarity == r.id then
+				-- a stage-locked species never comes out of a pod, so never list it
+				if c.rarity == r.id and (c :: any).rareStages == nil then
 					table.insert(ids, c.id)
 				end
 			end

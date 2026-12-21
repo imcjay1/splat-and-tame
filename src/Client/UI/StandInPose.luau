@@ -39,7 +39,11 @@ StandInPose.BESIDE_MAX = 8
 function StandInPose.besideScale(extent: number): number
 	return math.min(1, StandInPose.BESIDE_MAX / math.max(extent, 0.1))
 end
-function StandInPose.besideOffset(extent: number): (number, number)
+-- wide: a sideways screen has room to stand it clear of the player; a small pet was hidden behind their back.
+function StandInPose.besideOffset(extent: number, wide: boolean?): (number, number)
+	if wide then
+		return 5 + extent / 2, 3
+	end
 	return 3 + extent / 2, 4 + extent / 2 -- studs right, studs ahead
 end
 
@@ -97,6 +101,20 @@ function StandInPose.rest(m: any, root: any): number
 		end
 	end
 	return n
+end
+
+-- The first half of prepare on its own: what does not belong to the animal goes, its joints stay, so they can still be
+-- read (Fx/RareSetClip.capture) before prepare turns it into loose anchored parts.
+function StandInPose.strip(m: any)
+	for _, d in m:GetDescendants() do
+		if StandInPose.EXTRAS[d.Name] or d:IsA("LuaSourceContainer") or d:IsA("LayerCollector") or d:IsA("Sound") or d:IsA("Highlight") then
+			d:Destroy()
+		end
+	end
+	local root = StandInPose.primary(m)
+	if root then
+		m.PrimaryPart = root
+	end
 end
 
 -- Strips code, GUIs, sounds, effects that belong to the catch and attributes; anchors every part, no collisions, no

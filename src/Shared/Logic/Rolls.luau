@@ -215,17 +215,47 @@ function Rolls.rollTameUpgrade(rarities: { Rarity }, luck: number, rng: Rng): st
 	return nil
 end
 
-function Rolls.pickRareSpecies(creatures: { Creature }, rarity: string, rng: Rng): string
-	local pool = {}
+-- True when the species is tied to stages (Creature.rareStages) and stageId is one of them.
+function Rolls.lockedTo(creature: any, stageId: string?): boolean
+	local stages: { string }? = creature.rareStages
+	return stages ~= nil and stageId ~= nil and table.find(stages, stageId) ~= nil
+end
+
+-- A Mythic or Secret species. islandId: only species allowed on that island (Creature.rareIslands; nil on a
+-- species = every island). stageId: the stage a wild tame happened on, or nil (eggs, flocks, anything else), so a
+-- stage-locked species (Creature.rareStages) can only come from its own stage. Where that stage has a locked
+-- species of the rarity it takes half the roll, so "only at the very top" is a real chase. lockedOnly: the stage
+-- opened this rarity above its band's ceiling, so the general pool is not allowed. nil when nothing fits; the
+-- caller then keeps the creature it had.
+function Rolls.pickRareSpecies(creatures: { Creature }, rarity: string, rng: Rng, islandId: string?, stageId: string?, lockedOnly: boolean?): string?
+	local general: { string } = {}
+	local locked: { string } = {}
 	for _, c in creatures do
 		if c.rarity == rarity then
-			table.insert(pool, c.id)
+			local only: { string }? = (c :: any).rareIslands
+			if (c :: any).rareStages ~= nil then
+				if Rolls.lockedTo(c, stageId) then
+					table.insert(locked, c.id)
+				end
+			elseif not lockedOnly and (only == nil or islandId == nil or table.find(only, islandId) ~= nil) then
+				table.insert(general, c.id)
+			end
 		end
 	end
-	if #pool == 0 then
-		error("Rolls.pickRareSpecies: no creature of rarity " .. rarity)
+	if #general == 0 and #locked == 0 then
+		return nil
 	end
-	return pool[math.min(#pool, math.floor(rng() * #pool) + 1)]
+	-- one draw either way, so seeded sequences do not shift when a stage gains a locked species
+	local x = rng()
+	local pool = if #general == 0 then locked else general
+	if #locked > 0 and #general > 0 then
+		if x < 0.5 then
+			pool, x = locked, x * 2
+		else
+			x = (x - 0.5) * 2
+		end
+	end
+	return pool[math.min(#pool, math.floor(x * #pool) + 1)]
 end
 
 -- Rarest first, first hit wins. Luck multiplies every chance except None.
@@ -401,6 +431,43 @@ function Rolls.rollTameUpgradeAt(rarities: { Rarity }, tables: any, islandId: st
 		return "Mythic"
 	end
 	return nil
+end
+
+-- The tame-time roll on a particular stage. As rollTameUpgradeAt, plus Stage.rareOdds: the exact "1 in N" of that
+-- stage's own stage-locked species (Creature.rareStages), on top of whatever the band gives. It also opens the rarity
+-- on a stage whose band gives none (Puffmeadow's summit), and only when such a species is in `creatures` (so a missing
+-- model keeps the ceiling shut). `here`: the wild creature was tamed on this stage. Returns the rarity or nil,
+-- lockedOnly (give the stage's own species), the banner's "1 in N" when the stage odds were used, and generalOnly (the
+-- band's own roll won, so the stage's species, which has its odds already, stays out of that pool).
+function Rolls.rollStageUpgrade(rarities: { Rarity }, tables: any, creatures: { Creature }, stage: any, here: boolean, luck: number, rng: Rng, forceMythic: boolean?): (string?, boolean, number?, boolean?)
+	local pMythic, pSecret = Rolls.bandUpgradeChances(rarities, tables, stage.island, stage.index, luck)
+	local ownMythic, ownSecret = 0, 0
+	local odds = stage.rareOdds
+	if here and odds ~= nil then
+		local l = Rolls.rareLuck(tables, stage.island, luck)
+		local function own(rarity: string, oneIn: number): number
+			for _, c in creatures do
+				if oneIn > 0 and c.rarity == rarity and Rolls.lockedTo(c, stage.id) then
+					return math.min(1, l / oneIn)
+				end
+			end
+			return 0
+		end
+		ownMythic, ownSecret = own("Mythic", odds.mythicOneIn), own("Secret", odds.secretOneIn)
+	end
+	local x = rng()
+	if x < ownSecret then
+		return "Secret", true, math.max(1, math.floor(1 / ownSecret + 0.5))
+	elseif x < ownSecret + pSecret then
+		return "Secret", false, nil, ownSecret > 0
+	elseif x < ownSecret + pSecret + ownMythic then
+		return "Mythic", true, math.max(1, math.floor(1 / ownMythic + 0.5))
+	elseif x < ownSecret + pSecret + ownMythic + pMythic then
+		return "Mythic", false, nil, ownMythic > 0
+	elseif forceMythic and pMythic + ownMythic > 0 then
+		return "Mythic", pMythic == 0, if pMythic == 0 then math.max(1, math.floor(1 / ownMythic + 0.5)) else nil, ownMythic > 0 and pMythic > 0
+	end
+	return nil, false, nil
 end
 
 -- "1 in N" for the banner: Common..Legendary from the stage weights, Mythic and Secret from the band.

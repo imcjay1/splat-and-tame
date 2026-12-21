@@ -12,7 +12,7 @@ local PM = require("../src/Client/UI/PromptModel")
 local BPM = require("../src/Client/UI/BuyPanelModel")
 local L = require("../src/Client/UI/Layout")
 local XpModel = require("../src/Client/StatTree/XpModel")
-local CineTarget = require("../src/Client/UI/CineTarget")
+local CineTarget = require("../src/Client/UI/CineFrame")
 local FSM = require("../src/Client/UI/FirstSessionModel")
 local FG = require("../src/Shared/Logic/FeatureGate")
 local IslandPortal = require("../src/Shared/Logic/IslandPortal") :: any
@@ -136,9 +136,9 @@ t.test("tame camera: the whole creature fills 36-42% of the screen height (live1
 	t.ok(rise < 0, "slightly below the face, looking up")
 	t.ok(11 + rise >= 8 + CineTarget.GROUND_CLEAR - 1e-9, "never under the ground")
 	t.ok(11 + CineTarget.cameraRise(60, 11, 8) >= 8 + CineTarget.GROUND_CLEAR - 1e-9, "a far camera is clamped up")
-	local src = fs.readFile("src/Client/UI/Cinematics.luau")
-	t.ok(string.find(src, "CineTarget.distanceFor(sil, camera.FieldOfView, CineTarget.fillFor(frame.dolly))", 1, true) ~= nil, "FOV-based radius")
-	t.ok(string.find(src, "CineTarget.framedLookY(pivot.Y, dist, camera.FieldOfView)", 1, true) ~= nil, "live11: framed low, popup above")
+	local src = fs.readFile("src/Client/UI/CinematicCamera.luau")
+	t.ok(string.find(src, "CineTarget.distanceToFit(wide, tall, fov,", 1, true) ~= nil, "FOV-based radius")
+	t.ok(string.find(src, "CineTarget.framedLookY(subject.Y, dist, fov, l.centreY)", 1, true) ~= nil, "live11: framed low, popup above")
 end)
 
 ------------------------------------------------------------------------ 5. the first gate
