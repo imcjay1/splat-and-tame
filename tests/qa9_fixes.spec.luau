@@ -13,7 +13,6 @@ local SessionsCfg = require("../src/Shared/Config/Sessions")
 local FxCfg = require("../src/Shared/Config/Fx")
 local PM = require("../src/Client/UI/PromptModel")
 local NestModel = require("../src/Client/UI/NestModel")
-local Sign = require("../src/Client/World/HubSignLogic")
 local FxGateModel = require("../src/Client/Fx/FxGateModel")
 local GateMoment = require("../src/Client/UI/GateMoment")
 local PanelModels = require("../src/Client/UI/PanelModels")
@@ -130,43 +129,6 @@ t.test("m1/M3: no Open nest prompt unless a nested pod is ready", function()
 	local spot = read("src/Client/UI/NestSpot.luau")
 	t.ok(string.find(spot, "prompt.Enabled = false", 1, true) ~= nil, "the prompt starts off")
 	t.ok(string.find(spot, "NestModel.promptOn(list)", 1, true) ~= nil, "and follows promptOn")
-end)
-
----------------------------------------------------------------- m2
-t.test("m2: the pen sign stands on the side fence, off the pad-to-bridge line, away from the nest", function()
-	local hub = serde.decode("json", read("assets/world/layouts/Hub/hub.json")) :: any
-	local n = 0
-	for id, p in hub.functional.plots do
-		n += 1
-		local spawn = { p.spawn.p[1], p.spawn.p[3] }
-		local pen = { p.pen.p[1], p.pen.p[3] }
-		local half = math.min(p.pen.size[1], p.pen.size[3]) / 2
-		local nest: { number }? = nil
-		for _, m in p.markers or {} do
-			if m.name == "NestSpot" then
-				nest = { m.p[1], m.p[3] }
-			end
-		end
-		local off = Sign.signSpot(spawn, pen, half, nest)
-		local fx, fz = pen[1] - spawn[1], pen[2] - spawn[2]
-		local len = math.sqrt(fx * fx + fz * fz)
-		-- perpendicular to the view from the pad, by the pen's half width: off the line through the far gate
-		t.near(math.abs(off[1] * fx + off[2] * fz) / len, 0, 1e-6, id .. " sideways")
-		t.near(math.sqrt(off[1] ^ 2 + off[2] ^ 2), half, 1e-6, id .. " on the side fence")
-		if nest then
-			local nx, nz = nest[1] - spawn[1], nest[2] - spawn[2]
-			t.ok(off[1] * nx + off[2] * nz < 0, id .. " on the side away from the nest")
-		end
-		-- the fallback (no nest found yet) picks the same side on this layout
-		local fb = Sign.signSpot(spawn, pen, half, nil)
-		t.near(fb[1], off[1], 1e-6, id)
-		t.near(fb[2], off[2], 1e-6, id)
-	end
-	t.eq(n, 8)
-	t.eq(Sign.signSpot(nil, { 0, 0 }, 11, nil)[1], 0, "no pad: the centre")
-	local ps = read("src/Client/World/PlotSigns.luau")
-	t.ok(string.find(ps, "local SIGN_HEIGHT = 8", 1, true) ~= nil, "lower than the old 10")
-	t.ok(string.find(ps, "Vector2.new(6, 2)", 1, true) ~= nil, "smaller than the old 10 x 3.2 (clean11: 6 x 2)")
 end)
 
 ---------------------------------------------------------------- m4

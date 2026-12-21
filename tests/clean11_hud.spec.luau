@@ -294,9 +294,6 @@ t.test("3: billboard distance rules", function()
 		end
 	end
 	t.ok(StandBoard.MAX_DISTANCE <= BillboardRules.KINDS.stand.range, "stand boards within the stand range")
-	local ps = read("src/Client/World/PlotSigns.luau")
-	t.ok(has(ps, "local SIGN_RANGE = " .. BillboardRules.KINDS.sign.range), "pen signs use the sign range")
-	t.ok(has(ps, 'Rules.step("sign"'), "and fade by distance")
 	t.ok(has(read("src/Client/UI/NestSpot.luau"), "gui.MaxDistance = " .. BillboardRules.KINDS.nest.range), "nest sign range")
 	local hr = read("src/Client/Blaster/HealthRing.luau")
 	t.ok(not has(hr, "nearSet[model] then"), "creature bars only when aimed or hit, not for every creature near you")

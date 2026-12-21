@@ -68,60 +68,22 @@ t.test("roles: decor<n> parses, anything else is not decor; shows when n <= tier
 	t.eq(Logic.cleanIncome(12.5), 12.5)
 end)
 
-t.test("pen sign lines and coin stream", function()
+t.test("name plate lines", function()
 	local a, b = Sign.penLines(Copy, nil, false, nil)
 	t.eq(a, Copy.penFree)
 	t.eq(b, "")
 	a, b = Sign.penLines(Copy, "Sam", false, "1.2K")
-	t.eq(a, "Sam's Pen")
+	t.eq(a, "Sam's Pets")
 	t.eq(b, "+1.2K / sec")
 	a = Sign.penLines(Copy, "Sam", true, "3")
 	t.eq(a, Copy.penYours)
 	a = Sign.penLines(Copy, "AVeryLongDisplayNameIndeed", false, "3")
-	t.ok(#a <= 16 + #"'s Pen", a)
-	t.eq(Sign.coinRate(0), 0)
-	t.ok(Sign.coinRate(1) >= 0.6 and Sign.coinRate(1) < 1)
-	t.eq(Sign.coinRate(1e12), 3)
+	t.ok(#a <= 16 + #"'s Pets", a)
 end)
 
-t.test("signposts: roles parse and every key in the layout has words", function()
-	local up, low = Sign.parseWaypost("waypost:Bridge:Shop")
-	t.eq(up, "Bridge")
-	t.eq(low, "Shop")
-	up, low = Sign.parseWaypost("waypost:Plaza:")
-	t.eq(up, "Plaza")
-	t.eq(low, nil)
-	t.eq((Sign.parseWaypost("decor1")), nil)
+t.test("hub layout: the reserved spots near the spawn, and 3 board mounts", function()
 	local hub = serde.decode("json", fs.readFile("assets/world/layouts/Hub/hub.json"))
-	local n = 0
-	for _, pc in hub.pieces do
-		local u, l = Sign.parseWaypost(pc.role)
-		if u then
-			n += 1
-			t.ok(Copy.signs[u] ~= nil, "no words for " .. u)
-			t.ok(l == nil or Copy.signs[l] ~= nil, "no words for " .. tostring(l))
-			t.ok(string.sub(pc.kit, 1, 10) == "H_WayPost_", pc.kit)
-		end
-	end
-	t.ok(n >= 8, "signposts in the hub: " .. n)
-end)
-
-t.test("hub layout: every plot has decor tiers 0..3, the reserved spots near the spawn, and 3 board mounts", function()
-	local hub = serde.decode("json", fs.readFile("assets/world/layouts/Hub/hub.json"))
-	local tiers: { [string]: { [number]: boolean } } = {}
-	for _, pc in hub.pieces do
-		if pc.plot then
-			local tr = Logic.roleTier(pc.role) or (if pc.role == nil and string.sub(pc.kit, 1, 11) == "H_FlowerBed" then 0 else nil)
-			if tr then
-				tiers[pc.plot] = tiers[pc.plot] or {}
-				tiers[pc.plot][tr] = true
-			end
-		end
-	end
 	for pid, pl in hub.functional.plots do
-		for tier = 1, #PlotDecorCfg.penLevel do
-			t.ok(tiers[pid] and tiers[pid][tier], pid .. " has no tier " .. tier .. " pieces")
-		end
 		local sp = pl.spawn.p
 		local function near(p: { number }, r: number): boolean
 			return math.sqrt((p[1] - sp[1]) ^ 2 + (p[3] - sp[3]) ^ 2) <= r

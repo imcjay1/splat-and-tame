@@ -1,13 +1,11 @@
 --!strict
--- Pen visual effects: the floating coin, the landing dust ring with a sparkle, and the rare
--- shimmer. Everything is pooled and capped, local to this client and cosmetic. The curves live in
--- PenPose and the caps in PenBudget; this file only owns Instances.
+-- Pen visual effects: the floating coin, footstep puffs, wing trails, rarity sparkles, hearts and paint splats
+-- when two pets meet, and the soft shadow under a flyer. Particles all go through FxKit, so they share the
+-- game's live-particle budget and simply do not show when it is full. Local to this client and cosmetic.
 
 local Workspace = game:GetService("Workspace")
 
-local Blaster = script.Parent.Parent:WaitForChild("Blaster")
-local FxAssets = require(Blaster:WaitForChild("FxAssets")) :: any
-local FxSettings = require(Blaster:WaitForChild("FxSettings")) :: any
+local FxKit = require(script.Parent.Parent:WaitForChild("Fx"):WaitForChild("FxKit")) :: any
 local PenPose = require(script.Parent.PenPose)
 
 local Icons7 = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Ui"):WaitForChild("Icons7")) :: any
@@ -15,9 +13,18 @@ local Icons7 = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared
 local PenFx = {}
 
 local MAX_COINS = 14
-local MAX_BURSTS = 3
+local MAX_HEARTS = 3
+local MAX_SHADOWS = 10
+local HEART_TIME = 1.1
 local INK = Color3.fromRGB(27, 27, 47)
 local DUST = Color3.fromRGB(232, 220, 192)
+local PINK = Color3.fromRGB(255, 105, 160)
+
+local DUST_SPEC = { tex = "vfx_smoke_puff", size = { 0.45, 1.3 }, alpha = { 0.4, 1 }, life = { 0.3, 0.5 }, speed = { 1, 3 }, spread = 80, drag = 4 }
+local TRAIL_SPEC = { tex = "sparkle_4pt", size = { 0.45, 0 }, alpha = { 0.15, 1 }, life = { 0.4, 0.7 }, speed = { 0.2, 0.8 }, light = 0.8 }
+local SPARK_SPEC = { tex = "sparkle_4pt", size = { 0.6, 0 }, alpha = { 0, 1 }, life = { 0.5, 0.9 }, speed = { 2, 5 }, light = 1 }
+local SPLAT_SPEC = { tex = "vfx_splat_burst", size = { 0.6, 1.2 }, alpha = { 0, 1 }, life = { 0.35, 0.55 }, speed = { 1, 3 }, spread = 70 }
+local DROP_SPEC = { tex = "vfx_paint_droplet", size = { 0.4, 0.1 }, alpha = { 0, 0.6 }, life = { 0.4, 0.7 }, speed = { 5, 9 }, spread = 60, accel = { 0, -30, 0 } }
 
 local function anchorPart(name: string): Part
 	local p = Instance.new("Part")
@@ -39,7 +46,7 @@ type Coin = { part: Part, label: TextLabel, stroke: UIStroke, icon: ImageLabel, 
 local coins: { Coin } = {}
 local NEAR = 24 -- studs
 local COIN_RATE = 0.6 -- the curve is 0.9 s long: up for 1.5 s, long enough to read
-local COIN_W, COIN_H = 5.2, 1.5 -- studs
+local COIN_W, COIN_H = 7, 2 -- studs
 
 local function seq(...: number): ColorSequence
 	local pts = {}
@@ -61,7 +68,7 @@ local function newCoin(): Coin
 	local gui = Instance.new("BillboardGui")
 	gui.Size = UDim2.fromScale(COIN_W, COIN_H)
 	gui.LightInfluence = 0
-	gui.MaxDistance = 110
+	gui.MaxDistance = 150
 	gui.Enabled = false
 	gui.Adornee = part
 	gui.Parent = part
@@ -124,87 +131,118 @@ function PenFx.coin(worldPos: Vector3, text: string, tier: string?): boolean
 	return true
 end
 
------------------------------------------------------------------------- bursts (dust ring and sparkle)
-type Burst = { part: Part, dust: ParticleEmitter, spark: ParticleEmitter, freeAt: number }
-local bursts: { Burst } = {}
-
-local function newBurst(): Burst
-	local part = anchorPart("PenBurst")
-	local dust = Instance.new("ParticleEmitter")
-	FxSettings.texture(dust, FxAssets.vfx_smoke_puff)
-	-- a flat disc seen from above: particles leave its rim outwards, which reads as a dust ring
-	dust.Shape = Enum.ParticleEmitterShape.Disc
-	dust.ShapeInOut = Enum.ParticleEmitterShapeInOut.Outward
-	dust.ShapeStyle = Enum.ParticleEmitterShapeStyle.Surface
-	dust.EmissionDirection = Enum.NormalId.Top
-	dust.Color = ColorSequence.new(DUST)
-	dust.Lifetime = NumberRange.new(0.35, 0.55)
-	dust.Speed = NumberRange.new(6, 9)
-	dust.SpreadAngle = Vector2.new(0, 0)
-	dust.Drag = 4
-	dust.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.7), NumberSequenceKeypoint.new(1, 2.2) })
-	dust.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.35), NumberSequenceKeypoint.new(1, 1) })
-	dust.Rate = 0
-	dust.Parent = part
-	local spark = Instance.new("ParticleEmitter")
-	FxSettings.texture(spark, FxAssets.sparkle_4pt)
-	spark.Shape = Enum.ParticleEmitterShape.Sphere
-	spark.ShapeStyle = Enum.ParticleEmitterShapeStyle.Volume
-	spark.Color = ColorSequence.new(Color3.fromRGB(255, 243, 176))
-	spark.LightEmission = 1
-	spark.Lifetime = NumberRange.new(0.5, 0.9)
-	spark.Speed = NumberRange.new(2, 5)
-	spark.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.5), NumberSequenceKeypoint.new(1, 0) })
-	spark.Rate = 0
-	spark.Parent = part
-	return { part = part, dust = dust, spark = spark, freeAt = 0 }
+------------------------------------------------------------------------ particles
+-- Footsteps and trails are the first thing to give way (ambient); the one-off moments rank with rewards.
+function PenFx.puff(feet: Vector3)
+	FxKit.burst(feet + Vector3.new(0, 0.2, 0), DUST_SPEC, 2, { colour = DUST, priority = "ambient" })
 end
 
-local function takeBurst(now: number): Burst?
-	for _, b in bursts do
-		if now >= b.freeAt then
-			return b
+function PenFx.trail(at: Vector3, tint: Color3, count: number)
+	FxKit.burst(at, TRAIL_SPEC, count, { colour = tint, priority = "ambient" })
+end
+
+function PenFx.sparkle(at: Vector3, tint: Color3, count: number)
+	FxKit.burst(at, SPARK_SPEC, count, { colour = tint, priority = "reward" })
+end
+
+-- Landing: a dust ring at the feet and a small sparkle above.
+function PenFx.land(feet: Vector3, radius: number, height: number, tint: Color3?, low: boolean)
+	FxKit.burst(feet + Vector3.new(0, 0.3, 0), DUST_SPEC, if low then 5 else 12, { colour = DUST, priority = "reward", radius = radius * 0.7 })
+	if not low then
+		PenFx.sparkle(feet + Vector3.new(0, height * 0.5, 0), tint or Color3.fromRGB(255, 243, 176), 6)
+	end
+end
+
+function PenFx.splat(at: Vector3, paint: Color3)
+	FxKit.burst(at, SPLAT_SPEC, 3, { colour = paint, priority = "reward" })
+	FxKit.burst(at, DROP_SPEC, 6, { colour = paint, priority = "reward" })
+end
+
+------------------------------------------------------------------------ hearts
+-- Drawn from two circles and a turned square: there is no heart texture, and a text glyph can render as an emoji.
+type Heart = { part: Part, gui: BillboardGui, pieces: { Frame }, t: number, base: Vector3, busy: boolean }
+local hearts: { Heart } = {}
+
+local function newHeart(): Heart
+	local part = anchorPart("PenHeart")
+	local gui = Instance.new("BillboardGui")
+	gui.LightInfluence = 0
+	gui.MaxDistance = 90
+	gui.Adornee = part
+	gui.Parent = part
+	local pieces: { Frame } = {}
+	local function piece(x: number, y: number, size: number, round: boolean, turn: number)
+		local f = Instance.new("Frame")
+		f.AnchorPoint = Vector2.new(0.5, 0.5)
+		f.Position = UDim2.fromScale(x, y)
+		f.Size = UDim2.fromScale(size, size)
+		f.Rotation = turn
+		f.BorderSizePixel = 0
+		f.BackgroundColor3 = PINK
+		f.Parent = gui
+		if round then
+			local c = Instance.new("UICorner")
+			c.CornerRadius = UDim.new(0.5, 0)
+			c.Parent = f
+		end
+		table.insert(pieces, f)
+	end
+	piece(0.5, 0.56, 0.5, false, 45)
+	piece(0.32, 0.38, 0.5, true, 0)
+	piece(0.68, 0.38, 0.5, true, 0)
+	return { part = part, gui = gui, pieces = pieces, t = 0, base = Vector3.zero, busy = false }
+end
+
+function PenFx.heart(at: Vector3)
+	local h: Heart? = nil
+	for _, k in hearts do
+		if not k.busy then
+			h = k
+			break
 		end
 	end
-	if #bursts < MAX_BURSTS then
-		local b = newBurst()
-		table.insert(bursts, b)
-		return b
+	if not h and #hearts < MAX_HEARTS then
+		h = newHeart()
+		table.insert(hearts, h)
 	end
-	return nil
-end
-
--- Landing: a dust ring at the feet (radius scales the speed) and a small sparkle above.
-function PenFx.land(feet: Vector3, radius: number, height: number, tint: Color3?, low: boolean)
-	local now = os.clock()
-	local b = takeBurst(now)
-	if not b then
-		return
-	end
-	b.freeAt = now + 1.2
-	b.part.CFrame = CFrame.new(feet + Vector3.new(0, 0.2, 0))
-	b.part.Parent = Workspace
-	b.dust.Speed = NumberRange.new(4 + radius, 6 + radius * 1.4)
-	b.dust:Emit(if low then 5 else 14)
-	if not low then
-		b.spark.Color = ColorSequence.new(tint or Color3.fromRGB(255, 243, 176))
-		b.part.CFrame = CFrame.new(feet + Vector3.new(0, 0.2 + height * 0.5, 0))
-		b.spark:Emit(6)
+	if h then
+		h.busy, h.t, h.base = true, 0, at
+		h.part.CFrame = CFrame.new(at)
+		h.gui.Size = UDim2.fromScale(0.1, 0.1)
+		h.part.Parent = Workspace
+		h.gui.Enabled = true
 	end
 end
 
--- One sparkle at a point (the shimmer sweep calls this a few times up the body).
-function PenFx.sparkle(at: Vector3, tint: Color3, count: number)
-	local now = os.clock()
-	local b = takeBurst(now)
-	if not b then
-		return
+------------------------------------------------------------------------ shadows
+local shadowCount = 0
+
+-- A flat dark disc for under a flyer, or nil when enough are out.
+function PenFx.newShadow(): Part?
+	if shadowCount >= MAX_SHADOWS then
+		return nil
 	end
-	b.freeAt = now + 1.0
-	b.part.CFrame = CFrame.new(at)
-	b.part.Parent = Workspace
-	b.spark.Color = ColorSequence.new(tint)
-	b.spark:Emit(count)
+	shadowCount += 1
+	local p = anchorPart("PenShadow")
+	p.Shape = Enum.PartType.Cylinder
+	p.Material = Enum.Material.SmoothPlastic
+	p.Color = INK
+	p.Parent = FxKit.folder()
+	return p
+end
+
+-- Higher up, the shadow is smaller and fainter.
+function PenFx.placeShadow(p: Part, ground: Vector3, radius: number, height: number)
+	local k = math.clamp(1 - height / 18, 0.3, 1)
+	local d = radius * 1.5 * k
+	p.Size = Vector3.new(0.05, d, d)
+	p.Transparency = 0.9 - 0.25 * k
+	p.CFrame = CFrame.new(ground + Vector3.new(0, 0.08, 0)) * CFrame.Angles(0, 0, math.pi / 2)
+end
+
+function PenFx.freeShadow(p: Part)
+	shadowCount = math.max(0, shadowCount - 1)
+	p:Destroy()
 end
 
 ------------------------------------------------------------------------ frame step
@@ -230,15 +268,25 @@ function PenFx.step(dt: number)
 			end
 		end
 	end
-end
-
-function PenFx.coinBusy(): boolean
-	for _, c in coins do
-		if not c.busy then
-			return false
+	for _, h in hearts do
+		if h.busy then
+			h.t += dt
+			local u = h.t / HEART_TIME
+			if u >= 1 then
+				h.busy = false
+				h.gui.Enabled = false
+				h.part.Parent = nil
+			else
+				local size = 1.4 * math.min(1, u * 5)
+				h.gui.Size = UDim2.fromScale(size, size)
+				h.part.CFrame = CFrame.new(h.base + Vector3.new(math.sin(u * 9) * 0.25, u * 2.2, 0))
+				local fade = math.clamp((u - 0.6) / 0.4, 0, 1)
+				for _, f in h.pieces do
+					f.BackgroundTransparency = fade
+				end
+			end
 		end
 	end
-	return #coins >= MAX_COINS
 end
 
 return PenFx
