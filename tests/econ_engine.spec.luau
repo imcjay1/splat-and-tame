@@ -52,7 +52,7 @@ t.test("grantTame rejects unknown ids", function()
 	t.eq(#s.data.pen, 0)
 end)
 
-t.test("pen full: ReplaceWeakest swaps up, auto-releases down, notifies once on becoming full", function()
+t.test("pen full: ReplaceWeakest swaps up, auto-releases down, notifies once on becoming full", Env.hardPen(function()
 	local s, ctx = newSession(), ctxAt(NOW)
 	for _ = 1, 8 do tame(s, ctx, "PuffBun") end
 	t.eq(#s.data.pen, 8)
@@ -70,9 +70,9 @@ t.test("pen full: ReplaceWeakest swaps up, auto-releases down, notifies once on 
 	local hasEmber = false
 	for _, o in s.data.pen do if o.creatureId == "Emberbrush" then hasEmber = true end end
 	t.ok(hasEmber)
-end)
+end))
 
-t.test("pen over capacity (old save, lost pass) never deletes, never grows", function()
+t.test("pen over capacity (old save, lost pass) never deletes, never grows", Env.hardPen(function()
 	local s, ctx = newSession(), ctxAt(NOW)
 	for _ = 1, 8 do tame(s, ctx, "PuffBun") end
 	s.data.upgrades.PenSpace = 1
@@ -83,7 +83,7 @@ t.test("pen over capacity (old save, lost pass) never deletes, never grows", fun
 	t.eq(#s.data.pen, 11)
 	tame(s, ctx, "Emberbrush")
 	t.eq(#s.data.pen, 11)
-end)
+end))
 
 t.test("income: multipliers, passes and boosts", function()
 	local s, ctx = newSession(), ctxAt(NOW)

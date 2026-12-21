@@ -193,7 +193,7 @@ t.test("Alpha memory: markAlphaTamed persists per stage and ignores unknown stag
 	t.ok(s.queue.dirty.alphasTamed)
 end)
 
-t.test("pen income: the stronger stage wins the swap, equipped pets never get replaced", function()
+t.test("pen income: the stronger stage wins the swap, equipped pets never get replaced", Env.hardPen(function()
 	local s, ctx = newSession(), ctxAt(NOW)
 	for _ = 1, 8 do tame(s, ctx, "PuffBun") end
 	local pet = s.data.pen[1].uid
@@ -208,7 +208,7 @@ t.test("pen income: the stronger stage wins the swap, equipped pets never get re
 	t.eq(E.release(s, ctx, pet).code, "Locked", "unequip before releasing")
 	t.ok(E.setPetEquipped(s, ctx, {}).ok)
 	t.ok(E.release(s, ctx, pet).ok)
-end)
+end))
 
 ------------------------------------------------------------------------------ Engine: stage gates
 t.test("unlockStage: Invalid, Locked with missing list, NotEnoughCoins, then success", function()

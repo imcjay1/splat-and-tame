@@ -19,6 +19,7 @@ export type FirstSession = {
 	firstTameFinish: string?,
 	starterNest: { enabled: boolean, minute: number, tier: string, eggId: string, poolIsland: string, thenTier: string? },
 	tomorrow: { minutes: { number } },
+	penOverflow: { tames: number, slots: number }?,
 	jackpot: { enabled: boolean, tame: number, tier: string, milestone: string }?,
 	firstHatch: { enabled: boolean, stageId: string, eggId: string, minRarity: string?, poolStage: number?, milestone: string }?,
 	home: { enabled: boolean, creatures: number, untilStage: number, nearStuds: number, minStuds: number, maxStuds: number, gateStuds: number }?,
@@ -37,6 +38,8 @@ local FirstSession: FirstSession = {
 	-- minStuds..maxStuds from the spawn pad, while the player is within nearStuds of it; and the tutorial gate (the
 	-- stage with order untilStage) can be opened from within gateStuds of the player's own spawn pad (the HUD goal
 	-- card), so no tutorial step sends a new player further than ~40 studs (Logic/HomeStart, tests/qa11b_fixes).
+	-- pass 11 (pen11): the first `tames` tames may overflow the pen by `slots` resting creatures (no pen block in the first 10 min).
+	penOverflow = { tames = 30, slots = 8 },
 	home = { enabled = true, creatures = 3, untilStage = 2, nearStuds = 60, minStuds = 8, maxStuds = 16, gateStuds = 40 },
 }
 

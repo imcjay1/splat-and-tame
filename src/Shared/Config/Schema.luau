@@ -596,6 +596,11 @@ function Schema.validateFirstSession(f: any, finishes: { any }?, nestTiers: { an
 			err("FirstSession.jackpot: enabled, tame 2..20, a luck tier (Gold, Rainbow, Cosmic), a milestone key")
 		end
 	end
+	local po = f.penOverflow
+	if po ~= nil and (type(po) ~= "table" or type(po.tames) ~= "number" or po.tames < 0 or po.tames > 100
+		or type(po.slots) ~= "number" or po.slots < 0 or po.slots > 20) then
+		err("FirstSession.penOverflow: tames 0..100, slots 0..20")
+	end
 	local fh = f.firstHatch
 	if fh ~= nil then
 		local podOk = false
