@@ -1570,6 +1570,7 @@ local function grantAssists(finisher: Player, live: Live): { Assist }
 				})
 				if okGrant and type(result) == "table" then
 					result.assist = true
+					result.wildUid = live.uid
 					table.insert(out, { player = p, result = result, share = v.share })
 					if live.isFlock then
 						flockTamed[p.UserId] = (flockTamed[p.UserId] or 0) + 1
@@ -1686,6 +1687,7 @@ local function tame(player: Player, live: Live)
 		return
 	end
 
+	result.wildUid = live.uid -- live11: the pet has its own new uid; the client finds the creature it saw by this one
 	local assists = grantAssists(player, live)
 	if #assists > 0 then
 		sendTeam(player, result, assists) -- before the finisher's TameResult, which then carries teamUserIds

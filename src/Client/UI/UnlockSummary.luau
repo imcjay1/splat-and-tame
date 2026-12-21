@@ -167,7 +167,8 @@ local function draw(done: () -> ()): View
 		if me.closing then
 			return
 		end
-		local tiles = Model.tiles(st)
+		local all = Model.tiles(st)
+		local tiles = Model.capped(all)
 		local lay, scale = measure(#tiles)
 		scaleObj.Scale = scale
 		root.Size = UDim2.fromScale(1 / scale, 1 / scale)
@@ -192,12 +193,22 @@ local function draw(done: () -> ()): View
 		panel.Size = UDim2.fromOffset(L.panel.w, L.panel.h)
 		head.Position = UDim2.fromOffset(L.head.x, L.head.y)
 		head.Size = UDim2.fromOffset(L.head.w, L.head.h)
-		headCount.Text = tostring(#tiles)
+		headCount.Text = tostring(#all)
 		grid.Position = UDim2.fromOffset(L.grid.x, L.grid.y)
 		grid.Size = UDim2.fromOffset(L.grid.w, L.grid.h)
 		grid.CanvasSize = UDim2.fromOffset(0, L.rows * (L.tile + L.gap) - L.gap)
 		grid.ScrollBarThickness = if L.scrolls then 4 else 0
 		local fresh = 0
+		local keep: { [string]: boolean } = {}
+		for _, t in tiles do
+			keep[t.key] = true
+		end
+		for key, tv in tileViews do
+			if not keep[key] then
+				tv:Destroy() -- pushed out of the best MAX_TILES by a better one
+				tileViews[key] = nil
+			end
+		end
 		for i, t in tiles do
 			local cell = L.cells[i]
 			local word = Model.tileWord(t, cell.w) -- fits whole at WORD_PX, or the tile is icon only (QA3: "SHOOT...")
@@ -463,7 +474,7 @@ function UnlockSummary.tick(): boolean
 		end
 		return false
 	end
-	local lay = measure(#st.pending)
+	local lay = measure(math.min(#st.pending, Model.MAX_TILES + 1))
 	if not lay then
 		UnlockSummary.schedule(UnlockSummary.POLL)
 		return false

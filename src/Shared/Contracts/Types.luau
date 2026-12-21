@@ -85,6 +85,9 @@ export type TameResult = {
 	tier: string?,
 	tierLuck: number?,
 	tierForced: boolean?,
+	-- live11, optional and additive: the uid of the wild creature that was caught (its model's Uid attribute). `uid` is
+	-- the new pet's own uid and never matches a model in Creatures or CreatureBubbles. Absent on rewards and eggs.
+	wildUid: string?,
 }
 
 export type ResultCode =

@@ -1,21 +1,22 @@
 --!strict
 -- Pass 11 pet popups (ui/petpop11). The one world-anchored popup for anything about a single animal: the luck spin
 -- and its landing (Gold, Rainbow, Cosmic), the first-session jackpot, a shiny, a new pet caught and an egg hatch.
--- It is a BillboardGui (AlwaysOnTop, a pixel size plus a small part in studs, PetPopupModel.billboard) sitting just
+-- It follows the animal on its own screen layer (live11, see host()), its size from PetPopupModel.billboard, sitting just
 -- above the animal's head, so the reward reads as THIS pet's: pop in with overshoot, a tier-coloured rim glow,
 -- rotating rays behind the icon (rainbow gradient cycling for Rainbow, a starfield for Cosmic), a sparkle burst on
 -- landing, the multiplier counting up (x1.5 / x2.5 / x4), a gentle bob while shown, then it shrinks into the pet or
 -- flies to the HUD Pets button (new pets). Wordless: icons and numbers only.
 -- Rules (PetPopupModel): one visible per pet (the rest wait, best first), at most 3 world popups at once. It plays at
--- the tame itself: the anchor is the following pet, else the caught creature kept on screen as a client clone (the
--- server removes the real one), a pen copy close by, a clone where it was last seen or beside the player (a hatch);
+-- the tame itself: the anchor is the reveal's stand-in, the following pet, else the caught creature kept on screen as a
+-- client stand-in (StandIn: the server takes the real one away), a pen copy, its last spot or beside the player (a hatch);
 -- the player's character only when no model can be found. Only the hatch screen (it covers the world) makes it wait.
 -- Never blocks input (nothing Active), never centre-screen, so it is allowed during the tutorial (it is wordless
 -- feedback, not a card: the tutorial hold covers centre-screen items only). Screen-level extras (flash, edge glow, shake)
--- stay screen-level. No per-frame handler: tweens and task.delay only; every popup destroys itself.
+-- stay screen-level. One frame handler, connected only while a popup is up; every popup destroys itself.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Audio = require(script.Parent.Audio)
@@ -23,6 +24,7 @@ local CreatureIcon = require(script.Parent.CreatureIcon)
 local FxScreen = require(script.Parent.FxScreen)
 local Motion = require(script.Parent.Motion)
 local PetPopupModel = require(script.Parent.PetPopupModel)
+local StandIn = require(script.Parent.StandIn)
 local Ui: any = require(script.Parent.UiKit)
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -35,6 +37,7 @@ local PetPopup = {}
 export type Spec = {
 	kind: string, -- one of PetPopupModel.KINDS
 	uid: string?, -- the creature / pet uid (the anchor); nil = the player's character
+	wildUid: string?, -- the uid of the wild creature that was caught (TameResult.wildUid)
 	creatureId: string?, -- for the pet icon
 	tier: string?, -- luck tier (Normal, Gold, Rainbow, Cosmic)
 	colour: number?, -- rim colour for non-luck kinds (rarity colour)
@@ -52,7 +55,7 @@ end
 local petsButton: () -> GuiObject? = function()
 	return nil
 end
-local folder: Folder? = nil
+local gui: ScreenGui? = nil
 
 -- A cinematic or the hatch screen owns this pet right now: the popup waits for it (UI.client wires this).
 function PetPopup.setBusyProbe(fn: (uid: string?) -> boolean)
@@ -74,15 +77,72 @@ local function sound(key: string, volume: number?)
 	end
 end
 
-local function host(): Folder
-	if folder and folder.Parent then
-		return folder
+-- live11: a ScreenGui that follows the animal, not a BillboardGui. Seen in Studio: the old AlwaysOnTop billboard was
+-- created, sized and enabled above the creature and never once appeared in a Studio capture (AlwaysOnTop billboards are
+-- drawn in a pass the capture leaves out; the same board with AlwaysOnTop off appeared at once), and off, scenery hides
+-- it. On its own layer it is over the world, the HUD and the letterbox, and it is clamped to the screen.
+local function host(): ScreenGui
+	if gui and gui.Parent then
+		return gui
 	end
-	local f = Instance.new("Folder")
-	f.Name = "PetPopups"
-	f.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
-	folder = f
-	return f
+	local g = Instance.new("ScreenGui")
+	g.Name = "SplatPetPopups"
+	g.ResetOnSpawn = false
+	g.IgnoreGuiInset = true
+	g.DisplayOrder = 44 -- over SplatFx (40: letterbox, flash), under the cinematic's Skip (45)
+	g.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	g.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	gui = g
+	return g
+end
+
+local inCinematic: () -> boolean = function()
+	return false
+end
+-- True while a reveal has the camera: the popup is a little smaller so animal and popup both fit between the bars.
+function PetPopup.setCinematicProbe(fn: () -> boolean)
+	inCinematic = fn
+end
+
+type Track = { holder: Frame, part: BasePart, lift: number, last: Vector3, board: PetPopupModel.Board }
+local tracks: { [Track]: boolean } = {}
+local tracking: RBXScriptConnection? = nil
+
+local function seat(t: Track)
+	local cam = Workspace.CurrentCamera
+	if not cam then
+		return
+	end
+	if t.part.Parent then
+		t.last = t.part.Position + Vector3.new(0, t.lift, 0)
+	end
+	local vp = cam.ViewportSize
+	local v = cam:WorldToViewportPoint(t.last)
+	local px = PetPopupModel.pxAt(t.board, math.max(v.Z, 0.1), vp.Y, cam.FieldOfView) * 1.5
+	local x, y, side = PetPopupModel.seat(v.X, v.Y, v.Z > 0, px, vp.X, vp.Y, inCinematic())
+	t.holder.Position = UDim2.fromOffset(x, y)
+	t.holder.Size = UDim2.fromOffset(side, side)
+end
+
+local function track(t: Track)
+	tracks[t] = true
+	seat(t)
+	if not tracking then
+		-- connected only while a popup is up (tests/perf_budget)
+		tracking = RunService.RenderStepped:Connect(function()
+			for k in tracks do
+				seat(k)
+			end
+		end)
+	end
+end
+
+local function untrack(t: Track)
+	tracks[t] = nil
+	if next(tracks) == nil and tracking then
+		tracking:Disconnect()
+		tracking = nil
+	end
 end
 
 local function uidOf(m: Instance): string?
@@ -109,7 +169,7 @@ local function rootPart(m: Instance): BasePart?
 	return nil
 end
 
-type Anchor = { model: Instance, part: BasePart, top: number, fallback: boolean, ghost: Model? }
+type Anchor = { model: Instance, part: BasePart, top: number, fallback: boolean, held: string? }
 
 local lastSeen: (uid: string) -> (Vector3?, Vector3?) = function()
 	return nil, nil
@@ -118,112 +178,6 @@ end
 -- Where a creature was last seen (Cinematics keeps the aim target's spot): the popup puts a clone of it back there.
 function PetPopup.setLastSeen(fn: (uid: string) -> (Vector3?, Vector3?))
 	lastSeen = fn
-end
-
-local ghostFolder: Folder? = nil
-local function ghosts(): Folder
-	if ghostFolder and ghostFolder.Parent then
-		return ghostFolder
-	end
-	local f = Instance.new("Folder")
-	f.Name = "PetPopupGhosts" -- client only, outside Creatures / PenCreatures so nothing else mistakes it for a pet
-	f.Parent = Workspace
-	ghostFolder = f
-	return f
-end
-
--- A still, client-only copy that keeps the animal on screen for the popup's life (the server removes the tamed
--- creature as it is caught). No code, no GUIs, no collisions, no attributes.
-local function prepGhost(m: Model, at: CFrame?, height: number?): Model?
-	for _, d in m:GetDescendants() do
-		if d:IsA("BasePart") then
-			d.Anchored = true
-			d.CanCollide = false
-			d.CanQuery = false
-			d.CanTouch = false
-		elseif d:IsA("LuaSourceContainer") or d:IsA("LayerCollector") or d:IsA("Sound") then
-			d:Destroy()
-		end
-	end
-	for a in m:GetAttributes() do
-		m:SetAttribute(a, nil)
-	end
-	if not m.PrimaryPart then
-		m.PrimaryPart = m:FindFirstChildWhichIsA("BasePart", true)
-	end
-	if not m.PrimaryPart then
-		m:Destroy()
-		return nil
-	end
-	m.Name = "PetPopupGhost"
-	if height then
-		pcall(function()
-			local _, size = m:GetBoundingBox()
-			if size.Y > 0.05 then
-				m:ScaleTo(m:GetScale() * height / size.Y)
-			end
-		end)
-	end
-	if at then
-		m:PivotTo(at)
-	end
-	m.Parent = ghosts()
-	return m
-end
-
-local function templateGhost(creatureId: string?, pos: Vector3, height: number): Model?
-	local def = if creatureId then Config.CreatureById[creatureId] else nil
-	local lib = ReplicatedStorage:FindFirstChild("CreatureModels")
-	local src = if def and lib then lib:FindFirstChild(def.modelKey) else nil
-	if not (src and src:IsA("Model")) then
-		return nil
-	end
-	local cam = Workspace.CurrentCamera
-	local face = if cam then Vector3.new(cam.CFrame.Position.X, pos.Y, cam.CFrame.Position.Z) else pos + Vector3.zAxis
-	local at = if (face - pos).Magnitude > 0.1 then CFrame.lookAt(pos, face) else CFrame.new(pos)
-	return prepGhost(src:Clone(), at, height)
-end
-
--- A little hop for a fresh clone (tweened CFrameValue: no per-frame handler of our own).
-local function hop(m: Model)
-	if Motion.isReduced() then
-		return
-	end
-	local v = Instance.new("CFrameValue")
-	local base = m:GetPivot()
-	v.Value = base
-	v.Changed:Connect(function(cf)
-		if m.Parent then
-			m:PivotTo(cf)
-		end
-	end)
-	Motion.tween(v, 0.18, "decel", { Value = base + Vector3.new(0, 1.2, 0) })
-	task.delay(0.18, function()
-		Motion.tween(v, 0.22, "standard", { Value = base })
-		task.delay(0.25, function()
-			v:Destroy()
-		end)
-	end)
-end
-
--- Shrinks a clone away in a few steps, then destroys it.
-local function dropGhost(m: Model?)
-	if not m then
-		return
-	end
-	local s0 = m:GetScale()
-	for k = 1, 5 do
-		task.delay(0.06 * k, function()
-			if m.Parent then
-				pcall(function()
-					m:ScaleTo(math.max(0.05, s0 * (1 - k / 5)))
-				end)
-				if k == 5 then
-					m:Destroy()
-				end
-			end
-		end)
-	end
 end
 
 local function screenCheck(pos: Vector3): (number, boolean)
@@ -235,36 +189,36 @@ local function screenCheck(pos: Vector3): (number, boolean)
 	return (cam.CFrame.Position - pos).Magnitude, vis and v.Z > 0
 end
 
--- Every model that is this pet (follower, live creature, pen copies), where it was last seen and a spot beside the
--- player, plus the character; scored and picked by PetPopupModel.pickAnchor. A live creature or a spot becomes a
--- client clone so the animal stays visible until the popup has gone.
+-- What the popup sits on: the shared stand-in when the reveal already has one up, a pet of ours on screen, the caught
+-- creature (as a stand-in: the server is taking the real one away), its last spot, a spot beside the player, and only
+-- with no art at all the player's character. Picked by PetPopupModel.pickAnchor.
 local function resolve(uid: string?, creatureId: string?): Anchor?
 	local models: { Instance } = {}
-	local spots: { [number]: { pos: Vector3, height: number } } = {}
+	local spots: { [number]: Vector3 } = {}
 	local cands: { PetPopupModel.Cand } = {}
 	local function add(m: Instance, kind: string)
 		local p = rootPart(m)
-		if not p then
-			return
+		if p then
+			local d, on = screenCheck(p.Position)
+			table.insert(models, m)
+			table.insert(cands, { kind = kind, dist = d, onScreen = on })
 		end
-		local d, on = screenCheck(p.Position)
-		table.insert(models, m)
-		table.insert(cands, { kind = kind, dist = d, onScreen = on })
 	end
-	local function addSpot(pos: Vector3, height: number, kind: string)
+	local function addSpot(pos: Vector3, kind: string)
 		local d, on = screenCheck(pos)
 		table.insert(models, Workspace)
 		table.insert(cands, { kind = kind, dist = d, onScreen = on })
-		spots[#cands] = { pos = pos, height = height }
+		spots[#cands] = pos
 	end
+	local hasArt = StandIn.template(creatureId) ~= nil
 	if uid then
-		local wild = Workspace:FindFirstChild(World.Folders.Creatures)
-		if wild then
-			for _, m in wild:GetDescendants() do
-				if m:IsA("Model") and m:GetAttribute(World.CreatureAttributes.Uid) == uid then
-					add(m, "live")
-				end
-			end
+		local up = StandIn.get(uid)
+		if up then
+			add(up, "stage")
+		end
+		local real = StandIn.findReal(uid)
+		if real then
+			add(real, "live")
 		end
 		local pens = Workspace:FindFirstChild(World.Folders.PenCreatures)
 		if pens then
@@ -275,15 +229,15 @@ local function resolve(uid: string?, creatureId: string?): Anchor?
 				end
 			end
 		end
-		local pos, size = lastSeen(uid)
-		if pos and creatureId then
-			addSpot(pos, if size then math.max(1.5, size.Y) else 3, "snap")
+		local pos = lastSeen(uid)
+		if pos and hasArt then
+			addSpot(pos, "snap")
 		end
 	end
 	local ch = Players.LocalPlayer.Character
 	local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
-	if creatureId and hrp and hrp:IsA("BasePart") then
-		addSpot(hrp.Position + hrp.CFrame.RightVector * 4 + hrp.CFrame.LookVector * 3, 2.6, "beside")
+	if hasArt and hrp and hrp:IsA("BasePart") then
+		addSpot(hrp.Position + hrp.CFrame.RightVector * 5 + hrp.CFrame.LookVector * 6, "beside")
 	end
 	if ch then
 		add(ch, "character")
@@ -292,36 +246,21 @@ local function resolve(uid: string?, creatureId: string?): Anchor?
 	if not i then
 		return nil
 	end
+	local kind = cands[i].kind
 	local m = models[i]
-	local ghost: Model? = nil
-	if cands[i].kind == "live" and m:IsA("Model") then
-		-- keep the caught creature on screen: the server takes the real one away
-		local ok, copy = pcall(function()
-			return m:Clone()
-		end)
-		if ok and copy then
-			ghost = prepGhost(copy, m:GetPivot(), nil)
-		end
-		if ghost == nil then
-			local cf, size = m:GetBoundingBox()
-			ghost = templateGhost(creatureId, cf.Position, size.Y)
-		end
-	elseif spots[i] then
-		ghost = templateGhost(creatureId, spots[i].pos, spots[i].height)
-		if ghost == nil then
-			-- no art for it: the character takes the popup
-			if ch then
-				m = ch
-				fallback = true
-			else
-				return nil
-			end
+	local held: string? = nil
+	if kind == "stage" or kind == "live" or kind == "snap" or kind == "beside" then
+		local key = uid or "popup"
+		local s = StandIn.hold(key, creatureId, spots[i], kind == "beside")
+		if s then
+			held = key
+			m = s
+		elseif ch then
+			m = ch
+			fallback = true
 		else
-			hop(ghost)
+			return nil
 		end
-	end
-	if ghost then
-		m = ghost
 	end
 	local p = rootPart(m) :: BasePart
 	local top = 2.5
@@ -329,7 +268,7 @@ local function resolve(uid: string?, creatureId: string?): Anchor?
 		local cf, size = m:GetBoundingBox()
 		top = (cf.Position.Y + size.Y / 2) - p.Position.Y
 	end
-	return { model = m, part = p, top = top, fallback = fallback, ghost = ghost }
+	return { model = m, part = p, top = top, fallback = fallback, held = held }
 end
 
 local function gradient(parent: Instance, rot: number): UIGradient
@@ -467,21 +406,11 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 	local board = PetPopupModel.billboard(viewH, if cam then cam.FieldOfView else 70, look)
 	local reduced = Motion.isReduced()
 
-	local bb = Instance.new("BillboardGui")
-	bb.Name = "PetPopup_" .. spec.kind
-	bb.Adornee = anchor.part
-	bb.AlwaysOnTop = true
-	bb.LightInfluence = 0
-	bb.Active = false
-	bb.ClipsDescendants = false
-	bb.ResetOnSpawn = false
-	bb.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-	bb.Size = UDim2.new(board.studs * 1.5, board.offset * 1.5, board.studs * 1.5, board.offset * 1.5)
-	-- the box's bottom edge just clears the head (SizeOffset lifts it by half its own height, in any units)
+	-- the box's bottom edge just clears the head and follows it (seat)
 	local lift = anchor.top + 0.4
-	bb.StudsOffsetWorldSpace = Vector3.new(0, lift, 0)
-	bb.SizeOffset = Vector2.new(0, 0.5)
-	bb.Parent = host()
+	local bb = frame({ Name = "PetPopup_" .. spec.kind, BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1) }, host())
+	local tr: Track = { holder = bb, part = anchor.part, lift = lift, last = anchor.part.Position + Vector3.new(0, lift, 0), board = board }
+	track(tr)
 
 	local root = frame({ Name = "Root", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1) }, bb)
 	local scale = Instance.new("UIScale")
@@ -561,8 +490,11 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 		pcall(function()
 			glowPulse:cancel(false)
 		end)
+		untrack(tr)
 		bb:Destroy()
-		dropGhost(anchor.ghost)
+		if anchor.held then
+			StandIn.drop(anchor.held)
+		end
 		finished(key)
 	end
 	-- safety net: whatever happens, the popup is gone and its slot freed
@@ -574,7 +506,7 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 		end
 		local target = if look.flyTo == "pets" and not anchor.fallback then petsButton() else nil
 		if target and target.Visible and not reduced then
-			local at = anchor.part.Position + Vector3.new(0, lift, 0)
+			local at = tr.last
 			pcall(Motion.flyFromWorld, at, target, "pets", 1, { size = 56 })
 			task.delay(0.55, function()
 				if target.Parent then
@@ -586,7 +518,7 @@ local function play(key: string, spec: Spec, anchor: Anchor)
 		else
 			-- shrink and drop into the pet
 			Motion.tween(scale, 0.35, "backIn", { Scale = 0 })
-			Motion.tween(bb, 0.35, "exit", { StudsOffsetWorldSpace = Vector3.new(0, anchor.top * 0.5, 0) })
+			tr.lift = anchor.top * 0.5
 			task.delay(0.38, cleanup)
 		end
 	end
@@ -720,6 +652,7 @@ function PetPopup.show(spec: Spec): string
 		return "dropped"
 	end
 	local key = spec.uid or "self"
+	StandIn.link(spec.uid, spec.wildUid)
 	if spec.uid and not PetPopupModel.firstTime(queue, key, spec.kind) then
 		return "dropped"
 	end

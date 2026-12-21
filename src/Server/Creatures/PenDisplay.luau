@@ -89,6 +89,29 @@ local function penFolder(): Folder
 	return f :: Folder
 end
 
+-- The way from the pen's middle to its gate arch: the pen fence art looks at it (P_PenFence_Duo: the arch and its name
+-- board are on its front, -z, side); with no fence art, away from the spawn pad, which is always at the back.
+local function gateDirection(penPart: BasePart): Vector3
+	local plot: Instance? = penPart.Parent
+	while plot and plot.Parent and plot.Parent.Name ~= World.Folders.Plots do
+		plot = plot.Parent
+	end
+	if plot and plot.Parent then
+		for _, d in plot:GetDescendants() do
+			if d:IsA("Model") and string.sub(d.Name, 1, 10) == "P_PenFence" then
+				local look = d:GetPivot().LookVector
+				return Vector3.new(look.X, 0, look.Z)
+			end
+		end
+		local spawnPad = plot:FindFirstChild(World.PlotParts.SpawnLocation, true)
+		if spawnPad and spawnPad:IsA("BasePart") then
+			local away = penPart.Position - spawnPad.Position
+			return Vector3.new(away.X, 0, away.Z)
+		end
+	end
+	return Vector3.zero
+end
+
 local function getPen(player: Player, penPart: BasePart): PlayerPen
 	local pen = pens[player.UserId]
 	if pen and pen.folder.Parent then
@@ -97,24 +120,27 @@ local function getPen(player: Player, penPart: BasePart): PlayerPen
 	local folder = Instance.new("Folder")
 	folder.Name = tostring(player.UserId)
 	folder.Parent = penFolder()
-	local _, yaw = penPart.CFrame:ToEulerAnglesYXZ()
+	local _, floorYaw = penPart.CFrame:ToEulerAnglesYXZ()
+	local gate = gateDirection(penPart)
+	local yaw, swap = PenShowcase.frontYaw(floorYaw, gate.X, gate.Z)
+	local size = if swap then Vector3.new(penPart.Size.Z, penPart.Size.Y, penPart.Size.X) else penPart.Size
 	local top = penPart.Position.Y + penPart.Size.Y * 0.5
 	pen = {
 		folder = folder,
 		entities = {},
 		list = {},
-		zones = { Zones.make(penPart.Position.X, top, penPart.Position.Z, penPart.Size.X, 0, penPart.Size.Z, yaw) },
+		zones = { Zones.make(penPart.Position.X, top, penPart.Position.Z, size.X, 0, size.Z, yaw) },
 		topY = top,
 		primed = false,
 		centre = Vector3.new(penPart.Position.X, top, penPart.Position.Z),
-		size = penPart.Size,
+		size = size,
 		yaw = yaw,
 		plinths = nil,
 		rev = 0,
 		dirty = false,
 	}
 	folder:SetAttribute("PenCenter", Vector3.new(penPart.Position.X, top, penPart.Position.Z))
-	folder:SetAttribute("PenSize", penPart.Size)
+	folder:SetAttribute("PenSize", size)
 	folder:SetAttribute("PenYaw", yaw)
 	pens[player.UserId] = pen
 	return pen :: PlayerPen

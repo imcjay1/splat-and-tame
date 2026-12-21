@@ -271,26 +271,58 @@ UnlockSummaryModel.CHAR_W = 0.72 -- average width of an upper-case hero-font cha
 function UnlockSummaryModel.wordFits(word: string, tile: number): boolean
 	return #word * UnlockSummaryModel.CHAR_W * UnlockSummaryModel.WORD_PX <= tile - 10
 end
+-- live11 (Studio: tiles read "YOUR" and "PICK"): the old fallback kept a phrase's first word, which says nothing.
+-- Every feature and kind has one chosen word here, at most 6 letters so it fits the smallest tile; a tile with no word
+-- and no number is its icon alone. tests/live11.spec.luau fails when a FeatureGate feature has no word.
+UnlockSummaryModel.WORDS = {
+	StandFireRate = "SPEED", Index = "INDEX", Shop = "SHOP", Goals = "GOALS", StandPaint = "SPLAT", OfflineEarnings = "AWAY",
+	Quests = "QUESTS", StatTree = "SKILLS", Achievements = "MEDALS", Pets = "PETS", StandRange = "RANGE", PetUpgrade = "TRAIN",
+	StandPen = "PEN", DailyGift = "GIFT", StandPetRange = "REACH", StandPetPower = "POWER", EggShop = "EGGS", TravelMap = "MAP",
+	RushQuests = "RUSH", Fusion = "FUSE", WeeklyQuests = "WEEKLY", MakeShiny = "SHINY", MakeGold = "GOLD", Rebirth = "REBORN",
+	luck_odds = "LUCK", skilltree = "SKILLS", map_pins = "PINS", island_portal = "PORTAL",
+} :: { [string]: string }
+UnlockSummaryModel.KIND_WORDS = {
+	jackpot = "LUCKY", island = "ISLAND", rebirth = "REBORN", egg = "EGG", rare = "RARE", achievement = "MEDAL", badge = "BADGE",
+	stamp = "STAMP", boost = "BOOST",
+} :: { [string]: string }
+
 function UnlockSummaryModel.tileWord(t: Tile, tile: number): string?
 	local cands: { string } = {}
 	local c = UnlockSummaryModel.countText(t)
 	if c then
 		table.insert(cands, c)
 	end
-	local l = UnlockSummaryModel.label(t.label)
-	if l then
-		table.insert(cands, l)
-		local first = string.match(l, "^(%S+)")
-		if first and first ~= l then
-			table.insert(cands, first)
-		end
+	local l = t.label
+	if l and l ~= "" and not string.find(l, "%s") then
+		table.insert(cands, l) -- one word (or "x2"): it was written for the tile
 	end
-	for _, w in cands do
-		if UnlockSummaryModel.wordFits(w, tile) then
-			return w
+	local w = UnlockSummaryModel.WORDS[t.featureId or ""] or UnlockSummaryModel.KIND_WORDS[t.kind]
+	if w then
+		table.insert(cands, w)
+	end
+	for _, x in cands do
+		if UnlockSummaryModel.wordFits(x, tile) then
+			return x
 		end
 	end
 	return nil
+end
+
+-- live11: a 28-tile panel covered the screen. The best MAX_TILES are drawn, then one "+N" tile for the rest (they are
+-- all still unlocked; the header counts every one).
+UnlockSummaryModel.MAX_TILES = 8
+UnlockSummaryModel.MORE_KEY = "summary:more"
+function UnlockSummaryModel.capped(tiles: { Tile }): { Tile }
+	local n = #tiles
+	if n <= UnlockSummaryModel.MAX_TILES + 1 then
+		return tiles -- a "+1" tile would take the place of the tile it hides
+	end
+	local out: { Tile } = {}
+	for i = 1, UnlockSummaryModel.MAX_TILES do
+		out[i] = tiles[i]
+	end
+	table.insert(out, { key = UnlockSummaryModel.MORE_KEY, kind = "reward", icon = "sparkle", count = n - UnlockSummaryModel.MAX_TILES, countPrefix = "+" })
+	return out
 end
 UnlockSummaryModel.MARGIN = 12 -- clear of the screen edge and of an avoided panel
 

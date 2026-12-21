@@ -122,6 +122,7 @@ PetPopup.setBusyProbe(function(_uid: string?): boolean
 	return Hatch.isPlaying()
 end)
 PetPopup.setLastSeen(Cinematics.lastSeen)
+PetPopup.setCinematicProbe(Cinematics.isPlaying)
 PetPopup.setPetsButton(function()
 	return Hud.buttonObject("pets")
 end)
@@ -148,7 +149,7 @@ local function petPopupFor(result: any, action: string)
 	local rarity = Deps.Config.RarityById[result.rarity]
 	local look = (Theme.rarity :: any)[result.rarity]
 	local colour = if look then (if result.rarity == "Secret" then look.glow else look.base) else Deps.rarityColour(result.rarity)
-	PetPopup.show({ kind = k, uid = result.uid, creatureId = result.creatureId, colour = colour, rank = if rarity then rarity.rank else nil })
+	PetPopup.show({ kind = k, uid = result.uid, wildUid = result.wildUid, creatureId = result.creatureId, colour = colour, rank = if rarity then rarity.rank else nil })
 end
 Hatch.onLanded(function(result: any)
 	petPopupFor(result, "hatch")
