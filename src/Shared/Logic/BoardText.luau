@@ -271,6 +271,21 @@ function BoardText.stageSign(stage: any, ctx: Ctx): { heading: string, name: str
 	return { heading = string.format("Stage %d", stage.index or 0), name = stage.displayName or "", reqs = reqs, gated = #reqs > 0 }
 end
 
+-- Pass 11 QA2 (wordless signs): a gated stage sign is a padlock and one icon + number per requirement ("coin 640",
+-- "tame 10"), never "Stage 2 / Clover Steps / Needs 640 coins". Icon keys are Icons7 keys.
+local REQ_ICON = { Coins = "coin", Tames = "tame", IndexSpecies = "index", Rebirths = "rebirth", PlayerLevel = "star", Upgrade = "upgrade" }
+function BoardText.stageIcons(stage: any): { { icon: string, text: string } }
+	local out: { { icon: string, text: string } } = {}
+	for _, r in stage.gate or {} do
+		local icon = REQ_ICON[r.kind]
+		if icon then
+			local n = if r.kind == "Coins" then BoardText.commas(r.amount or 0) elseif r.kind == "PlayerLevel" or r.kind == "Upgrade" then tostring(r.level or 1) else tostring(r.count or 0)
+			table.insert(out, { icon = icon, text = n })
+		end
+	end
+	return out
+end
+
 -- The requirement block as one string,: "Needs 250 coins, 10 tames".
 function BoardText.needsLine(reqs: { string }): string
 	if #reqs == 0 then

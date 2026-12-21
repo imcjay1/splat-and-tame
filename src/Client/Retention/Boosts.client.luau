@@ -79,16 +79,26 @@ local function favourite()
 			id = "boosts:favourite",
 			priority = Present.priority.low,
 			ttl = 120,
-			maxSeconds = 90,
+			-- pass 11 QA2: Roblox draws this prompt, not us (Studio draws nothing at all): it never hides the HUD and
+			-- frees the queue after RELEASE_SECONDS even if the player has not answered; the answer is still recorded.
+			external = true,
+			maxSeconds = 20,
 			show = function(done: () -> ())
 				local finished = false
+				local released = false
+				local function release()
+					if not released then
+						released = true
+						done()
+					end
+				end
 				local function finish(accepted: boolean)
 					if finished then
 						return
 					end
 					finished = true
 					Net.send("BoostSeen", "Favourite", accepted)
-					done()
+					release()
 				end
 				local conn: RBXScriptConnection? = nil
 				conn = AvatarEditorService.PromptSetFavoriteCompleted:Connect(function(result: Enum.AvatarPromptResult)
@@ -106,9 +116,11 @@ local function favourite()
 						conn:Disconnect()
 					end
 					finished = true -- not marked as asked: it could not be shown
-					done()
+					warn("Boosts: the favourite prompt could not be shown")
+					release()
 					return
 				end
+				task.delay(15, release)
 				task.delay(80, function()
 					finish(false)
 				end)

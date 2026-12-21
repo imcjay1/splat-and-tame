@@ -11,6 +11,8 @@ local Net = require(Contracts:WaitForChild("Net"))
 local World = require(Contracts:WaitForChild("World"))
 local Config = require(Shared:WaitForChild("Config"))
 local Gates = require(Shared:WaitForChild("Logic"):WaitForChild("Gates"))
+local HomeStart = require(Shared:WaitForChild("Logic"):WaitForChild("HomeStart"))
+local FeatureGate = require(Shared:WaitForChild("Logic"):WaitForChild("FeatureGate"))
 
 local DataService = require(script.Parent.DataService)
 local E = DataService.engine
@@ -46,6 +48,20 @@ end
 -- attribute StageId). With NO such instance in the world at all (grey-box map, BuildStages not run yet) the
 -- check is skipped with one warning per stage, like the upgrade stands; a stage that has instances but none
 -- in range fails closed.
+-- Studs from the player to their own plot's spawn pad (nil without a plot or character).
+local function homeDistance(player: Player): number?
+	local pos = rootPosition(player)
+	local idx = player:GetAttribute(World.PlayerAttributes.PlotIndex)
+	local plots = workspace:FindFirstChild(World.Folders.Plots)
+	local plot = if type(idx) == "number" and plots then plots:FindFirstChild("Plot" .. idx) else nil
+	local spawn = plot and plot:FindFirstChild(World.PlotParts.SpawnLocation, true)
+	if pos == nil or not spawn or not spawn:IsA("BasePart") then
+		return nil
+	end
+	local d = pos - spawn.Position
+	return Vector3.new(d.X, 0, d.Z).Magnitude
+end
+
 local warnedNoTagged: { [string]: boolean } = {}
 local function nearStageTagged(player: Player, tag: string, stageId: string, radius: number): boolean
 	local pos = rootPosition(player)
@@ -181,7 +197,11 @@ function Handlers.start()
 		if Config.StageById[stageId] == nil or data.stages[stageId] == true then
 			return { ok = false, code = "Invalid" }
 		end
-		if not nearStageTagged(player, World.Tags.StageGate, stageId, Config.Economy.stage.gateRadius) then
+		-- pass 11 QA2: the tutorial gate opens from beside the player's own spawn pad (HomeStart), so the wordless
+		-- tutorial never sends a new player ~200 studs to Clover Steps; every other gate still needs the player there
+		local fromHome = HomeStart.gateFromHome((Config.FirstSession :: any).home, Config.StageById[stageId].order,
+			FeatureGate.tutorialDone(data), homeDistance(player))
+		if not fromHome and not nearStageTagged(player, World.Tags.StageGate, stageId, Config.Economy.stage.gateRadius) then
 			return { ok = false, code = "TooFar" }
 		end
 		return DataService.unlockStage(player, stageId)

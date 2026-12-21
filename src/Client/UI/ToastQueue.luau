@@ -86,6 +86,16 @@ function ToastQueue.pillWidth(textW: number, iconBlock: number, counted: boolean
 	return math.clamp(want, math.min(ToastQueue.PILL_MIN, room), room), want <= room
 end
 
+-- Pass 11 QA2 (a phone toast read "...you are awa"): one line shrinks down to MIN_PX; when even that is wider than the
+-- label's room the row wraps to two lines (TextScaled then fits both), so the end of a line is never cut off.
+ToastQueue.MIN_PX = 11
+function ToastQueue.wrapNeeded(textW: number, designPx: number, labelRoom: number): boolean
+	if designPx <= 0 or labelRoom <= 0 then
+		return false
+	end
+	return textW * (ToastQueue.MIN_PX / designPx) > labelRoom
+end
+
 function ToastQueue.push(q: Queue, key: string, text: string, tone: string, now: number, seconds: number?, style: Style?): (Item, boolean)
 	for _, it in q.items do
 		-- merge on the key alone: the text of a counted row may change ("Copies 3/5" then "Copies 4/5"), and the

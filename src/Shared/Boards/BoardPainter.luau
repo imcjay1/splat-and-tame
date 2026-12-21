@@ -123,6 +123,20 @@ local function plateFor(parent: Instance, name: string, pivot: CFrame, socket: {
 	return part :: Part
 end
 
+-- A centred Icons7 picture, `h` of its parent's height, square (pass 11 QA2: wordless gate signs).
+local function signIcon(parent: Instance, key: string, pos: UDim2, h: number): ImageLabel
+	local img = Instance.new("ImageLabel")
+	img.BackgroundTransparency = 1
+	img.Image = Icons7.get(key)
+	img.AnchorPoint = Vector2.new(0.5, 0.5)
+	img.Position = pos
+	img.Size = UDim2.fromScale(h, h)
+	img.SizeConstraint = Enum.SizeConstraint.RelativeYY
+	img.ScaleType = Enum.ScaleType.Fit
+	img.Parent = parent
+	return img
+end
+
 -- Portal: the island's display name, big, with the island accent under it.
 function BoardPainter.paintPortal(model: Model, islandId: string): Part?
 	local isl = Config.IslandById[islandId]
@@ -158,11 +172,28 @@ function BoardPainter.paintStage(gate: Model, stageId: string, sign: BasePart?):
 	local info = BoardText.stageSign(stage, ctx)
 	local panel = newGui(part, stage.island)
 	local pal = BoardText.palette(stage.island)
-	label(panel, "Heading", info.heading, pal.accent, FONT_HEAVY, UDim2.fromScale(0, 0), UDim2.fromScale(1, 0.22))
-	label(panel, "Name", info.name, pal.text, FONT_HEAVY, UDim2.fromScale(0, 0.24), UDim2.fromScale(1, if info.gated then 0.4 else 0.6))
-	if info.gated then
-		label(panel, "Needs", BoardText.needsLine(info.reqs), pal.accent, Enum.Font.GothamBold, UDim2.fromScale(0, 0.68), UDim2.fromScale(1, 0.3))
+	local icons = BoardText.stageIcons(stage)
+	if info.gated and #icons > 0 then
+		-- pass 11 QA2 (wordless): a padlock, then one picture + number per requirement (coin 640). No sentences.
+		local lock = signIcon(panel, "lock", UDim2.fromScale(0.5, 0.3), 0.5)
+		lock.Name = "Lock"
+		local n = #icons
+		for i, it in icons do
+			local row = Instance.new("Frame")
+			row.Name = "Need" .. i
+			row.BackgroundTransparency = 1
+			row.AnchorPoint = Vector2.new(0.5, 0)
+			row.Position = UDim2.fromScale(0.5, 0.58 + (i - 1) * (0.4 / n))
+			row.Size = UDim2.fromScale(0.9, 0.4 / n)
+			row.Parent = panel
+			local ic = signIcon(row, it.icon, UDim2.fromScale(0.2, 0.5), 0.95)
+			ic.Name = "Icon"
+			label(row, "Amount", it.text, pal.accent, FONT_HEAVY, UDim2.fromScale(0.36, 0), UDim2.fromScale(0.64, 1)).TextXAlignment = Enum.TextXAlignment.Left
+		end
+		return part
 	end
+	label(panel, "Heading", tostring(stage.index or ""), pal.accent, FONT_HEAVY, UDim2.fromScale(0, 0), UDim2.fromScale(1, 0.3))
+	label(panel, "Name", info.name, pal.text, FONT_HEAVY, UDim2.fromScale(0, 0.34), UDim2.fromScale(1, 0.6))
 	return part
 end
 

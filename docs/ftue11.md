@@ -39,3 +39,12 @@ Branch `ftue/nolook11`. Cameron, 21 Dec 2026: a 7-year-old with the sound off an
 - Players tile on every device; Stage Map icon-led with a reliable close (stale windows and cancelled closes end with no blur); plot signs move to the first spot clear of HUD blocks (`Hud.blockRects`, `HubSignLogic.pickSpot`).
 - Pen models carry `LuckTier` (World.CreatureAttributes); LuckAura finds pen copies by `PenUid`.
 - DevHooks (Studio only): `luck <mult>`, `tutorial_done`, `forcetier <tier>`. EconBudget `FirstHatch` source.
+
+## QA2 fixes (fix/pass11-qa2)
+- Present: an item may hide the HUD for at most `hudHideMax` (20 s) and warns the cause; `external` items (Roblox prompts such as the favourite prompt) never hide it; an item whose `drawnProbe` stays false is skipped after 4 s.
+- Stage Map: `Blocks7.button` returns two values, so `table.insert(findHolders, Blocks7.button(...))` threw once the pins opened (stage 5) and every tab rendered blank. `tests/lib/rbxmock.luau` renders client UI headless under Lune (reflection-checked property writes); `tests/qa11b_fixes` renders every island tab.
+- Home start (`Config.FirstSession.home`, `Logic/HomeStart`): starters stay in the plot start zone until Clover Steps opens; the bridge step is skipped after the first tame; the tutorial gate opens from within 40 studs of the player's own pad through the HUD goal card (`OpenGate` guide `Hud:Goal`). Worst tutorial guide distance: 24 studs.
+- Wordless: gated stage signs are a padlock plus icon and number per requirement; the barrier shows the padlock picture; Hold to open is a press-and-hold ring; the New blaster body is `x1.5`; a toast that cannot fit one line at 11 px wraps.
+- Every FeatureGate feature that opens is revealed from the client (`FeatureGate.newlyOpen`), server ones included; the small LEVEL banner is a Present item.
+- RevealCard stops counting as drawn as it leaves, so the HUD slides back and the icon flies to its slot (`FeatureGate.hud`).
+- A Luck stand (P_PlotTrophy_A, tag LuckStand, clover picture) on every plot about 18 studs from the pad, hidden until `luck_odds`, no collision slab.

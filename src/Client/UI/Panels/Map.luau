@@ -31,6 +31,7 @@ local rgb = Blocks7.rgb
 
 -- the node last picked on each island, kept between renders (a state change re-renders the panel)
 local picked: { [string]: string } = {}
+local scrollOrig: { [Instance]: { thickness: number, enabled: boolean } } = setmetatable({}, { __mode = "k" }) :: any
 
 local function islands(api: any): { any }
 	local out = {}
@@ -96,7 +97,11 @@ return {
 
 		local holder: Frame = Ui.make("Frame", { Name = "TravelMap", BackgroundTransparency = 1, Size = UDim2.fromOffset(W, H), LayoutOrder = 1 }, content)
 		local scroller: ScrollingFrame? = if content:IsA("ScrollingFrame") then content else nil
-		local scrollWas = if scroller then { thickness = scroller.ScrollBarThickness, enabled = scroller.ScrollingEnabled } else nil
+		-- pass 11 QA2: a re-render's Destroying (deferred) ran after the new render and turned scrolling back on (and a
+		-- later Map close then left the host scroller locked for other panels); keep the host's own values once
+		if scroller and not scrollOrig[scroller] then
+			scrollOrig[scroller] = { thickness = scroller.ScrollBarThickness, enabled = scroller.ScrollingEnabled }
+		end
 		if scroller then
 			scroller.ScrollBarThickness = 0
 			scroller.ScrollingEnabled = false
@@ -140,7 +145,9 @@ return {
 				local x = homeW + podW + 24
 				for i, f in { { name = "MapFindAltar", kind = "altar", icon = "egg" }, { name = "MapFindStand", kind = "stand", icon = "upgrade" } } do
 					clearNamed(slot, f.name)
-					table.insert(findHolders, Blocks7.button(slot, {
+					-- pass 11 QA2: Blocks7.button returns (holder, button); two values made table.insert throw
+					-- ("number expected"), so once the pins opened (stage 5) every island tab rendered blank
+					local findHolder = Blocks7.button(slot, {
 						variant = "quiet", text = "", icon = f.icon, form = form, token = "label", Name = f.name,
 						Size = UDim2.fromOffset(48, hh), Position = UDim2.new(1, -x - (i - 1) * 60, 0.5, 0), AnchorPoint = Vector2.new(1, 0.5), ZIndex = 5, audio = api.audio,
 						onClick = function()
@@ -150,7 +157,8 @@ return {
 								api.toasts.show("FindNone")
 							end
 						end,
-					}))
+					})
+					table.insert(findHolders, findHolder)
 				end
 			end
 		end
@@ -487,9 +495,19 @@ return {
 		end
 
 		holder.Destroying:Once(function()
-			if scroller and scrollWas then
-				scroller.ScrollBarThickness = scrollWas.thickness
-				scroller.ScrollingEnabled = scrollWas.enabled
+			local was = if scroller then scrollOrig[scroller] else nil
+			local another = false
+			if scroller then
+				for _, c in scroller:GetChildren() do
+					if c ~= holder and c.Name == "TravelMap" and c.Parent == scroller then
+						another = true
+					end
+				end
+			end
+			if scroller and was and not another then
+				scroller.ScrollBarThickness = was.thickness
+				scroller.ScrollingEnabled = was.enabled
+				scrollOrig[scroller] = nil
 			end
 			if podHolder then
 				podHolder:Destroy()

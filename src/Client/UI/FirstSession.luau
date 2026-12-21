@@ -193,16 +193,24 @@ for _, f in Deps.Config.Unlocks do
 	SERVER_FEATURES[f.id] = true
 end
 
+-- pass 11 QA2: every feature that opens gets its reveal from here, the server's (Config.Unlocks) ones too: the
+-- Skills button appeared at level 3 with no card. Announce keeps it to one card when the server's FeatureUnlocked
+-- event also arrives; a server feature revealed here sends UnlockSeen when its card closes, as Retention's path does.
 local function revealClientFeatures(before: { [string]: boolean }, now: { [string]: boolean })
 	local FG = FeatureGateClient.FeatureGate
-	for _, f in FG.list() do
-		if now[f.id] and not before[f.id] and f.aliasOf == nil and not SERVER_FEATURES[f.id] then
-			local okU, UC = pcall(function(): any
-				local ob = script.Parent.Parent:FindFirstChild("Onboarding")
-				return ob and require(ob:WaitForChild("UnlockCards", 5) :: any)
-			end)
-			if okU and UC then
-				UC.show(f.id)
+	for _, id in FG.newlyOpen(before, now) do
+		local okU, UC = pcall(function(): any
+			local ob = script.Parent.Parent:FindFirstChild("Onboarding")
+			return ob and require(ob:WaitForChild("UnlockCards", 5) :: any)
+		end)
+		if okU and UC then
+			local onClose = if SERVER_FEATURES[id] then function()
+				pcall(function()
+					Deps.Net.send("UnlockSeen", id)
+				end)
+			end else nil
+			if not UC.show(id, onClose) and FG.reveal(id) and not UC.announced(id) then
+				warn("FirstSession: feature '" .. id .. "' opened with no reveal card")
 			end
 		end
 	end

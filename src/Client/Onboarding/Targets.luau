@@ -311,7 +311,7 @@ end
 -- screen is pointed at through the More button (the player opens the fan, then the tile itself is found).
 function Targets.hud(id: string): Rect?
 	local r = hudDirect(id)
-	if r == nil and id ~= "more" and id ~= "fire" and id ~= "reticle" then
+	if r == nil and id ~= "more" and id ~= "fire" and id ~= "reticle" and id ~= "goal" then
 		return hudDirect("more")
 	end
 	return r

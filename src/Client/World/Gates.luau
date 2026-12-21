@@ -24,6 +24,7 @@ local Config = require(Shared:WaitForChild("Config")) :: any
 local BarrierLogic = require(script.Parent.BarrierLogic)
 local PaintLayout = require(script.Parent.Parent:WaitForChild("Onboarding"):WaitForChild("PaintLayout"))
 local WorldCopy = require(script.Parent.WorldCopy)
+local Icons7 = require(Shared:WaitForChild("Ui"):WaitForChild("Icons7")) :: any
 
 local Gates = {}
 
@@ -186,17 +187,17 @@ local function buildBarrier(entry: Entry)
 		sg.AlwaysOnTop = false
 		sg.CanvasSize = Vector2.new(256, 320)
 		sg.LightInfluence = 0
-		local lbl = Instance.new("TextLabel")
-		lbl.Name = "Lock"
-		lbl.BackgroundTransparency = 1
-		lbl.Size = UDim2.fromScale(1, 0.3)
-		lbl.Position = UDim2.fromScale(0, 0.35)
-		lbl.Font = Enum.Font.GothamBlack
-		lbl.TextScaled = true
-		lbl.TextColor3 = Color3.new(1, 1, 1)
-		lbl.TextStrokeTransparency = 0.3
-		lbl.Text = "LOCKED"
-		lbl.Parent = sg
+		-- pass 11 QA2 (wordless): the padlock picture, not the word LOCKED
+		local img = Instance.new("ImageLabel")
+		img.Name = "Lock"
+		img.BackgroundTransparency = 1
+		img.AnchorPoint = Vector2.new(0.5, 0.5)
+		img.Position = UDim2.fromScale(0.5, 0.5)
+		img.Size = UDim2.fromScale(0.6, 0.6)
+		img.SizeConstraint = Enum.SizeConstraint.RelativeXX
+		img.ScaleType = Enum.ScaleType.Fit
+		img.Image = Icons7.get("lock")
+		img.Parent = sg
 		sg.Parent = p
 	end
 	p.Parent = barrierFolder()

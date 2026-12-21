@@ -150,6 +150,19 @@ function FeatureGate.canonical(featureId: string): string
 	return if f and f.aliasOf then f.aliasOf else featureId
 end
 
+-- Pass 11 QA2: the features to reveal when the open set moves from `before` to `now` (aliases ride on their base).
+-- Every feature, the ones Config.Unlocks also announces from the server included (the Skills button appeared at
+-- level 3 with no reveal card): the client is the one place sure to see each change; Announce makes it one card.
+function FeatureGate.newlyOpen(before: { [string]: boolean }, now: { [string]: boolean }): { string }
+	local out: { string } = {}
+	for _, f in features do
+		if now[f.id] and not before[f.id] and f.aliasOf == nil then
+			table.insert(out, f.id)
+		end
+	end
+	return out
+end
+
 function FeatureGate.list(): { Feature }
 	return table.clone(features)
 end

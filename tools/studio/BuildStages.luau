@@ -1262,6 +1262,42 @@ local function buildPlot(plotsFolder: Instance, pl: any, pal: string?, stats: an
 			tag(m, tagName)
 		end
 	end
+	-- pass 11 QA2: the walk-up Luck stand (W3's LuckService adds the prompt to any BasePart tagged LuckStand; it opens
+	-- the odds panel). One tagged prompt part with the trophy art parented UNDER it, so StandGate (which hides the
+	-- tagged instance and its descendants) keeps the whole stand absent until FeatureGate "luck_odds" opens. A luck
+	-- clover picture floats over it (hidden with it).
+	if pl.luckStand then
+		local cf = at(pl.luckStand.p, pl.luckStand.yaw)
+		local part = invisiblePart("LuckStand", Vector3.new(6, 8, 6), cf * CFrame.new(0, 4, 0), plot)
+		local m = newModel("LuckStandArt", part)
+		if not adopt(placed, "luckStand", pl.luckStand.p, m) then
+			spawnPiece("P_PlotTrophy_A", pal, cf, m, { 5, 8, 5 }, "func")
+		end
+		m.WorldPivot = cf
+		tag(part, "LuckStand", { PlotIndex = plot:GetAttribute("PlotIndex") })
+		local okI, Icons7 = pcall(function(): any
+			local shared = ReplicatedStorage:FindFirstChild("Shared")
+			local ui = shared and shared:FindFirstChild("Ui")
+			local mod = ui and ui:FindFirstChild("Icons7")
+			return if mod then require(mod :: ModuleScript) else nil
+		end)
+		local img = if okI and Icons7 then Icons7.get("stat_luck") else ""
+		if img ~= "" then
+			local bb = Instance.new("BillboardGui")
+			bb.Name = "LuckIcon"
+			bb.Size = UDim2.fromScale(4, 4)
+			bb.StudsOffset = Vector3.new(0, 6.5, 0)
+			bb.MaxDistance = 90
+			bb.LightInfluence = 0
+			local il = Instance.new("ImageLabel")
+			il.BackgroundTransparency = 1
+			il.Size = UDim2.fromScale(1, 1)
+			il.Image = img
+			il.ScaleType = Enum.ScaleType.Fit
+			il.Parent = bb
+			bb.Parent = part
+		end
+	end
 	plot.Parent = plotsFolder
 	return plot
 end

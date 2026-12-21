@@ -274,8 +274,8 @@ function PaintLayout.hintIcon(guide: string, waiting: boolean?): string
 	if stand then
 		return ({ FireRate = "stat_firerate", PaintPower = "stat_paint", Range = "stat_range", PenSpace = "pen" } :: any)[stand] or "coin"
 	end
-	if string.match(guide, "^Gate:") then
-		return "gate"
+	if string.match(guide, "^Gate:") or guide == "Hud:Goal" then
+		return "gate" -- pass 11 QA2: the goal card is the first gate's button during the tutorial
 	end
 	local hud = string.match(guide, "^Hud:(%w+)$")
 	if hud then

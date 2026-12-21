@@ -25,6 +25,8 @@ local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
 local Layout = require(script.Parent.Layout)
 local Motion = require(script.Parent.Motion)
+local TutorialText = require(script.Parent.TutorialText)
+local FeatureGateClient = require(script.Parent.FeatureGateClient)
 local Present = require(script.Parent.Present)
 local PromptModel = require(script.Parent.PromptModel)
 local Silhouette = require(script.Parent.Silhouette)
@@ -444,6 +446,21 @@ local function syncGatePrompt(prompt: ProximityPrompt, stageId: string)
 	prompt.ActionText = if d.state == "ready" then CP.holdToOpen else CP.gateAction
 end
 
+-- Pass 11 QA2: "Hold to open" as a picture: a thick ring with a filled dot in it (press here and keep pressing). The
+-- button's gold hold fill shows the hold itself.
+local function holdRing(parent: Instance, size: number, z: number): Frame
+	local ring = Paint.make("Frame", { Name = "HoldRing", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(size, size), BackgroundTransparency = 1, ZIndex = z, Active = false }, parent)
+	Paint.corner(ring, 999)
+	Paint.make("UIStroke", { Thickness = math.max(3, math.floor(size * 0.12)), Color = Color3.new(1, 1, 1) }, ring)
+	local dot = Paint.make("Frame", { Name = "Dot", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromScale(0.42, 0.42), BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, ZIndex = z, Active = false }, ring)
+	Paint.corner(dot, 999)
+	Paint.stroke(dot, T.outline.thin, C.ink)
+	pcall(Motion.breathe, ring, { peak = 1.12, period = 1.1 })
+	return ring
+end
+
 local function rewardTile(parent: Instance, t: PromptModel.RewardTile, size: number, order: number)
 	local tile = Paint.make("Frame", { Name = "Reward", Size = UDim2.fromOffset(size, size), BackgroundColor3 = Paint.rgb(C.paperWell),
 		BorderSizePixel = 0, LayoutOrder = order, ZIndex = 6 }, parent)
@@ -487,11 +504,14 @@ local function buildGate(parent: Frame, prompt: ProximityPrompt, stageId: string
 		radius = T.radius.button, outline = T.outline.normal, edge = T.edge.chip, zindex = 5,
 	})
 	Paint.text(badge.face, { text = tostring(if stage then stage.index else ""), token = "heading", colour = C.ink, size = UDim2.fromScale(1, 1), zindex = 7 })
-	if R.island and d then
+	-- pass 11 QA2: while the wordless tutorial runs the card is pictures and numbers: no kicker, no stage name, and the
+	-- hint lines keep only their numbers (TutorialText)
+	local wordless = not FeatureGateClient.tutorialDone()
+	if R.island and d and not wordless then
 		Paint.text(face, { name = "Island", text = Copy.render(CP.gateKicker, { island = d.islandName, n = d.stage.index }), token = "label", colour = C.inkSoft,
 			align = Enum.TextXAlignment.Left, size = UDim2.fromOffset(R.island.w, R.island.h), position = UDim2.fromOffset(R.island.x, R.island.y), zindex = 5 })
 	end
-	Paint.text(face, { name = "Stage", text = if stage then stage.displayName else "", token = "heading", colour = C.ink, align = Enum.TextXAlignment.Left,
+	Paint.text(face, { name = "Stage", text = if stage and not wordless then stage.displayName else "", token = "heading", colour = C.ink, align = Enum.TextXAlignment.Left,
 		size = UDim2.fromOffset(R.name.w, R.name.h), position = UDim2.fromOffset(R.name.x, R.name.y), zindex = 5 })
 	local timeLabel: TextLabel? = nil
 	if R.time then
@@ -562,6 +582,7 @@ local function buildGate(parent: Frame, prompt: ProximityPrompt, stageId: string
 				Size = UDim2.fromScale(0, 1), ZIndex = 4, Active = false }, btn)
 			Paint.corner(fillHost, T.radius.button)
 			holdFill = fillHost
+			holdRing(btn, math.floor((R.button.h - T.edge.button) * 0.58), 7)
 			if inputKind() ~= "touch" then
 				keyBlock(btn, { x = 6, y = 6, w = R.button.h - T.edge.button - 12, h = R.button.h - T.edge.button - 12 + T.edge.chip }, prompt, 6)
 			end
@@ -597,6 +618,13 @@ local function buildGate(parent: Frame, prompt: ProximityPrompt, stageId: string
 		end
 		paintAction(dd)
 		local lead, sub = hintFor(dd)
+		if wordless then
+			lead = TutorialText.numbersOnly(lead)
+			sub = if sub then TutorialText.numbersOnly(sub) else nil
+			if sub == "" then
+				sub = nil
+			end
+		end
 		hint.Text = lead
 		small.Text = sub or ""
 		small.Visible = sub ~= nil

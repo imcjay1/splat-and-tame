@@ -27,6 +27,10 @@ export type Item = {
 	maxSeconds: number?,
 	drawnProbe: (() -> boolean)?, -- v145: true once the item is on screen (default: once show() has returned)
 	downgrade: (() -> ())?, -- its toast form, for the first-session budget (FirstSession); without one it waits
+	-- pass 11 QA2: drawn by Roblox (a system prompt such as the favourite prompt): it owns the queue and frees the
+	-- pointer but never hides the HUD, since nothing of ours is on screen
+	external: boolean?,
+	hudSeconds: number?, -- how long this item may keep the HUD hidden (default PresentQueue.config.hudHideMax)
 }
 
 local state = PresentQueue.new()
@@ -43,6 +47,17 @@ local running = false
 local HIDE_CAP = 0.5
 local drawnId: string? = nil -- the current item whose show() has returned
 local busySince = 0
+local returnedAt: number? = nil -- when the current item's show() returned
+local everDrawn = false -- the current item's drawnProbe has said true at least once
+local warnedId: string? = nil -- the item already warned about (once per item)
+
+local function warnOnce(id: string, msg: string)
+	if warnedId == id then
+		return
+	end
+	warnedId = id
+	warn("Present: '" .. id .. "' " .. msg)
+end
 
 local function notify()
 	-- QA ui7 B1: every centre card (gate moment, onboarding and unlock cards, level-up) left the pointer hidden and
@@ -62,17 +77,33 @@ local function notify()
 		busySince = now
 	end
 	local cur = state.current
-	local drawn = next(state.holds) ~= nil
+	local held = next(state.holds) ~= nil
+	local drawn = false
+	local external = false
+	local hudSeconds: number? = nil
+	local shownFor = 0
 	if cur then
 		local p: Item = cur.payload
+		external = p.external == true
+		hudSeconds = p.hudSeconds
+		shownFor = now - (cur.shownAt or now)
 		if p.drawnProbe then
 			local ok, v = pcall(p.drawnProbe)
-			drawn = drawn or (ok and v == true)
+			drawn = ok and v == true
+			if drawn then
+				everDrawn = true
+			end
 		else
-			drawn = drawn or drawnId == cur.id
+			drawn = drawnId == cur.id
 		end
 	end
-	local hide = busy and (drawn or now - busySince <= HIDE_CAP)
+	local hide, why = PresentQueue.hudHidden({
+		busy = busy, held = held, drawn = drawn, external = external, busyFor = if busySince > 0 then now - busySince else 0,
+		shownFor = shownFor, hudSeconds = hudSeconds, startCap = HIDE_CAP,
+	})
+	if why and cur then
+		warnOnce(cur.id, string.format("kept the HUD hidden for %.0f s (no done() yet); HUD restored. Its show() drew nothing lasting or never reports done.", shownFor))
+	end
 	if hide == wasBusy then
 		return
 	end
@@ -87,6 +118,10 @@ local function finish(id: string)
 	-- after the queue had moved on)
 	if drawnId == id then
 		drawnId = nil
+	end
+	if state.current and state.current.id == id then
+		returnedAt = nil
+		everDrawn = false
 	end
 	if PresentQueue.finish(state, id, os.clock()) then
 		notify()
@@ -112,7 +147,20 @@ local function step()
 	if not item and cur then
 		-- an item that never reports done must not hold the queue for ever
 		local p: Item = cur.payload
-		if now - (cur.shownAt or now) > (p.maxSeconds or PresentQueue.config.maxSeconds) then
+		local probeNow = false
+		if p.drawnProbe then
+			local ok, v = pcall(p.drawnProbe)
+			probeNow = ok and v == true
+		end
+		local returnedFor = if returnedAt then now - returnedAt else nil
+		if PresentQueue.invisible(p.drawnProbe ~= nil, probeNow, everDrawn, returnedFor) then
+			warnOnce(cur.id, "drew nothing (drawnProbe false) and was skipped")
+			if p.hide then
+				pcall(p.hide)
+			end
+			finish(cur.id)
+		elseif now - (cur.shownAt or now) > (p.maxSeconds or PresentQueue.config.maxSeconds) then
+			warnOnce(cur.id, "never reported done and was closed after " .. tostring(p.maxSeconds or PresentQueue.config.maxSeconds) .. " s")
 			if p.hide then
 				pcall(p.hide)
 			end
@@ -125,6 +173,8 @@ local function step()
 		local p: Item = item.payload
 		local id = item.id
 		drawnId = nil
+		returnedAt = nil
+		everDrawn = false
 		task.spawn(function()
 			local ok, err = pcall(p.show, function()
 				finish(id)
@@ -134,6 +184,7 @@ local function step()
 				finish(id)
 			elseif state.current and state.current.id == id then
 				drawnId = id
+				returnedAt = os.clock()
 				notify()
 			end
 		end)
