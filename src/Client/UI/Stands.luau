@@ -727,6 +727,13 @@ function Stands.init()
 				-- clean11: a hidden stand (StandGate) never brings its board back, and the stand whose buy card is
 				-- open shows none (the card says the same; up close the board rose into the top HUD)
 				local on = StandBoard.shown(d, e.full, nx) and e.model:GetAttribute("FgHidden") ~= true and e ~= panelEntry
+				if on and cam then
+					-- QA3: never clipped by the screen edge (it read as a stray dark board at the spawn view)
+					local r0 = boardRect(cam, e)
+					if r0 == nil or not StandBoard.inView(r0, cam.ViewportSize.X, cam.ViewportSize.Y) then
+						on = false
+					end
+				end
 				if on and cam and avoidFn then
 					local rect = boardRect(cam, e)
 					local avoid = avoidFn()

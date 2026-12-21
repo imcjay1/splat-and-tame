@@ -22,7 +22,8 @@ end
 -- How a row looks and groups (pass 4). tint: a 0xRRGGBB fill instead of the tone gradient (collect toasts are tinted
 -- by rarity). compact: the small one-line row. group and groupMax: at most groupMax rows of that group show at once;
 -- one more replaces the group's oldest row, so a run of collects never pushes out an error toast.
-export type Style = { tint: number?, compact: boolean?, group: string?, groupMax: number? }
+-- icon: an Icons7 key drawn instead of the tone glyph; early: the text already passed EarlyCopy (pass 11 QA3)
+export type Style = { tint: number?, compact: boolean?, group: string?, groupMax: number?, icon: string?, early: boolean? }
 
 -- Toasts raised while a big reveal plays wait here and show when it ends (oldest first, capped, repeats merged).
 export type Held = { key: string, text: string, tone: string, seconds: number?, creatureId: string?, count: number, style: Style? }

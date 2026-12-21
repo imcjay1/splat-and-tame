@@ -6,6 +6,7 @@
 --   FeatureGateClient.bind(guiObject, featureId)   hides it until unlocked; returns an unbind function
 --   FeatureGateClient.isUnlocked(featureId)        FeatureGate.isUnlocked on the live client state
 --   FeatureGateClient.tutorialDone()               the wordless tutorial is over
+--   FeatureGateClient.wordless()                   the first-session phase: icons and numbers only (to stage 3)
 --   FeatureGateClient.onChanged(fn)                fires (deferred) when any feature's state may have changed
 --
 -- Unlock state is derived from ClientState (highestStage, level, stats.tames, onboarding), the same numbers the server
@@ -34,6 +35,11 @@ end
 
 function FeatureGateClient.tutorialDone(): boolean
 	return FeatureGate.tutorialDone(ClientState.get())
+end
+
+-- Pass 11 QA3: the first-session wordless phase (FeatureGate.earlyPhase): on-screen text is icons and numbers.
+function FeatureGateClient.wordless(): boolean
+	return FeatureGate.earlyPhase(ClientState.get())
 end
 
 function FeatureGateClient.hudVisible(slotId: string): boolean

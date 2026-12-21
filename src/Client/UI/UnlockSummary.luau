@@ -200,7 +200,7 @@ local function draw(done: () -> ()): View
 		local fresh = 0
 		for i, t in tiles do
 			local cell = L.cells[i]
-			local word = Model.countText(t) or Model.label(t.label)
+			local word = Model.tileWord(t, cell.w) -- fits whole at WORD_PX, or the tile is icon only (QA3: "SHOOT...")
 			local sig = string.format("%d,%d,%d|%s|%s", cell.x, cell.y, cell.w, tostring(word), t.icon)
 			local holder = tileViews[t.key]
 			if holder and holder:GetAttribute("Sig") == sig then
@@ -228,10 +228,13 @@ local function draw(done: () -> ()): View
 			ic.Position = if word then UDim2.fromScale(0.5, 0.4) else UDim2.fromScale(0.5, 0.5)
 			ic.ZIndex = 7
 			if word then
-				Ui.text({
-					Name = "Word", text = word :: string, type = "label", font = "hero", fit = true, minSize = 9,
+				local wl = Ui.text({
+					Name = "Word", text = word :: string, type = "label", font = "hero", fit = true, minSize = Model.WORD_PX,
 					AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -4), Size = UDim2.new(1, -8, 0.28, 0), ZIndex = 8,
 				}, h)
+				if wl and wl:IsA("TextLabel") then
+					wl.TextTruncate = Enum.TextTruncate.None
+				end
 			end
 			local tap = taps[t.key]
 			if tap then
@@ -245,7 +248,15 @@ local function draw(done: () -> ()): View
 				drawnKeys[t.key] = true
 				fresh += 1
 				-- staggered pop-in; a tile that joins an open panel pops at once
-				Motion.popIn(h, { from = 0.4, delay = if firstDraw then (i - 1) * Model.STAGGER else 0 })
+				local delay = if firstDraw then (i - 1) * Model.STAGGER else 0
+				Motion.popIn(h, { from = 0.4, delay = delay })
+				-- QA3 (p11d_05): late tiles stayed at the pop's start scale when their spring was cut; land them anyway
+				task.delay(delay + 0.8, function()
+					local sc = h:FindFirstChildOfClass("UIScale")
+					if sc and h.Parent then
+						sc.Scale = 1
+					end
+				end)
 			end
 		end
 		if fresh > 0 and L.scrolls then
@@ -324,7 +335,7 @@ local function draw(done: () -> ()): View
 		Model.touch(st, os.clock())
 	end)
 	local _, scale0 = measure(1)
-	Ui.closeButton(panel, function()
+	local closeFace = Ui.closeButton(panel, function()
 		me.close("x")
 	end, Model.closeSize(scale0))
 	local closeBtn = panel:FindFirstChild("Close")
@@ -332,6 +343,25 @@ local function draw(done: () -> ()): View
 		closeBtn.AnchorPoint = Vector2.new(1, 0)
 		closeBtn.Position = UDim2.new(1, -8, 0, 8)
 		closeBtn.ZIndex = 10
+		-- QA3 (p11d_05: a red square with no X): the X is drawn, two white bars with an ink outline, never an image
+		-- that may not have loaded
+		local face: Instance = closeFace or closeBtn
+		for _, d in closeBtn:GetDescendants() do
+			if d.Name == "Icon" and d:IsA("ImageLabel") then
+				d:Destroy()
+			end
+		end
+		if not face:FindFirstChild("X") then
+			for _, rot in { 45, -45 } do
+				local bar = Ui.make("Frame", {
+					Name = "X", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+					Size = UDim2.fromScale(0.62, 0.15), Rotation = rot, BackgroundColor3 = Color3.new(1, 1, 1),
+					BorderSizePixel = 0, ZIndex = 12, Active = false,
+				}, face)
+				Ui.corner(bar, 4)
+				Ui.stroke(bar, 2, Theme7.colours.ink)
+			end
+		end
 	end
 	ContextActionService:BindActionAtPriority(ACTION, function(_: string, state: Enum.UserInputState, input: InputObject): Enum.ContextActionResult
 		if state == Enum.UserInputState.Begin and Model.CLOSE_KEYS[input.KeyCode.Name] then

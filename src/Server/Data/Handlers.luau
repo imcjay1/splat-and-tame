@@ -18,7 +18,7 @@ local IslandPortal = require(Shared:WaitForChild("Logic"):WaitForChild("IslandPo
 local DataService = require(script.Parent.DataService)
 local E = DataService.engine
 
-local STAND_RANGE = World.StandBuyRadius -- was 14 with stands 12 apart
+local STAND_RANGE = World.StandBuyRadius + World.WalkUpServerSlack -- QA3: the WalkUp panel stays open to R + 6
 
 local Handlers = {}
 
@@ -147,7 +147,7 @@ local function nearEggStand(player: Player, _slot: number): boolean
 		any = true
 		if pos ~= nil then
 			local d = distanceToOwnPart(inst, pos)
-			if d ~= nil and d <= World.EggStandBuyRadius then
+			if d ~= nil and d <= World.EggStandBuyRadius + World.WalkUpServerSlack then
 				return true
 			end
 		end
@@ -247,7 +247,7 @@ function Handlers.start()
 		if data.stages[stageId] ~= true then
 			return { ok = false, code = "Locked" }
 		end
-		if not nearStageTagged(player, World.Tags.EggAltar, stageId, Config.Eggs.StageShop.altarRadius) then
+		if not nearStageTagged(player, World.Tags.EggAltar, stageId, Config.Eggs.StageShop.altarRadius + World.WalkUpServerSlack) then
 			return { ok = false, code = "TooFar" }
 		end
 		local result = DataService.buyStageEgg(player, stageId)
@@ -271,7 +271,7 @@ function Handlers.start()
 		if data.stages[stageId] ~= true then
 			return { ok = false, code = "Locked" }
 		end
-		if not nearStageTagged(player, World.Tags.EggAltar, stageId, Config.Eggs.StageShop.altarRadius) then
+		if not nearStageTagged(player, World.Tags.EggAltar, stageId, Config.Eggs.StageShop.altarRadius + World.WalkUpServerSlack) then
 			return { ok = false, code = "TooFar" }
 		end
 		local result = DataService.buyStageEggs(player, stageId, count)

@@ -192,6 +192,10 @@ World.MaxLiveCreatures = 120 -- server-wide cap on live wild creatures (all stag
 -- to the stand's own nearest part; the client prompt (measured from its anchor) uses the same number.
 World.StandBuyRadius = 9 -- UpgradeStand
 World.EggStandBuyRadius = 12 -- EggStand (hub egg slots)
+-- Pass 11 QA3 (approach11 WalkUp): a walk-up panel stays open out to its open radius + WalkUp.CLOSE_EXTRA (6) studs, so
+-- the server accepts a buy from the stand, the altar or the pod shop out to its radius + this many studs
+-- (CLOSE_EXTRA + 2; tests/qa11c_range pins them together).
+World.WalkUpServerSlack = 8
 
 -- Creature FX, set by the orchestrator on parts and models inside ReplicatedStorage.CreatureModels
 -- templates; animated on each CLIENT by Creatures' client FX module (cosmetic, lowEffects respected).

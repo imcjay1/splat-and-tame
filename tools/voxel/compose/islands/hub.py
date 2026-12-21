@@ -81,9 +81,10 @@ PLOT_LOCAL = [("P_SpawnPad_A", 0, SPAWN_Z, 0, "spawn"),
               ("P_GiftChest_A", -12, SPAWN_Z - 3, 90, "dailyGift"),
               ("P_RebirthShrine_A", 11, 28, 0, "rebirth"), ("P_IndexBoard_A", -11, 28, 0, "index"),
               # (pass 11 QA2) the walk-up Luck stand (tag LuckStand, src/Server/Data/LuckService): a gold trophy on the
-              # right of the pad lane between stand 3 and the rebirth shrine, about 18 studs from the pad. BuildStages
+              # right-hand stand row between stand 3 and stand 4 (pass 11 QA3: at (17, 20) it sat clipped in the spawn view
+              # corner as a white block), about 25 studs from the pad. BuildStages
               # parents the art under the tagged prompt part so StandGate hides all of it until "luck_odds" opens
-              ("P_PlotTrophy_A", 17, 20, 0, "luckStand")]
+              ("P_PlotTrophy_A", 24, 21, 270, "luckStand")]
 # Decoration tiers (role decor<n>): src/Server/World/PlotDecor shows tier n and below for the plot's owner
 # (Config.PlotDecor: Pen Space level or rebirths). Walk-through dressing only (no collision slabs: a hidden piece must
 # not leave an invisible wall). Tier 0 is always there.

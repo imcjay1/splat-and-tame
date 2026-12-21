@@ -81,7 +81,7 @@ end
 
 local function setTitle(name: string)
 	-- pass 11 QA1: the stage badge number and pips say where you are during the tutorial; the name comes after
-	titleFull = TutorialText.forTutorial(not FeatureGateClient.tutorialDone(), name)
+	titleFull = TutorialText.forTutorial(FeatureGateClient.wordless(), name)
 	fitTitle()
 end
 
@@ -427,14 +427,14 @@ local function refreshStrip()
 		elseif chipPhase == 2 then
 			tail = RewardAdapter.tail(nil, true)
 		end
-		if tail and FeatureGateClient.tutorialDone() then
+		if tail and not FeatureGateClient.wordless() then
 			chipText = tail
 		end
 	else
 		chipText = Copy.stage.allOpen
 	end
 	-- pass 11 QA1: the gate chip is the gate icon and the price ("640") until the tutorial ends
-	local tutorialNow = not FeatureGateClient.tutorialDone()
+	local tutorialNow = FeatureGateClient.wordless() -- pass 11 QA3: the whole first-session phase
 	chipText = TutorialText.forTutorial(tutorialNow, chipText)
 	-- a server event takes every other turn of the chip (on a compact phone: all of a pulse)
 	local showEvent = eventText ~= nil and flockText == nil
@@ -517,7 +517,7 @@ local function refreshStrip()
 		local sub = if target and state.stageVisited and state.stageVisited[target.id]
 			then Copy.render(Copy.stage.continueTo, { stage = target.displayName })
 			else Copy.stage.continueFresh
-		local tut = not FeatureGateClient.tutorialDone()
+		local tut = FeatureGateClient.wordless() -- pass 11 QA3: "Continue / Cross the bridge" is an arrow to stage 3
 		els.contSub.Text = if tut then "" else sub
 		els.contLabel.Text = if tut then "" else Copy.buttons.continue
 		els.contArrow.Visible = tut
