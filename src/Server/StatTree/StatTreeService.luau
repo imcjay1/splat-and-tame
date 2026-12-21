@@ -101,6 +101,12 @@ function StatTreeService.getStat(player: Player, stat: string): number
 	return if type(v) == "number" then v else 0
 end
 
+-- Pass 11 (W3 contract): the tree's Luck as a fraction (0.15 = +15%), from Config.StatTree.luckStat. Engine
+-- already folds the same stat into every luck roll; the tier upgrade roll (Luck.roll) can read it here too.
+function StatTreeService.getLuck(player: Player): number
+	return StatTreeService.getStat(player, TREE.luckStat or "Luck")
+end
+
 function StatTreeService.getPoints(player: Player): (number, number, number)
 	return DataBridge.getPoints(player)
 end

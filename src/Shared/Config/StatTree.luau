@@ -1,13 +1,13 @@
 --!strict
 -- Pass 4 stat tree (docs/pass4_design.md section 4). Pure data; the rules are Shared/Logic/Design4.
--- 36 nodes, 4 branches of 9. A rank costs `cost` skill points (Config.Progression). To buy a rank: every node in
+-- 42 nodes: 4 branches of 9 plus the pass 11 Luck branch of 6 (springs off Fortune). A rank costs `cost` skill points (Config.Progression). To buy a rank: every node in
 -- `requires` holds at least 1 rank, the player level is at least `level`, highestStage is at least `stage`
 -- (the capstones, row 6, are gated by island progress), and the feature StatTree is unlocked (Config.Unlocks).
 -- Effects add up per stat: total[stat] = sum of perRank x ranks. Stats (all fractions unless noted):
 --   PaintDamage, FireRate, Range, CritChance, CritDamage, Splash (share of a hit that also paints creatures within
 --   splashRadius studs), TamePower (damage to Rare and above), FleeSlow, PaintHold (slower paint decay), DodgeDown (creatures dodge less),
 --   AlphaDamage, PlayerXp, SecondVariantRoll (flag: Legendary and above roll the variant twice, best kept), Coins,
---   Luck, ShinyLuck, OfflineRate (added to Retention.offline.rate), OfflineHours (hours added to the cap),
+--   Luck, ShinyLuck, TierLuck (pass 11: the tame tier upgrade roll), OfflineRate (added to Retention.offline.rate), OfflineHours (hours added to the cap),
 --   RewardCoins (chest, quest and first-entry coins), PetBoost, PetDamage, PetXp, PetAttackSpeed, PetRange,
 --   PetUpgradeDiscount, FuseDiscount.
 -- The whole tree costs 259 points; a level 50 player with 2 rebirths and 3 summits holds 59, so a build is a
@@ -35,7 +35,13 @@ export type Node = {
 }
 
 local StatTree = {
-	branches = { "Blaster", "Taming", "Fortune", "Companion" },
+	branches = { "Blaster", "Taming", "Fortune", "Companion", "Luck" },
+	-- Pass 11 one-page tree: a branch can spring off a node of another branch. Its row 1 nodes require that node
+	-- (Schema allows exactly this one cross-branch link). Luck grows out of Fortune's Lucky Streak.
+	springs = { Luck = "LuckyStreak" } :: { [string]: string },
+	-- The stat W3's tier roll (Normal, Gold, Rainbow, Cosmic) adds from the tree (LuckTier reads tree(s, "TierLuck");
+	-- general "Luck" also multiplies it). StatTreeService.getLuck(player) returns it (0.4 = +0.4 tier luck).
+	luckStat = "TierLuck",
 	splashRadius = 8,
 	-- Stats whose nodes show "Coming soon" and cannot be bought. Empty since combat/feel4b (13 Dec) reads TamePower,
 	-- AlphaDamage, Splash, FleeSlow, PaintHold and DodgeDown per target; list a stat here to hold its nodes back.
@@ -80,8 +86,16 @@ local StatTree = {
 		{ id = "Forgemaster", branch = "Companion", row = 4, col = 3, maxRank = 5, cost = 2, stat = "FuseDiscount", perRank = 0.05, requires = { "Thrifty" }, level = 20, stage = 8 },
 		{ id = "PackHunter", branch = "Companion", row = 5, col = 2, maxRank = 5, cost = 2, stat = "PetDamage", perRank = 0.16, requires = { "Whistle" }, level = 26, stage = 0 },
 		{ id = "AlphaPack", branch = "Companion", row = 6, col = 2, maxRank = 1, cost = 5, stat = "PetBoost", perRank = 0.25, requires = { "Forgemaster", "PackHunter" }, level = 0, stage = 30 },
+		-- Pass 11 Luck branch (springs off LuckyStreak). Luck feeds every luck roll, ShinyLuck the variant roll, and
+		-- TierLuck adds to the Gold / Rainbow / Cosmic tame upgrade roll (Server/Data/LuckTier, like the Luck stand).
+		{ id = "LuckyCharm", branch = "Luck", row = 1, col = 2, maxRank = 5, cost = 1, stat = "Luck", perRank = 0.03, requires = { "LuckyStreak" }, level = 0, stage = 0 },
+		{ id = "FourLeaf", branch = "Luck", row = 2, col = 1, maxRank = 5, cost = 1, stat = "ShinyLuck", perRank = 0.05, requires = { "LuckyCharm" }, level = 0, stage = 0 },
+		{ id = "GoldRush", branch = "Luck", row = 2, col = 3, maxRank = 5, cost = 2, stat = "TierLuck", perRank = 0.08, requires = { "LuckyCharm" }, level = 10, stage = 0 },
+		{ id = "RainbowEye", branch = "Luck", row = 3, col = 1, maxRank = 5, cost = 2, stat = "ShinyLuck", perRank = 0.08, requires = { "FourLeaf" }, level = 18, stage = 0 },
+		{ id = "Clover", branch = "Luck", row = 3, col = 3, maxRank = 5, cost = 2, stat = "Luck", perRank = 0.03, requires = { "GoldRush" }, level = 14, stage = 0 },
+		{ id = "Jackpot", branch = "Luck", row = 4, col = 2, maxRank = 1, cost = 5, stat = "TierLuck", perRank = 0.5, requires = { "RainbowEye", "Clover" }, level = 0, stage = 21 },
 	} :: { Node },
-	totalCost = 259,
+	totalCost = 304,
 }
 
 return StatTree

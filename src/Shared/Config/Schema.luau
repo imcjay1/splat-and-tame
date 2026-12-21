@@ -291,7 +291,9 @@ function Schema.validatePass4(c: Config, err: (string, ...any) -> ())
 	for _, n in tree.nodes do
 		for _, req in n.requires do
 			local r = nodeIds[req]
-			if r == nil or r.branch ~= n.branch or r.row >= n.row then
+			local springs: any = tree.springs
+			local spring = n.row == 1 and type(springs) == "table" and springs[n.branch] == req and r ~= nil and r.branch ~= n.branch
+			if not spring and (r == nil or r.branch ~= n.branch or r.row >= n.row) then
 				err("StatTree.%s: requires %s, which must be an earlier node of the same branch", n.id, tostring(req))
 			end
 		end
@@ -299,8 +301,8 @@ function Schema.validatePass4(c: Config, err: (string, ...any) -> ())
 			err("StatTree.%s: only row 1 has no requirement", n.id)
 		end
 	end
-	if #tree.nodes < 25 or #tree.nodes > 40 then
-		err("StatTree: 25 to 40 nodes (has %d)", #tree.nodes)
+	if #tree.nodes < 25 or #tree.nodes > 48 then
+		err("StatTree: 25 to 48 nodes (has %d)", #tree.nodes)
 	end
 	for _, b in tree.branches do
 		if (perBranch[b] or 0) < 6 then

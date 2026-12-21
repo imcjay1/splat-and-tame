@@ -122,6 +122,7 @@ Theme7.branch = {
 	Taming = { accent = "pink", iconKey = "branch_taming" },
 	Fortune = { accent = "gold", iconKey = "branch_fortune" },
 	Companion = { accent = "teal", iconKey = "branch_companion" },
+	Luck = { accent = "green", iconKey = "stat_luck" }, -- pass 11: springs off Fortune
 } :: { [string]: { accent: string, iconKey: string } } -- iconKey is a key of assets/ui7/icons/manifest.json
 
 ------------------------------------------------------------------------ type

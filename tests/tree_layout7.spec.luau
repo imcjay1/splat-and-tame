@@ -12,6 +12,8 @@ local Layout = require("../src/Client/UI/Layout")
 local Icons7 = require("../src/Shared/Ui/Icons7")
 local D = require("../src/Shared/Logic/Design4")
 local Tree = require("../src/Shared/Config/StatTree") :: any
+-- The pass 7 tabbed board (legacy, retired by the pass 11 one-page tree) only ever drew the four classic branches.
+local CLASSIC = { "Blaster", "Taming", "Fortune", "Companion" }
 
 -- The content area of the pass 7 panel shell (Kit7.shell and Kit7.bands, as Panels/init applies them): the scroll
 -- area minus its right padding across, and minus the list's 4 + 10 px padding down. Margins are a phone's top bar
@@ -45,14 +47,14 @@ end
 t.test("screen split: tabs, board, detail and reset sit inside the content area and never overlap", function()
 	for _, s in SCREENS do
 		local w, h, form = s.fn(s.w, s.h, s.touch)
-		local scr = M.screen7(T7, w, h, form, #Tree.branches)
+		local scr = M.screen7(T7, w, h, form, #CLASSIC)
 		t.eq(scr.mode, s.mode, s.name)
 		local rects: { any } = { scr.board, scr.detail }
 		if scr.mode == "rail" then
 			-- Reset sits in the board's lower left corner, in the one cell no branch uses, clear of blocks and paths
 			local r = scr.reset
 			t.ok(r.x >= scr.board.x and r.x + r.w <= scr.board.x + scr.board.w and r.y >= scr.board.y and r.y + r.h <= scr.board.y + scr.board.h, s.name .. ": reset on the board")
-			for _, b in Tree.branches do
+			for _, b in CLASSIC do
 				local board = M.board7(T7, Tree, b, scr.board.w, scr.board.h, form)
 				local rb = { x = r.x - scr.board.x, y = r.y - scr.board.y, w = r.w, h = r.h }
 				for id, p in board.nodes do
@@ -88,7 +90,7 @@ t.test("phone at 844 x 390: a rail of full touch tiles wide enough for every bra
 	local w, h, form, scale = shell7(844, 390, true)
 	t.eq(form, "phone"); t.eq(scale, 1)
 	local names: { string } = {}
-	for i, b in Tree.branches do
+	for i, b in CLASSIC do
 		names[i] = Copy.branches[b].name
 	end
 	local cfg = M.screen7Config
@@ -122,7 +124,7 @@ t.test("phone at 844 x 390: a rail of full touch tiles wide enough for every bra
 	t.eq(scr.detail.x - (scr.board.x + scr.board.w) - 2 * T7.outline.normal, T7.spacing.panel.sibling, "board to card: 8 px drawn")
 	t.eq(scr.board.h, h)
 	-- the wider rail costs the board nothing that matters: nodes are still full size and nothing overlaps
-	for _, b in Tree.branches do
+	for _, b in CLASSIC do
 		local board = M.board7(T7, Tree, b, scr.board.w, scr.board.h, form)
 		t.eq(board.node, 48); t.eq(board.cap, 60)
 		for id, p in board.nodes do
@@ -148,7 +150,7 @@ end)
 
 t.test("PC and tablet tabs: full branch names, sized to their content, inside the board and clear of the card", function()
 	local names: { string } = {}
-	for i, b in Tree.branches do
+	for i, b in CLASSIC do
 		names[i] = Copy.branches[b].name
 	end
 	local cfg = M.tabRow7Config
@@ -193,7 +195,7 @@ end)
 t.test("node positions: tier is the column and lane is the row, on every branch", function()
 	local w, h, form = shell7(1280, 720, false)
 	local scr = M.screen7(T7, w, h, form, 4)
-	for _, b in Tree.branches do
+	for _, b in CLASSIC do
 		local board = M.board7(T7, Tree, b, scr.board.w, scr.board.h, form)
 		t.eq(#board.columns, 6)
 		for tier = 2, 6 do
@@ -239,7 +241,7 @@ t.test("all nine nodes of every branch fit the board with no overlap, with their
 	for _, s in SCREENS do
 		local w, h, form, scale = s.fn(s.w, s.h, s.touch)
 		local scr = M.screen7(T7, w, h, form, 4)
-		for _, b in Tree.branches do
+		for _, b in CLASSIC do
 			local board = M.board7(T7, Tree, b, scr.board.w, scr.board.h, form)
 			local nodes = M.branchNodes(Tree, b)
 			local boxes: { any } = {}
@@ -285,7 +287,7 @@ t.test("connectors: one per requirement, right-angled, never through another nod
 	for _, s in SCREENS do
 		local w, h, form = s.fn(s.w, s.h, s.touch)
 		local scr = M.screen7(T7, w, h, form, 4)
-		for _, b in Tree.branches do
+		for _, b in CLASSIC do
 			local board = M.board7(T7, Tree, b, scr.board.w, scr.board.h, form)
 			local conns = M.connectors7(Tree, b, board)
 			local want: { [string]: boolean } = {}
@@ -326,7 +328,7 @@ end)
 t.test("a lane 1 or lane 3 skill reaches the capstone from above or below, never through tier 5", function()
 	local w, h, form = shell7(844, 390, true)
 	local scr = M.screen7(T7, w, h, form, 4)
-	for _, b in Tree.branches do
+	for _, b in CLASSIC do
 		local board = M.board7(T7, Tree, b, scr.board.w, scr.board.h, form)
 		local seen = 0
 		for _, c in M.connectors7(Tree, b, board) do
@@ -477,7 +479,7 @@ t.test("polish pass 8 Skills: short copy, needs in words, chips only on branches
 	t.eq(Copy.render(Copy.ui.needs, { what = "Heavy Paint" }), "Needs Heavy Paint")
 	t.eq(Copy.render(Copy.ui.rankChip, { rank = 0, max = 5 }), "Rank 0 / 5")
 	local names: { string } = {}
-	for i, b in Tree.branches do
+	for i, b in CLASSIC do
 		names[i] = Copy.branches[b].name
 	end
 	-- an untouched branch's tab is icon and name only; a branch with points gets the small chip
@@ -501,11 +503,16 @@ end)
 t.test("every node, branch and the point token has an uploaded pass 7 icon, matching the manifest", function()
 	local manifest = serde.decode("json", fs.readFile("assets/ui7/icons/manifest.json"))
 	for _, n in Tree.nodes do
+		if not table.find(CLASSIC, n.branch) then
+			-- pass 11 Luck nodes reuse uploaded icons by key (TreeCopy icon), drawn by the one-page tree
+			t.ok(string.match(Icons7.get(Copy.nodes[n.id].icon), "^rbxassetid://%d+$") ~= nil, "icon id for " .. n.id)
+			continue
+		end
 		t.eq(Icons7.node[n.id], manifest.node[n.id], n.id)
 		t.ok(string.match(Icons7.get("node", n.id), "^rbxassetid://%d+$") ~= nil, "icon id for " .. n.id)
 		t.ok(#Copy.nodes[n.id].icon > 0, "fallback glyph for " .. n.id)
 	end
-	for _, b in Tree.branches do
+	for _, b in CLASSIC do
 		t.ok(string.match(Icons7.get("branch", b), "^rbxassetid://%d+$") ~= nil, "branch icon " .. b)
 		t.ok(Copy.branchFallback[b] ~= nil, "branch fallback " .. b)
 		t.ok(T7.branch[b] ~= nil and T7.accent[T7.branch[b].accent] ~= nil, "branch ramp " .. b)
