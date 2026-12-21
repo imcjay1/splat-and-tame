@@ -31,6 +31,15 @@ function BarrierLogic.size(anchor: Vec?): Vec
 	return BarrierLogic.DEFAULT_SIZE
 end
 
+-- gate11 (Cameron: "door gate doesn't fill"): the arches are 26 to 28 studs tall and their curved opening rises past
+-- the 20-stud slab, which left a strip of sky over it. The drawn wall grows up and out into the stone (6 deep, the
+-- wall is 1), so the arch itself trims the edge. The base stays put. Returns the size and how far the centre lifts.
+BarrierLogic.GROW_UP = 4
+BarrierLogic.GROW_WIDE = 2
+function BarrierLogic.fill(size: Vec): (Vec, number)
+	return { x = size.x + BarrierLogic.GROW_WIDE, y = size.y + BarrierLogic.GROW_UP, z = size.z }, BarrierLogic.GROW_UP / 2
+end
+
 -- Gate ids that were closed in `wasOpen` and are open now. Updates `wasOpen` in place.
 function BarrierLogic.newlyOpen(wasOpen: { [string]: boolean }, stages: { [string]: boolean }?, ids: { string }): { string }
 	local out: { string } = {}

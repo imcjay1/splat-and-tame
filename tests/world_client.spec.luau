@@ -159,4 +159,11 @@ t.test("far LOD: walking out and back swaps once each way", function()
 	t.eq(shown, true)
 end)
 
+t.test("gate11: the wall fills the arch opening, keeps its base, and stays inside every arch", function()
+	local s, lift = BarrierLogic.fill(BarrierLogic.DEFAULT_SIZE)
+	t.eq(s.y, 24)
+	t.near(lift - s.y / 2, -BarrierLogic.DEFAULT_SIZE.y / 2, 1e-9, "same base")
+	t.ok(s.y < 26 and s.x < 32 and s.z < 6, "inside the smallest arch, 32 x 26 x 6")
+end)
+
 return t.finish()

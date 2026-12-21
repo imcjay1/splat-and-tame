@@ -25,7 +25,6 @@ local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
 local Layout = require(script.Parent.Layout)
 local Motion = require(script.Parent.Motion)
-local TutorialText = require(script.Parent.TutorialText)
 local FeatureGateClient = require(script.Parent.FeatureGateClient)
 local Present = require(script.Parent.Present)
 local PromptModel = require(script.Parent.PromptModel)
@@ -619,8 +618,8 @@ local function buildGate(parent: Frame, prompt: ProximityPrompt, stageId: string
 		paintAction(dd)
 		local lead, sub = hintFor(dd)
 		if wordless then
-			lead = TutorialText.numbersOnly(lead)
-			sub = if sub then TutorialText.numbersOnly(sub) else nil
+			lead = "" -- gate11: the bar and the clock already say it; bare digits ("291 40") meant nothing
+			sub = nil
 			if sub == "" then
 				sub = nil
 			end
