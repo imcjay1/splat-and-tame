@@ -10,6 +10,9 @@ local Theme7 = require(UI:WaitForChild("Theme7"))
 local Layers = require(script.Parent.Layers)
 local Paint = require(script.Parent.Paint)
 local Targets = require(script.Parent.Targets)
+local CueArbiter = require(UI:WaitForChild("CueArbiter"))
+-- clean11: the HUD pointer is the top guidance cue; while it shows, no world arrow draws (CueArbiter)
+local cue = CueArbiter.cue("hud:pointer", "hud", nil)
 
 local HudPointer = {}
 
@@ -167,6 +170,7 @@ function HudPointer.show(rectFn: () -> Targets.Rect?)
 	task.spawn(function()
 		while token == my do
 			local r = if centreBusy then nil elseif getRect then allowed(getRect()) else nil
+			cue.want(r ~= nil)
 			if r then
 				place(v, r)
 				if not shown then
@@ -191,6 +195,7 @@ end
 function HudPointer.hide()
 	token += 1
 	getRect = nil
+	cue.want(false)
 	local v = view
 	if v then
 		stopLoops(v)

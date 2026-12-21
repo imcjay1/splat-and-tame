@@ -94,16 +94,32 @@ local SIGNAL_NAMES = {
 	InputObject = true, SelectionGained = true, SelectionLost = true, Died = true, Ended = true, Played = true,
 }
 
+-- Pass 11 summary11: a signal keeps its handlers so a test can press a button (`sig:_fire(...)`, or
+-- `env.fire(inst, "Activated")`); nothing fires on its own.
 local function signal()
 	local s = {}
-	local conn = { Connected = true }
-	function conn.Disconnect(self)
-		self.Connected = false
-	end
-	function s.Connect(_self, _fn)
+	local fns = {}
+	function s.Connect(_self, fn)
+		local conn = { Connected = true }
+		fns[conn] = fn
+		function conn.Disconnect(self)
+			self.Connected = false
+			fns[self] = nil
+		end
 		return conn
 	end
 	s.Once = s.Connect
+	function s._fire(_self, ...)
+		local list = {}
+		for c, fn in fns do
+			table.insert(list, { c, fn })
+		end
+		for _, e in list do
+			if e[1].Connected then
+				e[2](...)
+			end
+		end
+	end
 	function s.Wait(_self)
 		return nil
 	end
@@ -334,7 +350,7 @@ function M.new(root: string?)
 		if k == "AbsoluteSize" then
 			return absSize(self)
 		end
-		if k == "AbsolutePosition" or k == "AbsoluteContentSize" or k == "AbsoluteCanvasSize" or k == "CanvasPosition" then
+		if k == "AbsolutePosition" or k == "AbsoluteContentSize" or k == "AbsoluteCanvasSize" or k == "CanvasPosition" or k == "TextBounds" then
 			return roblox.Vector2.new(0, 0)
 		end
 		-- a child by name (Roblox lets `inst.Child` index children)
@@ -513,6 +529,18 @@ function M.new(root: string?)
 				function s.HasTag()
 					return false
 				end
+			elseif n == "ContextActionService" then
+				-- bound actions are kept so a test can press them: env.actions[name](name, Begin, input)
+				env.actions = env.actions or {}
+				function s.BindActionAtPriority(_s, name, fn)
+					env.actions[name] = fn
+				end
+				function s.BindAction(_s, name, fn)
+					env.actions[name] = fn
+				end
+				function s.UnbindAction(_s, name)
+					env.actions[name] = nil
+				end
 			elseif n == "GuiService" then
 				function s.GetGuiInset()
 					return roblox.Vector2.new(0, 58), roblox.Vector2.new(0, 0)
@@ -572,7 +600,13 @@ function M.new(root: string?)
 						end
 					end
 				end,
-				defer = function() end, delay = function() end,
+				defer = function() end,
+				-- inert unless a test sets env.runDelays (then the function runs at once, synchronously)
+				delay = function(_t, f, ...)
+					if env.runDelays and type(f) == "function" then
+						f(...)
+					end
+				end,
 				wait = function()
 					if coroutine.isyieldable() then
 						coroutine.yield()
@@ -646,6 +680,11 @@ function M.new(root: string?)
 			end
 		end
 		return out
+	end
+	-- fires an instance's signal (Activated, InputBegan...) with the given arguments
+	function env.fire(inst, sigName: string, ...)
+		local sig = inst[sigName]
+		sig:_fire(...)
 	end
 	function env.find(rootInst, name: string)
 		return env.findAll(rootInst, name)[1]

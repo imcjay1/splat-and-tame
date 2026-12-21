@@ -450,6 +450,7 @@ local function panelSpec(e: Entry): BuyPanel.Spec
 end
 
 local function updateHighlight(e: Entry, on: boolean)
+	on = on and e.model:GetAttribute("FgHidden") ~= true -- clean11: never glow a stand the player cannot see
 	if on and not e.highlight then
 		local h = Ui.make("Highlight", {
 			Name = "GoalGlow", Adornee = e.model, FillColor = Paint.rgb(T7.accent.gold.base), OutlineColor = Paint.rgb(T7.colours.white),
@@ -486,6 +487,9 @@ local function build(inst: Instance, id: string, upgrade: any, cf: CFrame, size:
 	entries[inst] = e
 	refresh(e)
 	updateHighlight(e, goalUpgradeId ~= nil and goalUpgradeId == e.upgradeId)
+	inst:GetAttributeChangedSignal("FgHidden"):Connect(function()
+		updateHighlight(e, goalUpgradeId ~= nil and goalUpgradeId == e.upgradeId)
+	end)
 	inst.Destroying:Once(function()
 		entries[inst] = nil
 		watching[inst] = nil
@@ -693,7 +697,9 @@ function Stands.init()
 						nx = v.X / cam.ViewportSize.X
 					end
 				end
-				local on = StandBoard.shown(d, e.full, nx)
+				-- clean11: a hidden stand (StandGate) never brings its board back, and the stand whose buy card is
+				-- open shows none (the card says the same; up close the board rose into the top HUD)
+				local on = StandBoard.shown(d, e.full, nx) and e.model:GetAttribute("FgHidden") ~= true and e ~= panelEntry
 				if on and cam and avoidFn then
 					local rect = boardRect(cam, e)
 					local avoid = avoidFn()

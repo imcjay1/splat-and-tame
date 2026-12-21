@@ -196,6 +196,11 @@ Net.onEvent("LevelUp", function(level: any, points: any, rewards: any)
 			Present.enqueue({
 				id = "levelUp:banner",
 				priority = Present.priority.normal,
+				-- pass 11 summary11: the level and its point are tiles on the one unlock summary (the banner is the fallback)
+				summary = {
+					{ key = "level", kind = "level", icon = "level_up", count = level, countPrefix = "Lv", value = level },
+					{ key = "skillpoint", kind = "skillpoint", icon = "skillpoint", count = 1 },
+				},
 				ttl = 30,
 				maxSeconds = 4,
 				show = function(done: () -> ())
@@ -441,7 +446,7 @@ onGoalTap = function(g: any)
 	Audio.play("toast", 0.5)
 	-- one beam at a time: the old UI Guide beams stand down while the tapped one shows (review #9)
 	Guide.setSuppressed(true)
-	GuidePath.point(target)
+	GuidePath.point(target, { kind = "goal" }) -- clean11: a goal-card tap is a goal cue, never a tutorial one
 	tapClear += 1
 	local mine = tapClear
 	task.delay(20, function()

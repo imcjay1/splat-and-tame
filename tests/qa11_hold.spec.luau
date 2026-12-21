@@ -32,6 +32,99 @@ t.test("every centre / top-centre producer routes through the tutorial hold", fu
 	end
 end)
 
+-- Pass 11 summary11 (Cameron, 18:18: "hundreds of pop-ups one after the other"): every reward and unlock producer
+-- above also routes to the ONE unlock summary panel (UnlockSummary) by giving its Present item summary tiles; its own
+-- card is only the fallback. file, the token that proves it, what becomes a tile
+local SUMMARY: { { string } } = {
+	{ "src/Client/UI/RevealCard.luau", 'kind = "feature"', "feature reveal cards" },
+	{ "src/Client/Onboarding/UnlockCards.luau", 'kind = "feature"', "unlock cards for features with no reveal" },
+	{ "src/Client/Onboarding/Card.luau", "summary = spec.summary", "onboarding Card passthrough" },
+	{ "src/Client/UI/RewardCard.luau", "summary = tiles", "batched rewards: level, stamp, badge, achievement, quest, milestone, pet slot" },
+	{ "src/Client/UI/Notify.luau", "summary = spec.summary", "Notify.popup passthrough" },
+	{ "src/Client/UI/Notify.luau", 'kind = "petlevel"', "pet level-up card" },
+	{ "src/Client/UI/Notify.luau", 'kind = "skillpoint"', "level-up skill point, pod and boost rows" },
+	{ "src/Client/Retention/Retention.client.luau", 'kind = "level"', "LEVEL N banner and its point" },
+	{ "src/Client/UI/StageBanner.luau", "summary = StageBanner.summaryTiles(stage)", "gate moment: stage and first-entry coins" },
+	{ "src/Client/UI/Celebrations.luau", 'kind = "island"', "island unlock ribbon" },
+	{ "src/Client/UI/BlasterReveal.luau", 'kind = "blaster"', "new blaster card" },
+	{ "src/Client/Onboarding/Coach.luau", 'key = "ready"', "end-of-flow READY moment" },
+	{ "src/Client/UI/Present.luau", "Present.setCollector", "Present hands tiles to the collector" },
+	{ "src/Client/UI/UnlockSummary.luau", "Present.setCollector(collect)", "the collector" },
+	{ "src/Client/UI/UI.client.luau", "require(UI.UnlockSummary)", "installed at start" },
+}
+-- Centre items that stay their own moment: the player has to act (buy, claim, answer) or it is a reset, not a reward.
+local NOT_SUMMARY: { [string]: string } = {
+	["src/Client/UI/Offers.luau"] = "offer with a buy button",
+	["src/Client/UI/BusierOffer.luau"] = "server-hop choice",
+	["src/Client/Retention/Boosts.client.luau"] = "Roblox favourite prompt (external)",
+	["src/Client/UI/UnlockSummary.luau"] = "the summary panel itself",
+	["src/Client/UI/RewardCard.luau"] = "its fallback card (the summary route above it is checked in SUMMARY)",
+}
+local NOT_SUMMARY_IDS = { '"rebirth"', '"rush"', '"rushDone"', '"offline"', '"panel:"', "onboard_" }
+
+t.test("summary11: every reward/unlock producer routes to the one unlock summary", function()
+	for _, p in SUMMARY do
+		local src = fs.readFile(p[1])
+		t.ok(string.find(src, p[2], 1, true) ~= nil, p[1] .. " routes " .. p[3] .. " via " .. p[2])
+	end
+end)
+
+t.test("summary11: no centre producer is left out (each Present.enqueue / Notify.popup is routed or listed)", function()
+	local function walk(dir: string, out: { string })
+		for _, n in fs.readDir(dir) do
+			local path = dir .. "/" .. n
+			if fs.isDir(path) then
+				walk(path, out)
+			elseif n:match("%.luau$") then
+				table.insert(out, path)
+			end
+		end
+	end
+	local files: { string } = {}
+	walk("src/Client", files)
+	local bad: { string } = {}
+	for _, path in files do
+		local src = fs.readFile(path)
+		local pos = 1
+		while true do
+			local a, b = string.find(src, "Present%.enqueue%(%{", pos)
+			local c, d = string.find(src, "Notify%.popup%(%{", pos)
+			if c and (not a or c < a) then
+				a, b = c, d
+			end
+			if not a then
+				break
+			end
+			local lineStart = a
+			while lineStart > 1 and string.sub(src, lineStart - 1, lineStart - 1) ~= "\n" do
+				lineStart -= 1
+			end
+			local isComment = string.find(string.sub(src, lineStart, a), "--", 1, true) ~= nil
+			local body = string.sub(src, a, a + 900)
+			local ok = isComment or string.find(body, "summary", 1, true) ~= nil or NOT_SUMMARY[path] ~= nil
+			if not ok then
+				for _, id in NOT_SUMMARY_IDS do
+					if string.find(string.sub(body, 1, 260), id, 1, true) then
+						ok = true
+					end
+				end
+			end
+			if not ok and path == "src/Client/UI/Notify.luau" and string.find(string.sub(src, math.max(1, a - 400), a), "function Notify.offlineEarnings", 1, true) then
+				ok = true
+			end
+			if not ok and path == "src/Client/Onboarding/Director.luau" then
+				ok = true -- the onboarding cards (popup = false in pass 11, wordless coach instead)
+			end
+			if not ok then
+				local line = select(2, string.gsub(string.sub(src, 1, a), "\n", "\n")) + 1
+				table.insert(bad, path .. ":" .. line)
+			end
+			pos = (b :: number) + 1
+		end
+	end
+	t.eq(#bad, 0, "centre items with no summary tiles and no reason: " .. table.concat(bad, ", "))
+end)
+
 t.test("LevelUpStage is only built by Notify (so it rides Present)", function()
 	local users = {}
 	local function walk(dir: string)

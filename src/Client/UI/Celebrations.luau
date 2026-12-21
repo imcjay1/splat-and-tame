@@ -109,6 +109,8 @@ function Celebrations.islandUnlocked(name: string, palette: { number })
 	-- Pass 7: the ribbon takes its turn in the presentation queue (Present), behind any reveal or card already up.
 	Present.enqueue({
 		id = "island:" .. name, priority = Present.priority.high,
+		-- pass 11 summary11: a tile on the one unlock summary (the ribbon is the fallback)
+		summary = { { key = "island:" .. name, kind = "island", icon = "island", label = name } },
 		show = function(done: () -> ())
 			local before = lastIslandAt
 			showUnlock(name, palette)

@@ -8,6 +8,7 @@ local Players = game:GetService("Players")
 
 local ClientState = require(script.Parent.ClientState)
 local FeatureGateClient = require(script.Parent.FeatureGateClient)
+local HudFit = require(script.Parent.HudFit)
 local TutorialText = require(script.Parent.TutorialText)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
@@ -206,6 +207,59 @@ function StageStrip.build(parent: Instance, h: Hooks)
 	chip.AnchorPoint = Vector2.new(0, 0)
 	chip.ZIndex = 6
 	label.TextColor3 = Ui.rgb(Theme7.colours.ink)
+	-- clean11: the gate line's invisible twin at its cap size, so the chip hugs "640" (fitStrip)
+	els.chipMeasure = Ui.make("TextLabel", {
+		Name = "ChipMeasure", BackgroundTransparency = 1, TextTransparency = 1, FontFace = label.FontFace, TextSize = 16,
+		Text = "", Size = UDim2.fromOffset(2000, 10), Position = UDim2.fromOffset(-4000, 0), Active = false,
+	}, parent)
+end
+
+-- clean11 (Cameron 21 Dec: the top-right card was two arrows and a long empty bar, the "640" chip a long gold bar):
+-- the card and the gate chip hug what they show and keep the right edge (HudFit). The wordless Home card is the
+-- island badge, the gold Continue arrow and the map glyph; with words (after the tutorial) it takes its full slot.
+local function fitStrip()
+	local r = els.cardRect
+	if not els.card or not r then
+		return
+	end
+	local wordlessHome = homeMode and not compact and els.contLabel.Text == ""
+	local w = if wordlessHome then math.min(r.w, HudFit.homeCardW(r.h)) else r.w
+	els.cardHolder.Position = UDim2.fromOffset(r.x + r.w - w, r.y)
+	els.cardHolder.Size = UDim2.fromOffset(w, r.h)
+	if not compact then
+		local h = r.h
+		if wordlessHome then
+			local cw = HudFit.contW(h)
+			els.contHolder.Position = UDim2.fromOffset(52, 6)
+			els.contHolder.Size = UDim2.fromOffset(cw, h - 12)
+			els.contHit.Size = UDim2.fromOffset(52 + cw, h)
+			els.mapIcon.Position = UDim2.fromOffset(52 + cw + 8, math.floor((h - 22) / 2))
+		else
+			local contW = math.floor(r.w * 0.56)
+			els.contHolder.Position = UDim2.fromOffset(52, 6)
+			els.contHolder.Size = UDim2.fromOffset(contW - 52 - 2, h - 12)
+			els.contHit.Size = UDim2.fromOffset(contW, h)
+			els.mapIcon.Position = UDim2.fromOffset(contW + 6, math.floor((h - 22) / 2))
+		end
+	end
+	local c = els.chipRect
+	if c and els.chip then
+		local m = els.chipMeasure
+		local text: string = els.chipLabel.Text
+		local scale = math.max(els.hudScale or 1, 0.01)
+		local textW = 0
+		if text ~= "" then
+			m.Text = text
+			textW = m.TextBounds.X / scale
+			if textW <= 0 then
+				textW = HudFit.estimate(text, 16)
+			end
+		end
+		local iconW = if els.chipNoIcon then 0 else (els.chipIconSize or 18)
+		local cw = math.min(c.w, HudFit.chipW(c.h, iconW, textW))
+		els.chip.Size = UDim2.fromOffset(cw, c.h)
+		els.chip.Position = UDim2.fromOffset(c.x + c.w - cw, c.y)
+	end
 end
 
 -- rect: the whole strip block (card plus overhang), design px. Compact phones pass opts: the card's and the gate
@@ -217,6 +271,8 @@ function StageStrip.applyLayout(info: Layout.Info, rect: Layout.Rect, cardH: num
 		cardX, cardY, cardW = opts.card.x, opts.card.y, opts.card.w
 	end
 	layoutW, layoutH = cardW, cardH
+	els.cardRect = { x = cardX, y = cardY, w = cardW, h = cardH }
+	els.hudScale = info.scale
 	els.cardHolder.Position = UDim2.fromOffset(cardX, cardY)
 	els.cardHolder.Size = UDim2.fromOffset(cardW, cardH)
 	-- the stage badge: 38 on the standing strip, the pill's height less a margin on a compact phone
@@ -286,6 +342,7 @@ function StageStrip.applyLayout(info: Layout.Info, rect: Layout.Rect, cardH: num
 	end
 	els.chip.Size = UDim2.fromOffset(chipW, chipH)
 	els.chip.Position = UDim2.fromOffset(chipX, chipY)
+	els.chipRect = { x = chipX, y = chipY, w = chipW, h = chipH }
 	-- QA ui7b N20: the gate icon is at least 20 pt on screen (it measured 14)
 	els.chipIconSize = math.min(math.ceil(21 / info.scale), chipH - 4)
 	-- a chip narrowed clear of the touch tiles drops its icon so the line keeps its room (Layout gateIcon; QA pass 9)
@@ -331,7 +388,7 @@ local function islandColour(islandId: string?): number
 	return if isl and isl.palette[1] then isl.palette[1] else C.button
 end
 
-function StageStrip.refresh()
+local function refreshStrip()
 	if not els.card then
 		return
 	end
@@ -506,6 +563,11 @@ function StageStrip.refresh()
 			end
 		end
 	end
+end
+
+function StageStrip.refresh()
+	refreshStrip()
+	fitStrip()
 end
 
 function StageStrip.init()

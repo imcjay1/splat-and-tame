@@ -166,7 +166,7 @@ t.test("m2: the pen sign stands on the side fence, off the pad-to-bridge line, a
 	t.eq(Sign.signSpot(nil, { 0, 0 }, 11, nil)[1], 0, "no pad: the centre")
 	local ps = read("src/Client/World/PlotSigns.luau")
 	t.ok(string.find(ps, "local SIGN_HEIGHT = 8", 1, true) ~= nil, "lower than the old 10")
-	t.ok(string.find(ps, "Vector2.new(8, 2.6)", 1, true) ~= nil, "smaller than the old 10 x 3.2")
+	t.ok(string.find(ps, "Vector2.new(6, 2)", 1, true) ~= nil, "smaller than the old 10 x 3.2 (clean11: 6 x 2)")
 end)
 
 ---------------------------------------------------------------- m4

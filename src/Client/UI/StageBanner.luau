@@ -718,11 +718,28 @@ function StageBanner.anyRecentGate(seconds: number): boolean
 	return false
 end
 
+-- Pass 11 summary11: the gate moment as tiles on the one unlock summary panel: the stage (its island picture and its
+-- number, the top tile) and its first-entry coins. The features the gate opened arrive as their own reveal tiles and
+-- land on the same panel. The gate card below (runMoment) is the fallback when no summary is installed.
+local ISLAND_ICONS = { island_meadow = true, island_candy = true, island_crystal = true, island_storm = true, island_hub = true }
+function StageBanner.summaryTiles(stage: any): { any }
+	local island = islandOf(stage)
+	local key = "island_" .. string.lower(if island then tostring(island.id) else "meadow")
+	local icon = if ISLAND_ICONS[key] then key else "gate"
+	local tiles: { any } = { { key = "stage:" .. tostring(stage.id), kind = "stage", icon = icon, count = stage.index, countPrefix = "", value = stage.order or stage.index } }
+	local okC, coins = pcall(RewardAdapter.firstEntryCoins, stage.id)
+	if okC and type(coins) == "number" and coins > 0 then
+		table.insert(tiles, { key = "coins", kind = "coins", icon = "coin", count = coins })
+	end
+	return tiles
+end
+
 local function enqueueMoment(stage: any, gate: boolean, coinsPaid: boolean)
 	gateAt[stage.id] = os.clock()
 	Present.enqueue({
 		id = "gate:" .. tostring(stage.id),
 		priority = Present.priority.urgent,
+		summary = StageBanner.summaryTiles(stage),
 		maxSeconds = GateMoment.worstCase(CFG, 8) + 3,
 		show = function(done: () -> ())
 			runMoment(stage, { gate = gate, coinsPaid = coinsPaid }, done)

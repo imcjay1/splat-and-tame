@@ -166,6 +166,8 @@ function UnlockCards.show(featureId: string, onClose: (() -> ())?): boolean
 		id = "unlock_" .. featureId,
 		accent = look.accent,
 		icon = look.icon,
+		-- pass 11 summary11: a tile on the one unlock summary (the card is the fallback)
+		summary = { { key = "feature:" .. featureId, kind = "feature", icon = look.icon, featureId = featureId } },
 		title = c.title,
 		body = c.body,
 		button = if canPoint then Copy.showMe else c.button,

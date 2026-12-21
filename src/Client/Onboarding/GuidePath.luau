@@ -96,8 +96,8 @@ local function rootPart(): BasePart?
 end
 
 -- `small`: the extra markers over the next nearest creatures are a size down
-local function makeMarker(t: Instance, small: boolean): Marker
-	local arrow = WorldArrow.new(if small then "GuideExtra" else "Guide")
+local function makeMarker(t: Instance, small: boolean, kind: string?): Marker
+	local arrow = WorldArrow.new(if small then "GuideExtra" else "Guide", { kind = kind })
 	arrow.setLook(if small then 0.65 else 1, 0)
 	return { target = t, arrow = arrow }
 end
@@ -348,13 +348,24 @@ local function step()
 			end
 		end
 	end
-	updateEdge(if foot then foot + Vector3.new(0, tall * 0.5, 0) else nil)
 	if not (foot and root) then
+		updateEdge(if foot then foot + Vector3.new(0, tall * 0.5, 0) else nil)
 		hideAll()
 		return
 	end
 	local from = root.Position - Vector3.new(0, root.Size.Y / 2 + 2.6, 0) -- about the feet
 	local flatToGoal = Vector3.new(foot.X - from.X, 0, foot.Z - from.Z).Magnitude
+	-- clean11: one cue at a time (CueArbiter). The path, ring and edge arrow belong to the main arrow: they draw only
+	-- while it is the granted cue, and the arrow steps aside once the player is at the target
+	if main then
+		main.arrow.setVisible(not hiddenAll and GuideMath.arrowShown(flatToGoal))
+		if not main.arrow.granted() then
+			updateEdge(nil)
+			hideAll()
+			return
+		end
+	end
+	updateEdge(foot + Vector3.new(0, tall * 0.5, 0))
 	local alpha = GuideMath.pathAlpha(flatToGoal, hideWithin)
 	if alpha <= 0 or flatToGoal < 0.5 then
 		hideAll()
@@ -460,7 +471,9 @@ function GuidePath.init()
 end
 
 -- Points the path, ring and arrow at `inst` (a Model or BasePart). Same target again keeps the live guide.
-function GuidePath.point(inst: Instance, opts: { hideWithin: number? }?)
+-- opts.kind: the CueArbiter kind (default "tutorial": the onboarding Director). Other callers name theirs (the pod
+-- walk "podGuide", a goal-card tap "goal"), so during the tutorial only the Director's home targets can guide.
+function GuidePath.point(inst: Instance, opts: { hideWithin: number?, kind: string? }?)
 	if target == inst then
 		return
 	end
@@ -469,7 +482,7 @@ function GuidePath.point(inst: Instance, opts: { hideWithin: number? }?)
 	recolour()
 	target = inst
 	hideWithin = (opts and opts.hideWithin) or BEAM.fadeDistance
-	main = makeMarker(inst, false)
+	main = makeMarker(inst, false, opts and opts.kind)
 	main.arrow.setVisible(not hiddenAll)
 end
 
