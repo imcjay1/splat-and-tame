@@ -267,7 +267,7 @@ function BlasterShelf.render(content: Instance, api: any, o: { wellH: number, or
 			api.net.send("ClientEvent", "BlastersOpened", ClientEvents.blastersOpened(owned, o.source or "shop"))
 		end)
 		-- first-time intro: one coach line, once a session until a second tier is owned
-		if not introShown and owned <= 1 then
+		if api.form ~= "phone" and not introShown and owned <= 1 then
 			introShown = true
 			task.delay(0.6, function()
 				local okP, P = pcall(function(): any

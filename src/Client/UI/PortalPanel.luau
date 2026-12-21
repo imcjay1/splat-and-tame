@@ -10,6 +10,7 @@ local ContextActionService = game:GetService("ContextActionService")
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 
+local BuyPanel = require(script.Parent.BuyPanel)
 local BuyPanelModel = require(script.Parent.BuyPanelModel)
 local Layout = require(script.Parent.Layout)
 local Motion = require(script.Parent.Motion)
@@ -37,6 +38,11 @@ local scaleObj: UIScale? = nil
 local current: Spec? = nil
 local refs: any = nil
 
+local dockHook: (boolean) -> () = function() end
+function PortalPanel.setDockHook(fn: (boolean) -> ())
+	dockHook = fn
+end
+
 local function ensure(): (ScreenGui, Frame)
 	if gui and gui.Parent and root then
 		return gui :: ScreenGui, root :: Frame
@@ -60,7 +66,7 @@ local function dockCtx(): any
 	local hud = Layout.hud(info, 6, OPTS)
 	local z = Layout.phoneZones(info)
 	return {
-		viewW = info.viewW, viewH = info.viewH, form = info.form, compact = info.compact, xpTop = PromptModel.xpClearTop(hud.xp, hud.xpScale),
+		viewW = info.viewW, viewH = info.viewH, form = info.form, compact = info.compact, xpTop = BuyPanelModel.dockTop(PromptModel.xpClearTop(hud.xp, hud.xpScale), info.viewH, info.compact),
 		stickRight = z.stick.x + z.stick.w, jumpLeft = z.jump.x, margin = 8, scale = info.scale,
 	}
 end
@@ -82,7 +88,7 @@ local function build()
 	if refs and refs.holder then
 		refs.holder:Destroy()
 	end
-	local R = BuyPanelModel.layout(dockCtx(), PromptModel.dock)
+	local R = BuyPanelModel.layout(dockCtx(), PromptModel.dock, true)
 	local block = Paint.block(r, {
 		name = "PortalPanel", ramp = "plate", size = UDim2.fromOffset(R.card.w, R.card.h), position = UDim2.fromOffset(R.card.x, R.card.y),
 		radius = T.component.hudPlate.radius, outline = T.outline.normal, edge = PromptModel.EDGE, zindex = 2, bevel = false,
@@ -101,25 +107,15 @@ local function build()
 		FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8), VerticalAlignment = Enum.VerticalAlignment.Center,
 		SortOrder = Enum.SortOrder.LayoutOrder,
 	}, needs)
-	local chip = Paint.block(face, {
-		name = "Price", ramp = "gold", size = UDim2.fromOffset(R.price.w, R.price.h - T.edge.chip), position = UDim2.fromOffset(R.price.x, R.price.y),
-		radius = T.radius.button, outline = T.outline.thin, edge = T.edge.chip, zindex = 4, bevel = false,
-	})
-	local price = Paint.text(chip.face, { text = "", token = "label", colour = C.ink, size = UDim2.new(1, -24, 1, 0), position = UDim2.fromOffset(22, 0), zindex = 6 })
-	local coin = Paint.icon(chip.face, "coin", 18, 6)
-	coin.AnchorPoint = Vector2.new(0, 0.5)
-	coin.Position = UDim2.new(0, 4, 0.5, 0)
-	-- one wide button over the whole button row
-	local bw = R.max.x + R.max.w - R.buy1.x
-	local btn = Paint.block(face, {
-		name = "Go", ramp = "green", size = UDim2.fromOffset(bw, R.buy1.h - T.edge.chip), position = UDim2.fromOffset(R.buy1.x, R.buy1.y),
-		radius = T.radius.button, outline = T.outline.normal, edge = T.edge.chip, zindex = 4,
-	})
-	local hit = Ui.make("TextButton", { Name = "Hit", BackgroundTransparency = 1, Text = "", Size = UDim2.fromScale(1, 1), ZIndex = 7, AutoButtonColor = false }, btn.holder)
-	hit.Activated:Connect(press)
+	-- one wide button with the price on it: green when one tap opens the island, red when coins are short, grey with a
+	-- padlock while a level, index or tame need is short
+	local btn = BuyPanel.button(face, R.buy1, "Go", "green", true)
+	btn.hit.Activated:Connect(press)
+	local lock = Paint.icon(btn.row, "lock", 32, 6)
+	lock.LayoutOrder = 0
 	refs = {
-		holder = block.holder, tile = tile, needs = needs, price = price, btn = btn, btnIcon = nil :: any, btnKey = "",
-		icon = nil :: any, iconKey = "", needsKey = "", ramp = "green",
+		holder = block.holder, tile = tile, needs = needs, btn = btn, lock = lock, shining = false,
+		icon = nil :: any, iconKey = "", needsKey = "",
 	}
 end
 
@@ -154,25 +150,16 @@ function PortalPanel.refresh()
 			pill.holder.LayoutOrder = i
 		end
 	end
-	refs.price.Text = v.price
-	refs.price.TextColor3 = Paint.rgb(if v.canAfford then C.ink else T.accent.red.base)
-	local ramp = if v.canBuy then "green" else "grey"
-	if refs.ramp ~= ramp then
-		refs.ramp = ramp
-		Paint.recolour(refs.btn, ramp)
+	local ramp = if v.canBuy then "green" elseif not v.canAfford then "red" else "grey"
+	refs.btn.price.Text = v.price
+	refs.lock.Visible = not v.canBuy
+	if refs.btn.ramp ~= ramp then
+		refs.btn.ramp = ramp
+		Paint.recolour(refs.btn.block, ramp)
 	end
-	local bkey = if v.canBuy then "unlock" else "lock"
-	if refs.btnKey ~= bkey then
-		if refs.btnIcon then
-			refs.btnIcon:Destroy()
-		end
-		local ic = Paint.icon(refs.btn.face, bkey, 30, 6)
-		ic.AnchorPoint = Vector2.new(0.5, 0.5)
-		ic.Position = UDim2.fromScale(0.5, 0.5)
-		refs.btnIcon, refs.btnKey = ic, bkey
-		if v.canBuy then
-			Motion.shine(refs.btn.holder, { period = 2.5 })
-		end
+	if v.canBuy and not refs.shining then
+		refs.shining = true
+		Motion.shine(refs.btn.block.holder, { period = 2.5 })
 	end
 end
 
@@ -204,6 +191,7 @@ function PortalPanel.show(spec: Spec)
 	current = spec
 	build()
 	PortalPanel.refresh()
+	dockHook(true)
 	Motion.popIn(refs.holder, { from = 0.9 })
 	ContextActionService:BindActionAtPriority(ACTION, onAction, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.E, Enum.KeyCode.ButtonX)
 end
@@ -213,6 +201,7 @@ function PortalPanel.hide(key: string?)
 		return
 	end
 	current = nil
+	dockHook(false)
 	ContextActionService:UnbindAction(ACTION)
 	if refs and refs.holder then
 		refs.holder:Destroy()

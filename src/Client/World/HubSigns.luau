@@ -73,7 +73,56 @@ local function onSign(inst: Instance)
 	HubSigns.board(inst, Enum.NormalId.Back, "WordsBack", key, text)
 end
 
+-- onb2: two kit pieces have a blank plate made for a name (their `plateFront` socket: the pod shop's fascia and each
+-- plot's creature board). Nothing was ever written on them, so the first thing a new player saw was two grey boards.
+-- size, centre: the socket in studs from the piece's bottom centre.
+local PLATES: { [string]: { size: Vector2, y: number, icon: string, text: string, stacked: boolean? } } = {
+	H_EggShop_A = { size = Vector2.new(14, 2.5), y = 13.25, icon = "egg", text = "HATCH PETS" },
+	P_IndexBoard_A = { size = Vector2.new(8, 5), y = 8.5, icon = "index", text = "INDEX", stacked = true },
+}
+
+local function onPiece(inst: Instance)
+	local spec = PLATES[inst.Name]
+	if not spec or not inst:IsA("MeshPart") or inst:FindFirstChild("NamePlateFace") then
+		return
+	end
+	local p = Instance.new("Part")
+	p.Name = "NamePlateFace"
+	p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = true, false, false, false, false
+	p.Transparency = 1
+	p.Size = Vector3.new(spec.size.X, spec.size.Y, 0.1)
+	p.CFrame = inst.CFrame * CFrame.new(0, spec.y - inst.Size.Y / 2, -inst.Size.Z / 2 - 0.08)
+	p.Parent = inst
+	local label = HubSigns.board(p, Enum.NormalId.Front, "Words", spec.icon, spec.text)
+	local gui = label.Parent :: SurfaceGui
+	local bg = Instance.new("Frame")
+	bg.Name = "Paint"
+	bg.BorderSizePixel = 0
+	bg.Size = UDim2.fromScale(1, 1)
+	bg.BackgroundColor3 = if spec.stacked then Color3.fromRGB(47, 155, 255) else Color3.fromRGB(255, 79, 163)
+	bg.ZIndex = 0
+	bg.Parent = gui
+	if spec.stacked then
+		local il = gui:FindFirstChild("Icon") :: ImageLabel?
+		if il then
+			il.AnchorPoint, il.Position, il.Size = Vector2.new(0.5, 0), UDim2.fromScale(0.5, 0.04), UDim2.fromScale(0.5, 0.6)
+		end
+		label.Position, label.Size = UDim2.fromScale(0.08, 0.66), UDim2.fromScale(0.84, 0.28)
+	end
+end
+
 function HubSigns.start()
+	for _, name in { "Hub", "Plots" } do
+		task.spawn(function()
+			local root = workspace:WaitForChild(name, 60)
+			if root then
+				root.DescendantAdded:Connect(onPiece)
+				for _, d in root:GetDescendants() do
+					onPiece(d)
+				end
+			end
+		end)
+	end
 	CollectionService:GetInstanceAddedSignal(HubSigns.TAG):Connect(onSign)
 	for _, inst in CollectionService:GetTagged(HubSigns.TAG) do
 		onSign(inst)

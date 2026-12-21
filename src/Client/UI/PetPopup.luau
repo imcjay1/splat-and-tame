@@ -124,6 +124,14 @@ local function host(): ScreenGui
 	return g
 end
 
+-- onb1: where the HUD's top row ends (screen px, 0 = none showing): popups stay under it (UI.client wires this).
+local topClear: () -> number = function()
+	return 0
+end
+function PetPopup.setTopClearProbe(fn: () -> number)
+	topClear = fn
+end
+
 local inCinematic: () -> boolean = function()
 	return false
 end
@@ -150,7 +158,7 @@ local function seat(t: Track)
 	local vp = cam.ViewportSize
 	local v = cam:WorldToViewportPoint(t.last)
 	local px = PetPopupModel.pxAt(t.board, math.max(v.Z, 0.1), vp.Y, cam.FieldOfView) * 1.5
-	local x, y, side = PetPopupModel.seat(v.X, v.Y, v.Z > 0, px, vp.X, vp.Y, inCinematic())
+	local x, y, side = PetPopupModel.seat(v.X, v.Y, v.Z > 0, px, vp.X, vp.Y, inCinematic(), if inCinematic() then 0 else topClear())
 	t.holder.Position = UDim2.fromOffset(x, y)
 	t.holder.Size = UDim2.fromOffset(side, side)
 end

@@ -317,10 +317,14 @@ end
 -- 40 pt steps, then the fuse button). That is the first screen. Below it: the chosen step's name and result line,
 -- the Substitutes switch, and the two boost rows. confirm: where the Release confirm covers the first screen.
 PageLayout.RELEASE_CLEAR = 32
+PageLayout.ROOMY = 290 -- column height (design px) from which the compact head takes three lines
 function PageLayout.compact(w: number, minTouch: number, edge: number, form: string?, colH: number?): Detail
 	local pad = 8
 	local inner = w - pad * 2
-	local art = 60
+	-- onb2: with a tall column the power and the coins a second get their own line and the rarity the full width
+	-- ("Gold Legend...", "..." and "..." beside each other); a short one keeps the two-line head
+	local roomy = colH ~= nil and colH >= PageLayout.ROOMY
+	local art = if roomy then 88 else 60
 	local labelH = PageLayout.lineH("label", form)
 	local y = pad
 	local tx = pad + art + 16 -- the 5 pt frame | the rarity chip's 2 pt outline
@@ -328,9 +332,9 @@ function PageLayout.compact(w: number, minTouch: number, edge: number, form: str
 	local levelW = 48
 	local name = r(tx, y + 2, tw - levelW - 8, 24)
 	local level = r(tx + tw - levelW, y + 4, levelW, labelH)
-	local rarityW = math.min(104, math.floor(tw * 0.55))
+	local rarityW = if roomy then math.min(170, tw) else math.min(104, math.floor(tw * 0.55))
 	local rarity = r(tx, y + 2 + 24 + 10, rarityW, 24)
-	local power = r(tx + rarityW + 12, y + 2 + 24 + 10, tw - rarityW - 12, 24)
+	local power = if roomy then r(tx, y + 2 + 24 + 8 + 24 + 8, tw, 24) else r(tx + rarityW + 12, y + 2 + 24 + 10, tw - rarityW - 12, 24)
 	local artR = r(pad, y, art, art)
 	y += art + 16 -- a 5 pt frame | a 3 pt button outline: 8 + 5 + 3
 	local b = math.max(PageLayout.buttonH("medium", form), minTouch + edge) - edge

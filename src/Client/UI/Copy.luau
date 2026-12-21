@@ -235,8 +235,6 @@ Copy.buttons = {
 
 -- The walk-up buy panel (16 Dec). toast: one line for a run of buys ({count} levels, {level} the new level).
 Copy.buyPanel = {
-	buy1 = "Buy 1",
-	buy10 = "Buy 10",
 	max = "Max",
 	toast = "{upgrade} +{count}, now Lv {level}",
 }
@@ -314,7 +312,7 @@ Copy.announce = {
 }
 
 Copy.panels = {
-	indexTitle = "Creature Index",
+	indexTitle = "Index",
 	indexProgress = "{found} of {total} found",
 	indexUnknown = "???",
 	indexBoostTotal = "Set bonuses: +{percent} income",
@@ -742,8 +740,8 @@ Copy.shopBlurbs = {
 Copy.ui7Hud = {
 	players = "Players",
 	-- ui8 HUD phone 4: what the compact phone's two unlabelled top-row buttons are, the first time each shows
-	moreCaption = "More buttons",
-	moreTitle = "More", -- the More sheet's title (pass 10, v157)
+	moreCaption = "Menu",
+	moreTitle = "Menu", -- the More sheet's title (pass 10, v157)
 	goalCaption = "Your goal",
 	gateOpen = "GATE OPEN",
 	newStage = "NEW STAGE",

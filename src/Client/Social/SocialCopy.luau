@@ -6,7 +6,7 @@
 local SocialCopy = {}
 
 SocialCopy.panel = {
-	title = "Achievements",
+	title = "Awards",
 	slot = "Awards",
 	claimed = "{n} / {total} claimed",
 	next = "Next up",

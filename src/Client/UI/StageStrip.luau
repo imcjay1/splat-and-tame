@@ -173,6 +173,13 @@ function StageStrip.build(parent: Instance, h: Hooks)
 		els.pips[i] = pip
 	end
 
+	-- onb2 (Cameron 21 Dec: "the progress looks bad, you can barely see it"): a phone's 20 pips were 4 px dots. A
+	-- compact pill draws one thick gold bar with "3/20" on it instead.
+	els.bar = Ui.progress(card, { height = 18, variant = "gold", ratio = 0, onPlate = true })
+	els.bar.frame.ZIndex = 7
+	els.bar.frame.Visible = false
+	els.barText = Ui.text({ Name = "BarText", text = "", font = "hero", size = 16, fit = true, minSize = 11, Size = UDim2.fromScale(1, 1), ZIndex = 12 }, els.bar.frame)
+
 	-- Home mode: gold Continue visual on the left, Map hint on the right. The Continue hit area is a transparent button over
 	-- the whole left part of the card so the touch target stays large.
 	local cHolder, cFace = Ui.surface({ Name = "ContinueVisual", radius = Theme.radius.normal, elevation = 1, fill = "gold", stroke = Theme.stroke.normal, ZIndex = 8 }, card)
@@ -304,6 +311,7 @@ function StageStrip.applyLayout(info: Layout.Info, rect: Layout.Rect, cardH: num
 		pip.Position = UDim2.fromOffset((i - 1) * (pw + gap), 3)
 		pip.Size = UDim2.fromOffset(pw, ph)
 	end
+	els.barBox = { x = textX, w = textW, h = cardH }
 	-- Home mode pieces: on a compact pill Continue takes the card and the map glyph sits at its right end
 	if compact then
 		local mapW = cardH
@@ -499,7 +507,8 @@ local function refreshStrip()
 	lastKey = key
 
 	els.title.Visible = true
-	els.pipRow.Visible = not homeMode
+	els.pipRow.Visible = not homeMode and not compact
+	els.bar.frame.Visible = compact and not homeMode
 	els.sub.Visible = false
 	els.contHolder.Visible = homeMode
 	els.contHit.Visible = homeMode
@@ -535,6 +544,16 @@ local function refreshStrip()
 	els.badgeNum.Text = tostring(st.index)
 	local col = islandColour(st.island)
 	Ui.setVariant(els.badgeFace, "island:" .. tostring(st.island))
+	if compact then
+		local box = els.barBox
+		local bare = els.title.Text == "" -- the wordless first minutes: the bar has the whole pill
+		local bh = math.floor(box.h * (if bare then 0.5 else 0.38))
+		els.bar.frame.Position = UDim2.fromOffset(box.x + 2, if bare then math.floor((box.h - bh) / 2) else box.h - bh - 6)
+		els.bar.frame.Size = UDim2.fromOffset(box.w - 4, bh)
+		els.bar.set(math.max(0.08, st.index / PIPS), false)
+		Ui.setFitMax(els.barText, math.floor(bh * 0.95))
+		els.barText.Text = tostring(st.index) .. "/" .. tostring(PIPS)
+	end
 	local pips = Model.pips(state, idx, st.island, st.id)
 	for i, p in pips do
 		local pip = els.pips[i]

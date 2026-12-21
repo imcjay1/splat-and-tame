@@ -118,9 +118,19 @@ function TouchAssist.camera(errDeg: number, inputDeg: number, towardTarget: numb
 	return friction, pull
 end
 
--- Touch auto-fire: on touch only, the setting on, locked long enough.
-function TouchAssist.autoFire(kind: string, settingOn: boolean, locked: boolean, lockSeconds: number): boolean
-	return kind == "Touch" and settingOn and locked and lockSeconds >= TouchAssist.AUTOFIRE_DWELL
+-- onb1 (21 Dec, a phone play-test): auto-fire helps an aiming thumb, it must not play the game. A new player who only
+-- stood at spawn had 13 pets in 30 s without touching the screen, learned nothing, and got the Auto Tag pass for free.
+-- So: the first HAND_TAMES tames are the player's own press of the paint button (it is taught there), and after that it
+-- fires only while the player is playing: walking, or a touch in the last ACTIVE_SECONDS.
+TouchAssist.HAND_TAMES = 2
+TouchAssist.ACTIVE_SECONDS = 3
+function TouchAssist.playing(tames: number, idleSeconds: number, walking: boolean): boolean
+	return tames >= TouchAssist.HAND_TAMES and (walking or idleSeconds <= TouchAssist.ACTIVE_SECONDS)
+end
+
+-- Touch auto-fire: on touch only, the setting on, locked long enough, and the player is playing (above).
+function TouchAssist.autoFire(kind: string, settingOn: boolean, locked: boolean, lockSeconds: number, playing: boolean): boolean
+	return kind == "Touch" and settingOn and playing and locked and lockSeconds >= TouchAssist.AUTOFIRE_DWELL
 end
 
 return TouchAssist

@@ -1,14 +1,10 @@
 --!strict
 -- Player-facing words for the egg altar panel (16 Dec rework). Plain English, no emojis.
 return {
-	odds = "What can hatch",
-	chip = "{rarity} {p}",
-	newChance = "New species chance: {p}",
-	allFound = "You have found every species here",
-	openOne = "Open 1",
-	openThree = "Open 3",
-	openMax = "Open Max",
-	openMaxN = "Open {n}",
+	openOne = "x1",
+	openThree = "x3",
+	openMax = "Max",
+	openMaxN = "Max x{n}",
 	auto = "Auto",
 	autoHint = "Keeps opening until you stop it",
 	autoOnHint = "Opening... tap the switch to stop",

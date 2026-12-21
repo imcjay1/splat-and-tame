@@ -14,6 +14,7 @@ local Blocks7 = require(script.Parent.Parent.Blocks7)
 local Hatch = require(script.Parent.Parent.Hatch)
 local HatchModel = require(script.Parent.Parent.HatchModel)
 local Kit7 = require(script.Parent.Parent.Kit7)
+local CreatureIcon = require(script.Parent.Parent.CreatureIcon)
 local Motion = require(script.Parent.Parent.Motion)
 local Theme7 = require(script.Parent.Parent.Theme7)
 local ShopModel = require(script.Parent.Parent.ShopModel)
@@ -146,47 +147,30 @@ return {
 		end
 		local np, ns = at(L.name)
 		Blocks7.text(tile, { text = egg.displayName, token = "heading", form = form, Size = ns, Position = np, ZIndex = 6, fit = true })
-		local lp, ls = at(L.luck)
-		Blocks7.chip(tile, { text = fill(AltarCopy.luck, { luck = egg.luckBonus or 1 }), icon = "stat_luck", ramp = "paper", form = form, Size = ls, Position = lp, ZIndex = 6 })
+		local autoWord, autoSwitch = AltarModel.autoRow(L)
 
-		-- the odds strip: one chip per rarity in its colour, with its chance
-		local tp, ts = at(L.oddsTitle)
-		Blocks7.text(content, { text = AltarCopy.odds, token = "label", form = form, colour = T.colours.inkSoft, align = Enum.TextXAlignment.Left, Size = ts, Position = tp, ZIndex = 5, fit = true })
-		for i, row in rows do
-			local rc = L.chips[i]
-			if rc then
-				local look = (T.rarity :: any)[row.rarity] or T.rarity.Common
-				local f = Instance.new("Frame")
-				f.Name = "Odds" .. row.rarity
-				f.BackgroundColor3 = Ui.rgb(look.base)
-				f.BorderSizePixel = 0
-				f.Position, f.Size = at(rc)
-				f.ZIndex = 5
-				local corner = Instance.new("UICorner")
-				corner.CornerRadius = UDim.new(0, T.component.chip.radius)
-				corner.Parent = f
-				local stroke = Instance.new("UIStroke")
-				stroke.Thickness = T.component.chip.outline
-				stroke.Color = Ui.rgb(look.edge)
-				stroke.Parent = f
-				f.Parent = content
-				local name = (Deps.Config.RarityById[row.rarity] or { displayName = row.rarity }).displayName
-				Blocks7.text(f, { text = fill(AltarCopy.chip, { rarity = name, p = HatchModel.oddsText(row.p) }), token = "label", form = form,
-					colour = if look.chipLabel == "ink" then T.colours.ink else T.colours.white, onColour = look.chipLabel ~= "ink",
-					Size = UDim2.new(1, -8, 1, 0), Position = UDim2.fromOffset(4, 0), ZIndex = 6, fit = true })
-			end
-		end
-		-- the new-species marker: lit (gold, sparkling) while there is something left to find here
+		-- onb2 (Cameron 21 Dec: "make the process easy to understand and use for a kid"): the animals that can hatch, not
+		-- a list of rarity words. A picture each on its rarity colour with its chance; one not found yet is a dark shape.
 		local index = state.index or {}
-		local pNew = AltarModel.newChance(rows, stage.species or {}, rarityOf, function(id: string): boolean
-			return index[id] ~= nil
-		end)
-		local mp, ms = at(L.newMark)
-		local lit = pNew > 0
-		local mark = Blocks7.chip(content, { text = if lit then fill(AltarCopy.newChance, { p = HatchModel.oddsText(pNew) }) else AltarCopy.allFound,
-			icon = if lit then "star" else nil, ramp = if lit then "gold" else "paper", form = form, Size = ms, Position = mp, ZIndex = 5, Name = "NewSpecies" })
-		if lit and not Motion.isReduced() then
-			Motion.shine(mark, { period = 2.4 })
+		local pets = AltarModel.pets(rows, stage.species or {}, rarityOf, AltarModel.MAX_PETS)
+		local tiles = AltarModel.petTiles(L, #pets)
+		for i, pet in pets do
+			local r = tiles[i]
+			local look = (T.rarity :: any)[pet.rarity] or T.rarity.Common
+			local found = index[pet.id] ~= nil
+			local pp, ps = at(r)
+			local f = Ui.make("Frame", { Name = "Pet_" .. pet.id, BackgroundColor3 = Ui.rgb(look.base), BorderSizePixel = 0, Position = pp, Size = ps, ZIndex = 5 }, content)
+			Ui.corner(f, T.radius.button)
+			Ui.stroke(f, T.outline.normal, T.colours.ink)
+			local pct = sz.label + 4
+			local img = math.min(r.w - 8, r.h - pct - 6)
+			local icon = CreatureIcon.iconFor(Deps.Config.Icons, pet.id, found)
+			if icon then
+				Ui.make("ImageLabel", { Name = "Pet", BackgroundTransparency = 1, Image = icon.image, ImageColor3 = Ui.rgb(icon.colour), ScaleType = Enum.ScaleType.Fit,
+					AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 4), Size = UDim2.fromOffset(img, img), ZIndex = 6 }, f)
+			end
+			Blocks7.text(f, { text = HatchModel.oddsText(pet.p), token = "label", form = form, colour = T.colours.white, onColour = true,
+				Size = UDim2.new(1, -4, 0, pct), Position = UDim2.new(0, 2, 1, -pct - 2), ZIndex = 7, fit = true })
 		end
 
 		-- Open 1 / Open 3 / Open Max, the price on each
@@ -212,22 +196,28 @@ return {
 			local label = if btn.id == "one" then AltarCopy.openOne elseif btn.id == "three" then AltarCopy.openThree
 				elseif btn.count > 1 then fill(AltarCopy.openMaxN, { n = btn.count }) else AltarCopy.openMax
 			local bp, bs = at(r)
-			local holder, face = Blocks7.button(content, { variant = if btn.enabled then (if btn.id == "max" then "premium" else "primary") else "locked",
+			local holder, face = Blocks7.button(content, { variant = if btn.enabled then (if btn.id == "max" then "premium" else "primary") elseif unlocked then "danger" else "locked",
 				text = "", form = form, Size = bs, Position = bp, ZIndex = 6, Name = "Open_" .. btn.id, audio = api.audio,
 				onClick = function()
 					if btn.enabled then
 						open(btn.count, btn.id)
+					elseif unlocked then -- short of coins: the button is red, a tap says why
+						if api.audio then
+							api.audio.play("denied", 0.5)
+						end
+						api.toasts.show("NotEnoughCoins")
 					end
 				end })
 			local _ = holder
-			local col = if btn.enabled then T.colours.white else T.colours.ink
-			Blocks7.text(face, { text = label, token = "label", form = form, colour = col, onColour = btn.enabled,
-				Size = UDim2.new(1, -12, 0, sz.label), Position = UDim2.fromOffset(6, 6), ZIndex = 9, fit = true, Name = "Count" })
+			local bright = btn.enabled or unlocked
+			local col = if bright then T.colours.white else T.colours.ink
+			Blocks7.text(face, { text = label, token = "heading", form = form, colour = col, onColour = bright,
+				Size = UDim2.new(1, -12, 0, sz.heading + 4), Position = UDim2.fromOffset(6, 5), ZIndex = 9, fit = true, Name = "Count" })
 			local priceRow = Instance.new("Frame")
 			priceRow.Name = "Price"
 			priceRow.BackgroundTransparency = 1
-			priceRow.Size = UDim2.new(1, -12, 0, math.max(sz.label + 6, r.h - sz.label - 18))
-			priceRow.Position = UDim2.fromOffset(6, sz.label + 8)
+			priceRow.Size = UDim2.new(1, -12, 0, math.max(sz.label + 6, r.h - sz.heading - 20))
+			priceRow.Position = UDim2.fromOffset(6, sz.heading + 9)
 			priceRow.ZIndex = 9
 			priceRow.Parent = face
 			local list = Instance.new("UIListLayout")
@@ -236,9 +226,9 @@ return {
 			list.VerticalAlignment = Enum.VerticalAlignment.Center
 			list.Padding = UDim.new(0, 4)
 			list.Parent = priceRow
-			local ic = Blocks7.icon("coin", math.floor(sz.label * 1.2), priceRow)
+			local ic = Blocks7.icon("coin", math.floor(sz.label * 1.5), priceRow)
 			ic.ZIndex = 9
-			local pl = Blocks7.text(priceRow, { text = Format.coins(btn.cost), token = "value", form = form, colour = col, onColour = btn.enabled, ZIndex = 9 })
+			local pl = Blocks7.text(priceRow, { text = Format.coins(btn.cost), token = "value", form = form, colour = col, onColour = bright, ZIndex = 9 })
 			pl.AutomaticSize = Enum.AutomaticSize.X
 			pl.Size = UDim2.fromScale(0, 1)
 			if btn.id == "one" and btn.enabled and not autoOn then
@@ -247,7 +237,7 @@ return {
 		end
 
 		-- Auto: keeps opening one egg at a time until switched off, out of coins, or something special hatches
-		local ap, as = at(L.auto)
+		local ap, as = at(autoSwitch)
 		local sw = Instance.new("TextButton")
 		sw.Name = "AutoSwitch"
 		sw.Text = ""
@@ -266,15 +256,15 @@ return {
 		knob.BackgroundColor3 = Ui.rgb(T.colours.white)
 		knob.BorderSizePixel = 0
 		knob.AnchorPoint = Vector2.new(0.5, 0.5)
-		knob.Size = UDim2.fromOffset(L.auto.h - 10, L.auto.h - 10)
-		knob.Position = UDim2.new(if autoOn then 1 else 0, if autoOn then -(L.auto.h / 2) else L.auto.h / 2, 0.5, 0)
+		knob.Size = UDim2.fromOffset(autoSwitch.h - 10, autoSwitch.h - 10)
+		knob.Position = UDim2.new(if autoOn then 1 else 0, if autoOn then -(autoSwitch.h / 2) else autoSwitch.h / 2, 0.5, 0)
 		knob.ZIndex = 7
 		Ui.pill(knob)
 		knob.Parent = sw
 		sw.Parent = content
-		local alp, als = at(L.autoLabel)
-		Blocks7.text(content, { text = if L.compact then AltarCopy.auto else AltarCopy.auto .. ": " .. (if autoOn then AltarCopy.autoOnHint else AltarCopy.autoHint), token = "label", form = form,
-			colour = T.colours.inkSoft, align = Enum.TextXAlignment.Left, Size = als, Position = alp, ZIndex = 5, fit = true })
+		local alp, als = at(autoWord)
+		Blocks7.text(content, { text = AltarCopy.auto, token = "heading", form = form,
+			colour = T.colours.white, onColour = true, align = Enum.TextXAlignment.Left, Size = als, Position = alp, ZIndex = 7, fit = true })
 		sw.Activated:Connect(function()
 			if autoOn then
 				autoOn = false

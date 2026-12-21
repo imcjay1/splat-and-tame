@@ -82,15 +82,23 @@ local function priceControl(face: GuiObject, api: any, row: ShopModel.Row, l: Sh
 			Motion.loop(stroke, 0.45, "sine", { Transparency = 0.7 }, true)
 		end
 	end
-	Blocks7.button(face, { variant = if poor then "locked" else "coin", coin = true, text = ShopModel.priceText(row, Format.coins), form = form,
+	-- onb2: red with the price still readable when the coins are short (grey is for sold out and locked)
+	local holder: Frame
+	local function short()
+		Motion.shake(holder)
+		if api.audio then
+			api.audio.play("denied", 0.5)
+		end
+		api.toasts.showCode("NotEnoughCoins")
+	end
+	holder = Blocks7.button(face, { variant = if poor then "danger" else "coin", coin = true, text = ShopModel.priceText(row, Format.coins), form = form,
 		Size = size, Position = pos, ZIndex = 8, audio = api.audio,
 		onClick = function()
-			if pod then
+			if poor then
+				short()
+			elseif pod then
 				PodBuy.buy(api, pod)
 			end
-		end,
-		onRefused = function()
-			api.toasts.showCode("NotEnoughCoins")
 		end })
 end
 
@@ -141,7 +149,7 @@ local function card(strip: Instance, api: any, row: ShopModel.Row, l: ShopModel.
 	Blocks7.text(face, { text = row.name, token = "heading", form = form, colour = if promise then T.colours.inkSoft else nil,
 		Size = UDim2.new(1, -16, 0, l.nameH), Position = UDim2.fromOffset(8, l.nameY), ZIndex = 5, fit = true })
 	if l.blurbH > 0 and row.blurb ~= "" then
-		local blurb = Blocks7.text(face, { text = row.blurb, token = "body", form = form, colour = T.colours.inkSoft, wrap = l.blurbLines > 1, fit = true,
+		local blurb = Blocks7.text(face, { text = if l.blurbLines > 1 then row.blurb else (string.match(row.blurb, "^[^\n]+") or row.blurb), token = "body", form = form, colour = T.colours.inkSoft, wrap = l.blurbLines > 1, fit = true,
 			yAlign = Enum.TextYAlignment.Top, Size = UDim2.new(1, -16, 0, l.blurbH), Position = UDim2.fromOffset(8, l.blurbY), ZIndex = 5 })
 		-- a line too long for its box ends in "..." instead of running into the price button (QA ui7 M3, Lucky Lure)
 		blurb.TextTruncate = Enum.TextTruncate.AtEnd
@@ -241,7 +249,7 @@ function ShopShelf.render(content: Instance, api: any, rows: { ShopModel.Row }, 
 	-- pass 9 first-time intro (one coach line, once ever): where the odds and the multi-open live
 	local st = api.state()
 	local seenTip = type(st.hatch) == "table" and type(st.hatch.intros) == "table" and st.hatch.intros.podOdds == true
-	if o.pods and next(o.pods) ~= nil and not oddsTipShown and not seenTip then
+	if form ~= "phone" and o.pods and next(o.pods) ~= nil and not oddsTipShown and not seenTip then
 		oddsTipShown = true
 		pcall(function()
 			api.net.send("HatchSeen", "intro", "podOdds") -- once ever: saved
