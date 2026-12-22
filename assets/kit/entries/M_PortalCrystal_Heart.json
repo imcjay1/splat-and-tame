@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 60,
+  "sharedTris": 48,
   "tags": [
     "machine",
     "floating"
@@ -33,20 +33,20 @@
   ],
   "meshSizeStuds": [
     2.0,
-    3.0,
+    2.5,
     2.0
   ],
   "pivotOffset": [
     -0.0,
-    -26.5,
-    -0.0
+    -24.25,
+    -1.5
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 60,
+  "tris": 48,
   "budget": 2600,
   "overBudget": false,
-  "voxelCount": 80,
+  "voxelCount": 52,
   "roles": [
     "glow"
   ],
@@ -60,18 +60,18 @@
       "name": "M_PortalCrystal_Heart_Glow",
       "material": "Neon",
       "textured": false,
-      "tris": 60,
+      "tris": 48,
       "transparency": 0.0,
       "role": "glow",
       "size": [
         2.0,
-        3.0,
+        2.5,
         2.0
       ],
       "centre": [
         0.0,
-        26.5,
-        0.0
+        24.25,
+        1.5
       ],
       "colour": {
         "crystal_a": "#9AD8FF"
@@ -81,8 +81,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "30be048490de9af3",
-  "glbHash": "918daf60c928b9a2",
+  "geometryHash": "89ea207cec162a26",
+  "glbHash": "dd12f9ea31c16fca",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -90,7 +90,7 @@
     "glb": "assets/kit/meshes/M_PortalCrystal_Heart.glb"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.005,
     "mesh": 0.003,
     "bake": 0.0,
     "render": 0.0

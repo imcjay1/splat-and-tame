@@ -1,15 +1,15 @@
 {
-  "name": "M_Podium123_Crown",
-  "kitId": "M_Podium123_Crown",
-  "def": "tools/voxel/defs/machines/M_Podium123.py",
-  "variant": "Crown",
+  "name": "M_PortalStorm_Needle",
+  "kitId": "M_PortalStorm_Needle",
+  "def": "tools/voxel/defs/machines/M_PortalStorm.py",
+  "variant": "Needle",
   "group": "machines",
   "category": "prop",
   "example": false,
   "tier": "S",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 240,
+  "sharedTris": 52,
   "tags": [
     "machine",
     "floating"
@@ -17,42 +17,39 @@
   "solid": false,
   "island": "any",
   "palettes": [
-    "hub"
+    "storm_a"
   ],
   "voxelSize": 0.5,
   "voxels": [
-    56,
-    30,
-    16
+    48,
+    58,
+    12
   ],
-  "span": 56,
+  "span": 58,
   "footprintStuds": [
-    28.0,
-    15.0,
-    8.0
+    24.0,
+    29.0,
+    6.0
   ],
   "meshSizeStuds": [
+    2.0,
     4.0,
-    2.5,
-    4.0
+    1.0
   ],
   "pivotOffset": [
     -0.0,
-    -13.25,
-    -0.5
+    -25.5,
+    -2.5
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 240,
-  "budget": 2200,
+  "tris": 52,
+  "budget": 2600,
   "overBudget": false,
-  "voxelCount": 74,
+  "voxelCount": 32,
   "roles": [
     "berry",
-    "gold",
-    "gold.dark",
-    "gold.light",
-    "jelly_blue"
+    "ink"
   ],
   "atlas": {
     "width": 1024,
@@ -61,40 +58,21 @@
   },
   "parts": [
     {
-      "name": "M_Podium123_Crown",
+      "name": "M_PortalStorm_Needle",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 210,
+      "tris": 52,
       "transparency": 0.0,
       "role": null,
       "size": [
+        2.0,
         4.0,
-        2.5,
-        4.0
+        1.0
       ],
       "centre": [
         0.0,
-        13.25,
-        0.5
-      ],
-      "colour": null
-    },
-    {
-      "name": "M_Podium123_Crown_JellyBlue",
-      "material": "Glass",
-      "textured": true,
-      "tris": 30,
-      "transparency": 0.25,
-      "role": "jelly_blue",
-      "size": [
-        3.0,
-        0.5,
-        3.0
-      ],
-      "centre": [
-        0.5,
-        14.25,
-        0.5
+        25.5,
+        2.5
       ],
       "colour": null
     }
@@ -102,17 +80,17 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "16bde7e91e9ac986",
-  "glbHash": "0cdd72240ea19b9a",
+  "geometryHash": "13430a301089a682",
+  "glbHash": "bcad6d7fefdf7609",
   "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/M_Podium123_Crown.glb"
+    "glb": "assets/kit/meshes/M_PortalStorm_Needle.glb"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.005,
+    "mesh": 0.003,
     "bake": 0.0,
     "render": 0.0
   }

@@ -21,11 +21,11 @@ local Spec: { [string]: Machine } = {
 	},
 	Bounce = {
 		size = { 6, 2, 6 }, radius = 65, cost = 1, palette = nil,
-		spots = { top = { 0, 1.5, 0 } },
+		spots = { top = { 0, 1.25, 0 } },
 		parts = {
 			{ name = "Body", kit = "M_Bounce_Body", index = 1, joint = { 0, 0, 0 } },
 			{ name = "Coil", kit = "M_Bounce_Coil", index = 1, joint = { 0, 0.5, 0 } },
-			{ name = "Cushion", kit = "M_Bounce_Cushion", index = 1, joint = { 0, 1, 0 } },
+			{ name = "Cushion", kit = "M_Bounce_Cushion", index = 1, joint = { 0, 0.75, 0 } },
 		},
 	},
 	Chest = {

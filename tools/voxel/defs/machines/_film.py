@@ -309,10 +309,38 @@ def sheet(path):
     print(path, out.size)
 
 
+def motion(path):
+    """The motion sheet: one row per machine, eight moments, then what it does when it is used (marked `use`)."""
+    rows = []
+    for k in _spec.machines():
+        on = 1.0 if k in ("Gift", "Nest") else 0.0
+        im, _, _ = strip(k, n=8, cols=8, size=190, on=on, el=22.0 if _spec.machines()[k]["size"][1] < 5 else 14.0,
+                         az=195.0 if k in ("Rebirth", "Luck", "Index") else None)
+        ImageDraw.Draw(im).text((6, im.size[1] - 18), k, fill=(20, 24, 60), font=FONT)
+        row = [im]
+        if k in logic().USE:
+            row.append(strip(k, n=5, cols=5, size=190, use=True, grow=2.0, t1=logic().USE[k], el=22.0 if im.size[1] < 160 else 14.0,
+                             on=on if k != "Chest" else 1.0, az=195.0 if k in ("Rebirth", "Luck") else None)[0])
+        rows.append(row)
+    W = max(sum(i.size[0] for i in r) for r in rows)
+    out = Image.new("RGB", (W, sum(r[0].size[1] + 4 for r in rows)), (24, 22, 48))
+    y = 0
+    for r in rows:
+        x = 0
+        for i in r:
+            out.paste(i, (x, y))
+            x += i.size[0]
+        y += r[0].size[1] + 4
+    out = out.quantize(192)
+    out.save(path, optimize=True)
+    print(path, out.size)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("kind", nargs="*")
     ap.add_argument("--sheet", default=None)
+    ap.add_argument("--motion", default=None)
     for k, v in (("pal", "hub"), ("out", None)):
         ap.add_argument("--" + k, default=v)
     for k, v in (("n", 12), ("size", 300), ("cols", 6)):
@@ -329,6 +357,8 @@ if __name__ == "__main__":
         sys.exit()
     if a.sheet:
         sheet(a.sheet)
+    if a.motion:
+        motion(a.motion)
     for k in a.kind:
         sh, tris, tot = strip(k, a.pal, a.n, a.az, a.el, a.use, a.near, a.grow, a.on, a.t0, a.t1, a.size, a.cols, a.look)
         o = a.out or f"/tmp/film_{k}{'_use' if a.use else ''}.png"

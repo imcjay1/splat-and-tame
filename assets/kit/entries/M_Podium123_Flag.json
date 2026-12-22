@@ -1,15 +1,15 @@
 {
-  "name": "M_PortalStorm_Cloud",
-  "kitId": "M_PortalStorm_Cloud",
-  "def": "tools/voxel/defs/machines/M_PortalStorm.py",
-  "variant": "Cloud",
+  "name": "M_Podium123_Flag",
+  "kitId": "M_Podium123_Flag",
+  "def": "tools/voxel/defs/machines/M_Podium123.py",
+  "variant": "Flag",
   "group": "machines",
   "category": "prop",
   "example": false,
   "tier": "S",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 620,
+  "sharedTris": 140,
   "tags": [
     "machine",
     "floating"
@@ -17,40 +17,40 @@
   "solid": false,
   "island": "any",
   "palettes": [
-    "storm_a"
+    "hub"
   ],
   "voxelSize": 0.5,
   "voxels": [
-    48,
-    58,
-    12
+    56,
+    30,
+    16
   ],
-  "span": 58,
+  "span": 56,
   "footprintStuds": [
-    24.0,
-    29.0,
-    6.0
+    28.0,
+    15.0,
+    8.0
   ],
   "meshSizeStuds": [
-    14.0,
-    3.5,
-    5.0
+    4.0,
+    4.0,
+    1.0
   ],
   "pivotOffset": [
-    0.5,
-    -27.25,
-    -0.0
+    12.0,
+    -9.5,
+    -2.5
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 620,
-  "budget": 2600,
+  "tris": 140,
+  "budget": 2200,
   "overBudget": false,
-  "voxelCount": 840,
+  "voxelCount": 62,
   "roles": [
-    "cloud_dark",
-    "cloud_dark.shade",
-    "cloud_grey"
+    "accent2",
+    "accent2.light",
+    "gold"
   ],
   "atlas": {
     "width": 1024,
@@ -59,21 +59,21 @@
   },
   "parts": [
     {
-      "name": "M_PortalStorm_Cloud",
+      "name": "M_Podium123_Flag",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 620,
+      "tris": 140,
       "transparency": 0.0,
       "role": null,
       "size": [
-        14.0,
-        3.5,
-        5.0
+        4.0,
+        4.0,
+        1.0
       ],
       "centre": [
-        -0.5,
-        27.25,
-        0.0
+        -12.0,
+        9.5,
+        2.5
       ],
       "colour": null
     }
@@ -81,17 +81,17 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "a3c2b3c1e0bc3894",
-  "glbHash": "79ee579475a33b88",
+  "geometryHash": "bfbff39ebafac0b8",
+  "glbHash": "16a0022b0cc799c2",
   "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/M_PortalStorm_Cloud.glb"
+    "glb": "assets/kit/meshes/M_Podium123_Flag.glb"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.003,
+    "build": 0.0,
+    "mesh": 0.007,
     "bake": 0.0,
     "render": 0.0
   }

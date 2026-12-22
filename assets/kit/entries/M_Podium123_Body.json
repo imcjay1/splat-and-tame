@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 770,
+  "sharedTris": 832,
   "tags": [
     "machine",
     "floating"
@@ -33,20 +33,20 @@
   ],
   "meshSizeStuds": [
     28.0,
-    7.0,
+    15.0,
     8.0
   ],
   "pivotOffset": [
     -0.0,
-    -3.5,
+    -7.5,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 770,
+  "tris": 832,
   "budget": 2200,
   "overBudget": false,
-  "voxelCount": 6165,
+  "voxelCount": 6221,
   "roles": [
     "accent",
     "accent2",
@@ -71,17 +71,17 @@
       "name": "M_Podium123_Body",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 770,
+      "tris": 832,
       "transparency": 0.0,
       "role": null,
       "size": [
         28.0,
-        7.0,
+        15.0,
         8.0
       ],
       "centre": [
         0.0,
-        3.5,
+        7.5,
         0.0
       ],
       "colour": null
@@ -90,8 +90,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "15d11e1e41c2c656",
-  "glbHash": "848fb653d5de0182",
+  "geometryHash": "5cf4512d73868afd",
+  "glbHash": "f3dbc08032dab427",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -99,7 +99,7 @@
     "glb": "assets/kit/meshes/M_Podium123_Body.glb"
   },
   "timings": {
-    "build": 0.002,
+    "build": 0.007,
     "mesh": 0.003,
     "bake": 0.0,
     "render": 0.0

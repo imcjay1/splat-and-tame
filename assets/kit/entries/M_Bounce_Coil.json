@@ -37,12 +37,12 @@
   ],
   "meshSizeStuds": [
     4.0,
-    0.75,
+    0.5,
     4.0
   ],
   "pivotOffset": [
     -0.0,
-    -0.625,
+    -0.5,
     -0.0
   ],
   "groundY": null,
@@ -50,7 +50,7 @@
   "tris": 114,
   "budget": 700,
   "overBudget": false,
-  "voxelCount": 480,
+  "voxelCount": 352,
   "roles": [
     "metal",
     "metal.light"
@@ -70,12 +70,12 @@
       "role": null,
       "size": [
         4.0,
-        0.75,
+        0.5,
         4.0
       ],
       "centre": [
         0.0,
-        0.625,
+        0.5,
         0.0
       ],
       "colour": null
@@ -84,8 +84,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "995a5ce51f7676da",
-  "glbHash": "a4518f1d12f88887",
+  "geometryHash": "f53be5c698a5afce",
+  "glbHash": "d2e38ee566301089",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -93,8 +93,8 @@
     "glb": "assets/kit/meshes/M_Bounce_Coil.glb"
   },
   "timings": {
-    "build": 0.001,
-    "mesh": 0.001,
+    "build": 0.0,
+    "mesh": 0.005,
     "bake": 0.0,
     "render": 0.0
   }

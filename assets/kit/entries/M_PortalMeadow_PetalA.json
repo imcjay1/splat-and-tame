@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 204,
+  "sharedTris": 128,
   "tags": [
     "machine",
     "floating"
@@ -32,21 +32,21 @@
     6.0
   ],
   "meshSizeStuds": [
-    8.0,
-    8.0,
+    6.0,
+    6.0,
     0.5
   ],
   "pivotOffset": [
     -0.0,
-    -24.5,
+    -23.5,
     -2.25
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 204,
+  "tris": 128,
   "budget": 3600,
   "overBudget": false,
-  "voxelCount": 164,
+  "voxelCount": 104,
   "roles": [
     "gold",
     "gold.shade"
@@ -61,17 +61,17 @@
       "name": "M_PortalMeadow_PetalA",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 204,
+      "tris": 128,
       "transparency": 0.0,
       "role": null,
       "size": [
-        8.0,
-        8.0,
+        6.0,
+        6.0,
         0.5
       ],
       "centre": [
         0.0,
-        24.5,
+        23.5,
         2.25
       ],
       "colour": null
@@ -80,8 +80,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "e66709a1bdef1940",
-  "glbHash": "e282df44ca31e3e9",
+  "geometryHash": "c8e44aac2ceed091",
+  "glbHash": "9652daa908d67028",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -90,7 +90,7 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.003,
+    "mesh": 0.007,
     "bake": 0.0,
     "render": 0.0
   }

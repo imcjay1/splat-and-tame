@@ -9,7 +9,7 @@
   "tier": "F",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 1016,
+  "sharedTris": 500,
   "tags": [
     "machine",
     "floating"
@@ -32,9 +32,9 @@
     5.0
   ],
   "meshSizeStuds": [
-    4.5,
+    5.0,
     1.75,
-    4.5
+    5.0
   ],
   "pivotOffset": [
     -0.0,
@@ -43,10 +43,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 1016,
+  "tris": 500,
   "budget": 900,
-  "overBudget": true,
-  "voxelCount": 689,
+  "overBudget": false,
+  "voxelCount": 772,
   "roles": [
     "accent",
     "bark.light",
@@ -65,13 +65,13 @@
       "name": "M_Nest_Bowl",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 1016,
+      "tris": 500,
       "transparency": 0.0,
       "role": null,
       "size": [
-        4.5,
+        5.0,
         1.75,
-        4.5
+        5.0
       ],
       "centre": [
         0.0,
@@ -84,8 +84,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "16b268deb5b0ed1f",
-  "glbHash": "dd128fd022426953",
+  "geometryHash": "29156fa2a3969894",
+  "glbHash": "4b428ae8fba8b04d",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -93,7 +93,7 @@
     "glb": "assets/kit/meshes/M_Nest_Bowl.glb"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.005,
     "mesh": 0.001,
     "bake": 0.0,
     "render": 0.0

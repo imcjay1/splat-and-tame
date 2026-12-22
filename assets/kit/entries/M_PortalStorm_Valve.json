@@ -1,15 +1,15 @@
 {
-  "name": "M_PortalStorm_Bolt",
-  "kitId": "M_PortalStorm_Bolt",
+  "name": "M_PortalStorm_Valve",
+  "kitId": "M_PortalStorm_Valve",
   "def": "tools/voxel/defs/machines/M_PortalStorm.py",
-  "variant": "Bolt",
+  "variant": "Valve",
   "group": "machines",
   "category": "prop",
   "example": false,
   "tier": "S",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 56,
+  "sharedTris": 68,
   "tags": [
     "machine",
     "floating"
@@ -32,23 +32,25 @@
     6.0
   ],
   "meshSizeStuds": [
-    2.0,
-    3.5,
-    1.0
+    4.0,
+    4.0,
+    4.0
   ],
   "pivotOffset": [
-    -0.0,
-    -27.25,
-    -1.5
+    8.5,
+    -24.0,
+    -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 56,
+  "tris": 68,
   "budget": 2600,
   "overBudget": false,
-  "voxelCount": 26,
+  "voxelCount": 168,
   "roles": [
-    "glow"
+    "accent",
+    "accent.light",
+    "metal.light"
   ],
   "atlas": {
     "width": 1024,
@@ -57,40 +59,38 @@
   },
   "parts": [
     {
-      "name": "M_PortalStorm_Bolt_Glow",
-      "material": "Neon",
-      "textured": false,
-      "tris": 56,
+      "name": "M_PortalStorm_Valve",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 68,
       "transparency": 0.0,
-      "role": "glow",
+      "role": null,
       "size": [
-        2.0,
-        3.5,
-        1.0
+        4.0,
+        4.0,
+        4.0
       ],
       "centre": [
-        0.0,
-        27.25,
-        1.5
+        -8.5,
+        24.0,
+        0.0
       ],
-      "colour": {
-        "storm_a": "#3FE0D0"
-      }
+      "colour": null
     }
   ],
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "9e4af4fc82eed984",
-  "glbHash": "e7d7e8982131dfc0",
+  "geometryHash": "da1af9bb5e60f0b1",
+  "glbHash": "da40b4cca91e1996",
   "textureHash": {},
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/M_PortalStorm_Bolt.glb"
+    "glb": "assets/kit/meshes/M_PortalStorm_Valve.glb"
   },
   "timings": {
-    "build": 0.0,
+    "build": 0.001,
     "mesh": 0.003,
     "bake": 0.0,
     "render": 0.0

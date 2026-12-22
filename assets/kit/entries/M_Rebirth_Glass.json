@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 696,
+  "sharedTris": 560,
   "tags": [
     "machine",
     "floating"
@@ -43,13 +43,12 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 696,
+  "tris": 560,
   "budget": 1500,
   "overBudget": false,
-  "voxelCount": 624,
+  "voxelCount": 616,
   "roles": [
     "accent",
-    "accent.light",
     "glow",
     "gold",
     "gold.dark",
@@ -65,7 +64,7 @@
       "name": "M_Rebirth_Glass",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 688,
+      "tris": 552,
       "transparency": 0.0,
       "role": null,
       "size": [
@@ -105,8 +104,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "5d190922f204c6b8",
-  "glbHash": "2939b2895111bb0f",
+  "geometryHash": "e2ab2db0d04acb19",
+  "glbHash": "5ea7dbf1c5782582",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -114,7 +113,7 @@
     "glb": "assets/kit/meshes/M_Rebirth_Glass.glb"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.005,
     "mesh": 0.002,
     "bake": 0.0,
     "render": 0.0

@@ -9,7 +9,7 @@
   "tier": "F",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 770,
+  "sharedTris": 266,
   "tags": [
     "machine",
     "floating"
@@ -34,7 +34,7 @@
   "meshSizeStuds": [
     4.5,
     2.25,
-    4.5
+    5.0
   ],
   "pivotOffset": [
     -0.25,
@@ -43,10 +43,10 @@
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 770,
+  "tris": 266,
   "budget": 900,
   "overBudget": false,
-  "voxelCount": 1452,
+  "voxelCount": 1336,
   "roles": [
     "accent2",
     "bark",
@@ -63,13 +63,13 @@
       "name": "M_Nest_Body",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 770,
+      "tris": 266,
       "transparency": 0.0,
       "role": null,
       "size": [
         4.5,
         2.25,
-        4.5
+        5.0
       ],
       "centre": [
         0.25,
@@ -82,8 +82,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "e16cfe2fd61f0c6a",
-  "glbHash": "1dd9995d3d03c31a",
+  "geometryHash": "9c67582e8709c1de",
+  "glbHash": "673c053f44a15985",
   "textureHash": {},
   "spec": {},
   "sockets": null,

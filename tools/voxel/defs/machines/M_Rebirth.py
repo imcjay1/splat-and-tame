@@ -30,7 +30,6 @@ def build(g, ctx):
                 m = m[::-1]
             g.fill(m, "sky")
         g.fill(disc(g, "z", 10, 20, 10.0, 4, 8, inner=8.2) & (g.Y >= 8), "gold")
-        g.fill(disc(g, "z", 10, 20, 9.2, 3, 9, inner=8.2) & (g.Y >= 10), "gold.dark")
         g.box(8, 29, 3, 12, 32, 9, "sky")                                 # cap the star floats from
         g.box(8, 31, 3, 12, 32, 9, "gold")
         lit(g, "sky", foot=False)
@@ -39,13 +38,11 @@ def build(g, ctx):
             g.fill(disc(g, "y", 10, 6, 4.6, y0, y0 + 1), "gold")
             g.fill(disc(g, "y", 10, 6, 3.2, y0 - 1 if y0 < 20 else y0 + 1, y0 if y0 < 20 else y0 + 2), "gold.dark")
         for k in range(6):
-            r = (3.9, 3.9, 3.6, 2.8, 1.9, 1.2)[k]
+            r = (3.6, 3.6, 3.6, 2.6, 2.6, 1.5)[k]
             for y in (14 + k, 25 - k):
                 g.fill(disc(g, "y", 10, 6, r, y, y + 1), "ice.light" if k > 2 else "accent")
-        for y in (16, 23):
-            g.fill(disc(g, "y", 10, 6, 3.7, y, y + 1), "accent.light")
-        for x, z in ((6, 3), (13, 3), (6, 8), (13, 8)):                   # four rods
-            g.box(x, 14, z, x + 1, 26, z + 1, "gold.dark")
+        for x in (5, 14):                                                 # two rods
+            g.box(x, 14, 5, x + 1, 26, 7, "gold.dark")
         g.box(9, 19, 5, 11, 21, 7, "glow")
     elif v == "Tick":
         for a in (90, 210, 330):

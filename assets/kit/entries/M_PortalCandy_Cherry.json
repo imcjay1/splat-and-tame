@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 124,
+  "sharedTris": 84,
   "tags": [
     "machine",
     "floating"
@@ -32,21 +32,21 @@
     6.0
   ],
   "meshSizeStuds": [
+    2.0,
     3.0,
-    3.0,
-    3.0
+    2.5
   ],
   "pivotOffset": [
     -0.0,
-    -27.5,
-    -0.0
+    -25.5,
+    -1.75
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 124,
+  "tris": 84,
   "budget": 3200,
   "overBudget": false,
-  "voxelCount": 90,
+  "voxelCount": 62,
   "roles": [
     "berry",
     "berry.light",
@@ -62,18 +62,18 @@
       "name": "M_PortalCandy_Cherry",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 124,
+      "tris": 84,
       "transparency": 0.0,
       "role": null,
       "size": [
+        2.0,
         3.0,
-        3.0,
-        3.0
+        2.5
       ],
       "centre": [
         0.0,
-        27.5,
-        0.0
+        25.5,
+        1.75
       ],
       "colour": null
     }
@@ -81,8 +81,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "3b07d017496786e7",
-  "glbHash": "03af819093b32e4f",
+  "geometryHash": "e731b055bc207244",
+  "glbHash": "c3d5056e41965d9f",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -91,7 +91,7 @@
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.003,
+    "mesh": 0.007,
     "bake": 0.0,
     "render": 0.0
   }

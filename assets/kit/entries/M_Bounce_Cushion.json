@@ -42,7 +42,7 @@
   ],
   "pivotOffset": [
     -0.0,
-    -1.25,
+    -1.0,
     -0.0
   ],
   "groundY": null,
@@ -76,7 +76,7 @@
       ],
       "centre": [
         0.0,
-        1.25,
+        1.0,
         0.0
       ],
       "colour": null
@@ -85,8 +85,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "f599c0f2047bb873",
-  "glbHash": "e20cf0297193fdee",
+  "geometryHash": "21e032150e50eb66",
+  "glbHash": "f3fa4824f5a33f23",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -94,7 +94,7 @@
     "glb": "assets/kit/meshes/M_Bounce_Cushion.glb"
   },
   "timings": {
-    "build": 0.001,
+    "build": 0.0,
     "mesh": 0.001,
     "bake": 0.0,
     "render": 0.0

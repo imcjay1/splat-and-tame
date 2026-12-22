@@ -12,9 +12,9 @@
 
 local Logic = {}
 
-Logic.PERIOD = { FireRate = 8, BlasterRange = 9, PaintStrength = 6, PenSpace = 8, PetPower = 6, PetRange = 7, Forge = 10, Skill = 12, Podium123 = 9, PortalMeadow = 10, PortalCandy = 8, PortalCrystal = 9, PortalStorm = 9, Rebirth = 10, Gift = 5, Luck = 8, Index = 7, Nest = 6, Showcase = 12, SpawnPad = 6, Chest = 6, Waypoint = 6, Bounce = 5, StoreA = 16, StoreB = 12 }
+Logic.PERIOD = { FireRate = 8, BlasterRange = 9, PaintStrength = 6, PenSpace = 8, PetPower = 6, PetRange = 7, Forge = 10, Skill = 12, Podium123 = 9, PortalMeadow = 10, PortalCandy = 8, PortalCrystal = 9, PortalStorm = 9, Rebirth = 10, Gift = 5, Luck = 8, Index = 7, Nest = 6, Showcase = 12, SpawnPad = 6, Chest = 6, Waypoint = 6, Bounce = 5, StoreA = 16, StoreB = 24 }
 -- how long the performance after a use lasts
-Logic.USE = { FireRate = 1.6, BlasterRange = 1.8, PaintStrength = 1.8, PenSpace = 1.8, PetPower = 1.7, PetRange = 1.8, Forge = 2.6, Skill = 2.4, Rebirth = 2.8, Gift = 2.2, Luck = 3, Nest = 1.6, SpawnPad = 1.4, Chest = 1.2, Waypoint = 1.4, Bounce = 0.9 }
+Logic.USE = { FireRate = 1.6, BlasterRange = 1.8, PaintStrength = 1.8, PenSpace = 1.8, PetPower = 1.7, PetRange = 1.8, Forge = 2.6, Skill = 2.4, Rebirth = 2.8, Gift = 2.2, Luck = 3.3, Nest = 1.6, SpawnPad = 1.4, Chest = 1.2, Waypoint = 1.4, Bounce = 0.9 }
 
 local PI = math.pi
 local TAU = math.pi * 2
@@ -87,7 +87,7 @@ local function lastShot(s: number): number
 	local x = clamp01((s - 0.4) / 4.8)
 	return if s < 0.4 then -1 else math.min(SHOTS - 1, math.floor(SHOTS * x * x + 0.000001))
 end
-local function fireRate(part: string, i: number, t: number, near: number, use: number, grow: number)
+local function fireRate(part: string, i: number, t: number, near: number, use: number, grow: number): ...number
 	local s = t % 8
 	local n = lastShot(s)
 	local since = if n < 0 then 9 else s - shotTime(n)
@@ -133,13 +133,13 @@ local function fireRate(part: string, i: number, t: number, near: number, use: n
 		end
 		-- along the barrel first, then a hop into the bucket
 		local hop = clamp01((u - 0.45) / 0.55)
-		return 4 * math.min(1, u / 0.45) + 2.25 * hop, 5.5 * hop * (1 - hop) - 0.9 * hop, 0, hop * 4, 0, hop * 6
+		return 4 * math.min(1, u / 0.45) + 2.25 * hop, 11 * hop * (1 - hop) - 0.9 * hop, 0, hop * 4, 0, hop * 6
 	end
 	return 0, 0, 0, 0, 0, 0
 end
 
 -- Range. The tubes come out at 0.8 and 1.7 s and snap home at 7.2 s.
-local function blasterRange(part: string, t: number, near: number, use: number, grow: number)
+local function blasterRange(part: string, t: number, near: number, use: number, grow: number): ...number
 	local s = t % 9
 	local w = over(use, 1.8)
 	local reach = 1 + 0.3 * grow -- the lens stays over its own plot, whatever the level
@@ -158,7 +158,7 @@ local function blasterRange(part: string, t: number, near: number, use: number, 
 		local perf = (reach + 0.2) * spring(use - (if first then 0.4 else 0.55), 17, 8) * (1 - fall(seg(use, 1.45, 1.65)))
 		return mix(x, perf, w), 0, 0, 0, 0, 0
 	elseif part == "Crank" then
-		local turns = 2 * smooth(seg(s, 0.8, 2.5)) - 2 * out(seg(s, 7.15, 7.7))
+		local turns = 2 * smooth(seg(s, 0.8, 2.5)) - 2 * out(seg(s, 7.15, 8.3))
 		return 0, 0, 0, 0, 0, -TAU * (turns + 2 * smooth(use / 1.7) * (if use < 1.8 then 1 else 0))
 	end
 	return 0, 0, 0, 0, 0, 0
@@ -174,7 +174,7 @@ local function plate(s: number, near: number, use: number): number
 	perf = mix(mix(perf, 1.5, out(seg(use, 0.55, 0.9))), -1.1, fall(seg(use, 0.95, 1.08)))
 	return mix(y, perf, over(use, 1.8))
 end
-local function paintPress(part: string, i: number, t: number, near: number, use: number, grow: number)
+local function paintPress(part: string, i: number, t: number, near: number, use: number, grow: number): ...number
 	local s = t % 6
 	local y = plate(s, near, use)
 	if part == "Ram" then
@@ -198,7 +198,7 @@ local function paintPress(part: string, i: number, t: number, near: number, use:
 end
 
 -- Pen Space. The pup bumps the left side at 1.4 s and the right side at 3.8 s.
-local function penSpace(part: string, t: number, near: number, use: number, grow: number)
+local function penSpace(part: string, t: number, near: number, use: number, grow: number): ...number
 	local s = t % 8
 	local w = over(use, 1.8)
 	local wide = 0.4 * (grow - 1)
@@ -232,7 +232,7 @@ local function press(s: number, near: number): number
 	local down = 1 - smooth(seg(s, 2.8, 3.8))
 	return (up + shake) * down + 0.18 * hump(s, 3.8, 4) + near * 1.3 * smooth(seg(s, 4.3, 4.7)) * (1 - smooth(seg(s, 4.8, 5.3)))
 end
-local function petPower(part: string, t: number, near: number, use: number, grow: number)
+local function petPower(part: string, t: number, near: number, use: number, grow: number): ...number
 	local s = t % 6
 	local w = over(use, 1.7)
 	local y = press(s, near)
@@ -255,7 +255,7 @@ local function petPower(part: string, t: number, near: number, use: number, grow
 end
 
 -- Pet Range. The ring goes out at 2.6 s; something answers at 3.5 s.
-local function petRange(part: string, t: number, near: number, use: number, grow: number, look: number)
+local function petRange(part: string, t: number, near: number, use: number, grow: number, look: number): ...number
 	local s = t % 7
 	local w = over(use, 1.8)
 	if part == "Head" then
@@ -283,14 +283,14 @@ end
 
 -- Fusion Forge. Pink drops at 1.9 s, blue at 2.8 s; stamps at 4.5, 5.0 and 5.85 s; the star is out from 6.3 to 9.3 s.
 local function stamp(s: number, a: number, depth: number): number
-	return -depth * fall(seg(s, a - 0.12, a)) * (1 - smooth(seg(s, a + 0.08, a + 0.32)))
+	return -depth * fall(seg(s, a - 0.15, a)) * (1 - smooth(seg(s, a + 0.08, a + 0.32)))
 end
 local function ramY(s: number, near: number, use: number): number
 	local y = stamp(s, 4.5, 2.4) + stamp(s, 5, 2.5) + stamp(s, 5.85, 2.8) + 0.4 * hump(s, 4, 4.4) + 0.6 * hump(s, 5.3, 5.75) + 0.1 * near * sin(s * TAU / 5)
 	local perf = stamp(use, 0.35, 2.4) + stamp(use, 0.65, 2.5) + stamp(use, 0.95, 2.6) + stamp(use, 1.3, 2.9) + 0.5 * hump(use, 0, 0.24)
 	return mix(y, perf, over(use, 2.6))
 end
-local function forge(part: string, i: number, t: number, near: number, use: number)
+local function forge(part: string, i: number, t: number, near: number, use: number): ...number
 	local s = t % 10
 	local w = over(use, 2.6)
 	if part == "ArmL" or part == "ArmR" then
@@ -334,7 +334,7 @@ local function forge(part: string, i: number, t: number, near: number, use: numb
 end
 
 -- Skill Shrine. Three rings click round (6, 4 and 2 notches), all home by 7.6 s; the crown jumps at 8.4 s.
-local function skill(part: string, i: number, t: number, near: number, use: number)
+local function skill(part: string, i: number, t: number, near: number, use: number): ...number
 	local s = t % 12
 	local w = over(use, 2.4)
 	local spin = if use < 2.4 then smooth(seg(use, 0.05, 1.4)) else 0
@@ -360,7 +360,7 @@ local function skill(part: string, i: number, t: number, near: number, use: numb
 end
 
 -- Winners' podium. The cannons pop at 5 and 5.35 s; a flag runs up each pole after its bang and slips down again.
-local function podium(part: string, i: number, t: number, near: number)
+local function podium(part: string, i: number, t: number, near: number): ...number
 	local s = t % 9
 	local a = 4.65 + 0.35 * i
 	local side = if i == 1 then 1 else -1
@@ -378,7 +378,7 @@ local function podium(part: string, i: number, t: number, near: number)
 end
 
 -- Portals. near does the welcoming: the flower opens, the shards join, the coils race.
-local function portalMeadow(part: string, i: number, t: number, near: number)
+local function portalMeadow(part: string, i: number, t: number, near: number): ...number
 	local s = t % 10
 	local breath = 0.04 * sin(TAU * s / 5)
 	if part == "PetalA" then
@@ -394,7 +394,7 @@ local function portalMeadow(part: string, i: number, t: number, near: number)
 	return 0, 0, 0, 0, 0, 0
 end
 
-local function portalCandy(part: string, i: number, t: number, near: number)
+local function portalCandy(part: string, i: number, t: number, near: number): ...number
 	local s = t % 8
 	if part == "Lolli" then
 		-- wound up in five clicks, then let go: a turn and a half back past zero, and home
@@ -412,7 +412,7 @@ local function portalCandy(part: string, i: number, t: number, near: number)
 end
 
 -- Shard i of 7 round the arch: its own angle, drifting out from the centre and back; joined when a player is near.
-local function portalCrystal(part: string, i: number, t: number, near: number)
+local function portalCrystal(part: string, i: number, t: number, near: number): ...number
 	local s = t % 9
 	if part == "Shard" then
 		local home = (4 - i) * 0.435
@@ -428,7 +428,7 @@ local function portalCrystal(part: string, i: number, t: number, near: number)
 end
 
 -- Under pressure: the coils squeeze down in five strokes, the needle follows with a lag, the valves lift at 6 s.
-local function portalStorm(part: string, i: number, t: number, near: number)
+local function portalStorm(part: string, i: number, t: number, near: number): ...number
 	local s = t % 9
 	local load = notches(s, 1, 5.4, 5) / 5 * (1 - smooth(seg(s, 6, 6.9)))
 	if part == "Coil" then
@@ -451,7 +451,7 @@ end
 ------------------------------------------------------------------------ plots
 
 -- Rebirth. Leans back at 2 s, over by 3.6 s; a gem clicks round the ring every second.
-local function rebirth(part: string, t: number, near: number, use: number)
+local function rebirth(part: string, t: number, near: number, use: number): ...number
 	local s = t % 10
 	local spun = if use < 2.8 then smooth(seg(use, 0.25, 2.1)) else 0
 	if part == "Glass" then
@@ -459,7 +459,7 @@ local function rebirth(part: string, t: number, near: number, use: number)
 		local over_ = PI * back(seg(s, 2.4, 3.6)) + PI * back(seg(s, 7.4, 8.6)) - 0.22 * hump(s, 6.6, 7.5)
 		return 0, 0.08 * near * sin(TAU * s / 5), 0, 0, 0, lean + over_ + TAU * 3 * spun - 0.3 * hump(use, 0, 0.35)
 	elseif part == "Tick" then
-		return 0, 0, 0, 0, 0, -TAU / 3 * notches(s, 0, 9.6, 8) / 8 - TAU / 3 * 2 * spun
+		return 0, 0, 0, 0, 0, -TAU * notches(s, 0, 9.6, 8) / 8 - TAU * spun
 	elseif part == "Orb" then
 		return 0, 0.35 * sin(TAU * s / 5) + 0.6 * hump(s, 3.4, 4.2) + 0.6 * hump(s, 8.4, 9.2) + 2.2 * hump(use, 1.4, 2.6), 0, 0,
 			TAU * smooth(seg(s, 3.4, 4.6)) + (if use < 2.8 then TAU * 2 * smooth(seg(use, 1.2, 2.6)) else 0), 0, 1 + 0.15 * near + 0.4 * hump(use, 1.4, 2.6)
@@ -468,7 +468,7 @@ local function rebirth(part: string, t: number, near: number, use: number)
 end
 
 -- Daily gift. Ready (on = 1): two peeks, a shove, a slam. Not ready: asleep, breathing. Claimed: wide open.
-local function gift(part: string, t: number, near: number, use: number, on: number)
+local function gift(part: string, t: number, near: number, use: number, on: number): ...number
 	local s = t % 5
 	local w = over(use, 2.2)
 	local eager = on * (1 - w)
@@ -486,36 +486,36 @@ local function gift(part: string, t: number, near: number, use: number, on: numb
 		return 0, up + leap, -0.35 * eager * hump(s, 2.5, 3.5) - 1.2 * w * hump(use, 0.2, 1.8), 0, 0.5 * eager * sin(s * 9) * hump(s, 2.5, 3.5) + w * TAU * smooth(seg(use, 0.3, 1.5)), 0, 0.85 + 0.35 * w
 	elseif part == "Eyelids" then
 		-- asleep: shut. awake: gone, with a blink at 4.2 s
-		local shut = on < 0.5 and w < 0.1 or s > 4.15 and s < 4.3
+		local shut = (on < 0.5 and w < 0.1) or (s > 4.15 and s < 4.3)
 		return 0, 0, -0.08, 0, 0, 0, if shut then 1 else 0.02
 	end
 	return 0, 0, 0, 0, 0, 0
 end
 
 -- Luck. The wheel runs down like a real one: fast, slower, and lands on the pointer at 5.2 s.
-local function luck(part: string, i: number, t: number, near: number, use: number)
+local function luck(part: string, i: number, t: number, near: number, use: number): ...number
 	local s = t % 8
 	local run = seg(s, 0.6, 5.2)
 	local turn = 3 * (1 - (1 - run) ^ 3)
-	local extra = if use < 3 then 4 * (1 - (1 - seg(use, 0.05, 2.3)) ^ 3) else 0
+	local extra = if use < 3.3 then 4 * (1 - (1 - seg(use, 0.05, 2.3)) ^ 3) else 0
 	if part == "Clover" then
 		return 0, 0, 0, 0, 0, -TAU * (turn + extra) + 0.12 * ring(s - 5.2, 11, 3.5) + 0.05 * hump(s, 0.2, 0.6), 1 + 0.08 * near + 0.1 * hump(s, 5.3, 5.9)
 	elseif part == "Flap" then
 		-- flicked by each leaf edge, less often as the wheel slows
 		local click = (turn + extra) * 8 % 1
-		local live = if s > 0.6 and s < 5.2 or use < 2.3 then 1 else 0
+		local live = if (s > 0.6 and s < 5.2) or use < 2.3 then 1 else 0
 		return 0, 0, 0, 0, 0, live * 0.5 * (1 - click) ^ 3 + 0.3 * ring(s - 5.2, 20, 6)
 	elseif part == "Coin" then
 		local a = 5.35
 		local u = if i == 1 then seg(s, a, a + 1.1) else 0
-		if use < 3 then
+		if use < 3.3 then
 			u = seg(use, 1.6 + 0.2 * i, 2.6 + 0.2 * i)
 		end
 		if u <= 0 or u >= 1 then
 			return 0, 0, 0, 0, 0, 0
 		end
 		local dx = 0
-		if use < 3 then
+		if use < 3.3 then
 			dx = (i - 2) * 1.1 * u * (1 - u) * 4
 		end
 		return dx, 9.5 * u * (1 - u) * 1.35, 0.9 * u * (1 - u) * 4, TAU * 2 * u, 0, 0
@@ -524,7 +524,7 @@ local function luck(part: string, i: number, t: number, near: number, use: numbe
 end
 
 -- Index. A leaf is hinged on the spine: 0 lies on the right, minus pi on the left.
-local function index(part: string, i: number, t: number, near: number)
+local function index(part: string, i: number, t: number, near: number): ...number
 	local s = t % 7
 	if part == "Page" then
 		local a = if i == 1 then 1 else 4.3
@@ -546,7 +546,7 @@ local function index(part: string, i: number, t: number, near: number)
 end
 
 -- Paint Nest. on = 1 when a pod is ready: the dream gets lively.
-local function nest(part: string, i: number, t: number, near: number, use: number, on: number)
+local function nest(part: string, i: number, t: number, near: number, use: number, on: number): ...number
 	local s = t % 6
 	local rock = sin((s - 1) * 7) * hump(s, 1, 3.7)
 	local wild = sin(s * TAU * 2) * (0.6 + 0.4 * sin(TAU * s / 3))
@@ -560,7 +560,7 @@ local function nest(part: string, i: number, t: number, near: number, use: numbe
 end
 
 -- Showcase. The stage pauses at each quarter so the animal is seen; the lamps bow in a wave.
-local function showcase(part: string, i: number, t: number, near: number)
+local function showcase(part: string, i: number, t: number, near: number): ...number
 	local s = t % 12
 	if part == "Turn" then
 		local q = math.floor(s / 3)
@@ -574,7 +574,7 @@ local function showcase(part: string, i: number, t: number, near: number)
 	return 0, 0, 0, 0, 0, 0
 end
 
-local function spawnPad(part: string, i: number, t: number, near: number, use: number)
+local function spawnPad(part: string, i: number, t: number, near: number, use: number): ...number
 	local s = t % 6
 	if part == "Ring" then
 		return 0, 0.03 + 0.22 * hump(s, 1, 1.7) + 0.4 * hump(use, 0, 0.5), 0, 0, TAU / 4 * back(seg(s, 1.1, 1.9)), 0
@@ -589,7 +589,7 @@ end
 ------------------------------------------------------------------------ stages (light: one clear motion each)
 
 -- Chest. on = 1 once this player has opened it: the lid stays up and the paint lies still.
-local function chest(part: string, t: number, near: number, use: number, on: number)
+local function chest(part: string, t: number, near: number, use: number, on: number): ...number
 	local s = t % 6
 	local crack = (0.3 + 0.25 * near) * hump(s, 1.4, 2.6) ^ 0.6 + 0.07 * hump(s, 0.7, 1) + 0.05 * hump(s, 2.6, 2.8)
 	local pop = 1.75 * spring(use - 0.05, 12, 4.5)
@@ -602,17 +602,17 @@ local function chest(part: string, t: number, near: number, use: number, on: num
 	return 0, 0, 0, 0, 0, 0
 end
 
-local function waypoint(part: string, t: number, near: number, use: number)
+local function waypoint(part: string, t: number, near: number, use: number): ...number
 	local s = t % 6
 	if part == "Ring" then
-		return 0, 0.02 + (0.22 + 0.2 * near) * hump(s, 1, 2.4) + 0.9 * hump(use, 0, 0.9), 0, 0, TAU / 8 * back(seg(s, 1.3, 2.1)) + (if use < 1.4 then TAU * smooth(use / 1.3) else 0), 0
+		return 0, 0.02 + (0.22 + 0.2 * near) * hump(s, 1, 2.4) + 0.9 * hump(use, 0, 0.9), 0, 0, TAU / 4 * back(seg(s, 1.3, 2.1)) + (if use < 1.4 then TAU * smooth(use / 1.3) else 0), 0
 	elseif part == "Star" then
 		return 0, 0.02 + 0.08 * near * hump(s, 2.2, 3), 0, 0, -TAU / 4 * back(seg(s, 2.2, 3.1)), 0
 	end
 	return 0, 0, 0, 0, 0, 0
 end
 
-local function bounce(part: string, t: number, near: number, use: number)
+local function bounce(part: string, t: number, near: number, use: number): ...number
 	local s = t % 5
 	-- stepped on: straight down, then thrown up; left alone it breathes in and pops once a loop
 	local idle = -0.34 * smooth(seg(s, 1.2, 1.9)) * (1 - seg(s, 2.2, 2.24)) + 0.45 * ring(s - 2.22, 21, 6)
@@ -628,13 +628,13 @@ end
 ------------------------------------------------------------------------ the store
 
 -- A drop climbs from the rim in 4 s, swelling in and shrinking away, a third of the way round as it goes.
-local function drop(i: number, n: number, t: number, high: number, wide: number)
+local function drop(i: number, n: number, t: number, high: number, wide: number): ...number
 	local u = (t / 8 + i / n) % 1
 	local a = TAU * (i / n + u * 0.4)
 	local r = wide * (1 - 0.25 * u)
 	return r * sin(a), high * u * u * (0.6 + 0.4 * u), r * cos(a), 0, a, 0.35 * sin(TAU * u), math.max(0.02, math.min(1, 6 * u) * math.min(1, 4 * (1 - u)))
 end
-local function storeA(part: string, i: number, t: number, near: number)
+local function storeA(part: string, i: number, t: number, near: number): ...number
 	local s = t % 16
 	if part == "Turn" then
 		return 0, 0, 0, 0, TAU * (s / 16) + 0.18 * sin(TAU * s / 8), 0
@@ -644,13 +644,13 @@ local function storeA(part: string, i: number, t: number, near: number)
 		-- the two sweep across each other, meet on the item and hold there
 		local side = if i == 1 then 1 else -1
 		local sweep = sin(TAU * s / 8) * (1 - 0.7 * near)
-		return 0, 0, 0, -0.5 + 0.12 * sin(TAU * s / 16 * 3) - 0.15 * near, side * (-0.85 + 0.35 * sweep), 0
+		return 0, 0, 0, -0.5 + 0.12 * sin(TAU * s / 16 * 3) - 0.15 * near, side * (0.83 - 0.35 * sweep), 0
 	elseif part == "DropA" or part == "DropB" then
 		return drop(i, 6, t, 11, 6.2)
 	end
 	return 0, 0, 0, 0, 0, 0
 end
-local function storeB(part: string, i: number, t: number, near: number)
+local function storeB(part: string, i: number, t: number, near: number): ...number
 	local s = t % 12
 	if part == "Turn" then
 		local q = math.floor(s / 3)
@@ -663,7 +663,7 @@ end
 
 ------------------------------------------------------------------------ the one door
 
-function Logic.pose(kind: string, part: string, i: number, t: number, near: number, use: number, grow: number, on: number, look: number)
+function Logic.pose(kind: string, part: string, i: number, t: number, near: number, use: number, grow: number, on: number, look: number): ...number
 	if part == "Body" then
 		return 0, 0, 0, 0, 0, 0
 	elseif kind == "FireRate" then

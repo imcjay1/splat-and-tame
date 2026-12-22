@@ -9,7 +9,7 @@
   "tier": "S",
   "texture": "shared",
   "textureReason": "META['texture']",
-  "sharedTris": 3026,
+  "sharedTris": 2998,
   "tags": [
     "machine",
     "floating"
@@ -33,20 +33,20 @@
   ],
   "meshSizeStuds": [
     24.0,
-    26.5,
+    25.5,
     6.0
   ],
   "pivotOffset": [
     -0.0,
-    -13.25,
+    -12.75,
     -0.0
   ],
   "groundY": null,
   "closedSides": [],
-  "tris": 3026,
+  "tris": 2998,
   "budget": 3200,
   "overBudget": false,
-  "voxelCount": 12768,
+  "voxelCount": 12180,
   "roles": [
     "berry",
     "choc",
@@ -69,17 +69,17 @@
       "name": "M_PortalCandy_Body",
       "material": "SmoothPlastic",
       "textured": true,
-      "tris": 2292,
+      "tris": 2290,
       "transparency": 0.0,
       "role": null,
       "size": [
         24.0,
-        26.5,
+        25.5,
         6.0
       ],
       "centre": [
         0.0,
-        13.25,
+        12.75,
         0.0
       ],
       "colour": null
@@ -88,7 +88,7 @@
       "name": "M_PortalCandy_Body_Jelly",
       "material": "Glass",
       "textured": true,
-      "tris": 658,
+      "tris": 632,
       "transparency": 0.25,
       "role": "jelly",
       "size": [
@@ -126,8 +126,8 @@
   "collision": [],
   "collisionMode": "none",
   "collisionLimit": 12,
-  "geometryHash": "0f1dc4216b421a39",
-  "glbHash": "d7cb1fb86cc7afd6",
+  "geometryHash": "2a74b8a36a22cb76",
+  "glbHash": "2fd547417f5ced05",
   "textureHash": {},
   "spec": {},
   "sockets": null,
@@ -135,8 +135,8 @@
     "glb": "assets/kit/meshes/M_PortalCandy_Body.glb"
   },
   "timings": {
-    "build": 0.007,
-    "mesh": 0.009,
+    "build": 0.011,
+    "mesh": 0.018,
     "bake": 0.0,
     "render": 0.0
   }

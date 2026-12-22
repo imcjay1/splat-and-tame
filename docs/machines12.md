@@ -72,3 +72,37 @@ Growth 1, 2, 3: longer barrel; longer reach; weights on the press; wider pen; mo
 `M_StoreA`: hero, 14 x 14 studs, slot up to 14 studs tall, turning stage, two lamps sweeping light over the item, paint
 drops drifting up round it. `M_StoreB`: 8 x 8 studs, turning stage and one ring of drops, for a row of three. Both have a
 `Mount` joint in the spec (the item stands on it and turns with the stage).
+
+## Decisions passed on by the orchestrator (22 Dec)
+
+1. Stands and Index: we make the object; the signs agent draws the faces at the old sockets. The faces have not moved:
+   stand plate 7 x 4 at (0, 7, 3) facing +Z; Index plate 8 x 5 at (0, 8.5, -3) facing -Z.
+2. The 3D island names stand on the hub portals from y 29.5. Nothing of ours passes y 29, moving parts included
+   (measured with `_film.py --reach`: Meadow 29.0, Candy 28.9, Crystal 26.7, Storm 28.5).
+3. No cloud and no bolt on the Thunderhead portal (the sign has the lightning), no crown on the podium (the sign has
+   three). Instead: Thunderhead is a **gate under pressure** (the coils squeeze, a needle climbs a dial into the red, two
+   valves lift and it sighs), and on the podium a **flag runs up each pole** after its cannon fires.
+4. Clear of the sign posts: Forge reaches x 61 (sign 62.5); Skill shrine reaches x 96.4 and z 22 plus or minus 6.8 (sign
+   posts x 97.5, z plus or minus 11.5); nothing of ours is near the Pet Pods sign.
+
+## As built
+
+- 25 machines, 110 KitIds, all on the shared atlas. `assets/kit/previews/contact_machines12.png` (models),
+  `contact_machines12_motion.png` (every loop and every performance).
+- One def file per machine: META variants are its parts, MACHINE holds joints, parents, spots. `_spec.py` writes
+  `MachineSpec.luau`: run it after touching a MACHINE table.
+- `_film.py` runs the real `MachineLogic.luau` through a small translator, so a strip shows what ships. Keep that file to
+  locals, arithmetic, `if` and `return`. `--reach` measures how far each machine gets, moving.
+- Growth: size 2 from a quarter of the levels, size 3 from two thirds (`MachineState.size`).
+- A machine asleep (far away, Reduce motion) stands in its pose at t = 0; the Studio tool builds it in that pose.
+- Showcase: your own rarest pet stands on it, on your own plot only (nothing on the client says what others have). It is
+  a client-side copy. The rim takes the rarity colour.
+- Podium: the three best players **on this server** by stage, then rebirths (leaderstats), as metal statues with their
+  names. The boards behind it rank other things; the all-time lists live on the server only.
+- Store: `M_Podium_Store_A` at (20, 0, 46) facing the fountain, `_B1` and `_B2` 13.5 studs either side. Moved in from
+  (30, 0, 40) because a lantern stands exactly there. Tag `StorePodium`, attributes `StoreItem` ("") and `StoreSlot`
+  (1 hero, 2, 3). Store code stands a client model on one with
+  `require(Client.World.Machines.Machines).show(podium, model)`: it is put on the stage and turns with it; `show(podium,
+  nil)` lets go of it (the caller destroys it). Slot sizes: 14 studs tall on A, about 7 on B.
+- `MachinesBuild.run()` replaces only visible parts of the old pieces; prompts, pads, tags, attributes, pivots and
+  collision stay. `undo()` puts the old art back.
