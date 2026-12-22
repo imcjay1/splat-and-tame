@@ -16,6 +16,7 @@ local TRIES = 3
 local known: { [string]: number } = {}
 local at: { [string]: number } = {}
 local asking: { [string]: boolean } = {}
+local trouble: { [string]: string } = {} -- "failed" | "off" (not on sale on Roblox): why there is no price
 local listeners: { [any]: () -> () } = {}
 local queued = false
 
@@ -32,6 +33,11 @@ function Prices.get(id: string): number?
 		return p.priceRobux
 	end
 	return nil
+end
+
+-- Why an item has no price: nil = still asking, "failed" = Roblox did not answer, "off" = not on sale there.
+function Prices.trouble(id: string): string?
+	return trouble[id]
 end
 
 -- Every price known now, for StoreView.paintbox.
@@ -60,15 +66,24 @@ local function tell()
 	end)
 end
 
-local function ask(p: any)
+local function ask(p: any, force: boolean?)
 	if asking[p.id] or p.robloxId <= 0 or p.retired == true then
+		return
+	end
+	-- a failure rests too: every redraw of the store asks, and an answer redraws the store
+	if trouble[p.id] ~= nil and force ~= true and os.clock() - (at[p.id] or 0) < FRESH_SECONDS then
 		return
 	end
 	if known[p.id] ~= nil and os.clock() - (at[p.id] or 0) < FRESH_SECONDS then
 		return
 	end
 	asking[p.id] = true
+	if trouble[p.id] ~= nil then
+		trouble[p.id] = nil
+		tell() -- asked again: the button says so
+	end
 	task.spawn(function()
+		local why = "failed"
 		for attempt = 1, TRIES do
 			local infoType = if p.kind == "Pass" then Enum.InfoType.GamePass else Enum.InfoType.Product
 			local ok, info = pcall(function()
@@ -81,6 +96,7 @@ local function ask(p: any)
 			end
 			local price = if ok and type(info) == "table" then (info :: any).PriceInRobux else nil
 			if type(price) == "number" and price > 0 then
+				why = ""
 				local changed = known[p.id] ~= price
 				known[p.id], at[p.id] = price, os.clock()
 				if changed then
@@ -88,19 +104,27 @@ local function ask(p: any)
 				end
 				break
 			end
+			if ok and type(info) == "table" and (info :: any).IsForSale == false then
+				why = "off"
+				break
+			end
 			task.wait(attempt * 2)
 		end
 		asking[p.id] = nil
+		if why ~= "" and known[p.id] == nil then
+			trouble[p.id], at[p.id] = why, os.clock()
+			tell()
+		end
 	end)
 end
 
--- Asks for the given items (nil = everything). Safe to call on every open.
-function Prices.load(ids: { string }?)
+-- Asks for the given items (nil = everything). Safe to call on every redraw. force: the player tapped "try again".
+function Prices.load(ids: { string }?, force: boolean?)
 	if ids ~= nil then
 		for _, id in ids do
 			local p = Deps.Config.ProductById[id]
 			if p ~= nil then
-				ask(p)
+				ask(p, force)
 			end
 		end
 		return

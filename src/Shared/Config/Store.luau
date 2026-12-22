@@ -38,8 +38,11 @@ local Store = {
 		weights = { Blendle = 60, Swatchtail = 30, Astrotter = 10 } :: { [string]: number },
 		fixedOrder = { "Blendle", "Swatchtail", "Astrotter" },
 		rounds = 2, -- round 1 the animals, round 2 their Gold versions
-		modelKey = "E_Pod_Masterpiece",
+		modelKey = "MasterpiecePod", -- ReplicatedStorage.EggTemplates.<this> (tools/studio/world/EggsBuild)
 	},
+
+	-- Where an item's model may be (ReplicatedStorage): the animals, and the pod's template.
+	modelFolders = { "CreatureModels", "EggTemplates" },
 
 	luckySplat = { luck = 5, floorTier = "Gold" },
 	serverBoost = {

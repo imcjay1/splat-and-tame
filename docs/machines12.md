@@ -100,7 +100,7 @@ drops drifting up round it. `M_StoreB`: 8 x 8 studs, turning stage and one ring 
 - Podium: the three best players **on this server** by stage, then rebirths (leaderstats), as metal statues with their
   names. The boards behind it rank other things; the all-time lists live on the server only.
 - Store: `M_Podium_Store_A` at (20, 0, 46) facing the fountain, `_B1` and `_B2` 13.5 studs either side. Moved in from
-  (30, 0, 40) because a lantern stands exactly there. Tag `StorePodium`, attributes `StoreItem` ("") and `StoreSlot`
+  (30, 0, 40) because a lantern stands exactly there. Tag `StorePodium`, attributes `StoreItem` (`MachinesBuild.STORE_ITEMS`), `Hero` and `StoreSlot`
   (1 hero, 2, 3). Store code stands a client model on one with
   `require(Client.World.Machines.Machines).show(podium, model)`: it is put on the stage and turns with it; `show(podium,
   nil)` lets go of it (the caller destroys it). Slot sizes: 14 studs tall on A, about 7 on B.

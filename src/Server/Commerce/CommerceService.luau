@@ -96,12 +96,13 @@ local function hasModel(modelKey: string): boolean
 	if devOpen() then
 		return true
 	end
-	local folder = ReplicatedStorage:FindFirstChild("CreatureModels")
-	if folder ~= nil and folder:FindFirstChild(modelKey) ~= nil then
-		return true
+	for _, name in Store.modelFolders do
+		local folder = ReplicatedStorage:FindFirstChild(name)
+		if folder ~= nil and folder:FindFirstChild(modelKey) ~= nil then
+			return true
+		end
 	end
-	local kit = ReplicatedStorage:FindFirstChild("StoreModels") -- the premium pod (tools/studio, eggs agent)
-	return kit ~= nil and kit:FindFirstChild(modelKey) ~= nil
+	return false
 end
 
 local function viewOf(s: any): StoreView.View

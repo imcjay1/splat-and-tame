@@ -36,6 +36,9 @@ M.PODIUM = CFrame.new(0, 0, 121) -- before the TOP PLAYERS boards at z 136, faci
 local FOUNTAIN = Vector3.new(0, 0, 22)
 M.STORE = CFrame.lookAt(Vector3.new(20, 0, 46), Vector3.new(FOUNTAIN.X, 0, FOUNTAIN.Z)) -- the corner of the square, clear of the lantern at (30, 0, 40)
 M.STORE_SIDE = 13.5 -- studs from the hero to each small podium beside it
+-- What each store podium sells (Config.Products ids): the hero, then the two beside it. UI/Store/Podiums stands the item
+-- on it, and takes the whole podium away from a player who may not see it.
+M.STORE_ITEMS = { "Rollodillo", "Sledgehog", "MasterpiecePod" }
 M.PORTAL_TOP = 29 -- the 3D island names stand on the portals from 29.5
 
 type Ctx = { kit: any, manifest: any, spec: any, logic: any }
@@ -262,19 +265,21 @@ local function hubPieces(ctx: Ctx): string
 	for _, c in { { 28, 1, 8, 0, 0.5 }, { 7, 7, 6.5, 0, 3.5 }, { 6, 5.5, 6.5, 6.5, 2.75 }, { 6, 4.5, 6.5, -6.5, 2.25 } } do
 		collider(h, Vector3.new(c[1], c[2], c[3]), M.PODIUM * CFrame.new(c[4], c[5], 0))
 	end
-	-- the store's three: the hero faces the fountain, a small one either side, all empty until the store fills them
+	-- the store's three: the hero faces the fountain, a small one either side. Their colliders are INSIDE the podium's own
+	-- Model, unlike the other pieces': the client hides a podium by taking its Model away, and the walls must go with it.
 	for i, x in { 0, -M.STORE_SIDE, M.STORE_SIDE } do
 		local hero = i == 1
 		local cf = M.STORE * CFrame.new(x, 0, 0)
 		local m = place(ctx, if hero then "StoreA" else "StoreB", cf, "hub", h, if hero then "M_Podium_Store_A" else "M_Podium_Store_B" .. (i - 1))
-		m:SetAttribute("StoreItem", "")
+		m:SetAttribute("StoreItem", M.STORE_ITEMS[i])
+		m:SetAttribute("Hero", hero)
 		m:SetAttribute("StoreSlot", i)
 		CollectionService:AddTag(m, "StorePodium")
 		if hero then
-			collider(h, Vector3.new(14, 3, 10), cf * CFrame.new(0, 1.5, 0))
-			collider(h, Vector3.new(10, 3, 14), cf * CFrame.new(0, 1.5, 0))
+			collider(m, Vector3.new(14, 3, 10), cf * CFrame.new(0, 1.5, 0))
+			collider(m, Vector3.new(10, 3, 14), cf * CFrame.new(0, 1.5, 0))
 		else
-			collider(h, Vector3.new(6.6, 2.5, 6.6), cf * CFrame.new(0, 1.25, 0))
+			collider(m, Vector3.new(6.6, 2.5, 6.6), cf * CFrame.new(0, 1.25, 0))
 		end
 	end
 	return "podium and 3 store podiums"
@@ -379,7 +384,7 @@ function M.check(): string
 			local kind = m:GetAttribute("Machine")
 			local parts, grey = 0, 0
 			for _, d in m:GetDescendants() do
-				if d:IsA("BasePart") then
+				if d:IsA("BasePart") and d.Name ~= "Collision" then -- a store podium carries its own colliders
 					parts += 1
 					if d:GetAttribute("Rel") == nil or d:GetAttribute("Node") == nil then
 						say("part without Rel or Node: " .. d:GetFullName())
@@ -405,6 +410,11 @@ function M.check(): string
 		end
 	end
 	say(n .. " machines in the place")
+	for _, m in CollectionService:GetTagged("StorePodium") do
+		if m:IsDescendantOf(Workspace) and (not table.find(M.STORE_ITEMS, m:GetAttribute("StoreItem")) or m:FindFirstChild("Collision") == nil) then
+			say("store podium without its item or colliders: " .. m:GetFullName())
+		end
+	end
 	-- what else stands where the free pieces go (paving, plates and our own parts aside)
 	for _, spot in { { "podium", M.PODIUM, Vector3.new(28, 12, 8) }, { "store", M.STORE, Vector3.new(38, 12, 16) } } do
 		-- by hand: kit art has CanQuery off, so the engine's own overlap query would call everything clear

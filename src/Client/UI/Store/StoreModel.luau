@@ -72,6 +72,27 @@ function StoreModel.animalOf(cfg: any, id: string): string?
 	return nil
 end
 
+-- The Index row (IndexRow): the shop animals this player may know about, each with the item that brings it. An animal
+-- shows when its item can be seen in the shop or it is already owned; none = no row at all.
+function StoreModel.exclusives(cfg: any, stateOf: (string) -> string, have: { [string]: any }): { { id: string, item: string, found: boolean } }
+	local itemOf: { [string]: string } = {}
+	for item, animal in cfg.Store.passAnimals do
+		itemOf[animal] = item
+	end
+	for _, animal in cfg.Store.pod.fixedOrder do
+		itemOf[animal] = "MasterpiecePod"
+	end
+	local out = {}
+	for _, a in cfg.StoreAnimals do
+		local item = itemOf[a.id]
+		local found = have[a.id] ~= nil
+		if item ~= nil and (found or stateOf(item) ~= "hidden") then
+			table.insert(out, { id = a.id, item = item, found = found })
+		end
+	end
+	return out
+end
+
 ------------------------------------------------------------------------ words
 -- "1.5" and "2", never "2.0".
 function StoreModel.num(n: number): string
@@ -127,9 +148,10 @@ end
 
 -- What the button under a card says and does:
 --   kind  "owned" | "done" | "stopped" | "loading" | "page" (opens the item page first: odds) | "buy"
--- A price is always on the button of anything that can be bought; until the live one has loaded it cannot be pressed.
+-- A price is always on the button of anything that can be bought; until the live one has loaded it cannot buy, and says
+-- why (trouble, from Prices): still loading, "Tap to try again" after a failure, or not on sale on Roblox.
 export type Control = { kind: string, text: string }
-function StoreModel.control(row: any, price: number?, random: boolean): Control
+function StoreModel.control(row: any, price: number?, random: boolean, trouble: string?): Control
 	local ui = StoreCopy.ui
 	if row.state == "owned" then
 		return { kind = "owned", text = ui.yours }
@@ -137,8 +159,8 @@ function StoreModel.control(row: any, price: number?, random: boolean): Control
 		return { kind = "done", text = ui.setDone }
 	elseif row.state == "stopped" then
 		return { kind = "stopped", text = ui.stopped }
-	elseif price == nil then
-		return { kind = "loading", text = ui.loading }
+	elseif price == nil or price <= 0 then
+		return { kind = "loading", text = if trouble == "off" then ui.offSale elseif trouble == "failed" then ui.retry else ui.loading }
 	end
 	return { kind = if random then "page" else "buy", text = tostring(math.floor(price)) }
 end
@@ -213,6 +235,29 @@ function StoreModel.page(form: string, w: number, h: number, counts: { number },
 		y += math.ceil(n / cols) * (cardH + gap)
 	end
 	return { axis = "Y", items = items, canvas = y + edge, cardW = cardW, cardH = cardH, btnH = btnH }
+end
+
+-- The gate ticket button beside the gate card in the prompt dock (GateButton). On its right when there is room (PC,
+-- tablet); else over it, inside the same band between the thumbs. Never on the card: the coin price stays in view.
+StoreModel.GATE_GAP = 14 -- 8 px between drawn edges
+function StoreModel.gateButton(card: { x: number, y: number, w: number, h: number }, ctx: any, touch: number): { x: number, y: number, w: number, h: number }
+	local h = math.max(StoreModel.MIN_PRICE_H, touch)
+	local w = math.min(card.w, 250)
+	local x = card.x + card.w + StoreModel.GATE_GAP
+	if ctx.compact ~= true and x + w <= ctx.viewW - (ctx.margin or 8) then
+		return { x = x, y = card.y + card.h - h, w = w, h = h }
+	end
+	return { x = card.x + math.floor((card.w - w) / 2), y = card.y - StoreModel.GATE_GAP - h, w = w, h = h }
+end
+
+-- What it says, always with the price in front unless a ticket is already paid for. nil: draw nothing.
+function StoreModel.gateText(offer: any): string?
+	if offer == nil then
+		return nil
+	elseif offer.saved then
+		return offer.label
+	end
+	return if type(offer.price) == "number" and offer.price > 0 then tostring(math.floor(offer.price)) .. "  " .. offer.label else nil
 end
 
 -- Inside a card: the picture tile, the name, the line (when there is room) and the button.
