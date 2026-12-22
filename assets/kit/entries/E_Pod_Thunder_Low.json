@@ -1,0 +1,123 @@
+{
+  "name": "E_Pod_Thunder_Low",
+  "kitId": "E_Pod_Thunder_Low",
+  "def": "tools/voxel/defs/eggs/E_Pod_Thunder.py",
+  "variant": "Low",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1622,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    3.75,
+    5.25
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.875,
+    0.125
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1622,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 1695,
+  "roles": [
+    "flower_b.dark",
+    "glow",
+    "gold",
+    "gold.shade",
+    "ink",
+    "ink.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Thunder_Low",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1550,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        3.75,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        1.875,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "E_Pod_Thunder_Low_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 72,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        1.25,
+        2.0,
+        0.25
+      ],
+      "centre": [
+        0.125,
+        2.5,
+        -2.625
+      ],
+      "colour": {
+        "pods": "#FFE66E"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "b38a23baabbde181",
+  "glbHash": "5d2fc0f2db88f631",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Thunder_Low.glb"
+  },
+  "timings": {
+    "build": 0.019,
+    "mesh": 0.023,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

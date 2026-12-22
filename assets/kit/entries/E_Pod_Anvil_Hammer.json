@@ -1,0 +1,103 @@
+{
+  "name": "E_Pod_Anvil_Hammer",
+  "kitId": "E_Pod_Anvil_Hammer",
+  "def": "tools/voxel/defs/eggs/E_Pod_Anvil.py",
+  "variant": "Hammer",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 140,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    1.5,
+    2.5
+  ],
+  "pivotOffset": [
+    1.25,
+    -6.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 140,
+  "budget": 1700,
+  "overBudget": false,
+  "voxelCount": 372,
+  "roles": [
+    "gold",
+    "scorch",
+    "scorch.dark",
+    "scorch.light",
+    "wood",
+    "wood.dark",
+    "wood.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Anvil_Hammer",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 140,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        1.5,
+        2.5
+      ],
+      "centre": [
+        -1.25,
+        6.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "db2c6c9e20123633",
+  "glbHash": "45818302efe833ee",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Anvil_Hammer.glb"
+  },
+  "timings": {
+    "build": 0.009,
+    "mesh": 0.006,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

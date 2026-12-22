@@ -1,0 +1,100 @@
+{
+  "name": "E_Pod_Crown_Petal",
+  "kitId": "E_Pod_Crown_Petal",
+  "def": "tools/voxel/defs/eggs/E_Pod_Crown.py",
+  "variant": "Petal",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 236,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    2.5,
+    3.25,
+    1.75
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.625,
+    2.625
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 236,
+  "budget": 2400,
+  "overBudget": false,
+  "voxelCount": 200,
+  "roles": [
+    "flower_a",
+    "flower_a.light",
+    "flower_a.shade",
+    "leaf"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Crown_Petal",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 236,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.5,
+        3.25,
+        1.75
+      ],
+      "centre": [
+        0.0,
+        1.625,
+        -2.625
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "53e418007186635e",
+  "glbHash": "4f76d16e664d688a",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Crown_Petal.glb"
+  },
+  "timings": {
+    "build": 0.01,
+    "mesh": 0.012,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "name": "E_Podium_Hub_Tin",
+  "kitId": "E_Podium_Hub_Tin",
+  "def": "tools/voxel/defs/eggs/E_Podium_Hub.py",
+  "variant": "Tin",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 992,
+  "tags": [
+    "podium",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    24,
+    12,
+    24
+  ],
+  "span": 24,
+  "footprintStuds": [
+    6.0,
+    3.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    2.0,
+    5.75
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.0,
+    -0.125
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 992,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 2860,
+  "roles": [
+    "metal",
+    "metal.dark",
+    "metal.light",
+    "trim.light",
+    "window"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Podium_Hub_Tin",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 762,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.0,
+        2.0,
+        5.5
+      ],
+      "centre": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "E_Podium_Hub_Tin_Window",
+      "material": "Plastic",
+      "textured": true,
+      "tris": 230,
+      "transparency": 0.0,
+      "role": "window",
+      "size": [
+        5.5,
+        1.5,
+        5.75
+      ],
+      "centre": [
+        0.0,
+        1.25,
+        0.125
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "4f426a74e30c2dc5",
+  "glbHash": "dcf91bcee189d248",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Podium_Hub_Tin.glb"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

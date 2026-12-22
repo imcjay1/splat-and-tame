@@ -1,0 +1,103 @@
+{
+  "name": "E_Pod_Thunder_Up",
+  "kitId": "E_Pod_Thunder_Up",
+  "def": "tools/voxel/defs/eggs/E_Pod_Thunder.py",
+  "variant": "Up",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1188,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    5.5,
+    4.75,
+    4.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.625,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1188,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 1668,
+  "roles": [
+    "cloth2",
+    "cloth2.light",
+    "flower_b.dark",
+    "flower_b.shade",
+    "gold",
+    "gold.shade",
+    "ink.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Thunder_Up",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1188,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.5,
+        4.75,
+        4.5
+      ],
+      "centre": [
+        0.0,
+        5.625,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "9402c6e371616b0f",
+  "glbHash": "ffbb2412764b6b02",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Thunder_Up.glb"
+  },
+  "timings": {
+    "build": 0.012,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

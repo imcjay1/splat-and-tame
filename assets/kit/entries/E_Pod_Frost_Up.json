@@ -1,0 +1,99 @@
+{
+  "name": "E_Pod_Frost_Up",
+  "kitId": "E_Pod_Frost_Up",
+  "def": "tools/voxel/defs/eggs/E_Pod_Frost.py",
+  "variant": "Up",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 956,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    2.25,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.875,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 956,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 750,
+  "roles": [
+    "ice.light",
+    "ink.light",
+    "sky.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Frost_Up",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 956,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        2.25,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        3.875,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "08a855595f1f2161",
+  "glbHash": "18fa1acb90b2f81f",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Frost_Up.glb"
+  },
+  "timings": {
+    "build": 0.024,
+    "mesh": 0.013,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

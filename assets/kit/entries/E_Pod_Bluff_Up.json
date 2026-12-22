@@ -1,0 +1,106 @@
+{
+  "name": "E_Pod_Bluff_Up",
+  "kitId": "E_Pod_Bluff_Up",
+  "def": "tools/voxel/defs/eggs/E_Pod_Bluff.py",
+  "variant": "Up",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1216,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    4.5,
+    3.5,
+    5.25
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.0,
+    0.375
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1216,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 1532,
+  "roles": [
+    "grass",
+    "grass.light",
+    "ink.light",
+    "leaf",
+    "leaf.light",
+    "leaf.shade",
+    "orange",
+    "orange.light",
+    "rock",
+    "rock.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Bluff_Up",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1216,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.5,
+        3.5,
+        5.25
+      ],
+      "centre": [
+        0.0,
+        5.0,
+        -0.375
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "5d5b0d35616d55f3",
+  "glbHash": "58c29eaabbe8f444",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Bluff_Up.glb"
+  },
+  "timings": {
+    "build": 0.013,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

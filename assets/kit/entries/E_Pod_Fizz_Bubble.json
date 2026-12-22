@@ -1,0 +1,99 @@
+{
+  "name": "E_Pod_Fizz_Bubble",
+  "kitId": "E_Pod_Fizz_Bubble",
+  "def": "tools/voxel/defs/eggs/E_Pod_Fizz.py",
+  "variant": "Bubble",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 72,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.0,
+    3.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 72,
+  "budget": 1700,
+  "overBudget": false,
+  "voxelCount": 33,
+  "roles": [
+    "ice",
+    "ice.light",
+    "snow.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Fizz_Bubble",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 72,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        1.0,
+        -3.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "b3466c70e23fb666",
+  "glbHash": "9be5ec681631e287",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Fizz_Bubble.glb"
+  },
+  "timings": {
+    "build": 0.006,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

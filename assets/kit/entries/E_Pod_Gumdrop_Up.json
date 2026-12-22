@@ -1,0 +1,100 @@
+{
+  "name": "E_Pod_Gumdrop_Up",
+  "kitId": "E_Pod_Gumdrop_Up",
+  "def": "tools/voxel/defs/eggs/E_Pod_Gumdrop.py",
+  "variant": "Up",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1044,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    4.5,
+    2.25,
+    4.25
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.125,
+    -0.125
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1044,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 872,
+  "roles": [
+    "flower_b",
+    "flower_b.light",
+    "ink.light",
+    "snow.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Gumdrop_Up",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1044,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.5,
+        2.25,
+        4.25
+      ],
+      "centre": [
+        0.0,
+        3.125,
+        0.125
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "064154425dd08703",
+  "glbHash": "ce8dfd3483852d2b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Gumdrop_Up.glb"
+  },
+  "timings": {
+    "build": 0.023,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

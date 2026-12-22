@@ -3,6 +3,7 @@
 
 local HatchCopy = {
 	newStamp = "NEW!",
+	exclusive = "Exclusive", -- the chip on a store animal's card (Hatch.playExclusive)
 	power = "Power {power}",
 	addedToPen = "Added to your pen",
 	penFull = "Copy +1",

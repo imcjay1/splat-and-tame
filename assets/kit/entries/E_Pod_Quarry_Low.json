@@ -1,0 +1,108 @@
+{
+  "name": "E_Pod_Quarry_Low",
+  "kitId": "E_Pod_Quarry_Low",
+  "def": "tools/voxel/defs/eggs/E_Pod_Quarry.py",
+  "variant": "Low",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 2210,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    6.5,
+    4.5,
+    6.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 2210,
+  "budget": 2300,
+  "overBudget": false,
+  "voxelCount": 2179,
+  "roles": [
+    "cliff",
+    "cliff.light",
+    "cliff.shade",
+    "gold",
+    "gold.light",
+    "ink.light",
+    "leaf_alt",
+    "leaf_alt.light",
+    "metal.light",
+    "stone.shade",
+    "wood",
+    "wood.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Quarry_Low",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 2210,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.5,
+        4.5,
+        6.5
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "5742e12d83734cbb",
+  "glbHash": "8325fdbb68c93cd4",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Quarry_Low.glb"
+  },
+  "timings": {
+    "build": 0.021,
+    "mesh": 0.011,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

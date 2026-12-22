@@ -1,0 +1,99 @@
+{
+  "name": "E_Pod_Nimbus_WingR",
+  "kitId": "E_Pod_Nimbus_WingR",
+  "def": "tools/voxel/defs/eggs/E_Pod_Nimbus.py",
+  "variant": "WingR",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 122,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    2.75,
+    1.0
+  ],
+  "pivotOffset": [
+    -3.25,
+    -3.375,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 122,
+  "budget": 1700,
+  "overBudget": false,
+  "voxelCount": 210,
+  "roles": [
+    "cloud",
+    "cloud.light",
+    "gold.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Nimbus_WingR",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 122,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.0,
+        2.75,
+        1.0
+      ],
+      "centre": [
+        3.25,
+        3.375,
+        0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "42b6c2d31582ae32",
+  "glbHash": "e073f48aa2d02da1",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Nimbus_WingR.glb"
+  },
+  "timings": {
+    "build": 0.005,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

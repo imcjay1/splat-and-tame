@@ -1,0 +1,99 @@
+{
+  "name": "E_Pod_Orchard_Worm",
+  "kitId": "E_Pod_Orchard_Worm",
+  "def": "tools/voxel/defs/eggs/E_Pod_Orchard.py",
+  "variant": "Worm",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 62,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    0.75,
+    0.75,
+    1.25
+  ],
+  "pivotOffset": [
+    1.125,
+    -1.875,
+    1.375
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 62,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 45,
+  "roles": [
+    "ink",
+    "jelly_lime",
+    "jelly_lime.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Orchard_Worm",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 62,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        0.75,
+        0.75,
+        1.25
+      ],
+      "centre": [
+        -1.125,
+        1.875,
+        -1.375
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "d3318afbf2e8e186",
+  "glbHash": "bfaa33ed9305cc53",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Orchard_Worm.glb"
+  },
+  "timings": {
+    "build": 0.009,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

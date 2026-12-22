@@ -1,0 +1,105 @@
+{
+  "name": "E_Pod_CrownShard_Low",
+  "kitId": "E_Pod_CrownShard_Low",
+  "def": "tools/voxel/defs/eggs/E_Pod_CrownShard.py",
+  "variant": "Low",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1914,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    3.75,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.875,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1914,
+  "budget": 2400,
+  "overBudget": false,
+  "voxelCount": 2488,
+  "roles": [
+    "accent",
+    "accent.light",
+    "ink.light",
+    "jelly_blue.dark",
+    "jelly_blue.shade",
+    "sky.dark",
+    "snow.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_CrownShard_Low",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1914,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.0,
+        3.75,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        1.875,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "8bad6546eaed7d38",
+  "glbHash": "28d3d467a1cc2ee9",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_CrownShard_Low.glb"
+  },
+  "timings": {
+    "build": 0.03,
+    "mesh": 0.012,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

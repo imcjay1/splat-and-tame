@@ -1,0 +1,99 @@
+{
+  "name": "E_Pod_Jelly_Bear",
+  "kitId": "E_Pod_Jelly_Bear",
+  "def": "tools/voxel/defs/eggs/E_Pod_Jelly.py",
+  "variant": "Bear",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 182,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    2.5,
+    3.25,
+    1.25
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.375,
+    0.125
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 182,
+  "budget": 1900,
+  "overBudget": false,
+  "voxelCount": 310,
+  "roles": [
+    "ink",
+    "jelly_lime",
+    "jelly_lime.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Jelly_Bear",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 182,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.5,
+        3.25,
+        1.25
+      ],
+      "centre": [
+        0.0,
+        2.375,
+        -0.125
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "235e638013f62d88",
+  "glbHash": "36f459d4c0ad7a4d",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Jelly_Bear.glb"
+  },
+  "timings": {
+    "build": 0.006,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

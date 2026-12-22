@@ -1,0 +1,101 @@
+{
+  "name": "E_Pod_Quarry_Face",
+  "kitId": "E_Pod_Quarry_Face",
+  "def": "tools/voxel/defs/eggs/E_Pod_Quarry.py",
+  "variant": "Face",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 256,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    2.0,
+    1.75,
+    1.75
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.875,
+    1.375
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 256,
+  "budget": 2300,
+  "overBudget": false,
+  "voxelCount": 104,
+  "roles": [
+    "cliff",
+    "cliff.dark",
+    "cliff.light",
+    "gold",
+    "metal"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Quarry_Face",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 256,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.0,
+        1.75,
+        1.75
+      ],
+      "centre": [
+        0.0,
+        3.875,
+        -1.375
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "d72358c90604e4da",
+  "glbHash": "78d75b24e6022f2e",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Quarry_Face.glb"
+  },
+  "timings": {
+    "build": 0.011,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

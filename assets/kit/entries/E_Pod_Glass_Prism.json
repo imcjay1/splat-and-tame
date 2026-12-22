@@ -1,0 +1,101 @@
+{
+  "name": "E_Pod_Glass_Prism",
+  "kitId": "E_Pod_Glass_Prism",
+  "def": "tools/voxel/defs/eggs/E_Pod_Glass.py",
+  "variant": "Prism",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 640,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    2.5,
+    3.25,
+    2.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.875,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 640,
+  "budget": 2200,
+  "overBudget": false,
+  "voxelCount": 300,
+  "roles": [
+    "accent.light",
+    "cloth2.light",
+    "flower_b.light",
+    "glow",
+    "ice.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Glass_Prism",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 640,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.5,
+        3.25,
+        2.5
+      ],
+      "centre": [
+        0.0,
+        2.875,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "520bfe310723e2e2",
+  "glbHash": "e07d7f61180ae2a9",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Glass_Prism.glb"
+  },
+  "timings": {
+    "build": 0.024,
+    "mesh": 0.016,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "name": "E_Pod_Nimbus_Puff",
+  "kitId": "E_Pod_Nimbus_Puff",
+  "def": "tools/voxel/defs/eggs/E_Pod_Nimbus.py",
+  "variant": "Puff",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 136,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    2.25,
+    1.5,
+    1.5
+  ],
+  "pivotOffset": [
+    -0.125,
+    -3.5,
+    3.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 136,
+  "budget": 1700,
+  "overBudget": false,
+  "voxelCount": 121,
+  "roles": [
+    "cloud",
+    "cloud.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Nimbus_Puff",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 136,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.25,
+        1.5,
+        1.5
+      ],
+      "centre": [
+        0.125,
+        3.5,
+        -3.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "189e6de72bf7d81b",
+  "glbHash": "85d1ad117e701b41",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Nimbus_Puff.glb"
+  },
+  "timings": {
+    "build": 0.007,
+    "mesh": 0.007,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}
