@@ -753,7 +753,7 @@ end
 task.spawn(function()
 	while true do
 		task.wait(0.25)
-		local noReward = UnlockSummary._view() == nil
+		local noReward = UnlockSummary._view() == nil and not CinematicState.stage() -- nor behind an unlock moment
 		require(UI.BuyPanel).setVisible(noReward)
 		require(UI.PortalPanel).setVisible(noReward)
 		-- a small "new pet" card still up when a screen opens goes behind it (a full unlock moment closes screens itself)

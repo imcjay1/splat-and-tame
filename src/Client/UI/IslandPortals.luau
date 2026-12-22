@@ -91,6 +91,12 @@ local function islandIcon(stageId: string): string
 	return if isl then "island_" .. string.lower(isl) else "island"
 end
 
+local function islandName(stageId: string): string?
+	local isl = IslandPortal.split(stageId)
+	local def = if isl then Config.IslandById[isl] else nil
+	return if def then def.displayName else nil
+end
+
 local function root(): BasePart?
 	local char = player.Character
 	local r = if char then char:FindFirstChild("HumanoidRootPart") else nil
@@ -552,7 +558,7 @@ local function step()
 					view = function(): PortalPanel.View
 						local state, gv, cost = stateOf(pp)
 						return {
-							islandIcon = islandIcon(pp.to), needs = needsOf(pp, gv), price = Format.coins(cost),
+							name = islandName(pp.to), islandIcon = islandIcon(pp.to), needs = needsOf(pp, gv), price = Format.coins(cost),
 							canBuy = state == "buy", canAfford = ClientState.coinsNow() >= cost,
 						}
 					end,

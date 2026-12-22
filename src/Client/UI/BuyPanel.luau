@@ -146,8 +146,11 @@ local function isPress(input: InputObject): boolean
 	return input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1
 end
 
+local builtFor = Vector2.zero -- the screen the open card was placed for
+
 local function build()
-	local _, r = ensure()
+	local g, r = ensure()
+	builtFor = g.AbsoluteSize
 	if refs and refs.holder then
 		refs.holder:Destroy()
 	end
@@ -339,6 +342,12 @@ end)
 function BuyPanel.setVisible(on: boolean)
 	if gui then
 		(gui :: ScreenGui).Enabled = on
+		-- the screen changed size with the card open (a resized window, a turned tablet): place it again
+		if current and refs and gui.AbsoluteSize ~= builtFor then
+			stopHold()
+			build()
+			BuyPanel.refresh()
+		end
 	end
 end
 

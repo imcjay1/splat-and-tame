@@ -29,7 +29,7 @@ local OPTS = { quest = true, utility = 4, players = true }
 local ACTION = "SplatPortalPanel"
 
 export type Need = { icon: string, text: string }
-export type View = { islandIcon: string, needs: { Need }, price: string, canBuy: boolean, canAfford: boolean }
+export type View = { name: string?, islandIcon: string, needs: { Need }, price: string, canBuy: boolean, canAfford: boolean }
 export type Spec = { key: string, view: () -> View, buy: () -> () }
 
 local gui: ScreenGui? = nil
@@ -37,6 +37,7 @@ local root: Frame? = nil
 local scaleObj: UIScale? = nil
 local current: Spec? = nil
 local refs: any = nil
+local builtFor = Vector2.zero -- the screen the open card was placed for
 
 local dockHook: (boolean) -> () = function() end
 function PortalPanel.setDockHook(fn: (boolean) -> ())
@@ -88,6 +89,7 @@ local function build()
 	if refs and refs.holder then
 		refs.holder:Destroy()
 	end
+	builtFor = (gui :: ScreenGui).AbsoluteSize
 	local R = BuyPanelModel.layout(dockCtx(), PromptModel.dock, true)
 	local block = Paint.block(r, {
 		name = "PortalPanel", ramp = "plate", size = UDim2.fromOffset(R.card.w, R.card.h), position = UDim2.fromOffset(R.card.x, R.card.y),
@@ -107,6 +109,9 @@ local function build()
 		FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8), VerticalAlignment = Enum.VerticalAlignment.Center,
 		SortOrder = Enum.SortOrder.LayoutOrder,
 	}, needs)
+	-- the island's name, while coins are all it still needs (the row stood empty then)
+	local title = Paint.text(face, { name = "Title", text = "", token = "heading", onColour = true, align = Enum.TextXAlignment.Left,
+		size = needs.Size, position = needs.Position, zindex = 4 })
 	-- one wide button with the price on it: green when one tap opens the island, red when coins are short, grey with a
 	-- padlock while a level, index or tame need is short
 	local btn = BuyPanel.button(face, R.buy1, "Go", "green", true)
@@ -114,7 +119,7 @@ local function build()
 	local lock = Paint.icon(btn.row, "lock", 32, 6)
 	lock.LayoutOrder = 0
 	refs = {
-		holder = block.holder, tile = tile, needs = needs, btn = btn, lock = lock, shining = false,
+		holder = block.holder, tile = tile, needs = needs, title = title, btn = btn, lock = lock, shining = false,
 		icon = nil :: any, iconKey = "", needsKey = "",
 	}
 end
@@ -150,6 +155,7 @@ function PortalPanel.refresh()
 			pill.holder.LayoutOrder = i
 		end
 	end
+	refs.title.Text = if #v.needs == 0 then v.name or "" else ""
 	local ramp = if v.canBuy then "green" elseif not v.canAfford then "red" else "grey"
 	refs.btn.price.Text = v.price
 	refs.lock.Visible = not v.canBuy
@@ -166,6 +172,11 @@ end
 function PortalPanel.setVisible(on: boolean)
 	if gui then
 		(gui :: ScreenGui).Enabled = on
+		-- the screen changed size with the card open (a resized window, a turned tablet): place it again
+		if current and refs and gui.AbsoluteSize ~= builtFor then
+			build()
+			PortalPanel.refresh()
+		end
 	end
 end
 
