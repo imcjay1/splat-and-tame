@@ -1,0 +1,97 @@
+{
+  "name": "M_Luck_Coin",
+  "kitId": "M_Luck_Coin",
+  "def": "tools/voxel/defs/machines/M_Luck.py",
+  "variant": "Coin",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 44,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    30,
+    10
+  ],
+  "span": 30,
+  "footprintStuds": [
+    8.0,
+    15.0,
+    5.0
+  ],
+  "meshSizeStuds": [
+    2.0,
+    2.5,
+    0.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.75,
+    -1.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 44,
+  "budget": 1100,
+  "overBudget": false,
+  "voxelCount": 16,
+  "roles": [
+    "gold",
+    "gold.dark"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Luck_Coin",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 44,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.0,
+        2.5,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        3.75,
+        1.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "c09f55ee53f97e5f",
+  "glbHash": "1a221bb847c2231b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Luck_Coin.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

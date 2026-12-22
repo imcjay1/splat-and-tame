@@ -1,0 +1,101 @@
+{
+  "name": "M_PaintStrength_SquirtL",
+  "kitId": "M_PaintStrength_SquirtL",
+  "def": "tools/voxel/defs/machines/M_PaintStrength.py",
+  "variant": "SquirtL",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 46,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    34,
+    12
+  ],
+  "span": 34,
+  "footprintStuds": [
+    10.0,
+    17.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    2.0,
+    1.0,
+    3.5
+  ],
+  "pivotOffset": [
+    1.5,
+    -10.5,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 46,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 44,
+  "roles": [
+    "jelly",
+    "jelly.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PaintStrength_SquirtL_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 46,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        2.0,
+        1.0,
+        3.5
+      ],
+      "centre": [
+        -1.5,
+        10.5,
+        0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "a68d15793c6d0951",
+  "glbHash": "007f3c93c93c605b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PaintStrength_SquirtL.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.005,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

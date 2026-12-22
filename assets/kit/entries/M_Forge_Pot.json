@@ -1,0 +1,100 @@
+{
+  "name": "M_Forge_Pot",
+  "kitId": "M_Forge_Pot",
+  "def": "tools/voxel/defs/machines/M_Forge.py",
+  "variant": "Pot",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 480,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    28,
+    20
+  ],
+  "span": 28,
+  "footprintStuds": [
+    12.0,
+    14.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    4.0,
+    6.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.5,
+    0.75
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 480,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 804,
+  "roles": [
+    "accent",
+    "accent2",
+    "gold",
+    "metal.dark",
+    "orange"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Forge_Pot",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 480,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.0,
+        4.0,
+        6.5
+      ],
+      "centre": [
+        0.0,
+        4.5,
+        -0.75
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "c548d06bd756b04a",
+  "glbHash": "9901d352213e20e6",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Forge_Pot.glb"
+  },
+  "timings": {
+    "build": 0.005,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

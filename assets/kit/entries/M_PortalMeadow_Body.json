@@ -1,0 +1,124 @@
+{
+  "name": "M_PortalMeadow_Body",
+  "kitId": "M_PortalMeadow_Body",
+  "def": "tools/voxel/defs/machines/M_PortalMeadow.py",
+  "variant": "Body",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 3366,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    58,
+    12
+  ],
+  "span": 58,
+  "footprintStuds": [
+    24.0,
+    29.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    24.0,
+    29.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -14.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 3366,
+  "budget": 3600,
+  "overBudget": false,
+  "voxelCount": 15580,
+  "roles": [
+    "accent",
+    "accent2",
+    "flower_b",
+    "leaf",
+    "leaf.light",
+    "path",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "water"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PortalMeadow_Body",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 3298,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        24.0,
+        29.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        14.5,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_PortalMeadow_Body_Water",
+      "material": "Glass",
+      "textured": true,
+      "tris": 68,
+      "transparency": 0.35,
+      "role": "water",
+      "size": [
+        10.0,
+        22.0,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        12.0,
+        -0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "cbeaba1e7f2ae65a",
+  "glbHash": "7f2cf5c31d0d4856",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PortalMeadow_Body.glb"
+  },
+  "timings": {
+    "build": 0.017,
+    "mesh": 0.015,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "name": "M_PenSpace_Body",
+  "kitId": "M_PenSpace_Body",
+  "def": "tools/voxel/defs/machines/M_PenSpace.py",
+  "variant": "Body",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 630,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    30,
+    12
+  ],
+  "span": 30,
+  "footprintStuds": [
+    10.0,
+    15.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    12.5,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 630,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 2617,
+  "roles": [
+    "bark.shade",
+    "gold",
+    "grass",
+    "grass.shade",
+    "jelly_lime",
+    "path",
+    "soil",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim",
+    "wood",
+    "wood.light",
+    "wood.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PenSpace_Body",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 540,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        10.0,
+        12.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_PenSpace_Body_JellyLime",
+      "material": "Glass",
+      "textured": true,
+      "tris": 90,
+      "transparency": 0.25,
+      "role": "jelly_lime",
+      "size": [
+        10.0,
+        11.5,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        6.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "4dadd87a35e803bf",
+  "glbHash": "ffd2994791726f4e",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PenSpace_Body.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

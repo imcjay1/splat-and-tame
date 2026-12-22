@@ -1,0 +1,101 @@
+{
+  "name": "M_FireRate_Shot",
+  "kitId": "M_FireRate_Shot",
+  "def": "tools/voxel/defs/machines/M_FireRate.py",
+  "variant": "Shot",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 20,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    30,
+    12
+  ],
+  "span": 30,
+  "footprintStuds": [
+    10.0,
+    15.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    1.5,
+    1.5,
+    1.5
+  ],
+  "pivotOffset": [
+    2.75,
+    -12.75,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 20,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 27,
+  "roles": [
+    "jelly",
+    "jelly.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_FireRate_Shot_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 20,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "centre": [
+        -2.75,
+        12.75,
+        0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "969b5ee3e4a767c0",
+  "glbHash": "7e1bd086b14ef497",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_FireRate_Shot.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

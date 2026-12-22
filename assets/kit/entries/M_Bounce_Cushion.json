@@ -1,0 +1,102 @@
+{
+  "name": "M_Bounce_Cushion",
+  "kitId": "M_Bounce_Cushion",
+  "def": "tools/voxel/defs/machines/M_Bounce.py",
+  "variant": "Cushion",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 182,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    24,
+    8,
+    24
+  ],
+  "span": 24,
+  "footprintStuds": [
+    6.0,
+    2.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    0.5,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 182,
+  "budget": 700,
+  "overBudget": false,
+  "voxelCount": 480,
+  "roles": [
+    "accent",
+    "accent.shade",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Bounce_Cushion",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 182,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        0.5,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "21e032150e50eb66",
+  "glbHash": "f3fa4824f5a33f23",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Bounce_Cushion.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

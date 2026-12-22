@@ -1,0 +1,127 @@
+{
+  "name": "M_PaintStrength_Body",
+  "kitId": "M_PaintStrength_Body",
+  "def": "tools/voxel/defs/machines/M_PaintStrength.py",
+  "variant": "Body",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 732,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    34,
+    12
+  ],
+  "span": 34,
+  "footprintStuds": [
+    10.0,
+    17.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    15.5,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 732,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 3454,
+  "roles": [
+    "gold",
+    "jelly",
+    "jelly.light",
+    "metal",
+    "metal.light",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PaintStrength_Body",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 456,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        10.0,
+        15.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        7.5,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_PaintStrength_Body_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 276,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        10.0,
+        14.5,
+        5.5
+      ],
+      "centre": [
+        0.0,
+        8.25,
+        0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "6aad8de9931f37f6",
+  "glbHash": "64a11e6c56f30b03",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PaintStrength_Body.glb"
+  },
+  "timings": {
+    "build": 0.005,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

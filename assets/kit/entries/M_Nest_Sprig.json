@@ -1,0 +1,97 @@
+{
+  "name": "M_Nest_Sprig",
+  "kitId": "M_Nest_Sprig",
+  "def": "tools/voxel/defs/machines/M_Nest.py",
+  "variant": "Sprig",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 42,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    20,
+    18,
+    20
+  ],
+  "span": 20,
+  "footprintStuds": [
+    5.0,
+    4.5,
+    5.0
+  ],
+  "meshSizeStuds": [
+    1.5,
+    2.25,
+    0.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.125,
+    2.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 42,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 46,
+  "roles": [
+    "leaf",
+    "leaf.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Nest_Sprig",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 42,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        1.5,
+        2.25,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        1.125,
+        -2.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "937baf6323559a64",
+  "glbHash": "64c867f57d73e100",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Nest_Sprig.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

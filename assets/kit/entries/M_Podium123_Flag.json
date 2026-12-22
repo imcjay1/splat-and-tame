@@ -1,0 +1,98 @@
+{
+  "name": "M_Podium123_Flag",
+  "kitId": "M_Podium123_Flag",
+  "def": "tools/voxel/defs/machines/M_Podium123.py",
+  "variant": "Flag",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 140,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    56,
+    30,
+    16
+  ],
+  "span": 56,
+  "footprintStuds": [
+    28.0,
+    15.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    4.0,
+    1.0
+  ],
+  "pivotOffset": [
+    12.0,
+    -9.5,
+    -2.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 140,
+  "budget": 2200,
+  "overBudget": false,
+  "voxelCount": 62,
+  "roles": [
+    "accent2",
+    "accent2.light",
+    "gold"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Podium123_Flag",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 140,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        4.0,
+        1.0
+      ],
+      "centre": [
+        -12.0,
+        9.5,
+        2.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "bfbff39ebafac0b8",
+  "glbHash": "16a0022b0cc799c2",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Podium123_Flag.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.007,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

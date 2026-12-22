@@ -1,0 +1,133 @@
+{
+  "name": "M_PetRange_Body",
+  "kitId": "M_PetRange_Body",
+  "def": "tools/voxel/defs/machines/M_PetRange.py",
+  "variant": "Body",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 824,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    32,
+    12
+  ],
+  "span": 32,
+  "footprintStuds": [
+    10.0,
+    16.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    11.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 824,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 2206,
+  "roles": [
+    "berry",
+    "berry.dark",
+    "glow",
+    "gold",
+    "snow",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PetRange_Body",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 794,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        10.0,
+        11.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        5.5,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_PetRange_Body_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 30,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        2.0,
+        1.5,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        2.75,
+        2.75
+      ],
+      "colour": {
+        "hub": "#FFE9A0",
+        "meadow_a": "#FFE9A0",
+        "candy_a": "#8FF0D0",
+        "crystal_a": "#9AD8FF",
+        "storm_a": "#3FE0D0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "6c14342e3dcd6224",
+  "glbHash": "d9b8480e567fba8b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PetRange_Body.glb"
+  },
+  "timings": {
+    "build": 0.005,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

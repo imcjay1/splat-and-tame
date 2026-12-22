@@ -1,0 +1,110 @@
+{
+  "name": "M_Forge_Body",
+  "kitId": "M_Forge_Body",
+  "def": "tools/voxel/defs/machines/M_Forge.py",
+  "variant": "Body",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 806,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    28,
+    20
+  ],
+  "span": 28,
+  "footprintStuds": [
+    12.0,
+    14.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    14.0,
+    10.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 806,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 3896,
+  "roles": [
+    "accent",
+    "accent.light",
+    "accent2",
+    "accent2.light",
+    "gold",
+    "gold.dark",
+    "ink.light",
+    "metal",
+    "metal.light",
+    "metal.shade",
+    "orange",
+    "scorch",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Forge_Body",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 806,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        12.0,
+        14.0,
+        10.0
+      ],
+      "centre": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "4d188f5ba31193fb",
+  "glbHash": "8f8db5266b2b72e5",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Forge_Body.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

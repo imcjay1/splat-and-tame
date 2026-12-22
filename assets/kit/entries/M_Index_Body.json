@@ -1,0 +1,140 @@
+{
+  "name": "M_Index_Body",
+  "kitId": "M_Index_Body",
+  "def": "tools/voxel/defs/machines/M_Index.py",
+  "variant": "Body",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 902,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    40,
+    12
+  ],
+  "span": 40,
+  "footprintStuds": [
+    10.0,
+    20.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    19.5,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -9.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 902,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 3790,
+  "roles": [
+    "accent",
+    "accent2",
+    "bark",
+    "berry",
+    "gold",
+    "jelly_lime.shade",
+    "roof",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim",
+    "trim.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Index_Body",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 890,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        10.0,
+        19.5,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        9.75,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_Index_Body_JellyLime",
+      "material": "Glass",
+      "textured": true,
+      "tris": 12,
+      "transparency": 0.25,
+      "role": "jelly_lime.shade",
+      "size": [
+        6.0,
+        1.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "28d439cae261554c",
+  "glbHash": "ba4f3e6aa2264967",
+  "textureHash": {},
+  "spec": {},
+  "sockets": {
+    "plateFront": {
+      "face": "Front",
+      "sizeStuds": [
+        8,
+        5
+      ],
+      "centreStuds": [
+        0,
+        8.5,
+        -3
+      ],
+      "note": "as P_IndexBoard"
+    }
+  },
+  "files": {
+    "glb": "assets/kit/meshes/M_Index_Body.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "name": "M_PaintStrength_Ram",
+  "kitId": "M_PaintStrength_Ram",
+  "def": "tools/voxel/defs/machines/M_PaintStrength.py",
+  "variant": "Ram",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 54,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    34,
+    12
+  ],
+  "span": 34,
+  "footprintStuds": [
+    10.0,
+    17.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    5.5,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -14.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 54,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 288,
+  "roles": [
+    "gold",
+    "ink.light",
+    "metal",
+    "metal.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PaintStrength_Ram",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 54,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.0,
+        5.5,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        14.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "67acfc1dd0a72e2b",
+  "glbHash": "82f57a208cab04a0",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PaintStrength_Ram.glb"
+  },
+  "timings": {
+    "build": 0.004,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

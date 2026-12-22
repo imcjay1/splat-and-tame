@@ -1,0 +1,98 @@
+{
+  "name": "M_Showcase_Rim",
+  "kitId": "M_Showcase_Rim",
+  "def": "tools/voxel/defs/machines/M_Showcase.py",
+  "variant": "Rim",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 144,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    28,
+    18,
+    28
+  ],
+  "span": 28,
+  "footprintStuds": [
+    7.0,
+    4.5,
+    7.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    0.25,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.125,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 144,
+  "budget": 1100,
+  "overBudget": false,
+  "voxelCount": 96,
+  "roles": [
+    "glow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Showcase_Rim_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 144,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        6.0,
+        0.25,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        1.125,
+        0.0
+      ],
+      "colour": {
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "032cdd13d96c8638",
+  "glbHash": "c6446f25c603f858",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Showcase_Rim.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

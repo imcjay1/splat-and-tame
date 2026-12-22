@@ -1,0 +1,99 @@
+{
+  "name": "M_Nest_Body",
+  "kitId": "M_Nest_Body",
+  "def": "tools/voxel/defs/machines/M_Nest.py",
+  "variant": "Body",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 266,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    20,
+    18,
+    20
+  ],
+  "span": 20,
+  "footprintStuds": [
+    5.0,
+    4.5,
+    5.0
+  ],
+  "meshSizeStuds": [
+    4.5,
+    2.25,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.25,
+    -1.125,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 266,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 1336,
+  "roles": [
+    "accent2",
+    "bark",
+    "bark.light",
+    "wood"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Nest_Body",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 266,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.5,
+        2.25,
+        5.0
+      ],
+      "centre": [
+        0.25,
+        1.125,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "9c67582e8709c1de",
+  "glbHash": "673c053f44a15985",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Nest_Body.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "name": "M_Showcase_Lamp",
+  "kitId": "M_Showcase_Lamp",
+  "def": "tools/voxel/defs/machines/M_Showcase.py",
+  "variant": "Lamp",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 52,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    28,
+    18,
+    28
+  ],
+  "span": 28,
+  "footprintStuds": [
+    7.0,
+    4.5,
+    7.0
+  ],
+  "meshSizeStuds": [
+    1.0,
+    2.5,
+    1.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.75,
+    2.75
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 52,
+  "budget": 1100,
+  "overBudget": false,
+  "voxelCount": 108,
+  "roles": [
+    "glow",
+    "gold",
+    "gold.dark",
+    "ink.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Showcase_Lamp",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 42,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        1.0,
+        2.5,
+        1.25
+      ],
+      "centre": [
+        0.0,
+        1.75,
+        -2.875
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_Showcase_Lamp_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 10,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        0.5,
+        0.5,
+        0.25
+      ],
+      "centre": [
+        0.0,
+        2.5,
+        -2.125
+      ],
+      "colour": {
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "5f155897ae04dfa8",
+  "glbHash": "635dbece3acf15dc",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Showcase_Lamp.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

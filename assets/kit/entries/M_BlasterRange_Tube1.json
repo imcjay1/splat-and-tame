@@ -1,0 +1,101 @@
+{
+  "name": "M_BlasterRange_Tube1",
+  "kitId": "M_BlasterRange_Tube1",
+  "def": "tools/voxel/defs/machines/M_BlasterRange.py",
+  "variant": "Tube1",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 100,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    30,
+    12
+  ],
+  "span": 30,
+  "footprintStuds": [
+    10.0,
+    15.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    3.0,
+    3.0
+  ],
+  "pivotOffset": [
+    1.0,
+    -12.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 100,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 240,
+  "roles": [
+    "gold",
+    "gold.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_BlasterRange_Tube1",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 100,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        3.0,
+        3.0
+      ],
+      "centre": [
+        -1.0,
+        12.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "478eda2763756de6",
+  "glbHash": "c0a27d8a7c80b391",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_BlasterRange_Tube1.glb"
+  },
+  "timings": {
+    "build": 0.005,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

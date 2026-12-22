@@ -1,0 +1,107 @@
+{
+  "name": "M_PetRange_Head",
+  "kitId": "M_PetRange_Head",
+  "def": "tools/voxel/defs/machines/M_PetRange.py",
+  "variant": "Head",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 198,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    32,
+    12
+  ],
+  "span": 32,
+  "footprintStuds": [
+    10.0,
+    16.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    5.0,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -13.0,
+    -0.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 198,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 458,
+  "roles": [
+    "berry",
+    "berry.dark",
+    "berry.light",
+    "gold",
+    "ink",
+    "snow",
+    "trim",
+    "wood.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PetRange_Head",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 198,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        5.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        13.0,
+        0.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "f3d8d587b634082b",
+  "glbHash": "1d442898f3206678",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PetRange_Head.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

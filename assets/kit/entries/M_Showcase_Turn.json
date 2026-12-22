@@ -1,0 +1,99 @@
+{
+  "name": "M_Showcase_Turn",
+  "kitId": "M_Showcase_Turn",
+  "def": "tools/voxel/defs/machines/M_Showcase.py",
+  "variant": "Turn",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 288,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    28,
+    18,
+    28
+  ],
+  "span": 28,
+  "footprintStuds": [
+    7.0,
+    4.5,
+    7.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    0.5,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 288,
+  "budget": 1100,
+  "overBudget": false,
+  "voxelCount": 608,
+  "roles": [
+    "accent",
+    "accent.light",
+    "gold",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Showcase_Turn",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 288,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        0.5,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "be37d0e0bf0542b2",
+  "glbHash": "9150d450a5243b63",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Showcase_Turn.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

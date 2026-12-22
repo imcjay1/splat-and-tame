@@ -1,0 +1,121 @@
+{
+  "name": "M_PenSpace_FenceR",
+  "kitId": "M_PenSpace_FenceR",
+  "def": "tools/voxel/defs/machines/M_PenSpace.py",
+  "variant": "FenceR",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 180,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    30,
+    12
+  ],
+  "span": 30,
+  "footprintStuds": [
+    10.0,
+    15.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    5.5,
+    3.0,
+    5.5
+  ],
+  "pivotOffset": [
+    -0.75,
+    -11.5,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 180,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 53,
+  "roles": [
+    "jelly_lime",
+    "jelly_lime.light",
+    "wood.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PenSpace_FenceR",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 44,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.5,
+        1.5,
+        5.5
+      ],
+      "centre": [
+        0.75,
+        11.25,
+        0.25
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_PenSpace_FenceR_JellyLime",
+      "material": "Glass",
+      "textured": true,
+      "tris": 136,
+      "transparency": 0.25,
+      "role": "jelly_lime",
+      "size": [
+        5.5,
+        3.0,
+        5.5
+      ],
+      "centre": [
+        0.75,
+        11.5,
+        0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "7fcae1c435e3d4be",
+  "glbHash": "ceb54867a4867cb0",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PenSpace_FenceR.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

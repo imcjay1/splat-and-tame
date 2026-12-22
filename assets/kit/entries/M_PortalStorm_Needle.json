@@ -1,0 +1,97 @@
+{
+  "name": "M_PortalStorm_Needle",
+  "kitId": "M_PortalStorm_Needle",
+  "def": "tools/voxel/defs/machines/M_PortalStorm.py",
+  "variant": "Needle",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 52,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    58,
+    12
+  ],
+  "span": 58,
+  "footprintStuds": [
+    24.0,
+    29.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    2.0,
+    4.0,
+    1.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -25.5,
+    -2.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 52,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 32,
+  "roles": [
+    "berry",
+    "ink"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PortalStorm_Needle",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 52,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.0,
+        4.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        25.5,
+        2.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "13430a301089a682",
+  "glbHash": "bcad6d7fefdf7609",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PortalStorm_Needle.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

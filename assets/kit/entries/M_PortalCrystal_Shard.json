@@ -1,0 +1,98 @@
+{
+  "name": "M_PortalCrystal_Shard",
+  "kitId": "M_PortalCrystal_Shard",
+  "def": "tools/voxel/defs/machines/M_PortalCrystal.py",
+  "variant": "Shard",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 84,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "crystal_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    58,
+    12
+  ],
+  "span": 58,
+  "footprintStuds": [
+    24.0,
+    29.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    4.5,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -25.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 84,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 244,
+  "roles": [
+    "ice",
+    "ice.light",
+    "leaf_alt"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PortalCrystal_Shard",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 84,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.0,
+        4.5,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        25.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "ea6ee84908483d7b",
+  "glbHash": "b147eb618073d596",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PortalCrystal_Shard.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.007,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

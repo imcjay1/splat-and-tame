@@ -1,0 +1,98 @@
+{
+  "name": "M_StoreA_Rim",
+  "kitId": "M_StoreA_Rim",
+  "def": "tools/voxel/defs/machines/M_StoreA.py",
+  "variant": "Rim",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 244,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    16,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    8.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    0.5,
+    12.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 244,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 52,
+  "roles": [
+    "glow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_StoreA_Rim_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 244,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        12.0,
+        0.5,
+        12.0
+      ],
+      "centre": [
+        0.0,
+        3.25,
+        0.0
+      ],
+      "colour": {
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "50dfd0d884b1ec99",
+  "glbHash": "8c19d434a7678e07",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_StoreA_Rim.glb"
+  },
+  "timings": {
+    "build": 0.005,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}
