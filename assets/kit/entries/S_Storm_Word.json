@@ -1,0 +1,102 @@
+{
+  "name": "S_Storm_Word",
+  "kitId": "S_Storm_Word",
+  "def": "tools/voxel/defs/signs/S_Storm.py",
+  "variant": "Word",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1066,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    58,
+    30,
+    8
+  ],
+  "span": 58,
+  "footprintStuds": [
+    29.0,
+    15.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    27.5,
+    14.0,
+    3.0
+  ],
+  "pivotOffset": [
+    0.25,
+    -8.0,
+    0.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1066,
+  "budget": 1900,
+  "overBudget": false,
+  "voxelCount": 5744,
+  "roles": [
+    "accent",
+    "accent.light",
+    "accent.shade",
+    "ink",
+    "metal.light",
+    "roof"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Storm_Word",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1066,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        27.5,
+        14.0,
+        3.0
+      ],
+      "centre": [
+        -0.25,
+        8.0,
+        -0.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "691535eadd424f0f",
+  "glbHash": "a414bda7a6597db4",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Storm_Word.glb"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.004,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

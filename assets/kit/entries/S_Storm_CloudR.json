@@ -1,0 +1,99 @@
+{
+  "name": "S_Storm_CloudR",
+  "kitId": "S_Storm_CloudR",
+  "def": "tools/voxel/defs/signs/S_Storm.py",
+  "variant": "CloudR",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "T",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 456,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "storm_a"
+  ],
+  "voxelSize": 1.0,
+  "voxels": [
+    16,
+    8,
+    8
+  ],
+  "span": 16,
+  "footprintStuds": [
+    16.0,
+    8.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    7.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 456,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 500,
+  "roles": [
+    "cloud_dark",
+    "cloud_grey",
+    "roof"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Storm_CloudR",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 456,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        7.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        3.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "ecf7ef2854b35992",
+  "glbHash": "f9c0d13339d72869",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Storm_CloudR.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

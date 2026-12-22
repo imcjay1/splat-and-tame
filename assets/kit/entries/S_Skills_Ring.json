@@ -1,0 +1,101 @@
+{
+  "name": "S_Skills_Ring",
+  "kitId": "S_Skills_Ring",
+  "def": "tools/voxel/defs/signs/S_Skills.py",
+  "variant": "Ring",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1118,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "crystal_c"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    54,
+    54,
+    4
+  ],
+  "span": 54,
+  "footprintStuds": [
+    27.0,
+    27.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    23.0,
+    26.5,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -13.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1118,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 972,
+  "roles": [
+    "cloth",
+    "gold",
+    "gold.light",
+    "leaf_alt",
+    "snow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Skills_Ring",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1118,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        23.0,
+        26.5,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        13.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "c9d999eea5936103",
+  "glbHash": "d5a38158af95c11c",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Skills_Ring.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

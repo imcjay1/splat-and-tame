@@ -1,0 +1,101 @@
+{
+  "name": "S_Crystal_RayB",
+  "kitId": "S_Crystal_RayB",
+  "def": "tools/voxel/defs/signs/S_Crystal.py",
+  "variant": "RayB",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 24,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "crystal_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    2,
+    2
+  ],
+  "span": 16,
+  "footprintStuds": [
+    8.0,
+    1.0,
+    1.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    1.0,
+    1.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 12,
+  "budget": 40,
+  "overBudget": false,
+  "voxelCount": 64,
+  "roles": [
+    "gold",
+    "gold.light"
+  ],
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Crystal_RayB",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 12,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        8.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "23c2018a47544e49",
+  "glbHash": "16df0cf591926a74",
+  "textureHash": {
+    "crystal_a": "34633ce33014fed7"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Crystal_RayB.glb",
+    "texture:crystal_a": "assets/kit/textures/S_Crystal_RayB__crystal_a.png"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.001,
+    "render": 0.0
+  }
+}

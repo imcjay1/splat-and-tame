@@ -1,0 +1,102 @@
+{
+  "name": "S_Way_Post",
+  "kitId": "S_Way_Post",
+  "def": "tools/voxel/defs/signs/S_Way.py",
+  "variant": "Post",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 144,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    10,
+    40,
+    10
+  ],
+  "span": 40,
+  "footprintStuds": [
+    5.0,
+    20.0,
+    5.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    20.0,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -10.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 144,
+  "budget": 400,
+  "overBudget": false,
+  "voxelCount": 808,
+  "roles": [
+    "bark",
+    "bark.light",
+    "gold",
+    "gold.light",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Way_Post",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 144,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        20.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "7cc4baae2e750096",
+  "glbHash": "4e01bb45a659079b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Way_Post.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

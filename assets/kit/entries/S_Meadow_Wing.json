@@ -1,0 +1,98 @@
+{
+  "name": "S_Meadow_Wing",
+  "kitId": "S_Meadow_Wing",
+  "def": "tools/voxel/defs/signs/S_Meadow.py",
+  "variant": "Wing",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 82,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow_a"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    6,
+    8,
+    2
+  ],
+  "span": 8,
+  "footprintStuds": [
+    1.5,
+    2.0,
+    0.5
+  ],
+  "meshSizeStuds": [
+    1.5,
+    2.0,
+    0.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 82,
+  "budget": 120,
+  "overBudget": false,
+  "voxelCount": 66,
+  "roles": [
+    "ice",
+    "snow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Meadow_Wing",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 82,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        1.5,
+        2.0,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "19a728396b40ff61",
+  "glbHash": "1c60746724099add",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Meadow_Wing.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

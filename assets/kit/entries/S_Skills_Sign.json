@@ -1,0 +1,108 @@
+{
+  "name": "S_Skills_Sign",
+  "kitId": "S_Skills_Sign",
+  "def": "tools/voxel/defs/signs/S_Skills.py",
+  "variant": "Sign",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 2446,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "crystal_c"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    52,
+    56,
+    8
+  ],
+  "span": 56,
+  "footprintStuds": [
+    26.0,
+    28.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    21.5,
+    26.5,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.25,
+    -13.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1736,
+  "budget": 2400,
+  "overBudget": false,
+  "voxelCount": 8513,
+  "roles": [
+    "gold",
+    "ink",
+    "leaf_alt",
+    "roof",
+    "roof.light",
+    "roof.shade",
+    "sky",
+    "sky.dark",
+    "snow"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Skills_Sign",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1736,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        21.5,
+        26.5,
+        4.0
+      ],
+      "centre": [
+        0.25,
+        13.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "0f53266a48832354",
+  "glbHash": "a853c257c77cc171",
+  "textureHash": {
+    "crystal_c": "d96e91cdc3cb9f39"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Skills_Sign.glb",
+    "texture:crystal_c": "assets/kit/textures/S_Skills_Sign__crystal_c.png"
+  },
+  "timings": {
+    "build": 0.004,
+    "mesh": 0.007,
+    "bake": 0.048,
+    "render": 0.0
+  }
+}

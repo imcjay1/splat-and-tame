@@ -1,0 +1,194 @@
+{
+  "name": "S_Gate_BoardCandy",
+  "kitId": "S_Gate_BoardCandy",
+  "def": "tools/voxel/defs/signs/S_Gate.py",
+  "variant": "BoardCandy",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "candy_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    18,
+    6
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    9.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    9.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 900,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 3065,
+  "roles": [
+    "accent",
+    "cloth",
+    "ink",
+    "jelly",
+    "jelly.light",
+    "jelly_blue",
+    "jelly_lime",
+    "snow",
+    "trim",
+    "wood"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Gate_BoardCandy",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 516,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        9.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Gate_BoardCandy_Jelly",
+      "material": "Glass",
+      "textured": false,
+      "tris": 36,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        14.0,
+        2.0,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        7.5,
+        -1.25
+      ],
+      "colour": {
+        "candy_a": "#FF6F9C"
+      }
+    },
+    {
+      "name": "S_Gate_BoardCandy_JellyLight",
+      "material": "Glass",
+      "textured": false,
+      "tris": 274,
+      "transparency": 0.25,
+      "role": "jelly.light",
+      "size": [
+        15.0,
+        8.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "colour": {
+        "candy_a": "#FECCDB"
+      }
+    },
+    {
+      "name": "S_Gate_BoardCandy_JellyBlue",
+      "material": "Glass",
+      "textured": false,
+      "tris": 10,
+      "transparency": 0.25,
+      "role": "jelly_blue",
+      "size": [
+        1.0,
+        0.5,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        1.25,
+        -1.25
+      ],
+      "colour": {
+        "candy_a": "#62AEF5"
+      }
+    },
+    {
+      "name": "S_Gate_BoardCandy_JellyLime",
+      "material": "Glass",
+      "textured": false,
+      "tris": 64,
+      "transparency": 0.25,
+      "role": "jelly_lime",
+      "size": [
+        12.0,
+        5.0,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        4.5,
+        1.25
+      ],
+      "colour": {
+        "candy_a": "#8BE06A"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "ac65b3a7ed98ee91",
+  "glbHash": "45c38133c6088b8d",
+  "textureHash": {
+    "candy_a": "bb3a35ca0ad1371f"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Gate_BoardCandy.glb",
+    "texture:candy_a": "assets/kit/textures/S_Gate_BoardCandy__candy_a.png",
+    "preview:candy_a": "assets/kit/previews/S_Gate_BoardCandy__candy_a.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.037,
+    "render": 0.411
+  }
+}

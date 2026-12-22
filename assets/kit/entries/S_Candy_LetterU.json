@@ -1,0 +1,100 @@
+{
+  "name": "S_Candy_LetterU",
+  "kitId": "S_Candy_LetterU",
+  "def": "tools/voxel/defs/signs/S_Candy.py",
+  "variant": "LetterU",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 124,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "candy_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    10,
+    12,
+    6
+  ],
+  "span": 12,
+  "footprintStuds": [
+    5.0,
+    6.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    5.5,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 124,
+  "budget": 260,
+  "overBudget": false,
+  "voxelCount": 420,
+  "roles": [
+    "ink",
+    "leaf",
+    "snow",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Candy_LetterU",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 124,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        5.5,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        2.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "0ac3d65e0e4c127c",
+  "glbHash": "4d06d55d7c349bc1",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Candy_LetterU.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

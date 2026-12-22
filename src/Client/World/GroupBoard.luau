@@ -93,6 +93,9 @@ local function label(parent: Instance, name: string, font: Font, colour: Color3,
 	l.TextColor3 = colour
 	l.TextScaled = true
 	l.TextWrapped = true
+	local cap = Instance.new("UITextSizeConstraint")
+	cap.MaxTextSize = 60
+	cap.Parent = l
 	l.Parent = parent
 	return l
 end
@@ -170,9 +173,9 @@ local function onBoard(m: Instance)
 	local gui = Instance.new("SurfaceGui")
 	gui.Face = Enum.NormalId.Front
 	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
-	gui.PixelsPerStud = 40
-	gui.LightInfluence = 0.5
-	gui.MaxDistance = 140
+	gui.PixelsPerStud = 26 -- premium12: no text over about 60 px (see HubSigns)
+	gui.LightInfluence = 0
+	gui.MaxDistance = 260
 	gui.Adornee = plate
 	gui.Parent = plate
 	local title = label(gui, "Title", DISPLAY, BLUE, TITLE_WITH_BODY.pos, TITLE_WITH_BODY.size)

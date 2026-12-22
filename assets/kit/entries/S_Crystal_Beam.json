@@ -1,0 +1,99 @@
+{
+  "name": "S_Crystal_Beam",
+  "kitId": "S_Crystal_Beam",
+  "def": "tools/voxel/defs/signs/S_Crystal.py",
+  "variant": "Beam",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 12,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "crystal_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    2,
+    28,
+    2
+  ],
+  "span": 28,
+  "footprintStuds": [
+    1.0,
+    14.0,
+    1.0
+  ],
+  "meshSizeStuds": [
+    1.0,
+    14.0,
+    1.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 12,
+  "budget": 40,
+  "overBudget": false,
+  "voxelCount": 112,
+  "roles": [
+    "glow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Crystal_Beam_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 12,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        1.0,
+        14.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "colour": {
+        "crystal_a": "#9AD8FF"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "e7b7719d7aa90cd5",
+  "glbHash": "add5643466206f50",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Crystal_Beam.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

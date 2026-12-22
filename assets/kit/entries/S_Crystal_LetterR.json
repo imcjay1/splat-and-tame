@@ -1,0 +1,100 @@
+{
+  "name": "S_Crystal_LetterR",
+  "kitId": "S_Crystal_LetterR",
+  "def": "tools/voxel/defs/signs/S_Crystal.py",
+  "variant": "LetterR",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 224,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "crystal_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    10,
+    14,
+    6
+  ],
+  "span": 14,
+  "footprintStuds": [
+    5.0,
+    7.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    7.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 224,
+  "budget": 300,
+  "overBudget": false,
+  "voxelCount": 438,
+  "roles": [
+    "ice",
+    "ink",
+    "snow",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Crystal_LetterR",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 224,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        7.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        3.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "9fb03be96f6c1b21",
+  "glbHash": "197fc446ac29b46a",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Crystal_LetterR.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "name": "S_Crystal_Prism",
+  "kitId": "S_Crystal_Prism",
+  "def": "tools/voxel/defs/signs/S_Crystal.py",
+  "variant": "Prism",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 328,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "crystal_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    10,
+    22,
+    10
+  ],
+  "span": 22,
+  "footprintStuds": [
+    5.0,
+    11.0,
+    5.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    11.0,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 328,
+  "budget": 420,
+  "overBudget": false,
+  "voxelCount": 1640,
+  "roles": [
+    "cloth",
+    "glass",
+    "gold.light",
+    "jelly.light",
+    "jelly_blue",
+    "snow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Crystal_Prism",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 216,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        11.0,
+        4.5
+      ],
+      "centre": [
+        0.0,
+        5.5,
+        -0.25
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Crystal_Prism_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 112,
+      "transparency": 0.25,
+      "role": "jelly.light",
+      "size": [
+        5.0,
+        11.0,
+        4.5
+      ],
+      "centre": [
+        0.0,
+        5.5,
+        0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "159714945f85194d",
+  "glbHash": "16832e6a3206723f",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Crystal_Prism.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "name": "S_Storm_Mast",
+  "kitId": "S_Storm_Mast",
+  "def": "tools/voxel/defs/signs/S_Storm.py",
+  "variant": "Mast",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 674,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    40,
+    12
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    20.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    31.0,
+    19.0,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -9.5,
+    -0.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 674,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 2729,
+  "roles": [
+    "accent",
+    "accent.light",
+    "accent.shade",
+    "metal",
+    "metal.light",
+    "metal.shade",
+    "roof",
+    "roof.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Storm_Mast",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 674,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        31.0,
+        19.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        9.5,
+        0.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "34e53c2f7f709f3b",
+  "glbHash": "df8271a45a54b220",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Storm_Mast.glb"
+  },
+  "timings": {
+    "build": 0.036,
+    "mesh": 0.014,
+    "bake": 0.083,
+    "render": 0.0
+  }
+}

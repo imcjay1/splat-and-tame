@@ -1,0 +1,102 @@
+{
+  "name": "S_Leg_Crystal",
+  "kitId": "S_Leg_Crystal",
+  "def": "tools/voxel/defs/signs/S_Leg.py",
+  "variant": "Crystal",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 120,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "crystal_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    6,
+    28,
+    6
+  ],
+  "span": 28,
+  "footprintStuds": [
+    3.0,
+    14.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    14.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 44,
+  "budget": 420,
+  "overBudget": false,
+  "voxelCount": 708,
+  "roles": [
+    "cloth",
+    "glass",
+    "snow"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Leg_Crystal",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 44,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.0,
+        14.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "79debdd5559ec4d2",
+  "glbHash": "7afb94adc2342521",
+  "textureHash": {
+    "crystal_a": "47141322eea91e91"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Leg_Crystal.glb",
+    "texture:crystal_a": "assets/kit/textures/S_Leg_Crystal__crystal_a.png"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.007,
+    "render": 0.0
+  }
+}

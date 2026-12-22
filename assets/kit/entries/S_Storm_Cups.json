@@ -1,0 +1,100 @@
+{
+  "name": "S_Storm_Cups",
+  "kitId": "S_Storm_Cups",
+  "def": "tools/voxel/defs/signs/S_Storm.py",
+  "variant": "Cups",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 156,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    14,
+    5,
+    14
+  ],
+  "span": 14,
+  "footprintStuds": [
+    7.0,
+    2.5,
+    7.0
+  ],
+  "meshSizeStuds": [
+    7.0,
+    2.5,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 156,
+  "budget": 260,
+  "overBudget": false,
+  "voxelCount": 356,
+  "roles": [
+    "accent",
+    "ink",
+    "metal.light",
+    "snow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Storm_Cups",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 156,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        7.0,
+        2.5,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        1.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "962ecfec36c76799",
+  "glbHash": "bf67363a0ed844cb",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Storm_Cups.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

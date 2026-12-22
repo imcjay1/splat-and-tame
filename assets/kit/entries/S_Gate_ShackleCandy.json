@@ -1,0 +1,99 @@
+{
+  "name": "S_Gate_ShackleCandy",
+  "kitId": "S_Gate_ShackleCandy",
+  "def": "tools/voxel/defs/signs/S_Gate.py",
+  "variant": "ShackleCandy",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 60,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "candy_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    12,
+    4
+  ],
+  "span": 12,
+  "footprintStuds": [
+    6.0,
+    6.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    5.5,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 60,
+  "budget": 160,
+  "overBudget": false,
+  "voxelCount": 304,
+  "roles": [
+    "metal",
+    "snow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Gate_ShackleCandy",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 60,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        5.5,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        2.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "0d5ac69cfd70cd30",
+  "glbHash": "9b825dc4b22b6489",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Gate_ShackleCandy.glb",
+    "preview:candy_a": "assets/kit/previews/S_Gate_ShackleCandy__candy_a.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.236
+  }
+}

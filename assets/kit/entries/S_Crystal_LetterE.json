@@ -1,0 +1,100 @@
+{
+  "name": "S_Crystal_LetterE",
+  "kitId": "S_Crystal_LetterE",
+  "def": "tools/voxel/defs/signs/S_Crystal.py",
+  "variant": "LetterE",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 156,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "crystal_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    10,
+    14,
+    6
+  ],
+  "span": 14,
+  "footprintStuds": [
+    5.0,
+    7.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    7.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 156,
+  "budget": 300,
+  "overBudget": false,
+  "voxelCount": 432,
+  "roles": [
+    "ice",
+    "ink",
+    "snow",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Crystal_LetterE",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 156,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        7.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        3.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "527f3ece2ec6f9c5",
+  "glbHash": "57c7bb8cb9b7508f",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Crystal_LetterE.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

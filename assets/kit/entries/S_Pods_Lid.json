@@ -1,0 +1,124 @@
+{
+  "name": "S_Pods_Lid",
+  "kitId": "S_Pods_Lid",
+  "def": "tools/voxel/defs/signs/S_Pods.py",
+  "variant": "Lid",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    14,
+    10,
+    12
+  ],
+  "span": 14,
+  "footprintStuds": [
+    7.0,
+    5.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    4.5,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 570,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 442,
+  "roles": [
+    "ink",
+    "jelly_lime",
+    "trim"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Pods_Lid",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 354,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.0,
+        4.5,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        2.75,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Pods_Lid_JellyLime",
+      "material": "Glass",
+      "textured": false,
+      "tris": 216,
+      "transparency": 0.25,
+      "role": "jelly_lime",
+      "size": [
+        6.0,
+        4.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "colour": {
+        "hub": "#8BE06A"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "9c825ab0f3b9c2b6",
+  "glbHash": "69def71545d400e8",
+  "textureHash": {
+    "hub": "ae371cb03a40265d"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Pods_Lid.glb",
+    "texture:hub": "assets/kit/textures/S_Pods_Lid__hub.png",
+    "preview:hub": "assets/kit/previews/S_Pods_Lid__hub.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.017,
+    "render": 0.342
+  }
+}

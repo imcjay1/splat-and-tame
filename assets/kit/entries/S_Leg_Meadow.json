@@ -1,0 +1,119 @@
+{
+  "name": "S_Leg_Meadow",
+  "kitId": "S_Leg_Meadow",
+  "def": "tools/voxel/defs/signs/S_Leg.py",
+  "variant": "Meadow",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 198,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    6,
+    28,
+    6
+  ],
+  "span": 28,
+  "footprintStuds": [
+    3.0,
+    14.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    14.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 198,
+  "budget": 420,
+  "overBudget": false,
+  "voxelCount": 544,
+  "roles": [
+    "bark",
+    "bark.light",
+    "jelly_lime",
+    "leaf.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Leg_Meadow",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 132,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.0,
+        14.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Leg_Meadow_JellyLime",
+      "material": "Glass",
+      "textured": true,
+      "tris": 66,
+      "transparency": 0.25,
+      "role": "jelly_lime",
+      "size": [
+        3.0,
+        10.0,
+        2.5
+      ],
+      "centre": [
+        0.0,
+        6.0,
+        -0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "993f8c677c451bd5",
+  "glbHash": "e9b8349aac5ff05e",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Leg_Meadow.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

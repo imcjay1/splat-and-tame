@@ -1,0 +1,99 @@
+{
+  "name": "S_Skills_LineS",
+  "kitId": "S_Skills_LineS",
+  "def": "tools/voxel/defs/signs/S_Skills.py",
+  "variant": "LineS",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 12,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    6,
+    2,
+    2
+  ],
+  "span": 6,
+  "footprintStuds": [
+    3.0,
+    1.0,
+    1.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    0.5,
+    0.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.25,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 12,
+  "budget": 40,
+  "overBudget": false,
+  "voxelCount": 6,
+  "roles": [
+    "glow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Skills_LineS_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 12,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        3.0,
+        0.5,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        0.25,
+        -0.25
+      ],
+      "colour": {
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "4074eca8fc2ad42d",
+  "glbHash": "2f64104766754aa3",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Skills_LineS.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.0,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}
