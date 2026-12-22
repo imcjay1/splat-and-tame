@@ -65,6 +65,7 @@ PropSpec.plots = {
 	{ side = -1, z = -22 }, { side = 1, z = -22 }, { side = -1, z = 66 }, { side = 1, z = 66 },
 	{ side = -1, z = -74 }, { side = 1, z = -74 }, { side = -1, z = 118 }, { side = 1, z = 118 },
 }
+PropSpec.postScale = 0.55 -- seen in the place at full size they hid the machines and the hub signs
 PropSpec.postAt = { x = 28.5, z = -10 } -- from the street's middle; from the plot's middle
 
 -- The paw trail: prints down the middle of the street and on to Puffmeadow's landing (ring12), every 9 studs, left and right in turn.

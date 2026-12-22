@@ -374,6 +374,15 @@ local function posts(holder: Instance): number
 			piece(m, name, "S_Way_" .. name, world, CFrame.new(v3(spec.p) - v3(spec.j)))
 		end
 		box(m, CFrame.new(at + Vector3.new(0, 9, 0)), Vector3.new(2, 18, 2))
+		-- smaller, about its foot: the pieces, their collision and the joints the client turns them round
+		m.WorldPivot = base
+		m:ScaleTo(S.postScale)
+		for _, c in m:GetChildren() do
+			local j = c:GetAttribute("Joint")
+			if typeof(j) == "CFrame" then
+				c:SetAttribute("Joint", CFrame.new(at + (j.Position - at) * S.postScale) * j.Rotation)
+			end
+		end
 		CollectionService:AddTag(m, TAG)
 	end
 	return #S.plots

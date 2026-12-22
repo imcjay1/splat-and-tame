@@ -18,3 +18,8 @@ Owner: "Disperse the maps properly around the main island rather than clumping t
 - Far meshes show beyond 240 studs of a map (was 522): 1,024 draws at the fountain became 419.
 
 Studio: `tools/studio/world/MapRing.luau` moved the live place (once; no undo, version 273 is the place before it). SignsBuild, MachinesBuild and Centrepieces have the new positions. `BuildStages.buildHub` and `tools/voxel/compose/islands/hub.py` still describe the OLD hub: do not run buildHub.
+
+## After the models went in (22 Dec, 16:00)
+Set by hand in the place, not by a tool: the south-east fountain lantern (30, 0, 40) and its collider moved to (38, 0, 39),
+clear of the store podium. Finger posts stand at `PropSpec.postScale` 0.55. Desktop Play draws (scene, not shadows): fountain
+north 700 to 830, worst seen 921 from (0, 30, 100); the guide in perf9 is 1,500.
