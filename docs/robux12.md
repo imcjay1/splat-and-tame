@@ -91,7 +91,7 @@ One-off items are passes on purpose: Roblox stops a second purchase, and ownersh
 | Third | whichever is left, 100% | | |
 
 - **No repeats, ever.** That is the pity rule: Astrotter is certain by the third pod. The server keeps it from the save.
-- The card says it plainly: "3 pods, 3 animals. Never the same one twice. Most you can spend: 447" (computed from live prices).
+- The card says it plainly: "3 pods complete this set. No repeats." It speaks of the round on screen only. After the set is complete, the Gold round is its own separate card ("This is extra"), never the big card and never pushed.
 - **Round two** (pods 4 to 6, same odds, no repeats) turns each into its Gold version, k +0.5. After that the pod is complete and cannot be bought.
 - k values and the +75% cap apply to all of them.
 
@@ -99,11 +99,11 @@ One-off items are passes on purpose: Roblox stops a second purchase, and ownersh
 
 | Id | Name | R$ | What it does | Random? |
 | --- | --- | --- | --- | --- |
-| `LuckySplat1`, `LuckySplat5` | Lucky Splat | **15**, **59** | Your next tag always gets a Gold aura or better, with aura luck x5. At luck 1: Gold 96.3333%, Rainbow 3.3333%, Cosmic 0.3333%. Species and rarity are untouched | Yes |
+| `LuckySplat1`, `LuckySplat5` | Lucky Splat | **15**, **59** | Your next tag always gets a Gold aura or better, with aura luck x5. At luck 1: Gold 96.3444%, Rainbow 3.3222%, Cosmic 0.3333%. Species and rarity are untouched | Yes |
 | `LuckBoost30`, `LuckBoost120` | Luck Boost | **39** (was 79), **119** | Luck x2; time stacks, never the multiplier | Yes |
 | `PaintStorm15` | Paint Storm for everyone | **99** | Luck x2 for the whole server, 15 min, "Thank Cam!" banner. Uses the built, unused `paintStorm` switch | Yes |
 | `CoinRush15` | Coin Rush for everyone | **79** | Coins x1.5 for the whole server, 15 min. Does not multiply with the free Coin Rush: it extends it | No |
-| `GateTicketMeadow`, `Candy`, `Crystal`, `Storm` | Open this gate | **29, 39, 49, 79** | Pays the coin part of the next gate. Level, tame, species and rebirth needs still apply. 3 a day | No |
+| `GateTicketMeadow`, `Candy`, `Crystal`, `Storm` | Open this gate | **29, 39, 49, 79** | Pays the coin part of the next gate. Level, tame, species and rebirth needs still apply. **One per island, ever** (`Store.gateTicketsPerIsland`): three a day put a buyer on Storm_20 in 5 hours | No |
 | `CoinHaulS`, `M`, `L` | Coin Haul | **19, 49, 149** | Scales with progress, table below. L: 3 a day | Makes coin pods paid |
 | `OfflineDouble` | Double it | **39** | Doubles the welcome-back coins once, only after 30+ min away, at most 4.2 gates | Same as coins |
 
@@ -131,6 +131,7 @@ A "Gift" button on Bigger Pen, 2x Coins, Auto Tag, Pet Slots, VIP, Rollodillo an
 - Free progress does not change: no gate, price, odds or timer moves. Nothing in the free game is slowed to sell a fix.
 - The most a buyer can hold for good is about x4 pen income (2 x 1.75 x roughly 1.15), and non-coin gate needs still pace them.
 - **To prove in the build:** a buyer profile in `tests/lib/pacing.luau`. Pass: Storm_20 in 12 hours or more, and the free player's numbers identical to today. If a buyer is faster, lower the 75% cap first.
+- **Measured (22 Dec 2026, 16 seeds, everything owned at once):** 11.6 hours with the 75% cap, 12.1 with 60%, 12.4 with 50%. The cap is still 75%; the test pins 11 hours. The free player is unchanged at 22 to 28 hours.
 
 ### B7. Dropped, and what waits
 
@@ -364,6 +365,8 @@ Readable at 64 px and inside the circle Roblox crops passes to; no words, prices
 | Double it | A sleeping animal on a coin pile, its reflection doubling it |
 | Gifts (7) | The item's own picture with one shared ribbon corner |
 
+Icon keys: `StoreModel.ART` (`src/Client/UI/Store/StoreModel.luau`), the same as `iconKey` in `tools/store/products12.json`. Until a key exists today's art is drawn.
+
 Also: "Yours" stamp, trial badge, gift icon, Details icon with its word.
 
 ---
@@ -419,3 +422,15 @@ The thresholds are our own starting points, to be replaced by our data.
 - Public price lists show what is for sale, not what sells. "Players online" is one reading.
 - Three readings of policy are ours and should be checked in Roblox's documents before launch: that a 2x Coins pass is not "selling currency"; that a restricted player may enjoy a Paint Storm someone else bought; that "Gold Splat" is a fixed outcome.
 - Gift behaviour during free trials is, in Roblox's words, not yet settled.
+
+---
+
+## As built (22 Dec 2026): what differs from the plan above
+
+- **The Full Paintbox** works out "Saves N" from what this player still lacks at live prices, hides when that is nothing, and lists the passes they would be paying for again.
+- **Gate tickets:** one per island, not three a day (see F4).
+- **VIP:** the gold paint, gold name and chat tag were sold before but nothing in the game did them. `Commerce/VipLook` and `UI/Store/VipTag` now do.
+- **A pass Roblox cannot explain** (the ownership call fails and only the old yes/no call answers): benefits run, nothing permanent is given or taken, no sale is logged, and it is asked again on the next join.
+- **Trials** are never "owned" anywhere. The end is told once.
+- **Studio:** `DevHooks` `store open` shows items that have no id or model yet and simulates the receipt.
+- **For other agents:** `UI/Store/GateOffer.get(stageId)` is the "Open this gate" button for a gate board. A hub podium is any Model tagged `StorePodium` with attribute `StoreItem` (a product id) and, for the big one, `Hero = true`.

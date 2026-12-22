@@ -74,7 +74,7 @@ function Thanks.draw(parent: Instance, api: any, w: number, h: number, productId
 	hold.Size = UDim2.fromScale(1, 1)
 	hold.ZIndex = 4
 	hold.Parent = parent
-	local at = 1
+	local at = if type(data.at) == "number" then data.at else 1 -- kept on the data: the panel may draw this card again
 	local function step()
 		hold:ClearAllChildren()
 		local pull = pulls[at]
@@ -121,6 +121,7 @@ function Thanks.draw(parent: Instance, api: any, w: number, h: number, productId
 			ZIndex = 8, audio = Audio, onClick = function()
 				if at < #pulls then
 					at += 1
+					data.at = at
 					step()
 				else
 					hold:Destroy()
