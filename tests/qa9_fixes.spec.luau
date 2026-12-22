@@ -244,9 +244,11 @@ t.test("m10: no dots on the phone: Continue strip, Pets buttons, the gifts toast
 	local RC = require("../src/Client/Retention/RetentionCopy") :: any
 	t.ok(#RC.sessions.intro <= 30, "the gifts intro toast is one short line")
 	local dc = read("src/Client/UI/PetsUi/DetailCard.luau")
-	t.ok(string.find(dc, "no icon: the words and the cost get the whole face", 1, true) ~= nil, "the Level up button has its whole face")
+	t.ok(string.find(dc, "two lines: what it does, then the price beside a coin", 1, true) ~= nil, "the Level up button names itself and its price")
 	local PC = require("../src/Client/UI/PetsUi/PetsCopy") :: any
-	t.ok(#PC.render(PC.fuse.needCopiesShort, { have = 2, need = 5 }) <= 5, "the compact copies count is short")
+	for line in string.gmatch(PC.render(PC.fuse.needCopiesShort, { have = 2, need = 5 }), "[^\n]+") do
+		t.ok(#line <= 6, "each line of the compact copies count is short")
+	end
 	local pets = read("src/Client/UI/Panels/Pets.luau")
 	t.ok(string.find(pets, "FilterIcon", 1, true) ~= nil, "the filter button draws its icon on the face (no blank tile)")
 end)

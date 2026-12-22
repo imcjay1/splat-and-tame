@@ -156,6 +156,7 @@ World.PlayerAttributes = {
 	DataReady = "DataReady", -- boolean
 	CurrentStage = "CurrentStage", -- string StageId whose StageZone holds the root, or "Home"; server updates every 0.5 s
 	HighestStage = "HighestStage", -- integer, PlayerData.highestStage
+	WalkOut = "WalkOut", -- Vector3: just put in a hub portal's doorway, walk to here (Data/Travel sets it, ArriveView walks it)
 	GlideStart = "GlideStart", -- number, workspace:GetServerTimeNow() when a glide began
 	GlideDuration = "GlideDuration", -- number seconds
 	GlideFrom = "GlideFrom", -- Vector3
@@ -189,7 +190,7 @@ World.CollisionGroups = {
 	Players = "Players",
 }
 
-World.Streaming = { minRadius = 128, targetRadius = 512 } -- the orchestrator sets Workspace properties to these
+World.Streaming = { minRadius = 128, targetRadius = 384 } -- the orchestrator sets Workspace properties to these
 World.FallBelowFloor = 30 -- studs under the current stage floorY: send to its Waypoint
 World.MaxLiveCreatures = 120 -- server-wide cap on live wild creatures (all stages, flock and Alphas)
 -- Buy radii in studs. Stands are 12 apart, so 14 let a player buy from the next stand. The server measures

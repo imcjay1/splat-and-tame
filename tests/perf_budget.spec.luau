@@ -132,6 +132,7 @@ local REGISTRY: { [string]: { n: number, why: string } } = {
 	["Blaster/FlockFx.luau"] = { n = 1, why = "golden flock sky" },
 	["Blaster/HealthRing.luau"] = { n = 1, why = "big1: paint bars over near creatures, the boss bar and the camera-inside fade (fill easing per frame, picking at 4 Hz)" },
 	["Blaster/HitNumbers.luau"] = { n = 1, why = "damage numbers (pooled)" },
+	["Intro/StudioLoader.luau"] = { n = 1, why = "transient: draws the loading screen, then disconnects" },
 	["UI/FirstSessionArrival.luau"] = { n = 1, why = "transient: the 1.4 s arrival camera drop on a first join, then unbound" },
 	["Blaster/FirstPersonBlaster.luau"] = { n = 1, why = "transient: the first-person blaster viewmodel, bound only while the camera is in first person" },
 	["Blaster/PoseSmoother.luau"] = { n = 1, why = "eases replicated creature poses (see perf9 item 1)" },

@@ -677,7 +677,7 @@ function BuildStages.buildStage(stageId: string, layoutOverride: any?): (Model, 
 	local function cfAt(p: { number }, yaw: number?): CFrame
 		return stageCF * CFrame.new(v3(p)) * CFrame.Angles(0, math.rad(yaw or 0), 0)
 	end
-	local func = newModel("Functional", stage, Enum.ModelStreamingMode.Persistent)
+	local func = newModel("Functional", stage, Enum.ModelStreamingMode.PersistentPerPlayer) -- Server/World/StagePersist sends each player their own few
 	func.WorldPivot = stageCF
 
 	-- functional containers first, so role pieces are adopted into them

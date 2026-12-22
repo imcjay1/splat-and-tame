@@ -213,6 +213,8 @@ local nextUnlockLine: string? = nil -- the goal card's second line (Hud.setNextU
 local goalRewardOn = false
 local goalLineShown = false
 
+local relayoutSlots: () -> () = function() end -- set below
+local doneSince = 0 -- when this session first saw the tutorial over
 local function compactNow(): boolean
 	return hudRects ~= nil and hudRects.compact == true
 end
@@ -258,7 +260,9 @@ local function goalShape(collapsed: boolean): (number, number, number, number)
 		return tab.x - r.x, tab.y - r.y, tab.w, tab.h
 	end
 	local w = goalFitW(r)
-	if hudRects.compact then
+	if hudRects.upright then
+		return if doneSince == 0 then (r.w - w) / 2 else r.w - w, 0, w, r.h -- centred alone, else beside the stage pill
+	elseif hudRects.compact then
 		return r.w - w, 0, w, r.h -- beside the coin plate: it keeps its right edge
 	end
 	return 0, 0, w, r.h
@@ -279,11 +283,11 @@ end
 -- layer over the HUD (a block's CanvasGroup would clip them).
 local CAPTION_SECONDS = 5
 local captionShown: { [string]: boolean } = {}
-local doneSince = 0 -- when this session first saw the tutorial over
 local function showCaption(key: string, r: Rect, text: string)
 	local layer = els.captionLayer
 	-- onb1: not during the wordless first minutes (two labels sat on the coins while the first pet was being caught)
-	if captionShown[key] or not layer or not layoutInfo or doneSince == 0 or os.clock() - doneSince < 25 then
+	-- nor on a phone held upright: under More it lay on the stage pill
+	if captionShown[key] or not layer or not layoutInfo or (hudRects and hudRects.upright) or doneSince == 0 or os.clock() - doneSince < 25 then
 		return
 	end
 	captionShown[key] = true
@@ -321,6 +325,9 @@ local function applyFirstMinutes()
 	local done = FeatureGateClient.isUnlocked("tutorial")
 	if done and doneSince == 0 then
 		doneSince = os.clock()
+		if hudRects and hudRects.upright then
+			relayoutSlots() -- the stage pill joins the objective's row
+		end
 	end
 	local step = if type(st.onboarding) == "table" then (Config.Onboarding :: any).steps[st.onboarding.step] else nil
 	-- the utility row too (iPad and PC): with the stage plate above it hidden, its two tiles hung in mid-air
@@ -431,7 +438,7 @@ local function hugPlate()
 	local incomeOn = els.incomeHolder.Visible
 	local coinSize = math.floor(h * 1.25)
 	local amountX = math.floor(coinSize * 0.75)
-	if not r.compact then
+	if not r.compact or r.upright then
 		local m = els.amountMeasure
 		m.TextSize = els.amount:GetAttribute("FitMax") or els.amount.TextSize
 		m.Text = els.amount.Text
@@ -665,7 +672,6 @@ local function buildMeter(root: Instance)
 	els.meterTarget = nil
 end
 
-local relayoutSlots: () -> () = function() end
 
 -- Size a HUD tile's 3D icon to its tile: captioned rail tiles keep room for the caption; utility tiles are icon-only.
 local function fitTile(face: any, size: number, captioned: boolean)
@@ -752,6 +758,12 @@ end
 ------------------------------------------------------------------------ layout
 function Hud.applyLayout(info: Layout.Info, rects: Layout.Hud)
 	layoutInfo, hudRects = info, rects
+	-- a phone held upright: with no stage pill yet the objective has its row to itself, centred
+	if rects.upright and rects.goalAlone and doneSince == 0 then
+		local a = rects.goalAlone
+		rects.goal, rects.objective = a, a
+		rects.goalTab = { x = (info.viewW - rects.goalTab.w) / 2, y = a.y, w = rects.goalTab.w, h = rects.goalTab.h }
+	end
 	viewW7, viewH7 = info.viewW, info.viewH
 	local z = Layout.hudSizes(info)
 
@@ -1650,7 +1662,14 @@ local goalWords: (Goals.Goal) -> string
 goalTextFor = function(g: Goals.Goal): string
 	local text = goalWords(g)
 	if FeatureGateClient.wordless() then -- pass 11 QA3: through stage 3 ("Claim your milestone" was a sentence)
-		return numbersOnly(text)
+		local n = numbersOnly(text)
+		-- 22 Dec: a padlock and a bare "640" told nobody it was the gate's price
+		if n ~= "" and g.id == "UnlockReady" then
+			return Copy.render(Copy.goals.GateOpenShort, { coins = n })
+		elseif n ~= "" and g.id == "SaveFor" then
+			return Copy.render(Copy.goals.GateSaveShort, { coins = n })
+		end
+		return n
 	end
 	return text
 end

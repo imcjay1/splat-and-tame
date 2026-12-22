@@ -1,6 +1,6 @@
 --!strict
--- Stands each player's pets on the pet stage of their plot (Workspace.PenCreatures.<userId>; the steps themselves are
--- World/PlotStage). Display only: the pen contents live in DataService; this mirrors the best PetStage.MAX_SHOWN.
+-- Stands each player's pets in the pen on their plot (Workspace.PenCreatures.<userId>; the pen itself is
+-- World/PlotStage; hub13 made it a fenced lawn, so "step" below is a row of it). Display only: the pen contents live in DataService; this mirrors the best PetStage.MAX_SHOWN.
 --
 -- isle5: Logic/PetStage gives every pet its step and its size: the best earner is a giant in the middle of the top
 -- step with a pillar of light when it is Epic or luckier, resting overflow fills in at the front. Client/Pen then
@@ -34,7 +34,6 @@ local PenFootprint = require(script.Parent.PenFootprint)
 local PenShowcase = require(script.Parent.PenShowcase)
 
 local ADD_PER_SYNC = 4 -- clone a few per pass so a big pen does not hitch
-local PLINTH_H = 0.35
 
 local PenDisplay = {}
 
@@ -57,7 +56,6 @@ type Entity = {
 	home: Vector3?,
 	cellSx: number,
 	cellSz: number,
-	plinth: { BasePart },
 }
 
 type PlayerPen = {
@@ -186,9 +184,6 @@ local function remove(pen: PlayerPen, uid: string)
 		pen.list[last] = nil
 	end
 	e.model:Destroy()
-	for _, part in e.plinth do
-		part:Destroy()
-	end
 	pen.dirty = true
 end
 
@@ -251,7 +246,6 @@ local function add(pen: PlayerPen, owned: any, rest: boolean)
 		home = nil,
 		cellSx = 0,
 		cellSz = 0,
-		plinth = {},
 	}
 	stampUpgrades(model, owned)
 	model:SetAttribute("PenCreatureId", def.id)
@@ -261,6 +255,12 @@ local function add(pen: PlayerPen, owned: any, rest: boolean)
 	model:PivotTo(CFrame.new(pen.centre.X, pen.topY, pen.centre.Z))
 	if pen.primed then
 		model:SetAttribute("PenArrivedAt", Workspace:GetServerTimeNow())
+	end
+	-- hub13: a full pen of pets was 800 of the hub's 1,000 shadow draws; each has a soft blob under it from the client
+	for _, d in model:GetDescendants() do
+		if d:IsA("BasePart") then
+			d.CastShadow = false
+		end
 	end
 	model.Parent = pen.folder
 	CreatureModels.rig(model, prepared.root)
@@ -280,47 +280,6 @@ local function plinthFolder(pen: PlayerPen): Folder
 	f.Parent = pen.folder
 	pen.plinths = f
 	return f :: Folder
-end
-
-local function setPlinth(pen: PlayerPen, e: Entity, pos: Vector3?, radius: number)
-	if not pos or not e.pedestal then
-		for _, part in e.plinth do
-			part:Destroy()
-		end
-		table.clear(e.plinth)
-		return
-	end
-	local col = PenShowcase.plinthColour(e.tier, e.rarityColour)
-	local colour = Color3.new(col[1], col[2], col[3])
-	local r = math.clamp(radius * 0.9, 1.4, 6)
-	if #e.plinth == 0 then
-		local base = Instance.new("Part")
-		base.Name = "PlinthBase"
-		base.Shape = Enum.PartType.Cylinder
-		base.Material = Enum.Material.SmoothPlastic
-		base.Color = Color3.fromRGB(46, 42, 66)
-		local glow = Instance.new("Part")
-		glow.Name = "PlinthGlow"
-		glow.Shape = Enum.PartType.Cylinder
-		glow.Material = Enum.Material.Neon
-		glow.Transparency = 0.25
-		for _, part in { base, glow } do
-			part.Anchored = true
-			part.CanCollide = false
-			part.CanQuery = false
-			part.CanTouch = false
-			part.CastShadow = false
-			part.Parent = plinthFolder(pen)
-			table.insert(e.plinth, part)
-		end
-	end
-	local base, glow = e.plinth[1], e.plinth[2]
-	local flat = CFrame.Angles(0, 0, math.pi / 2)
-	base.Size = Vector3.new(PLINTH_H, r * 2, r * 2)
-	base.CFrame = CFrame.new(pos.X, pos.Y + PLINTH_H * 0.5, pos.Z) * flat
-	glow.Color = colour
-	glow.Size = Vector3.new(0.12, r * 2 + 0.7, r * 2 + 0.7)
-	glow.CFrame = CFrame.new(pos.X, pos.Y + 0.06, pos.Z) * flat
 end
 
 -- Pen-local (lx, lz) to world, frame turned by the yaw: (lx*cos + lz*sin, -lx*sin + lz*cos)
@@ -368,7 +327,11 @@ end
 -- settled stage stays untouched.
 local function relayout(pen: PlayerPen)
 	pen.dirty = false
-	pen.folder:SetAttribute("PenStageTop", pen.topY + PetStage.rowTop(pen.rows)) -- flyers on tour clear it
+	pen.folder:SetAttribute("PenStageTop", pen.topY + PetStage.FLOOR) -- flyers on tour clear it
+	-- hub13: the lawn that is fenced in now, which is where the client lets them roam; it grows with the pen
+	local mx, mz = toWorld(pen, 0, PetStage.middleZ(pen.rows))
+	pen.folder:SetAttribute("PenSize", Vector3.new(PetStage.INNER, pen.size.Y, PetStage.depth(pen.rows) - 2))
+	pen.folder:SetAttribute("PenCenter", Vector3.new(mx, pen.topY + PetStage.FLOOR, mz))
 	local order = table.clone(pen.list)
 	table.sort(order, function(a, b)
 		if a.rest ~= b.rest then
@@ -404,10 +367,9 @@ local function relayout(pen: PlayerPen)
 		end
 		local foot = e.foot0 * f
 		local lift = if e.restHover then Placement.hoverLift(e.restHover, model:GetScale()) else 0
-		local plinthLift = if e.pedestal then PLINTH_H else 0
 		local x, z = toWorld(pen, cell.lx, cell.lz)
 		local floorY = pen.topY + cell.y
-		local y = Placement.pivotY(floorY, foot, lift) + 0.05 + plinthLift
+		local y = Placement.pivotY(floorY, foot, lift) + 0.05
 		local home = Vector3.new(x, y, z)
 		local changed = e.home == nil or ((e.home :: Vector3) - home).Magnitude > 0.05
 			or math.abs((model:GetAttribute("PenRadius") :: any or 0) - cell.radius) > 0.01
@@ -433,7 +395,6 @@ local function relayout(pen: PlayerPen)
 		model:SetAttribute("PenPedestal", e.pedestal)
 		model:SetAttribute("PenHero", cell.hero)
 		local floorPos = Vector3.new(x, floorY, z)
-		setPlinth(pen, e, floorPos, cell.radius)
 		if cell.hero then
 			setBeam(pen, e, floorPos + Vector3.new(0, e.height0 * f + 3, 0), cell.radius)
 		end
@@ -444,7 +405,6 @@ local function relayout(pen: PlayerPen)
 			-- the client walks pets about on its own, so it has to be told to leave this one down there
 			e.model:SetAttribute("PenHidden", true)
 			e.model:PivotTo(CFrame.new(pen.centre.X, pen.topY - 60, pen.centre.Z))
-			setPlinth(pen, e, nil, 0)
 		end
 	end
 end

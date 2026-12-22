@@ -68,11 +68,14 @@ t.test("guide_arrow is a real, uploaded Icons7 key in the manifest", function()
 end)
 
 ------------------------------------------------------------------------ no title screen
-t.test("the join cover lifts on data, character and plot, never after 10 s", function()
+t.test("the join cover lifts on data, character and plot, never after 8 s", function()
 	t.eq(Fade.ready({ dataReady = true, character = true, plot = true, elapsed = 0.5 }), true)
 	t.eq(Fade.ready({ dataReady = true, character = true, plot = false, elapsed = 3 }), false)
 	t.eq(Fade.ready({ dataReady = false, character = false, plot = false, elapsed = Fade.MAX_WAIT }), true, "never holds anyone")
-	t.ok(Fade.MAX_WAIT <= 10)
+	t.ok(Fade.MAX_WAIT <= 8, "Cameron, 22 Dec: no longer than 8 seconds")
+	t.eq(Fade.ready({ dataReady = true, character = true, plot = true, art = false, elapsed = 3 }), false, "waits for the art round the player")
+	t.eq(Fade.progress({ dataReady = true, character = true, plot = true, art = true, elapsed = 1 }, 1), 1)
+	t.eq(Fade.progress({ dataReady = false, character = false, plot = false, art = false, elapsed = 4 }, 0), 0.5, "the bar never stands still")
 	t.ok(Fade.fadeSeconds(false) <= 0.5 and Fade.fadeSeconds(true) < Fade.fadeSeconds(false))
 end)
 
@@ -82,7 +85,7 @@ t.test("no title screen, no Click to play (the short splash is tested in ui_spla
 		table.insert(list, n)
 	end
 	table.sort(list)
-	t.eq(table.concat(list, ","), "FadeModel.luau,Intro.client.luau,IntroSignal.luau,SplashModel.luau")
+	t.eq(table.concat(list, ","), "FadeModel.luau,Intro.client.luau,IntroSignal.luau,NearArt.luau,SplashModel.luau,StudioLoader.luau")
 	local function walk(dir: string, out: { string })
 		for _, n in fs.readDir(dir) do
 			local path = dir .. "/" .. n

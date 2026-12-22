@@ -145,7 +145,7 @@ end
 -- Portal: the island's display name, big, with the island accent under it.
 function BoardPainter.paintPortal(model: Model, islandId: string): Part?
 	local isl = Config.IslandById[islandId]
-	if not isl then
+	if not isl or model:GetAttribute("NoPlate") == true then -- hub13: its name stands over it, once
 		return nil
 	end
 	local part = plateFor(model, "NamePlate", model:GetPivot(), BoardText.SOCKETS.portal, "portal", islandId)

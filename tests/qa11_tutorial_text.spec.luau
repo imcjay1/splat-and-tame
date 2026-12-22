@@ -62,7 +62,7 @@ t.test("the HUD surfaces route through the first-session wordless check (QA3: tu
 	local hud = fs.readFile("src/Client/UI/Hud.luau")
 	t.ok(string.find(hud, 'nextUnlockLine == "" or FeatureGateClient.wordless()', 1, true) ~= nil, "next-unlock line hidden")
 	t.ok(string.find(hud, 'goal.id ~= "AllStages" and not FeatureGateClient.wordless()', 1, true) ~= nil, "goal reward tail hidden")
-	t.ok(string.find(hud, "return numbersOnly(text)", 1, true) ~= nil, "goal text numbers only")
+	t.ok(string.find(hud, "local n = numbersOnly(text)", 1, true) ~= nil and string.find(hud, "Copy.goals.GateOpenShort", 1, true) ~= nil, "goal text numbers only, but the gate says what its price is for (22 Dec)")
 	local strip = fs.readFile("src/Client/UI/StageStrip.luau")
 	t.ok(string.find(strip, "chipText = TutorialText.forTutorial(tutorialNow, chipText)", 1, true) ~= nil, "gate chip numbers only")
 	t.ok(string.find(strip, "TutorialText.forTutorial(FeatureGateClient.wordless(), name)", 1, true) ~= nil, "stage title")

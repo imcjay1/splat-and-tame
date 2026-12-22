@@ -1,93 +1,69 @@
 --!strict
--- Timing and layout for the Kaizen Games studio splash (owner, 17 Dec: "bring back the Kaizen Games splash").
--- Pure: no requires, no Roblox globals, so Lune loads it by path. Intro.client is the wiring.
--- It is the old 5 s studio intro cut right down: the finished logo pops in over white while data, character and plot
--- load, fades into the sky cover, and the cover then lifts as before. No title screen and no play prompt.
+-- Kaizen Games studio loader: timing and layout (22 Dec: one loading screen, premium, nothing of any one game in it, so
+-- every Kaizen game can use it). Pure: no requires, no Roblox globals. StudioLoader draws it.
+-- To use it in another game copy this file and StudioLoader.luau; neither knows what game it is in.
 
 local S = {}
 
-S.MIN_SHOW = 1.6 -- shortest a normal splash stays, even if everything has loaded, so the logo registers
-S.MAX_END = 2.3 -- hard cap: the splash is fully gone by here (fade included)
-S.FADE = 0.25 -- the quick fade into the sky cover
-S.SKIP_AFTER = 0.5 -- a tap or click skips from here
-S.REDUCED_HOLD = 1.5 -- reduced motion: a static splash, no pop-in, held this long
-S.REDUCED_FADE = 0.12
-S.POP = 0.35 -- logo pop-in (not with reduced motion)
+S.COLOURS = { back = 0x0C0C0D, backLow = 0x050505, mark = 0xF4F2EE, accent = 0xFF4A2E, quiet = 0x8B8D96, line = 0x26282F }
 
--- The logo content bounds inside the 4000 x 2200 lockup (stem top to "games" line, K to N), from KaizenModel.
-S.BOUNDS = { x = 1122, y = 87, w = 1757, h = 1834 }
+-- seconds from the first frame
+S.STEM = { at = 0.10, len = 0.55 } -- the upright draws from its middle
+S.LOWER = { at = 0.35, len = 0.50 } -- then the two arms, out from where they meet
+S.UPPER = { at = 0.47, len = 0.60 }
+S.WORD = { at = 0.70, step = 0.05, len = 0.45 } -- KAIZEN, a letter at a time
+S.SUB = { at = 1.10, len = 0.45 } -- GAMES and the bar
+S.MIN_SHOW = 2.2 -- the animation always finishes, and is never held for longer than that on its own account
+S.REDUCED_MIN = 1.2 -- reduced motion: everything is simply there
+S.OUT = 0.25 -- the mark leaves, then the backdrop fades (FadeModel.FADE)
+S.PUSH = 1.035 -- a slow push in over the longest wait
 
-S.pieces = {
-	{ id = "rbxassetid://84050188656475", x = 1609, y = 263, w = 239, h = 783, z = 5 }, -- stem
-	{ id = "rbxassetid://127415778207387", x = 1819, y = 513, w = 520, h = 597, z = 5 }, -- leg
-	{ id = "rbxassetid://89823640445518", x = 1806, y = 455, w = 239, h = 267, z = 6 }, -- step1
-	{ id = "rbxassetid://102301124432308", x = 1972, y = 324, w = 239, h = 267, z = 7 }, -- step2
-	{ id = "rbxassetid://140385532201976", x = 2139, y = 193, w = 239, h = 267, z = 8 }, -- step3
-	{ id = "rbxassetid://72340833422831", x = 2349, y = 87, w = 160, h = 189, z = 8 }, -- spark
-	{ id = "rbxassetid://77353034735861", x = 1122, y = 1339, w = 300, h = 354, z = 5 }, -- K
-	{ id = "rbxassetid://97841077962086", x = 1444, y = 1339, w = 347, h = 355, z = 5 }, -- A
-	{ id = "rbxassetid://126477924823851", x = 1820, y = 1339, w = 116, h = 354, z = 5 }, -- I
-	{ id = "rbxassetid://96841243893675", x = 1975, y = 1343, w = 280, h = 346, z = 5 }, -- Z
-	{ id = "rbxassetid://95718308172953", x = 2283, y = 1343, w = 250, h = 346, z = 5 }, -- E
-	{ id = "rbxassetid://81727819951021", x = 2576, y = 1339, w = 303, h = 354, z = 5 }, -- N
-	{ id = "rbxassetid://76753945463204", x = 1646, y = 1797, w = 710, h = 124, z = 5 }, -- games
-} :: { { id: string, x: number, y: number, w: number, h: number, z: number } }
+-- The mark: a K as an upright and a chevron, on a square one mark-height a side. Arms are bars at 45 degrees that meet
+-- at V; `t` is every bar's thickness.
+S.T = 0.17
+S.V = { x = 0.37, y = 0.5 }
+S.ARM = 0.622
+S.WIDTH = 0.87
 
-function S.assetIds(): { string }
-	local out = {}
-	for _, p in S.pieces do
-		table.insert(out, p.id)
-	end
-	return out
+export type Bar = { cx: number, cy: number, w: number, h: number, rot: number }
+
+function S.stem(k: number): Bar
+	return { cx = S.T / 2, cy = 0.5, w = S.T, h = math.clamp(k, 0, 1), rot = 0 }
 end
 
-function S.canSkip(elapsed: number): boolean
-	return elapsed >= S.SKIP_AFTER
+-- An arm grown to `k` of its length. up: the upper arm. The lower one runs half a thickness past V to close the corner.
+function S.arm(k: number, up: boolean): Bar
+	local c = math.sqrt(0.5)
+	local dy = if up then -c else c
+	local from = if up then S.T / 2 - 0.02 else -S.T / 2 -- the upper arm starts just under the lower one: no seam
+	local len = math.max(0, (S.ARM - from) * math.clamp(k, 0, 1))
+	local mid = from + len / 2
+	return { cx = S.V.x + c * mid, cy = S.V.y + dy * mid, w = len, h = S.T, rot = if up then -45 else 45 }
 end
 
--- When the fade should start, given when loading finished (nil: not yet) and when the player skipped (nil: no).
-function S.fadeStart(loadedAt: number?, skippedAt: number?, reduced: boolean): number
-	if reduced then
-		return S.REDUCED_HOLD -- fixed: a static splash, loading or not
-	end
-	local start = S.MAX_END - S.FADE
-	if loadedAt then
-		start = math.min(start, math.max(S.MIN_SHOW, loadedAt))
-	end
-	if skippedAt then
-		start = math.min(start, math.max(S.SKIP_AFTER, skippedAt))
-	end
-	return start
+function S.minShow(reduced: boolean): number
+	return if reduced then S.REDUCED_MIN else S.MIN_SHOW
 end
 
-function S.fadeSeconds(reduced: boolean): number
-	return if reduced then S.REDUCED_FADE else S.FADE
+-- May the screen lift: the game is ready (or out of time) and the animation has had its moment.
+function S.canLift(ready: boolean, elapsed: number, reduced: boolean): boolean
+	return ready and elapsed >= S.minShow(reduced)
 end
 
-export type Timeline = { splashEnd: number, reveal: number, done: number }
-
--- The order of a join: splash (until splashEnd), then the sky cover (until the data is in and the splash is gone),
--- then the reveal, when IntroSignal says "revealing" and the arrival drop plays. `revealFade` is the cover's fade.
-function S.timeline(loadedAt: number?, skippedAt: number?, reduced: boolean, revealFade: number, maxWait: number): Timeline
-	local splashEnd = S.fadeStart(loadedAt, skippedAt, reduced) + S.fadeSeconds(reduced)
-	local ready = math.min(loadedAt or maxWait, maxWait)
-	local reveal = math.max(splashEnd, ready)
-	return { splashEnd = splashEnd, reveal = reveal, done = reveal + revealFade }
-end
-
--- Logo size and position for a viewport: fitted inside 56% width and 62% height, centred a touch above the middle.
-export type Layout = { scale: number, w: number, h: number, x: number, y: number }
-
-function S.layout(vpX: number, vpY: number): Layout
-	local b = S.BOUNDS
-	local scale = math.min(vpX * 0.56 / b.w, vpY * 0.62 / b.h)
-	local w, h = b.w * scale, b.h * scale
-	return { scale = scale, w = w, h = h, x = (vpX - w) / 2, y = (vpY - h) / 2 - vpY * 0.02 }
-end
-
--- A piece's rect inside the logo box.
-function S.pieceRect(p: { x: number, y: number, w: number, h: number }, scale: number): { x: number, y: number, w: number, h: number }
-	return { x = (p.x - S.BOUNDS.x) * scale, y = (p.y - S.BOUNDS.y) * scale, w = p.w * scale, h = p.h * scale }
+-- Sizes in screen px for a viewport, the whole lockup centred: mark, word, sub, bar.
+export type Layout = { mark: number, word: number, sub: number, track: number, bar: number, markY: number, wordY: number, subY: number, barY: number, h: number }
+function S.layout(vw: number, vh: number): Layout
+	local side = math.min(vw, vh)
+	local mark = math.floor(math.clamp(side * 0.23, 64, 168))
+	local word = math.floor(mark * 0.36)
+	local sub = math.max(10, math.floor(mark * 0.135))
+	local wordY = mark + math.floor(mark * 0.42)
+	local subY = wordY + word + math.floor(mark * 0.12)
+	local barY = subY + sub + math.floor(mark * 0.5)
+	return {
+		mark = mark, word = word, sub = sub, track = math.floor(word * 0.34), bar = math.floor(math.min(mark * 2.1, vw * 0.6)),
+		markY = 0, wordY = wordY, subY = subY, barY = barY, h = barY + 2,
+	}
 end
 
 return S

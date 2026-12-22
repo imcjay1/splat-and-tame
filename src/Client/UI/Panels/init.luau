@@ -174,6 +174,10 @@ local function addSiblings(hd: any)
 	if #ids == 0 then
 		return
 	end
+	-- held upright a phone's header is full with the title and the coins (or the Index's stamps): the rail has these
+	if layoutInfo.form == "phone" and layoutInfo.viewH > layoutInfo.viewW and table.find(GROUPS[2], openName or "") then
+		return
+	end
 	local side = math.min(shell.close, shell.header - 10)
 	local gap = 8 + 2 * Kit7.bleed("button").side
 	local text = hd.title :: TextLabel
@@ -381,9 +385,26 @@ local function buildTabs(mod: any)
 			render()
 		end)
 	end
+	-- a phone held upright (22 Dec): five tabs have no room for their names, so they are their pictures; and there is no
+	-- free end of the row for a note (the Shop's and the quest count ran into the tabs)
+	local upright = layoutInfo ~= nil and layoutInfo.form == "phone" and layoutInfo.viewH > layoutInfo.viewW
+	if upright and #labels >= 5 then
+		local pictures: { any } = {}
+		for _, l in labels do
+			local spec = if type(l) == "table" then table.clone(l) else { label = l }
+			if (spec :: any).icon then
+				(spec :: any).label = ""
+			end
+			table.insert(pictures, spec)
+		end
+		labels = pictures
+	end
 	tabsApi = Ui.tabs(tabsRow, labels, selectTab :: (number) -> (), { accent = headerVariant(openName, mod, openArgs), rail = railWanted })
 	tabsApi.frame.Size = UDim2.fromScale(1, 1)
 	api.tabsRight = tabsApi.right -- the free end of the tab row, for context chips
+	if upright and tabsApi.right then
+		tabsApi.right.Visible = false
+	end
 	tabsApi.select(tabIndex, false)
 end
 

@@ -24,9 +24,10 @@ local Onboarding = {
 		{ id = "FirstShot", guide = "FirstCreature", popup = false, hint = true, done = "CreaturePainted", skipIf = "tames>=1", targetMinute = 0.2 },
 		{ id = "FirstTame", guide = "FirstCreature", popup = false, hint = true, done = "CreatureTamed", skipIf = "tames>=1", targetMinute = 0.4 },
 		{ id = "PenIntro", guide = "None", popup = false, hint = true, done = "PopupClosed", skipIf = "tames>=2", targetMinute = 0.6 },
-		-- 22 Dec: before the bridge, while the player still stands beside the stand (it is ~230 studs back afterwards)
+		-- 22 Dec: before the bridge, while the player is still at home: the UPGRADES area is just across the street (Config.HubLayout)
 		{ id = "FirstUpgrade", guide = "Stand:FireRate", popup = false, hint = true, done = "UpgradeBought", skipIf = "upgrade:FireRate>=2", targetMinute = 0.9 },
-		-- 22 Dec: two animals come to the pad (FirstSession.home), then the arrow leads over the bridge: the rest live on the islands
+		-- 22 Dec: two animals come to the pad (FirstSession.home), then the arrow leads into Puffmeadow's portal
+		-- (hub13: beside the pens; it was the long bridge before): the rest live on the islands
 		{ id = "CrossBridge", guide = "Bridge", popup = false, hint = true, done = "StageEntered:Meadow_01", skipIf = "tames>=6", targetMinute = 1.2 },
 		{ id = "TameFive", guide = "Creatures", popup = false, hint = true, done = "Tames:6", skipIf = "tames>=6", targetMinute = 1.7 },
 		-- pass 11 QA2: the tutorial gate opens from home through the HUD goal card (Logic/HomeStart), not a ~212 stud walk

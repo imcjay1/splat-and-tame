@@ -24,10 +24,10 @@ local Perf: Perf = {
 	creatureLod = {
 		farStuds = 200, -- past the longest blaster reach (40 + 8 x 11 = 128 studs, plus tree Reach and slack)
 		farDivisor = 3, -- about 6.7 Hz
-		idleStuds = 520, -- past the streaming target radius (World.Streaming.targetRadius 512)
+		idleStuds = 520, -- past the streaming target radius (World.Streaming.targetRadius 384)
 		idleDivisor = 10, -- 2 Hz: kept moving so it is not frozen mid-step when someone arrives
 	},
-	maxFrameHandlers = 55,
+	maxFrameHandlers = 56,
 }
 
 return Perf

@@ -87,7 +87,8 @@ end
 
 local function findControls()
 	local ps = player:WaitForChild("PlayerScripts", 15)
-	local pm = ps and ps:WaitForChild("PlayerModule", 15)
+	-- (newer Roblox keeps the module in StarterPlayer; without it auto-run never saw the stick)
+	local pm: Instance? = game:GetService("StarterPlayer"):FindFirstChild("PlayerModule") or (ps and ps:WaitForChild("PlayerModule", 15))
 	if pm and pm:IsA("ModuleScript") then
 		local ok, mod = pcall(require, pm)
 		if ok and type(mod) == "table" and mod.GetControls then

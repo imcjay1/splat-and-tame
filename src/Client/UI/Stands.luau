@@ -554,12 +554,20 @@ local function attach(inst: Instance)
 end
 
 function Stands.getModel(upgradeId: string): Instance?
+	-- the nearest: the hub's shared set or an island's outpost
+	local char = Players.LocalPlayer.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	local from = if root and root:IsA("BasePart") then root.Position else Vector3.zero
+	local best: Instance?, bestD = nil, math.huge
 	for _, e in entries do
 		if e.upgradeId == upgradeId then
-			return e.model
+			local d = (e.at - from).Magnitude
+			if d < bestD then
+				best, bestD = e.model, d
+			end
 		end
 	end
-	return nil
+	return best
 end
 
 -- Stands for one upgrade the player could walk to: their own plot's, and every outpost stand. Other players'

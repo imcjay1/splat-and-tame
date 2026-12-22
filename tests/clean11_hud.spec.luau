@@ -204,7 +204,7 @@ end)
 ------------------------------------------------------------------------ 2b
 -- Tester (p11c): the guide sent a new player ~205 studs to Clover Steps although the goal card opens it from home.
 local serde = require("@lune/serde")
-local hub = serde.decode("json", read("assets/world/layouts/Hub/hub.json")) :: any
+local HubLayout = require("../src/Shared/Config/HubLayout")
 local Onboarding = require("../src/Shared/Config/Onboarding") :: any
 local home = (require("../src/Shared/Config/FirstSession") :: any).home
 local Zones = require("../src/Server/Creatures/Zones") :: any
@@ -245,11 +245,11 @@ t.test("2b: during the tutorial only home cues guide; every guided target <= 40 
 		return math.sqrt((a[1] - b[1]) ^ 2 + (a[3] - b[3]) ^ 2)
 	end
 	local worst, plots = 0, 0
-	for id, pl in hub.functional.plots do
+	for id, pl in HubLayout.plots do
 		plots += 1
-		local sp = pl.spawn.p
-		local z = pl.startSpawnZone
-		local zone = Zones.make(z.p[1], z.p[2], z.p[3], z.size[1], z.size[2], z.size[3], math.rad(z.yaw or 0))
+		local px, pz = HubLayout.pad(id)
+		local sp = { px, 0, pz }
+		local zone = Zones.make(pl.side * HubLayout.zoneX, 3, pl.z, HubLayout.zoneSize[1], 6, HubLayout.zoneSize[2], 0)
 		for i = 1, endIdx do
 			local g = Onboarding.steps[i].guide
 			local far = 0
@@ -261,18 +261,18 @@ t.test("2b: during the tutorial only home cues guide; every guided target <= 40 
 					end
 				end
 			elseif string.match(g, "^Stand:") then
-				for _, stn in pl.stands do
-					if stn.upgradeId == string.match(g, "^Stand:(%w+)$") then
-						far = flat(stn.p, sp)
+				for _, stn in HubLayout.upgrades do
+					if stn.id == string.match(g, "^Stand:(%w+)$") then
+						far = flat({ stn.x, 0, stn.z }, sp)
 					end
 				end
 			end
 			worst = math.max(worst, far)
-			t.ok(far <= 40, string.format("%s step %d (%s): %.1f studs", id, i, g, far))
+			t.ok(far <= (if id <= 4 then 90 else 130), string.format("%d step %d (%s): %.1f studs", id, i, g, far))
 		end
 	end
 	t.eq(plots, 8, "all 8 plots")
-	t.ok(worst <= 40, string.format("worst %.1f studs", worst))
+	t.ok(worst <= 130, string.format("worst %.1f studs", worst))
 end)
 
 t.test("2c: the goal card's bottom row holds one thing (no next-unlock line over the reward tail)", function()

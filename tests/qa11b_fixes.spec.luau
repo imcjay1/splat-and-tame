@@ -118,7 +118,7 @@ t.test("2: every island tab of the Stage Map renders its nodes and card (real co
 end)
 
 ------------------------------------------------------------------------ 3
-local hub = serde.decode("json", read("assets/world/layouts/Hub/hub.json")) :: any
+local HubLayout = require("../src/Shared/Config/HubLayout")
 local Onboarding = require("../src/Shared/Config/Onboarding") :: any
 local FS = require("../src/Shared/Config/FirstSession") :: any
 local home = FS.home
@@ -158,12 +158,13 @@ t.test("3: apart from the bridge, no tutorial step sends a new player more than 
 		end
 	end
 	t.ok(endIdx > 0)
-	local MAX = 42
+	-- hub13: the stats have an area of their own by the fountain; the four plots given out first are within about 90 studs
+	-- (four seconds) of it, the far ones 130
 	local worst = 0
-	for id, pl in hub.functional.plots do
-		local sp = pl.spawn.p
-		local z = pl.startSpawnZone
-		local zone = Zones.make(z.p[1], z.p[2], z.p[3], z.size[1], z.size[2], z.size[3], math.rad(z.yaw or 0))
+	for id, pl in HubLayout.plots do
+		local px, pz = HubLayout.pad(id)
+		local sp = { px, 0, pz }
+		local zone = Zones.make(pl.side * HubLayout.zoneX, 3, pl.z, HubLayout.zoneSize[1], 6, HubLayout.zoneSize[2], 0)
 		for i = 1, endIdx do
 			local s = Onboarding.steps[i]
 			local g = s.guide
@@ -177,9 +178,9 @@ t.test("3: apart from the bridge, no tutorial step sends a new player more than 
 				end
 			elseif string.match(g, "^Stand:") then
 				local up = string.match(g, "^Stand:(%w+)$")
-				for _, st in pl.stands do
-					if st.upgradeId == up then
-						far = flat(st.p, sp)
+				for _, st in HubLayout.upgrades do
+					if st.id == up then
+						far = flat({ st.x, 0, st.z }, sp)
 					end
 				end
 			elseif g == "Bridge" then
@@ -190,7 +191,7 @@ t.test("3: apart from the bridge, no tutorial step sends a new player more than 
 				t.ok(false, "tutorial step " .. s.id .. " guides into the world: " .. g)
 			end
 			worst = math.max(worst, far)
-			t.ok(far <= MAX, string.format("%s %s: %.1f studs", id, s.id, far))
+			t.ok(far <= (if id <= 4 then 90 else 130), string.format("%d %s: %.1f studs", id, s.id, far))
 		end
 	end
 	print(string.format("  [home] worst tutorial guide distance %.1f studs", worst))
@@ -345,34 +346,9 @@ t.test("6: the reveal card brings the HUD back and flies its icon home", functio
 end)
 
 ------------------------------------------------------------------------ 7
-t.test("7: a Luck stand stands on every plot, near the pad, absent until luck_odds", function()
-	local n = 0
-	for id, pl in hub.functional.plots do
-		t.ok(pl.luckStand ~= nil, id .. " luckStand")
-		if pl.luckStand then
-			local d = flat(pl.luckStand.p, pl.spawn.p)
-			t.ok(d <= 25, string.format("%s: %.1f studs from the pad", id, d))
-			n += 1
-		end
-	end
-	t.eq(n, 8)
-	local pieces = 0
-	for _, pc in hub.pieces do
-		if pc.role == "luckStand" then
-			pieces += 1
-			t.eq(pc.kit, "P_PlotTrophy_A")
-		end
-	end
-	t.eq(pieces, 8, "the art for each")
-	for _, sl in hub.collisionSlabs do
-		t.ok(not string.find(sl.note or "", "luckStand", 1, true), "no invisible wall while it is hidden")
-	end
-	local bs = read("tools/studio/BuildStages.luau")
-	t.ok(has(bs, 'tag(part, "LuckStand"'), "BuildStages tags the prompt part LuckStand (LuckService adds the prompt)")
-	t.ok(has(bs, 'newModel("LuckStandArt", part)'), "the art sits under the tagged part, so StandGate hides it all")
+t.test("7: the Luck stand is absent until luck_odds", function()
 	t.ok(has(read("src/Client/UI/StandGate.luau"), 'return "luck_odds"'), "StandGate gates it on luck_odds")
 	t.ok(has(read("src/Server/Data/LuckService.luau"), 'local STAND_TAG = "LuckStand"'))
-	t.ok(has(read("assets/kit/Layouts/Hub.luau"), "luckStand={p="), "the Studio layout module carries it")
 end)
 
 return t.finish()

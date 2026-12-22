@@ -520,6 +520,46 @@ local __fs = { readFile = function(p) local f = assert(io.open(p, "rb")) local s
   readDir = function(p) local o = {} for f in lfs.dir(p) do if f ~= "." and f ~= ".." then o[#o + 1] = f end end table.sort(o) return o end,
   isDir = function(p) return lfs.attributes(p, "mode") == "directory" end,
   isFile = function(p) local f = io.open(p, "rb") if f then f:close() return true end return false end }
+local function __json(s)
+  local i = 1
+  local val
+  local function ws() i = string.find(s, "[^ \n\r\t]", i) or #s + 1 end
+  local function str()
+    local o, j = {}, i + 1
+    while true do
+      local k = string.find(s, '["\\]', j)
+      o[#o + 1] = string.sub(s, j, k - 1)
+      if string.sub(s, k, k) == '"' then i = k + 1 return table.concat(o) end
+      local e = string.sub(s, k + 1, k + 1)
+      if e == "u" then o[#o + 1] = utf8.char(tonumber(string.sub(s, k + 2, k + 5), 16)) j = k + 6
+      else o[#o + 1] = ({ n = "\n", t = "\t", r = "\r", b = "\b", f = "\f" })[e] or e j = k + 2 end
+    end
+  end
+  val = function()
+    ws()
+    local c = string.sub(s, i, i)
+    if c == '"' then return str() end
+    if c == "{" or c == "[" then
+      local o, n, close = {}, 0, c == "{" and "}" or "]"
+      i = i + 1 ws()
+      if string.sub(s, i, i) == close then i = i + 1 return o end
+      while true do
+        if c == "{" then ws() local k = str() ws() i = i + 1 o[k] = val() else n = n + 1 o[n] = val() end
+        ws()
+        local d = string.sub(s, i, i) i = i + 1
+        if d == close then return o end
+      end
+    end
+    if string.sub(s, i, i + 3) == "true" then i = i + 4 return true end
+    if string.sub(s, i, i + 4) == "false" then i = i + 5 return false end
+    if string.sub(s, i, i + 3) == "null" then i = i + 4 return nil end
+    local a, b = string.find(s, "^-?[0-9.eE+-]+", i)
+    i = b + 1
+    return tonumber(string.sub(s, a, b))
+  end
+  return val()
+end
+local __serde = { decode = function(kind, s) assert(kind == "json") return __json(s) end }
 """
 
 
@@ -549,6 +589,8 @@ def bundle(entry):
             r = m.group("r")
             if r == "@lune/fs":
                 return "__fs"
+            if r == "@lune/serde":
+                return "__serde"
             full = os.path.normpath(os.path.join(base, r))
             for c in (full + ".luau", os.path.join(full, "init.luau"), full + ".lua"):
                 if os.path.exists(c):

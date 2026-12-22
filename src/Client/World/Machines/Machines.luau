@@ -39,6 +39,7 @@ type Rig = {
 	model: Model, kind: string, spec: Spec.Machine, base: CFrame, seed: number, nodes: { Node }, frames: { CFrame }, plot: number?,
 	near: number, look: number, grow: number, wantGrow: number, on: number, key: any, usedAt: number, readAt: number, before: number,
 	hidden: boolean, inside: number, wasInside: boolean, extra: any,
+	size: number, -- 1, or the attribute Scale of a machine built smaller (the hub's portals)
 }
 local rigs: { [Model]: Rig } = {}
 local fused = 0 -- pets fused this session: the forge performs when it goes up
@@ -71,7 +72,7 @@ end
 ------------------------------------------------------------------------ what the player has and does
 
 local function mine(rig: Rig): boolean
-	return rig.plot ~= nil and lp:GetAttribute(PLOT) == rig.plot
+	return rig.plot == nil or lp:GetAttribute(PLOT) == rig.plot -- hub13: the ones in the shared areas are everyone's own
 end
 local function up(rig: Rig, attribute: string): any
 	local node: Instance? = rig.model
@@ -196,18 +197,18 @@ local USED: { [string]: { string } } = {
 	Gift = { "mouth", "gold" }, Luck = { "cup", "gold" }, Nest = { "pod", "paint" }, Chest = { "mouth", "paint" }, Bounce = { "top", "paint" },
 }
 
+local function v3(a: { number }): Vector3
+	return Vector3.new(a[1], a[2], a[3])
+end
+
 local function burst(rig: Rig, spot: string, look: string, n: number, priority: string)
 	local at = rig.spec.spots[spot]
 	if at and LOOK[look] then
-		FxKit.burst((rig.base * CFrame.new(at[1], at[2], at[3])).Position, LOOK[look], n, { priority = priority, perParticle = true })
+		FxKit.burst((rig.base * CFrame.new(v3(at) * rig.size)).Position, LOOK[look], n, { priority = priority, perParticle = true })
 	end
 end
 
 ------------------------------------------------------------------------ posing
-
-local function v3(a: { number }): Vector3
-	return Vector3.new(a[1], a[2], a[3])
-end
 
 local function collect(rig: Rig)
 	local byName: { [string]: number } = {}
@@ -228,11 +229,12 @@ local function collect(rig: Rig)
 end
 
 local function pose(rig: Rig, t: number, near: number, use: number, on: number, look: number, still: boolean)
+	local s = rig.size
 	for i, node in rig.nodes do
 		local x, y, z, rx, ry, rz, k = Logic.pose(rig.kind, node.name, node.index, t, near, use, rig.grow, on, look)
 		local parent = if node.parent > 0 then rig.frames[node.parent] else rig.base
-		local turned = parent * CFrame.new(node.joint + Vector3.new(x, y, z)) * CFrame.fromEulerAnglesYXZ(rx, ry, rz)
-		rig.frames[i] = turned * CFrame.new(-node.joint)
+		local turned = parent * CFrame.new((node.joint + Vector3.new(x, y, z)) * s) * CFrame.fromEulerAnglesYXZ(rx, ry, rz)
+		rig.frames[i] = turned * CFrame.new(-node.joint * s)
 		local size: number = k or 1
 		local resize = math.abs(size - node.k) > 0.01 or (still and size ~= node.k)
 		if resize then
@@ -241,9 +243,9 @@ local function pose(rig: Rig, t: number, near: number, use: number, on: number, 
 		if node.name ~= "Body" then -- a body never leaves its place
 			for _, piece in node.pieces do
 				if resize then
-					piece.part.Size = piece.size * size
+					piece.part.Size = piece.size * (size * s)
 				end
-				local cf = turned * CFrame.new((piece.rel.Position - node.joint) * node.k) * piece.rel.Rotation
+				local cf = turned * CFrame.new((piece.rel.Position - node.joint) * (node.k * s)) * piece.rel.Rotation
 				if still then
 					piece.part.CFrame = cf
 				else
@@ -259,7 +261,7 @@ function Machines.mountOf(model: Model): CFrame?
 	if not rig or not rig.spec.mount then
 		return nil
 	end
-	local at = CFrame.new(v3(rig.spec.mount))
+	local at = CFrame.new(v3(rig.spec.mount) * rig.size)
 	for i, node in rig.nodes do
 		if node.name == rig.spec.mountParent then
 			return (rig.frames[i] or rig.base) * at
@@ -571,6 +573,7 @@ local function watch(inst: Instance)
 		model = inst, kind = kind :: string, spec = spec, base = base, seed = math.floor(p.X * 0.37 + p.Z * 0.83) % 7, nodes = {}, frames = {},
 		plot = BoardText.plotIndexOfChain(inst, World.Folders.Plots, PLOT), near = 0, look = 0, grow = 1, wantGrow = 1, on = 0, key = nil, usedAt = -1000,
 		readAt = 0, before = -1, hidden = false, inside = 0, wasInside = true, extra = { asleep = true },
+		size = if type(inst:GetAttribute("Scale")) == "number" then inst:GetAttribute("Scale") :: number else 1,
 	}
 	rigs[inst] = rig
 	rig.extra.remove = ShowLoop.add({

@@ -419,6 +419,7 @@ Guide.init()
 ChestHint.init()
 -- pass 11 island11: the island portals (buy card, unlock sequence, walk-in travel, beacons)
 local IslandPortals = require(script.Parent.IslandPortals)
+local HubRoute = require(script.Parent.Parent:WaitForChild("World"):WaitForChild("HubRoute"))
 IslandPortals.init()
 -- clean11: one guidance cue, and only the tutorial's own (home targets, the goal card) until the first gate opens
 do
@@ -464,6 +465,7 @@ local function refreshGuides()
 			target = portal
 			style = IslandPortals.guideStyle(b.stageId) or style
 		end
+		target = HubRoute.via(target) -- from the main island the way is its portal, not the long bridge
 		if target then
 			wanted[b.key] = true
 			Guide.set(b.key, target, gold, if b.key == "bridge" then 12 else 10, style)

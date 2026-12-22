@@ -8,7 +8,7 @@
 
 local SpawnHold = {}
 
-SpawnHold.MAX_HOLD = 6 -- seconds; the join cover lifts at 10 s whatever happens (Client/Intro/FadeModel.MAX_WAIT)
+SpawnHold.MAX_HOLD = 6 -- seconds; the join cover lifts at 8 s whatever happens (Client/Intro/FadeModel.MAX_WAIT)
 SpawnHold.LOAD_TIMEOUT = 20 -- a LoadCharacter that has not answered by then is asked for again
 SpawnHold.OFF_PAD = 12 -- studs (flat) from the pad: further than this, a first spawn landed on the wrong pad
 

@@ -106,10 +106,12 @@ end
 -- instead of through the loop's one BulkMoveTo (for a pose set while the sign is asleep).
 function Rig.apply(self: Rig, pose: Pose, now: boolean?)
 	local carry: { [string]: CFrame } = {}
+	local k = self.model:GetAttribute("Scale")
+	local size = if type(k) == "number" then k else 1 -- hub13: a sign built smaller moves less far
 	for _, p in self.order do
 		local m = pose[p.name]
 		if m then
-			local turn = p.joint * CFrame.new(m[1], m[2], m[3]) * CFrame.Angles(m[4], m[5], m[6])
+			local turn = p.joint * CFrame.new(m[1] * size, m[2] * size, m[3] * size) * CFrame.Angles(m[4], m[5], m[6])
 			local up = if p.up then carry[p.up] else nil
 			if up then
 				turn = up * turn

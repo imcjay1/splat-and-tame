@@ -330,8 +330,9 @@ local function startGuidance(view: Model.View, my: number)
 			while token == my do
 				if key == "Creatures" then
 					local list = Targets.creatures(3)
-					if list[1] then
-						GuidePath.point(list[1])
+					local first = list[1] or Targets.wayToCreatures()
+					if first then
+						GuidePath.point(first)
 					end
 					GuidePath.markers({ list[2], list[3] } :: any)
 				else

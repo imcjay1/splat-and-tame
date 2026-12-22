@@ -417,6 +417,9 @@ function Kit7.shell(form: string, viewW: number, viewH: number, scale: number?, 
 	-- portrait (a phone or tablet held upright): the width is the scarce side, so the panel takes 94 percent of it
 	if viewH > viewW then
 		w = math.floor(viewW * 0.94 / T.grid) * T.grid
+		if form == "phone" then
+			h = viewH -- and all the height there is (it is given back below, to the margins)
+		end
 	end
 	local m = margins or { top = 0, bottom = 0 }
 	local under = Kit7.shellUnder(form)

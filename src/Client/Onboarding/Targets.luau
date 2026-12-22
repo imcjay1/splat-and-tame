@@ -15,6 +15,7 @@ local World = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Con
 local UI = script.Parent.Parent:WaitForChild("UI")
 
 local GuideMath = require(script.Parent.GuideMath)
+local HubRoute = require(script.Parent.Parent:WaitForChild("World"):WaitForChild("HubRoute"))
 
 local Targets = {}
 
@@ -154,17 +155,22 @@ function Targets.pen(): Instance?
 	return mine and mine:FindFirstChild(World.PlotParts.Pen, true) or nil
 end
 
+function Targets.wayToCreatures(): Instance?
+	return if HubRoute.playerOnHub() then HubRoute.portal("Meadow") else nil
+end
+
 function Targets.world(key: string): Instance?
 	if key == "FirstCreature" then
 		return firstCreature()
 	elseif key == "Creatures" then
-		return Targets.creatures(1)[1]
+		-- none beside a player who went back home: they live on the islands, so the portal is the way to them
+		return Targets.creatures(1)[1] or Targets.wayToCreatures()
 	elseif key == "Pen" then
 		return Targets.pen()
 	end
 	local hub = tagged(World.Tags.OnboardingTarget, "GuideKey", key)
 	if #hub > 0 then
-		return nearestOf(hub)
+		return HubRoute.via(nearestOf(hub), string.match(key, "^Gate:(%a+)_"))
 	end
 	if key == "PodShop" then
 		-- pass 10: the Pod Shop sign's anchor (UI/PodShopMarker), found over the hub's pod stands
@@ -181,7 +187,7 @@ function Targets.world(key: string): Instance?
 		return nearestOf(mine)
 	end
 	if key == "Bridge" then
-		return nearestOf(tagged(World.Tags.Waypoint, "StageId", "Meadow_01"))
+		return HubRoute.via(nearestOf(tagged(World.Tags.Waypoint, "StageId", "Meadow_01")))
 	end
 	local stand = string.match(key, "^Stand:(%w+)$")
 	if stand then
@@ -189,7 +195,7 @@ function Targets.world(key: string): Instance?
 	end
 	local gate = string.match(key, "^Gate:([%w_]+)$")
 	if gate then
-		return nearestOf(tagged(World.Tags.StageGate, "StageId", gate))
+		return HubRoute.via(nearestOf(tagged(World.Tags.StageGate, "StageId", gate)))
 	end
 	return nil
 end
