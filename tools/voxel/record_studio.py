@@ -4,6 +4,11 @@ import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from voxkit import kit
 
+# read and write the kit files once, not once a piece
+ents, up, save = kit.all_entries(include_examples=True), kit.load_uploaded(), kit.save_uploaded
+real = kit.all_entries, kit.load_uploaded
+kit.all_entries, kit.load_uploaded, kit.save_uploaded = (lambda include_examples=False: ents), (lambda: up), (lambda d: None)
+
 dump = json.load(open(sys.argv[1]))
 num = lambda s: (re.search(r"(\d+)$", s or "") or [None, None])[1]
 bad = []
@@ -39,5 +44,7 @@ for sc in sys.argv[2:]:
         else:
             kit.record_atlas(c["palette"], tex[n], operation="studio-import")
     print(side["pack"], len(by), "pieces")
+save(up)
+kit.all_entries, kit.load_uploaded = real
 kit.manifest()
 print("\n".join(bad) or "all recorded")
