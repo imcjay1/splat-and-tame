@@ -119,6 +119,12 @@ local Icons: { [string]: string } = {
 	Windmillow = "rbxassetid://124157737811430",
 	Zenithorn = "rbxassetid://120752949009418",
 	Cherrynip = "rbxassetid://114399044534904",
+	Astrotter = "rbxassetid://135808738814694",
+	Blendle = "rbxassetid://71780967445362",
+	Dribbles = "rbxassetid://86354047788692",
+	Rollodillo = "rbxassetid://103126269514292",
+	Sledgehog = "rbxassetid://87490105997681",
+	Swatchtail = "rbxassetid://110952849765167",
 }
 
 return Icons

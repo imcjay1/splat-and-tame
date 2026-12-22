@@ -476,6 +476,21 @@ local function timedOffers(player: Player)
 	end
 end
 
+-- The hub podiums open once this player's pen has been full. The PenFull event only marks the moment it fills, so a pen
+-- that is full already (a save from before the podiums, a pen filled another way) is noticed here. No offer comes from it.
+local function notePenFull(player: Player)
+	local d = ds.get(player)
+	if d == nil or d.store.offers.seen.PenFull == true or type(d.pen) ~= "table" or #d.pen == 0 then
+		return
+	end
+	ds.act(player, function(s: any)
+		if #s.data.pen >= ds.engine.penCapacity(s) then
+			ds.engine.store(s).offers.seen.PenFull = true
+			s.queue.dirty.store = true
+		end
+	end)
+end
+
 local function subscribeOffers()
 	local N = Events.Names
 	Events.server:on(N.PenFull, function(p: any)
@@ -504,6 +519,9 @@ local function subscribeOffers()
 			tick += 1
 			for _, player in Players:GetPlayers() do
 				local ok, err = pcall(sampleStuck, player, os.clock())
+				if ok and tick % 5 == 0 then
+					ok, err = pcall(notePenFull, player)
+				end
 				if ok and tick % 30 == 0 then
 					ok, err = pcall(timedOffers, player)
 				end
