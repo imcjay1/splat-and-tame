@@ -33,9 +33,9 @@ local function run(p: M.Progress, saved: number?, seen: any?, completed: any?, u
 	return M.resolve(STEPS, saved or 1, false, p, seen or {}, completed or {}, unlocked or allOpen)
 end
 
-t.test("17 steps, section 7 order", function()
-	t.eq(N, 17)
-	local want = { "Welcome", "FirstShot", "FirstTame", "PenIntro", "FirstUpgrade", "CrossBridge", "TameFive", "OpenGate", "AwayEarnings", "QuestsIntro", "SkillsIntro", "OpenGate3", "PetsIntro", "PetHelps", "OpenGate4", "PetUpgradeIntro", "GoalChip" }
+t.test("18 steps, section 7 order", function()
+	t.eq(N, 18)
+	local want = { "Welcome", "FirstShot", "FirstTame", "PenIntro", "FirstUpgrade", "CrossBridge", "TameFive", "OpenGate", "EnterGate", "AwayEarnings", "QuestsIntro", "SkillsIntro", "OpenGate3", "PetsIntro", "PetHelps", "OpenGate4", "PetUpgradeIntro", "GoalChip" }
 	for i, id in want do
 		t.eq(STEPS[i].id, id)
 	end
@@ -110,6 +110,9 @@ t.test("upgrade at the pad, over the bridge, five tames, gate in order", functio
 	r = run(fresh({ tames = 6, upgrades = { FireRate = 2 } }), r.saved, seen, completed)
 	t.eq(STEPS[r.active :: number].id, "OpenGate")
 	r = run(fresh({ tames = 7, stage = 2, upgrades = { FireRate = 2 } }), r.saved, seen, completed)
+	t.eq(STEPS[r.active :: number].id, "EnterGate", "the bought gate is walked through before Quests is pointed at")
+	M.apply(STEPS, r.active, "StageEntered:Meadow_02", false, seen, completed)
+	r = run(fresh({ tames = 7, stage = 2, upgrades = { FireRate = 2 } }), r.saved, seen, completed)
 	t.eq(STEPS[r.active :: number].id, "AwayEarnings")
 end)
 
@@ -167,7 +170,7 @@ t.test("a returning player resumes where they were", function()
 	t.eq(STEPS[r.active :: number].id, "AwayEarnings")
 	-- a mid-flow save index behind real progress jumps forward, never back
 	r = run(fresh({ tames = 7, stage = 2, upgrades = { FireRate = 2 } }), 2)
-	t.eq(STEPS[r.active :: number].id, "AwayEarnings")
+	t.eq(STEPS[r.active :: number].id, "EnterGate")
 end)
 
 t.test("pet steps: equip, hit, upgrade, final card", function()

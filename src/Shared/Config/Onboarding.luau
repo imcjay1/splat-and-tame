@@ -31,6 +31,8 @@ local Onboarding = {
 		{ id = "TameFive", guide = "Creatures", popup = false, hint = true, done = "Tames:6", skipIf = "tames>=6", targetMinute = 1.7 },
 		-- pass 11 QA2: the tutorial gate opens from home through the HUD goal card (Logic/HomeStart), not a ~212 stud walk
 		{ id = "OpenGate", guide = "Hud:Goal", popup = false, hint = true, done = "StageUnlocked:Meadow_02", skipIf = "stage>=2", targetMinute = 2.5 },
+		-- 22 Dec: the goal card opens the gate from anywhere, so lead the player through it before anything else is pointed at
+		{ id = "EnterGate", guide = "Gate:Meadow_02", popup = false, hint = true, done = "StageEntered:Meadow_02", skipIf = "stage>=3", targetMinute = 2.6 },
 		-- R1: four cards in the first ten minutes (PenIntro, FirstUpgrade, SkillsIntro, PetsIntro); the rest are chips. A
 		-- chip step that ends on PopupClosed is closed by the client once its line has been read.
 		{ id = "AwayEarnings", guide = "None", popup = false, hint = true, done = "PopupClosed", skipIf = "stage>=3", targetMinute = 2.7 },
