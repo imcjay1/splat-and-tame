@@ -22,7 +22,7 @@ placement `tools/studio/world/MachinesBuild.luau`. Written before the first mode
 the player is close: it wakes up), `use` (seconds since the player bought or used it: the performance), `grow` (1 to 3)
 and `on` (a state: gift ready, chest open, pod ready). All curves live in `MachineLogic.luau`, pure.
 
-## Upgrade stands (10 x 14 x 6 studs)
+## Upgrade stands (10 wide, 15 to 17 tall)
 
 | Kind | One idea | The loop | Close by | On buying |
 | --- | --- | --- | --- | --- |
@@ -41,11 +41,11 @@ Growth 1, 2, 3: longer barrel; longer reach; weights on the press; wider pen; mo
 | --- | --- | --- | --- | --- |
 | Forge, 12 x 10 x 15 | Two arms drop two colours in a pot, the ram stamps, one star comes out | 10 s. Arms swing in out of step, balls fall, ram winds up and stamps three times (each harder), star pops out, hangs, spins, sinks back in | Ram idles higher | Four stamps, the star flies |
 | Skill Shrine, 12 x 12 x 28 | Three rings of stars turning like a combination lock; when they line up the crown jumps | 12 s. Each ring turns by its own whole number of notches, clicks home in order, crown leaps and settles, rest | The heart rises | Every ring spins once, crown leaps |
-| Top players podium, 24 x 8 x 7 | A 1-2-3 podium whose crown cannot sit still over first place | 9 s. Crown tips, slides off, is flicked up, lands; two paint cannons shiver and pop | Cannons salute | n/a |
+| Top players podium | A 1-2-3 podium with two paint cannons that cannot wait | 9 s. Cannons shiver, crouch and pop one after the other; a flag runs up each pole and slides back | Cannons salute | n/a |
 | Portal, Puffmeadow | A stone arch with a sunflower that opens when you come | Petals breathe, two rings against each other in clicks; vine doors hang open | Flower opens wide | |
 | Portal, Sugar Shelf | A cake arch run by a music box: lollipops wind up, a cherry hops when they let go | 8 s | Hops higher | |
 | Portal, Glassreach | An ice arch that is in pieces, and pulls itself together when you come | Seven shards float apart, breathing out of step | They snap into an arch | |
-| Portal, Thunderhead | A riveted gate with a storm for a hat: coils climb, a bolt drops | 9 s | Coils climb faster | |
+| Portal, Thunderhead | A riveted gate under pressure: coils squeeze, a needle climbs a dial into the red, two valves lift | 9 s | Pressure builds faster | |
 
 ## Plots
 
