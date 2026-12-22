@@ -245,6 +245,10 @@ local function rebirthButton(face: Instance, api: any, L: RebirthFit.Layout, v: 
 	end
 	bindHold(sb.face, api, chosen)
 	if not Motion.isReduced() then
+		-- it grows from its middle (from its corner it swelled out to the right, off the card's centre line)
+		local h = sb.holder :: GuiObject
+		h.Position += UDim2.fromOffset((0.5 - h.AnchorPoint.X) * b.w, (0.5 - h.AnchorPoint.Y) * b.h)
+		h.AnchorPoint = Vector2.new(0.5, 0.5)
 		Motion.breathe(sb.holder)
 	end
 end

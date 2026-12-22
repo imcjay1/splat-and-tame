@@ -197,6 +197,7 @@ Notify.init({
 Present.setBlockedProbe(Panels.isOpen)
 -- pass 11 summary11: every reward and unlock card becomes a tile on ONE unlock summary panel (installs Present's collector)
 local UnlockSummary = require(UI.UnlockSummary) :: any
+local CinematicState = require(UI.CinematicState) :: any
 UnlockSummary.setHoldProbe(PetPopup.active)
 -- onb2: the reward panel has the middle of the screen; an open buy card steps aside for it (it squeezed the panel into
 -- a tall strip at the left edge at the very first gate)
@@ -752,7 +753,14 @@ end
 task.spawn(function()
 	while true do
 		task.wait(0.25)
-		require(UI.BuyPanel).setVisible(UnlockSummary._view() == nil)
+		local noReward = UnlockSummary._view() == nil
+		require(UI.BuyPanel).setVisible(noReward)
+		require(UI.PortalPanel).setVisible(noReward)
+		-- a small "new pet" card still up when a screen opens goes behind it (a full unlock moment closes screens itself)
+		local cine = Players.LocalPlayer:WaitForChild("PlayerGui"):FindFirstChild("SplatCinematic")
+		if cine and cine:IsA("ScreenGui") then
+			cine.DisplayOrder = if Panels.isOpen() and not CinematicState.stage() then 19 else 42
+		end
 		local open = Panels.isOpen()
 		local cur = if open then Panels.current() else nil
 		Hud.setMoreOnTop(false) -- onb2: the Menu has its own X; the button on top of the header looked like a stray icon
