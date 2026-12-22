@@ -208,20 +208,13 @@ t.test("the FUSE and LEVEL UP pills fit their tile and clear everything else at 
 	end
 end)
 
-t.test("Level up button: 'Level up 1.2K' fits where it can, a shorter line where it cannot, never cut", function()
+t.test("Level up button: its name over the price beside a coin, never a bare number, never cut", function()
 	for _, v in DEVICES do
 		local p, info = pageFor(v, 14, 4)
 		local d = p.detail
-		for _, cost in { "840", "1.2K", "99.9K" } do
-			local labelW = d.levelUp.w - 16
-			local pick = ReadyModel.pick({ PetsCopy.render(PetsCopy.ui7.levelUpCost, { cost = cost }), PetsCopy.render(PetsCopy.ui7.levelUpShort, { cost = cost }),
-				PetsCopy.render(PetsCopy.ui7.levelUpTiny, { cost = cost }) }, function(s: string): boolean return ReadyModel.fits(s, labelW, ReadyModel.READABLE) end)
-			t.ok(ReadyModel.fits(pick, labelW, 9), string.format("%s: '%s' fits a %d pt label", v.name, pick, labelW))
-			t.ok(d.levelUp.h >= math.min(info.minTouch, 44) - 4, v.name .. ": level up button is tall enough")
-			if not d.compact then
-				t.eq(pick, "Level up " .. cost, v.name .. ": full wording on the roomy button")
-			end
-		end
+		t.ok(ReadyModel.fits(PetsCopy.ui7.levelUp, d.levelUp.w - 12, 9), v.name .. ": the name fits")
+		t.ok(ReadyModel.fits("99.9K", d.levelUp.w - 8 - math.floor(d.levelUp.h * 0.38) - 5, 9), v.name .. ": the price fits beside its coin")
+		t.ok(d.levelUp.h >= math.min(info.minTouch, 44) - 4, v.name .. ": level up button is tall enough")
 	end
 	local src = fs.readFile("src/Client/UI/PetsUi/DetailCard.luau")
 	t.ok(string.find(src, "Motion.breathe(upBtn", 1, true) ~= nil and string.find(src, "pulse:cancel()", 1, true) ~= nil, "a gentle pulse while ready, off when not")

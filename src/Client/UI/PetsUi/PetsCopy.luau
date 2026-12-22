@@ -22,9 +22,14 @@ PetsCopy.ui7 = {
 	ownBoost = "{trait} boost",
 	traitLine = "Trait: {trait}",
 	levelUp = "Level up",
-	levelUpShort = "Lv up {cost}", -- the compact phone button, beside the up-arrow icon
-	levelUpCost = "Level up {cost}", -- the full line, used whenever it fits the button
-	levelUpTiny = "Lv {cost}", -- last resort on a very narrow button
+	-- the button's second line (22 Dec, Cameron: "it just says lv up 615 ... no idea what the 615 is"): the price beside a
+	-- coin, or what is missing before it can be bought at all
+	levelUpNeeds = "{have}/{need} XP",
+	powerShort = "{n} power",
+	bestHint = "Top {n} pets",
+	bestDone = "Team is best",
+	inPen = "{n}/{max} in pen",
+	selectHint = "Pick several",
 	release = "Release",
 	releaseAsk = "Release {name}? It leaves your pen for good and pays you coins.",
 	releaseKeep = "Keep",
@@ -145,7 +150,7 @@ PetsCopy.fuse = {
 	ShinyBody = "Shiny: power x{mult}, earns x{income} in the pen",
 	GoldBody = "Gold: power x{mult}, earns x{income} in the pen",
 	needCopies = "{have}/{need} copies",
-	needCopiesShort = "{have}/{need}", -- the compact phone fuse button, beside its padlock (QA pass 9: "2/5 COPIES" showed as "2...")
+	needCopiesShort = "Fuse\n{have}/{need}", -- the compact phone fuse button, on two lines (one line showed as "2...", then as a bare "2/5")
 	needCoins = "{coins} coins",
 	maxStars = "All 5 stars",
 	alreadyShiny = "Already Shiny",

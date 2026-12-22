@@ -56,7 +56,8 @@ changed for the new layout and only syntax-checked here.
 - Streaming radius 384 (was 512: the islands' detail streamed in behind their far meshes from the hub). Stages'
   Functional models are PersistentPerPlayer; Server/World/StagePersist gives each player their own few
   (Logic/StageWindow). At the spawn: 6,956 to 2,397 MeshParts, 658 to 240 textures.
-- The join cover is a loading screen again: name and bar, waits for the art round the player (Client/Intro/NearArt),
+- One loading screen, the Kaizen Games loader (Client/Intro/StudioLoader and SplashModel: no game's name in them, copy
+  both files to use it in another game). It waits for the art round the player (Client/Intro/NearArt),
   gone by 8 s (FadeModel.MAX_WAIT).
 - A phone held upright has its own HUD (Layout.hudUpright). Panels take the full height; five tabs show as pictures.
 - Phones: "Equip best" is the first tile in Pets.

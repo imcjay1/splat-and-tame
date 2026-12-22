@@ -1662,7 +1662,14 @@ local goalWords: (Goals.Goal) -> string
 goalTextFor = function(g: Goals.Goal): string
 	local text = goalWords(g)
 	if FeatureGateClient.wordless() then -- pass 11 QA3: through stage 3 ("Claim your milestone" was a sentence)
-		return numbersOnly(text)
+		local n = numbersOnly(text)
+		-- 22 Dec: a padlock and a bare "640" told nobody it was the gate's price
+		if n ~= "" and g.id == "UnlockReady" then
+			return Copy.render(Copy.goals.GateOpenShort, { coins = n })
+		elseif n ~= "" and g.id == "SaveFor" then
+			return Copy.render(Copy.goals.GateSaveShort, { coins = n })
+		end
+		return n
 	end
 	return text
 end

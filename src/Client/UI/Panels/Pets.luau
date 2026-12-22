@@ -183,6 +183,7 @@ end
 
 -- Would Equip best change the team (set by teamStrip each render, read by the phone's tile)?
 local bestNow = false
+local bestSlots = 1 -- open team slots
 local function equipBestTap(api: any, differs: boolean)
 	if not differs then
 		notice(api, HatchCopy.equipBestSame, "info")
@@ -225,17 +226,17 @@ local function teamStrip(parent: Instance, api: any, P: PageLayout.Page, shown: 
 	-- pass 9: Equip best. Green when it would change the team, quiet when the best pets are already out.
 	local differs = PetsModel.bestDiffers(cards, open)
 	bestNow = differs
-	local bp0, bs0 = at(S.best)
-	local compactBest = S.label.w <= 0
-	local bestBtn = Blocks7.button(face, {
-		variant = if differs then "primary" else "quiet", text = if compactBest then "" else HatchCopy.equipBest, icon = "crown", token = "label", form = api.form,
-		Name = "EquipBest", Size = bs0, Position = bp0, ZIndex = 6, audio = api.audio,
-		onClick = function()
-			equipBestTap(api, differs)
-		end,
-	})
-	if not compactBest then
-		bestBtn:SetAttribute("OnboardingKey", "EquipBest") -- phones: the grid's tile carries it
+	bestSlots = open
+	if S.best.w > 0 then -- phones: the grid's first tile instead
+		local bp0, bs0 = at(S.best)
+		local bestBtn = Blocks7.button(face, {
+			variant = if differs then "primary" else "quiet", text = HatchCopy.equipBest, icon = "crown", token = "label", form = api.form,
+			Name = "EquipBest", Size = bs0, Position = bp0, ZIndex = 6, audio = api.audio,
+			onClick = function()
+				equipBestTap(api, differs)
+			end,
+		})
+		bestBtn:SetAttribute("OnboardingKey", "EquipBest")
 	end
 	table.clear(slotTiles)
 	for i, s in shown do
@@ -377,7 +378,7 @@ local function getMoreTile(parent: Instance, api: any, r: PageLayout.Rect, owned
 	-- white with the ink stroke: it sits on pink, not on paper
 	Blocks7.text(face, { text = PetsCopy.ui7.getMore, token = "label", form = api.form, colour = T7.colours.white, onColour = true,
 		Size = UDim2.fromOffset(L.name.w, L.name.h), Position = UDim2.fromOffset(L.name.x, L.name.y), ZIndex = 6, fit = true })
-	Blocks7.text(face, { text = PetsCopy.render(PetsCopy.ui7.count, { n = owned, max = cap }), token = "micro", form = api.form, colour = T7.colours.white, onColour = true,
+	Blocks7.text(face, { text = PetsCopy.render(PetsCopy.ui7.inPen, { n = owned, max = cap }), token = "micro", form = api.form, colour = T7.colours.white, onColour = true,
 		Size = UDim2.fromOffset(L.name.w, L.stars.h + 4), Position = UDim2.fromOffset(L.name.x, L.look.y), ZIndex = 6, fit = true })
 	local btn = face :: any
 	Blocks7.pressable(btn, face)
@@ -399,6 +400,10 @@ local function selectTile(parent: Instance, api: any, r: PageLayout.Rect, on: bo
 	art.ZIndex = 6
 	Blocks7.text(face, { text = if on then PetsCopy.multi.done else PetsCopy.multi.select, token = "label", form = api.form, colour = T7.colours.white, onColour = true,
 		Size = UDim2.fromOffset(L.name.w, L.name.h), Position = UDim2.fromOffset(L.name.x, L.name.y), ZIndex = 6, fit = true })
+	if not on then
+		Blocks7.text(face, { text = PetsCopy.ui7.selectHint, token = "micro", form = api.form, colour = T7.colours.white, onColour = true,
+			Size = UDim2.fromOffset(L.name.w, L.stars.h + 4), Position = UDim2.fromOffset(L.name.x, L.look.y), ZIndex = 6, fit = true })
+	end
 	local btn = face :: any
 	Blocks7.pressable(btn, face)
 	btn.Activated:Connect(function()
@@ -427,6 +432,8 @@ local function bestTile(parent: Instance, api: any, r: PageLayout.Rect, differs:
 	art.ZIndex = 6
 	Blocks7.text(face, { text = HatchCopy.equipBest, token = "label", form = api.form, colour = if differs then T7.colours.white else INK, onColour = differs,
 		Size = UDim2.fromOffset(L.name.w, L.name.h), Position = UDim2.fromOffset(L.name.x, L.name.y), ZIndex = 6, fit = true })
+	Blocks7.text(face, { text = if differs then PetsCopy.render(PetsCopy.ui7.bestHint, { n = bestSlots }) else PetsCopy.ui7.bestDone, token = "micro", form = api.form,
+		colour = if differs then T7.colours.white else INK_SOFT, onColour = differs, Size = UDim2.fromOffset(L.name.w, L.stars.h + 4), Position = UDim2.fromOffset(L.name.x, L.look.y), ZIndex = 6, fit = true })
 	holder:SetAttribute("OnboardingKey", "EquipBest")
 	local btn = face :: any
 	Blocks7.pressable(btn, face)

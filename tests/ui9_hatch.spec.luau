@@ -367,13 +367,18 @@ t.test("NEW until looked at; pets that leave the pen drop out", function()
 	NewPets.reset()
 end)
 
-t.test("Equip best sits on the team strip at every size, a touch target, apart from the slots", function()
+t.test("Equip best: on the team strip with its name on tablet and PC, the grid's first tile on phones", function()
 	for _, v in DEVICES do
 		for _, slots in { 3, 5 } do
 			local phone = v.touch and v.h < 500
 			local S = PL.strip(if phone then 380 else 900, 64, slots, phone)
-			t.ok(S.best.w >= 44 and S.best.h >= 44, v.name .. ": Equip best touch target")
-			local items: { any } = { { name = "Best", rect = S.best, bleed = K.bleed("button") } }
+			local items: { any } = {}
+			if phone then
+				t.eq(S.best.w, 0, v.name .. ": no bare crown on the strip")
+			else
+				t.ok(S.best.w >= 44 and S.best.h >= 44, v.name .. ": Equip best touch target")
+				table.insert(items, { name = "Best", rect = S.best, bleed = K.bleed("button") })
+			end
 			for i, sl in S.slots do
 				table.insert(items, { name = "Slot" .. i, rect = sl, bleed = K.bleedOf(5, 0) })
 			end

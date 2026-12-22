@@ -51,7 +51,7 @@ end
 ------------------------------------------------------------------------ team strip
 export type Strip = {
 	rect: Rect, label: Rect, slots: { Rect }, boost: Rect, chips: { Rect }, -- chips: Sort, Show (phones only)
-	best: Rect, -- pass 9: Equip best (a button with its words on tablet and PC; a 44 pt crown on phones, in the label's place)
+	best: Rect, -- pass 9: Equip best, a button with its words on tablet and PC; zero wide on phones (Panels/Pets bestTile)
 	slotSize: number,
 }
 
@@ -68,11 +68,10 @@ function PageLayout.strip(w: number, h: number, slotCount: number, phone: boolea
 	local boostW = if phone then 112 else 160
 	local boostRight: number
 	if phone then
-		-- the crown button takes the label's place: the slots say the team already
-		local b = PageLayout.MIN_SLOT_PHONE
-		best = r(pad, (h - b) / 2, b, b)
+		-- no Equip best here: it is the grid's first tile, with its name (a bare crown told nobody what it did)
+		best = r(pad, 8, 0, h - 16)
 		label = r(pad, 8, 0, h - 16)
-		x0 = best.x + b + 16 -- 8 drawn: the button's 3 pt outline and a slot's 5 pt frame
+		x0 = pad + 6 -- a slot's 5 pt frame inside the card
 		boostRight = right
 	else
 		local bh = math.min(h - 16, 48)
@@ -610,7 +609,10 @@ function PageLayout.tree(p: Page, buttonEdge: number?, cardEdge: number?, pets: 
 	local bEdge = buttonEdge or 6
 	local cEdge = cardEdge or 5
 	local s = p.strip
-	local stripKids: { Node } = { node("EquipBest", "button", s.best) }
+	local stripKids: { Node } = {}
+	if s.best.w > 0 then
+		table.insert(stripKids, node("EquipBest", "button", s.best))
+	end
 	if s.label.w > 0 then
 		table.insert(stripKids, node("TeamLabel", "text", s.label))
 	end

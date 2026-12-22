@@ -156,6 +156,22 @@ local function progressButton(face: Instance, api: any, a: FuseModel.Action, rr:
 	local label = sb.face:FindFirstChild("Label")
 	if label and label:IsA("TextLabel") then
 		label.TextColor3 = Ui.rgb(INK)
+		if rr.w < COPIES_FULL_W then
+			label.TextWrapped = true
+			label.TextTruncate = Enum.TextTruncate.None
+			-- the words get the whole face: beside the padlock "Fuse" broke in two (the pink fill says it is not full yet)
+			label.TextScaled = false
+			label.TextSize = math.min(18, math.floor(rr.h * 0.3))
+			label.AnchorPoint = Vector2.new(0.5, 0.5)
+			label.Position = UDim2.fromScale(0.5, 0.5)
+			label.Size = UDim2.new(1, -8, 1, 0)
+			label.TextXAlignment = Enum.TextXAlignment.Center
+			for _, d in sb.face:GetDescendants() do
+				if d:IsA("ImageLabel") then
+					d.Visible = false
+				end
+			end
+		end
 		local st = label:FindFirstChildOfClass("UIStroke")
 		if st then
 			st.Enabled = false

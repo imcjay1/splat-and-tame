@@ -14,7 +14,6 @@ local PetIcon = require(script.Parent.PetIcon)
 local PetsDeps = require(script.Parent.PetsDeps)
 local PetsCopy = require(script.Parent.PetsCopy)
 local PetsModel = require(script.Parent.PetsModel)
-local ReadyModel = require(script.Parent.ReadyModel)
 local HoldRepeat = require(script.Parent.HoldRepeat)
 local PetCard = require(script.Parent.PetCard)
 local PetsNet = require(script.Parent.PetsNet)
@@ -98,20 +97,23 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 	-- three facts: power, the pet's own boost, its trait share. With a `power` rect (the one-page panel) power sits
 	-- beside the render as the big number, and the rows hold the other two.
 	local powerLabel: TextLabel? = nil
+	local function powerWords(n: number): string -- beside the paw on a phone: the number says what it is
+		return PetsCopy.render(PetsCopy.ui7.powerShort, { n = PetsModel.short(n) })
+	end
 	local incomeLabel: TextLabel? = nil -- look12: coins a second, live: a level or a fuse moves it at once
 	if L.power then
 		local pr = L.power
 		local row = Ui.make("Frame", { Name = "Power", BackgroundTransparency = 1, Position = UDim2.fromOffset(pr.x, pr.y), Size = UDim2.fromOffset(pr.w, pr.h), ZIndex = 6 }, face)
 		local ic = Ui.icon("stat_petpower", pr.h, nil, row)
 		ic.ZIndex = 7
-		local v = Kit.fit(row, PetsModel.short(card.power), Kit.type("bodyL"), P.ink, Enum.TextXAlignment.Left, UDim2.new(if card.income > 0 then 0.46 else 1, -(pr.h + 6), 1, 0), UDim2.fromOffset(pr.h + 6, 0))
+		local v = Kit.fit(row, powerWords(card.power), Kit.type("bodyL"), P.ink, Enum.TextXAlignment.Left, UDim2.new(if card.income > 0 then 0.55 else 1, -(pr.h + 6), 1, 0), UDim2.fromOffset(pr.h + 6, 0))
 		v.ZIndex = 7
 		powerLabel = v
 		if card.income > 0 then
 			local coin = Ui.coin(pr.h, row)
-			coin.Position = UDim2.fromScale(0.48, 0)
+			coin.Position = UDim2.fromScale(0.57, 0)
 			coin.ZIndex = 7
-			local iv = Kit.fit(row, PetsModel.rate(card.income), Kit.type("bodyL"), P.ink, Enum.TextXAlignment.Left, UDim2.new(0.52, -(pr.h + 6), 1, 0), UDim2.new(0.48, pr.h + 6, 0, 0))
+			local iv = Kit.fit(row, PetsModel.rate(card.income), Kit.type("bodyL"), P.ink, Enum.TextXAlignment.Left, UDim2.new(0.43, -(pr.h + 6), 1, 0), UDim2.new(0.57, pr.h + 6, 0, 0))
 			iv.Name = "Income"
 			iv.ZIndex = 7
 			incomeLabel = iv
@@ -163,6 +165,9 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 
 	-- actions
 	local upBtn: any
+	local priceRow: Frame? = nil -- the button's second line: a coin and the price, or the XP still needed
+	local priceText: TextLabel? = nil
+	local priceCoin: any = nil
 	local pulse: Motion.Handle? = nil
 	local function paint()
 		levelLabel.Text = PetsCopy.render(PetsCopy.ui7.level, { n = live.level })
@@ -173,16 +178,20 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		end
 		if upBtn then
 			local can = not live.atCap and live.xpReady and api.coins() >= live.upgradeCost
-			-- the compact phone button is narrow: "Lv up 4.6K" beside the up-arrow icon, so the action reads (QA ui8)
-			-- pass 11: "Level up 1.2K" whenever it fits the button's label box (QA: it showed as "Level up..."), else
-			-- "Lv up 1.2K", else "Lv 1.2K"; never cut
-			local cost = PetsModel.short(live.upgradeCost)
-			local labelW = L.levelUp.w - 16 -- no icon: the words and the cost get the whole face
-			Ui.setButtonText(upBtn, if live.atCap then PetsCopy.detail.maxLevel
-				else ReadyModel.pick({ PetsCopy.render(PetsCopy.ui7.levelUpCost, { cost = cost }), PetsCopy.render(PetsCopy.ui7.levelUpShort, { cost = cost }),
-					PetsCopy.render(PetsCopy.ui7.levelUpTiny, { cost = cost }) }, function(s: string): boolean
-					return ReadyModel.fits(s, labelW, ReadyModel.READABLE)
-				end))
+			-- two lines: what it does, then the price beside a coin (a bare number told nobody it was a price)
+			Ui.setButtonText(upBtn, if live.atCap then PetsCopy.detail.maxLevel else PetsCopy.ui7.levelUp)
+			local label = upBtn:FindFirstChild("Label", true)
+			if label and label:IsA("TextLabel") then
+				label.AnchorPoint = Vector2.new(0.5, 0)
+				label.Position = UDim2.fromScale(0.5, if live.atCap then 0 else 0.07)
+				label.Size = UDim2.new(1, -12, if live.atCap then 1 else 0.46, 0)
+			end
+			if priceRow and priceText and priceCoin then
+				priceRow.Visible = not live.atCap
+				priceCoin.Visible = live.xpReady
+				priceText.Text = if live.xpReady then PetsModel.short(live.upgradeCost)
+					else PetsCopy.render(PetsCopy.ui7.levelUpNeeds, { have = PetsModel.short(live.xpInto), need = PetsModel.short(live.xpNeed) })
+			end
 			-- grey is for locked only (brand 2.3, QA ui7b N14): an unlocked Level up keeps its action colour whether or not
 			-- it can be bought this second (the press says why when it cannot); at max level it goes quiet; while the
 			-- feature is locked, Locks draws the grey padlock state over it
@@ -205,6 +214,18 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		variant = "blue", Position = UDim2.fromOffset(L.levelUp.x, L.levelUp.y), ZIndex = 8, sound = false,
 	}, face)
 	upBtn:SetAttribute("OnboardingKey", "PetUpgrade") -- onboarding4 points its guide at this
+	do
+		local lineH = math.floor(L.levelUp.h * 0.38)
+		local row = Ui.make("Frame", { Name = "Price", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 0.93, 0),
+			Size = UDim2.new(1, -8, 0, lineH), ZIndex = 9, Active = false }, upBtn)
+		Ui.make("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
+			VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 5), SortOrder = Enum.SortOrder.LayoutOrder }, row)
+		local coin = Ui.coin(lineH, row)
+		coin.LayoutOrder, coin.ZIndex = 1, 9
+		local txt = Ui.text({ Name = "Cost", text = "", font = "bodyBold", size = math.floor(lineH * 0.86), colour = T7.colours.white, ZIndex = 9 }, row)
+		txt.LayoutOrder, txt.AutomaticSize, txt.Size, txt.Active = 2, Enum.AutomaticSize.X, UDim2.new(0, 0, 1, 0), false
+		priceRow, priceText, priceCoin = row, txt, coin
+	end
 	paint()
 	Locks.bind(upBtn, "PetUpgrade", { compact = true, name = PetsCopy.detail.upgrade })
 
@@ -253,7 +274,7 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 		local gained = live.level - before.level
 		local pl = powerLabel
 		if pl then
-			Motion.countTo(pl, before.power, live.power, 0.35, PetsModel.short)
+			Motion.countTo(pl, before.power, live.power, 0.35, if L.power then powerWords else PetsModel.short)
 			Motion.punch(pl, 0.18 + math.min(0.2, gained * 0.03))
 		end
 		local il = incomeLabel
