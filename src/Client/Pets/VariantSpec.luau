@@ -56,6 +56,7 @@ VariantSpec.gold = {
 -- Uploaded atlas ids per species, mirrored from assets/creatures/pass4_assets.json ("live", "original", "pass4"; the
 -- test pins the copy). A species missing here, or an id that is not rbxassetid://<digits>, gets the fallback.
 VariantSpec.atlasIds = {
+	Cherrynip = { Shiny = "rbxassetid://93973689202816", Gold = "rbxassetid://123982752656490" },
 	Zenithorn = { Shiny = "rbxassetid://100931364633128", Gold = "rbxassetid://106561840423413" },
 	Windmillow = { Shiny = "rbxassetid://78265790809522", Gold = "rbxassetid://109600559199065" },
 	Sunsethop = { Shiny = "rbxassetid://84382940666607", Gold = "rbxassetid://133814187443235" },

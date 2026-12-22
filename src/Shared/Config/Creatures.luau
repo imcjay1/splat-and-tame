@@ -143,7 +143,8 @@ local Creatures: { Creature } = {
 		source = "original", modelKey = "Crownbloom", movement = "Walk", walkSpeed = 5, fleeSpeed = 9, fleeRadius = 20, petTrait = "Luck",
 		artBrief = "Lion with a mane of layered sunset petals." },
 	-- Recolours: their own species, the same meshes and clips as the parent, their own texture and icon.
-	{ id = "Cherrynip", displayName = "Cherrynip", rarity = "Uncommon", island = "Meadow", incomePerSecond = 2.5,
+	-- 22 Dec: Roblox's text filter blanked "Cherrynip" on its uploads, so players see another name; the id stays for saves
+	{ id = "Cherrynip", displayName = "Blossomtail", rarity = "Uncommon", island = "Meadow", incomePerSecond = 2.5,
 		source = "original", modelKey = "Cherrynip", movement = "Walk", walkSpeed = 5, fleeSpeed = 8, fleeRadius = 12, petTrait = "Coins",
 		artBrief = "Acornip in blossom pink." },
 	{ id = "Cocoacalf", displayName = "Cocoacalf", rarity = "Uncommon", island = "Meadow", incomePerSecond = 2.5,

@@ -118,6 +118,7 @@ local Icons: { [string]: string } = {
 	Sunsethop = "rbxassetid://74530660387787",
 	Windmillow = "rbxassetid://124157737811430",
 	Zenithorn = "rbxassetid://120752949009418",
+	Cherrynip = "rbxassetid://114399044534904",
 }
 
 return Icons
