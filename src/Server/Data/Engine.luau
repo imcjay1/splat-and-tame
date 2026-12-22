@@ -1041,6 +1041,9 @@ function Engine.create(deps: Deps)
 			-- An equipped pet is never released by accident: unequip it first (it keeps its levels).
 			return fail("Locked")
 		end
+		if E.isExclusive ~= nil and E.isExclusive(s, uid) then
+			return fail("Exclusive") -- robux12: a bought animal is never released
+		end
 		if lockedSet(s)[uid] then
 			return fail("Favourite")
 		end
@@ -1366,7 +1369,16 @@ function Engine.create(deps: Deps)
 		return fail("Invalid")
 	end
 
+	-- robux12: coins this player bought make a coin pod a paid random item, which some accounts may not open
+	-- (Data/StoreRules.coinPodsBlocked). Never true while Config.Store.coinsForSale has always been off.
+	local function podsBlocked(s: Dict): boolean
+		return E.coinPodsBlocked ~= nil and E.coinPodsBlocked(s)
+	end
+
 	function E.buyEgg(s: Dict, ctx: Dict, slotIndex: number): ActionResult
+		if podsBlocked(s) then
+			return fail("PodsBlocked")
+		end
 		local state = E.eggShopState(s, ctx)
 		local slot = state.slots[slotIndex]
 		if not slot or slotIndex ~= math.floor(slotIndex) then
@@ -1394,6 +1406,9 @@ function Engine.create(deps: Deps)
 	-- merges them into one card). Stops at the first refusal; refused only when nothing was bought. Each roll is the
 	-- server's, done before the client animates anything.
 	function E.buyEggs(s: Dict, ctx: Dict, slotIndex: number, count: number): ActionResult
+		if podsBlocked(s) then
+			return fail("PodsBlocked")
+		end
 		local hatch = Config.Eggs.Hatch
 		local cap = if hatch then hatch.maxPerBuy else 1
 		if type(count) ~= "number" or count ~= math.floor(count) or count < 1 or count > cap then
@@ -1462,6 +1477,9 @@ function Engine.create(deps: Deps)
 	end
 
 	function E.nestPod(s: Dict, ctx: Dict, shopSlot: number, tierId: string): ActionResult
+		if podsBlocked(s) then
+			return fail("PodsBlocked")
+		end
 		local tier = nestTier(tierId)
 		if tier == nil or type(s.data.nest) ~= "table" then
 			return fail("Invalid")
@@ -1553,6 +1571,9 @@ function Engine.create(deps: Deps)
 	-- out; the price and the Rare-and-better boost keep it a sink.
 	-- The distance check to the EggAltar is the runtime's job (Handlers); everything else is here.
 	function E.buyStageEgg(s: Dict, ctx: Dict, stageId: string): ActionResult
+		if podsBlocked(s) then
+			return fail("PodsBlocked")
+		end
 		local stage = Config.StageById[stageId]
 		if not stage or stage.eggId == nil then
 			return fail("Invalid")
@@ -1586,6 +1607,9 @@ function Engine.create(deps: Deps)
 	-- 16 Dec altar multi-open (BuyStageEggs: Open 3, Open Max, Auto): up to `count` (Eggs.Hatch.maxPerBuy at most)
 	-- normal buyStageEgg calls. Stops at the first refusal; refused only when nothing was bought.
 	function E.buyStageEggs(s: Dict, ctx: Dict, stageId: string, count: number): ActionResult
+		if podsBlocked(s) then
+			return fail("PodsBlocked")
+		end
 		local hatch = Config.Eggs.Hatch
 		local cap = if hatch then hatch.maxPerBuy else 1
 		if type(count) ~= "number" or count ~= math.floor(count) or count < 1 or count > cap then

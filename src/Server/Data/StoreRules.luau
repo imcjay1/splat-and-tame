@@ -198,7 +198,7 @@ function StoreRules.install(E: Dict, host: Dict)
 	-- Works out what this player has from what Roblox said, the gifts in the save and The Full Paintbox. ctx may be nil
 	-- (Data's setPass before the first tick): once-only contents then wait for E.storeTick.
 	function E.refreshPasses(s: Dict, ctx: Dict?)
-		local raw: { [string]: { owned: boolean, active: boolean } } = s.passRaw or {}
+		local raw: { [string]: { owned: boolean, active: boolean, unsure: boolean? } } = s.passRaw or {}
 		s.passRaw = raw
 		local data = st(s)
 		local box = raw.FullPaintbox
@@ -210,7 +210,8 @@ function StoreRules.install(E: Dict, host: Dict)
 				if has then
 					owned[p.id], active[p.id] = true, true
 				elseif r ~= nil and r.active then
-					active[p.id], trial[p.id] = true, true
+					active[p.id] = true
+					trial[p.id] = if r.unsure then nil else true
 				end
 			end
 		end
@@ -226,7 +227,7 @@ function StoreRules.install(E: Dict, host: Dict)
 					notify(s, "StoreAnimal", { creatureId = animalId })
 				end
 				placeAnimal(s, animalId, now)
-			elseif raw[passId] ~= nil and rec ~= nil and rec.source == "Pass" then
+			elseif raw[passId] ~= nil and raw[passId].unsure ~= true and rec ~= nil and rec.source == "Pass" then
 				-- Only when Roblox has actually answered "no": a failed check never takes an animal away.
 				removeAnimal(s, animalId)
 			end
@@ -237,17 +238,20 @@ function StoreRules.install(E: Dict, host: Dict)
 		end
 	end
 
-	-- owned = bought; active = owned or running as a free trial (MarketplaceService:GetPassOwnershipAsync).
-	function E.setPassState(s: Dict, passId: string, owned: boolean, active: boolean, ctx: Dict?)
+	-- owned = bought; active = owned or running as a free trial (MarketplaceService:GetPassOwnershipAsync). unsure: Roblox
+	-- could only say "has it", not how (Commerce/PassLogic): benefits run, nothing permanent is given or taken.
+	function E.setPassState(s: Dict, passId: string, owned: boolean, active: boolean, ctx: Dict?, unsure: boolean?)
 		local p = Config.ProductById[passId]
 		if p == nil or p.kind ~= "Pass" then
 			return
 		end
 		s.passRaw = s.passRaw or {}
-		s.passRaw[passId] = { owned = owned, active = owned or active }
+		s.passRaw[passId] = { owned = owned, active = owned or active, unsure = if unsure == true and not owned then true else nil }
 		-- The end of a trial is told once, plainly, the first time we see it is over.
 		local data = st(s)
-		if active and not owned then
+		if unsure == true then
+			-- nothing to say: it may be a purchase
+		elseif active and not owned then
 			data.trials[passId] = true
 		elseif data.trials[passId] then
 			data.trials[passId] = nil
@@ -292,12 +296,15 @@ function StoreRules.install(E: Dict, host: Dict)
 	-- What only this session knows, for PlayerData.toClientState.
 	function E.storeLive(s: Dict): Dict
 		local paid: { [string]: boolean } = {}
+		local owned = table.clone(s.passOwned or {})
 		for id, r in s.passRaw or {} do
 			if r.owned then
 				paid[id] = true
+			elseif r.unsure then
+				owned[id] = true -- shown as theirs: never sell somebody a pass they may already have
 			end
 		end
-		return { owned = s.passOwned or {}, trial = s.passTrial or {}, paid = paid, restricted = E.storeRestricted(s), policyKnown = s.storeRestricted ~= nil,
+		return { owned = owned, trial = s.passTrial or {}, paid = paid, restricted = E.storeRestricted(s), policyKnown = s.storeRestricted ~= nil,
 			podsBlocked = E.coinPodsBlocked(s) }
 	end
 
@@ -333,7 +340,7 @@ function StoreRules.install(E: Dict, host: Dict)
 					rec.gold = true
 				end
 				placeAnimal(s, id, ctx.now)
-				table.insert(out, { creatureId = id, gold = gold, uid = uidOf(id) })
+				table.insert(out, { creatureId = id, gold = gold, uid = uidOf(id), number = #data.pod.pulls })
 			end
 		end
 		touch(s, "store")
@@ -383,7 +390,8 @@ function StoreRules.install(E: Dict, host: Dict)
 				result.token, result.count = "OfflineDouble", 1
 			end
 		elseif g.kind == "Pod" then
-			result.pulls = pullPod(s, ctx, g.pulls, opts.fixedOrder == true)
+			result.fixed = opts.fixedOrder == true
+			result.pulls = pullPod(s, ctx, g.pulls, result.fixed)
 		elseif g.kind == "Gift" then
 			local want = data.giftIntent
 			data.giftIntent = nil
@@ -547,7 +555,7 @@ function StoreRules.install(E: Dict, host: Dict)
 
 	-------------------------------------------------------------------- gifts
 	-- A mailbox message applied to this save, once per gift id. Codes: Ok (now owned), Seen (applied before), Owned (they
-	-- already own it: Commerce sends it back to the buyer), Invalid.
+	-- already own it: Commerce sends it back to the buyer, and only then calls markGiftSeen), Invalid.
 	function E.receiveGift(s: Dict, ctx: Dict, giftId: string, passId: string, fromName: string): Dict
 		local data = st(s)
 		if data.giftsSeen[giftId] ~= nil then
@@ -557,16 +565,19 @@ function StoreRules.install(E: Dict, host: Dict)
 		if p == nil or p.kind ~= "Pass" then
 			return { ok = false, code = "Invalid" }
 		end
-		data.giftsSeen[giftId] = ctx.now
-		touch(s, "store")
 		if s.passOwned ~= nil and s.passOwned[passId] then
 			return { ok = true, code = "Owned" }
 		end
+		data.giftsSeen[giftId] = ctx.now
 		data.gifted[passId] = true
 		E.refreshPasses(s, ctx)
 		notify(s, "StoreGiftIn", { productId = passId, name = fromName })
 		emit(s, "GiftReceived", { passId = passId, giftId = giftId })
 		return { ok = true, code = "Ok" }
+	end
+
+	function E.markGiftSeen(s: Dict, ctx: Dict, giftId: string)
+		st(s).giftsSeen[giftId] = ctx.now
 	end
 
 	-- A gift that came back (the friend owned it already): the buyer keeps it as a token for somebody else.

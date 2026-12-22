@@ -92,6 +92,8 @@ World.Tags = {
 	FlockRing = "FlockRing", -- Hub Part, attribute Radius: Golden Flock gathering ring at home
 	AlphaSpot = "AlphaSpot", -- Part, attribute StageId: where a stage Alpha appears
 	FlockNest = "FlockNest", -- Part, attribute StageId: Golden Flock gathering point
+	-- robux12
+	StorePodium = "StorePodium", -- Hub Model or Part, attribute StoreItem (Config.Products id): the client (UI/Store/Podiums) stands that item's animal on it, gives it a prompt that opens the item's page, and hides it until the pen has been full once and the item is on sale
 	-- pass 4
 	FusionForge = "FusionForge", -- Hub Model: opens the Pets panel on the Fuse tab (locked until feature Fusion)
 	SkillShrine = "SkillShrine", -- Hub Model: opens the stat tree (locked until feature StatTree)

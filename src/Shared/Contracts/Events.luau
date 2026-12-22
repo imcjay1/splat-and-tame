@@ -30,9 +30,9 @@ Events.Names = {
 	FlockWarning = "FlockWarning", -- Creatures. { startsAt }
 	FlockStarted = "FlockStarted", -- Creatures. { endsAt, count }
 	FlockEnded = "FlockEnded", -- Creatures. { tamedBy: { [userId]: number } }
-	PurchaseGranted = "PurchaseGranted", -- Commerce.  { player, productId, robux, kind: "Pass" | "Product" }
+	PurchaseGranted = "PurchaseGranted", -- Commerce.  { player, productId, robux, kind: "Pass" | "Product", source: string (robux12: the store door it came from, "roblox" = Roblox's own shop) }. Never for a free trial
 	BoostStarted = "BoostStarted", -- Economy/Commerce. { player, boost: "Luck" | "DoubleCoins" | "Invite" | "Comeback" (pass 9), untilTime }
-	LureRequested = "LureRequested", -- Commerce.  { player } -> Creatures spawns a Rare+ creature near them
+	LureRequested = "LureRequested", -- retired by robux12 (Lucky Lure is no longer sold): nobody emits it; Creatures still listens
 	StageUnlocked = "StageUnlocked", -- Economy.  { player, stageId, order, cost }
 	StageEntered = "StageEntered", -- World.    { player, stageId, first: boolean }
 	ChestOpened = "ChestOpened", -- World.    { player, stageId, coins }
@@ -62,6 +62,10 @@ Events.Names = {
 	-- Combat.assist.share of the paint. helpers: { { player, share, creatureId, rarity } } (granted);
 	-- denied: { { userId, share, reason: "Hits" | "Paint" | "Idle" | "Away" | "Cap" } } (turned down).
 	TeamTame = "TeamTame", -- Creatures. { finisher, uid, creatureId, rarity, source, isFlock, helpers, denied }
+
+	-- robux12, server bus
+	StoreGranted = "StoreGranted", -- Economy. { player, result: { productId, kind, ... }, robux } a receipt was written into the save
+	GiftReceived = "GiftReceived", -- Economy. { player, passId, giftId } a pass arrived as a gift
 
 	-- pass 9, server bus
 	StageStampEarned = "StageStampEarned", -- Economy (R5). { player, stageId, total, points, count, source: "Tame" | "Backfill" }: one per stamp on a tame (count 1); one for all the stamps a load claimed (Backfill: count stamps, points summed, stageId = the last)
@@ -106,6 +110,8 @@ Events.CoinReason = {
 	Spin = "Spin", -- source (pass 9: the daily spin wheel); never counts toward an earn-coins quest
 	Combo = "Combo", -- source (pass 9): the tame combo bonus (Config.Combat.combo), paid by Feel/ComboService
 	Code = "Code", -- source (pass 9: a redeemed code); never counts toward an earn-coins quest
+	CoinHaul = "CoinHaul", -- source (robux12: bought coins); never counts toward an earn-coins quest
+	OfflineDouble = "OfflineDouble", -- source (robux12: the welcome-back coins bought once more); never counts toward a quest
 	Blaster = "Blaster", -- sink (pass 9: a paint blaster tier, Config.Blasters)
 }
 

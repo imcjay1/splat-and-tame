@@ -93,7 +93,7 @@ local DataService = {}
 
 type Session = { [string]: any }
 local sessions: { [Player]: Session } = {}
-type PassState = { owned: boolean, active: boolean }
+type PassState = { owned: boolean, active: boolean, unsure: boolean? }
 local pendingPasses: { [Player]: { [string]: PassState } } = {}
 -- robux12: Commerce has asked Roblox about every pass of this player. A returning player's load waits for it (briefly), so
 -- 2x Coins and VIP count in the coins earned while away, as their cards say.
@@ -108,6 +108,11 @@ local paintStormActive = false
 local eventLuck, eventCoins = 1, 1
 local storeCoins = 1 -- robux12: a bought Coin Rush. The larger of the two counts; they never multiply each other
 local started = false
+-- robux12: runs just before the closing saves (ServerBoosts hands unused bought minutes back). Must not yield.
+local beforeClose: { () -> () } = {}
+function DataService.addBeforeClose(fn: () -> ())
+	table.insert(beforeClose, fn)
+end
 
 local funnelNames: { [number]: string } = {}
 for _, f in AnalyticsContract.Funnel do
@@ -536,7 +541,7 @@ local function loadProfile(player: Player)
 	end
 	local ctx = makeCtx()
 	for productId, p in pendingPasses[player] or {} do
-		E.setPassState(s, productId, p.owned, p.active, ctx)
+		E.setPassState(s, productId, p.owned, p.active, ctx, p.unsure)
 	end
 	E.refreshPasses(s, ctx) -- gifts are in the save, so they count even if Roblox could not be asked
 	pendingPasses[player] = nil
@@ -714,6 +719,12 @@ function DataService.start()
 	end)
 
 	game:BindToClose(function()
+		for _, fn in beforeClose do
+			local okB, errB = pcall(fn)
+			if not okB then
+				warn("DataService: beforeClose failed: " .. tostring(errB))
+			end
+		end
 		local pending = 0
 		for player, s in sessions do
 			if s.loaded and not s.leaving then
@@ -906,14 +917,14 @@ end
 
 -- robux12. owned = bought; active = owned, or running as a free trial (MarketplaceService:GetPassOwnershipAsync). Queued
 -- until the profile is loaded.
-function DataService.setPassState(player: Player, productId: string, owned: boolean, active: boolean)
+function DataService.setPassState(player: Player, productId: string, owned: boolean, active: boolean, unsure: boolean?)
 	if not loadedSession(player) then
 		pendingPasses[player] = pendingPasses[player] or {}
-		pendingPasses[player][productId] = { owned = owned, active = active }
+		pendingPasses[player][productId] = { owned = owned, active = active, unsure = unsure }
 		return
 	end
 	DataService.act(player, function(sess, ctx)
-		E.setPassState(sess, productId, owned, active, ctx)
+		E.setPassState(sess, productId, owned, active, ctx, unsure)
 	end)
 end
 

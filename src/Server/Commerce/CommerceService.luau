@@ -1,53 +1,58 @@
 --!strict
 -- ServerScriptService.Server.Commerce.CommerceService
--- Runtime half of Monetisation: game passes, developer products, ProcessReceipt and offer timing.
--- Rules live in ReceiptLogic, LuckTime and OfferLogic (pure, tested in Lune).
+-- The Robux store on the server (docs/robux12.md E): decides whether a purchase may be prompted, answers ProcessReceipt,
+-- and times the pop-up offers. The rules are pure and tested elsewhere:
+--   what an item is to a player now   Shared/Logic/StoreView      when an offer may show   OfferLogic
+--   what a receipt writes             Server/Data/StoreRules      passes and trials        PassLogic
+-- Only this script sets ProcessReceipt.
 --
--- Grants go through DataService and the Events bus only: passes via DataService.setPass (Economy
--- reads them for DoubleCoins, BiggerPen and VIP luck), Luck Boost via DataService.addBoost, Lucky Lure
--- via the LureRequested event that Creatures already handles. AutoTag is the pass flag only.
---
--- Nothing is created or published here. A product with robloxId = 0 is "not for sale": never
--- prompted, never offered, warned about once.
+-- A receipt is answered "granted" only when the player's save holds it (DataService.saveConfirmed). Roblox does not retry
+-- on a timer: an unanswered receipt comes back on the next purchase or the next join, so nothing here may depend on the
+-- moment. The grant is banked first; using it (opening the gate, starting the storm) comes after and can wait.
 
 local MarketplaceService = game:GetService("MarketplaceService")
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local HttpService = game:GetService("HttpService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Contracts = Shared:WaitForChild("Contracts")
 local Net = require(Contracts:WaitForChild("Net"))
 local Events = require(Contracts:WaitForChild("Events"))
-local Contract = require(Contracts:WaitForChild("Analytics"))
 local World = require(Contracts:WaitForChild("World"))
-local Config = require(Shared:WaitForChild("Config"))
+local Config = require(Shared:WaitForChild("Config")) :: any
+local LogicFolder = Shared:WaitForChild("Logic")
+local StoreView = require(LogicFolder:WaitForChild("StoreView"))
+local StorePod = require(LogicFolder:WaitForChild("StorePod"))
 local ReceiptLogic = require(script.Parent.ReceiptLogic)
-local LuckTime = require(script.Parent.LuckTime)
 local OfferLogic = require(script.Parent.OfferLogic)
 local StuckLogic = require(script.Parent.StuckLogic)
+local PassService = require(script.Parent.PassService)
+local GiftService = require(script.Parent.GiftService)
+local ServerBoosts = require(script.Parent.ServerBoosts)
+local Policy = require(script.Parent.Policy)
 
 local Commerce = {}
 
-local LUCK_BOOST_SECONDS = 30 * 60
-local PASS_CHECK_RETRIES = 3
+local Store = Config.Store
 local STUCK_SAMPLE_SECONDS = 2
+local CONFIRM_SECONDS = 30
+local PROMPT_SECONDS = 90 -- a prompt that never reports back stops blocking after this
+local POLICY_WAIT_SECONDS = 10
 
 local started = false
-local dataService: any = nil
+local ds: any = nil
+local analytics: any = nil
 local receipts = ReceiptLogic.new()
-local offerStates: { [number]: any } = {}
-local offerConfig = OfferLogic.fromEconomy((Config :: any).Economy.offers)
-local stuckConfig = StuckLogic.fromEconomy((Config :: any).Economy.offers.gateStuck)
-local stuckStates: { [number]: any } = {}
-local analyticsService: any = nil
-local petService: any = nil
-
-local products: { any } = (Config :: any).Products
-local productById: { [string]: any } = {}
-local passByRobloxId: { [number]: any } = {}
 local productByRobloxId: { [number]: any } = {}
-local forSale: { [string]: boolean } = {}
+local offerSessions: { [Player]: OfferLogic.Session } = {}
+local stuckStates: { [Player]: any } = {}
+local stuckConfig = StuckLogic.fromEconomy(Config.Economy.offers.gateStuck)
+local promptOpen: { [Player]: { at: number, itemId: string, source: string } } = {}
+local lastSource: { [Player]: { [string]: string } } = {} -- itemId -> where its prompt came from, for the sale's log
+local oddsSeen: { [Player]: { [string]: boolean } } = {}
 
 local warned: { [string]: boolean } = {}
 local function warnOnce(key: string, msg: string)
@@ -57,300 +62,358 @@ local function warnOnce(key: string, msg: string)
 	end
 end
 
-local function getData(): any
-	if dataService == nil then
+local function log(player: Player, name: string, value: number, fields: { string }?)
+	if analytics == nil then
 		local ok, res = pcall(function()
-			return require(script.Parent.Parent.Data.DataService)
+			return require(script.Parent.Parent.Analytics.AnalyticsService) :: any
 		end)
-		if ok then
-			dataService = res
+		analytics = if ok then res else false
+	end
+	if analytics then
+		pcall(analytics.custom, player, name, value, fields)
+	end
+end
+
+local function recomputePets(player: Player)
+	pcall(function()
+		local mod = script.Parent.Parent:FindFirstChild("Pets")
+		local service = mod and mod:FindFirstChild("PetService")
+		if service then
+			(require(service) :: any).recompute(player)
 		end
-	end
-	return dataService
-end
-
--- Same-role module; required lazily under pcall so a load order problem can never break purchases.
-local function getAnalytics(): any
-	if analyticsService == nil then
-		local ok, res = pcall(function()
-			return require(script.Parent.Parent.Analytics.AnalyticsService)
-		end)
-		if ok then
-			analyticsService = res
-		end
-	end
-	return analyticsService
-end
-
--- PetService belongs to the Pets role and may not exist yet: nil until it does.
-local function getPets(): any
-	if petService == nil then
-		local ok, res = pcall(function()
-			local folder = script.Parent.Parent:FindFirstChild("Pets")
-			local mod = folder and folder:FindFirstChild("PetService")
-			if mod == nil then
-				return nil
-			end
-			return require(mod)
-		end)
-		if ok and res ~= nil then
-			petService = res
-		end
-	end
-	return petService
-end
-
------------------------------------------------------------------------- catalogue
-local function buildCatalogue()
-	for _, p in products do
-		productById[p.id] = p
-		if p.robloxId > 0 then
-			forSale[p.id] = true
-			if p.kind == "Pass" then
-				passByRobloxId[p.robloxId] = p
-			else
-				productByRobloxId[p.robloxId] = p
-			end
-		else
-			warnOnce("notForSale:" .. p.id, p.id .. " has robloxId 0: not for sale, it will never be prompted or offered")
-		end
-	end
-end
-
-function Commerce.isForSale(productId: string): boolean
-	return forSale[productId] == true
-end
-
------------------------------------------------------------------------- pass ownership
-local function ownedPasses(player: Player): { [string]: boolean }
-	local owned: { [string]: boolean } = {}
-	local ds = getData()
-	if ds ~= nil then
-		for _, p in products do
-			if p.kind == "Pass" then
-				local ok, has = pcall(ds.hasPass, player, p.id)
-				if ok and has then
-					owned[p.id] = true
-				end
-			end
-		end
-	end
-	return owned
-end
-
--- Tells PetService to re-sum slots and buffs when the PetSlots pass flips (Services.PetService.recompute).
--- A missing PetService is fine: Pets reads the pass flag itself when it starts.
-local function onPassChanged(player: Player, productId: string)
-	if productId ~= "PetSlots" then
-		return
-	end
-	local pets = getPets()
-	if pets ~= nil and pets.recompute ~= nil then
-		local ok, err = pcall(pets.recompute, player)
-		if not ok then
-			warnOnce("petsRecompute", "PetService.recompute failed: " .. tostring(err))
-		end
-	end
-end
-
--- Checks every for-sale pass on join. DataService.setPass queues the flag if the profile is still
--- loading, so this does not need to wait for the data.
-local function checkPasses(player: Player)
-	local ds = getData()
-	if ds == nil then
-		return
-	end
-	for _, p in products do
-		if p.kind == "Pass" and p.robloxId > 0 then
-			local owns: boolean? = nil
-			for attempt = 1, PASS_CHECK_RETRIES do
-				local ok, res = pcall(function()
-					return MarketplaceService:UserOwnsGamePassAsync(player.UserId, p.robloxId)
-				end)
-				if ok then
-					owns = res
-					break
-				end
-				task.wait(attempt * 2)
-				if player.Parent == nil then
-					return
-				end
-			end
-			if owns == nil then
-				warnOnce("ownership:" .. p.id, "could not check ownership of " .. p.id .. "; will retry next join")
-			elseif owns then
-				pcall(ds.setPass, player, p.id, true)
-				-- setPass queues the flag until the profile loads; recompute only reads a loaded profile.
-				if p.id == "PetSlots" and pcall(ds.waitForData, player) and player.Parent ~= nil then
-					onPassChanged(player, p.id)
-				end
-			end
-		end
-	end
-end
-
-local function onPassPurchaseFinished(player: Player, gamePassId: number, wasPurchased: boolean)
-	if not wasPurchased then
-		return
-	end
-	local p = passByRobloxId[gamePassId]
-	if p == nil then
-		return
-	end
-	local ds = getData()
-	if ds == nil then
-		return
-	end
-	-- Passes are permanent and idempotent (a flag), so no receipt is needed; a repeat just sets it again.
-	local ok = pcall(ds.setPass, player, p.id, true)
-	if not ok then
-		warnOnce("setPass:" .. p.id, "setPass failed for " .. p.id)
-		return
-	end
-	if ds.addRobuxSpent ~= nil then
-		pcall(ds.addRobuxSpent, player, p.priceRobux)
-	end
-	Events.server:emit(Events.Names.PurchaseGranted, {
-		player = player, productId = p.id, robux = p.priceRobux, kind = "Pass",
-	})
-	onPassChanged(player, p.id)
-	if p.id == "PetSlots" then
-		-- Key only; the Interface owns the wording. slots = how many this pass adds.
-		pcall(Net.fire, "Notify", player, "PetSlotGained", { slots = (Config :: any).Pets.passSlots })
-	end
-end
-
--- Prompt path for passes. The client asks (or an offer is clicked); the server checks everything and
--- only then opens the Roblox prompt. A robloxId of 0 is never prompted. Returns true if a prompt opened.
-function Commerce.promptPass(player: Player, productId: string): boolean
-	local p = productById[productId]
-	if p == nil or p.kind ~= "Pass" or forSale[productId] ~= true then
-		return false
-	end
-	if ownedPasses(player)[productId] then
-		return false
-	end
-	local ok = pcall(function()
-		MarketplaceService:PromptGamePassPurchase(player, p.robloxId)
 	end)
-	return ok
 end
 
------------------------------------------------------------------------- developer products
-local function hasCharacter(player: Player): boolean
-	local c = player.Character
-	return c ~= nil and c:FindFirstChild("HumanoidRootPart") ~= nil
+------------------------------------------------------------------------ what this player may buy
+-- Studio only: Workspace attribute "StoreDevOpen" (DevHooks "store" "open") lets items without a Roblox id be looked at
+-- and "bought" with a simulated receipt.
+local function devOpen(): boolean
+	return RunService:IsStudio() and workspace:GetAttribute("StoreDevOpen") == true
 end
 
--- Returns true when the grant really happened.
-local function grant(player: Player, product: any, ds: any): boolean
-	if product.id == "LuckBoost30" then
-		local now = os.time()
-		local before = 0
-		local d = ds.get(player)
-		if d ~= nil then
-			before = d.boosts.luckUntil
-		end
-		ds.addBoost(player, "Luck", LUCK_BOOST_SECONDS)
-		local after = ds.get(player)
-		if after ~= nil and not LuckTime.matches(before, now, LUCK_BOOST_SECONDS, after.boosts.luckUntil, 5) then
-			warnOnce("luckTime", "luck boost expiry differs from the stacked expectation; check DataService.addBoost")
-		end
-		return true
-	elseif product.id == "LuckyLure" then
-		-- Creatures spawns the reserved creature on the event; without a character it cannot, so the
-		-- receipt is left unprocessed and Roblox retries once they respawn.
-		if not hasCharacter(player) then
-			return false
-		end
-		Events.server:emit(Events.Names.LureRequested, { player = player })
+local function hasModel(modelKey: string): boolean
+	if devOpen() then
 		return true
 	end
-	warnOnce("grant:" .. tostring(product.id), "no grant defined for product " .. tostring(product.id))
-	return false
+	local folder = ReplicatedStorage:FindFirstChild("CreatureModels")
+	if folder ~= nil and folder:FindFirstChild(modelKey) ~= nil then
+		return true
+	end
+	local kit = ReplicatedStorage:FindFirstChild("StoreModels") -- the premium pod (tools/studio, eggs agent)
+	return kit ~= nil and kit:FindFirstChild(modelKey) ~= nil
 end
 
-local function processReceipt(info: any): Enum.ProductPurchaseDecision
-	local NotYet = Enum.ProductPurchaseDecision.NotProcessedYet
-	local Granted = Enum.ProductPurchaseDecision.PurchaseGranted
+local function viewOf(s: any): StoreView.View
+	local E = ds.engine
+	local live = E.storeLive(s)
+	local st = E.store(s)
+	return {
+		owned = live.owned, trial = live.trial, restricted = live.restricted, pulls = st.pod.pulls, day = st.day, now = os.time(),
+		offlineOffer = st.offlineOffer, hasModel = hasModel, dev = devOpen(),
+	}
+end
 
-	local product = productByRobloxId[info.ProductId]
+-- The item's state for this player (StoreView.state), "hidden" when their save is not loaded.
+function Commerce.stateOf(player: Player, itemId: string): string
+	local state = ds.act(player, function(s: any)
+		return StoreView.state(Config, StorePod, viewOf(s), itemId)
+	end)
+	return if type(state) == "string" then state else "hidden"
+end
+
+------------------------------------------------------------------------ receipts
+-- Uses what a receipt just banked. Anything that cannot happen now stays saved, and the player is told so.
+local function useGrant(player: Player, product: any, data: any)
+	local saved = false
+	if data.stageId ~= nil then
+		local r = ds.act(player, function(s: any, ctx: any)
+			return ds.engine.useGateTicket(s, ctx, data.stageId)
+		end)
+		saved = r.ok ~= true
+	elseif data.kind == "Token" and string.sub(data.token, 1, 4) == "Gate" then
+		saved = true
+	elseif data.token == "PaintStorm" or data.token == "CoinRush" then
+		saved = ServerBoosts.use(player, data.token) <= 0
+	elseif data.giftId ~= nil then
+		task.spawn(GiftService.deliver, player, data.giftId)
+	end
+	if saved then
+		Net.fire("Notify", player, "StoreSaved", { productId = product.id })
+	end
+	Net.fire("StoreGrant", player, product.id, data, saved)
+end
+
+local function noteSale(player: Player, product: any, robux: number, kind: string)
+	ds.addRobuxSpent(player, robux)
+	local session = offerSessions[player]
+	if session ~= nil then
+		OfferLogic.purchased(session, os.clock())
+	end
+	local source = lastSource[player] and lastSource[player][product.id] or "roblox" -- bought on Roblox's own shop or page
+	Events.server:emit(Events.Names.PurchaseGranted, { player = player, productId = product.id, robux = robux, kind = kind, source = source })
+end
+
+-- devProduct: only Commerce.devReceipt passes it (an item that may have no Roblox id yet).
+local function processReceipt(info: any, devProduct: any?): Enum.ProductPurchaseDecision
+	local NotYet = Enum.ProductPurchaseDecision.NotProcessedYet
+	local product = devProduct or productByRobloxId[info.ProductId]
 	if product == nil then
 		warnOnce("receipt:" .. tostring(info.ProductId), "receipt for unknown product id " .. tostring(info.ProductId))
 		return NotYet
 	end
 	local player = Players:GetPlayerByUserId(info.PlayerId)
-	if player == nil then
-		return NotYet -- left the server; Roblox retries when they rejoin
+	if player == nil or ds.waitForData(player) == nil then
+		return NotYet -- gone; Roblox asks again on their next join
 	end
-	local ds = getData()
-	if ds == nil then
-		return NotYet
-	end
-	-- The profile must be loaded to read and write the receipt list.
-	local data = ds.get(player)
-	if data == nil then
-		data = ds.waitForData(player)
-		if data == nil then
-			return NotYet
-		end
-	end
-
 	local purchaseId = tostring(info.PurchaseId)
-	local verdict = ReceiptLogic.begin(receipts, purchaseId, data.receipts ~= nil and data.receipts[purchaseId] ~= nil)
+	local verdict = ReceiptLogic.begin(receipts, purchaseId, false)
 	if verdict == "AlreadyGranted" then
-		return Granted
-	elseif verdict == "InFlight" then
-		return NotYet
+		return Enum.ProductPurchaseDecision.PurchaseGranted -- granted and saved here; Roblox missed the answer
+	elseif verdict ~= "Grant" then
+		return NotYet -- the same receipt is being worked on right now
 	end
-
 	local granted = false
 	local ok, err = pcall(function()
-		granted = grant(player, product, ds)
-		if granted then
-			-- Persist the id right after the grant. false means it was already there: fine.
-			ds.markReceipt(player, purchaseId)
+		-- A pod must know whether this player gets the fixed order. On a join the answer may still be on its way.
+		local deadline = os.clock() + POLICY_WAIT_SECONDS
+		while Store.random[product.id] and ds.act(player, function(s: any)
+			return s.storeRestricted == nil
+		end) == true and os.clock() < deadline do
+			task.wait(0.2)
+		end
+		local res = ds.act(player, function(s: any)
+			return ds.engine.storeRestricted(s)
+		end)
+		local robux = if type(info.CurrencySpent) == "number" then info.CurrencySpent else product.priceRobux
+		local grant = ds.storeGrant(player, product.id, { purchaseId = purchaseId, robux = robux, fixedOrder = res ~= false })
+		if not grant.ok then
+			warnOnce("grant:" .. product.id, "could not grant " .. product.id .. ": " .. tostring(grant.code))
+			log(player, "StoreGrantFailed", 1, { product.id, tostring(grant.code) })
+			return
+		end
+		if grant.code == "Ok" then
+			noteSale(player, product, robux, "Product")
+			if grant.data.kind == "Pod" and oddsSeen[player] then
+				oddsSeen[player].MasterpiecePod = nil -- the odds have changed: the next pod shows its own first
+			end
+			local okUse, errUse = pcall(useGrant, player, product, grant.data)
+			if not okUse then
+				warn("Commerce: using " .. product.id .. " failed, it stays saved: " .. tostring(errUse))
+			end
+		end
+		granted = ds.saveConfirmed(player, CONFIRM_SECONDS)
+		if not granted then
+			log(player, "StoreGrantFailed", 1, { product.id, "SaveLate" })
 		end
 	end)
+	-- Not confirmed: forget it here, so the retry runs again. The save already refuses a second grant for this id.
 	ReceiptLogic.finish(receipts, purchaseId, granted)
 	if not ok then
-		warn("Commerce: grant failed for " .. product.id .. ": " .. tostring(err))
-		return NotYet
+		warn("Commerce: receipt failed for " .. product.id .. ": " .. tostring(err))
 	end
-	if not granted then
-		return NotYet
-	end
+	return if granted then Enum.ProductPurchaseDecision.PurchaseGranted else NotYet
+end
 
-	-- Make the receipt durable before telling Roblox it is done, if DataService can save on request.
-	if ds.saveNow ~= nil then
-		pcall(ds.saveNow, player)
+------------------------------------------------------------------------ prompts
+local function refuse(code: string, data: any?): any
+	return { ok = false, code = code, data = data }
+end
+
+local function openPrompt(player: Player, product: any, source: string): any
+	promptOpen[player] = { at = os.clock(), itemId = product.id, source = source }
+	lastSource[player] = lastSource[player] or {}
+	lastSource[player][product.id] = source
+	log(player, "StorePromptShown", product.priceRobux, { product.id, source })
+	if product.robloxId <= 0 then
+		-- only reachable in Studio with StoreDevOpen
+		task.delay(0.5, function()
+			promptOpen[player] = nil
+			Commerce.devReceipt(player, product.id)
+		end)
+		return { ok = true, code = "Ok", data = { simulated = true } }
 	end
-	local robux = info.CurrencySpentInRobux or product.priceRobux
-	if ds.addRobuxSpent ~= nil then
-		pcall(ds.addRobuxSpent, player, robux)
+	local ok, err = pcall(function()
+		if product.kind == "Pass" then
+			MarketplaceService:PromptGamePassPurchase(player, product.robloxId)
+		else
+			MarketplaceService:PromptProductPurchase(player, product.robloxId)
+		end
+	end)
+	if not ok then
+		promptOpen[player] = nil
+		warn("Commerce: prompt for " .. product.id .. " failed: " .. tostring(err))
+		return refuse("Busy")
 	end
-	Events.server:emit(Events.Names.PurchaseGranted, {
-		player = player, productId = product.id, robux = robux, kind = "Product",
-	})
-	return Granted
+	return { ok = true, code = "Ok" }
+end
+
+local function promptGift(player: Player, product: any, passId: string, target: any, source: string): any
+	local friend = if type(target.toUserId) == "number" then Players:GetPlayerByUserId(target.toUserId) else nil
+	if friend == nil or friend == player then
+		return refuse("NoFriend")
+	end
+	if ds.get(friend) == nil then
+		return refuse("NotReady")
+	end
+	if ds.ownsPass(friend, passId) then
+		return refuse("FriendOwns")
+	end
+	-- A gift that came back is sent on without paying again.
+	local giftId = "banked_" .. HttpService:GenerateGUID(false)
+	local banked = ds.act(player, function(s: any, ctx: any)
+		return ds.engine.sendBankedGift(s, ctx, passId, friend.UserId, friend.DisplayName, giftId)
+	end)
+	if banked.ok then
+		task.spawn(GiftService.deliver, player, giftId)
+		return { ok = true, code = "Ok", data = { banked = true } }
+	end
+	ds.act(player, function(s: any, ctx: any)
+		ds.engine.store(s).giftIntent = { productId = product.id, toUserId = friend.UserId, toName = friend.DisplayName, at = ctx.now }
+	end)
+	return openPrompt(player, product, source)
+end
+
+local function promptGate(player: Player, product: any, target: any, source: string): any
+	local stageId = target.stageId
+	if type(stageId) ~= "string" or StoreView.ticketFor(Config, stageId) ~= product.id then
+		return refuse("Invalid")
+	end
+	local status = ds.getStageStatus(player, stageId)
+	local isNext = ds.act(player, function(s: any, ctx: any)
+		local st = ds.engine.stageStatus(s, stageId)
+		if st == nil or st.unlocked then
+			return "Invalid"
+		elseif not st.requirementsMet or not st.previousUnlocked then
+			return "Locked"
+		end
+		if ds.engine.gateTicketFor(s, stageId) ~= nil then
+			local r = ds.engine.useGateTicket(s, ctx, stageId)
+			return if r.ok then "Used" else r.code
+		end
+		ds.engine.store(s).gateIntent = { stageId = stageId, at = ctx.now }
+		return "Pay"
+	end)
+	if isNext == "Used" then
+		return { ok = true, code = "Ok", data = { banked = true } }
+	elseif isNext ~= "Pay" then
+		return refuse(if type(isNext) == "string" then isNext else "NotReady", { missing = status.missing })
+	end
+	return openPrompt(player, product, source)
+end
+
+-- StorePrompt remote. target: { toUserId? (gifts), stageId? (gate tickets) }. Codes: NotForSale, Owned, Restricted,
+-- Stopped (plenty for today), OddsFirst, StormFull, NoFriend, FriendOwns, Locked, Busy, NotReady, Invalid.
+local function onStorePrompt(player: Player, itemId: string, source: string, target: any?): any
+	local product = Config.ProductById[itemId]
+	if product == nil then
+		return refuse("Invalid")
+	end
+	if ds.get(player) == nil then
+		return refuse("NotReady")
+	end
+	local open = promptOpen[player]
+	if open ~= nil and os.clock() - open.at < PROMPT_SECONDS then
+		return refuse("Busy")
+	end
+	local from = if #source <= 24 and string.match(source, "^[%w_]+$") ~= nil then source else "store"
+	local state = Commerce.stateOf(player, itemId)
+	if state == "owned" or state == "done" then
+		return refuse("Owned")
+	elseif state == "stopped" then
+		return refuse("Stopped")
+	elseif state ~= "buy" and state ~= "trial" then
+		return refuse("NotForSale")
+	end
+	if Store.random[itemId] and not (oddsSeen[player] and oddsSeen[player][itemId]) then
+		return refuse("OddsFirst")
+	end
+	local g = Store.grants[itemId]
+	local t = if type(target) == "table" then target else {}
+	if g ~= nil and g.kind == "Gift" then
+		return promptGift(player, product, g.pass, t, from)
+	elseif string.sub(itemId, 1, 10) == "GateTicket" then
+		return promptGate(player, product, t, from)
+	elseif g ~= nil and (g.token == "PaintStorm" or g.token == "CoinRush") then
+		if ServerBoosts.room(g.token) < g.count then
+			return refuse("StormFull")
+		end
+	end
+	return openPrompt(player, product, from)
+end
+
+-- StoreOdds remote: the numbers for a random item, and the note that this player has been shown them.
+local function onStoreOdds(player: Player, itemId: string): any
+	local odds = ds.act(player, function(s: any, ctx: any)
+		return ds.engine.storeOdds(s, ctx, itemId)
+	end)
+	if type(odds) ~= "table" or odds.kind == nil then
+		return refuse("Invalid")
+	end
+	oddsSeen[player] = oddsSeen[player] or {}
+	oddsSeen[player][itemId] = true
+	return { ok = true, code = "Ok", data = odds }
+end
+
+-- StoreUse remote: runs something banked. token: PaintStorm | CoinRush | Gate (target.stageId).
+local function onStoreUse(player: Player, token: string, target: any?): any
+	if token == "PaintStorm" or token == "CoinRush" then
+		local minutes = ServerBoosts.use(player, token)
+		return if minutes > 0 then { ok = true, code = "Ok", data = { minutes = minutes } } else refuse("StormFull")
+	elseif token == "Gate" then
+		local stageId = if type(target) == "table" then target.stageId else nil
+		if type(stageId) ~= "string" then
+			return refuse("Invalid")
+		end
+		return ds.act(player, function(s: any, ctx: any)
+			return ds.engine.useGateTicket(s, ctx, stageId)
+		end)
+	end
+	return refuse("Invalid")
+end
+
+-- The Roblox prompt closed. Not bought: forget who or what it was for, and leave the player alone for this session.
+local function onPromptClosed(player: Player, product: any, bought: boolean)
+	local open = promptOpen[player]
+	promptOpen[player] = nil
+	log(player, "StorePromptClosed", product.priceRobux, { product.id, if bought then "bought" else "cancelled", if open then open.source else "roblox" })
+	if not bought then
+		local session = offerSessions[player]
+		if session ~= nil then
+			OfferLogic.cancelled(session)
+		end
+		ds.act(player, function(s: any)
+			local st = ds.engine.store(s)
+			st.giftIntent, st.gateIntent = nil, nil
+		end)
+	end
 end
 
 ------------------------------------------------------------------------ offers
-local function stateFor(player: Player): any
-	local s = offerStates[player.UserId]
-	if s == nil then
-		s = OfferLogic.newState(os.clock())
-		offerStates[player.UserId] = s
+-- store.offers is this role's book-keeping inside the save; it is read and written here only, and never sent to a client.
+local function offer(player: Player, moment: string)
+	local session = offerSessions[player]
+	local d = ds.get(player)
+	if session == nil or d == nil then
+		return
 	end
-	return s
+	local id = OfferLogic.try(Store.offers, session, d.store.offers, {
+		playMinutes = d.stats.playSeconds / 60, sessions = d.stats.sessions, tutorialDone = d.onboarding.done == true or d.highestStage >= 2,
+	}, moment, os.time(), os.clock(), function(itemId: string): boolean
+		return Commerce.stateOf(player, itemId) == "buy"
+	end)
+	if id ~= nil then
+		if moment == "VipSession" or moment == "SeasonEnding" then
+			d.store.offers.seen[moment] = true
+		end
+		Net.fire("OfferTrigger", player, id, moment)
+	end
 end
 
-local function tryOffer(player: Player, reason: string)
-	local s = stateFor(player)
-	local id = OfferLogic.tryOffer(s, offerConfig, os.clock(), reason, ownedPasses(player), forSale)
-	if id ~= nil then
-		-- The client logs OfferShown itself (ClientEvent); the server only decides when.
-		Net.fire("OfferTrigger", player, id, reason)
+-- OfferAnswer remote: "No thanks" (or the card left unanswered) rests the item; the buy button goes through StorePrompt.
+local function onOfferAnswer(player: Player, itemId: string, answer: string)
+	local d = ds.get(player)
+	if d ~= nil and answer == "no" and Config.ProductById[itemId] ~= nil then
+		OfferLogic.noThanks(Store.offers, d.store.offers, itemId, os.time())
 	end
 end
 
@@ -359,7 +422,7 @@ local function lockedGates(data: any): { any }
 	local out = {}
 	for _, inst in CollectionService:GetTagged(World.Tags.StageGate) do
 		local stageId = inst:GetAttribute(World.StageAttributes.StageId)
-		local stage = if type(stageId) == "string" then (Config :: any).StageById[stageId] else nil
+		local stage = if type(stageId) == "string" then Config.StageById[stageId] else nil
 		if stage ~= nil and data.stages[stageId] ~= true then
 			local coins = 0
 			for _, req in stage.gate do
@@ -378,72 +441,123 @@ local function lockedGates(data: any): { any }
 	return out
 end
 
-local function sampleStuck(player: Player, gates: { any }?, now: number)
-	local ds = getData()
+local function sampleStuck(player: Player, now: number)
 	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-	if ds == nil or root == nil then
-		return
-	end
 	local data = ds.get(player)
-	if data == nil then
+	if root == nil or data == nil then
 		return
 	end
-	local st = stuckStates[player.UserId]
-	if st == nil then
-		st = StuckLogic.newState()
-		stuckStates[player.UserId] = st
-	end
+	local st = stuckStates[player] or StuckLogic.newState()
+	stuckStates[player] = st
 	local pos = (root :: any).Position
-	local near = StuckLogic.nearest(gates or lockedGates(data), pos.X, pos.Y, pos.Z, stuckConfig.radius)
+	local near = StuckLogic.nearest(lockedGates(data), pos.X, pos.Y, pos.Z, stuckConfig.radius)
 	local stuck = StuckLogic.sample(st, stuckConfig, now, near, data.coins)
 	if stuck == nil then
 		return
 	end
 	-- Logged whether or not an offer is shown (analytics contract note on GateStuck).
-	local a = getAnalytics()
-	if a ~= nil then
-		pcall(a.custom, player, "GateStuck", stuck.fraction, { stuck.stageId })
+	log(player, "GateStuck", stuck.fraction, { stuck.stageId })
+	offer(player, "GateStuck")
+end
+
+-- Once a minute: the two moments that come from time, not from play.
+local function timedOffers(player: Player)
+	local d = ds.get(player)
+	if d == nil then
+		return
 	end
-	local id = OfferLogic.tryOffer(stateFor(player), offerConfig, now, "GateStuck", ownedPasses(player), forSale)
-	if id ~= nil then
-		Net.fire("OfferTrigger", player, id, "GateStuck")
-		pcall(Net.fire, "Notify", player, "GateStuckOffer", { stageId = stuck.stageId })
+	local saved = d.store.offers
+	if OfferLogic.vipDue(Store.offers, saved, d.stats.sessions) then
+		offer(player, "VipSession")
+	end
+	for id, endsAt in Store.seasonEnds do
+		if OfferLogic.seasonDue(Store.offers, saved, endsAt, os.time()) and Commerce.stateOf(player, id) == "buy" then
+			offer(player, "SeasonEnding")
+		end
 	end
 end
 
-local function startStuckLoop()
+local function subscribeOffers()
+	local N = Events.Names
+	Events.server:on(N.PenFull, function(p: any)
+		local d = ds.get(p.player)
+		if d ~= nil then
+			d.store.offers.seen.PenFull = true
+			offer(p.player, "PenFull")
+		end
+	end)
+	Events.server:on(N.CreatureTamed, function(p: any)
+		local r = p.result
+		local rarity = Config.RarityById[r.rarity]
+		if r.penFull == true and rarity ~= nil and rarity.rank >= 3 then
+			offer(p.player, "FullPenRare") -- a Rare or better that could not be kept
+		end
+	end)
 	task.spawn(function()
+		local tick = 0
 		while true do
 			task.wait(STUCK_SAMPLE_SECONDS)
-			local now = os.clock()
+			tick += 1
 			for _, player in Players:GetPlayers() do
-				local ok, err = pcall(sampleStuck, player, nil, now)
+				local ok, err = pcall(sampleStuck, player, os.clock())
+				if ok and tick % 30 == 0 then
+					ok, err = pcall(timedOffers, player)
+				end
 				if not ok then
-					warnOnce("stuck", "GateStuck sample failed: " .. tostring(err))
+					warnOnce("offers", "offer check failed: " .. tostring(err))
 				end
 			end
 		end
 	end)
 end
 
-local function subscribeOffers()
-	local N = Events.Names
-	Events.server:on(N.PenFull, function(p: any)
-		pcall(function()
-			local reason = OfferLogic.notePenFull(stateFor(p.player))
-			tryOffer(p.player, reason)
-		end)
+------------------------------------------------------------------------ Studio tools (Data/DevCommands calls these)
+-- "receipt": a purchase of any item, through the real path (a pass through PassService, a product through processReceipt).
+function Commerce.devReceipt(player: Player, itemId: string, purchaseId: string?): (boolean, string)
+	if not RunService:IsStudio() then
+		return false, "Studio only"
+	end
+	local product = Config.ProductById[itemId]
+	if product == nil then
+		return false, "unknown item " .. tostring(itemId)
+	end
+	if product.kind == "Pass" then
+		PassService.simulate(player, itemId, true, true)
+		return true, "pass granted"
+	end
+	local decision = processReceipt({
+		PurchaseId = purchaseId or ("dev_" .. HttpService:GenerateGUID(false)), PlayerId = player.UserId, ProductId = product.robloxId,
+		CurrencySpent = product.priceRobux,
+	}, product)
+	return decision == Enum.ProductPurchaseDecision.PurchaseGranted, tostring(decision)
+end
+
+-- "trial": starts or ends a free trial of a pass, as Roblox would report it.
+function Commerce.devTrial(player: Player, passId: string, on: boolean): boolean
+	return PassService.simulate(player, passId, false, on)
+end
+
+-- "storereset": an empty store and no passes, for the next test.
+function Commerce.devReset(player: Player): boolean
+	if not RunService:IsStudio() or ds.get(player) == nil then
+		return false
+	end
+	for _, p in Config.Products do
+		if p.kind == "Pass" then
+			PassService.forget(player, p.id)
+			ds.setPassState(player, p.id, false, false)
+		end
+	end
+	ds.act(player, function(s: any, ctx: any)
+		ds.engine.storeReset(s, ctx)
 	end)
-	Events.server:on(N.CreatureTamed, function(p: any)
-		pcall(function()
-			local r = p.result
-			local rank = Contract.RarityRank[r.rarity] or 0
-			local reason = OfferLogic.noteTame(stateFor(p.player), offerConfig, rank, r.penFull == true)
-			if reason ~= nil then
-				tryOffer(p.player, reason)
-			end
-		end)
-	end)
+	offerSessions[player], oddsSeen[player] = OfferLogic.newSession(os.clock()), nil
+	recomputePets(player)
+	return true
+end
+
+function Commerce.devPolicy(player: Player, restricted: boolean): boolean
+	return Policy.force(player, ds, restricted)
 end
 
 ------------------------------------------------------------------------ start
@@ -452,30 +566,15 @@ function Commerce.start()
 		return
 	end
 	started = true
-	buildCatalogue()
-
-	local function onAdded(player: Player)
-		offerStates[player.UserId] = OfferLogic.newState(os.clock())
-		task.spawn(checkPasses, player)
-	end
-	for _, p in Players:GetPlayers() do
-		onAdded(p)
-	end
-	Players.PlayerAdded:Connect(onAdded)
-	Players.PlayerRemoving:Connect(function(player)
-		offerStates[player.UserId] = nil
-		stuckStates[player.UserId] = nil
-	end)
-
-	MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player, gamePassId, wasPurchased)
-		local ok, err = pcall(onPassPurchaseFinished, player, gamePassId, wasPurchased)
-		if not ok then
-			warn("Commerce: pass purchase handler failed: " .. tostring(err))
+	ds = require(script.Parent.Parent.Data.DataService) :: any
+	for _, p in Config.Products do
+		if p.kind == "Product" and p.robloxId > 0 then
+			productByRobloxId[p.robloxId] = p
 		end
-	end)
+	end
 
-	-- Only this script may set ProcessReceipt (Roblox keeps one callback). It must never throw.
-	MarketplaceService.ProcessReceipt = function(info)
+	-- Roblox keeps one callback. It must never throw.
+	MarketplaceService.ProcessReceipt = function(info: any)
 		local ok, res = pcall(processReceipt, info)
 		if ok then
 			return res
@@ -483,9 +582,55 @@ function Commerce.start()
 		warn("Commerce: ProcessReceipt error: " .. tostring(res))
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
+	MarketplaceService.PromptProductPurchaseFinished:Connect(function(userId: number, robloxId: number, bought: boolean)
+		local player, product = Players:GetPlayerByUserId(userId), productByRobloxId[robloxId]
+		if player ~= nil and product ~= nil then
+			onPromptClosed(player, product, bought) -- only to tidy up: grants come from ProcessReceipt alone
+		end
+	end)
 
+	PassService.start(ds, function(player: Player, product: any)
+		noteSale(player, product, product.priceRobux, "Pass")
+		Net.fire("StoreGrant", player, product.id, { productId = product.id, kind = "Pass" }, false)
+	end, function(player: Player, passId: string, trialEvent: string?)
+		if trialEvent ~= nil then
+			log(player, "PassTrial", 1, { passId, trialEvent })
+		end
+		if passId == "PetSlots" or passId == "FullPaintbox" or Store.passAnimals[passId] ~= nil then
+			recomputePets(player)
+		end
+	end, onPromptClosed)
+	GiftService.start(ds, function(buyer: Player, passId: string)
+		log(buyer, "GiftSent", 1, { passId })
+	end)
+	ServerBoosts.start(ds)
+
+	Net.onInvoke("StorePrompt", onStorePrompt)
+	Net.onInvoke("StoreOdds", onStoreOdds)
+	Net.onInvoke("StoreUse", onStoreUse)
+	Net.onEvent("OfferAnswer", onOfferAnswer)
+	Events.server:on(Events.Names.GiftReceived, function(p: any)
+		recomputePets(p.player)
+	end)
+
+	local function onAdded(player: Player)
+		offerSessions[player] = OfferLogic.newSession(os.clock())
+		task.spawn(Policy.load, player, ds)
+		task.spawn(function()
+			PassService.checkAll(player)
+			if ds.waitForData(player) ~= nil then
+				GiftService.resume(player)
+			end
+		end)
+	end
+	Players.PlayerAdded:Connect(onAdded)
+	for _, p in Players:GetPlayers() do
+		task.spawn(onAdded, p)
+	end
+	Players.PlayerRemoving:Connect(function(player)
+		offerSessions[player], stuckStates[player], promptOpen[player], lastSource[player], oddsSeen[player] = nil, nil, nil, nil, nil
+	end)
 	subscribeOffers()
-	startStuckLoop()
 end
 
 return Commerce

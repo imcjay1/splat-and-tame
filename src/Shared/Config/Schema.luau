@@ -55,6 +55,96 @@ local function relClose(a: number, b: number, tol: number): boolean
 	return type(a) == "number" and math.abs(a - b) <= tol * math.max(1, math.abs(b))
 end
 
+-- robux12: the Robux store. What would sell something wrong or never deliver it is caught here, before a player pays.
+function Schema.validateStore(store: any, animals: any, products: { any }, creatures: { any }, islands: { any }, err: (string, ...any) -> ())
+	local byId: { [string]: any } = {}
+	for _, p in products do
+		byId[p.id] = p
+		if p.kind == "Product" and p.id ~= "PetSlots" and store.grants[p.id] == nil then
+			err("Store.grants.%s: a product nobody delivers", p.id)
+		end
+	end
+	local function real(where: string, id: string)
+		if byId[id] == nil then
+			err("Store.%s: unknown product %s", where, tostring(id))
+		end
+	end
+	for id, g in store.grants do
+		real("grants", id)
+		if g.kind == "Gift" and (byId[g.pass] == nil or byId[g.pass].kind ~= "Pass") then
+			err("Store.grants.%s: %s is not a pass", id, tostring(g.pass))
+		end
+	end
+	for _, section in store.sections do
+		for _, id in section.items do
+			real("sections." .. section.id, id)
+		end
+	end
+	for _, id in store.hero do
+		real("hero", id)
+	end
+	for _, id in store.paintbox do
+		real("paintbox", id)
+	end
+	for moment, ids in store.offers.moments do
+		for _, id in ids do
+			real("offers.moments." .. moment, id)
+		end
+	end
+	for id in store.random do
+		real("random", id)
+	end
+	if store.offers.minMinutesPlayed < 8 then
+		err("Store.offers: no pop-up before 8 minutes of play")
+	end
+	if store.dailyRobuxStop < 0 then
+		err("Store.dailyRobuxStop: 0 (off) or more")
+	end
+	if not (store.exclusives.penShareCap > 0 and store.exclusives.penShareCap <= 1) then
+		err("Store.exclusives.penShareCap: 0 to 1")
+	end
+	-- animals: unknown to every free pool, on a pretend island, and never a luck pet
+	local known: { [string]: boolean }, free: { [string]: boolean } = {}, {}
+	for _, cr in creatures do
+		free[cr.id] = true
+	end
+	for _, a in animals do
+		known[a.id] = true
+		if free[a.id] then
+			err("StoreAnimals.%s is also in Creatures: a paid animal must never be in a free pool", a.id)
+		end
+		if a.petTrait == "Luck" then
+			err("StoreAnimals.%s: a bought animal must not change odds", a.id)
+		end
+		if not (a.coinShare > 0 and a.coinShare <= 3) then
+			err("StoreAnimals.%s: coinShare", a.id)
+		end
+		for _, isle in islands do
+			if isle.id == a.island then
+				err("StoreAnimals.%s: island must not be a real one", a.id)
+			end
+		end
+	end
+	for pass, animal in store.passAnimals do
+		real("passAnimals", pass)
+		if not known[animal] then
+			err("Store.passAnimals.%s: unknown animal %s", pass, tostring(animal))
+		end
+	end
+	local sum = 0
+	for _, id in store.pod.fixedOrder do
+		local w = store.pod.weights[id]
+		if not known[id] or type(w) ~= "number" or w <= 0 then
+			err("Store.pod: %s needs an animal and a weight", tostring(id))
+		else
+			sum += w
+		end
+	end
+	if math.abs(sum - 100) > 1e-6 then
+		err("Store.pod.weights must add up to 100 (they are shown as percentages)")
+	end
+end
+
 -- Pass 4 tables (docs/pass4_design.md). Called from validate when they are present.
 local P4_RARITIES = { "Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Secret" }
 local P4_SPAWN = { "Common", "Uncommon", "Rare", "Epic", "Legendary" }
@@ -1392,6 +1482,11 @@ function Schema.validate(c: Config): { string }
 		if not (p.priceRobux > 0 and type(p.robloxId) == "number") then
 			err("Products.%s: priceRobux > 0 and numeric robloxId", p.id)
 		end
+	end
+
+	-- robux12 store (absent in configs built before it)
+	if (c :: any).Store ~= nil then
+		Schema.validateStore((c :: any).Store, (c :: any).StoreAnimals, c.Products, c.Creatures, c.Islands, err)
 	end
 
 	-- Badges
