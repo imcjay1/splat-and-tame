@@ -51,7 +51,7 @@ function GateOffer.get(stageId: string): Offer?
 		return nil
 	end
 	return {
-		itemId = t.id, label = StoreCopy.gate.open, price = price, saved = t.saved,
+		itemId = t.id, label = if t.saved then StoreCopy.gate.saved else StoreCopy.gate.open, price = price, saved = t.saved,
 		priceText = if t.saved or price == nil then "" else tostring(price),
 		press = function()
 			if t.saved then

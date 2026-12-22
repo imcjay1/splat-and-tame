@@ -21,6 +21,7 @@ local Onboarding = script.Parent.Parent:WaitForChild("Onboarding")
 local Paint = require(Onboarding:WaitForChild("Paint"))
 local PaintLayout = require(Onboarding:WaitForChild("PaintLayout"))
 
+local GateButton = require(script.Parent.Store.GateButton)
 local GateBoards = require(script.Parent.Parent:WaitForChild("World"):WaitForChild("Signs"):WaitForChild("GateBoards"))
 
 local GateSigns = {}
@@ -246,6 +247,7 @@ function GateSigns.onResult(stageId: string, res: any)
 end
 
 function GateSigns.init()
+	GateButton.init()
 	local acc = 0
 	RunService.Heartbeat:Connect(function(dt)
 		acc += dt
@@ -253,6 +255,7 @@ function GateSigns.init()
 			return
 		end
 		acc = 0
+		GateButton.refresh() -- robux12: the coins move all the time, and with them whether the ticket is offered
 		local char = Players.LocalPlayer.Character
 		local root = if char then char:FindFirstChild("HumanoidRootPart") else nil
 		for _, s in signs do

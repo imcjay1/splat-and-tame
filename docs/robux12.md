@@ -433,4 +433,7 @@ The thresholds are our own starting points, to be replaced by our data.
 - **A pass Roblox cannot explain** (the ownership call fails and only the old yes/no call answers): benefits run, nothing permanent is given or taken, no sale is logged, and it is asked again on the next join.
 - **Trials** are never "owned" anywhere. The end is told once.
 - **Studio:** `DevHooks` `store open` shows items that have no id or model yet and simulates the receipt.
-- **For other agents:** `UI/Store/GateOffer.get(stageId)` is the "Open this gate" button for a gate board. A hub podium is any Model tagged `StorePodium` with attribute `StoreItem` (a product id) and, for the big one, `Hero = true`.
+- **The gate ticket's button** (`UI/Store/GateButton`) sits beside the gate card in the prompt dock, over it on a phone, with its live price (G on a keyboard, D-pad up on a gamepad). `GateOffer.get(stageId)` decides whether there is one.
+- **The Index** lists the shop animals on its Rares tab, dark until owned; no reward needs them.
+- **The premium pod's model** is `ReplicatedStorage.EggTemplates.MasterpiecePod` (`Store.pod.modelKey`).
+- **For other agents:** a hub podium is any Model tagged `StorePodium` with attribute `StoreItem` (a product id) and, for the big one, `Hero = true`.

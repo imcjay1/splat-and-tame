@@ -33,7 +33,7 @@ local function hasModel(modelKey: string): boolean
 	if Prices.devOpen() then
 		return true
 	end
-	for _, name in { "CreatureModels", "StoreModels" } do
+	for _, name in Deps.Config.Store.modelFolders do
 		local folder = ReplicatedStorage:FindFirstChild(name)
 		if folder ~= nil and folder:FindFirstChild(modelKey) ~= nil then
 			return true
@@ -61,6 +61,10 @@ function StoreState.stateOf(id: string): string
 		return "hidden"
 	end
 	return StoreView.state(Deps.Config, StorePod, StoreState.view(), id)
+end
+
+function StoreState.seasonOver(id: string): boolean
+	return StoreView.seasonOver(Deps.Config.Store, id, math.floor(ClientState.serverNow()))
 end
 
 function StoreState.podStatus(): StorePod.Status

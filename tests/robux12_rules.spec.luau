@@ -79,6 +79,99 @@ t.test("with every new id at 0 the shop still opens: today's passes and boost, a
 	t.eq(#StoreModel.page("desktop", 1200, 600, {}, false, 44).items, 0)
 end)
 
+t.test("ids at 0 or missing: no 0 price, no empty card, no dead button anywhere the store shows", function()
+	local owned = { DoubleCoins = true, VIP = true }
+	local missing = table.clone(Config) -- a product that is not in the table at all
+	missing.ProductById = table.clone(Config.ProductById)
+	missing.ProductById.Rollodillo, missing.ProductById.MasterpiecePod = nil, nil
+	for name, cfg in { now = Config, missing = missing } do
+		for _, restricted in { false, true } do
+			local v = view({ owned = owned, restricted = restricted })
+			local rows = StoreModel.shelf(StoreView.sections(cfg, Pod, v), StoreView.paintbox(Store, owned, {}))
+			local cards = 0
+			for _, s in rows do
+				t.ok(#s.rows > 0, name .. ": a section title over nothing: " .. s.id)
+				t.ok(StoreCopy.sections[s.id] ~= nil, s.id)
+				for _, r in s.rows do
+					cards += 1
+					t.ok(cfg.ProductById[r.id] ~= nil and cfg.ProductById[r.id].robloxId > 0, name .. ": " .. r.id)
+					local w = StoreModel.words(cfg, r.id, r.variant, StoreModel.params(cfg, r.id))
+					t.ok(w.name ~= "" and w.short ~= "" and #w.lines > 0, r.id .. " is an empty card")
+					for _, price in { false, 0, 149 } do
+						local c = StoreModel.control(r, if price == false then nil else price :: any, Store.random[r.id] == true)
+						t.ok(c.text ~= "" and c.text ~= "0", r.id .. " says " .. c.text)
+						t.ok(price == 149 or c.kind ~= "buy" and c.kind ~= "page", r.id .. " can be bought without a price")
+					end
+				end
+			end
+			t.eq(cards, if restricted then 5 else 6, "five passes, and Luck Boost 30 for those who may see it")
+			t.eq(StoreView.hero(cfg, Pod, v, false), nil, "no big card")
+			-- the doors outside the shop
+			for _, id in { "Rollodillo", "Sledgehog", "MasterpiecePod", "GateTicketMeadow", "GateTicketStorm", "OfflineDouble", "Gift_VIP", "FullPaintbox" } do
+				t.eq(StoreView.state(cfg, Pod, v, id), "hidden", name .. ": " .. id)
+			end
+			t.eq(#StoreModel.exclusives(cfg, function(id: string): string
+				return StoreView.state(cfg, Pod, v, id)
+			end, {}), 0, "no Index row")
+			for moment, list in Store.offers.moments do
+				for _, id in list do
+					local s = StoreView.state(cfg, Pod, v, id)
+					t.ok(s == "hidden" or cfg.ProductById[id].robloxId > 0, moment .. " offers " .. id)
+				end
+			end
+		end
+	end
+	-- a price Roblox will not give: the button says why, and is never a number
+	for why, text in { failed = StoreCopy.ui.retry, off = StoreCopy.ui.offSale } do
+		local c = StoreModel.control({ id = "VIP", state = "buy" }, nil, false, why)
+		t.eq(c.kind, "loading"); t.eq(c.text, text)
+	end
+end)
+
+t.test("the hub podiums sell real items, and take their colliders with them", function()
+	local src = fs.readFile("tools/studio/world/MachinesBuild.luau")
+	local list = string.match(src, "M.STORE_ITEMS = {([^}]*)}") or ""
+	local n = 0
+	for id in string.gmatch(list, '"(%w+)"') do
+		n += 1
+		t.ok(Config.ProductById[id] ~= nil and Config.ProductById[id].retired ~= true, id)
+	end
+	t.eq(n, 3)
+	local Gate = require("../src/Shared/Logic/FeatureGate") :: any
+	t.eq(Gate.prompts.StorePodium, "Shop", "a prompt id that is not listed never shows")
+	local a = string.find(src, "for i, x in { 0, -M.STORE_SIDE", 1, true) :: number
+	local body = string.sub(src, a, string.find(src, "return \"podium and 3 store podiums\"", a, true) :: number)
+	t.eq(string.find(body, "collider(h", 1, true), nil, "a wall outside the podium's Model stays when the podium is hidden")
+	t.ok(string.find(body, "collider(m", 1, true) ~= nil)
+	local Egg = require("../src/Client/World/Eggs/EggSpec") :: any
+	t.ok(Egg.PODS[Store.pod.modelKey] ~= nil, "the pod is hidden for ever unless modelKey is a real egg template")
+	t.ok(table.find(Store.modelFolders, "EggTemplates") ~= nil)
+end)
+
+t.test("the gate button: price first on it, never on the coin card, inside the thumbs' band", function()
+	t.eq(StoreModel.gateText(nil), nil)
+	t.eq(StoreModel.gateText({ label = "Open this gate", saved = false }), nil, "no price, no button")
+	t.eq(StoreModel.gateText({ label = "Open this gate", saved = false, price = 0 }), nil)
+	t.eq(StoreModel.gateText({ label = "Open this gate", saved = false, price = 29 }), "29  Open this gate")
+	t.eq(StoreModel.gateText({ label = "Use your saved ticket", saved = true }), "Use your saved ticket")
+	local PM = require("../src/Client/UI/PromptModel") :: any
+	for _, c in {
+		{ viewW = 844, viewH = 390, form = "phone", compact = true, xpTop = 352, stickRight = 250, jumpLeft = 600, margin = 8, scale = 1 },
+		{ viewW = 1024, viewH = 768, form = "tablet", compact = false, xpTop = 720, stickRight = 0, jumpLeft = 1024, margin = 8, scale = 1 },
+		{ viewW = 1600, viewH = 900, form = "desktop", compact = false, xpTop = 850, stickRight = 0, jumpLeft = 1600, margin = 8, scale = 1 },
+	} do
+		for _, card in { PM.gateCard(c).card, PM.card(c, true, false).card } do
+			local r = StoreModel.gateButton(card, c, 44)
+			t.ok(r.h >= 48 and r.w >= 160, c.form)
+			t.ok(r.x + r.w <= card.x or r.x >= card.x + card.w or r.y + r.h <= card.y or r.y >= card.y + card.h, c.form .. ": covers the card")
+			t.ok(r.x >= 0 and r.y >= 0 and r.x + r.w <= c.viewW and r.y + r.h <= c.xpTop, c.form .. ": on screen")
+			if c.compact then
+				t.ok(r.x >= c.stickRight and r.x + r.w <= c.jumpLeft, "between the thumbs")
+			end
+		end
+	end
+end)
+
 t.test("an item without its model stays hidden", function()
 	local no = { hasModel = function(): boolean
 		return false

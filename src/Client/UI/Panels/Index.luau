@@ -24,6 +24,7 @@ local Blocks7: any = require(script.Parent.Parent.Blocks7)
 local Icons7: any = Blocks7.Icons7 -- QA ui7 m4: an icon per island tab
 local StageStamps = require(script.Parent.Parent.StageStamps) -- pass 9: Stage Stamps and the Legendary meter
 local StampLook = require(script.Parent.Parent.StampLook)
+local IndexRow = require(script.Parent.Parent.Store.IndexRow) -- robux12: the shop animals, on the Rares tab
 local seen: { [string]: boolean } = {} -- ids the player has looked at this session
 local loadedAt = os.time() - 5
 
@@ -637,7 +638,7 @@ return {
 	feature = "index",
 	accent = "blue",
 	icon = "index",
-	watch = { "index", "indexRewards", "chests", "indexMilestone", "highestStage", "stamps", "pity", "lastStage" },
+	watch = { "index", "indexRewards", "chests", "indexMilestone", "highestStage", "stamps", "pity", "lastStage", "store" },
 	-- island tabs wear their island's colours; the rares tab is gold
 	tabs = function(api: any): { any }
 		local tabs = PanelModels.indexTabs(groupsFor(api), Copy.panels.indexTabRares)
@@ -671,6 +672,12 @@ return {
 		local fresh = PanelModels.newlyFound(seen, g, loadedAt)
 		for i, e in g.entries do
 			table.insert(items, cell(grid, api, e, i, metrics, fresh[e.id] == true, (api.config.RarityById[e.rarity] or { rank = 1 }).rank))
+		end
+		if g.id == "Special" then
+			local row = IndexRow.render(content, api, 4)
+			if row then
+				table.insert(items, row)
+			end
 		end
 		Kit.enter(items, api)
 	end,

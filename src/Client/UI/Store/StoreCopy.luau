@@ -87,6 +87,8 @@ StoreCopy.ui = {
 	yours = "Yours",
 	setDone = "Set complete",
 	loading = "Loading price",
+	retry = "Tap to try again",
+	offSale = "Not on sale now",
 	stopped = "Plenty for today",
 	stoppedNote = "You have bought plenty today. It opens again tomorrow.",
 	trying = "Trying it: this visit",
@@ -178,8 +180,9 @@ StoreCopy.boost = { -- everybody on the server sees these
 	PaintStorm = "{name} started a Paint Storm: 2x luck for everybody, {n} min",
 	CoinRush = "{name} started a Coin Rush: more coins for everybody, {n} min",
 }
+StoreCopy.index = { title = "From the shop", note = "Extra. No Index reward needs them." }
 StoreCopy.offline = { button = "Double it" }
-StoreCopy.gate = { open = "Open this gate" }
+StoreCopy.gate = { open = "Open this gate", saved = "Use your saved ticket" }
 
 -- {name} and {n|one|many} placeholders. Unknown ones are left out rather than shown raw.
 function StoreCopy.fill(text: string, params: { [string]: any }?): string

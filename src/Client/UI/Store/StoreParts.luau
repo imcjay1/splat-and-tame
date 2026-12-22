@@ -20,7 +20,7 @@ export type Place = { Size: UDim2, Position: UDim2?, AnchorPoint: Vector2?, ZInd
 -- row: { id, state, variant? }. openPage: called instead of buying when the item is random and its odds are not on
 -- screen (nil = they are). source: the door, for the log.
 function StoreParts.control(parent: Instance, api: any, row: any, at: Place, source: string, openPage: (() -> ())?, target: (() -> { [string]: any }?)?): GuiObject
-	local c = StoreModel.control(row, Prices.get(row.id), openPage ~= nil and StoreState.random(row.id))
+	local c = StoreModel.control(row, Prices.get(row.id), openPage ~= nil and StoreState.random(row.id), Prices.trouble(row.id))
 	local z = at.ZIndex or 8
 	if c.kind == "owned" or c.kind == "done" then
 		return Blocks7.owned(parent, c.text, { Size = at.Size, Position = at.Position, AnchorPoint = at.AnchorPoint, ZIndex = z, form = api.form })
@@ -30,7 +30,7 @@ function StoreParts.control(parent: Instance, api: any, row: any, at: Place, sou
 				if c.kind == "stopped" then
 					StoreState.refuse("Stopped")
 				else
-					Prices.load({ row.id })
+					Prices.load({ row.id }, true)
 				end
 			end }))
 	end

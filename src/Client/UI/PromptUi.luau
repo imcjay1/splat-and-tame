@@ -817,6 +817,17 @@ function PromptUi.isShowing(): boolean
 	return view ~= nil
 end
 
+-- robux12 (UI/Store/GateButton): the gate card on screen now, full or compact: its stage, where it stands in the dock,
+-- and the dock itself to draw beside it. nil when the card showing is not a gate's.
+function PromptUi.gateDock(): { stageId: string, rect: PromptModel.Rect, root: Frame, ctx: PromptModel.DockCtx, input: string }?
+	local v = view
+	if v == nil or v.kind ~= "Gate" or type(v.stageId) ~= "string" or v.holder.Parent == nil or root == nil then
+		return nil
+	end
+	local p, s = v.holder.Position, v.holder.Size
+	return { stageId = v.stageId, rect = { x = p.X.Offset, y = p.Y.Offset, w = s.X.Offset, h = s.Y.Offset }, root = root :: Frame, ctx = dockCtx(), input = v.key }
+end
+
 function PromptUi.onShowing(fn: (boolean) -> ()): () -> ()
 	table.insert(showingFns, fn)
 	return function()
