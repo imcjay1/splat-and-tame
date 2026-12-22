@@ -4,6 +4,7 @@
 -- ProximityPrompt opens it through UnlockStage. The sign repaints only when what it shows changes. Roblox runtime; the maths is StageModel.
 
 local Players = game:GetService("Players")
+local CollectionService = game:GetService("CollectionService")
 local RunService = game:GetService("RunService")
 
 local ClientState = require(script.Parent.ClientState)
@@ -28,8 +29,9 @@ local idx = Deps.stages
 -- only adds the live per-player part. Pass 9: just the price and a padlock (or "Ready!" with a gold glow), big enough
 -- to read from 40 studs; the detail is the approach card at the gate (PromptUi). Shown within 60 studs.
 local SHOW_WITHIN = 60 -- studs
+local PHONE_H, PHONE_SCALE = 500, 0.6 -- viewport height under which the sign is drawn smaller
 
-type Sign = { stageId: string, anchor: Part, gui: BillboardGui, face: any, holder: any, key: string, ready: boolean, loop: any }
+type Sign = { stageId: string, anchor: Part, gui: BillboardGui, face: any, holder: any, key: string, ready: boolean, loop: any, board: Instance?, fit: UIScale }
 local signs: { Sign } = {}
 
 -- What the sign shows, as a string: it repaints only when this changes.
@@ -93,6 +95,47 @@ local function paint(s: Sign, state: any, stage: any, gate: any)
 	price.LayoutOrder = 3
 end
 
+-- The wooden board beside the gate is painted once by the server for everybody (padlock and price). For a player who
+-- has opened the gate, this client swaps that for a green tick (and back, should a rebirth shut the gate again).
+local function refreshBoard(s: Sign, open: boolean)
+	local board = s.board
+	if not board or not board:IsDescendantOf(workspace) then
+		board = nil
+		for _, p in CollectionService:GetTagged(Deps.World.Tags.Board) do
+			if p:GetAttribute("BoardKind") == "stage" and p:GetAttribute("Key") == s.stageId and p:IsDescendantOf(workspace) then
+				board = p
+				break
+			end
+		end
+		s.board = board
+	end
+	local gui = board and board:FindFirstChild("BoardGui")
+	local panel = gui and gui:FindFirstChild("Panel")
+	if not panel or not panel:FindFirstChild("Lock") then
+		return -- streamed out, or a sign with no price on it
+	end
+	local tick = panel:FindFirstChild("OpenTick")
+	if (tick ~= nil) == open then
+		return
+	end
+	for _, ch in panel:GetChildren() do
+		if ch:IsA("GuiObject") and (ch.Name == "Lock" or string.match(ch.Name, "^Need%d+$")) then
+			ch.Visible = not open
+		end
+	end
+	if tick then
+		tick:Destroy()
+	elseif open then
+		local ic = Paint.icon(panel, "check", 64, 7)
+		ic.Name = "OpenTick"
+		ic.AnchorPoint = Vector2.new(0.5, 0.5)
+		ic.Position = UDim2.fromScale(0.5, 0.5)
+		ic.Size = UDim2.fromScale(0.6, 0.6)
+		local ar = Instance.new("UIAspectRatioConstraint")
+		ar.Parent = ic
+	end
+end
+
 local function refresh(s: Sign, force: boolean?)
 	local state = ClientState.get()
 	local stage = idx.byId[s.stageId]
@@ -102,6 +145,9 @@ local function refresh(s: Sign, force: boolean?)
 	local gate = Model.gateView(state, stage, ClientState.coinsNow(), { creatures = Config.Creatures, rarityById = Config.RarityById })
 	local open = Model.isUnlocked(state, stage.id)
 	s.gui.Enabled = not open
+	local cam = workspace.CurrentCamera
+	s.fit.Scale = if cam and cam.ViewportSize.Y < PHONE_H then PHONE_SCALE else 1
+	refreshBoard(s, open)
 	local key = keyFor(state, stage, gate)
 	if key == s.key and not force then
 		return
@@ -141,12 +187,18 @@ function GateSigns.attach(anchor: Part, stageId: string)
 		Name = "GateSign", Adornee = anchor, Size = UDim2.fromOffset(236, 100), StudsOffset = Vector3.new(0, 9, GateSigns.FORWARD),
 		AlwaysOnTop = false, MaxDistance = SHOW_WITHIN, LightInfluence = 0, ResetOnSpawn = false, Active = false, Enabled = true,
 	}, Players.LocalPlayer:WaitForChild("PlayerGui"))
-	local block = Paint.block(bb, {
+	-- 22 Dec: 236 px is a third of a phone's width, so the sign covered the arch it names. Scaled in its own frame:
+	-- the holder's scale belongs to the pop and the breathing.
+	local fit = Ui.make("Frame", { Name = "Fit", BackgroundTransparency = 1, Active = false, AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1) }, bb)
+	local fitScale = Instance.new("UIScale")
+	fitScale.Parent = fit
+	local block = Paint.block(fit, {
 		name = "Sign", ramp = "plate", size = UDim2.new(1, -8, 1, -8), position = UDim2.fromOffset(4, 2),
 		radius = T7.component.hudPlate.radius, outline = T7.outline.thick, edge = T7.edge.hud, zindex = 2, bevel = false,
 	})
 	local holder, face = block.holder, block.face
-	local s: Sign = { stageId = stageId, anchor = anchor, gui = bb, face = face, holder = holder, key = "", ready = false, loop = nil }
+	local s: Sign = { stageId = stageId, anchor = anchor, gui = bb, face = face, holder = holder, key = "", ready = false, loop = nil, board = nil, fit = fitScale }
 	table.insert(signs, s)
 	anchor.Destroying:Once(function()
 		bb:Destroy()

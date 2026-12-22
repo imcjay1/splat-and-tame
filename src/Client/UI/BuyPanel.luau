@@ -170,6 +170,7 @@ local function build()
 		size = UDim2.fromOffset(R.title.w, R.title.h), position = UDim2.fromOffset(R.title.x, R.title.y), zindex = 4 })
 	local stat = Paint.text(face, { name = "Stat", text = "", token = "bodyL", colour = T.accent.green.top, align = Enum.TextXAlignment.Left,
 		size = UDim2.fromOffset(R.stat.w, R.stat.h), position = UDim2.fromOffset(R.stat.x, R.stat.y), zindex = 4 })
+	stat.Visible = not one -- the arrow bounces over this line on the first card, and a first purchase needs no numbers
 	local b1 = BuyPanel.button(face, R.buy1, "Buy1", "green", one)
 	b1.hit.InputBegan:Connect(function(input)
 		if isPress(input) then
@@ -185,11 +186,12 @@ local function build()
 	refs = { holder = block.holder, tile = tile, title = title, stat = stat, b1 = b1, b10 = nil :: any, bm = nil :: any, icon = nil :: any, iconKey = "", one = one, arrow = nil :: any }
 	if one then
 		-- the tutorial's own arrow bounces on the button. No words.
-		local arrow = Paint.icon(b1.block.holder, "guide_arrow", 44, 9)
+		local arrow = Paint.icon(b1.block.holder, "guide_arrow", 32, 9)
 		arrow.Name = "TeachArrow"
 		arrow.AnchorPoint = Vector2.new(0.5, 1)
-		arrow.Position = UDim2.new(0.8, 0, 0, 6)
-		Motion.loop(arrow, 0.45, "sine", { Position = UDim2.new(0.8, 0, 0, 18) }, true)
+		-- over the middle of the button, stopping short of the price (it stood off to the right, at nothing)
+		arrow.Position = UDim2.new(0.5, 0, 0, 1)
+		Motion.loop(arrow, 0.45, "sine", { Position = UDim2.new(0.5, 0, 0, 8) }, true)
 		refs.arrow = arrow
 		return
 	end

@@ -471,7 +471,8 @@ local function refreshGuides()
 			Guide.clear(key)
 		end
 	end
-	if goal.id == "UnlockReady" and goal.stageId and gateAnnounced ~= goal.stageId then
+	-- not in the tutorial: there the goal card opens the gate, and the queued line used to show after it was bought
+	if goal.id == "UnlockReady" and goal.stageId and gateAnnounced ~= goal.stageId and require(script.Parent.FeatureGateClient).tutorialDone() then
 		gateAnnounced = goal.stageId
 		Banners.showText(Copy.hud.ladderBanner, gold, 5, 2)
 	end
