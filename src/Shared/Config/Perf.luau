@@ -27,7 +27,7 @@ local Perf: Perf = {
 		idleStuds = 520, -- past the streaming target radius (World.Streaming.targetRadius 512)
 		idleDivisor = 10, -- 2 Hz: kept moving so it is not frozen mid-step when someone arrives
 	},
-	maxFrameHandlers = 53,
+	maxFrameHandlers = 54,
 }
 
 return Perf

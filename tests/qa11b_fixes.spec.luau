@@ -127,16 +127,17 @@ local function flat(a: { number }, b: { number }): number
 	return math.sqrt((a[1] - b[1]) ^ 2 + (a[3] - b[3]) ^ 2)
 end
 
-t.test("3: starters keep spawning at home until the first gate opens", function()
+t.test("3: two animals come to the pad, the rest live on the islands", function()
 	t.ok(home and home.enabled, "Config.FirstSession.home")
 	t.eq(HomeStart.active(home, 1, 0), false, "the reserved first creature covers tame 0")
 	t.eq(HomeStart.active(home, 1, 1), true)
-	t.eq(HomeStart.active(home, 1, 5), true)
+	t.eq(HomeStart.active(home, 1, home.untilTames), false, "enough at the pad: over the bridge now")
+	t.ok(home.creatures + 1 <= 2 and home.untilTames <= 2, "Cameron, 22 Dec: 1 or 2 at the plot, no more")
 	t.eq(HomeStart.active(home, 2, 9), false, "Clover Steps open: the island's spawners take over")
 	t.eq(HomeStart.toSpawn(home, 1, 1, 0, 10), home.creatures)
-	t.eq(HomeStart.toSpawn(home, 1, 3, 2, 10), home.creatures - 2)
-	t.eq(HomeStart.toSpawn(home, 1, 3, home.creatures, 10), 0)
-	t.eq(HomeStart.toSpawn(home, 1, 3, 0, home.nearStuds + 1), 0, "walked away: none")
+	t.eq(HomeStart.toSpawn(home, 1, 1, home.creatures, 10), 0)
+	t.eq(HomeStart.toSpawn(home, 1, 1, 0, home.nearStuds + 1), 0, "walked away: none")
+	t.eq(HomeStart.toSpawn(home, 1, 3, 0, 10), 0, "never again after the second")
 	for k = 1, 6 do
 		for _, roll in { 0, 0.5, 1 } do
 			local d = HomeStart.ringStuds(home, k, roll)
@@ -149,7 +150,7 @@ t.test("3: starters keep spawning at home until the first gate opens", function(
 	t.ok(has(cs, 'live.source == "Starter" then "Tag"'), "a starter tame is an ordinary Tag tame")
 end)
 
-t.test("3: no tutorial step sends a new player more than ~40 studs from the pad (all 8 plots)", function()
+t.test("3: apart from the bridge, no tutorial step sends a new player more than ~40 studs from the pad (all 8 plots)", function()
 	local endIdx = 0
 	for i, s in Onboarding.steps do
 		if s.id == Onboarding.tutorialEnd then
@@ -182,8 +183,7 @@ t.test("3: no tutorial step sends a new player more than ~40 studs from the pad 
 					end
 				end
 			elseif g == "Bridge" then
-				-- only before the first tame (skipIf tames>=1): the reserved first creature is beside the pad
-				t.eq(s.skipIf, "tames>=1", "the bridge walk is skipped once the first tame lands")
+				t.eq(s.done, "StageEntered:Meadow_01", "the one walk of the tutorial: over the bridge to the animals")
 			elseif string.match(g, "^Hud:") or g == "None" then
 				far = 0
 			else

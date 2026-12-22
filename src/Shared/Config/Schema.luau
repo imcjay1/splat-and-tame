@@ -617,10 +617,10 @@ function Schema.validateFirstSession(f: any, finishes: { any }?, nestTiers: { an
 	local hm = f.home
 	if hm ~= nil then
 		if type(hm) ~= "table" or type(hm.enabled) ~= "boolean" or type(hm.creatures) ~= "number" or hm.creatures < 1 or hm.creatures > 6
-			or type(hm.untilStage) ~= "number" or hm.untilStage < 2 or type(hm.minStuds) ~= "number" or type(hm.maxStuds) ~= "number"
+			or type(hm.untilStage) ~= "number" or hm.untilStage < 2 or type(hm.untilTames) ~= "number" or hm.untilTames < 1 or hm.untilTames > 6 or type(hm.minStuds) ~= "number" or type(hm.maxStuds) ~= "number"
 			or hm.minStuds <= 0 or hm.maxStuds < hm.minStuds or hm.maxStuds > 40 or type(hm.nearStuds) ~= "number" or hm.nearStuds < hm.maxStuds
 			or type(hm.gateStuds) ~= "number" or hm.gateStuds <= 0 or hm.gateStuds > 10000 then
-			err("FirstSession.home: creatures 1..6, untilStage >= 2, 0 < minStuds <= maxStuds <= 40 <= ..., nearStuds >= maxStuds, gateStuds 1..10000")
+			err("FirstSession.home: creatures 1..6, untilStage >= 2, untilTames 1..6, 0 < minStuds <= maxStuds <= 40 <= ..., nearStuds >= maxStuds, gateStuds 1..10000")
 		end
 	end
 	local last = 0

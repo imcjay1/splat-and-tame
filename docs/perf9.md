@@ -183,3 +183,30 @@ measured.
 - Islands stay outside the 512-stud streaming radius of the hub on purpose: any closer and a phone streams all four.
 - Shadows are off on island undersides, rims, flat tiles and knee-high props (`tools/studio/world/Finish.luau`).
 - After any BuildStages rebuild run `Finish.run()`, or the old landmarks come back.
+
+## lowend (22 Dec 2026): what a phone downloads, and slow phones
+
+ReplicatedStorage is never streamed: every player receives all of it before playing. Measured in Studio on the Mac,
+new save, 12 s after joining (instances on the client):
+
+| | Before | After |
+| --- | --- | --- |
+| Whole client | 174,333 | 35,993 |
+| ReplicatedStorage | 140,442 | 5,752 |
+| One wild Puff Bun / Acornip | 289 / 1,456 | about 30 |
+
+- **Clips** (`Shared/Clips/ClipCodec`, `ClipLib`; tool `tools/studio/world/ClipPack.luau`): 443 KeyframeSequences became
+  1.1 MB of strings in `ReplicatedStorage.CreatureClips`, shared by every copy of an animal. Checked key by key against
+  the originals: within 0.15% of the animal's height. The masters are in `ServerStorage.CreatureClipSource`.
+  **Run `ClipPack.run()` after adding or rebuilding any animal, or after a new version of the licensed pack.**
+- **Licensed pack**: now in ServerStorage (default.project.json too); clients get only `ReplicatedStorage.CreatureKit`, built by
+  ClipPack. `Creatures.server` moves the pack out again if a sync puts it back.
+- **Animals** move less often far away or behind the camera (`World/SlowLogic.detail`, per device). The kit looked for an
+  animal's joints once, on arrival, so one whose joints came late stood frozen for good: it now looks again for 16 s.
+- Items 1 and 7 above are done: PoseSmoother writes only creatures that are easing, RingPulse only near rings on change.
+- Item 13 is done without a saved field: `World/DeviceTuning` turns Low effects on for the visit when the device holds under
+  27 fps for four 2 s windows. The player's own switch wins. Low effects now also turns shadows off. Its frame
+  counter is transient (`maxFrameHandlers` 53 to 54). Tested by choking the client to 16 fps: it switched after 9 s.
+- Render CPU, full effects then Low effects: Crystal_08 19.0 to 13.6 ms, Meadow_01 14.0 to 5.3 ms (Mac, noisy).
+
+Not tested: a real phone, phone screen size in Studio, join time over a mobile network, memory on a phone.

@@ -4,7 +4,10 @@
 -- writes the kit's clip attributes on this client; a one-off clip from the server (Spawn, Celebrate) plays out first.
 
 local CollectionService = game:GetService("CollectionService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
+
+local ClipLib = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Clips"):WaitForChild("ClipLib")) :: any
 
 local RareSetMotion = {}
 RareSetMotion.TAG = "RareSet"
@@ -13,17 +16,7 @@ type State = { mine: number, clip: string, busyUntil: number }
 local live: { [Model]: State } = {}
 
 local function clipLength(m: Model, name: string): number
-	local clips = m:FindFirstChild("Clips")
-	local k = clips and clips:FindFirstChild(name)
-	local best = 0
-	if k then
-		for _, f in k:GetChildren() do
-			if f:IsA("Keyframe") then
-				best = math.max(best, f.Time)
-			end
-		end
-	end
-	return best
+	return ClipLib.length(m, name)
 end
 
 local function step(m: Model, s: State, now: number)

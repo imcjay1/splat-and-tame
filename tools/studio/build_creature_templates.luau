@@ -64,7 +64,7 @@ folder.Name = "CreatureModels"
 folder.Parent = RS
 
 local function find(animal: string): Model?
-	for _, d in RS.CatchingAnimalsPack.Animals:GetDescendants() do
+	for _, d in (RS:FindFirstChild("CatchingAnimalsPack") or game.ServerStorage.CatchingAnimalsPack).Animals:GetDescendants() do
 		if d:IsA("Model") and d:GetAttribute("AnimalId") == animal then
 			return d
 		end

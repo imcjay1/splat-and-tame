@@ -26,6 +26,7 @@ local Scenery = require(script.Parent.Scenery)
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config")) :: any
 local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) :: any
+local ClipLib = require(Shared:WaitForChild("Clips"):WaitForChild("ClipLib")) :: any
 
 local StandIn = {}
 
@@ -407,7 +408,7 @@ function StandIn.hold(uid: string, creatureId: any, at: Vector3?, beside: boolea
 	-- its joints and clips are read first; prepare then strips it to loose anchored parts that only we move
 	local def = if type(creatureId) == "string" then Config.CreatureById[creatureId] else nil
 	local art = StandIn.template(creatureId)
-	local rig = Clip.capture(copy, if art then art:FindFirstChild("Clips") else copy:FindFirstChild("Clips"), revealData(creatureId))
+	local rig = Clip.capture(copy, ClipLib.source(art or copy), revealData(creatureId))
 	if not Pose.prepare(copy) then
 		copy:Destroy()
 		return nil

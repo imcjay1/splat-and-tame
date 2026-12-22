@@ -6,8 +6,10 @@
 --   local rig = RareSetClip.capture(copy, clips, reveal)   while the copy still has its joints
 --   RareSetClip.pose(rig, base, "Run", 0.4, opts)          base: the floor point it stands on, facing forward
 --
--- Clip sources: the template's "Clips" folder of KeyframeSequences (pack animals and our own), read the first time a
+-- Clip sources: the template's clips (Shared/Clips/ClipLib: packed strings or a Clips folder), read the first time a
 -- clip is asked for and kept; and Fx/RareReveals/<Id>.json for the first six rares, whose models have no Reveal clip.
+
+local ClipLib = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Clips"):WaitForChild("ClipLib")) :: any
 
 local RareSetClip = {}
 
@@ -43,29 +45,15 @@ local function readSequence(ks: Instance): Clip
 	if have then
 		return have
 	end
-	local frames: { any } = {}
-	for _, k in ks:GetChildren() do
-		if k:IsA("Keyframe") then
-			table.insert(frames, k)
+	local parsed = ClipLib.parse(ks)
+	local clip: Clip = { len = parsed.length, tracks = {} }
+	for bone, keys in parsed.tracks do
+		local tr: Track = { times = {}, cfs = {} }
+		for _, k in keys do
+			table.insert(tr.times, k.time)
+			table.insert(tr.cfs, k.cf)
 		end
-	end
-	table.sort(frames, function(x, y)
-		return x.Time < y.Time
-	end)
-	local clip: Clip = { len = 0, tracks = {} }
-	for _, k in frames do
-		clip.len = math.max(clip.len, k.Time)
-		for _, p in k:GetDescendants() do
-			if p:IsA("Pose") and p.Weight > 0 then
-				local tr = clip.tracks[p.Name]
-				if not tr then
-					tr = { times = {}, cfs = {} }
-					clip.tracks[p.Name] = tr
-				end
-				table.insert(tr.times, k.Time)
-				table.insert(tr.cfs, p.CFrame)
-			end
-		end
+		clip.tracks[bone] = tr
 	end
 	cache[ks] = clip
 	return clip
@@ -99,7 +87,7 @@ function RareSetClip.get(rig: Rig, name: string): Clip?
 			found = readJson(rig.reveal)
 		elseif rig.source then
 			local ks = rig.source:FindFirstChild(name)
-			if ks and ks:IsA("KeyframeSequence") then
+			if ks then
 				found = readSequence(ks)
 			end
 		end
@@ -123,7 +111,7 @@ function RareSetClip.lengths(rig: Rig): { [string]: number }
 	return out
 end
 
--- Reads the joints of a copy. Call before they are stripped. source: a folder of KeyframeSequences; reveal: the json.
+-- Reads the joints of a copy. Call before they are stripped. source: a folder of clips; reveal: the json.
 function RareSetClip.capture(model: Model, source: Instance?, reveal: any): Rig
 	local root = model.PrimaryPart
 	local base = model:GetPivot()

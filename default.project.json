@@ -6,9 +6,6 @@
       "$ignoreUnknownInstances": true,
       "Shared": {
         "$path": "src/Shared"
-      },
-      "CatchingAnimalsPack": {
-        "$path": "assets/creatures/_pack_kit/CatchingAnimals_UltimatePack.rbxm"
       }
     },
     "ServerScriptService": {
@@ -28,6 +25,9 @@
     },
     "ServerStorage": {
       "$ignoreUnknownInstances": true,
+      "CatchingAnimalsPack": {
+        "$path": "assets/creatures/_pack_kit/CatchingAnimals_UltimatePack.rbxm"
+      },
       "WorldArt": {
         "$path": "assets/world"
       },

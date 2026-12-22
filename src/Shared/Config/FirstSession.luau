@@ -22,7 +22,7 @@ export type FirstSession = {
 	penOverflow: { tames: number, slots: number }?,
 	jackpot: { enabled: boolean, tame: number, tier: string, milestone: string }?,
 	firstHatch: { enabled: boolean, stageId: string, eggId: string, minRarity: string?, poolStage: number?, milestone: string }?,
-	home: { enabled: boolean, creatures: number, untilStage: number, nearStuds: number, minStuds: number, maxStuds: number, gateStuds: number }?,
+	home: { enabled: boolean, creatures: number, untilStage: number, untilTames: number, nearStuds: number, minStuds: number, maxStuds: number, gateStuds: number }?,
 }
 
 local FirstSession: FirstSession = {
@@ -34,13 +34,15 @@ local FirstSession: FirstSession = {
 	-- the jackpot reveal; entering Meadow_02 (the end of the wordless tutorial) hatches a free pod floored at Epic (rolled from Meadow_06, the first band that has Epic).
 	jackpot = { enabled = true, tame = 6, tier = "Rainbow", milestone = "ftue:jackpot" },
 	firstHatch = { enabled = true, stageId = "Meadow_02", eggId = "MeadowPod", minRarity = "Epic", poolStage = 6, milestone = "ftue:firstHatch" },
-	-- pass 11 QA2 (no long walks): until stage `untilStage` opens, `creatures` starters stay in the plot's start zone,
+	-- 22 Dec (Cameron: "they keep spawning right next to my plot"): the pad gets the reserved first creature and then
+	-- `creatures` more until the account has `untilTames` tames (2 animals in all). After that every animal is on the
+	-- islands and the CrossBridge step leads there. Still from pass 11 QA2: a starter appears in the plot's start zone,
 	-- minStuds..maxStuds from the spawn pad, while the player is within nearStuds of it; and the tutorial gate (the
 	-- stage with order untilStage) can be opened from within gateStuds of the player's own spawn pad (the HUD goal
 	-- card), so no tutorial step sends a new player further than ~40 studs (Logic/HomeStart, tests/qa11b_fixes).
 	-- pass 11 (pen11): the first `tames` tames may overflow the pen by `slots` resting creatures (no pen block in the first 10 min).
 	penOverflow = { tames = 30, slots = 8 },
-	home = { enabled = true, creatures = 3, untilStage = 2, nearStuds = 60, minStuds = 8, maxStuds = 16, gateStuds = 5000 },
+	home = { enabled = true, creatures = 1, untilStage = 2, untilTames = 2, nearStuds = 60, minStuds = 8, maxStuds = 16, gateStuds = 5000 },
 }
 
 return FirstSession
