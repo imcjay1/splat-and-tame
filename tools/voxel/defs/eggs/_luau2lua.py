@@ -546,7 +546,7 @@ def bundle(entry):
         base = os.path.dirname(path)
 
         def rep(m):
-            r = m.group(1)
+            r = m.group("r")
             if r == "@lune/fs":
                 return "__fs"
             full = os.path.normpath(os.path.join(base, r))
@@ -556,7 +556,7 @@ def bundle(entry):
                     return f'__req("{os.path.normpath(c)}")'
             return f'__req("{r}")'
         lua = transpile(src, path)
-        mods[path] = re.sub(r'\brequire\(\(?"([^"]+)"\)?\)', rep, lua)
+        mods[path] = re.sub(r'\brequire\((\()?"(?P<r>[^"]+)"(?(1)\))\)', rep, lua)
         order.append(path)
     add(entry)
     out = [PRELUDE]

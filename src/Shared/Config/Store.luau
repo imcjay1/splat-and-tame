@@ -19,7 +19,7 @@ local Store = {
 	seasonLabels = { Sledgehog = "31 Jan" } :: { [string]: string },
 
 	exclusives = {
-		penShareCap = 0.75, -- all exclusives together add at most this share of what the ordinary pen earns
+		penShareCap = 0.6, -- all exclusives together add at most this share of what the ordinary pen earns
 		goldBonus = 0.5, -- added to coinShare when the animal is the Gold version (premium pod, round two)
 		goldFinish = "Prism", -- the FinishId shown as Gold
 	},

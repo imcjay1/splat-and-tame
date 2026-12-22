@@ -56,7 +56,7 @@ How to read the evidence tags: **[R]** Roblox's own documentation or staff post.
 ### B1. Rules that hold for everything
 
 - **Bank first.** A purchase only ever writes to the save. Using it is a second step, so a full pen, a dead character or a closing server can never lose it.
-- **Exclusive animals grow with you.** Coins = `k` x your best ordinary pen animal, so they never go stale. All exclusives together add at most **+75%** to what the rest of the pen earns, and the item page says so.
+- **Exclusive animals grow with you.** Coins = `k` x your best ordinary pen animal, so they never go stale. All exclusives together add at most **+60%** to what the rest of the pen earns, and the item page says so.
 - **They take no pen slot** and are never replaced, released or fused away. They have their own Index page and never count toward gates, stamps, sets or milestones, so the free collection can always be completed.
 - **They cannot be caught, rolled or hatched.** They live in `Config/StoreAnimals`, outside `Config.Creatures`, so no spawn or egg pool can see them.
 - **Luck still stops at the caps** (`Economy.luck.cap` 10, `LuckTiers.luckCap` 10, island `rareLuckCap`). No paid item raises a cap.
@@ -93,7 +93,7 @@ One-off items are passes on purpose: Roblox stops a second purchase, and ownersh
 - **No repeats, ever.** That is the pity rule: Astrotter is certain by the third pod. The server keeps it from the save.
 - The card says it plainly: "3 pods complete this set. No repeats." It speaks of the round on screen only. After the set is complete, the Gold round is its own separate card ("This is extra"), never the big card and never pushed.
 - **Round two** (pods 4 to 6, same odds, no repeats) turns each into its Gold version, k +0.5. After that the pod is complete and cannot be bought.
-- k values and the +75% cap apply to all of them.
+- k values and the +60% cap apply to all of them.
 
 ### B4. Boosts and repeatables (products)
 
@@ -131,7 +131,7 @@ A "Gift" button on Bigger Pen, 2x Coins, Auto Tag, Pet Slots, VIP, Rollodillo an
 - Free progress does not change: no gate, price, odds or timer moves. Nothing in the free game is slowed to sell a fix.
 - The most a buyer can hold for good is about x4 pen income (2 x 1.75 x roughly 1.15), and non-coin gate needs still pace them.
 - **To prove in the build:** a buyer profile in `tests/lib/pacing.luau`. Pass: Storm_20 in 12 hours or more, and the free player's numbers identical to today. If a buyer is faster, lower the 75% cap first.
-- **Measured (22 Dec 2026, 16 seeds, everything owned at once):** 11.6 hours with the 75% cap, 12.1 with 60%, 12.4 with 50%. The cap is still 75%; the test pins 11 hours. The free player is unchanged at 22 to 28 hours.
+- **Measured (22 Dec 2026, 16 seeds, everything owned at once):** 11.6 hours with a 75% cap, 12.1 with 60%, 12.4 with 50%. The cap is 60%. The free player is unchanged at 22 to 28 hours.
 
 ### B7. Dropped, and what waits
 
@@ -308,7 +308,7 @@ Server: `Commerce/{CommerceService, StoreGrants, PassService, GiftService, Serve
 - **Limits:** offers per session and day, rests, the 8-minute and full-pen rule, daily soft stop, UTC rollover.
 - **Passes:** a trial grants no permanent item and logs no sale; its end removes benefits; a refund removes the animal.
 - **Gifts:** repeat receipt, friend left, friend already owns, gift token.
-- **Economy:** +75% cap; exclusives absent from every pool, gate count, stamp and set; Coin Haul table; buyer pacing.
+- **Economy:** +60% cap; exclusives absent from every pool, gate count, stamp and set; Coin Haul table; buyer pacing.
 - **Truth checks:** no price text comes from Config; savings are positive or hidden; every random product is flagged unlisted; the season end is a fixed date; no pass has a random effect.
 
 ### E9. Dashboard list (orchestrator or Cameron)
