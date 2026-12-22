@@ -19,6 +19,7 @@ local StoreModel = require(script.Parent.StoreModel)
 local StoreParts = require(script.Parent.StoreParts)
 local StoreState = require(script.Parent.StoreState)
 
+local EXTRA_ROUND = "Gold" -- a Masterpiece pod variant (a finish), not a Paintbox fill
 local ItemPage = {}
 
 local T = Theme7
@@ -209,7 +210,7 @@ function ItemPage.render(body: Instance, api: any, p: any, back: () -> ())
 	local picH = if wide then h - 8 else math.floor(h * 0.34)
 	local row = { id = id, state = StoreState.stateOf(id), variant = p.variant }
 	if id == "MasterpiecePod" and row.state == "buy" and StoreState.podStatus().gold and p.variant ~= "Gold" and p.variant ~= "Set" then
-		row.variant = "Gold" -- opened from a podium after the first set: this is the extra round, and says so
+		row.variant = EXTRA_ROUND -- opened from a podium after the first set: this is the extra round, and says so
 	elseif p.variant == "Set" then
 		row.state = "done"
 	end
