@@ -108,10 +108,9 @@ local function arch(id: string, look: any): Model
 		box(0, 28.6, 0, 6, 2, 1.6, look.post)
 		box(-1.5, 25.6, 0, 3, 5, 1.6, look.post)
 	end
-	local a = merge(m, "Stone", solid)
+	merge(m, "Stone", solid)
 	merge(m, "Glow", glow, true)
-	m.PrimaryPart = a
-	m.WorldPivot = CFrame.identity
+	m.WorldPivot = CFrame.identity -- no PrimaryPart: it would drag the pivot up to the middle of the stone
 	return m
 end
 
@@ -190,7 +189,7 @@ function Roads.build(id: string): string
 			table.insert(rails, part(Workspace, "r", Vector3.new(1.2, 3.4, over), cf * CFrame.new(s * HW, 1.6, 0), look.rail, false))
 			local w = part(m, "Wall", Vector3.new(1, WALL, over), cf * CFrame.new(s * (HW + 0.1), WALL / 2, 0), 0, true)
 			w.Transparency, w.CanQuery = 1, false
-			if i % 3 == 0 then
+			if i % 5 == 0 then
 				table.insert(rails, part(Workspace, "p", Vector3.new(2.2, 5.4, 2.2), cf * CFrame.new(s * HW, 2.2, 0), look.post, false))
 				table.insert(lamps, part(Workspace, "l", Vector3.new(1.8, 1.4, 1.8), cf * CFrame.new(s * HW, 5.6, 0), look.glow, false))
 			end
@@ -201,7 +200,7 @@ function Roads.build(id: string): string
 			w.Transparency, w.CanQuery = 1, false
 			-- runners painted on the lanes; the lanes' own motion is what moves the player
 			for _, s in { -1, 1 } do
-				local z = if i % 2 == 0 then 6 else -6
+				local z = 0
 				for _, wing in { -1, 1 } do
 					table.insert(lamps, part(Workspace, "c", Vector3.new(0.9, 0.3, 4.4), cf * CFrame.new(s * lane / 2 + wing * 1.35, 1.2, z) * CFrame.Angles(0, math.rad((if s > 0 then 45 else 135) * wing), 0), look.glow, false))
 				end
@@ -209,14 +208,14 @@ function Roads.build(id: string): string
 		end
 		table.insert(rails, part(Workspace, "u", Vector3.new(HW * 1.1, 2.6, over), cf * CFrame.new(0, -2.4, 0), look.keel, false))
 		table.insert(rails, part(Workspace, "u", Vector3.new(HW * 0.5, 2, over), cf * CFrame.new(0, -4.6, 0), look.keel, false))
-		if i % 8 == 0 or i == n then
+		if i % 12 == 0 or i == n then
 			trims += 1
 			merge(m, "Trim" .. trims, rails)
 			merge(m, "Lamps" .. trims, lamps, true)
 			rails, lamps = {}, {}
 			task.wait()
 		end
-		if i % 7 == 4 and i < n - 2 then
+		if i % 11 == 7 and i < n - 3 then
 			local c = archTemplate:Clone()
 			c:PivotTo(CFrame.lookAt(va, Vector3.new(vb.X, va.Y, vb.Z)))
 			c.Parent = m
@@ -303,6 +302,24 @@ function Roads.balloons(): number
 		end
 	end
 	return #m:GetChildren()
+end
+
+-- The hub's two corner trees stood where the gates are now.
+function Roads.clearGates(): number
+	local n = 0
+	for _, d in Workspace.Hub:GetDescendants() do
+		local at = if d:IsA("Model") and d:GetAttribute("KitId") then d:GetPivot().Position elseif d:IsA("Part") and d.Name == "Prop" then d.Position else nil
+		if at and math.abs(math.abs(at.X) - 130) < 2 and math.abs(at.Z + 122) < 2 then
+			local by = Vector3.new(4 * math.sign(at.X), 0, -13)
+			if d:IsA("Model") then
+				d:PivotTo(d:GetPivot() + by)
+			else
+				(d :: Part).Position += by
+			end
+			n += 1
+		end
+	end
+	return n
 end
 
 return Roads

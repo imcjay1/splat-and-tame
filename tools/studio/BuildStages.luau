@@ -1621,6 +1621,7 @@ function BuildStages.buildIsland(islandId: string): { any }
 	end
 	local _, fl = BuildStages.buildFarLod(islandId)
 	table.insert(all, fl)
+	warn("BuildStages: " .. islandId .. " rebuilt with its old kit landmark. Now run WorldTools.Finish.run() (centrepieces, skyways, shadows)")
 	return all
 end
 

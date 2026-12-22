@@ -679,7 +679,7 @@ function builders.Storm(m: Model)
 	local shock: { Box } = {}
 	for k = 0, 23 do
 		local a = math.rad(k * 15)
-		table.insert(shock, { p = Vector3.new(math.cos(a) * 30, 0, math.sin(a) * 30), s = Vector3.new(3, 2, 8.2), r = CFrame.Angles(0, -a, 0), c = if k % 2 == 0 then 0x9CF5EC else 0xFFF3B0 })
+		table.insert(shock, { p = Vector3.new(math.cos(a) * 30, 0, math.sin(a) * 30), s = Vector3.new(1, 1.6, 8.2), r = CFrame.Angles(0, -a, 0), c = if k % 2 == 0 then 0x9CF5EC else 0xFFF3B0 })
 	end
 	C.piece(m, "Shock", shock, { at = CFrame.new(strike), joint = strike, neon = true })
 

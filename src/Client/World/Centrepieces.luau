@@ -112,14 +112,14 @@ local function effects(sc: Scene, folder: Instance)
 			a0.Parent, a1.Parent = p, p
 			local b = Instance.new("Beam")
 			b.Attachment0, b.Attachment1 = a0, a1
-			b.Width0, b.Width1 = 44, 44
+			b.Width0, b.Width1 = 30, 30
 			b.Segments = 14
 			b.LightEmission, b.LightInfluence = 1, 0
 			b.Color = ColorSequence.new({
 				ColorSequenceKeypoint.new(0, Color3.fromRGB(63, 224, 208)), ColorSequenceKeypoint.new(0.5, Color3.fromRGB(154, 160, 255)),
 				ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 130, 220)),
 			})
-			b.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.3, 0.72), NumberSequenceKeypoint.new(0.7, 0.72), NumberSequenceKeypoint.new(1, 1) })
+			b.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.3, 0.8), NumberSequenceKeypoint.new(0.7, 0.8), NumberSequenceKeypoint.new(1, 1) })
 			b.Parent = p
 			table.insert(sc.beams, b)
 		end
@@ -187,7 +187,7 @@ local function pose(id: string, m: Mover, t: number, s: number, since: number): 
 			local h = Spec.hammer(s)
 			return CFrame.new(0, 92 * h, 0) * A(rad(10) * sin(t * 1.3) * h, 2 * pi * Spec.smooth(h), 0)
 		elseif p == "Cloud" then
-			return CFrame.new(0, 3 * sin(t * 0.4 + i), 0) * A(rad(2.5) * sin(t * 0.3 + i), -t * (0.62 - i * 0.09), rad(2.5) * cos(t * 0.27 + i))
+			return CFrame.new(0, 3 * sin(t * 0.4 + i), 0) * A(rad(6) * sin(t * 0.21 + i * 1.4), 0, rad(6) * cos(t * 0.19 + i * 1.4)) * A(0, -t * (0.62 - i * 0.09), 0)
 		end
 	end
 	return CFrame.identity
@@ -312,6 +312,9 @@ function Centrepieces.step(now: number)
 			local to = sc.origin + Vector3.new(0, 130, 0) - cf.Position
 			local dist = to.Magnitude
 			local every = if dist < Spec.NEAR then 0 elseif dist < Spec.MID then 1 / 30 else 1 / 15
+			if FxKit.form() == "phone" then
+				every = math.max(every, 1 / 30) -- half the work of a 60 fps phone, and nobody can tell at this size
+			end
 			if low then
 				every = math.max(every, if dist < Spec.NEAR then 1 / 30 else 1 / 8)
 			end
