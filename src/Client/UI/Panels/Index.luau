@@ -378,7 +378,7 @@ local function buildCell(grid: Instance, api: any, e: PanelModels.IndexEntry, i:
 		corner = look.chip, isNew = isNew, z = 2,
 	})
 	local rl = (T7.rarity :: any)[e.rarity] or T7.rarity.Common
-	band(b.face, IndexLook.bandFill(true, rl, T7.colours.paperEdge), 3)
+	band(b.face, IndexLook.bandFill(true, rl, T7.colours.paperEdge), 5) -- over the living background (CardFx, 3)
 	if rank >= 5 and api.firstRender then
 		Motion.shine(b.face, { once = true })
 	end
@@ -570,10 +570,10 @@ local function openDetail(api: any, e: PanelModels.IndexEntry)
 	}, overlay)
 	Motion.tween(backdrop, 0.15, "standard", { BackgroundTransparency = 0.45 })
 
-	local W = math.min(280, api.windowW - 32)
+	local W = math.min(if api.windowH < 420 then 280 else 330, api.windowW - 32)
 	local rowH = 24
 	local rowsH = #d.rows * rowH
-	local iconSize = if api.windowH < 330 then 96 else 120
+	local iconSize = if api.windowH < 330 then 96 elseif api.windowH < 420 then 120 else 150
 	local H = math.min(api.windowH - 24, 28 + iconSize + (if d.found then rowsH + 16 else 64))
 	local holder, face = Ui.surface({
 		Name = "Detail", Size = UDim2.fromOffset(W, H), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
@@ -590,7 +590,7 @@ local function openDetail(api: any, e: PanelModels.IndexEntry)
 
 	-- the creature as the shared rarity block (the grey lock tile with "?" while undiscovered)
 	local tile = Ui.make("Frame", { Name = "Tile", BackgroundTransparency = 1, Position = UDim2.fromOffset(14, 14), Size = UDim2.fromOffset(iconSize, iconSize), ZIndex = 3 }, face)
-	PetCard.block(tile, api, { creatureId = e.id, rarity = rid, name = "", found = d.found, z = 3 })
+	PetCard.block(tile, api, { creatureId = e.id, rarity = rid, name = "", found = d.found, z = 3, big = true }) -- big: it pops up from nothing, so its size now says nothing
 
 	-- tier word (rarity gradient) and name beside the icon
 	local textX = 14 + iconSize + 12

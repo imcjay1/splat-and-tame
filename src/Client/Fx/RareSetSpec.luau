@@ -144,15 +144,19 @@ export type Layer = {
 	finale: number, -- seconds of the pet's own finale (0 none; 99 until the end)
 	rays: number, core: boolean, -- light behind it, and rising from under it
 	light: number, -- brightness of the one-frame light
+	shafts: number, -- shafts of light round its feet that climb with every heartbeat
+	streaks: number, -- streaks of paint light flung out by the burst
+	orbs: number, -- lights that circle it afterwards, drawing ribbons
+	floor: boolean, -- a splat of its paint on the ground
 }
 local LAYERS: { Layer } = {
-	{ cubes = 6, emblem = false, rings = 1, heart = false, drops = 8, sparks = 5, finale = 0, rays = 0, core = false, light = 0 },
-	{ cubes = 9, emblem = false, rings = 2, heart = false, drops = 12, sparks = 8, finale = 0, rays = 0, core = false, light = 0 },
-	{ cubes = 16, emblem = false, rings = 2, heart = true, drops = 18, sparks = 14, finale = 0.5, rays = 0, core = false, light = 1 },
-	{ cubes = 22, emblem = false, rings = 3, heart = true, drops = 24, sparks = 20, finale = 1.0, rays = 0, core = false, light = 1.5 },
-	{ cubes = 0, emblem = true, rings = 3, heart = true, drops = 30, sparks = 26, finale = 99, rays = 0, core = true, light = 2 },
-	{ cubes = 0, emblem = true, rings = 3, heart = true, drops = 36, sparks = 32, finale = 99, rays = 6, core = true, light = 2.5 },
-	{ cubes = 0, emblem = true, rings = 4, heart = true, drops = 42, sparks = 38, finale = 99, rays = 8, core = true, light = 3 },
+	{ cubes = 6, emblem = false, rings = 1, heart = false, drops = 8, sparks = 5, finale = 0, rays = 0, core = false, light = 0, shafts = 0, streaks = 0, orbs = 0, floor = false },
+	{ cubes = 9, emblem = false, rings = 2, heart = false, drops = 12, sparks = 8, finale = 0, rays = 0, core = false, light = 0, shafts = 0, streaks = 0, orbs = 0, floor = false },
+	{ cubes = 16, emblem = false, rings = 2, heart = true, drops = 18, sparks = 14, finale = 0.5, rays = 0, core = false, light = 1, shafts = 0, streaks = 0, orbs = 0, floor = false },
+	{ cubes = 22, emblem = false, rings = 3, heart = true, drops = 24, sparks = 20, finale = 1.0, rays = 0, core = false, light = 1.5, shafts = 0, streaks = 6, orbs = 0, floor = true },
+	{ cubes = 0, emblem = true, rings = 3, heart = true, drops = 30, sparks = 26, finale = 99, rays = 0, core = true, light = 2, shafts = 6, streaks = 10, orbs = 0, floor = true },
+	{ cubes = 0, emblem = true, rings = 3, heart = true, drops = 36, sparks = 32, finale = 99, rays = 6, core = true, light = 2.5, shafts = 8, streaks = 14, orbs = 2, floor = true },
+	{ cubes = 0, emblem = true, rings = 4, heart = true, drops = 42, sparks = 38, finale = 99, rays = 8, core = true, light = 3, shafts = 10, streaks = 18, orbs = 3, floor = true },
 }
 
 -- rank 1..7. stage: Legendary and up on the full stage; otherwise at most an Epic's worth. phone: fewer cubes.
@@ -164,13 +168,16 @@ function RareSetSpec.layer(rank: number, stage: boolean, phone: boolean, low: bo
 	local l = table.clone(LAYERS[r])
 	if phone then
 		l.cubes = math.ceil(l.cubes * 0.7)
+		l.shafts, l.streaks = math.ceil(l.shafts * 0.6), math.ceil(l.streaks * 0.6)
 	end
 	if low then
 		l.cubes, l.emblem, l.rays, l.light = 0, false, 0, 0
+		l.shafts, l.streaks, l.orbs, l.floor = 0, 0, 0, false
 		l.rings = 1
 	end
 	if reduced then
 		l.cubes, l.heart, l.light = 0, false, 0
+		l.shafts, l.streaks, l.orbs = 0, 0, 0
 		l.rays = math.min(l.rays, 5)
 	end
 	return l

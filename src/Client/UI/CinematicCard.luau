@@ -10,11 +10,13 @@ local ContentProvider = game:GetService("ContentProvider")
 local TextService = game:GetService("TextService")
 
 local Assets = require(script.Parent.Assets) :: any
+local CardFxSpec = require(script.Parent.CardFxSpec)
 local CinematicLayout = require(script.Parent.CinematicLayout)
 local Copy = require(script.Parent.Copy) :: any
 local Format = require(script.Parent.Format)
 local Motion = require(script.Parent.Motion)
 local Theme7 = require(script.Parent.Theme7)
+local TierArt = require(script.Parent.TierArt)
 local TierWord = require(script.Parent.TierWord)
 local Ui: any = require(script.Parent.UiKit)
 
@@ -223,6 +225,19 @@ local function plate(parent: Instance, text: string, icon: string?, colour: numb
 	return { holder = holder, scale = scaler(holder, 0), label = label, w = w }
 end
 
+-- The light that travels round a rare card's edge (CardFx), on the ribbon too, so the two belong together.
+local function ribbonRim(face: Frame, rarity: string)
+	local look = CardFxSpec.look(rarity)
+	if not look.rim then
+		return
+	end
+	local f = Ui.make("Frame", { Name = "Rim", BackgroundTransparency = 1, Active = false, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -5, 1, -5), ZIndex = 5 }, face)
+	Ui.corner(f, math.max(Theme7.radius.button - 2, 2))
+	local st = Ui.stroke(f, 3, 0xFFFFFF)
+	st.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	TierArt.gradient(st, look.rim, 0, look.rimSeconds)
+end
+
 local function popScale(s: UIScale, delay: number?)
 	if Motion.isReduced() then
 		s.Scale = 1
@@ -283,6 +298,9 @@ function CinematicCard.open(parent: Instance, spec: Spec, scale: number, maxW: n
 		ribbonW = math.clamp(want, 132, math.min(260, maxW - 32))
 	end
 	local ribbon = buildRibbon(root, ribbonW, ribbonH, row, stage, 4)
+	if stage then
+		ribbonRim(ribbon.face, spec.rarity)
+	end
 	local nameLetters = letters(ribbon.names, spec.name, nameSize, "display", ribbonW - 28, scale, 4, function(label)
 		label.TextColor3 = Ui.rgb(Theme7.colours.ink)
 	end)
@@ -435,6 +453,22 @@ function CinematicCard.open(parent: Instance, spec: Spec, scale: number, maxW: n
 	function card.income()
 		if incomePlate then
 			popScale(incomePlate.scale)
+		end
+		-- everything is up: a wave runs through the tier word now and then while it hangs there
+		if stage and not Motion.isReduced() and not Motion.isLowEffects() then
+			task.spawn(function()
+				while not gone and root.Parent do
+					for i, l in wordLetters do
+						task.delay((i - 1) * 0.05, function()
+							if not gone and l.label.Parent then
+								l.scale.Scale = 1.16
+								Motion.tween(l.scale, 0.3, "back", { Scale = 1 })
+							end
+						end)
+					end
+					task.wait(1.25)
+				end
+			end)
 		end
 	end
 	function card.shine()

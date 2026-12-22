@@ -83,7 +83,7 @@ t.test("the layer climbs with the rank; only the stage builds the emblem", funct
 	end
 	t.eq(Spec.layer(7, false, false, false, false).emblem, false, "a skipped Secret is an Epic's worth")
 	local low = Spec.layer(7, true, true, true, false)
-	t.eq(low.cubes + low.rays, 0)
+	t.eq(low.cubes + low.rays + low.shafts + low.streaks + low.orbs, 0)
 	t.eq(low.emblem, false)
 	t.eq(Spec.layer(4, false, false, false, true).cubes, 0)
 	t.ok(Spec.layer(4, false, true, false, false).cubes < Spec.layer(4, false, false, false, false).cubes, "fewer on a phone")

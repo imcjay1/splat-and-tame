@@ -33,9 +33,11 @@ export type Plan = {
 	phases: { Phase }, -- contiguous; "Flash" is the burst (Audio lands the tame jingle on it)
 	flashStart: number,
 	camera: string, -- "None" | "Nod" (field of view only) | "Stage" (takes the camera)
+	hush: number, -- seconds of stillness just before the burst
 	skipFrom: number?, -- seconds from which Skip works, nil = no Skip
 	fakeOut: { string }, -- rarity ids the silhouette's rim steps through before the burst
 	ticks: { number }, -- when each of them shows
+	hearts: { number }, -- the heartbeat of the build-up, quicker and quicker: rings, thumps and the lens all land on it
 	silhouette: boolean, -- arrives as a dark shape that cracks open on the burst
 	lowEffects: boolean,
 	reduced: boolean,
@@ -141,6 +143,26 @@ local SHEETS: { Sheet } = {
 	},
 }
 CinematicTimeline.HUSH = 0.14 -- seconds of stillness before the Secret burst
+-- Every big reveal holds its breath, the rarer the longer.
+function CinematicTimeline.hushFor(rank: number): number
+	return if rank >= 7 then CinematicTimeline.HUSH elseif rank == 6 then 0.11 elseif rank == 5 then 0.08 else 0
+end
+
+-- Heartbeats between two times: gaps shrink from 0.5 s to 0.16 s, and none falls inside the hush.
+function CinematicTimeline.heartbeat(from: number, to: number, hush: number, rank: number): { number }
+	local out: { number } = {}
+	if rank < 3 then
+		return out
+	end
+	local last = to - hush - 0.06
+	local t = from
+	while t < last and #out < 14 do
+		table.insert(out, t)
+		local k = math.clamp((t - from) / math.max(to - from, 0.01), 0, 1)
+		t += 0.5 - 0.34 * k
+	end
+	return out
+end
 
 local IDS = { "Pop", "Pop", "Pop", "Flash", "Reveal", "Mythic", "Secret" }
 
@@ -188,7 +210,7 @@ function CinematicTimeline.plan(o: Opts): Plan
 		id = if card then "Card" else IDS[rank], rank = rank, style = if stage then "stage" else "sticker", total = s.total,
 		beats = table.clone(s.beats), ui = table.clone(s.ui), phases = {}, flashStart = s.beats.flash,
 		camera = if stage then "Stage" elseif rank == 4 and not card then "Nod" else "None",
-		skipFrom = nil, fakeOut = table.clone(s.fake), ticks = {}, silhouette = rank >= 4 and not card,
+		hush = if stage then CinematicTimeline.hushFor(rank) else 0, skipFrom = nil, fakeOut = table.clone(s.fake), ticks = {}, hearts = {}, silhouette = rank >= 4 and not card,
 		lowEffects = low, reduced = reduced,
 		confetti = if reduced or card then 0 elseif low then s.confetti // 2 else s.confetti,
 		coins = if low then math.min(s.coins, 5) elseif o.isFirst and rank <= 2 then 18 else s.coins,
@@ -207,6 +229,12 @@ function CinematicTimeline.plan(o: Opts): Plan
 	local n = #p.fakeOut
 	for i = 1, n do
 		table.insert(p.ticks, b.wind + (i - 1) * (b.flash - b.wind) / n)
+	end
+	p.hearts = CinematicTimeline.heartbeat(b.wind * 0.4, b.flash, if stage then p.hush else 0, rank)
+	if stage then
+		for i, h in p.hearts do
+			table.insert(p.cues, { h, "stampThud", math.min(0.3 + 0.09 * i, 0.75) })
+		end
 	end
 	if p.camera == "Nod" and not reduced then
 		p.tracks.fov = { { 0, 0 }, { b.flash - 0.05, -6 }, { b.flash + 0.18, 2 }, { b.trick + 0.3, 0 } }
@@ -264,10 +292,19 @@ function CinematicTimeline.sample(plan: Plan, tIn: number): Frame
 		local peak = if plan.reduced then 0.25 else 0.85
 		glint = peak * (1 - smooth(seg(t, b.flash + 0.05, b.flash + 0.4)))
 	end
+	-- the picture tightens for a moment on every heartbeat, a little more each time
+	local thump = 0
+	if #plan.tracks.fov > 0 and plan.style == "stage" and t < b.flash then
+		for i, h in plan.hearts do
+			if t >= h and t < h + 0.16 then
+				thump = (0.6 + 0.25 * i) * (1 - (t - h) / 0.16)
+			end
+		end
+	end
 	return {
 		phase = CinematicTimeline.phaseAt(plan, t),
 		done = tIn >= plan.total,
-		fovDelta = track(plan.tracks.fov, t),
+		fovDelta = math.max(track(plan.tracks.fov, t) - thump, -10),
 		push = track(plan.tracks.push, t),
 		arc = track(plan.tracks.arc, t),
 		shake = track(plan.tracks.shake, t),

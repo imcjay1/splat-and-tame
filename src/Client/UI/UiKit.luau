@@ -729,8 +729,12 @@ function Ui.fitLine(label: any, minSize: number, maxSize: number, fontToken: str
 		local hi: number = label:GetAttribute("FitMax") or maxSize
 		-- measure the real glyphs: TextBounds and AbsoluteSize are both in screen px, so any UIScale cancels out
 		-- (the per-font estimate alone under-sized labels by about a third in Studio)
+		-- uncut while it is measured: a cut line reports only what is left of it, so it always "fitted" at full size
+		-- ("Glass..." in the Index pop-up: seen in Studio)
+		label.TextTruncate = Enum.TextTruncate.None
 		label.TextSize = hi
 		local tb = label.TextBounds.X
+		label.TextTruncate = Enum.TextTruncate.AtEnd
 		local size: number
 		if tb > 0 then
 			size = if tb <= w - 2 then hi else math.clamp(math.floor(hi * (w - 2) / tb), math.min(lo, hi), hi)
