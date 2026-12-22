@@ -39,7 +39,7 @@ void frame12(const float*q,const float*uv,int nq,const unsigned char*tex,int tw,
     float iz=a[2]*(1-v-w)+b[2]*v+c[2]*w,z=1/iz;if(z>=zb[y*W+x])continue;if(pass==0)zb[y*W+x]=z;float bw[3]={(1-v-w)*a[2]*z,v*b[2]*z,w*c[2]*z},U=0,V=0,p[3]={0,0,0};
     for(int k=0;k<3;k++){U+=bw[k]*uv[i*8+I[k]*2];V+=bw[k]*uv[i*8+I[k]*2+1];for(int j=0;j<3;j++)p[j]+=bw[k]*P[I[k]*3+j];}
     int tx=U*tw,ty=(1-V)*th;tx=tx<0?0:tx>=tw?tw-1:tx;ty=ty<0?0:ty>=th?th-1:ty;const unsigned char*T=tex+(ty*tw+tx)*4;unsigned char*O=out+(y*W+x)*3;
-    if(pass==1){float al=.16f+.10f*nl;for(int k=0;k<3;k++){float cc=O[k]*(1-al)+T[k]*al*1.05f;O[k]=cc>255?255:cc;}}
+    if(pass==1){float vw=fabsf(n[0]*cam[8]+n[1]*cam[9]+n[2]*cam[10]),al=.09f+.30f*(1-vw)*(1-vw);static const float gl[3]={214,240,255};for(int k=0;k<3;k++){float cc=O[k]*(1-al)+gl[k]*al;O[k]=cc>255?255:cc;}}
     else if(fl>.5f)for(int k=0;k<3;k++){float cc=T[k]*1.12f;O[k]=cc>255?255:cc;}
     else{for(int j=0;j<3;j++)p[j]+=n[j]*.4f*unit;float sd=nl>0?lit(lt,ls,p,.3f*unit,2):0;static const float sky[3]={.70f,.73f,.80f},sun[3]={.52f,.47f,.38f};
      for(int k=0;k<3;k++){float cc=T[k]*(sky[k]*hemi+sun[k]*nl*sd);O[k]=cc>255?255:cc;}}}}}}

@@ -15,4 +15,4 @@ for job in a[1:]:
     elif j[0] == "size":
         r, s = rig(c, m.CLIPS); print({n: {b: v for (q, b), v in PER.items() if q == n} for n in ('Trick', 'Reveal', 'Idle')}); print({k: s[k] for k in s}, "packed KB", round(sum(s.values()) / 1024, 1), "json KB", len(json.dumps(r)) // 1024)
     else:
-        L = m.CLIPS[j[0]]["len"]; t0, t1, n, y = [float(v) if v else d for v, d in zip(j[1:] + [""] * 4, (0, L, 12, -32))]; strip(c, m.CLIPS, j[0], o, int(n), t0, t1, yaw=y, size=270, reach=R, zoom=float(j[5]) if len(j) > 5 else 1.)
+        L = m.CLIPS[j[0]]["len"]; t0, t1, n, y = [float(v) if v else d for v, d in zip(j[1:] + [""] * 4, (0, L, 12, -32))]; strip(c, m.CLIPS, j[0], o, int(n), t0, t1, veil=getattr(m, 'veil', None), skin2=c.bake(m.build(dict(m.K, **m.COATS['CoatViolet']))) if hasattr(m, 'COATS') else None, yaw=y, size=270, reach=R, zoom=float(j[5]) if len(j) > 5 else 1.)

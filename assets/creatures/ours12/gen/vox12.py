@@ -48,7 +48,7 @@ def capsule(p, q, r0, r1):
 class Creature:
     def __init__(s, cid, stud):
         s.cid, s.stud = cid, stud          # stud: studs per voxel in the template
-        s.bones, s.parts, s.owner, s.jig, s.free, s.park = {}, {}, {}, {}, set(), {}
+        s.bones, s.parts, s.owner, s.jig, s.free, s.park, s.rest = {}, {}, {}, {}, set(), {}, {}
 
     # -------------------------------------------------------------- building
     def bone(s, name, parent, pivot, kind=0, jig=None, free=False):
@@ -326,6 +326,7 @@ def tracks(c, fr):
         B = c.bones[b]; pv = np.array(B["pivot"]); rows = []
         for W in fr:
             Wp = np.eye(4) if B["parent"] == "Root" else W[B["parent"]]; D = T4(-pv) @ np.linalg.inv(Wp) @ W[b] @ T4(pv)
+            if b in c.rest: D = T4((0, 0, 0), rotm(*c.rest[b]).T) @ D          # the joint itself holds the rest turn
             q = m2q(M @ D[:3, :3] @ M.T); rows.append(np.r_[M @ D[:3, 3] * c.stud, q])
             if len(rows) > 1 and rows[-1][3:] @ rows[-2][3:] < 0: rows[-1][3:] *= -1
         out[b] = np.array(rows)
@@ -372,7 +373,9 @@ def rig(c, clips):
         parts.append([n, P["bone"], P["kind"], R((lo + hi) / 2), [round(float(q) * st, 4) for q in (d[0], d[2], d[1])], max(set(cols), key=cols.count)])
     out, sizes = {}, {}
     for k, v in clips.items(): out[k], sizes[k] = bake_clip(c, k, v)
-    return dict(parts=parts, bones={n: [b["parent"], R(b["pivot"])] for n, b in c.bones.items()}, clips=out), sizes
+    d = dict(parts=parts, bones={n: [b["parent"], R(b["pivot"])] for n, b in c.bones.items()}, clips=out)
+    if c.rest: d["rest"] = {b: [round(float(v), 5) for v in m2q(M @ rotm(*r) @ M.T)] for b, r in c.rest.items()}
+    return d, sizes
 
 # ------------------------------------------------------------------ quick pictures
 _L = None
@@ -385,26 +388,30 @@ def _lib():
     return _L
 def look(eye, tgt):
     f = np.subtract(tgt, eye).astype("f4"); f /= np.linalg.norm(f); r = np.cross(f, [0, 0, 1]); r /= np.linalg.norm(r); u = np.cross(r, f); R = np.stack([r, u, f]); return np.hstack([R, -(R @ np.array(eye, "f4"))[:, None]]).astype("f4").copy()
-def shot(c, W=None, yaw=-32, size=300, zoom=1., pitch=12, atlas=None, reach=None, skyc=("#A9C9E8", "#DCECF5"), at=None, disc=None):
+def shot(c, W=None, yaw=-32, size=300, zoom=1., pitch=12, atlas=None, reach=None, skyc=("#A9C9E8", "#DCECF5"), at=None, disc=None, hide=()):
     import cv2
     L = _lib(); S = 2; w = h = size * S; P = lambda a: a.ctypes.data_as(ctypes.c_void_p); F = ctypes.c_float
     W = W or world(c, Pose()); names = list(c.parts); q = np.zeros((len(c.qv), 14), "f4"); q[:, 0] = c.qk
     for i, n in enumerate(names):
         m = c.qp == i; A = W[c.parts[n]["bone"]]; v = c.qv[m].reshape(-1, 3) @ A[:3, :3].T + A[:3, 3]; q[m, 1:13] = v.reshape(-1, 12)
+    if hide: keep = ~np.isin(c.qp, [i for i, n in enumerate(names) if n in hide]); q = q[keep]
     reach = reach or max(c.top * 1.12, 30); tex = np.ascontiguousarray(np.flipud(((c.atlas if atlas is None else atlas) * 255).round().astype("u1")))
     y = np.linspace(0, 1, h)[:, None]; bg = ((1 - y) * h2c(skyc[0]) + y * h2c(skyc[1])) * 255; out = np.repeat(bg[:, None], w, 1).astype("u1").copy()
     cx, cy, cz = at or (0, 1, reach * .43); d = reach * 2.9 / zoom; a, e = math.radians(yaw), math.radians(pitch); cam = look((cx + math.sin(a) * math.cos(e) * d, cy - math.cos(a) * math.cos(e) * d, cz + math.sin(e) * d), (cx, cy, cz))
-    sd = np.array([math.sin(a - .55) * .75, -math.cos(a - .55) * .75, .85]); sd /= np.linalg.norm(sd); lt_ = look(sd * 200, (0, 0, reach * .4)); uv = c.quv.astype("f4").reshape(-1, 8)
+    sd = np.array([math.sin(a - .55) * .75, -math.cos(a - .55) * .75, .85]); sd /= np.linalg.norm(sd); lt_ = look(sd * 200, (0, 0, reach * .4)); uv = c.quv.astype("f4").reshape(-1, 8)[keep] if hide else c.quv.astype("f4").reshape(-1, 8)
     L.frame12(P(q), P(np.ascontiguousarray(uv)), len(q), P(tex), tex.shape[1], tex.shape[0], P(cam), F(h * 2.35), P(lt_), F(reach * 3.2), w, h, F(disc or reach * .95), F(4.), P(np.array([134, 200, 116], "f4")), P(out), F(1.))
     return cv2.resize(out, (size, size), interpolation=cv2.INTER_AREA)
 def sheet(ims, path, cols=6):
     import cv2
     ims = list(ims); ims += [np.full_like(ims[0], 235)] * (-len(ims) % cols); cv2.imwrite(path, cv2.cvtColor(np.vstack([np.hstack(ims[i:i + cols]) for i in range(0, len(ims), cols)]), 4))
-def strip(c, clips, name, path, n=12, t0=0., t1=None, cols=6, size=250, label=True, **kw):
+def strip(c, clips, name, path, n=12, t0=0., t1=None, cols=6, size=250, label=True, veil=None, skin2=None, **kw):
     import cv2
     cl = clips[name]; fr = frames(c, cl, cl.get("fps", 20)); L = cl["len"]; t1 = L if t1 is None else t1; ims = []
     for i in range(n):
-        t = t0 + (t1 - t0) * i / (n if cl["loop"] and t1 == L else max(1, n - 1)); f = fr[min(len(fr) - 1, round(t / L * (len(fr) - 1)))]; im = shot(c, f, size=size, **kw).copy()
+        t = t0 + (t1 - t0) * i / (n if cl["loop"] and t1 == L else max(1, n - 1)); f = fr[min(len(fr) - 1, round(t / L * (len(fr) - 1)))]
+        if veil:
+            kw["hide"] = [k for k, a in veil(name, t).items() if a > .5]; kw["atlas"] = skin2 if skin2 is not None and name == "Trick" and t > 1.5 else None
+        im = shot(c, f, size=size, **kw).copy()
         if label: cv2.putText(im, "%s %.2f" % (name, t), (6, 16), 0, .45, (40, 36, 60), 1, cv2.LINE_AA)
         ims.append(im)
     if path: sheet(ims, path, cols)
