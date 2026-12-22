@@ -311,7 +311,7 @@ end
 -- onb1: a new player sees coins, level and one thing to do. The goal card joins when it is the thing to tap (the first
 -- gate); More and the stage plate join when the tutorial ends.
 local function applyFirstMinutes()
-	if not (els.moreBlock and els.stripBlock and els.goalBlock) then
+	if not (els.moreBlock and els.utilBlock and els.stripBlock and els.goalBlock) then
 		return
 	end
 	local st = ClientState.get()
@@ -323,7 +323,8 @@ local function applyFirstMinutes()
 		doneSince = os.clock()
 	end
 	local step = if type(st.onboarding) == "table" then (Config.Onboarding :: any).steps[st.onboarding.step] else nil
-	for blk, on in { [els.moreBlock] = done, [els.stripBlock] = done, [els.goalBlock] = done or (step ~= nil and step.id == (Config.Onboarding :: any).tutorialEnd) } do
+	-- the utility row too (iPad and PC): with the stage plate above it hidden, its two tiles hung in mid-air
+	for blk, on in { [els.moreBlock] = done, [els.utilBlock] = done, [els.stripBlock] = done, [els.goalBlock] = done or (step ~= nil and step.id == (Config.Onboarding :: any).tutorialEnd) } do
 		if blk.inner.Visible ~= on then
 			blk.inner.Visible = on
 			if on and not hudHidden and blk == els.goalBlock then
