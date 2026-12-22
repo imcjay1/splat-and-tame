@@ -1603,6 +1603,10 @@ setGoalText = function(main: string)
 	lastGoalMain = main
 	local base: number = els.goalBaseSize or label.TextSize
 	local barOn = els.goalBar ~= nil and els.goalBar.frame.Visible
+	if not compactNow() then
+		-- tablet and PC: the line sits above its bar (centred on the whole card, the bar cut the tails off g and y)
+		label.Size = UDim2.new(label.Size.X.Scale, label.Size.X.Offset, 1, if barOn then -16 else -6)
+	end
 	local key = table.concat({ main, nextUnlockLine or "", tostring(base), tostring(compactNow()), tostring(label.AbsoluteSize.X), tostring(label.AbsoluteSize.Y), tostring(goalRewardOn), tostring(barOn) }, "|")
 	if key == goalFitKey then
 		return
