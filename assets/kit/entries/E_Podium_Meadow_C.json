@@ -1,0 +1,148 @@
+{
+  "name": "E_Podium_Meadow_C",
+  "kitId": "E_Podium_Meadow_C",
+  "def": "tools/voxel/defs/eggs/E_Podium_Meadow.py",
+  "variant": "C",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1968,
+  "tags": [
+    "podium",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    38,
+    24,
+    38
+  ],
+  "span": 38,
+  "footprintStuds": [
+    9.5,
+    6.0,
+    9.5
+  ],
+  "meshSizeStuds": [
+    9.5,
+    3.75,
+    9.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.875,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1968,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 9520,
+  "roles": [
+    "bark",
+    "bark.light",
+    "flower_a",
+    "flower_a.light",
+    "glow",
+    "gold",
+    "gold.light",
+    "grass",
+    "leaf",
+    "rock",
+    "rock.light",
+    "trim.light",
+    "window"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Podium_Meadow_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1860,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        9.5,
+        3.75,
+        9.5
+      ],
+      "centre": [
+        0.0,
+        1.875,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "E_Podium_Meadow_C_Window",
+      "material": "Plastic",
+      "textured": true,
+      "tris": 52,
+      "transparency": 0.0,
+      "role": "window",
+      "size": [
+        5.25,
+        0.0,
+        5.25
+      ],
+      "centre": [
+        0.125,
+        3.0,
+        0.125
+      ],
+      "colour": null
+    },
+    {
+      "name": "E_Podium_Meadow_C_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 56,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        8.0,
+        0.5,
+        9.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": {
+        "pods": "#FFE66E"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "b7ca846dd0b2a331",
+  "glbHash": "09d68d14ccb796b4",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Podium_Meadow_C.glb"
+  },
+  "timings": {
+    "build": 0.005,
+    "mesh": 0.012,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

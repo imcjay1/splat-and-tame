@@ -82,6 +82,57 @@ end''')
     return frames
 
 
+def hatch(pid, times, rarity="Legendary"):
+    """The hatch screen's own numbers (HatchModel.plan, HatchEggModel, and the pod's story wound to the burst), as
+    UI/HatchEgg.step puts them together."""
+    out = lua(f'''
+local HM = require("../src/Client/UI/HatchModel") local EM = require("../src/Client/UI/HatchEggModel")
+local RANK = {{ Common = 1, Uncommon = 2, Rare = 3, Epic = 4, Legendary = 5, Mythic = 6, Secret = 7 }}
+local plan = HM.plan({{ uid = "a", creatureId = "x", rarity = "{rarity}" }}, function(r) return RANK[r] end, {{}})
+local id = "{pid}" local pod = Spec.PODS[id] local rig = Logic.rig(pod)
+local function row(name, i, o) print(string.format("%s %d %.5f %.5f %.5f %.5f %.5f %.5f %.5f %.5f %.5f", name, i, o.x, o.y, o.z, o.rx, o.ry, o.rz, o.w or 1, o.h or 1, o.lit or 1)) end
+print("PLAN " .. plan.burst .. " " .. plan.total)
+for _, f in {{ {",".join("%.4f" % x for x in times)} }} do
+ local t = f * (plan.burst + 0.6) local s = EM.at(plan, t, false)
+ if pod.open == "tear" then
+  Logic.clear(rig) local k = EM.tear(plan, t, false)
+  rig.parts.Canvas_L[1].ry, rig.parts.Canvas_R[1].ry = k.left, k.right
+  local b = rig.parts.Brush[1] for _, q in {{ "x", "y", "z", "rx", "ry", "rz" }} do b[q] = k.brush[q] end
+  if s.out > 0.7 then b.w, b.h = 0.02, 0.02 end
+  rig.parts.Frame[1].w, rig.parts.Frame[1].h = 1 + k.frame, 1 + k.frame
+ else
+  Logic.pose(id, pod, rig, EM.storyTime(pod, plan, math.min(t, plan.burst)), {{ near = 0, keen = 0, yaw = 0 }})
+  for _, list in rig.parts do for _, o in list do o.w *= math.max(0.02, s.size) o.h *= math.max(0.02, s.size) end end
+ end
+ if s.light > 0.12 then rig.eyes.lit = 0 end
+ rig.root.w *= s.w rig.root.h *= s.h local st = pod.open == "tear" and 0.22 or 1 rig.root.rz += s.tilt * st rig.root.rx += s.nod * st
+ print("T") print(string.format("@s 1 %.4f %.4f %.4f %.4f %.4f %.4f 1 1 1", t, s.y, s.light, s.open, s.out, s.dark))
+ row("@root", 1, rig.root) row("@eyes", 1, rig.eyes)
+ for _, p in pod.parts do
+  for i, o in rig.parts[p.id] do row(p.id, i, o) end
+  if pod.open ~= "tear" and not p.on and (s.out > 0 or p.id == "Up") then row("@lift:" .. p.id, 1, EM.shell(p.id, s, p.joint, #p.id * 7 + p.joint[2] * 3, false)) end
+ end
+ for i = 1, EM.DROPS do local x, y, z, size = EM.drop(i, EM.DROPS, plan, t, pod.open == "tear" and 3 or pod.seam, pod.radius) row("@drop", i, {{ x = x, y = y, z = z, rx = size, ry = 0, rz = 0 }}) end
+ if pod.open == "tear" then for i = 1, EM.INK do local x, y = EM.signature((i - 0.5) / EM.INK) if i <= EM.signed(plan, t) * EM.INK then row("@ink", i, {{ x = -x, y = 3 + y, z = -2.05, rx = 0, ry = 0, rz = 0 }}) end end end
+ for i = 1, 14 do local f = EM.fleck(pod.burst, i, 14, s.out) row("@fleck", i, {{ x = f.x, y = f.y, z = f.turn, rx = f.size, ry = f.alpha, rz = 0 }}) end
+end''')
+    frames = []
+    for ln in out.splitlines():
+        if ln.startswith("PLAN"):
+            plan = [float(x) for x in ln.split()[1:]]
+        elif ln == "T":
+            frames.append({})
+        else:
+            f = ln.split()
+            frames[-1][(f[0], int(f[1]))] = [float(x) for x in f[2:]]
+    return plan, frames
+
+
+def cube(c, s, col, neon=False):
+    t, n = scene._box(c, (s, s, s) if np.isscalar(s) else s)
+    return (dict(v=np.array(t, float), n=np.array(n, float), uv=np.zeros((len(t), 3, 2)), neon=neon, tint=True, alpha=1, textured=False), M(), col)
+
+
 def rot(rx, ry, rz):  # Roblox CFrame.Angles: X then Y then Z
     cx, sx, cy, sy, cz, sz = math.cos(rx), math.sin(rx), math.cos(ry), math.sin(ry), math.cos(rz), math.sin(rz)
     return np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]]) @ np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]]) @ np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
@@ -112,17 +163,24 @@ def assemble(pod, frame, base=M(), yaw=0.0, podium=None, seat=0.0, skip=()):
     base = base @ M(p=(0, seat, 0)) @ M(rot(0, yaw, 0))
     r = frame["@root", 1]
     root = M(rot(*r[3:6]) @ np.diag([r[6], r[7], r[6]]), r[:3])
-    mats = {}
+    mats0 = {}
     for p in pod["parts"]:
         copies = p.get("copies") or [{}]
         for i, c in enumerate(copies, 1):
             o = frame[p["id"], i]
             ctr = np.array(p.get("centre") or [0, 0, 0], float)
             C = M(p=ctr) @ M(rot(0, math.radians(c.get("yaw", 0)), math.radians(c.get("roll", 0)))) @ M(p=-ctr)
-            carrier = mats[p["on"]] if p.get("on") else (M() if p.get("free") else root)
-            m = carrier @ C @ part_matrix(o, p["joint"])
+            m = C @ part_matrix(o, p["joint"])
+            for who in (p["id"], p.get("on")):
+                if who == p.get("on") and who:
+                    m = mats0[who] @ m
+                if who and ("@lift:" + who, 1) in frame:
+                    q = frame["@lift:" + who, 1]
+                    j = np.array(next(x["joint"] for x in pod["parts"] if x["id"] == who), float)
+                    m = M(p=j + np.array(q[:3])) @ M(rot(*q[3:6])) @ M(p=-j) @ m
             if i == 1:
-                mats[p["id"]] = m
+                mats0[p["id"]] = C @ part_matrix(o, p["joint"])
+            m = (M() if p.get("free") else root) @ m
             if min(o[6], o[7]) < 0.03 or p["id"] in skip:
                 continue
             for q in mesh(f"E_Pod_{pod['kit']}_{p['id']}"):
@@ -216,7 +274,7 @@ if __name__ == "__main__":
     ap.add_argument("--start", type=float, default=0)
     ap.add_argument("--stop", type=float, default=-1)
     ap.add_argument("--az", type=float, default=32)
-    ap.add_argument("--open", type=float, default=0)
+    ap.add_argument("--rarity", default="Legendary")
     a = ap.parse_args()
     S = spec()
     order = {"Meadow": 0, "Candy": 1, "Crystal": 2, "Storm": 3, "Hub": 4}
@@ -225,10 +283,11 @@ if __name__ == "__main__":
         cells = []
         for i in ids:
             pod = S["pods"][i]
-            fr = poses(i, [0.0])[0]
+            fr = poses(i, [pod.get("rest", 0.0)])[0]
+            fr["@eyes", 1][8] = 0
             seat = S["seat"][pod["podium"]] if a.podium else 0
             tris = sum(len(q["v"]) for p in pod["parts"] for q in mesh(f"E_Pod_{pod['kit']}_{p['id']}") for _ in (p.get("copies") or [0]))
-            items = assemble(pod, {k: [0, 0, 0, 0, 0, 0, 1, 1, (0 if k[0] == "@eyes" else 1)] for k in fr}, podium=pod["podium"] if a.podium else None, seat=seat)
+            items = assemble(pod, fr, podium=pod["podium"] if a.podium else None, seat=seat)
             for az in ((a.az, 0) if a.front else (a.az,)):
                 cells.append((f"{i}  {tris} tris", draw(items, a.size, az, 14, span=11.5 if a.podium else 10, mid=4.6 if a.podium else 3.4, ground=LAWN[pod["island"]], aspect=1.05)))
         grid(cells, a.cols or (6 if len(cells) > 4 else len(cells)), "Pods" + (" on their podiums" if a.podium else "")).save(a.out)
@@ -242,6 +301,41 @@ if __name__ == "__main__":
                 items = assemble(pod, fr, podium=pod["podium"], seat=S["seat"][pod["podium"]])
                 strips.append((f"{i[:-3]} {t:.1f}s", draw(items, a.size, a.az, 12, span=11.5, mid=5, ground=LAWN[pod["island"]], aspect=1.1)))
         grid(strips, a.cols or a.frames, "EggLogic filmstrip" + (f"  near {a.near} keen {a.keen}" if a.near else "")).save(a.out)
+    elif a.mode == "hatch":
+        strips = []
+        look = {"Common": 0xFFFFFF, "Rare": 0x6CC0FF, "Epic": 0xC98BFF, "Legendary": 0xFFD75E}
+        for i in ids:
+            pod = S["pods"][i]
+            tear = pod.get("open") == "tear"
+            for rar in a.rarity.split(","):
+                plan, frames = hatch(i, [(n + 0.5) / a.frames for n in range(a.frames)], rar)
+                for fr in frames:
+                    t, y, light, opened, out, dark = fr["@s", 1][:6]
+                    col = hexrgb(look[rar])
+                    items = assemble(pod, fr, yaw=0.1 if tear else 0.3)
+                    Y = M(rot(0, 0.1 if tear else 0.3, 0))
+                    if light > 0.1:
+                        items.append(cube((0, 3 if tear else pod["seam"], -0.4 if tear else 0), pod["radius"] * (0.9 + 0.5 * opened), col, True))
+                    items += [cube((q[0], q[1], q[2]), q[3], col) for k, q in fr.items() if k[0] == "@drop" and q[3] > 0.03]
+                    for k, q in fr.items():
+                        if k[0] == "@ink":
+                            th = fr["Canvas_L" if q[0] < 0 else "Canvas_R", 1][4]
+                            j = np.array([-1.9 if q[0] < 0 else 1.9, 3, -1.9])
+                            c = cube((0, 0, 0), (0.14, 0.14, 0.1), hexrgb(0x2B2742))
+                            items.append((c[0], Y @ M(p=j) @ M(rot(0, th, 0)) @ M(p=np.array(q[:3]) - j), c[2]))
+                    span = pod["height"] / 0.95 * 2.6
+                    im = draw(items, a.size, 0, 10, span=span, mid=pod["height"] / 2, ground=None, lift=(y - 0.5) / 2.6 * span)
+                    im = Image.blend(im, Image.new("RGB", im.size, (28, 24, 48)), 0.35 + 0.25 * dark) if False else im
+                    d = ImageDraw.Draw(im)
+                    w = a.size / 2.6
+                    for k, q in fr.items():
+                        if k[0] == "@fleck" and q[4] > 0.05:
+                            cx, cy, r, th = a.size / 2 + q[0] * w, a.size / 2 + q[1] * w, q[3] * w / 2, math.radians(q[2])
+                            u, v = (math.cos(th) * r * (0.35 if pod["burst"] in ("shards", "lightning") else 0.8), math.sin(th) * r * (0.35 if pod["burst"] in ("shards", "lightning") else 0.8)), (-math.sin(th) * r, math.cos(th) * r)
+                            c = tuple(int(x * 255) for x in (hexrgb(pod["paint"]) if k[1] % 2 else col))
+                            d.polygon([(cx + u[0] + v[0], cy + u[1] + v[1]), (cx - u[0] + v[0], cy - u[1] + v[1]), (cx - u[0] - v[0], cy - u[1] - v[1]), (cx + u[0] - v[0], cy + u[1] - v[1])], fill=c)
+                    strips.append((f"{i[:-3]} {rar} {t:.2f}s", im))
+        grid(strips, a.cols or a.frames, "The hatch, on HatchModel's own plan").save(a.out)
     elif a.mode == "podiums":
         cells = []
         for kid in S["seat"]:

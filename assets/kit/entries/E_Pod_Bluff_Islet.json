@@ -1,0 +1,102 @@
+{
+  "name": "E_Pod_Bluff_Islet",
+  "kitId": "E_Pod_Bluff_Islet",
+  "def": "tools/voxel/defs/eggs/E_Pod_Bluff.py",
+  "variant": "Islet",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 172,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    1.5,
+    2.25,
+    1.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.625,
+    3.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 172,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 146,
+  "roles": [
+    "flower_a",
+    "grass",
+    "leaf.light",
+    "orange",
+    "rock",
+    "soil"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Bluff_Islet",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 172,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        1.5,
+        2.25,
+        1.5
+      ],
+      "centre": [
+        0.0,
+        3.625,
+        -3.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "72fb671b130d9431",
+  "glbHash": "c9946e150009ab80",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Bluff_Islet.glb"
+  },
+  "timings": {
+    "build": 0.012,
+    "mesh": 0.006,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

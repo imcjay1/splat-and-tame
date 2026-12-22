@@ -202,7 +202,7 @@ Spec.PODS = {
 	},
 	QuarryPod = {
 		kit = "Quarry", idea = "cracked rock with a railway round its waist: the ore cart brakes at the front, the rock face drops open and fills it",
-		island = "Crystal", rank = 3, podium = "E_Podium_Crystal_B", period = 12, knock = 3.8,
+		island = "Crystal", rank = 3, podium = "E_Podium_Crystal_B", period = 12, rest = 4.2, knock = 3.8,
 		seam = 2.75, radius = 2.25, height = 5.5, reach = 3.6, paint = 0xFFC632, glow = 0x9CF5E8, burst = "shards", eyes = nil,
 		beat = { at = 5.1, y = 4 },
 		parts = {
@@ -233,7 +233,7 @@ Spec.PODS = {
 	},
 	SquallPod = {
 		kit = "Squall", idea = "an egg in a sou'wester that ducks whenever its own small angry rain cloud stops overhead",
-		island = "Storm", rank = 1, podium = "E_Podium_Storm_A", period = 10, knock = 2.5,
+		island = "Storm", rank = 1, podium = "E_Podium_Storm_A", period = 10, rest = 3.7, knock = 2.5,
 		seam = 2.5, radius = 2, height = 5, reach = 4, paint = 0x26C6B4, glow = 0xC6FFF2, burst = "lightning", eyes = { 2.5, -0.95 },
 		beat = { at = 5.6, y = 5.8 },
 		parts = {

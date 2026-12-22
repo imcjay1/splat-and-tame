@@ -1,0 +1,101 @@
+{
+  "name": "E_Pod_Masterpiece_Canvas_R",
+  "kitId": "E_Pod_Masterpiece_Canvas_R",
+  "def": "tools/voxel/defs/eggs/E_Pod_Masterpiece.py",
+  "variant": "Canvas_R",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 142,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    2.0,
+    4.0,
+    0.25
+  ],
+  "pivotOffset": [
+    -0.75,
+    -3.0,
+    1.875
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 142,
+  "budget": 2800,
+  "overBudget": false,
+  "voxelCount": 112,
+  "roles": [
+    "accent",
+    "accent.light",
+    "cloth2.shade",
+    "leaf_alt",
+    "trim.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Masterpiece_Canvas_R",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 142,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.0,
+        4.0,
+        0.25
+      ],
+      "centre": [
+        0.75,
+        3.0,
+        -1.875
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "8eac2cd72efb7bfa",
+  "glbHash": "93881796cde73509",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Masterpiece_Canvas_R.glb"
+  },
+  "timings": {
+    "build": 0.004,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

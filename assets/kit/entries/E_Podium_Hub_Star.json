@@ -1,0 +1,130 @@
+{
+  "name": "E_Podium_Hub_Star",
+  "kitId": "E_Podium_Hub_Star",
+  "def": "tools/voxel/defs/eggs/E_Podium_Hub.py",
+  "variant": "Star",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1560,
+  "tags": [
+    "podium",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    28,
+    16,
+    28
+  ],
+  "span": 28,
+  "footprintStuds": [
+    7.0,
+    4.0,
+    7.0
+  ],
+  "meshSizeStuds": [
+    7.0,
+    3.0,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1560,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 5512,
+  "roles": [
+    "accent",
+    "berry",
+    "cloth2",
+    "flower_b",
+    "glow",
+    "gold",
+    "gold.light",
+    "gold.shade",
+    "grass",
+    "leaf_alt",
+    "orange",
+    "sky",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Podium_Hub_Star",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1520,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        7.0,
+        3.0,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "E_Podium_Hub_Star_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 40,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        6.5,
+        0.75,
+        6.5
+      ],
+      "centre": [
+        0.0,
+        1.375,
+        0.0
+      ],
+      "colour": {
+        "pods": "#FFE66E"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "03f15bd6807a95a9",
+  "glbHash": "ae9ad5bd2c4c68a5",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Podium_Hub_Star.glb"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

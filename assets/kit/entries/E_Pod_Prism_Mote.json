@@ -1,0 +1,99 @@
+{
+  "name": "E_Pod_Prism_Mote",
+  "kitId": "E_Pod_Prism_Mote",
+  "def": "tools/voxel/defs/eggs/E_Pod_Prism.py",
+  "variant": "Mote",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 98,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.75,
+    3.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 98,
+  "budget": 1900,
+  "overBudget": false,
+  "voxelCount": 32,
+  "roles": [
+    "accent.light",
+    "ice",
+    "snow.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Prism_Mote",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 98,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        3.75,
+        -3.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "9857360d70b3049a",
+  "glbHash": "cf68262178838ba7",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Prism_Mote.glb"
+  },
+  "timings": {
+    "build": 0.011,
+    "mesh": 0.006,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

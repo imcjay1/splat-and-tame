@@ -1,0 +1,149 @@
+{
+  "name": "E_Podium_Crystal_B",
+  "kitId": "E_Podium_Crystal_B",
+  "def": "tools/voxel/defs/eggs/E_Podium_Crystal.py",
+  "variant": "B",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1390,
+  "tags": [
+    "podium",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    26,
+    20,
+    26
+  ],
+  "span": 26,
+  "footprintStuds": [
+    6.5,
+    5.0,
+    6.5
+  ],
+  "meshSizeStuds": [
+    6.5,
+    4.0,
+    6.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1390,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 5261,
+  "roles": [
+    "flower_b",
+    "flower_b.light",
+    "flower_b.shade",
+    "glow",
+    "ice",
+    "ice.light",
+    "ice.shade",
+    "sky",
+    "sky.light",
+    "snow",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "window"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Podium_Crystal_B",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1284,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.5,
+        4.0,
+        6.5
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "E_Podium_Crystal_B_Window",
+      "material": "Plastic",
+      "textured": true,
+      "tris": 98,
+      "transparency": 0.0,
+      "role": "window",
+      "size": [
+        5.5,
+        0.75,
+        6.5
+      ],
+      "centre": [
+        -0.5,
+        2.125,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "E_Podium_Crystal_B_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 8,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        5.5,
+        0.5,
+        5.5
+      ],
+      "centre": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "colour": {
+        "pods": "#FFE66E"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "a4edb050f83b66ae",
+  "glbHash": "326d95d242d6fd1c",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Podium_Crystal_B.glb"
+  },
+  "timings": {
+    "build": 0.007,
+    "mesh": 0.004,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

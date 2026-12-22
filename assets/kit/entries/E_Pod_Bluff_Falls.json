@@ -1,0 +1,99 @@
+{
+  "name": "E_Pod_Bluff_Falls",
+  "kitId": "E_Pod_Bluff_Falls",
+  "def": "tools/voxel/defs/eggs/E_Pod_Bluff.py",
+  "variant": "Falls",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 170,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    1.0,
+    4.5,
+    0.25
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    2.375
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 170,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 72,
+  "roles": [
+    "water",
+    "water.light",
+    "water.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Bluff_Falls",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 170,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        1.0,
+        4.5,
+        0.25
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        -2.375
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "21c89e08a40ea7f9",
+  "glbHash": "dc07a09362dc98a1",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Bluff_Falls.glb"
+  },
+  "timings": {
+    "build": 0.01,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

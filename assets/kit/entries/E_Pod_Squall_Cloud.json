@@ -1,0 +1,100 @@
+{
+  "name": "E_Pod_Squall_Cloud",
+  "kitId": "E_Pod_Squall_Cloud",
+  "def": "tools/voxel/defs/eggs/E_Pod_Squall.py",
+  "variant": "Cloud",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 394,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    3.75,
+    1.75,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.125,
+    -6.625,
+    3.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 394,
+  "budget": 1600,
+  "overBudget": false,
+  "voxelCount": 384,
+  "roles": [
+    "cloud_dark",
+    "cloud_dark.shade",
+    "cloud_grey",
+    "ink"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Squall_Cloud",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 394,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.75,
+        1.75,
+        2.0
+      ],
+      "centre": [
+        0.125,
+        6.625,
+        -3.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "47c1705a3753d7af",
+  "glbHash": "34f9426340b2a972",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Squall_Cloud.glb"
+  },
+  "timings": {
+    "build": 0.012,
+    "mesh": 0.014,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

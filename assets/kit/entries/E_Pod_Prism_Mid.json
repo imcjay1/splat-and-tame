@@ -1,0 +1,107 @@
+{
+  "name": "E_Pod_Prism_Mid",
+  "kitId": "E_Pod_Prism_Mid",
+  "def": "tools/voxel/defs/eggs/E_Pod_Prism.py",
+  "variant": "Mid",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 692,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    2.0,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 692,
+  "budget": 1900,
+  "overBudget": false,
+  "voxelCount": 1396,
+  "roles": [
+    "accent",
+    "berry",
+    "cloth2",
+    "flower_b",
+    "gold",
+    "gold.light",
+    "grass",
+    "ink.light",
+    "leaf_alt",
+    "orange",
+    "sky"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Prism_Mid",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 692,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        2.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        2.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "a0910f440c3c67d3",
+  "glbHash": "1ef0ff3448574b78",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Prism_Mid.glb"
+  },
+  "timings": {
+    "build": 0.011,
+    "mesh": 0.015,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

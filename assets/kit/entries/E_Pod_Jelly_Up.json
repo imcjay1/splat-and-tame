@@ -1,0 +1,122 @@
+{
+  "name": "E_Pod_Jelly_Up",
+  "kitId": "E_Pod_Jelly_Up",
+  "def": "tools/voxel/defs/eggs/E_Pod_Jelly.py",
+  "variant": "Up",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1056,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    4.5,
+    4.75,
+    4.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.125,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1056,
+  "budget": 1900,
+  "overBudget": false,
+  "voxelCount": 1289,
+  "roles": [
+    "berry",
+    "berry.light",
+    "jelly",
+    "jelly.light",
+    "leaf",
+    "snow",
+    "snow.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Jelly_Up",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 382,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.0,
+        3.25,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        5.875,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "E_Pod_Jelly_Up_Jelly",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 674,
+      "transparency": 0.3,
+      "role": "jelly",
+      "size": [
+        4.5,
+        1.75,
+        4.5
+      ],
+      "centre": [
+        0.0,
+        3.625,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "827bc9994f1d685a",
+  "glbHash": "59cf0626d6934434",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Jelly_Up.glb"
+  },
+  "timings": {
+    "build": 0.008,
+    "mesh": 0.02,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

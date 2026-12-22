@@ -1,0 +1,128 @@
+{
+  "name": "E_Pod_Quarry_Up",
+  "kitId": "E_Pod_Quarry_Up",
+  "def": "tools/voxel/defs/eggs/E_Pod_Quarry.py",
+  "variant": "Up",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1052,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    4.5,
+    4.75,
+    4.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.125,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1052,
+  "budget": 2300,
+  "overBudget": false,
+  "voxelCount": 1320,
+  "roles": [
+    "cliff",
+    "cliff.light",
+    "flower_b.dark",
+    "flower_b.light",
+    "glow",
+    "gold",
+    "gold.light",
+    "ink.light",
+    "leaf_alt",
+    "leaf_alt.light",
+    "stone.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Quarry_Up",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1024,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.5,
+        4.75,
+        4.5
+      ],
+      "centre": [
+        0.0,
+        3.125,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "E_Pod_Quarry_Up_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 28,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        1.0,
+        1.0,
+        0.75
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        -1.375
+      ],
+      "colour": {
+        "pods": "#FFE66E"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "5c42c758ee64b211",
+  "glbHash": "93e7d215bf325284",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Quarry_Up.glb"
+  },
+  "timings": {
+    "build": 0.017,
+    "mesh": 0.024,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

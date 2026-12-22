@@ -112,11 +112,9 @@ local function energy(id: string, m: any): number
 		local now = { r.x, r.y, r.z, r.rx, r.ry, r.rz, r.w, r.h }
 		for _, p in pod.parts do
 			for _, o in if RUNS[p.id] then {} else rig.parts[p.id] do
-				table.insert(now, o.y)
-				table.insert(now, o.rx)
-				table.insert(now, o.rz)
-				table.insert(now, o.h)
-				table.insert(now, o.lit)
+				for _, v in { o.x, o.y, o.z, o.rx, o.ry % 6.28318530718, o.rz, o.h, o.lit } do
+					table.insert(now, v)
+				end
 			end
 		end
 		if last then
@@ -134,7 +132,7 @@ t.test("a near player wakes the egg, and one who can pay makes it keener", funct
 		local calm = energy(id, CALM)
 		local near = energy(id, { near = 1, keen = 0, yaw = 0 })
 		local keen = energy(id, { near = 1, keen = 1, yaw = 0 })
-		t.ok(near > calm * 1.02, string.format("%s does not notice anyone (%.1f, %.1f)", id, calm, near))
+		t.ok(near > calm + 0.5, string.format("%s does not notice anyone (%.1f, %.1f)", id, calm, near))
 		t.ok(keen > near, string.format("%s is not keener for a buyer (%.1f, %.1f)", id, near, keen))
 	end
 end)

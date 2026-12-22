@@ -1,0 +1,126 @@
+{
+  "name": "E_Podium_Candy_C",
+  "kitId": "E_Podium_Candy_C",
+  "def": "tools/voxel/defs/eggs/E_Podium_Candy.py",
+  "variant": "C",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1416,
+  "tags": [
+    "podium",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    38,
+    20,
+    38
+  ],
+  "span": 38,
+  "footprintStuds": [
+    9.5,
+    5.0,
+    9.5
+  ],
+  "meshSizeStuds": [
+    9.5,
+    3.5,
+    9.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1416,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 8648,
+  "roles": [
+    "accent.light",
+    "accent2",
+    "berry",
+    "choc",
+    "choc.light",
+    "cloth.light",
+    "cloth2",
+    "flower_a.light",
+    "gold",
+    "gold.light",
+    "snow.light",
+    "window"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Podium_Candy_C",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1374,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        9.5,
+        3.5,
+        9.5
+      ],
+      "centre": [
+        0.0,
+        1.75,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "E_Podium_Candy_C_Window",
+      "material": "Plastic",
+      "textured": true,
+      "tris": 42,
+      "transparency": 0.0,
+      "role": "window",
+      "size": [
+        5.0,
+        0.0,
+        4.75
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.125
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "7d2c61695fc18d14",
+  "glbHash": "afa57439cde3c6e7",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Podium_Candy_C.glb"
+  },
+  "timings": {
+    "build": 0.007,
+    "mesh": 0.005,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

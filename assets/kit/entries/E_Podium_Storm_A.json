@@ -1,0 +1,143 @@
+{
+  "name": "E_Podium_Storm_A",
+  "kitId": "E_Podium_Storm_A",
+  "def": "tools/voxel/defs/eggs/E_Podium_Storm.py",
+  "variant": "A",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1020,
+  "tags": [
+    "podium",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    24,
+    12,
+    24
+  ],
+  "span": 24,
+  "footprintStuds": [
+    6.0,
+    3.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    2.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1020,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 2972,
+  "roles": [
+    "glow",
+    "gold.light",
+    "metal",
+    "metal.dark",
+    "metal.light",
+    "metal.shade",
+    "scorch",
+    "window"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Podium_Storm_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 884,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.0,
+        2.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "E_Podium_Storm_A_Window",
+      "material": "Plastic",
+      "textured": true,
+      "tris": 96,
+      "transparency": 0.0,
+      "role": "window",
+      "size": [
+        5.0,
+        0.75,
+        5.75
+      ],
+      "centre": [
+        -0.25,
+        1.625,
+        0.125
+      ],
+      "colour": null
+    },
+    {
+      "name": "E_Podium_Storm_A_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 40,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        5.0,
+        0.5,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "colour": {
+        "pods": "#FFE66E"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "966ee40e572b6009",
+  "glbHash": "d35efc7a8cf65e44",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Podium_Storm_A.glb"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

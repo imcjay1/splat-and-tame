@@ -1,0 +1,102 @@
+{
+  "name": "E_Pod_Crystal_Low",
+  "kitId": "E_Pod_Crystal_Low",
+  "def": "tools/voxel/defs/eggs/E_Pod_Crystal.py",
+  "variant": "Low",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1022,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    3.25,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.625,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1022,
+  "budget": 1700,
+  "overBudget": false,
+  "voxelCount": 1460,
+  "roles": [
+    "flower_b.light",
+    "ice",
+    "ice.dark",
+    "ice.light",
+    "ice.shade",
+    "ink.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Crystal_Low",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1022,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        3.25,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        1.625,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "d0ff685ee66fc35f",
+  "glbHash": "af615e07baaa0c7b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Crystal_Low.glb"
+  },
+  "timings": {
+    "build": 0.014,
+    "mesh": 0.011,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

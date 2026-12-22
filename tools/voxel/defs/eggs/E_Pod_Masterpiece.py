@@ -55,15 +55,15 @@ def build(g, ctx):
         m = (np.abs(X) < 7) & (np.abs(Y) < 8) & (g.Z == 12) & side
         g.fill(m, "trim.light")
         # one big wet splat on bare canvas, lit from the left. It says nothing about who is inside
-        r = np.sqrt(X * X + (Y - 0.5) ** 2)
-        a = np.arctan2(Y - 0.5, X)
-        edge = 4.2 + 1.5 * np.cos(a * 5 + 0.9) + 0.5 * np.cos(a * 3)
+        r = np.sqrt(X * X + (Y - 2.2) ** 2)
+        a = np.arctan2(Y - 2.2, X)
+        edge = 3.6 + 1.3 * np.cos(a * 5 + 0.9) + 0.5 * np.cos(a * 3)
         g.paint(m & (r < edge), "accent")
         g.paint(m & (r < edge) & (r > edge - 1.6) & (X + Y < -1.5), "accent.shade")
-        g.paint(m & (np.sqrt((X + 1.5) ** 2 + (Y - 2.2) ** 2) < 1.5), "accent.light")
-        for x, y, h in ((-3, -6, 3), (2, -7, 4)):  # and it ran
+        g.paint(m & (np.sqrt((X + 1.5) ** 2 + (Y - 3.6) ** 2) < 1.3), "accent.light")
+        for x, y, h in ((-3, -3, 3), (2, -3.5, 3)):  # and it ran
             g.paint(m & (np.floor(X) == x) & (Y > y) & (Y < y + h), "accent")
-        for x, y, role in ((-6, 5, "cloth2.shade"), (5, 6, "leaf_alt"), (5, -4, "cloth2.shade"), (-6, -3, "leaf_alt")):
+        for x, y, role in ((-5.6, 6, "cloth2.shade"), (5.4, 6.4, "leaf_alt"), (5.6, -1, "cloth2.shade")):
             g.paint(m & (np.abs(X - x) < 1.1) & (np.abs(Y - y) < 1.1), role)
     if part == "Brush":
         bx, bz = 34, 8  # upright, bristles down; the game holds it at an angle

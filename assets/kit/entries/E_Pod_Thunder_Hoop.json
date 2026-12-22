@@ -1,0 +1,98 @@
+{
+  "name": "E_Pod_Thunder_Hoop",
+  "kitId": "E_Pod_Thunder_Hoop",
+  "def": "tools/voxel/defs/eggs/E_Pod_Thunder.py",
+  "variant": "Hoop",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 476,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    7.5,
+    7.5,
+    0.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.5,
+    -2.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 476,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 248,
+  "roles": [
+    "berry.shade",
+    "gold.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Thunder_Hoop",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 476,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        7.5,
+        7.5,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        4.5,
+        2.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "6057ddb5ee209b06",
+  "glbHash": "eb86abed5fd616fd",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Thunder_Hoop.glb"
+  },
+  "timings": {
+    "build": 0.011,
+    "mesh": 0.006,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -746,6 +746,7 @@ function STORY.MasterpiecePod(rig, pod, s, t, m, k, a)
 	brush.y = 0.7 * first + 0.5 * second + 0.18 * sin(2 * g) + 0.7 * max(0, start) - 1.2 * nudge
 	brush.z = 0.55 * (first + second) + dab * 0.5 - 0.7 * max(0, start) + 0.4 * nudge
 	brush.rz = 0.35 * first - 0.4 * second + 0.1 * sin(g) + 0.5 * start + 1.2 * nudge
+	brush.rz += a * 0.55 * ring(k - 0.05, 2, 2.2) -- it waves
 	brush.rx = -0.35 * dab + 0.12 * sin(2 * g + 1)
 	-- the canvas: a slow swell all the time, and one real push. The halves bow out at their meeting edge
 	local push = 0.05 + 0.03 * sin(3 * g) + 0.3 * hold(s, 6.4, 6.75, 7, 7.7) + a * 0.26 * max(0, ring(k, 1.6, 3.4)) + 0.06 * m.keen

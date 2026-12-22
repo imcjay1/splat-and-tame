@@ -1,0 +1,103 @@
+{
+  "name": "E_Pod_Crown_Up",
+  "kitId": "E_Pod_Crown_Up",
+  "def": "tools/voxel/defs/eggs/E_Pod_Crown.py",
+  "variant": "Up",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1082,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    4.5,
+    2.75,
+    4.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.625,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1082,
+  "budget": 2400,
+  "overBudget": false,
+  "voxelCount": 1200,
+  "roles": [
+    "berry",
+    "gold",
+    "gold.shade",
+    "ink.light",
+    "leaf_alt",
+    "snow",
+    "trim.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Crown_Up",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1082,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.5,
+        2.75,
+        4.5
+      ],
+      "centre": [
+        0.0,
+        4.625,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "15c044faafd10f7f",
+  "glbHash": "4f660dc0b13aebbb",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Crown_Up.glb"
+  },
+  "timings": {
+    "build": 0.014,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

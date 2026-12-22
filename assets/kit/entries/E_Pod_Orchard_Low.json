@@ -1,0 +1,102 @@
+{
+  "name": "E_Pod_Orchard_Low",
+  "kitId": "E_Pod_Orchard_Low",
+  "def": "tools/voxel/defs/eggs/E_Pod_Orchard.py",
+  "variant": "Low",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1196,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    3.5,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1196,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 2097,
+  "roles": [
+    "bark",
+    "bark.light",
+    "bark.shade",
+    "ink.light",
+    "ink.shade",
+    "wood.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Orchard_Low",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1196,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        3.5,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        1.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "2eeb5df43147e97e",
+  "glbHash": "93ea6e28513a7a29",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Orchard_Low.glb"
+  },
+  "timings": {
+    "build": 0.007,
+    "mesh": 0.007,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

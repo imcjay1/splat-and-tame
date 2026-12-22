@@ -1,0 +1,104 @@
+{
+  "name": "E_Pod_Masterpiece_Body",
+  "kitId": "E_Pod_Masterpiece_Body",
+  "def": "tools/voxel/defs/eggs/E_Pod_Masterpiece.py",
+  "variant": "Body",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1772,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    6.5,
+    4.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.25,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1772,
+  "budget": 2800,
+  "overBudget": false,
+  "voxelCount": 2344,
+  "roles": [
+    "bark",
+    "bark.light",
+    "berry",
+    "berry.light",
+    "choc.light",
+    "gold",
+    "gold.shade",
+    "ink"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Masterpiece_Body",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1772,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        6.5,
+        4.5
+      ],
+      "centre": [
+        0.0,
+        3.25,
+        0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "58fbd5b8e5d8b951",
+  "glbHash": "e20dc6f37034c48b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Masterpiece_Body.glb"
+  },
+  "timings": {
+    "build": 0.012,
+    "mesh": 0.011,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

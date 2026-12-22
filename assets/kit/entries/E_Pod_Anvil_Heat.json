@@ -1,0 +1,99 @@
+{
+  "name": "E_Pod_Anvil_Heat",
+  "kitId": "E_Pod_Anvil_Heat",
+  "def": "tools/voxel/defs/eggs/E_Pod_Anvil.py",
+  "variant": "Heat",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 432,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    4.5,
+    0.75,
+    4.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.625,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 432,
+  "budget": 1700,
+  "overBudget": false,
+  "voxelCount": 86,
+  "roles": [
+    "glow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Anvil_Heat_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 432,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        4.5,
+        0.75,
+        4.5
+      ],
+      "centre": [
+        0.0,
+        2.625,
+        0.0
+      ],
+      "colour": {
+        "pods": "#FFE66E"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "a41f63fbca0f8190",
+  "glbHash": "a5c0b04de543cfba",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Anvil_Heat.glb"
+  },
+  "timings": {
+    "build": 0.006,
+    "mesh": 0.011,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

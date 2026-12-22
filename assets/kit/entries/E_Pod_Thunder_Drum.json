@@ -1,0 +1,101 @@
+{
+  "name": "E_Pod_Thunder_Drum",
+  "kitId": "E_Pod_Thunder_Drum",
+  "def": "tools/voxel/defs/eggs/E_Pod_Thunder.py",
+  "variant": "Drum",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 234,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    2.5,
+    2.25,
+    1.75
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.875,
+    -2.375
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 234,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 434,
+  "roles": [
+    "berry",
+    "gold",
+    "gold.shade",
+    "ink",
+    "trim.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Thunder_Drum",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 234,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.5,
+        2.25,
+        1.75
+      ],
+      "centre": [
+        0.0,
+        7.875,
+        2.375
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "0a292e232f7c916e",
+  "glbHash": "1ee0d24f28ac2ee6",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Thunder_Drum.glb"
+  },
+  "timings": {
+    "build": 0.01,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

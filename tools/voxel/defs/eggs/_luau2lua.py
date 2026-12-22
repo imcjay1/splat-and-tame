@@ -517,6 +517,8 @@ do local ts = tostring
 end
 local function __req(k) if __cache[k] == nil then local f = __mods[k] if not f then error("no module " .. tostring(k)) end __cache[k] = f() end return __cache[k] end
 local __fs = { readFile = function(p) local f = assert(io.open(p, "rb")) local s = f:read("a") f:close() return s end,
+  readDir = function(p) local o = {} for f in lfs.dir(p) do if f ~= "." and f ~= ".." then o[#o + 1] = f end end table.sort(o) return o end,
+  isDir = function(p) return lfs.attributes(p, "mode") == "directory" end,
   isFile = function(p) local f = io.open(p, "rb") if f then f:close() return true end return false end }
 """
 

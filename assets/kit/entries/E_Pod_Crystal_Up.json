@@ -1,0 +1,101 @@
+{
+  "name": "E_Pod_Crystal_Up",
+  "kitId": "E_Pod_Crystal_Up",
+  "def": "tools/voxel/defs/eggs/E_Pod_Crystal.py",
+  "variant": "Up",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 930,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    3.5,
+    2.5,
+    3.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 930,
+  "budget": 1700,
+  "overBudget": false,
+  "voxelCount": 764,
+  "roles": [
+    "flower_b.light",
+    "ice",
+    "ice.light",
+    "ice.shade",
+    "ink.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Crystal_Up",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 930,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.5,
+        2.5,
+        3.5
+      ],
+      "centre": [
+        0.0,
+        3.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "b467f16e556641ed",
+  "glbHash": "b494ee99ce6a139b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Crystal_Up.glb"
+  },
+  "timings": {
+    "build": 0.014,
+    "mesh": 0.012,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

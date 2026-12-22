@@ -1,0 +1,102 @@
+{
+  "name": "E_Pod_Sugarloaf_Up",
+  "kitId": "E_Pod_Sugarloaf_Up",
+  "def": "tools/voxel/defs/eggs/E_Pod_Sugarloaf.py",
+  "variant": "Up",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 638,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    3.5,
+    2.5,
+    3.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 638,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 844,
+  "roles": [
+    "accent",
+    "flower_b.light",
+    "ink.light",
+    "jelly_blue",
+    "jelly_blue.light",
+    "trim.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Sugarloaf_Up",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 638,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.5,
+        2.5,
+        3.5
+      ],
+      "centre": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "467a6ca39abbecc3",
+  "glbHash": "1c0a94fcd74a39f3",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Sugarloaf_Up.glb"
+  },
+  "timings": {
+    "build": 0.013,
+    "mesh": 0.017,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}
