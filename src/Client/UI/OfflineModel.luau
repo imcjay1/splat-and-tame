@@ -68,7 +68,12 @@ function OfflineModel.amountFit(text: string, rowW: number, heroSize: number, co
 	local room = rowW - 2 * OfflineModel.CLEAR - coin - gap
 	local size = math.floor(math.min(heroSize, room / math.max(1, #text * OfflineModel.GLYPH)))
 	size = math.max(14, size)
-	return size, coin + gap + math.ceil(#text * size * OfflineModel.GLYPH)
+	-- commas, "+" and "1" are far narrower than a digit: counted as full glyphs the pair was reserved too wide, and the
+	-- number (left-aligned in it) read as off-centre
+	local _, commas = string.gsub(text, "[,%.]", "")
+	local _, ones = string.gsub(text, "1", "")
+	local glyphs = #text - commas * 0.6 - ones * 0.35
+	return size, coin + gap + math.ceil(glyphs * size * OfflineModel.GLYPH)
 end
 
 -- Count-up time (A8): 0.6 s under 1K, 1.2 s above.

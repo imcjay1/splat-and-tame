@@ -163,6 +163,12 @@ function PortalPanel.refresh()
 	end
 end
 
+function PortalPanel.setVisible(on: boolean)
+	if gui then
+		(gui :: ScreenGui).Enabled = on
+	end
+end
+
 function PortalPanel.deny()
 	if refs and refs.holder then
 		Motion.shake(refs.holder, { amplitude = 4, flash = false })

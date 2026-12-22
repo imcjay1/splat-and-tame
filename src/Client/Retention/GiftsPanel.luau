@@ -210,7 +210,9 @@ local function spinTab(content: Instance, api: any): { GuiObject }
 	local side = lay.mode == "side"
 	local spinner, tiles
 	if side then
-		spinner, tiles = wheel(row, lay.d, UDim2.fromOffset(lay.status.x - PanelModels.SPIN.sideGap - lay.d, 0), Vector2.zero)
+		-- the arrow stands 8 % of the wheel above its rim: the wheel gives it that much, or it sits on the tabs
+		local up = math.floor(lay.d * 0.08)
+		spinner, tiles = wheel(row, lay.d - up, UDim2.fromOffset(lay.status.x - PanelModels.SPIN.sideGap - lay.d + math.floor(up / 2), up), Vector2.zero)
 	else
 		spinner, tiles = wheel(row, lay.d, UDim2.fromScale(0.5, 0), Vector2.new(0.5, 0))
 	end
