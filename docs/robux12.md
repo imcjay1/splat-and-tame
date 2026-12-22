@@ -67,11 +67,11 @@ How to read the evidence tags: **[R]** Roblox's own documentation or staff post.
 | Id | Name | R$ | What it does | Who and when | Why this price |
 | --- | --- | --- | --- | --- | --- |
 | `StarterSplash` (new) | Starter Splash | **49** | Dribbles the paint pup (k 1.0), **+3 pen slots** for good, 30 min of double coins | First full pen, about minute 8 to 10 | Snipe's New Player Deal is 49. Contents are fixed, so everyone may buy |
-| `BiggerPen` | Bigger Pen | **99** (was 149) | +10 pen slots | Second full pen | The first wall players feel. Throw a Snack charges 79 for +10 |
+| `BiggerPen` | Bigger Pen | **99** (was 149) | +10 pen slots | Second full pen | The first wall players feel. [Throw a Snack](https://www.roblox.com/games/136731976944449), a very small game, charges 79 for +10 |
 | `DoubleCoins` | 2x Coins | **149** (was 199) | Pen income x2, live and offline. Trial on | At a gate they are short for | Snipe 149; range seen 99 to 299 |
 | `AutoTag` | Auto Tag | **199** (was 299) | Reworked: fires while you walk or stand, at half your blaster's rate (never faster than once a second), any direction in range. Never Alphas or flocks. Trial on | Session 2 on, long tagging runs | Auto Throw is 179 to 199 elsewhere |
 | `PetSlots` | +2 Pet Slots | **199** (was 249) | +2 pets at your side | Tapping a full pet slot | Between our coin and VIP passes |
-| `VIP` | VIP | **299** (was 399) | +15% coins (adds in the bonus bracket), +2 h offline cap (12 h ceiling stays), gold name and chat tag, gold paint. **No luck** | Regulars, session 3 on | VIP is 99 to 400 in the games read |
+| `VIP` | VIP | **299** (was 399) | +15% coins (adds in the bonus bracket), +2 h offline cap (12 h ceiling stays), gold name and chat tag, gold paint. **No luck** | Regulars, session 3 on | VIP is 99 to 480 in the games read (Adopt Me 480, Pet Simulator 99 400) |
 | `Rollodillo` (new) | Rollodillo | **299** | Exclusive animal, k 1.5 | The hub podium, any time | Completes a 500 pack with Starter and 2x Coins |
 | `Sledgehog` (new) | Sledgehog | **249** | Winter exclusive, k 1.5. **Leaves the shop 31 Jan 2027, 23:59 UTC** | Launch to end of January | Below the permanent one, because it is seasonal |
 | `FullPaintbox` (new) | The Full Paintbox | **749** | The five boost passes together: Bigger Pen, 2x Coins, Auto Tag, Pet Slots, VIP | Committed players; the top anchor | One by one they cost 945. Hidden once a player owns enough that it no longer saves money |
