@@ -5,10 +5,7 @@ return {
 	title = "Odds",
 	luck = "Luck",
 	tiers = { Normal = "Normal", Gold = "Gold", Rainbow = "Rainbow", Cosmic = "Cosmic" },
-	now = "Now",
-	boosted = "Boost",
 	stand = "Luck +",
 	max = "Max",
-	buy = "Buy",
 	rounded = "Odds per tame, rounded. Luck boosts update them live.",
 }

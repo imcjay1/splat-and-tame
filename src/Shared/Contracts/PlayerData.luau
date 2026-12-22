@@ -967,6 +967,7 @@ export type StoreClient = {
 	day: { utc: number, robux: number, counts: { [string]: number } },
 	podsBlocked: boolean, -- coin pods are refused: a restricted player who has bought coins
 	paidIds: { [string]: boolean }, -- passes this player paid for one by one (not gifts, not the Paintbox)
+	penFull: boolean, -- the pen has been full at least once: the hub's store podiums may appear
 }
 
 export type PetBuffs = { Paint: number, Coins: number, Luck: number, Speed: number, Reach: number }
@@ -1059,7 +1060,7 @@ function PlayerData.storeForClient(st: StoreState?, live: { [string]: any }?): S
 		owned = table.clone(l.owned or {}), trial = table.clone(l.trial or {}), paidIds = table.clone(l.paid or {}),
 		restricted = l.restricted ~= false, policyKnown = l.policyKnown == true, podsBlocked = l.podsBlocked == true,
 		animals = animals, pod = { pulls = table.clone(s.pod.pulls) }, tokens = table.clone(s.tokens), offlineOffer = s.offlineOffer,
-		day = { utc = s.day.utc, robux = s.day.robux, counts = table.clone(s.day.counts) },
+		day = { utc = s.day.utc, robux = s.day.robux, counts = table.clone(s.day.counts) }, penFull = s.offers.seen.PenFull == true,
 	}
 end
 

@@ -33,6 +33,7 @@ local PassService = require(script.Parent.PassService)
 local GiftService = require(script.Parent.GiftService)
 local ServerBoosts = require(script.Parent.ServerBoosts)
 local Policy = require(script.Parent.Policy)
+local VipLook = require(script.Parent.VipLook)
 
 local Commerce = {}
 
@@ -136,9 +137,6 @@ local function useGrant(player: Player, product: any, data: any)
 		saved = ServerBoosts.use(player, data.token) <= 0
 	elseif data.giftId ~= nil then
 		task.spawn(GiftService.deliver, player, data.giftId)
-	end
-	if saved then
-		Net.fire("Notify", player, "StoreSaved", { productId = product.id })
 	end
 	Net.fire("StoreGrant", player, product.id, data, saved)
 end
@@ -482,7 +480,12 @@ local function subscribeOffers()
 	Events.server:on(N.PenFull, function(p: any)
 		local d = ds.get(p.player)
 		if d ~= nil then
-			d.store.offers.seen.PenFull = true
+			if d.store.offers.seen.PenFull ~= true then
+				ds.act(p.player, function(s: any)
+					ds.engine.store(s).offers.seen.PenFull = true
+					s.queue.dirty.store = true -- the client opens the hub podiums from this
+				end)
+			end
 			offer(p.player, "PenFull")
 		end
 	end)
@@ -596,6 +599,7 @@ function Commerce.start()
 		if trialEvent ~= nil then
 			log(player, "PassTrial", 1, { passId, trialEvent })
 		end
+		VipLook.apply(player, ds)
 		if passId == "PetSlots" or passId == "FullPaintbox" or Store.passAnimals[passId] ~= nil then
 			recomputePets(player)
 		end
@@ -609,7 +613,9 @@ function Commerce.start()
 	Net.onInvoke("StoreOdds", onStoreOdds)
 	Net.onInvoke("StoreUse", onStoreUse)
 	Net.onEvent("OfferAnswer", onOfferAnswer)
+	VipLook.start()
 	Events.server:on(Events.Names.GiftReceived, function(p: any)
+		VipLook.apply(p.player, ds)
 		recomputePets(p.player)
 	end)
 
@@ -619,6 +625,7 @@ function Commerce.start()
 		task.spawn(function()
 			PassService.checkAll(player)
 			if ds.waitForData(player) ~= nil then
+				VipLook.apply(player, ds) -- a gifted VIP has no pass answer to wait for
 				GiftService.resume(player)
 			end
 		end)

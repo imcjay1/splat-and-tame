@@ -26,7 +26,7 @@ local TAB_LABELS: { [string]: { string } } = {
 	index = ISLAND_TABS,
 	map = { "Puffmeadow", "Sugar Shelf", "Glassreach", "Thunderhead" },
 	daily = { "Daily", "Gifts", "Spin" },
-	shop = { "Passes", "Boosts", "Eggs", "Blasters" },
+	shop = { "Store", "Eggs", "Blasters" },
 	quests = { "Today", "Rush Stage 6", "Weekly" },
 }
 

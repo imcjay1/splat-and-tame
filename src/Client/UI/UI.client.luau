@@ -167,7 +167,10 @@ end)
 Hud.init(root)
 Toasts.init(root)
 Banners.init(root)
-Offers.init(root)
+local function openShop(args: any)
+	Panels.open("shop", args)
+end
+Offers.init(root, openShop)
 BusierOffer.init(root)
 Panels.init(root, {
 	-- pass 9: a pod the player just bought plays the egg hatch (the rolls are already the server's)
@@ -549,6 +552,10 @@ local notifyCtx: NotifyPrep.Ctx = {
 		local c = Deps.Config.CreatureById[id]
 		return if c then c.displayName else nil
 	end,
+	itemName = function(id: string): string?
+		local p = Deps.Config.ProductById[id]
+		return if p then p.displayName else nil
+	end,
 	petName = function(uid: string): string?
 		local s = ClientState.get()
 		for _, p in if s then s.pen else {} do
@@ -856,11 +863,24 @@ Net.onEvent("LifeSign", function(text: any)
 	end
 end)
 
+-- robux12 store: pop-ups, the thank-you card and server boosts, the hub podiums, the VIP chat tag
 Net.onEvent("OfferTrigger", function(offerId: string, reason: string)
 	if type(offerId) == "string" and type(reason) == "string" then
 		Offers.show(offerId, reason)
 	end
 end)
+do
+	local Store = UI:WaitForChild("Store")
+	local StorePage: any = require(Store:WaitForChild("StorePage"))
+	local Thanks: any = require(Store:WaitForChild("Thanks"))
+	local Podiums: any = require(Store:WaitForChild("Podiums"))
+	local VipTag: any = require(Store:WaitForChild("VipTag"))
+	Thanks.init(root, function(): boolean
+		return Panels.current() == "shop" and StorePage.isLive()
+	end, StorePage.showResult)
+	Podiums.init(openShop)
+	VipTag.init()
+end
 
 ------------------------------------------------------------------------ state-driven bits
 task.spawn(function()

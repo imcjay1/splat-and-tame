@@ -25,7 +25,7 @@ local Store = {
 	},
 
 	starter = { penSlots = 3, doubleCoinsMinutes = 30 },
-	vip = { coinBonus = 0.15, offlineHours = 2 },
+	vip = { coinBonus = 0.15, offlineHours = 2, paint = 0xFFD02E }, -- paint: every VIP paints in this gold
 	-- What The Full Paintbox contains, in the order it is listed.
 	paintbox = { "BiggerPen", "DoubleCoins", "AutoTag", "PetSlots", "VIP" },
 	-- Pass id -> the exclusive animal it brings while it is owned.

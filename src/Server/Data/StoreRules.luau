@@ -276,6 +276,16 @@ function StoreRules.install(E: Dict, host: Dict)
 		end
 	end
 
+	-- DevHooks "storereset" (Studio only, Commerce.devReset): as if this player had never bought anything.
+	function E.storeReset(s: Dict, ctx: Dict)
+		for id in table.clone(st(s).animals) do
+			removeAnimal(s, id)
+		end
+		s.data.store = PlayerData.emptyStore()
+		s.passRaw = {}
+		E.refreshPasses(s, ctx)
+	end
+
 	-------------------------------------------------------------------- policy
 	-- restricted: PolicyService said so, or could not be read. nil (not read yet) counts as restricted everywhere.
 	function E.setStorePolicy(s: Dict, restricted: boolean)
