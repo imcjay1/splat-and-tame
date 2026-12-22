@@ -8,7 +8,7 @@ local wt=img(140300580748594)
 if wt then local w=f.TempestWhale w:SetAttribute("Tex_Base",wt) for _,d in w:GetDescendants() do if d:IsA("MeshPart") then d.TextureID=wt end end end
 table.insert(out,"whale tex "..tostring(wt))
 local tex=img(81216910594701) if not tex then return "NO RAY IMAGE" end
-local src for _,d in RS.CatchingAnimalsPack:GetDescendants() do if d:IsA("Model") and d:GetAttribute("AnimalId")=="MantaRay" then src=d break end end
+local src for _,d in (RS:FindFirstChild("CatchingAnimalsPack") or game.ServerStorage.CatchingAnimalsPack):GetDescendants() do if d:IsA("Model") and d:GetAttribute("AnimalId")=="MantaRay" then src=d break end end
 local old=f:FindFirstChild("AuroraRay") if old then old:Destroy() end
 local m=src:Clone() m.Name="AuroraRay"
 for _,a in {"Tex_Golden","Tex_Crystal","Tex_Fossil","DisplayName"} do m:SetAttribute(a,nil) end

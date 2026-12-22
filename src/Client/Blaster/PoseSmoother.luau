@@ -19,6 +19,7 @@ local HitStop = require(script.Parent.HitStop)
 
 local RATE = 18
 local SNAP_DISTANCE = 20
+local FAR = 160 -- studs from the camera
 
 local PoseSmoother = {}
 
@@ -58,6 +59,8 @@ end
 
 local function step(dt: number)
 	local a = Smoothing.alpha(dt, RATE)
+	local camera = Workspace.CurrentCamera
+	local eye = if camera then camera.CFrame.Position else Vector3.zero
 	for root, e in entries do
 		if not root.Parent then
 			entries[root] = nil
@@ -73,10 +76,19 @@ local function step(dt: number)
 				end
 			end
 			-- pass 9 crit hit-stop: the shown pose holds for a few frames, then eases on
-			if e.shown ~= e.target and HitStop.scale(root.Parent) > 0 then
-				e.shown = e.shown:Lerp(e.target, a)
+			-- 22 Dec (phones): a creature that stands still is not written at all, and one too far off to see it step
+			-- is left where the server put it. Each write re-places every part of the animal.
+			if e.shown ~= e.target then
+				if (e.target.Position - eye).Magnitude > FAR then
+					e.shown = e.target
+				elseif HitStop.scale(root.Parent) > 0 then
+					e.shown = e.shown:Lerp(e.target, a)
+					if not Smoothing.differs(e.shown, e.target) then
+						e.shown = e.target
+					end
+				end
+				root.CFrame = e.shown
 			end
-			root.CFrame = e.shown
 		end
 	end
 end

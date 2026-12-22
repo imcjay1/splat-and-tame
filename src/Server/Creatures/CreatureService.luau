@@ -1317,8 +1317,19 @@ function CreatureService.spawnReservedNear(player: Player, rarityWeights: { [str
 	-- 18 to 28 studs from the player, on the ground, with its own small wander box there
 	local angle = rand() * math.pi * 2
 	local dist = 18 + rand() * 10
-	local x, z = root.Position.X + math.cos(angle) * dist, root.Position.Z + math.sin(angle) * dist
-	local ground = groundAt(x, root.Position.Y + 10, z, root.Position.Y - 3)
+	local fromX, fromY, fromZ = root.Position.X, root.Position.Y, root.Position.Z
+	if not stageId then
+		-- 22 Dec: nothing wild turns up among the plots. A lure or pity animal for a player at home waits on the first
+		-- stage, at the end nearest them (just over the bridge).
+		local first = stageStates[Config.Stages[1].id]
+		if first and #first.zones > 0 then
+			local zn = first.zones[(Zones.nearest(first.zones, fromX, fromZ))]
+			fromX, fromZ = math.clamp(fromX, zn.cx - zn.hx, zn.cx + zn.hx), math.clamp(fromZ, zn.cz - zn.hz, zn.cz + zn.hz)
+			fromY, dist = Zones.floorY(zn) + 3, 4 + rand() * 6
+		end
+	end
+	local x, z = fromX + math.cos(angle) * dist, fromZ + math.sin(angle) * dist
+	local ground = groundAt(x, fromY + 10, z, fromY - 3)
 	local zone = Zones.make(x, ground + 4, z, 40, 8, 40, 0)
 	local lifetime = if source == "Pity" then PITY_LIFETIME else LURE_LIFETIME
 	spawnCreature({
@@ -2501,7 +2512,7 @@ local function playerHighestStage(p: Player): number
 end
 
 -- Golden Flock per stage (world spec 3.4): perPlayer creatures in each player's current stage, in the
--- hub ring for players at home, capped at FLOCK.maxCount in total. Members use their stage's species,
+-- first stage for players at home (22 Dec), capped at FLOCK.maxCount in total. Members use their stage's species,
 -- toughness and incomeScale (via stageOrder).
 -- Where the flock gathers: the stage's FlockNest (tag FlockNest, attribute StageId), or at home the hub
 -- fountain's FlockRing (tag FlockRing, else the part named FlockRing under Workspace.Hub; attribute
@@ -2583,9 +2594,12 @@ local function spawnStageFlock(): number
 			local bMinX: number?, bMaxX: number?, bMinZ: number?, bMaxZ: number?, refY: number? = nil, nil, nil, nil, nil
 			local zones: { Zones.Zone } = state.zones
 			if isHome then
-				bMinX, bMaxX, bMinZ, bMaxZ, refY = gatherArea(nil)
-				if not bMinX then
-					bMinX, bMaxX, bMinZ, bMaxZ, refY = hubBounds(true) -- no FlockRing built: the old flyover
+				-- 22 Dec: never over the plots. Players at home get their flock on the first stage, just over the bridge.
+				local first = stageStates[Config.Stages[1].id]
+				local z1 = if first then first.zones[1] else nil
+				bMinX, bMaxX, bMinZ, bMaxZ, refY = gatherArea(Config.Stages[1].id, if z1 then z1.cx else nil, if z1 then z1.cz else nil)
+				if not bMinX and z1 then
+					bMinX, bMaxX, bMinZ, bMaxZ, refY = z1.cx - z1.hx, z1.cx + z1.hx, z1.cz - z1.hz, z1.cz + z1.hz, Zones.floorY(z1)
 				end
 				if bMinX and bMaxX and bMinZ and bMaxZ and refY then
 					zones = { Zones.make((bMinX + bMaxX) * 0.5, refY, (bMinZ + bMaxZ) * 0.5, bMaxX - bMinX, 4, bMaxZ - bMinZ, 0) }
@@ -2925,7 +2939,7 @@ local function onPlayerRemoving(player: Player)
 	alphaStates[player.UserId] = nil -- after the removals above, which touch it
 end
 
--- pass 11 QA2: starters beside the pad until the first gate opens (Config.FirstSession.home, Logic/HomeStart). One
+-- The one starter after the first tame, beside the pad (Config.FirstSession.home, Logic/HomeStart). One
 -- per pass (maintainPlayers runs about every second), so they trickle in instead of popping together.
 Big1.homeStarters = function(p: Player, data: any)
 	local home = (Config.FirstSession :: any).home

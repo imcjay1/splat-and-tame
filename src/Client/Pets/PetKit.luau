@@ -11,6 +11,8 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local ClipLib = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Clips"):WaitForChild("ClipLib")) :: any
+
 local PetKit = {}
 
 local RETRY_SECONDS = 10
@@ -26,10 +28,8 @@ local function lookup(): any
 		return nil
 	end
 	lastLookup = now
-	local pack = ReplicatedStorage:FindFirstChild("CatchingAnimalsPack")
-	local kitFolder = pack and pack:FindFirstChild("Kit")
-	local mod = kitFolder and kitFolder:FindFirstChild("VoxelAnimalKit")
-	if mod and mod:IsA("ModuleScript") then
+	local mod = ClipLib.kitModule()
+	if mod then
 		local ok, result = pcall(require, mod)
 		if ok and type(result) == "table" then
 			kit = result

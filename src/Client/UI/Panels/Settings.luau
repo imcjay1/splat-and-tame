@@ -51,6 +51,19 @@ do
 	end
 end
 
+-- 22 Dec: the automatic Low effects for slow phones (src/Client/World/DeviceTuning), optional the same way.
+local DeviceTuning: any = nil
+do
+	local world = script.Parent.Parent.Parent:FindFirstChild("World")
+	local mod = world and world:FindFirstChild("DeviceTuning")
+	if mod then
+		local ok, m = pcall(require, mod)
+		if ok then
+			DeviceTuning = m
+		end
+	end
+end
+
 -- Pass 9 audio: the volume rows' model and layout, and the step rule (src/Client/Audio), optional the same way.
 local VolumeRows: any = nil
 local SoundLogic: any = nil
@@ -162,6 +175,9 @@ return {
 					Motion.setReduced(on)
 				elseif def.key == "lowEffects" then
 					Motion.setLowEffects(on)
+					if DeviceTuning then
+						DeviceTuning.userChose() -- the player's own choice beats the automatic one
+					end
 				end
 			end })
 		end

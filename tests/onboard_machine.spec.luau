@@ -35,7 +35,7 @@ end
 
 t.test("17 steps, section 7 order", function()
 	t.eq(N, 17)
-	local want = { "Welcome", "FirstShot", "FirstTame", "PenIntro", "CrossBridge", "TameFive", "FirstUpgrade", "OpenGate", "AwayEarnings", "QuestsIntro", "SkillsIntro", "OpenGate3", "PetsIntro", "PetHelps", "OpenGate4", "PetUpgradeIntro", "GoalChip" }
+	local want = { "Welcome", "FirstShot", "FirstTame", "PenIntro", "FirstUpgrade", "CrossBridge", "TameFive", "OpenGate", "AwayEarnings", "QuestsIntro", "SkillsIntro", "OpenGate3", "PetsIntro", "PetHelps", "OpenGate4", "PetUpgradeIntro", "GoalChip" }
 	for i, id in want do
 		t.eq(STEPS[i].id, id)
 	end
@@ -95,17 +95,18 @@ t.test("the first tame skips straight to PenIntro", function()
 	t.eq(r.saved, idx("PenIntro"))
 end)
 
-t.test("five tames at home, upgrade, gate in order", function()
+t.test("upgrade at the pad, over the bridge, five tames, gate in order", function()
 	local seen, completed = {}, {}
 	completed.PenIntro = true
 	local r = run(fresh({ tames = 1 }), idx("PenIntro"), seen, completed)
-	-- pass 11 QA2: the bridge walk is skipped once the first tame lands (starters keep spawning at home)
-	t.eq(STEPS[r.active :: number].id, "TameFive")
-	r = run(fresh({ tames = 5 }), r.saved, seen, completed)
-	t.eq(STEPS[r.active :: number].id, "TameFive")
-	r = run(fresh({ tames = 6 }), r.saved, seen, completed)
+	-- 22 Dec: the first upgrade while still at the pad, then the arrow leads to the island, where the animals are
 	t.eq(STEPS[r.active :: number].id, "FirstUpgrade")
 	M.apply(STEPS, r.active, "UpgradeBought", false, seen, completed)
+	r = run(fresh({ tames = 2, upgrades = { FireRate = 2 } }), r.saved, seen, completed)
+	t.eq(STEPS[r.active :: number].id, "CrossBridge")
+	M.apply(STEPS, r.active, "StageEntered:Meadow_01", false, seen, completed)
+	r = run(fresh({ tames = 5, upgrades = { FireRate = 2 } }), r.saved, seen, completed)
+	t.eq(STEPS[r.active :: number].id, "TameFive")
 	r = run(fresh({ tames = 6, upgrades = { FireRate = 2 } }), r.saved, seen, completed)
 	t.eq(STEPS[r.active :: number].id, "OpenGate")
 	r = run(fresh({ tames = 7, stage = 2, upgrades = { FireRate = 2 } }), r.saved, seen, completed)

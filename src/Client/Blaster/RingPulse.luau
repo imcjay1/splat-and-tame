@@ -6,6 +6,7 @@
 local RunService = game:GetService("RunService")
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) :: any
@@ -14,7 +15,9 @@ local StateView = require(script.Parent.StateView)
 
 local RingPulse = {}
 
+local FAR = 120 -- studs from the camera: past this the ring keeps its last glow
 local rings: { [Model]: { BasePart } } = {}
+local shown: { [Model]: number } = {} -- the glow last written, so only a change is
 local started = false
 local accumulator = 0
 
@@ -56,11 +59,15 @@ local function step(dt: number)
 	accumulator = 0
 	local low = StateView.lowEffects()
 	local t = os.clock()
+	local value = if low then 0.25 else math.floor(Smoothing.pulse(t, 0.05, 0.55, 3) * 40 + 0.5) / 40
+	local camera = Workspace.CurrentCamera
+	local eye = if camera then camera.CFrame.Position else Vector3.zero
 	for model, parts in rings do
 		if not model.Parent then
 			rings[model] = nil
-		else
-			local value = if low then 0.25 else Smoothing.pulse(t, 0.05, 0.55, 3)
+			shown[model] = nil
+		elseif shown[model] ~= value and (parts[1].Position - eye).Magnitude < FAR then
+			shown[model] = value
 			for _, p in parts do
 				p.Transparency = value
 			end
@@ -80,6 +87,7 @@ function RingPulse.start()
 	CollectionService:GetInstanceRemovedSignal(World.Tags.LiveCreature):Connect(function(inst)
 		if inst:IsA("Model") then
 			rings[inst] = nil
+			shown[inst] = nil
 		end
 	end)
 	RunService.RenderStepped:Connect(step)

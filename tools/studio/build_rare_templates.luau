@@ -7,7 +7,7 @@ local n=0
 for _,col in {{"VeinsTeal","3FE0D0",0},{"VeinsYellow","FFE14D",9}} do n=0 for _,sx in {-1,1} do for i=1,16 do n+=1 table.insert(S.TempestWhale.parts,{col[1].."_"..n,"Body",sx*10.14,ys[i],zs[i]+col[3],0.78,2.28,2.28,col[2],"N"}) end end end
 for i=1,18 do local a=math.rad(180-20*(i-1)) table.insert(S.HaloRam.parts,{"HaloRing_"..i,"Head",1.58*math.cos(a),5.04,0.1+1.58*math.sin(a),0.83,0.59,0.83,"FF4FA3","N"}) end
 local MAT={G=Enum.Material.Glass,S=Enum.Material.SmoothPlastic,N=Enum.Material.Neon}
-local function find(an) for _,d in RS.CatchingAnimalsPack:GetDescendants() do if d:IsA("Model") and d:GetAttribute("AnimalId")==an then return d end end end
+local function find(an) for _,d in (RS:FindFirstChild("CatchingAnimalsPack") or game.ServerStorage.CatchingAnimalsPack):GetDescendants() do if d:IsA("Model") and d:GetAttribute("AnimalId")==an then return d end end end
 local rep={}
 for id,sp in S do
  local ok,am=pcall(IS.LoadAsset,IS,sp.decal);local dc=ok and am:FindFirstChildWhichIsA("Decal",true);local tex=dc and dc.Texture;if ok then am:Destroy() end

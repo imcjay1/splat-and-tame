@@ -1,23 +1,24 @@
 --!strict
 -- Pass 11 QA2: the first minutes stay at home (Config.FirstSession.home). A Studio retest of main 620bd5eb found that
 -- after the first tame nothing respawned near the plot and the guide sent the player ~212 studs to the Clover Steps
--- gate. Until the tutorial gate opens, starters keep appearing in the plot's start zone, and that gate can be opened
+-- gate. Since 22 Dec only the first few animals (untilTames) come to the pad; the rest are on the islands. The first gate can be opened
 -- from beside the spawn pad. Pure (no requires, no Roblox globals): the server runs it, Lune tests it.
 
 local HomeStart = {}
 
-export type Cfg = { enabled: boolean, creatures: number, untilStage: number, nearStuds: number, minStuds: number, maxStuds: number, gateStuds: number }
+export type Cfg = { enabled: boolean, creatures: number, untilStage: number, untilTames: number, nearStuds: number, minStuds: number, maxStuds: number, gateStuds: number }
 
 local function num(v: any, d: number): number
 	return if type(v) == "number" then v else d
 end
 
--- True while the home phase runs for this save: the account has made its first tame and the tutorial gate is shut.
+-- True while the home phase runs for this save: the first tame is made, fewer than untilTames are, and the gate is shut.
 function HomeStart.active(cfg: Cfg?, highestStage: number?, tames: number?): boolean
 	if not cfg or not cfg.enabled then
 		return false
 	end
-	return num(highestStage, 1) < cfg.untilStage and num(tames, 0) >= 1
+	local n = num(tames, 0)
+	return num(highestStage, 1) < cfg.untilStage and n >= 1 and n < num(cfg.untilTames, 2)
 end
 
 -- How many starters to add now: the target count less the live ones, and none when the player has walked away from

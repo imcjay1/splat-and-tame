@@ -22,6 +22,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local World = require(Shared:WaitForChild("Contracts"):WaitForChild("World")) :: any
+local ClipLib = require(Shared:WaitForChild("Clips"):WaitForChild("ClipLib")) :: any
 local Net = require(Shared:WaitForChild("Contracts"):WaitForChild("Net")) :: any
 local Config = require(Shared:WaitForChild("Config")) :: any
 local Blaster = script.Parent.Parent:WaitForChild("Blaster")
@@ -184,10 +185,8 @@ local kitAt = -10
 local function animationKit(): any
 	if not kit and os.clock() - kitAt > 10 then
 		kitAt = os.clock()
-		local pack = ReplicatedStorage:FindFirstChild("CatchingAnimalsPack")
-		local folder = pack and pack:FindFirstChild("Kit")
-		local mod = folder and folder:FindFirstChild("VoxelAnimalKit")
-		if mod and mod:IsA("ModuleScript") then
+		local mod = ClipLib.kitModule()
+		if mod then
 			local ok, result = pcall(require, mod)
 			if ok and type(result) == "table" then
 				kit = result
@@ -202,17 +201,8 @@ local function clipLength(c: Creature, name: string): number
 	if cached then
 		return cached
 	end
-	local folder = c.model:FindFirstChild("Clips")
-	local clip = folder and folder:FindFirstChild(name)
-	local best = 0
-	if clip then
-		for _, f in clip:GetChildren() do
-			if f:IsA("Keyframe") then
-				best = math.max(best, f.Time)
-			end
-		end
-		best = math.max(best, 0.1)
-	end
+	local folder = ClipLib.source(c.model)
+	local best = if ClipLib.find(c.model, name) then math.max(ClipLib.length(c.model, name), 0.1) else 0
 	-- not cached while the folder is missing: it may still be on its way
 	if folder then
 		c.clips[name] = best

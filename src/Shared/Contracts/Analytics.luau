@@ -21,8 +21,9 @@ Analytics.Funnel = {
 	{ step = 5, name = "FirstTame", clientReported = false, targetSeconds = 20 },
 	{ step = 6, name = "FirstIncome", clientReported = false, targetSeconds = 60 },
 	{ step = 7, name = "GoalCardSeen", clientReported = true },
-	{ step = 8, name = "ThirdTame", clientReported = false },
-	{ step = 9, name = "FirstUpgrade", clientReported = false, targetSeconds = 120 },
+	-- 22 Dec: the first upgrade now comes before the bridge, the third tame after it (the mark only ever goes up)
+	{ step = 8, name = "FirstUpgrade", clientReported = false, targetSeconds = 120 },
+	{ step = 9, name = "ThirdTame", clientReported = false },
 	-- World spec 7.5: was SecondIslandUnlocked; now fires when Meadow_03 (Mushroom Hollow) opens.
 	{ step = 10, name = "Stage3Unlocked", clientReported = false, targetSeconds = 180 },
 	{ step = 11, name = "FiveMinutesPlayed", clientReported = false, targetSeconds = 300 },

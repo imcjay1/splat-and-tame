@@ -19,7 +19,7 @@ local Engine = {}
 
 -- Step 10 is Stage3Unlocked since world spec 7.5 (it was "second island unlocked"): it fires when Meadow_03 opens.
 Engine.Funnel = {
-	FirstShot = 3, FirstHit = 4, FirstTame = 5, FirstIncome = 6, ThirdTame = 8, FirstUpgrade = 9,
+	FirstShot = 3, FirstHit = 4, FirstTame = 5, FirstIncome = 6, FirstUpgrade = 8, ThirdTame = 9,
 	Stage3Unlocked = 10, FiveMinutesPlayed = 11, PenFull = 12, FirstFlockTame = 13, TenMinutesPlayed = 14,
 }
 local STAGE3_ORDER = 3
