@@ -1,0 +1,118 @@
+{
+  "name": "S_Catch_Bucket",
+  "kitId": "S_Catch_Bucket",
+  "def": "tools/voxel/defs/signs/S_Catch.py",
+  "variant": "Bucket",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 122,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    8,
+    12,
+    8
+  ],
+  "span": 12,
+  "footprintStuds": [
+    4.0,
+    6.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    6.0,
+    3.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 122,
+  "budget": 300,
+  "overBudget": false,
+  "voxelCount": 276,
+  "roles": [
+    "jelly_lime",
+    "metal",
+    "metal.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Catch_Bucket",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 72,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        6.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Catch_Bucket_JellyLime",
+      "material": "Glass",
+      "textured": true,
+      "tris": 50,
+      "transparency": 0.25,
+      "role": "jelly_lime",
+      "size": [
+        3.0,
+        1.5,
+        3.5
+      ],
+      "centre": [
+        0.0,
+        2.75,
+        -0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "59616116c8dd2452",
+  "glbHash": "97ea0cd4ce66c31c",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Catch_Bucket.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

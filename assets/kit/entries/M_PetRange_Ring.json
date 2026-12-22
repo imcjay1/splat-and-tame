@@ -1,0 +1,106 @@
+{
+  "name": "M_PetRange_Ring",
+  "kitId": "M_PetRange_Ring",
+  "def": "tools/voxel/defs/machines/M_PetRange.py",
+  "variant": "Ring",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 176,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    32,
+    12
+  ],
+  "span": 32,
+  "footprintStuds": [
+    10.0,
+    16.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    0.5,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -10.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 176,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 36,
+  "roles": [
+    "glow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PetRange_Ring_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 176,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        6.0,
+        0.5,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        10.75,
+        0.0
+      ],
+      "colour": {
+        "hub": "#FFE9A0",
+        "meadow_a": "#FFE9A0",
+        "candy_a": "#8FF0D0",
+        "crystal_a": "#9AD8FF",
+        "storm_a": "#3FE0D0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "c98dd522570755b6",
+  "glbHash": "e32839c395b20a10",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PetRange_Ring.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

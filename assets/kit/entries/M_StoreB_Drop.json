@@ -1,0 +1,97 @@
+{
+  "name": "M_StoreB_Drop",
+  "kitId": "M_StoreB_Drop",
+  "def": "tools/voxel/defs/machines/M_StoreB.py",
+  "variant": "Drop",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 24,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    8,
+    16
+  ],
+  "span": 16,
+  "footprintStuds": [
+    8.0,
+    4.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    1.0,
+    1.5,
+    1.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 24,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 9,
+  "roles": [
+    "accent",
+    "accent.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_StoreB_Drop",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 24,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        1.0,
+        1.5,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        2.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "2dbe9f9e120078a7",
+  "glbHash": "d39b0c58d97d6307",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_StoreB_Drop.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

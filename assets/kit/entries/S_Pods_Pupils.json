@@ -1,0 +1,97 @@
+{
+  "name": "S_Pods_Pupils",
+  "kitId": "S_Pods_Pupils",
+  "def": "tools/voxel/defs/signs/S_Pods.py",
+  "variant": "Pupils",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 24,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    8,
+    3,
+    2
+  ],
+  "span": 8,
+  "footprintStuds": [
+    4.0,
+    1.5,
+    1.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    1.0,
+    0.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.5,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 24,
+  "budget": 40,
+  "overBudget": false,
+  "voxelCount": 4,
+  "roles": [
+    "ink"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Pods_Pupils",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 24,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.0,
+        1.0,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        0.5,
+        -0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "69e913c91ed63d77",
+  "glbHash": "108fb49be3671630",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Pods_Pupils.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

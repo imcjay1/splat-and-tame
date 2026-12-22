@@ -1,0 +1,100 @@
+{
+  "name": "E_Pod_Candy_Low",
+  "kitId": "E_Pod_Candy_Low",
+  "def": "tools/voxel/defs/eggs/E_Pod_Candy.py",
+  "variant": "Low",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1166,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    3.0,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1166,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 1408,
+  "roles": [
+    "accent",
+    "accent.shade",
+    "cloth.light",
+    "ink.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Candy_Low",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1166,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        3.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "c4d005d2de6de36d",
+  "glbHash": "96dbd77d91ab3e73",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Candy_Low.glb"
+  },
+  "timings": {
+    "build": 0.007,
+    "mesh": 0.011,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

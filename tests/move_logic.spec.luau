@@ -255,4 +255,9 @@ t.test("SetSprint remote: C2S boolean, rate-limited, owned by World", function()
 	t.eq(r.owner, "World")
 end)
 
+t.test("ring12: a bridge is a run, and the maximum still holds", function()
+	t.near(MovementLogic.resolve(Movement, 0, cap, false, true), Movement.baseWalkSpeed * Movement.bridgeMultiplier, 1e-9)
+	t.eq(MovementLogic.resolve(Movement, cap, cap, true, true), Movement.maxWalkSpeed)
+end)
+
 return t.finish()

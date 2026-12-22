@@ -1,0 +1,150 @@
+{
+  "name": "M_FireRate_Gun",
+  "kitId": "M_FireRate_Gun",
+  "def": "tools/voxel/defs/machines/M_FireRate.py",
+  "variant": "Gun",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 112,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    30,
+    12
+  ],
+  "span": 30,
+  "footprintStuds": [
+    10.0,
+    15.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    3.5,
+    4.0
+  ],
+  "pivotOffset": [
+    3.0,
+    -12.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 112,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 340,
+  "roles": [
+    "glow",
+    "gold",
+    "jelly",
+    "metal",
+    "orange",
+    "scorch",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_FireRate_Gun",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 106,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        3.5,
+        4.0
+      ],
+      "centre": [
+        -3.0,
+        12.25,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_FireRate_Gun_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 4,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        1.5,
+        2.0,
+        0.0
+      ],
+      "centre": [
+        -2.75,
+        12.5,
+        2.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_FireRate_Gun_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 2,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        2.0,
+        0.0,
+        3.0
+      ],
+      "centre": [
+        -3.0,
+        14.0,
+        0.0
+      ],
+      "colour": {
+        "hub": "#FFE9A0",
+        "meadow_a": "#FFE9A0",
+        "candy_a": "#8FF0D0",
+        "crystal_a": "#9AD8FF",
+        "storm_a": "#3FE0D0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "8367b7298fa314cf",
+  "glbHash": "21860aec5ef9dfd4",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_FireRate_Gun.glb"
+  },
+  "timings": {
+    "build": 0.004,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

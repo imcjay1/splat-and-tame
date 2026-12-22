@@ -1,0 +1,100 @@
+{
+  "name": "E_Pod_Fizz_Up",
+  "kitId": "E_Pod_Fizz_Up",
+  "def": "tools/voxel/defs/eggs/E_Pod_Fizz.py",
+  "variant": "Up",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 790,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    2.0,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 790,
+  "budget": 1700,
+  "overBudget": false,
+  "voxelCount": 704,
+  "roles": [
+    "cloth2.light",
+    "ink.light",
+    "orange",
+    "orange.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Fizz_Up",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 790,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        2.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        4.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "8c629ebff35f36ce",
+  "glbHash": "dc88cfb680666847",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Fizz_Up.glb"
+  },
+  "timings": {
+    "build": 0.023,
+    "mesh": 0.009,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

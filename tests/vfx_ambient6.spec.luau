@@ -42,7 +42,7 @@ end)
 t.test("just outside an island's bounds still counts as that island", function()
 	local b = byId.Storm.bounds
 	t.eq(IR.particleIsland("Home", b.max.x + 30, byId.Storm.origin.y + 20, (b.min.z + b.max.z) / 2, islands, stagesById), "Storm")
-	t.eq(IR.particleIsland("Home", b.max.x + 500, byId.Storm.origin.y + 20, (b.min.z + b.max.z) / 2, islands, stagesById), nil)
+	t.eq(IR.particleIsland("Home", b.min.x - 500, byId.Storm.origin.y + 20, (b.min.z + b.max.z) / 2, islands, stagesById), nil)
 end)
 
 t.test("island bounds never overlap, so one camera point means one island", function()

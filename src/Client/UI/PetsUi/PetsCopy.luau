@@ -181,6 +181,7 @@ PetsCopy.codes = {
 	Equipped = "Take it off your team first",
 	Favourite = "Favourites are kept safe. Unlock it first",
 	NotEquipped = "That pet is not on your team",
+	Exclusive = "Exclusive animals always stay with you",
 }
 
 -- Pass 10: multi-select (Pets panel). Plain words; {placeholders} by PetsCopy.render.

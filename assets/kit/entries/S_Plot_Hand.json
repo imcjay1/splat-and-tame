@@ -1,0 +1,100 @@
+{
+  "name": "S_Plot_Hand",
+  "kitId": "S_Plot_Hand",
+  "def": "tools/voxel/defs/signs/S_Plot.py",
+  "variant": "Hand",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 168,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    14,
+    16,
+    6
+  ],
+  "span": 16,
+  "footprintStuds": [
+    7.0,
+    8.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    7.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 168,
+  "budget": 420,
+  "overBudget": false,
+  "voxelCount": 584,
+  "roles": [
+    "jelly.light",
+    "jelly_blue",
+    "jelly_blue.light",
+    "jelly_blue.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Plot_Hand_JellyBlue",
+      "material": "Glass",
+      "textured": true,
+      "tris": 168,
+      "transparency": 0.25,
+      "role": "jelly_blue",
+      "size": [
+        6.0,
+        7.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        3.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "74918d6f4ee40830",
+  "glbHash": "83a44e9ba5ab83c9",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Plot_Hand.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.07,
+    "render": 0.0
+  }
+}

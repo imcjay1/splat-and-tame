@@ -53,6 +53,9 @@ local PenFlight = require(script.Parent.PenFlight)
 local PenPose = require(script.Parent.PenPose)
 local PenBudget = require(script.Parent.PenBudget)
 local PenFx = require(script.Parent.PenFx)
+local Fx = script.Parent.Parent:WaitForChild("Fx")
+local TrickLogic = require(Fx:WaitForChild("TrickLogic"))
+local Veil = require(Fx:WaitForChild("Veil"))
 
 local PenController = {}
 
@@ -132,6 +135,8 @@ type Creature = {
 	loopKey: string,
 	clipSerial: number,
 	onceUntil: number,
+	veil: Veil.Veil?, -- only while a Trick with one plays (Blendle)
+	trickFrom: number,
 
 	tier: string,
 	slowAcc: number,
@@ -168,6 +173,11 @@ local tickCount = 0
 local lastCamPos = Vector3.zero
 
 local low, reduced = false, false
+
+-- robux12: the bought animals' Trick. Only this player's own, only the nearest one, and only as its plinth turn, so the
+-- pen never has more going on than its budget (PenBudget.nextStar) already allows.
+local trickster: number? = nil -- the id of the one that may
+local nextTrickAt = 0
 
 local function colour3(hex: number): Color3
 	return Color3.fromRGB(bit32.extract(hex, 16, 8), bit32.extract(hex, 8, 8), bit32.extract(hex, 0, 8))
@@ -213,6 +223,10 @@ end
 local function writeClip(c: Creature, name: string, looped: boolean, speed: number)
 	c.clipSerial += 1
 	local m = c.model
+	if c.veil then
+		c.veil.clear() -- whatever cut the Trick short, he is whole in the next clip
+		c.veil = nil
+	end
 	m:SetAttribute("Clip", name)
 	m:SetAttribute("ClipLooped", looped)
 	m:SetAttribute("ClipSpeed", speed)
@@ -468,7 +482,8 @@ local function trackModel(view: PenView, model: Model)
 	local rdef = if type(rarityId) == "string" then Config.RarityById[rarityId] else nil
 	local rank = if rdef then rdef.rank else 1
 	local def = Config.CreatureById[model.Name]
-	local winged = hasWings(model)
+	-- robux12: a bought animal goes by its row: Swatchtail has little wings and walks
+	local winged = hasWings(model) and not (def ~= nil and def.exclusive == true and def.movement == "Walk")
 	local flies = winged or (def ~= nil and def.movement ~= "Walk")
 	local now = os.clock()
 	nextId += 1
@@ -525,6 +540,8 @@ local function trackModel(view: PenView, model: Model)
 		loopKey = "",
 		clipSerial = 0,
 		onceUntil = 0,
+		veil = nil,
+		trickFrom = 0,
 		tier = "skip",
 		slowAcc = 0,
 		looking = false,
@@ -673,6 +690,21 @@ local function celebrate(c: Creature, now: number): number
 	local kind = if rand() < 0.65 then "bounce" else "spin"
 	startAction(c, kind)
 	return PenPose.BOUNCE_TOTAL
+end
+
+local function mayTrick(c: Creature, now: number): boolean
+	return c.id == trickster and now >= nextTrickAt and c.tier == "full" and not low and not reduced and clipLength(c, "Trick") > 0
+end
+
+-- What a plinth turn shows: a bought animal's Trick when it is due, else the ordinary Celebrate.
+local function perform(c: Creature, now: number): number
+	if mayTrick(c, now) then
+		nextTrickAt = now + TrickLogic.penGap(rand())
+		local seconds = playOnce(c, "Trick", now)
+		c.veil, c.trickFrom = Veil.bind(c.model), now
+		return seconds
+	end
+	return celebrate(c, now)
 end
 
 ------------------------------------------------------------------------ walkers
@@ -1035,7 +1067,7 @@ local function updateFlyer(c: Creature, dt: number, now: number, full: boolean)
 			endOwnTurn(c, now)
 		elseif c.star and c.view.stars.current == c.id and c.legs == 1 then
 			c.legs = 0
-			c.modeDur = c.modeT + celebrate(c, now) + 0.4
+			c.modeDur = c.modeT + perform(c, now) + 0.4
 			if full and not low then
 				PenFx.land(feetPos(c), c.radius, c.height, c.rarityColour, false)
 			end
@@ -1069,6 +1101,14 @@ local function update(c: Creature, dt: number, now: number, full: boolean, playe
 		return
 	end
 	dt = math.max(dt, 1e-3)
+	if c.veil then
+		if now < c.onceUntil then
+			c.veil.at("Trick", now - c.trickFrom)
+		else
+			c.veil.clear()
+			c.veil = nil
+		end
+	end
 	local lift, roll, pitch, yawAdd, sy = 0, 0, 0, 0, 1
 
 	local arriving = c.arrivalT ~= nil
@@ -1181,19 +1221,19 @@ end
 ------------------------------------------------------------------------ plinth turns
 local function startTurn(c: Creature, now: number)
 	if c.flies then
-		if rand() < 0.5 then
-			c.legs = 1 -- celebrate once it has landed
+		if mayTrick(c, now) or rand() < 0.5 then
+			c.legs = 1 -- celebrate (or do its Trick) once it has landed
 			setMode(c, "perch", 8)
 		else
 			setMode(c, "tour", 14)
 			planPath(c, true, now)
 		end
 	else
-		if not c.hero and rand() < 0.55 then
+		if not c.hero and not mayTrick(c, now) and rand() < 0.55 then
 			c.legs = 2
 			walkTo(c, "patrol", rectOf(c))
 		else
-			setMode(c, "show", celebrate(c, now) + 0.4)
+			setMode(c, "show", perform(c, now) + 0.4)
 		end
 		if not low and c.tier == "full" then
 			PenFx.sparkle(feetPos(c) + Vector3.new(0, c.height, 0), c.rarityColour, 5)
@@ -1290,6 +1330,8 @@ local function slowPass(camPos: Vector3)
 	low, reduced = FxSettings.low(), FxSettings.reduced()
 	local cands: { PenBudget.Candidate } = {}
 	local all: { Creature } = {}
+	local nearest = math.huge
+	trickster = nil
 	for _, v in pens do
 		v.rect = v.rect or penRect(v.folder)
 		local tall = numberAttr(v.folder, "PenStageTop", 3)
@@ -1303,6 +1345,9 @@ local function slowPass(camPos: Vector3)
 			local near = d <= PenBudget.NEAR_RADIUS and c.placed and not c.hidden
 			if near then
 				table.insert(cands, { id = c.id, dist = d, mine = v.mine })
+				if v.mine and d < nearest and c.model:GetAttribute("StoreAnimal") == true then
+					trickster, nearest = c.id, d
+				end
 			end
 			c.tier = if near then "slow" else "skip"
 		end
@@ -1315,6 +1360,10 @@ local function slowPass(camPos: Vector3)
 		end
 		if c.tier ~= "full" then
 			freeShadow(c)
+		end
+		if c.tier == "skip" and c.veil then
+			c.veil.clear() -- nobody steps it any more
+			c.veil = nil
 		end
 	end
 end

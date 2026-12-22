@@ -1,0 +1,103 @@
+{
+  "name": "S_Top_Step1",
+  "kitId": "S_Top_Step1",
+  "def": "tools/voxel/defs/signs/S_Top.py",
+  "variant": "Step1",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 52,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    16,
+    10
+  ],
+  "span": 16,
+  "footprintStuds": [
+    6.0,
+    8.0,
+    5.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    8.0,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 12,
+  "budget": 300,
+  "overBudget": false,
+  "voxelCount": 1920,
+  "roles": [
+    "gold",
+    "gold.light",
+    "gold.shade",
+    "ink"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Top_Step1",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 12,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.0,
+        8.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "bf45435cf9a27614",
+  "glbHash": "5774a6adbc7f1bdf",
+  "textureHash": {
+    "hub": "8045b0758bc4a90b"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Top_Step1.glb",
+    "texture:hub": "assets/kit/textures/S_Top_Step1__hub.png"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.002,
+    "render": 0.0
+  }
+}

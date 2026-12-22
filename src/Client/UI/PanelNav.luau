@@ -52,7 +52,7 @@ PanelNav.registry = {
 	{ id = "pets", route = "rail", hud = "pets", tabs = {}, icon = "pets", title = "Pets", empty = "pets.empty" },
 	{ id = "skills", route = "rail", hud = "skills", tabs = {}, icon = "skills", title = "Skills" },
 	{ id = "index", route = "rail", hud = "index", tabs = {}, icon = "index", title = "Index" }, -- one tab per island, then Rares
-	{ id = "shop", route = "rail", hud = "shop", tabs = { "Passes", "Boosts", "Eggs", "Blasters" }, icon = "shop", title = "Shop", empty = "panels.eggsEmpty" },
+	{ id = "shop", route = "rail", hud = "shop", tabs = { "Store", "Eggs", "Blasters" }, icon = "shop", title = "Shop", empty = "panels.eggsEmpty" },
 	{ id = "map", route = "fan", hud = "map", tabs = {}, icon = "map", title = "Stage Map" }, -- one tab per island
 	{ id = "daily", route = "fan", hud = "daily", tabs = { "Daily", "Gifts", "Spin" }, icon = "daily", title = "Daily" },
 	{ id = "rebirth", route = "fan", hud = "rebirth", tabs = {}, icon = "rebirth", title = "Rebirth" },

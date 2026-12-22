@@ -1,0 +1,118 @@
+{
+  "name": "S_Meadow_Leaf",
+  "kitId": "S_Meadow_Leaf",
+  "def": "tools/voxel/defs/signs/S_Meadow.py",
+  "variant": "Leaf",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 70,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    8,
+    4
+  ],
+  "span": 12,
+  "footprintStuds": [
+    6.0,
+    4.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    5.5,
+    2.5,
+    1.5
+  ],
+  "pivotOffset": [
+    -0.25,
+    -1.75,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 70,
+  "budget": 200,
+  "overBudget": false,
+  "voxelCount": 77,
+  "roles": [
+    "jelly_lime",
+    "leaf",
+    "leaf.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Meadow_Leaf",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 48,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.5,
+        1.5,
+        1.5
+      ],
+      "centre": [
+        0.25,
+        1.25,
+        -0.25
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Meadow_Leaf_JellyLime",
+      "material": "Glass",
+      "textured": true,
+      "tris": 22,
+      "transparency": 0.25,
+      "role": "jelly_lime",
+      "size": [
+        4.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "873f73a31d89a096",
+  "glbHash": "85e097e0b3b650bc",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Meadow_Leaf.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

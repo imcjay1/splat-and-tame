@@ -1,0 +1,105 @@
+{
+  "name": "E_Pod_Masterpiece_Frame",
+  "kitId": "E_Pod_Masterpiece_Frame",
+  "def": "tools/voxel/defs/eggs/E_Pod_Masterpiece.py",
+  "variant": "Frame",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 944,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    6.5,
+    7.75,
+    1.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.875,
+    2.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 944,
+  "budget": 2800,
+  "overBudget": false,
+  "voxelCount": 1519,
+  "roles": [
+    "accent",
+    "accent.light",
+    "berry",
+    "choc.light",
+    "gold",
+    "gold.light",
+    "gold.shade",
+    "leaf_alt",
+    "sky"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Masterpiece_Frame",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 944,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.5,
+        7.75,
+        1.5
+      ],
+      "centre": [
+        0.0,
+        3.875,
+        -2.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "d3ecfe6a3835c80f",
+  "glbHash": "bbce865d9c1d07f7",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Masterpiece_Frame.glb"
+  },
+  "timings": {
+    "build": 0.012,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "name": "M_Gift_Prize",
+  "kitId": "M_Gift_Prize",
+  "def": "tools/voxel/defs/machines/M_Gift.py",
+  "variant": "Prize",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 98,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    22,
+    12
+  ],
+  "span": 22,
+  "footprintStuds": [
+    6.0,
+    11.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    3.5,
+    3.5,
+    1.5
+  ],
+  "pivotOffset": [
+    0.25,
+    -3.75,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 98,
+  "budget": 1100,
+  "overBudget": false,
+  "voxelCount": 56,
+  "roles": [
+    "glow",
+    "gold"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Gift_Prize",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 88,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.5,
+        3.5,
+        1.0
+      ],
+      "centre": [
+        -0.25,
+        3.75,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_Gift_Prize_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 10,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        0.5,
+        1.0,
+        0.5
+      ],
+      "centre": [
+        -0.25,
+        3.5,
+        -0.75
+      ],
+      "colour": {
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "262b8167dd79d58d",
+  "glbHash": "05ec3e02bd4d1ba0",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Gift_Prize.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

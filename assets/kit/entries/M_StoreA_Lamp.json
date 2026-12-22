@@ -1,0 +1,120 @@
+{
+  "name": "M_StoreA_Lamp",
+  "kitId": "M_StoreA_Lamp",
+  "def": "tools/voxel/defs/machines/M_StoreA.py",
+  "variant": "Lamp",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 76,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    16,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    8.0,
+    16.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    2.5,
+    3.0
+  ],
+  "pivotOffset": [
+    6.0,
+    -5.25,
+    5.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 76,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 104,
+  "roles": [
+    "accent",
+    "glow",
+    "gold",
+    "ink.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_StoreA_Lamp",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 66,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.0,
+        2.5,
+        2.5
+      ],
+      "centre": [
+        -6.0,
+        5.25,
+        -5.25
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_StoreA_Lamp_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 10,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        1.0,
+        1.0,
+        0.5
+      ],
+      "centre": [
+        -6.0,
+        5.0,
+        -3.75
+      ],
+      "colour": {
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "b42244dab976e1a7",
+  "glbHash": "909ea8e5fc43ab7a",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_StoreA_Lamp.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.007,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

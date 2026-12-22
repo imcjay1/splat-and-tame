@@ -1,0 +1,148 @@
+{
+  "name": "S_Candy_Cherry",
+  "kitId": "S_Candy_Cherry",
+  "def": "tools/voxel/defs/signs/S_Candy.py",
+  "variant": "Cherry",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "candy_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    10,
+    11,
+    8
+  ],
+  "span": 11,
+  "footprintStuds": [
+    5.0,
+    5.5,
+    4.0
+  ],
+  "meshSizeStuds": [
+    4.5,
+    5.5,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.25,
+    -2.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 216,
+  "budget": 420,
+  "overBudget": false,
+  "voxelCount": 278,
+  "roles": [
+    "berry",
+    "berry.light",
+    "berry.shade",
+    "ink",
+    "jelly_lime",
+    "jelly_lime.shade",
+    "snow"
+  ],
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Candy_Cherry",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 160,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        3.5,
+        4.0
+      ],
+      "centre": [
+        0.5,
+        1.75,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Candy_Cherry_JellyLime",
+      "material": "Glass",
+      "textured": false,
+      "tris": 44,
+      "transparency": 0.25,
+      "role": "jelly_lime",
+      "size": [
+        2.5,
+        2.0,
+        1.5
+      ],
+      "centre": [
+        -0.75,
+        4.5,
+        -0.25
+      ],
+      "colour": {
+        "candy_a": "#8BE06A"
+      }
+    },
+    {
+      "name": "S_Candy_Cherry_JellyLimeShade",
+      "material": "Glass",
+      "textured": false,
+      "tris": 12,
+      "transparency": 0.25,
+      "role": "jelly_lime.shade",
+      "size": [
+        1.0,
+        0.5,
+        0.5
+      ],
+      "centre": [
+        -1.0,
+        4.75,
+        -0.75
+      ],
+      "colour": {
+        "candy_a": "#6BD92F"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "cdcbe1ed9af0465c",
+  "glbHash": "dc67bb7f2e921ad1",
+  "textureHash": {
+    "candy_a": "0a248f8a45ce1bbc"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Candy_Cherry.glb",
+    "texture:candy_a": "assets/kit/textures/S_Candy_Cherry__candy_a.png"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.004,
+    "render": 0.0
+  }
+}

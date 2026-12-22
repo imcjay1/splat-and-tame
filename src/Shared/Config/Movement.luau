@@ -9,6 +9,7 @@
 export type Movement = {
 	baseWalkSpeed: number,
 	sprintMultiplier: number,
+	bridgeMultiplier: number,
 	minWalkSpeed: number,
 	maxWalkSpeed: number,
 	sprintFovKick: number,
@@ -33,6 +34,7 @@ export type Movement = {
 local Movement: Movement = {
 	baseWalkSpeed = 20, -- studs/s (Roblox's default is 16): Plot1 spawn to Meadow_01 drops from 16.3 s to 13.1 s
 	sprintMultiplier = 1.5, -- 30 studs/s sprinting with no pets: the same walk in 8.7 s
+	bridgeMultiplier = 1.5, -- on the island bridges (ring12): 256 studs from the hub's edge in 8.5 s walking, 5.7 s sprinting
 	minWalkSpeed = 8,
 	maxWalkSpeed = 45, -- hard cap after every multiplier (20 x 1.4 max Speed pets x 1.5 sprint = 42)
 

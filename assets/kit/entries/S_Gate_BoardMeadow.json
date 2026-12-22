@@ -1,0 +1,151 @@
+{
+  "name": "S_Gate_BoardMeadow",
+  "kitId": "S_Gate_BoardMeadow",
+  "def": "tools/voxel/defs/signs/S_Gate.py",
+  "variant": "BoardMeadow",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    18,
+    6
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    9.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    8.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 436,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 2731,
+  "roles": [
+    "bark",
+    "gold",
+    "ink",
+    "jelly",
+    "jelly_lime",
+    "leaf.light",
+    "leaf.shade",
+    "snow",
+    "trim",
+    "wood"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Gate_BoardMeadow",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 336,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        15.5,
+        8.0,
+        3.0
+      ],
+      "centre": [
+        0.25,
+        4.5,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Gate_BoardMeadow_Jelly",
+      "material": "Glass",
+      "textured": false,
+      "tris": 20,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        14.5,
+        0.5,
+        0.5
+      ],
+      "centre": [
+        0.25,
+        8.25,
+        -1.25
+      ],
+      "colour": {
+        "meadow_a": "#FF6F9C"
+      }
+    },
+    {
+      "name": "S_Gate_BoardMeadow_JellyLime",
+      "material": "Glass",
+      "textured": false,
+      "tris": 80,
+      "transparency": 0.25,
+      "role": "jelly_lime",
+      "size": [
+        14.0,
+        6.5,
+        3.0
+      ],
+      "centre": [
+        -1.0,
+        5.25,
+        0.0
+      ],
+      "colour": {
+        "meadow_a": "#8BE06A"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "df911d8abfb2f2a8",
+  "glbHash": "fc32dd003e9340e7",
+  "textureHash": {
+    "meadow_a": "49da11277ebd2d5e"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Gate_BoardMeadow.glb",
+    "texture:meadow_a": "assets/kit/textures/S_Gate_BoardMeadow__meadow_a.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.023,
+    "bake": 0.091,
+    "render": 0.0
+  }
+}

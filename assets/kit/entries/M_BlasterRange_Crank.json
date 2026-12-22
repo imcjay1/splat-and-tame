@@ -1,0 +1,121 @@
+{
+  "name": "M_BlasterRange_Crank",
+  "kitId": "M_BlasterRange_Crank",
+  "def": "tools/voxel/defs/machines/M_BlasterRange.py",
+  "variant": "Crank",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 106,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    30,
+    12
+  ],
+  "span": 30,
+  "footprintStuds": [
+    10.0,
+    15.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    3.5,
+    1.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.75,
+    -2.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 106,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 60,
+  "roles": [
+    "gold",
+    "gold.dark",
+    "jelly"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_BlasterRange_Crank",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 98,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.0,
+        3.5,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        2.75,
+        2.5
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_BlasterRange_Crank_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 8,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "centre": [
+        1.25,
+        2.75,
+        2.75
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "aabb161e945ebc71",
+  "glbHash": "8c22b86c5b8cc172",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_BlasterRange_Crank.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

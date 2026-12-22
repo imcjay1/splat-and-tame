@@ -1,0 +1,99 @@
+{
+  "name": "E_Pod_Frost_Scarf",
+  "kitId": "E_Pod_Frost_Scarf",
+  "def": "tools/voxel/defs/eggs/E_Pod_Frost.py",
+  "variant": "Scarf",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 70,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    1.0,
+    2.5,
+    0.75
+  ],
+  "pivotOffset": [
+    -1.0,
+    -1.25,
+    2.375
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 70,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 66,
+  "roles": [
+    "berry",
+    "berry.light",
+    "trim.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Frost_Scarf",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 70,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        1.0,
+        2.5,
+        0.75
+      ],
+      "centre": [
+        1.0,
+        1.25,
+        -2.375
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "1ac4117f5af71f21",
+  "glbHash": "1f2751cc0c873143",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Frost_Scarf.glb"
+  },
+  "timings": {
+    "build": 0.015,
+    "mesh": 0.014,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

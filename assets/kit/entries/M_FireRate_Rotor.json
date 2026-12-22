@@ -1,0 +1,124 @@
+{
+  "name": "M_FireRate_Rotor",
+  "kitId": "M_FireRate_Rotor",
+  "def": "tools/voxel/defs/machines/M_FireRate.py",
+  "variant": "Rotor",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 276,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    30,
+    12
+  ],
+  "span": 30,
+  "footprintStuds": [
+    10.0,
+    15.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    3.0,
+    3.0
+  ],
+  "pivotOffset": [
+    1.0,
+    -12.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 276,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 112,
+  "roles": [
+    "gold",
+    "ink",
+    "jelly",
+    "metal",
+    "metal.light",
+    "scorch"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_FireRate_Rotor",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 272,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "centre": [
+        -1.0,
+        12.5,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_FireRate_Rotor_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 4,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        0.5,
+        3.0,
+        1.0
+      ],
+      "centre": [
+        -0.75,
+        12.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "6a2b76b8d3c7b0e6",
+  "glbHash": "964561c37273f310",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_FireRate_Rotor.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.006,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

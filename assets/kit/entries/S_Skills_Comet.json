@@ -1,0 +1,120 @@
+{
+  "name": "S_Skills_Comet",
+  "kitId": "S_Skills_Comet",
+  "def": "tools/voxel/defs/signs/S_Skills.py",
+  "variant": "Comet",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 80,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    7,
+    4
+  ],
+  "span": 12,
+  "footprintStuds": [
+    6.0,
+    3.5,
+    2.0
+  ],
+  "meshSizeStuds": [
+    5.5,
+    2.5,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.25,
+    -1.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 80,
+  "budget": 200,
+  "overBudget": false,
+  "voxelCount": 108,
+  "roles": [
+    "gold",
+    "gold.light",
+    "jelly",
+    "orange",
+    "snow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Skills_Comet",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 70,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        2.5,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        1.75,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Skills_Comet_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 10,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        0.5,
+        0.5,
+        1.0
+      ],
+      "centre": [
+        2.75,
+        1.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "e65d035a7609595c",
+  "glbHash": "f27806c0d22a4fd8",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Skills_Comet.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

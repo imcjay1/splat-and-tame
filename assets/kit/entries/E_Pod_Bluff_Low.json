@@ -1,0 +1,104 @@
+{
+  "name": "E_Pod_Bluff_Low",
+  "kitId": "E_Pod_Bluff_Low",
+  "def": "tools/voxel/defs/eggs/E_Pod_Bluff.py",
+  "variant": "Low",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1540,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    3.25,
+    5.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.625,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1540,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 2401,
+  "roles": [
+    "ink.light",
+    "rock",
+    "rock.dark",
+    "rock.light",
+    "rock.shade",
+    "snow",
+    "snow.light",
+    "soil.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Bluff_Low",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1540,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        3.25,
+        5.5
+      ],
+      "centre": [
+        0.0,
+        1.625,
+        -0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "0ad8b432c85392b1",
+  "glbHash": "30c3b40c1dce7c4e",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Bluff_Low.glb"
+  },
+  "timings": {
+    "build": 0.013,
+    "mesh": 0.011,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

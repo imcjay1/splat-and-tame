@@ -1,0 +1,167 @@
+{
+  "name": "S_Way_ArmPods",
+  "kitId": "S_Way_ArmPods",
+  "def": "tools/voxel/defs/signs/S_Way.py",
+  "variant": "ArmPods",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "F",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    46,
+    16,
+    6
+  ],
+  "span": 46,
+  "footprintStuds": [
+    11.5,
+    4.0,
+    1.5
+  ],
+  "meshSizeStuds": [
+    11.5,
+    4.0,
+    1.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 750,
+  "budget": 760,
+  "overBudget": false,
+  "voxelCount": 3492,
+  "roles": [
+    "ink",
+    "jelly",
+    "jelly.light",
+    "jelly.shade",
+    "snow"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Way_ArmPods",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 328,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        11.5,
+        4.0,
+        1.5
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Way_ArmPods_Jelly",
+      "material": "Glass",
+      "textured": false,
+      "tris": 120,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        10.75,
+        3.0,
+        1.5
+      ],
+      "centre": [
+        -0.125,
+        2.0,
+        0.0
+      ],
+      "colour": {
+        "hub": "#FF6F9C"
+      }
+    },
+    {
+      "name": "S_Way_ArmPods_JellyLight",
+      "material": "Glass",
+      "textured": false,
+      "tris": 158,
+      "transparency": 0.25,
+      "role": "jelly.light",
+      "size": [
+        11.0,
+        1.75,
+        1.5
+      ],
+      "centre": [
+        0.0,
+        2.875,
+        0.0
+      ],
+      "colour": {
+        "hub": "#FECCDB"
+      }
+    },
+    {
+      "name": "S_Way_ArmPods_JellyShade",
+      "material": "Glass",
+      "textured": false,
+      "tris": 144,
+      "transparency": 0.25,
+      "role": "jelly.shade",
+      "size": [
+        11.0,
+        1.75,
+        1.5
+      ],
+      "centre": [
+        0.0,
+        1.125,
+        0.0
+      ],
+      "colour": {
+        "hub": "#FF265F"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "2e6d6823b13e4669",
+  "glbHash": "41b465577c37cf9c",
+  "textureHash": {
+    "hub": "30604b3e976b6a39"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Way_ArmPods.glb",
+    "texture:hub": "assets/kit/textures/S_Way_ArmPods__hub.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.01,
+    "render": 0.0
+  }
+}

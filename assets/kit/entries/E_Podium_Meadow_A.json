@@ -1,0 +1,125 @@
+{
+  "name": "E_Podium_Meadow_A",
+  "kitId": "E_Podium_Meadow_A",
+  "def": "tools/voxel/defs/eggs/E_Podium_Meadow.py",
+  "variant": "A",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1434,
+  "tags": [
+    "podium",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    24,
+    14,
+    24
+  ],
+  "span": 24,
+  "footprintStuds": [
+    6.0,
+    3.5,
+    6.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    2.75,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.375,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1434,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 3156,
+  "roles": [
+    "flower_a",
+    "gold.light",
+    "grass",
+    "grass.light",
+    "leaf",
+    "rock",
+    "rock.light",
+    "rock.shade",
+    "soil",
+    "trim.light",
+    "window"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Podium_Meadow_A",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1338,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.0,
+        2.75,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        1.375,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "E_Podium_Meadow_A_Window",
+      "material": "Plastic",
+      "textured": true,
+      "tris": 96,
+      "transparency": 0.0,
+      "role": "window",
+      "size": [
+        5.0,
+        0.75,
+        5.75
+      ],
+      "centre": [
+        -0.25,
+        1.625,
+        0.125
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "d1952f36e720bdd7",
+  "glbHash": "1cabee86f9b855ab",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Podium_Meadow_A.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.006,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

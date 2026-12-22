@@ -1,46 +1,26 @@
 --!strict
--- Shop view-model for the Paintbox shop (pass 7, docs/ui_brand.md section 10, mocks ui7_mock_shop_*). Pure: Config,
--- the blurbs and the asset check are passed in, so Lune tests it.
---   * three tabs: Passes (game passes), Boosts (developer products), Eggs (coin-priced pods from the pod shop);
---   * one card per item: art tile in the item's colour, name, one benefit line (phones use the short copy), and the
---     price control (gold Robux button, green coin button, Owned well, or Coming soon);
---   * the layout: one row of cards inside a well on tablet and PC, a carousel with the next card peeking in on phones.
--- The server decides every purchase; this only decides what the card shows.
+-- View-model for the coin side of the shop: the pod shelf (Eggs tab and the Pods panel) and its card layout. Pure:
+-- Config, the words and the asset check are passed in, so Lune tests it. Everything for Robux is the Store tab
+-- (Store/StoreModel, robux12). The server decides every purchase; this only decides what the card shows.
 
 local ShopModel = {}
 
-ShopModel.TABS = { "Passes", "Boosts", "Eggs", "Blasters" } -- pass 9: Blasters (BlasterShelf, the blaster tiers)
-ShopModel.TAB_KIND = { Passes = "Pass", Boosts = "Product", Eggs = "Egg" } :: { [string]: string }
--- 3D icon per tab (assets/ui7/icons keys): a treasure chest, a potion, an egg.
-ShopModel.TAB_ICON = { Passes = "chest", Boosts = "shop_luckboost", Eggs = "egg", Blasters = "stat_paint" } :: { [string]: string }
+ShopModel.TABS = { "Store", "Eggs", "Blasters" } -- robux12: Store is everything for Robux (Store/StorePage)
+-- 3D icon per tab (assets/ui7/icons keys)
+ShopModel.TAB_ICON = { Store = "chest", Eggs = "egg", Blasters = "stat_paint" } :: { [string]: string }
 
-ShopModel.MOST_POPULAR = "DoubleCoins"
-ShopModel.BEST_VALUE = "VIP"
-
--- Art tile colour per product (Theme7.accent keys), from the art direction in the brand book (section 10).
-ShopModel.TILE = {
-	DoubleCoins = "gold", AutoTag = "teal", BiggerPen = "green", VIP = "violet", PetSlots = "pink",
-	LuckyLure = "green", LuckBoost30 = "teal",
-} :: { [string]: string }
 ShopModel.EGG_TILE = "pink"
-
--- The ui7 art key per product (assets/ui7/icons/manifest.json "product").
-ShopModel.ART = {
-	DoubleCoins = "shop_doublecoins", AutoTag = "shop_autotag", BiggerPen = "shop_biggerpen", VIP = "shop_vip",
-	PetSlots = "shop_petslots", LuckyLure = "shop_luckylure", LuckBoost30 = "shop_luckboost",
-} :: { [string]: string }
 
 export type Row = {
 	id: string,
-	kind: string, -- "Pass" | "Product" | "Egg"
+	kind: string, -- "Egg"
 	name: string,
 	blurb: string,
 	price: number,
-	currency: string, -- "Robux" | "Coins"
-	robloxId: number,
+	currency: string, -- "Coins"
 	slot: number?, -- pod shop slot (Eggs)
-	state: string, -- "buy" | "owned" | "soon" | "poor" (coins short) | "soldOut" | "locked"
-	ribbon: string?, -- "popular" | "best"
+	state: string, -- "buy" | "poor" (coins short) | "soldOut" | "locked"
+	ribbon: string?, -- "best": the best pod for this player
 	tile: string, -- Theme7.accent key for the art tile
 	art: string, -- Assets key to draw
 	stock: number?,
@@ -48,48 +28,6 @@ export type Row = {
 	islandId: string?, -- an egg's pool island id: its tile wears that island's colours, so pods are told apart (QA ui7 m5)
 	promise: string?, -- a locked pod of an island not open yet: "Opens at Sugar Shelf" (grey card, padlock, faded art)
 }
-
--- The art to draw: the ui7 art once its id is in Assets, else the old uploaded art, else the egg / star icon (which
--- is itself a ui7 key with a shape fallback). `has(key)` is Assets.has.
-function ShopModel.artKey(productId: string, has: (string) -> boolean): string
-	local key = ShopModel.ART[productId]
-	if key and has(key) then
-		return key
-	end
-	local old = "shop_" .. productId
-	if has(old) then
-		return old
-	end
-	return key or "star"
-end
-
-function ShopModel.ribbon(productId: string): string?
-	if productId == ShopModel.BEST_VALUE then
-		return "best"
-	elseif productId == ShopModel.MOST_POPULAR then
-		return "popular"
-	end
-	return nil
-end
-
--- Passes and Boosts rows. blurbs[id] is the card line; short[id] the phone line (falls back to the long one).
-function ShopModel.products(products: { any }, passes: { [string]: boolean }?, kind: string, blurbs: { [string]: string }?,
-	short: { [string]: string }?, phone: boolean, has: (string) -> boolean): { Row }
-	local out: { Row } = {}
-	for _, p in products do
-		if p.kind == kind then
-			local owned = p.kind == "Pass" and passes ~= nil and passes[p.id] == true
-			local long = if blurbs and blurbs[p.id] then blurbs[p.id] else ""
-			local line = if phone and short and short[p.id] then short[p.id] else long
-			table.insert(out, {
-				id = p.id, kind = p.kind, name = p.displayName, blurb = line, price = p.priceRobux, currency = "Robux",
-				robloxId = p.robloxId, state = if owned then "owned" elseif p.robloxId <= 0 then "soon" else "buy",
-				ribbon = ShopModel.ribbon(p.id), tile = ShopModel.TILE[p.id] or "blue", art = ShopModel.artKey(p.id, has),
-			})
-		end
-	end
-	return out
-end
 
 -- The ui7 art key for a hub pod or stage egg (manifest "egg": a pod per hub pod, an egg per island and stage tier),
 -- else the generic shop egg. `icons` is Icons7 (passed in so this stays pure).
@@ -190,7 +128,7 @@ function ShopModel.eggs(pods: { any }, icons: any?): { Row }
 		local state = if p.locked or p.promise then "locked" elseif p.soldOut then "soldOut" elseif not p.canAfford then "poor" else "buy"
 		table.insert(out, {
 			id = p.eggId or ("slot" .. tostring(p.slot)), kind = "Egg", name = p.name, blurb = p.promise or p.valueText or p.islandName or "",
-			price = p.price, currency = "Coins", robloxId = 0, slot = p.slot, state = state,
+			price = p.price, currency = "Coins", slot = p.slot, state = state,
 			ribbon = if p.best and not p.promise then "best" else nil, tile = if p.promise then "grey" else ShopModel.EGG_TILE,
 			art = if p.promise then ShopModel.eggLockedArt(p.eggId, icons) else ShopModel.eggArt(p.eggId, icons), stock = p.stock,
 			island = p.islandName, islandId = if p.promise then nil else p.poolIsland, promise = p.promise,
@@ -288,12 +226,9 @@ function ShopModel.cardX(l: Layout, i: number, n: number): number
 	return x0 + (i - 1) * (l.cardW + l.gap)
 end
 
--- The price label: "199" for Robux (the glyph is drawn separately), coins abbreviated by the caller's formatter.
+-- The price label, abbreviated by the caller's formatter.
 function ShopModel.priceText(row: Row, coins: ((number) -> string)?): string
-	if row.currency == "Coins" then
-		return if coins then coins(row.price) else tostring(row.price)
-	end
-	return tostring(math.floor(row.price))
+	return if coins then coins(row.price) else tostring(row.price)
 end
 
 -- A button label's text size: the token's size, but never taller than 58 percent of the button face (the rest is

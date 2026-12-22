@@ -1,0 +1,104 @@
+{
+  "name": "S_Way_Stake",
+  "kitId": "S_Way_Stake",
+  "def": "tools/voxel/defs/signs/S_Way.py",
+  "variant": "Stake",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 172,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    24,
+    8
+  ],
+  "span": 24,
+  "footprintStuds": [
+    6.0,
+    12.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    12.0,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 172,
+  "budget": 360,
+  "overBudget": false,
+  "voxelCount": 1144,
+  "roles": [
+    "bark",
+    "bark.light",
+    "ink",
+    "stone",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Way_Stake",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 172,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.0,
+        12.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "b99f0f1b14c1e638",
+  "glbHash": "825b5228f3499e20",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Way_Stake.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

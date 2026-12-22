@@ -1,0 +1,121 @@
+{
+  "name": "M_Rebirth_Glass",
+  "kitId": "M_Rebirth_Glass",
+  "def": "tools/voxel/defs/machines/M_Rebirth.py",
+  "variant": "Glass",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 560,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    40,
+    12
+  ],
+  "span": 40,
+  "footprintStuds": [
+    10.0,
+    20.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    8.0,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -10.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 560,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 616,
+  "roles": [
+    "accent",
+    "glow",
+    "gold",
+    "gold.dark",
+    "ice.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Rebirth_Glass",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 552,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        8.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_Rebirth_Glass_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 8,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "colour": {
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "e2ab2db0d04acb19",
+  "glbHash": "5ea7dbf1c5782582",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Rebirth_Glass.glb"
+  },
+  "timings": {
+    "build": 0.005,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

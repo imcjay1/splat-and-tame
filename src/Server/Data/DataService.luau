@@ -48,6 +48,8 @@ local Logic = {
 	Design4 = require(LogicFolder:WaitForChild("Design4")),
 	StageStamps = require(LogicFolder:WaitForChild("StageStamps")), -- pass 9, R5
 	EconBudget = require(LogicFolder:WaitForChild("EconBudget")), -- pass 9 reward budget (session reward decay)
+	StorePod = require(LogicFolder:WaitForChild("StorePod")), -- robux12 premium pod
+	StoreHaul = require(LogicFolder:WaitForChild("StoreHaul")), -- robux12 coin amounts
 }
 
 -- A species whose model is not in the place yet is never rolled (pods, rare upgrades, the ceiling backstop).
@@ -74,6 +76,7 @@ local E = Engine.create({
 	Config = Config, Logic = Logic, PlayerData = PlayerData, QuestFlow = require(script.Parent.QuestFlow),
 	Pass4 = require(script.Parent.Pass4),
 	LuckTier = require(script.Parent.LuckTier), -- pass 11 luck tiers
+	StoreRules = require(script.Parent.StoreRules), -- robux12: the Robux store on a save
 })
 
 local AUTOSAVE_SECONDS = 60 -- also the session-lock heartbeat (SessionLock.HEARTBEAT_SECONDS)
@@ -90,7 +93,12 @@ local DataService = {}
 
 type Session = { [string]: any }
 local sessions: { [Player]: Session } = {}
-local pendingPasses: { [Player]: { [string]: boolean } } = {}
+type PassState = { owned: boolean, active: boolean, unsure: boolean? }
+local pendingPasses: { [Player]: { [string]: PassState } } = {}
+-- robux12: Commerce has asked Roblox about every pass of this player. A returning player's load waits for it (briefly), so
+-- 2x Coins and VIP count in the coins earned while away, as their cards say.
+local passesChecked: { [Player]: boolean } = {}
+local PASS_WAIT_SECONDS = 4
 local loadFailed: { [Player]: boolean } = {}
 local plotTaken: { [number]: Player } = {}
 local colourTaken: { [number]: Player } = {}
@@ -98,7 +106,13 @@ local uidCounter = 0
 local paintStormActive = false
 -- pass 9 server events (Retention's SessionService): luck and live pen income multipliers while one runs
 local eventLuck, eventCoins = 1, 1
+local storeCoins = 1 -- robux12: a bought Coin Rush. The larger of the two counts; they never multiply each other
 local started = false
+-- robux12: runs just before the closing saves (ServerBoosts hands unused bought minutes back). Must not yield.
+local beforeClose: { () -> () } = {}
+function DataService.addBeforeClose(fn: () -> ())
+	table.insert(beforeClose, fn)
+end
 
 local funnelNames: { [number]: string } = {}
 for _, f in AnalyticsContract.Funnel do
@@ -130,7 +144,7 @@ local function makeCtx(): { [string]: any }
 		rng = math.random,
 		paintStorm = paintStormActive,
 		eventLuck = eventLuck,
-		eventCoins = eventCoins,
+		eventCoins = math.max(eventCoins, storeCoins),
 		nextUid = function(): string
 			uidCounter += 1
 			return string.format("c_%s_%d", JOB_SHORT, uidCounter)
@@ -386,6 +400,7 @@ local function saveSession(player: Player, s: Session, release: boolean): boolea
 	local data = s.data
 	data.lastOnlineAt = os.time()
 	local snapshot = deepCopy(data)
+	local grantSeq = s.grantSeq or 0 -- robux12: every paid grant up to this one is inside the snapshot
 	local ok, err = Retry.run(SAVE_ATTEMPTS, 1, task.wait, function()
 		local reason: string? = nil
 		local success, e = StoreAdapter.update(keyFor(player), function(old: any)
@@ -402,6 +417,9 @@ local function saveSession(player: Player, s: Session, release: boolean): boolea
 		return true, nil
 	end)
 	s.saving = false
+	if ok then
+		s.savedGrantSeq = math.max(s.savedGrantSeq or 0, grantSeq)
+	end
 	if not ok then
 		warn(string.format("DataService: save failed for %s: %s", player.Name, tostring(err)))
 		if err == "Fatal: lock lost" then
@@ -515,12 +533,19 @@ local function loadProfile(player: Player)
 	s.snapshotSent = false
 	s.shopDirty = false
 	sessions[player] = s
-	for productId, owned in pendingPasses[player] or {} do
-		E.setPass(s, productId, owned)
+	if data.lastOnlineAt > 0 then
+		local waitUntil = os.clock() + PASS_WAIT_SECONDS
+		while passesChecked[player] ~= true and os.clock() < waitUntil and player.Parent ~= nil do
+			task.wait(0.1)
+		end
 	end
+	local ctx = makeCtx()
+	for productId, p in pendingPasses[player] or {} do
+		E.setPassState(s, productId, p.owned, p.active, ctx, p.unsure)
+	end
+	E.refreshPasses(s, ctx) -- gifts are in the save, so they count even if Roblox could not be asked
 	pendingPasses[player] = nil
 
-	local ctx = makeCtx()
 	E.onLoad(s, ctx)
 	s.loaded = true
 	setRespawn(player)
@@ -558,6 +583,7 @@ local function onPlayerRemoving(player: Player)
 	end
 	sessions[player] = nil
 	pendingPasses[player] = nil
+	passesChecked[player] = nil
 	loadFailed[player] = nil
 	freeSlot(player)
 end
@@ -693,6 +719,12 @@ function DataService.start()
 	end)
 
 	game:BindToClose(function()
+		for _, fn in beforeClose do
+			local okB, errB = pcall(fn)
+			if not okB then
+				warn("DataService: beforeClose failed: " .. tostring(errB))
+			end
+		end
 		local pending = 0
 		for player, s in sessions do
 			if s.loaded and not s.leaving then
@@ -880,15 +912,67 @@ function DataService.recordShot(player: Player, hit: boolean)
 end
 
 function DataService.setPass(player: Player, productId: string, owned: boolean)
-	local s = loadedSession(player)
-	if not s then
+	DataService.setPassState(player, productId, owned, owned)
+end
+
+-- robux12. owned = bought; active = owned, or running as a free trial (MarketplaceService:GetPassOwnershipAsync). Queued
+-- until the profile is loaded.
+function DataService.setPassState(player: Player, productId: string, owned: boolean, active: boolean, unsure: boolean?)
+	if not loadedSession(player) then
 		pendingPasses[player] = pendingPasses[player] or {}
-		pendingPasses[player][productId] = owned
+		pendingPasses[player][productId] = { owned = owned, active = active, unsure = unsure }
 		return
 	end
-	DataService.act(player, function(sess)
-		E.setPass(sess, productId, owned)
+	DataService.act(player, function(sess, ctx)
+		E.setPassState(sess, productId, owned, active, ctx, unsure)
 	end)
+end
+
+function DataService.setPassesChecked(player: Player)
+	if player.Parent ~= nil then
+		passesChecked[player] = true
+	end
+end
+
+-- Really bought or gifted, never a trial. hasPass answers for benefits, this one for anything permanent.
+function DataService.ownsPass(player: Player, productId: string): boolean
+	local s = loadedSession(player)
+	return s ~= nil and s.passOwned ~= nil and s.passOwned[productId] == true
+end
+
+-- robux12: the one way a receipt reaches a save (Server/Data/StoreRules.storeGrant: the grant and the purchase id in one
+-- step). ActionResult; code Already when this receipt was granted before.
+function DataService.storeGrant(player: Player, productId: string, opts: { [string]: any }): { [string]: any }
+	return DataService.act(player, function(s, ctx)
+		local r = E.storeGrant(s, ctx, productId, opts)
+		if r.ok and r.code == "Ok" then
+			s.grantSeq = (s.grantSeq or 0) + 1
+		end
+		return r
+	end)
+end
+
+-- robux12: true once a save that STARTED after the player's latest paid grant has succeeded (a save already running may
+-- hold an older copy, so its success proves nothing). Keeps trying for `seconds`. The final save on leaving counts.
+function DataService.saveConfirmed(player: Player, seconds: number): boolean
+	local s = sessions[player]
+	if s == nil then
+		return false
+	end
+	local want = s.grantSeq or 0
+	local deadline = os.clock() + seconds
+	while (s.savedGrantSeq or 0) < want do
+		if os.clock() >= deadline or s.lockLost then
+			return false
+		end
+		if not s.leaving then
+			DataService.saveNow(player)
+		end
+		if (s.savedGrantSeq or 0) < want then
+			task.wait(0.5)
+		end
+	end
+	return true
 end
 
 function DataService.hasPass(player: Player, productId: string): boolean
@@ -897,7 +981,8 @@ function DataService.hasPass(player: Player, productId: string): boolean
 		return s.passes[productId] == true
 	end
 	local pending = pendingPasses[player]
-	return pending ~= nil and pending[productId] == true
+	local p = if pending then pending[productId] else nil
+	return p ~= nil and p.active
 end
 
 function DataService.markReceipt(player: Player, purchaseId: string): boolean
@@ -1113,6 +1198,11 @@ end
 function DataService.setEventMultipliers(luck: number, coins: number)
 	eventLuck = if type(luck) == "number" and luck >= 1 and luck <= 3 then luck else 1
 	eventCoins = if type(coins) == "number" and coins >= 1 and coins <= 3 then coins else 1
+end
+
+-- robux12 (Commerce/ServerBoosts): the pen income multiplier of a bought Coin Rush; 1 = none.
+function DataService.setStoreCoins(coins: number)
+	storeCoins = if type(coins) == "number" and coins >= 1 and coins <= 3 then coins else 1
 end
 
 -- Dev only (Studio). Both refuse to run on a live server.

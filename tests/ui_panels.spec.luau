@@ -5,7 +5,6 @@ local Creatures = require("../src/Shared/Config/Creatures")
 local Islands = require("../src/Shared/Config/Islands")
 local Rarities = require("../src/Shared/Config/Rarities")
 local Economy = require("../src/Shared/Config/Economy")
-local Products = require("../src/Shared/Config/Products")
 local Eggs = require("../src/Shared/Config/Eggs")
 local Copy = require("../src/Client/UI/Copy")
 local StandInfo = require("../src/Client/UI/StandInfo")
@@ -92,35 +91,7 @@ t.test("offline popup only above the minimum away time", function()
 	t.ok(not PM.offline({ offline = { pendingCoins = 0, pendingSeconds = 9999 } }, 120).show)
 end)
 
-t.test("shop never offers an unset robloxId", function()
-	local unset: any = {}
-	for _, p in Products :: any do table.insert(unset, table.clone(p)); unset[#unset].robloxId = 0 end
-	local rows = PM.shop(unset, { DoubleCoins = true })
-	t.eq(#rows, #Products)
-	for _, r in rows do
-		t.ok(not r.buyable, r.id .. " has robloxId 0 so it is not buyable")
-	end
-	t.ok(rows[1].owned)
-	local live: any = { { id = "X", kind = "Product", displayName = "X", priceRobux = 5, robloxId = 123, grants = "" } }
-	t.ok(PM.shop(live, {})[1].buyable)
-end)
-
-t.test("shop shows player copy, never the Products grants spec", function()
-	local rows = PM.shop(Products :: any, {}, Copy.shopBlurbs)
-	-- PetSlots (world spec 8.4) is a new contract product; Interface adds its shop copy with the Pets tab.
-	local pendingCopy: { [string]: boolean } = { PetSlots = Copy.shopBlurbs.PetSlots == nil }
-	for i, r in rows do
-		local p: any = Products[i]
-		t.ok(r.blurb ~= "" or pendingCopy[r.id], r.id .. " needs player copy")
-		t.ok(r.blurb ~= p.grants, r.id .. " blurb is the grants spec")
-		t.ok(not string.find(string.lower(r.blurb), "bot"), r.id .. " says bot")
-		t.ok(not string.find(r.blurb, "%d%d?x%d"), r.id .. " reads like a spec")
-	end
-	t.eq(rows[2].blurb, "Tags the nearest creature while you stand still.")
-	-- no copy for an id means no blurb at all, not the spec text
-	t.eq(PM.shop(Products :: any, {})[1].blurb, "")
-end)
-
+-- (The Robux shelf moved to the Store tab in robux12: tests/robux12_rules.spec.luau.)
 t.test("pod shop rows", function()
 	local slots = { { eggId = "MeadowPod", stock = 3, price = 150 }, { eggId = "CandyPod", stock = 0, price = 2500 }, { eggId = "Nope", stock = 1, price = 1 } }
 	local m = PM.eggs(slots, eggById, 200, 1000, 940)

@@ -210,3 +210,7 @@ new save, 12 s after joining (instances on the client):
 - Render CPU, full effects then Low effects: Crystal_08 19.0 to 13.6 ms, Meadow_01 14.0 to 5.3 ms (Mac, noisy).
 
 Not tested: a real phone, phone screen size in Studio, join time over a mobile network, memory on a phone.
+
+## premium12 (22 Dec 2026)
+
+- `maxFrameHandlers` 54 to 55 for `World/ShowLoop.luau`. Every new animated prop adds a show to it instead of a handler.

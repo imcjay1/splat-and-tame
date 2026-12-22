@@ -1,0 +1,121 @@
+{
+  "name": "S_Pods_Post",
+  "kitId": "S_Pods_Post",
+  "def": "tools/voxel/defs/signs/S_Pods.py",
+  "variant": "Post",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 172,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    6,
+    40,
+    6
+  ],
+  "span": 40,
+  "footprintStuds": [
+    3.0,
+    20.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    20.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -10.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 172,
+  "budget": 300,
+  "overBudget": false,
+  "voxelCount": 740,
+  "roles": [
+    "gold",
+    "gold.light",
+    "jelly",
+    "snow",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Pods_Post",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 116,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.0,
+        20.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Pods_Post_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 56,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        2.0,
+        16.5,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        9.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "887c8cfee3bc8286",
+  "glbHash": "243ea4606c159783",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Pods_Post.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "name": "S_Gate_LockCrystal",
+  "kitId": "S_Gate_LockCrystal",
+  "def": "tools/voxel/defs/signs/S_Gate.py",
+  "variant": "LockCrystal",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "crystal_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    14,
+    14,
+    6
+  ],
+  "span": 14,
+  "footprintStuds": [
+    7.0,
+    7.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    7.0,
+    6.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 416,
+  "budget": 420,
+  "overBudget": false,
+  "voxelCount": 720,
+  "roles": [
+    "ink",
+    "jelly_blue",
+    "jelly_blue.light",
+    "jelly_blue.shade"
+  ],
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Gate_LockCrystal",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 236,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        7.0,
+        6.0,
+        2.5
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        -0.25
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Gate_LockCrystal_JellyBlue",
+      "material": "Glass",
+      "textured": false,
+      "tris": 100,
+      "transparency": 0.25,
+      "role": "jelly_blue",
+      "size": [
+        6.0,
+        3.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "colour": {
+        "crystal_a": "#62AEF5"
+      }
+    },
+    {
+      "name": "S_Gate_LockCrystal_JellyBlueLight",
+      "material": "Glass",
+      "textured": false,
+      "tris": 42,
+      "transparency": 0.25,
+      "role": "jelly_blue.light",
+      "size": [
+        4.0,
+        1.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "colour": {
+        "crystal_a": "#B4D8F8"
+      }
+    },
+    {
+      "name": "S_Gate_LockCrystal_JellyBlueShade",
+      "material": "Glass",
+      "textured": false,
+      "tris": 38,
+      "transparency": 0.25,
+      "role": "jelly_blue.shade",
+      "size": [
+        3.0,
+        1.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "colour": {
+        "crystal_a": "#228DF1"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "00106e2c2b437d10",
+  "glbHash": "617e33bedd6bd34c",
+  "textureHash": {
+    "crystal_a": "50c73c8546a27da0"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Gate_LockCrystal.glb",
+    "texture:crystal_a": "assets/kit/textures/S_Gate_LockCrystal__crystal_a.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.026,
+    "bake": 0.05,
+    "render": 0.0
+  }
+}

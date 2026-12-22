@@ -1,0 +1,99 @@
+{
+  "name": "E_Pod_Fizz_Foam",
+  "kitId": "E_Pod_Fizz_Foam",
+  "def": "tools/voxel/defs/eggs/E_Pod_Fizz.py",
+  "variant": "Foam",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 478,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    2.5,
+    4.0,
+    2.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 478,
+  "budget": 1700,
+  "overBudget": false,
+  "voxelCount": 662,
+  "roles": [
+    "cloth2.light",
+    "snow",
+    "snow.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Fizz_Foam",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 478,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.5,
+        4.0,
+        2.5
+      ],
+      "centre": [
+        0.0,
+        6.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "4d5d15be5fc289d1",
+  "glbHash": "c112fe3f6293da1f",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Fizz_Foam.glb"
+  },
+  "timings": {
+    "build": 0.018,
+    "mesh": 0.006,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

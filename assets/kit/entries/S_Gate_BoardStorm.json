@@ -1,0 +1,126 @@
+{
+  "name": "S_Gate_BoardStorm",
+  "kitId": "S_Gate_BoardStorm",
+  "def": "tools/voxel/defs/signs/S_Gate.py",
+  "variant": "BoardStorm",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    18,
+    6
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    9.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    16.0,
+    8.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 292,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 2816,
+  "roles": [
+    "accent",
+    "ink",
+    "jelly_lime",
+    "metal",
+    "roof",
+    "snow"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Gate_BoardStorm",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 260,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        16.0,
+        8.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Gate_BoardStorm_JellyLime",
+      "material": "Glass",
+      "textured": false,
+      "tris": 32,
+      "transparency": 0.25,
+      "role": "jelly_lime",
+      "size": [
+        12.0,
+        5.0,
+        0.0
+      ],
+      "centre": [
+        0.0,
+        4.5,
+        1.5
+      ],
+      "colour": {
+        "storm_a": "#8BE06A"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "29d9d36aa5b00b70",
+  "glbHash": "ef7ee4974d9462ee",
+  "textureHash": {
+    "storm_a": "d49723e021c340e1"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Gate_BoardStorm.glb",
+    "texture:storm_a": "assets/kit/textures/S_Gate_BoardStorm__storm_a.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.022,
+    "bake": 0.072,
+    "render": 0.0
+  }
+}

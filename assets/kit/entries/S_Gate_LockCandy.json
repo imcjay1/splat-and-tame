@@ -1,0 +1,166 @@
+{
+  "name": "S_Gate_LockCandy",
+  "kitId": "S_Gate_LockCandy",
+  "def": "tools/voxel/defs/signs/S_Gate.py",
+  "variant": "LockCandy",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "candy_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    14,
+    14,
+    6
+  ],
+  "span": 14,
+  "footprintStuds": [
+    7.0,
+    7.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    7.0,
+    6.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 388,
+  "budget": 420,
+  "overBudget": false,
+  "voxelCount": 720,
+  "roles": [
+    "ink",
+    "jelly",
+    "jelly.light",
+    "jelly.shade"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Gate_LockCandy",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 212,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        7.0,
+        6.0,
+        2.5
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        -0.25
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Gate_LockCandy_Jelly",
+      "material": "Glass",
+      "textured": false,
+      "tris": 96,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        6.0,
+        3.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "colour": {
+        "candy_a": "#FF6F9C"
+      }
+    },
+    {
+      "name": "S_Gate_LockCandy_JellyLight",
+      "material": "Glass",
+      "textured": false,
+      "tris": 42,
+      "transparency": 0.25,
+      "role": "jelly.light",
+      "size": [
+        6.0,
+        1.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "colour": {
+        "candy_a": "#FECCDB"
+      }
+    },
+    {
+      "name": "S_Gate_LockCandy_JellyShade",
+      "material": "Glass",
+      "textured": false,
+      "tris": 38,
+      "transparency": 0.25,
+      "role": "jelly.shade",
+      "size": [
+        2.0,
+        1.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "colour": {
+        "candy_a": "#FF265F"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "b2a30c06ffd2bea1",
+  "glbHash": "a1908165f0fbbf28",
+  "textureHash": {
+    "candy_a": "8642ae8f7a33306c"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Gate_LockCandy.glb",
+    "texture:candy_a": "assets/kit/textures/S_Gate_LockCandy__candy_a.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.069,
+    "render": 0.0
+  }
+}

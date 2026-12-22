@@ -1,0 +1,126 @@
+{
+  "name": "S_Candy_Sign",
+  "kitId": "S_Candy_Sign",
+  "def": "tools/voxel/defs/signs/S_Candy.py",
+  "variant": "Sign",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1846,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "candy_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    64,
+    28,
+    14
+  ],
+  "span": 64,
+  "footprintStuds": [
+    32.0,
+    14.0,
+    7.0
+  ],
+  "meshSizeStuds": [
+    31.0,
+    13.0,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1846,
+  "budget": 2200,
+  "overBudget": false,
+  "voxelCount": 7342,
+  "roles": [
+    "accent",
+    "accent2",
+    "cloth",
+    "ink",
+    "jelly",
+    "jelly.light",
+    "jelly_blue",
+    "leaf",
+    "snow",
+    "trim",
+    "wood.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Candy_Sign",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 942,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        31.0,
+        12.0,
+        6.5
+      ],
+      "centre": [
+        0.0,
+        6.5,
+        0.25
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Candy_Sign_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 904,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        31.0,
+        13.0,
+        6.5
+      ],
+      "centre": [
+        0.0,
+        6.5,
+        -0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "a6127cec6488047f",
+  "glbHash": "b5ecf0b5022495ac",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Candy_Sign.glb"
+  },
+  "timings": {
+    "build": 0.019,
+    "mesh": 0.015,
+    "bake": 0.043,
+    "render": 0.0
+  }
+}

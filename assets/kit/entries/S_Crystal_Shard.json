@@ -1,0 +1,99 @@
+{
+  "name": "S_Crystal_Shard",
+  "kitId": "S_Crystal_Shard",
+  "def": "tools/voxel/defs/signs/S_Crystal.py",
+  "variant": "Shard",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 92,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "crystal_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    4,
+    12,
+    4
+  ],
+  "span": 12,
+  "footprintStuds": [
+    2.0,
+    6.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    2.0,
+    6.0,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 92,
+  "budget": 160,
+  "overBudget": false,
+  "voxelCount": 109,
+  "roles": [
+    "cloth",
+    "glass",
+    "snow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Crystal_Shard",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 92,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.0,
+        6.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "ebd533c641e3bd4d",
+  "glbHash": "31348e1bba2d5789",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Crystal_Shard.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

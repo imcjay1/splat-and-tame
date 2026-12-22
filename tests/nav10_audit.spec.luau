@@ -102,7 +102,7 @@ end)
 t.test("toast shortcuts open the right panel and tab", function()
 	local g = PanelNav.toastGo("blasterReveal") :: any
 	t.eq(g.panel, "shop")
-	t.eq(PanelNav.tabIndex(ShopModel.TABS, g.tabName), 4)
+	t.eq(PanelNav.tabIndex(ShopModel.TABS, g.tabName), 3) -- robux12: Store, Eggs, Blasters
 	t.eq((PanelNav.toastGo("QuestComplete|Quest complete") :: any).panel, "quests")
 	t.eq((PanelNav.toastGo("nest") :: any).panel, "nest")
 	t.eq(PanelNav.toastGo("Busy"), nil)

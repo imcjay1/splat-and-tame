@@ -1,0 +1,118 @@
+{
+  "name": "M_Rebirth_Orb",
+  "kitId": "M_Rebirth_Orb",
+  "def": "tools/voxel/defs/machines/M_Rebirth.py",
+  "variant": "Orb",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 98,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    40,
+    12
+  ],
+  "span": 40,
+  "footprintStuds": [
+    10.0,
+    20.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    3.5,
+    3.5,
+    2.0
+  ],
+  "pivotOffset": [
+    0.25,
+    -17.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 98,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 68,
+  "roles": [
+    "glow",
+    "gold"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Rebirth_Orb",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 80,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.5,
+        3.5,
+        1.0
+      ],
+      "centre": [
+        -0.25,
+        17.75,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_Rebirth_Orb_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 18,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        1.0,
+        1.5,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        17.25,
+        0.0
+      ],
+      "colour": {
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "fa3731de295a8ee7",
+  "glbHash": "5897f76981eacae3",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Rebirth_Orb.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

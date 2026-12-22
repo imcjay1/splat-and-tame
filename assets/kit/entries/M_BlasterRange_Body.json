@@ -1,0 +1,127 @@
+{
+  "name": "M_BlasterRange_Body",
+  "kitId": "M_BlasterRange_Body",
+  "def": "tools/voxel/defs/machines/M_BlasterRange.py",
+  "variant": "Body",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 768,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    30,
+    12
+  ],
+  "span": 30,
+  "footprintStuds": [
+    10.0,
+    15.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    13.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 768,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 2263,
+  "roles": [
+    "gold",
+    "gold.dark",
+    "ink.light",
+    "jelly_blue",
+    "jelly_blue.shade",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_BlasterRange_Body",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 622,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        10.0,
+        13.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        6.5,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_BlasterRange_Body_JellyBlue",
+      "material": "Glass",
+      "textured": true,
+      "tris": 146,
+      "transparency": 0.25,
+      "role": "jelly_blue",
+      "size": [
+        8.0,
+        12.0,
+        5.5
+      ],
+      "centre": [
+        0.0,
+        7.0,
+        0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "cb9e7b895053a32d",
+  "glbHash": "0add1bbf0d5b2d78",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_BlasterRange_Body.glb"
+  },
+  "timings": {
+    "build": 0.029,
+    "mesh": 0.007,
+    "bake": 0.331,
+    "render": 0.0
+  }
+}

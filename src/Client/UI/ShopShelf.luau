@@ -1,8 +1,8 @@
 --!strict
 -- The shop shelf (brand book 10): a well holding one card per item, as one row on tablet and PC or a carousel with
--- the next card peeking in on phones. Used by the shop's three tabs and by the pod shop panel (Eggs). Roblox runtime;
+-- the next card peeking in on phones. Coin pods only: the shop's Eggs tab and the pod shop panel. Roblox runtime;
 -- geometry is ShopModel.layout (Lune-tested).
---   ShopShelf.render(content, api, rows, { pods?, key, wellH, order, prompt, cards, justBought })
+--   ShopShelf.render(content, api, rows, { pods?, key, wellH, order })
 local Blocks7 = require(script.Parent.Blocks7)
 local Kit7 = require(script.Parent.Kit7)
 local Ui = require(script.Parent.UiKit)
@@ -27,44 +27,13 @@ export type Opts = {
 	key: string, -- which shelf, for the carousel memory
 	wellH: number,
 	order: number,
-	prompt: ((ShopModel.Row) -> ())?, -- Robux items
-	cards: { [number]: { holder: GuiObject, id: string } }?, -- filled with robloxId -> card for purchase results
-	justBought: { [string]: boolean }?,
 }
 
 ------------------------------------------------------------------------ one card
-local function priceControl(face: GuiObject, api: any, row: ShopModel.Row, l: ShopModel.Layout, pod: any?, o: Opts)
+local function priceControl(face: GuiObject, api: any, row: ShopModel.Row, l: ShopModel.Layout, pod: any?)
 	local form = api.form
 	local size = UDim2.new(1, -l.btnInset * 2, 0, l.btnH)
 	local pos = UDim2.fromOffset(l.btnInset, l.btnY)
-	if row.state == "owned" then
-		local w = Blocks7.owned(face, S.owned, { Size = size, Position = pos, ZIndex = 8, form = form })
-		local jb = o.justBought
-		if jb and jb[row.id] then
-			jb[row.id] = nil
-			-- the Owned well lands from 2x with a slam, then a punch
-			local sc = Instance.new("UIScale")
-			sc.Scale = 2
-			sc.Parent = w
-			Motion.tween(sc, 0.18, "backIn", { Scale = 1 }).finished:Once(function()
-				Motion.punch(w, 0.12)
-			end)
-		end
-		return
-	end
-	if row.state == "soon" then
-		Blocks7.button(face, { variant = "locked", text = S.soon, form = form, token = "label", Size = size, Position = pos, ZIndex = 8, audio = api.audio })
-		return
-	end
-	if row.currency == "Robux" then
-		Blocks7.button(face, { variant = "premium", text = ShopModel.priceText(row), robux = true, token = "hero", form = form,
-			Size = size, Position = pos, ZIndex = 8, audio = api.audio, onClick = function()
-				if o.prompt then
-					o.prompt(row)
-				end
-			end })
-		return
-	end
 	-- coin-priced pods: green with the coin; sold out or locked say so; short of coins shakes and says so
 	if row.state == "soldOut" or row.state == "locked" then
 		Blocks7.button(face, { variant = "locked", text = if row.state == "soldOut" then S.soldOut elseif row.promise and l.blurbH <= 0 then row.promise else S.locked, form = form, token = "label",
@@ -102,7 +71,7 @@ local function priceControl(face: GuiObject, api: any, row: ShopModel.Row, l: Sh
 		end })
 end
 
-local function card(strip: Instance, api: any, row: ShopModel.Row, l: ShopModel.Layout, x: number, order: number, pod: any?, o: Opts): GuiObject
+local function card(strip: Instance, api: any, row: ShopModel.Row, l: ShopModel.Layout, x: number, order: number, pod: any?): GuiObject
 	local form = api.form
 	-- a promise card (a pod of an island not open yet) is grey: a light grey face on the grey edge (locked = grey only)
 	local promise = row.promise ~= nil
@@ -154,7 +123,7 @@ local function card(strip: Instance, api: any, row: ShopModel.Row, l: ShopModel.
 		-- a line too long for its box ends in "..." instead of running into the price button (QA ui7 M3, Lucky Lure)
 		blurb.TextTruncate = Enum.TextTruncate.AtEnd
 	end
-	priceControl(face, api, row, l, pod, o)
+	priceControl(face, api, row, l, pod)
 	if pod and not promise then
 		-- pass 9: the pod's drop table (odds, the species as silhouettes until found, the best pet you can get,
 		-- Open 3 / Open all / Auto open). An info button in the art tile's top-left corner (the ribbon has the right),
@@ -180,15 +149,10 @@ local function card(strip: Instance, api: any, row: ShopModel.Row, l: ShopModel.
 		end)
 	end
 	if row.ribbon then
-		local best = row.ribbon == "best"
-		local text = if row.kind == "Egg" then S.bestForYou elseif best then S.bestValue else S.mostPopular
-		local tag = Blocks7.tag(holder, text, if best then "green" else "red", { Position = UDim2.new(1, 6, 0, 10), AnchorPoint = Vector2.new(1, 0), ZIndex = 20, form = form })
+		local tag = Blocks7.tag(holder, S.bestForYou, "green", { Position = UDim2.new(1, 6, 0, 10), AnchorPoint = Vector2.new(1, 0), ZIndex = 20, form = form })
 		if api.firstRender then
 			Motion.pop(tag, { delay = 0.3 + order * 0.04 })
 		end
-	end
-	if row.robloxId > 0 and o.cards then
-		o.cards[row.robloxId] = { holder = holder, id = row.id }
 	end
 	return holder
 end
@@ -241,7 +205,7 @@ function ShopShelf.render(content: Instance, api: any, rows: { ShopModel.Row }, 
 		strip = f
 	end
 	for i, row in rows do
-		table.insert(cardsList, card(strip, api, row, l, ShopModel.cardX(l, i, #rows), i, pods[i], o))
+		table.insert(cardsList, card(strip, api, row, l, ShopModel.cardX(l, i, #rows), i, pods[i]))
 	end
 	if api.firstRender and #cardsList > 0 then
 		Motion.entrance(cardsList, { step = 0.05 })

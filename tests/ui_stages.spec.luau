@@ -198,7 +198,6 @@ t.test("copy: stage, pet and alpha strings are plain ASCII with no emoji and no 
 	walk(Copy.stage, "stage", all)
 	walk(Copy.pets, "pets", all)
 	walk(Copy.alpha, "alpha", all)
-	walk(Copy.offerKickers, "offerKickers", all)
 	walk(Copy.goals, "goals", all)
 	walk(Copy.toasts, "toasts", all)
 	walk(Copy.prompts, "prompts", all)

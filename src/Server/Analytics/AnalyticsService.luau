@@ -498,7 +498,16 @@ local function subscribe()
 	end)
 
 	bus(N.PurchaseGranted, function(p)
-		AnalyticsService.custom(p.player, "PurchaseCompleted", p.robux, { tostring(p.productId), tostring(p.kind) })
+		AnalyticsService.custom(p.player, "PurchaseCompleted", p.robux, { tostring(p.productId), tostring(p.kind), tostring(p.source or "roblox") })
+	end)
+	-- robux12: every animal out of the premium pod, so its real odds can be checked against the ones shown
+	bus(N.StoreGranted, function(p)
+		local r = p.result
+		if r.kind == "Pod" and type(r.pulls) == "table" then
+			for _, pull in r.pulls do
+				AnalyticsService.custom(p.player, "PodPull", tonumber(pull.number) or 1, { tostring(pull.creatureId), if r.fixed then "fixed" else "chance" })
+			end
+		end
 	end)
 
 	-- Data releases the profile just before the final save; Players.PlayerRemoving is the backstop.

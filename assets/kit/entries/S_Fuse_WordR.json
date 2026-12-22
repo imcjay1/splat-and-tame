@@ -1,0 +1,122 @@
+{
+  "name": "S_Fuse_WordR",
+  "kitId": "S_Fuse_WordR",
+  "def": "tools/voxel/defs/signs/S_Fuse.py",
+  "variant": "WordR",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 470,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    36,
+    18,
+    8
+  ],
+  "span": 36,
+  "footprintStuds": [
+    18.0,
+    9.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    16.5,
+    8.5,
+    3.5
+  ],
+  "pivotOffset": [
+    -0.25,
+    -4.25,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 470,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 2261,
+  "roles": [
+    "cloth2.light",
+    "ink",
+    "jelly_blue",
+    "jelly_blue.light",
+    "metal",
+    "snow",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Fuse_WordR",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 346,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        14.5,
+        7.5,
+        3.5
+      ],
+      "centre": [
+        0.25,
+        3.75,
+        -0.25
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Fuse_WordR_JellyBlue",
+      "material": "Glass",
+      "textured": true,
+      "tris": 124,
+      "transparency": 0.25,
+      "role": "jelly_blue",
+      "size": [
+        16.5,
+        7.5,
+        1.5
+      ],
+      "centre": [
+        0.25,
+        4.75,
+        0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "75890f9ad48a6368",
+  "glbHash": "53f72a20657cc723",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Fuse_WordR.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.004,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

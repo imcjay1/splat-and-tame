@@ -4,7 +4,7 @@ local fs = require("@lune/fs")
 local luau = require("@lune/luau")
 local t = require("./lib/t")
 
-for _, dir in { "src/Server/Commerce", "src/Server/Analytics" } do
+for _, dir in { "src/Server/Commerce", "src/Server/Analytics", "src/Client/UI/Store" } do
 	for _, name in fs.readDir(dir) do
 		if string.match(name, "%.luau$") then
 			t.test("compiles and is strict: " .. dir .. "/" .. name, function()
@@ -23,6 +23,15 @@ for _, file in {
 	"src/Server/Commerce/LuckTime.luau",
 	"src/Server/Commerce/OfferLogic.luau",
 	"src/Server/Commerce/StuckLogic.luau",
+	-- robux12
+	"src/Server/Commerce/PassLogic.luau",
+	"src/Server/Commerce/ServerBoostLogic.luau",
+	"src/Server/Data/StoreRules.luau",
+	"src/Shared/Logic/StoreView.luau",
+	"src/Shared/Logic/StorePod.luau",
+	"src/Shared/Logic/StoreHaul.luau",
+	"src/Client/UI/Store/StoreModel.luau",
+	"src/Client/UI/Store/StoreCopy.luau",
 } do
 	t.test("pure module has no requires or Roblox globals: " .. file, function()
 		local source = fs.readFile(file)

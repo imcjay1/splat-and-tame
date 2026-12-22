@@ -64,7 +64,8 @@ end
 
 -- Balloon i's place at time t: slow loops through the gaps between the islands. x, y, z, yaw.
 local LOOPS = {
-	{ 0, 150, -80, 270, 150, 420 }, { 430, 210, -620, 90, 330, 520 }, { -430, 230, -620, 80, 300, 560 }, { 0, 330, -1080, 420, 90, 600 },
+	-- ring12: one in each corner between two islands
+	{ 285, 150, -290, 62, 62, 420 }, { 285, 195, 330, 62, 62, 520 }, { -285, 170, 330, 62, 62, 560 }, { -300, 215, -290, 60, 60, 600 },
 }
 function Logic.balloon(i: number, t: number): (number, number, number, number)
 	local l = LOOPS[(i - 1) % #LOOPS + 1]

@@ -1,7 +1,7 @@
 --!strict
 -- Walk speed from Config.Movement, the summed Speed pet buff and sprint (14 Dec). Pets hands buffs to DataService
 -- (setPetBuffs); World reads them back with getPetBuffs and writes Humanoid.WalkSpeed, so there is one writer. Polled
--- once a second (buffs change on equip and level-up, rarely), on every respawn, and at once when the player starts
+-- four times a second (the island bridges are a run: BridgeLogic), on every respawn, and at once when the player starts
 -- or stops sprinting (Movement.onChanged). Roblox runtime; the maths is MovementLogic.resolve.
 
 local Players = game:GetService("Players")
@@ -13,11 +13,13 @@ local DataBridge = require(script.Parent.DataBridge)
 local WalkSpeedLogic = require(script.Parent.WalkSpeedLogic)
 local MovementLogic = require(script.Parent.MovementLogic)
 local Movement = require(script.Parent.Movement)
+local BridgeLogic = require(script.Parent.BridgeLogic)
 
 local WalkSpeed = {}
 
 local started = false
-local POLL = 1
+local POLL = 0.25 -- a bridge's run starts within a few steps (it was 1 s before ring12)
+local bridges = BridgeLogic.list(Config.Islands)
 
 local function apply(player: Player)
 	local char = player.Character
@@ -26,7 +28,9 @@ local function apply(player: Player)
 		return
 	end
 	local buffs = DataBridge.getPetBuffs(player)
-	local target = MovementLogic.resolve(Config.Movement, buffs.Speed, Config.Pets.caps.Speed, Movement.isSprinting(player))
+	local at = hum.RootPart and hum.RootPart.Position
+	local onBridge = at ~= nil and BridgeLogic.on(bridges, at.X, at.Y, at.Z)
+	local target = MovementLogic.resolve(Config.Movement, buffs.Speed, Config.Pets.caps.Speed, Movement.isSprinting(player), onBridge)
 	if WalkSpeedLogic.needsUpdate(hum.WalkSpeed, target) then
 		hum.WalkSpeed = target
 	end

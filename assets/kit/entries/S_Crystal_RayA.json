@@ -1,0 +1,98 @@
+{
+  "name": "S_Crystal_RayA",
+  "kitId": "S_Crystal_RayA",
+  "def": "tools/voxel/defs/signs/S_Crystal.py",
+  "variant": "RayA",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 24,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "crystal_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    2,
+    2
+  ],
+  "span": 16,
+  "footprintStuds": [
+    8.0,
+    1.0,
+    1.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    1.0,
+    1.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 24,
+  "budget": 40,
+  "overBudget": false,
+  "voxelCount": 64,
+  "roles": [
+    "jelly",
+    "jelly.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Crystal_RayA_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 24,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        8.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "36f3ce020e492774",
+  "glbHash": "61a5b3d1b352f6b0",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Crystal_RayA.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

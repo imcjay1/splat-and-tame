@@ -1,0 +1,102 @@
+{
+  "name": "E_Pod_Frost_Snowcap",
+  "kitId": "E_Pod_Frost_Snowcap",
+  "def": "tools/voxel/defs/eggs/E_Pod_Frost.py",
+  "variant": "Snowcap",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 904,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    3.75,
+    2.75,
+    3.75
+  ],
+  "pivotOffset": [
+    -0.125,
+    -4.875,
+    0.125
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 904,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 452,
+  "roles": [
+    "berry",
+    "berry.light",
+    "berry.shade",
+    "snow",
+    "snow.light",
+    "snow.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Frost_Snowcap",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 904,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.75,
+        2.75,
+        3.75
+      ],
+      "centre": [
+        0.125,
+        4.875,
+        -0.125
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "590296291d87a577",
+  "glbHash": "ffa5d64b457129cb",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Frost_Snowcap.glb"
+  },
+  "timings": {
+    "build": 0.026,
+    "mesh": 0.018,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

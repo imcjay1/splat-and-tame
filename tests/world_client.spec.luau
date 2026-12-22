@@ -87,32 +87,32 @@ t.test("far LOD: hysteresis between hide and show distances", function()
 	t.eq(FarLodLogic.nextShown(false, 430, 380, 420), true)
 end)
 
-t.test("far LOD: swap distances follow the streaming radius", function()
-	local h, s = FarLodLogic.thresholds(448)
-	t.eq(h, 408)
-	t.eq(s, 458)
-	h, s = FarLodLogic.thresholds(640)
-	t.eq(h, 600, "640: hide at 600")
-	t.eq(s, 650, "640: show at 650")
-	h, s = FarLodLogic.thresholds(nil)
-	t.eq(h, FarLodLogic.HIDE_INSIDE, "no radius: the defaults")
+t.test("far LOD: from the hub every island is its far mesh, from the landing on it is the real one (ring12)", function()
+	local World = require("../src/Shared/Contracts/World")
+	local Islands = require("../src/Shared/Config/Islands") :: { any }
+	local h, s = FarLodLogic.thresholds(World.Streaming.targetRadius)
+	t.eq(h, FarLodLogic.HIDE_INSIDE)
 	t.eq(s, FarLodLogic.SHOW_OUTSIDE)
-	for _, r in { 256, 448, 512, 640, 1024 } do
-		local hh, ss = FarLodLogic.thresholds(r)
-		t.ok(hh < r and r < ss, "the streaming radius sits inside the hysteresis band at " .. r)
-		t.ok(ss - hh >= 40, "a band wide enough not to flicker at " .. r)
+	t.ok(s - h >= 40, "a band wide enough not to flicker")
+	for _, isl in Islands do
+		if isl.bridge then
+			local b = isl.bridge
+			local fountain = FarLodLogic.distanceToBounds({ x = 0, y = 8, z = 22 }, isl.bounds)
+			t.ok(fountain > s, isl.id .. " is " .. fountain .. " from the fountain")
+			-- a quarter of the way over
+			local x, z = b.from.x + (b.to.x - b.from.x) * 0.3, b.from.z + (b.to.z - b.from.z) * 0.3
+			t.ok(FarLodLogic.distanceToBounds({ x = x, y = 8, z = z }, isl.bounds) < h, isl.id .. " is real by the time you are on its bridge")
+		end
 	end
-	t.eq(FarLodLogic.nextShown(true, 620, 600, 650), true, "640: still the far mesh at 620 once shown")
-	t.eq(FarLodLogic.nextShown(true, 590, 600, 650), false)
-	t.eq(FarLodLogic.nextShown(false, 640, 600, 650), false, "640: stays detail until 650")
-	t.eq(FarLodLogic.nextShown(false, 651, 600, 650), true)
 end)
 
-t.test("far LOD: the contract radius gives the defaults", function()
-	local World = require("../src/Shared/Contracts/World")
-	local h, s = FarLodLogic.thresholds(World.Streaming.targetRadius)
-	t.ok(h < World.Streaming.targetRadius and World.Streaming.targetRadius < s)
-	t.eq(FarLodLogic.DEFAULT_RADIUS, World.Streaming.targetRadius, "default radius matches World.Streaming")
+t.test("far LOD: never past what the streaming radius has loaded", function()
+	for _, r in { 128, 192, 256, 512, 1024 } do
+		local h, s = FarLodLogic.thresholds(r)
+		t.ok(h <= r - FarLodLogic.HIDE_MARGIN, "hidden only once the nearest stages are in, at " .. r)
+		t.ok(s > h, "a band at " .. r)
+	end
+	t.eq((FarLodLogic.thresholds(nil)), FarLodLogic.HIDE_INSIDE)
 end)
 
 t.test("far LOD: the far mesh stands in for Stages, massif cells and Landmark, never the Rim, Underside or LandmarkFar", function()

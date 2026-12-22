@@ -168,6 +168,7 @@ local REGISTRY: { [string]: { n: number, why: string } } = {
 	["UI/Toasts.luau"] = { n = 1, why = "toast queue" },
 	["UI/WorldArrow.luau"] = { n = 1, why = "every guide arrow billboard (pixel bob each frame, distance size at 10 Hz) in one loop; GuidePath, Guide, Stands and ChestHint no longer bob their own" },
 	["World/WorldLife.luau"] = { n = 1, why = "worlds12: one loop for the centrepiece shows (every frame only on the island you are on, 30 Hz on phones, 1/15 s far off), swaying props (nearest 40 on a phone, 30 Hz) and balloons" },
+	["World/ShowLoop.luau"] = { n = 1, why = "premium12: one loop for every animated sign, egg, altar, podium and machine; nearest only, capped per device, off under Reduce motion" },
 	["World/DeviceTuning.luau"] = { n = 1, why = "transient: counts frames for the first 4 minutes to find a slow phone, then disconnects" },
 	["World/BounceClient.luau"] = { n = 1, why = "transient: a bounce-pad launch" },
 	["World/GliderClient.luau"] = { n = 1, why = "transient: gliding" },

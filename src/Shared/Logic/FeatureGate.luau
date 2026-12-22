@@ -91,6 +91,7 @@ FeatureGate.prompts = {
 	SkillShrine = "StatTree", FusionForge = "Fusion", LuckStand = "luck_odds",
 	GroupBoard = "tutorial", PlayerCard = "tutorial", PaintNest = "tutorial",
 	StageGate = "always", StageChest = "always",
+	StorePodium = "Shop", -- robux12: the hub's store podiums (UI/Store/Podiums)
 } :: { [string]: string }
 
 -- spawn11: every panel and the feature behind it. Panels.open refuses a locked one whoever asks (a prompt, a toast,

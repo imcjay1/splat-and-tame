@@ -1,0 +1,98 @@
+{
+  "name": "E_PodEyes",
+  "kitId": "E_PodEyes",
+  "def": "tools/voxel/defs/eggs/E_PodEyes.py",
+  "variant": null,
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 56,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    12,
+    6,
+    4
+  ],
+  "span": 12,
+  "footprintStuds": [
+    3.0,
+    1.5,
+    1.0
+  ],
+  "meshSizeStuds": [
+    2.5,
+    1.25,
+    0.75
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.625,
+    0.125
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 56,
+  "budget": 200,
+  "overBudget": false,
+  "voxelCount": 120,
+  "roles": [
+    "ink",
+    "snow.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_PodEyes",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 56,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.5,
+        1.25,
+        0.75
+      ],
+      "centre": [
+        0.0,
+        0.625,
+        -0.125
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "968454898565592b",
+  "glbHash": "d4000bcad23d5974",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_PodEyes.glb"
+  },
+  "timings": {
+    "build": 0.036,
+    "mesh": 0.002,
+    "bake": 0.086,
+    "render": 0.0
+  }
+}

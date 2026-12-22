@@ -1,0 +1,99 @@
+{
+  "name": "S_Gate_BracketMeadow",
+  "kitId": "S_Gate_BracketMeadow",
+  "def": "tools/voxel/defs/signs/S_Gate.py",
+  "variant": "BracketMeadow",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 76,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    34,
+    8,
+    8
+  ],
+  "span": 34,
+  "footprintStuds": [
+    17.0,
+    4.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    17.0,
+    2.0,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 76,
+  "budget": 220,
+  "overBudget": false,
+  "voxelCount": 248,
+  "roles": [
+    "bark",
+    "bark.light",
+    "metal.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Gate_BracketMeadow",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 76,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        17.0,
+        2.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "3c3e74549dd9ccf0",
+  "glbHash": "89c95c55c8410a93",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Gate_BracketMeadow.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.216,
+    "render": 0.0
+  }
+}

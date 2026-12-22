@@ -7,9 +7,11 @@
 -- Protected uids (equipped pets, world spec 5.1) are never the creature that gets replaced.
 -- A pen can be over capacity (a save from before rebirth kept Pen Space, or a lost BiggerPen pass): then
 -- nothing is added, swaps still work, and nothing is ever deleted silently. Only the best `capacity`
+-- robux12: exclusive animals (exclusive = true) take no slot. The caller's capacity already includes them (Engine.
+-- penCapacity adds one per exclusive), they are never the one replaced, and they always earn.
 -- creatures earn; the rest are "resting" (earningSet) until there is room again (Economy, 12 Dec).
 
-export type Owned = { uid: string, creatureId: string, rarity: string, finish: string, tamedAt: number, islandId: string }
+export type Owned = { uid: string, creatureId: string, rarity: string, finish: string, tamedAt: number, islandId: string, exclusive: boolean? }
 export type AddResult = {
 	added: boolean, -- the new creature is now in the pen
 	penFull: boolean, -- the new creature was NOT kept
@@ -24,7 +26,7 @@ function Pen.weakestIndex(pen: { Owned }, incomeOf: (Owned) -> number, protected
 	local idx, best = nil, math.huge
 	for i, o in pen do
 		local v = incomeOf(o)
-		if v < best and not (protected ~= nil and protected[o.uid] == true) then
+		if o.exclusive ~= true and v < best and not (protected ~= nil and protected[o.uid] == true) then
 			idx, best = i, v
 		end
 	end
@@ -66,8 +68,14 @@ function Pen.earningSet(pen: { Owned }, capacity: number, incomeOf: (Owned) -> n
 		return set
 	end
 	local order = {}
+	local exclusives = 0
 	for i, o in pen do
-		table.insert(order, { i = i, v = incomeOf(o), uid = o.uid })
+		if o.exclusive == true then
+			exclusives += 1
+			set[o.uid] = true
+		else
+			table.insert(order, { i = i, v = incomeOf(o), uid = o.uid })
+		end
 	end
 	table.sort(order, function(a, b)
 		if a.v ~= b.v then
@@ -75,7 +83,7 @@ function Pen.earningSet(pen: { Owned }, capacity: number, incomeOf: (Owned) -> n
 		end
 		return a.i < b.i
 	end)
-	for k = 1, math.max(0, math.floor(capacity)) do
+	for k = 1, math.max(0, math.floor(capacity) - exclusives) do
 		local e = order[k]
 		if e then
 			set[e.uid] = true

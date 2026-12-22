@@ -1,0 +1,120 @@
+{
+  "name": "M_Skill_Core",
+  "kitId": "M_Skill_Core",
+  "def": "tools/voxel/defs/machines/M_Skill.py",
+  "variant": "Core",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 238,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    56,
+    24
+  ],
+  "span": 56,
+  "footprintStuds": [
+    12.0,
+    28.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    13.0,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -15.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 238,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 776,
+  "roles": [
+    "glow",
+    "sky",
+    "sky.light",
+    "sky.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Skill_Core",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 218,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.0,
+        13.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        15.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_Skill_Core_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 20,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        1.0,
+        2.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        14.5,
+        0.0
+      ],
+      "colour": {
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "34b1e441bee1b743",
+  "glbHash": "2cfc16c90a81823a",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Skill_Core.glb"
+  },
+  "timings": {
+    "build": 0.008,
+    "mesh": 0.009,
+    "bake": 0.004,
+    "render": 0.0
+  }
+}

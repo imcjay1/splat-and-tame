@@ -3,9 +3,7 @@ local t = require("./lib/t")
 local A = require("../src/Server/Analytics/AnalyticsLogic")
 local R = require("../src/Server/Commerce/ReceiptLogic")
 local L = require("../src/Server/Commerce/LuckTime")
-local O = require("../src/Server/Commerce/OfferLogic")
 local Contract = require("../src/Shared/Contracts/Analytics")
-local Products = require("../src/Shared/Config/Products")
 
 local function newB()
 	return A.newBatcher(Contract.Economy.batchedSources, Contract.Economy.batchSeconds)
@@ -188,88 +186,5 @@ t.test("luck boost stacks time not multiplier", function()
 	t.ok(not L.matches(first, now + 600, 1800, second + 100, 2))
 end)
 
--------------------------------------------------------------------- offers
-local cfg = O.defaultConfig
-local allSale = { BiggerPen = true, DoubleCoins = true, LuckBoost30 = true, LuckyLure = true }
-
-t.test("no offer in the first 5 minutes", function()
-	local s = O.newState(0)
-	O.notePenFull(s)
-	t.eq(O.tryOffer(s, cfg, 299, "PenFull", {}, allSale), nil)
-	t.eq(O.tryOffer(s, cfg, 300, "PenFull", {}, allSale), "BiggerPen")
-end)
-
-t.test("one offer per 10 minutes", function()
-	local s = O.newState(0)
-	O.notePenFull(s)
-	t.eq(O.tryOffer(s, cfg, 400, "PenFull", {}, allSale), "BiggerPen")
-	t.eq(O.tryOffer(s, cfg, 999, "PenFull", {}, allSale), nil)
-	t.eq(O.tryOffer(s, cfg, 1000, "PenFull", {}, allSale), "BiggerPen")
-end)
-
-t.test("a refused attempt does not start the cooldown", function()
-	local s = O.newState(0)
-	O.notePenFull(s)
-	t.eq(O.tryOffer(s, cfg, 400, "PenFull", {}, {}), nil, "nothing for sale")
-	t.eq(O.tryOffer(s, cfg, 401, "PenFull", {}, allSale), "BiggerPen")
-end)
-
-t.test("no offer before the pen has been full", function()
-	local s = O.newState(0)
-	t.eq(O.tryOffer(s, cfg, 5000, "LuckDry", {}, allSale), nil)
-end)
-
-t.test("owned passes are skipped, products repeat", function()
-	local s = O.newState(0)
-	O.notePenFull(s)
-	t.eq(O.tryOffer(s, cfg, 400, "PenFull", { BiggerPen = true }, allSale), "DoubleCoins")
-	local s2 = O.newState(0)
-	O.notePenFull(s2)
-	t.eq(O.pickOffer("PenFull", { BiggerPen = true, DoubleCoins = true }, allSale), nil)
-	t.eq(O.pickOffer("LuckDry", { LuckBoost30 = true }, allSale), "LuckBoost30")
-end)
-
-t.test("robloxId 0 products are never offered", function()
-	local forSale: { [string]: boolean } = {}
-	for _, p in Products :: any do
-		if p.robloxId > 0 then
-			forSale[p.id] = true
-		end
-	end
-	forSale = {} -- every product as if its robloxId were still 0
-	local s = O.newState(0)
-	O.notePenFull(s)
-	t.eq(O.tryOffer(s, cfg, 400, "PenFull", {}, forSale), nil)
-end)
-
-t.test("near miss: full-pen Rare and dry streak reasons", function()
-	local s = O.newState(0)
-	t.eq(O.noteTame(s, cfg, 3, true), "FullPenRare")
-	t.ok(s.penWasFull)
-	t.eq(O.noteTame(s, cfg, 3, false), nil)
-	local d = O.newState(0)
-	local reason: string? = nil
-	for _ = 1, cfg.dryStreakTames do
-		reason = O.noteTame(d, cfg, 1, false)
-	end
-	t.eq(reason, "LuckDry")
-	t.eq(d.dryStreak, 0)
-	t.eq(O.noteTame(d, cfg, 2, false), nil)
-end)
-
-t.test("offer config comes from Config.Economy.offers", function()
-	local Economy = require("../src/Shared/Config/Economy")
-	local c = O.fromEconomy((Economy :: any).offers)
-	t.eq(c.minSecondsPlayed, (Economy :: any).offers.minMinutesPlayed * 60)
-	t.eq(c.cooldownSeconds, (Economy :: any).offers.cooldownMinutes * 60)
-	t.eq(c.requirePenFull, (Economy :: any).offers.requirePenFull)
-	local custom = O.fromEconomy({ minMinutesPlayed = 8, requirePenFull = true, cooldownMinutes = 10 })
-	local s = O.newState(0)
-	O.notePenFull(s)
-	t.eq(O.tryOffer(s, custom, 479, "PenFull", {}, allSale), nil)
-	t.eq(O.tryOffer(s, custom, 480, "PenFull", {}, allSale), "BiggerPen")
-	t.eq(O.tryOffer(s, custom, 1079, "PenFull", {}, allSale), nil)
-	t.eq(O.tryOffer(s, custom, 1080, "PenFull", {}, allSale), "BiggerPen")
-end)
-
+-- (The offer rules were rewritten in robux12: tests/robux12_rules.spec.luau.)
 return t.finish()

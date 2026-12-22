@@ -1,0 +1,118 @@
+{
+  "name": "S_Top_MedalReb",
+  "kitId": "S_Top_MedalReb",
+  "def": "tools/voxel/defs/signs/S_Top.py",
+  "variant": "MedalReb",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 440,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    12,
+    4
+  ],
+  "span": 12,
+  "footprintStuds": [
+    6.0,
+    6.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    6.0,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 440,
+  "budget": 460,
+  "overBudget": false,
+  "voxelCount": 480,
+  "roles": [
+    "ink",
+    "jelly_lime",
+    "snow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Top_MedalReb",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 376,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.0,
+        6.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Top_MedalReb_JellyLime",
+      "material": "Glass",
+      "textured": true,
+      "tris": 64,
+      "transparency": 0.25,
+      "role": "jelly_lime",
+      "size": [
+        5.0,
+        5.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "031899da09e40397",
+  "glbHash": "4c24f3d2ebb522f0",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Top_MedalReb.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

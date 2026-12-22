@@ -1,0 +1,98 @@
+{
+  "name": "S_Catch_Dab4",
+  "kitId": "S_Catch_Dab4",
+  "def": "tools/voxel/defs/signs/S_Catch.py",
+  "variant": "Dab4",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 118,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    5,
+    2
+  ],
+  "span": 24,
+  "footprintStuds": [
+    12.0,
+    2.5,
+    1.0
+  ],
+  "meshSizeStuds": [
+    7.0,
+    2.5,
+    1.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 118,
+  "budget": 140,
+  "overBudget": false,
+  "voxelCount": 72,
+  "roles": [
+    "jelly_lime",
+    "jelly_lime.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Catch_Dab4_JellyLime",
+      "material": "Glass",
+      "textured": true,
+      "tris": 118,
+      "transparency": 0.25,
+      "role": "jelly_lime",
+      "size": [
+        7.0,
+        2.5,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        1.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "3d85f1ce96df2a7f",
+  "glbHash": "c8558beec4d4ca19",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Catch_Dab4.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

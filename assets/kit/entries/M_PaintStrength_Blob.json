@@ -1,0 +1,101 @@
+{
+  "name": "M_PaintStrength_Blob",
+  "kitId": "M_PaintStrength_Blob",
+  "def": "tools/voxel/defs/machines/M_PaintStrength.py",
+  "variant": "Blob",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 86,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    34,
+    12
+  ],
+  "span": 34,
+  "footprintStuds": [
+    10.0,
+    17.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    1.5,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -10.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 86,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 180,
+  "roles": [
+    "jelly",
+    "jelly.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PaintStrength_Blob_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 86,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        5.0,
+        1.5,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        10.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "553c3f56adff5658",
+  "glbHash": "9844ad98658981d3",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PaintStrength_Blob.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "name": "E_Pod_Glass_Up",
+  "kitId": "E_Pod_Glass_Up",
+  "def": "tools/voxel/defs/eggs/E_Pod_Glass.py",
+  "variant": "Up",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1446,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    4.5,
+    4.0,
+    4.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1446,
+  "budget": 2200,
+  "overBudget": false,
+  "voxelCount": 968,
+  "roles": [
+    "glass",
+    "glass.light",
+    "gold",
+    "gold.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Glass_Up",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 842,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.5,
+        4.0,
+        4.5
+      ],
+      "centre": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "E_Pod_Glass_Up_Glass",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 604,
+      "transparency": 0.55,
+      "role": "glass",
+      "size": [
+        4.0,
+        2.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "26e7ee46683d88cb",
+  "glbHash": "b53e81c28f7a7827",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Glass_Up.glb"
+  },
+  "timings": {
+    "build": 0.013,
+    "mesh": 0.02,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

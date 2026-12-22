@@ -1,0 +1,100 @@
+{
+  "name": "E_Pod_Sugarloaf_Canes",
+  "kitId": "E_Pod_Sugarloaf_Canes",
+  "def": "tools/voxel/defs/eggs/E_Pod_Sugarloaf.py",
+  "variant": "Canes",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1386,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    7.5,
+    4.5,
+    7.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1386,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 1064,
+  "roles": [
+    "accent",
+    "berry",
+    "gold",
+    "snow.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Sugarloaf_Canes",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1386,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        7.5,
+        4.5,
+        7.5
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "b50ddea08f686149",
+  "glbHash": "4e49b6c157c4d0aa",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Sugarloaf_Canes.glb"
+  },
+  "timings": {
+    "build": 0.014,
+    "mesh": 0.015,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

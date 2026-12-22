@@ -10,12 +10,13 @@ end
 
 -- base x (1 + Speed pet buff, clamped to [0, cap]) x sprint, clamped to [min, max], to 0.1 stud/s. A bad buff (nil,
 -- NaN, text, negative) counts as none, so nothing a client can influence makes a player fast enough to skip a gate.
-function MovementLogic.resolve(cfg: any, buff: any, cap: number, sprinting: boolean): number
+-- onBridge: the island bridges are a run (ring12); the maximum still holds.
+function MovementLogic.resolve(cfg: any, buff: any, cap: number, sprinting: boolean, onBridge: boolean?): number
 	local b = 0
 	if finite(buff) then
 		b = math.clamp(buff, 0, math.max(0, cap))
 	end
-	local s = cfg.baseWalkSpeed * (1 + b) * (if sprinting then cfg.sprintMultiplier else 1)
+	local s = cfg.baseWalkSpeed * (1 + b) * (if sprinting then cfg.sprintMultiplier else 1) * (if onBridge then cfg.bridgeMultiplier or 1 else 1)
 	s = math.clamp(s, cfg.minWalkSpeed, cfg.maxWalkSpeed)
 	return math.floor(s * 10 + 0.5) / 10
 end

@@ -1,0 +1,126 @@
+{
+  "name": "M_BlasterRange_Tube",
+  "kitId": "M_BlasterRange_Tube",
+  "def": "tools/voxel/defs/machines/M_BlasterRange.py",
+  "variant": "Tube",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 372,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    30,
+    12
+  ],
+  "span": 30,
+  "footprintStuds": [
+    10.0,
+    15.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    4.5,
+    4.0
+  ],
+  "pivotOffset": [
+    2.0,
+    -12.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 372,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 446,
+  "roles": [
+    "berry",
+    "gold",
+    "gold.dark",
+    "jelly_blue",
+    "jelly_blue.light",
+    "metal",
+    "trim",
+    "window"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_BlasterRange_Tube",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 280,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.0,
+        4.5,
+        4.0
+      ],
+      "centre": [
+        -2.0,
+        12.75,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_BlasterRange_Tube_JellyBlue",
+      "material": "Glass",
+      "textured": true,
+      "tris": 92,
+      "transparency": 0.25,
+      "role": "jelly_blue",
+      "size": [
+        4.5,
+        4.0,
+        3.0
+      ],
+      "centre": [
+        -2.25,
+        13.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "407e85d066da9fd3",
+  "glbHash": "bb37c792387468f5",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_BlasterRange_Tube.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

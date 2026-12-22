@@ -1,0 +1,102 @@
+{
+  "name": "E_Pod_Crystal_ShardC",
+  "kitId": "E_Pod_Crystal_ShardC",
+  "def": "tools/voxel/defs/eggs/E_Pod_Crystal.py",
+  "variant": "ShardC",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 228,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    2.25,
+    2.5,
+    1.5
+  ],
+  "pivotOffset": [
+    0.375,
+    -1.75,
+    2.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 228,
+  "budget": 1700,
+  "overBudget": false,
+  "voxelCount": 110,
+  "roles": [
+    "flower_b",
+    "flower_b.light",
+    "flower_b.shade",
+    "ice.light",
+    "sky",
+    "sky.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Crystal_ShardC",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 228,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.25,
+        2.5,
+        1.5
+      ],
+      "centre": [
+        -0.375,
+        1.75,
+        -2.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "477e5cb229c2acb7",
+  "glbHash": "956ca764a96bb4df",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Crystal_ShardC.glb"
+  },
+  "timings": {
+    "build": 0.019,
+    "mesh": 0.011,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

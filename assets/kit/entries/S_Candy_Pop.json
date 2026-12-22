@@ -1,0 +1,118 @@
+{
+  "name": "S_Candy_Pop",
+  "kitId": "S_Candy_Pop",
+  "def": "tools/voxel/defs/signs/S_Candy.py",
+  "variant": "Pop",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 396,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "candy_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    12,
+    4
+  ],
+  "span": 12,
+  "footprintStuds": [
+    6.0,
+    6.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    6.0,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 396,
+  "budget": 420,
+  "overBudget": false,
+  "voxelCount": 400,
+  "roles": [
+    "ink",
+    "jelly",
+    "snow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Candy_Pop",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 268,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.0,
+        6.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Candy_Pop_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 128,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        5.0,
+        5.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "e26241c42f507892",
+  "glbHash": "3ebe34fb000e4040",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Candy_Pop.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

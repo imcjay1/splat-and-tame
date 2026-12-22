@@ -38,6 +38,7 @@ local MultiSelect = require(PetsUi.MultiSelect)
 local ReadyModel = require(PetsUi.ReadyModel)
 local ScrollKeep = require(PetsUi.ScrollKeep)
 local HatchCopy = require(script.Parent.Parent.HatchCopy)
+local StoreState = require(script.Parent.Parent.Store.StoreState)
 local ClientEvents = require(script.Parent.Parent.ClientEvents)
 
 local T7 = require(script.Parent.Parent.Theme7)
@@ -85,7 +86,8 @@ end
 local function passOffer(api: any, slots: { PetView.Slot }): boolean
 	local product = api.config.ProductById[petsCfg.passProductId]
 	local state = api.state()
-	if not product or (state.passes or {})[product.id] then
+	-- robux12: the store's own rule (StoreView): never an item that is owned, off sale or not on Roblox yet
+	if not product or StoreState.stateOf(product.id) ~= "buy" then
 		return false
 	end
 	local open = PetView.openSlots(slots)
@@ -151,7 +153,7 @@ local function slotCell(parent: Instance, api: any, slot: PetView.Slot, r: PageL
 		lock.ZIndex = 6
 		hit.Activated:Connect(function()
 			if pass then
-				api.open("shop", { tab = 1 })
+				api.open("shop", { tab = 1, item = petsCfg.passProductId, source = "petslot" })
 			elseif slot.stage then
 				notice(api, PetsCopy.render(PetsCopy.ui7.slotLocked, { stage = slot.stage.displayName }), "info")
 			end

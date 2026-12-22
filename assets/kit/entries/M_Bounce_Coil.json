@@ -1,0 +1,101 @@
+{
+  "name": "M_Bounce_Coil",
+  "kitId": "M_Bounce_Coil",
+  "def": "tools/voxel/defs/machines/M_Bounce.py",
+  "variant": "Coil",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 114,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    24,
+    8,
+    24
+  ],
+  "span": 24,
+  "footprintStuds": [
+    6.0,
+    2.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    0.5,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 114,
+  "budget": 700,
+  "overBudget": false,
+  "voxelCount": 352,
+  "roles": [
+    "metal",
+    "metal.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Bounce_Coil",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 114,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        0.5,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "f53be5c698a5afce",
+  "glbHash": "d2e38ee566301089",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Bounce_Coil.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.005,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

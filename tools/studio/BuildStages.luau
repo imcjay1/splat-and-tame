@@ -49,11 +49,12 @@ local YIELD_EVERY = 20
 local BUDGET = { tris = 40000, meshParts = 350, uniqueMeshes = 50, collision = 120, neon = 20, transparent = 30, functionalParts = 30 }
 -- fallbacks while Config is not reachable (world_spec 3.2)
 local ORIGINS: { [string]: Vector3 } = {
-	Meadow = Vector3.new(-320, 0, -880),
-	Candy = Vector3.new(480, 40, -1360),
-	Crystal = Vector3.new(-1120, 80, -1360),
-	Storm = Vector3.new(-320, 140, -1840),
+	Meadow = Vector3.new(-368, 0, -1040),
+	Candy = Vector3.new(400, 0, -298),
+	Crystal = Vector3.new(-320, 0, 400),
+	Storm = Vector3.new(-1040, 0, -298),
 }
+local TURNS: { [string]: number } = { Meadow = 0, Candy = 1, Crystal = 2, Storm = 3 }
 -- World.PlotParts (src/Shared/Contracts/World.luau)
 local World_PlotParts = { SpawnLocation = "Spawn", Pen = "Pen", StartSpawnZone = "StartSpawnZone", Stands = "Stands" }
 local DEFAULT_KIT = {
@@ -145,7 +146,7 @@ local function defaultSources(): Sources
 	local okI, islands = pcall(requireIf, config and config:FindFirstChild("Islands"))
 	if okI and islands then
 		for _, isl in islands do
-			s.islands[isl.id] = { origin = Vector3.new(isl.origin.x, isl.origin.y, isl.origin.z), cellSize = isl.cellSize }
+			s.islands[isl.id] = { origin = Vector3.new(isl.origin.x, isl.origin.y, isl.origin.z), cellSize = isl.cellSize, turn = isl.turn } :: any
 		end
 	end
 	local okU, upgrades = pcall(requireIf, config and config:FindFirstChild("Upgrades"))
@@ -277,6 +278,15 @@ end
 local function originOf(islandId: string): Vector3
 	local i = S().islands[islandId]
 	return if i then i.origin else (ORIGINS[islandId] or Vector3.zero)
+end
+
+-- ring12: the frame an island's layout is laid down in. Layouts are drawn with stage 1 on the south side and their
+-- north-west corner at zero; Config.Islands.turn turns the whole square clockwise about its middle.
+local function frameOf(islandId: string): CFrame
+	local i: any = S().islands[islandId]
+	local turn = (if i then i.turn else nil) or TURNS[islandId] or 0
+	local half = Vector3.new(CELL * 2.5, 0, CELL * 2.5)
+	return CFrame.new(originOf(islandId) + half) * CFrame.Angles(0, -math.pi / 2 * turn, 0) * CFrame.new(-half)
 end
 
 local function ensureCollisionGroups(stats: any)
@@ -642,10 +652,10 @@ function BuildStages.buildStage(stageId: string, layoutOverride: any?): (Model, 
 	local pal = paletteKey(layout.palette or (cfg and cfg.palette))
 	local cell = layout.cell or (cfg and { cfg.cell.col, cfg.cell.row }) or { 0, 0 }
 	local floorY = layout.floorY or (cfg and cfg.floorY) or 0
-	local origin = originOf(islandId)
+	local origin = frameOf(islandId)
 	local stageCF = if layout.origin
-		then CFrame.new(origin + v3(layout.origin))
-		else CFrame.new(origin + Vector3.new(cell[1] * CELL + CELL / 2, floorY, cell[2] * CELL + CELL / 2))
+		then origin * CFrame.new(v3(layout.origin))
+		else origin * CFrame.new(Vector3.new(cell[1] * CELL + CELL / 2, floorY, cell[2] * CELL + CELL / 2))
 	local stats = newStats(stageId)
 	stats.landmarkSkipped = layout.landmarkSkipped or 0
 	ensureCollisionGroups(stats)
@@ -838,7 +848,7 @@ function BuildStages.buildStage(stageId: string, layoutOverride: any?): (Model, 
 	for _, bp in pads do
 		local part = invisiblePart("BouncePad", Vector3.new(6, 1, 6), padTop(bp.p, bp.yaw, "bouncePad", bp.kit or DEFAULT_KIT.bouncePad), func)
 		part.CanTouch = true
-		tag(part, "BouncePad", { StageId = stageId, LaunchVelocity = v3(bp.launch or { 0, 70, 0 }) })
+		tag(part, "BouncePad", { StageId = stageId, LaunchVelocity = stageCF:VectorToWorldSpace(v3(bp.launch or { 0, 70, 0 })) })
 	end
 	local gp = rolePiece(placed, "gliderPad", nil)
 	local glider = f.gliderPad or (gp and { p = gp.pc.p, yaw = gp.pc.yaw })
@@ -910,7 +920,7 @@ function BuildStages.buildShell(islandId: string, force: boolean?): (Model?, any
 		return nil, stats
 	end
 	local pal = paletteKey(d.palette)
-	local origin = CFrame.new(originOf(islandId))
+	local origin = frameOf(islandId)
 	local shell = newModel("Shell", isl)
 	shell.WorldPivot = origin
 	local under = newModel("Underside", shell, Enum.ModelStreamingMode.Persistent)
@@ -1018,7 +1028,7 @@ function BuildStages.buildLandmark(islandId: string, force: boolean?): (Model?, 
 		return nil, stats
 	end
 	local pl = a.placement or {}
-	local anchor = CFrame.new(originOf(islandId) + v3(pl.islandLocal)) * CFrame.Angles(0, math.rad(pl.yaw or 0), 0)
+	local anchor = frameOf(islandId) * CFrame.new(v3(pl.islandLocal)) * CFrame.Angles(0, math.rad(pl.yaw or 0), 0)
 	local pal = paletteKey(a.palette)
 	local lod = newModel("Landmark", isl, Enum.ModelStreamingMode.Atomic)
 	for _, pc in a.pieces or {} do
@@ -1107,7 +1117,7 @@ function BuildStages.buildFarLod(islandId: string, force: boolean?): (Model?, an
 	if not replaceable(lod, islandId, force) then
 		return nil, stats
 	end
-	local anchor = CFrame.new(originOf(islandId))
+	local anchor = frameOf(islandId)
 	local m = Instance.new("Model")
 	m.Name = islandId
 	mark(m)

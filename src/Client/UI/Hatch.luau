@@ -8,6 +8,11 @@
 --   Hatch.play(results, ctx)                 results are the server's TameResults, known before anything moves
 --   Hatch.startAuto(eggId, art)              Auto open: keeps opening while affordable; stops on Legendary+ or new
 --   Hatch.isAuto(), Hatch.sessionHatches()
+--   Hatch.playExclusive(info)                a store pod: an animal that is not in Config.Creatures (see below)
+--   Hatch.slots()                            what the pod shop sells this player now (the pods on the hub shelf)
+--
+-- premium12: the pod is the real 3D egg (HatchEgg, its own model and its own way to burst). The 2D pod is still here for
+-- Low effects and for a pod whose model is not in the place. Same plan, same clock, same rules either way.
 --
 -- ctx.mode: "one" | "three" | "all" (Epic and better get the reveal, the rest are counted) | "auto" | "nest"
 -- (R9 Paint Nest: the same presentation one step bigger). The centre is owned through Present.hold("hatch"), so
@@ -26,6 +31,7 @@ local ClientState = require(script.Parent.ClientState)
 local Cursor = require(script.Parent.Cursor)
 local Deps = require(script.Parent.Deps)
 local HatchCopy = require(script.Parent.HatchCopy)
+local HatchEgg = require(script.Parent.HatchEgg)
 local HatchModel = require(script.Parent.HatchModel)
 local Motion = require(script.Parent.Motion)
 local Present = require(script.Parent.Present)
@@ -98,6 +104,38 @@ local function rowOf(rarity: string): any
 	return (T.rarity :: any)[rarity] or T.rarity.Common
 end
 
+-- An exclusive (Hatch.playExclusive) brings its own name, colour and model: it has no row in Config.Creatures.
+export type Exclusive = {
+	name: string, -- as it reads on the card
+	template: string, -- ReplicatedStorage.CreatureModels.<template>
+	label: string?, -- the word in the rarity chip (default "Exclusive")
+	colour: number?, -- 0xRRGGBB: the light in the canvas, the beam, the card's edge (default gold)
+	line: string?, -- the line under it, e.g. what it earns
+	eggId: string?, -- default "MasterpiecePod"
+	gold: boolean?, -- its Gold version: the extra sparkle pass
+}
+local function mix(a: number, b: number, k: number): number
+	local out = 0
+	for _, shift in { 16, 8, 0 } do
+		local x, y = bit32.extract(a, shift, 8), bit32.extract(b, shift, 8)
+		out += bit32.lshift(math.floor(x + (y - x) * k + 0.5), shift)
+	end
+	return out
+end
+local function lookOf(r: any): any
+	local x: Exclusive? = r.exclusive
+	if not x then
+		return rowOf(r.rarity)
+	end
+	local c = x.colour or T.rarity.Legendary.base
+	return { base = c, top = mix(c, 0xFFFFFF, 0.45), bottom = mix(c, 0x000000, 0.2), edge = mix(c, 0x1A1430, 0.45), glow = mix(c, 0xFFFFFF, 0.3), frame = T.rarity.Legendary.frame }
+end
+-- The creature row a result draws from: Config's, or one made of the exclusive's own words.
+local function defOf(r: any): any
+	local x: Exclusive? = r.exclusive
+	return if x then { id = x.template, modelKey = x.template, displayName = x.name } else Config.CreatureById[r.creatureId]
+end
+
 local function playCue(key: string, fallback: string, volume: number)
 	local id = (Sounds.ids :: any)[key]
 	local hasOwn = (type(id) == "string" and id ~= "") or (Sounds.fallback :: any)[key] ~= nil
@@ -163,8 +201,8 @@ local function drawCracks(parent: Instance, size: number, z: number, colour: num
 end
 
 -- The creature: its icon, else its model in a viewport, else the rarity disc with initials (PetIcon).
-local function creatureArt(parent: Instance, creatureId: string, size: number, z: number): GuiObject
-	local def = Config.CreatureById[creatureId]
+local function creatureArt(parent: Instance, creatureId: string, size: number, z: number, own: any?): GuiObject
+	local def = own or Config.CreatureById[creatureId]
 	local g = Silhouette.draw(parent, Config.Icons, def, { Size = UDim2.fromOffset(size, size), Position = UDim2.fromScale(0.5, 0.5),
 		AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = z, lit = true })
 	if g then
@@ -178,11 +216,11 @@ end
 -- 16 Dec: the creature's own model, lit, in a ViewportFrame that the hatch clock spins. nil when the model is not in
 -- ReplicatedStorage.CreatureModels (then the icon is used).
 type Spin = { cam: Camera, centre: Vector3, dist: number, height: number }
-local function modelView(parent: Instance, creatureId: string, size: number, z: number): (ViewportFrame?, Spin?)
+local function modelView(parent: Instance, creatureId: string, size: number, z: number, own: any?): (ViewportFrame?, Spin?)
 	if Motion.isLowEffects() then
 		return nil, nil
 	end
-	local def = Config.CreatureById[creatureId]
+	local def = own or Config.CreatureById[creatureId]
 	local key = def and (def.modelKey or def.id)
 	local folder = ReplicatedStorage:FindFirstChild("CreatureModels")
 	local src = if folder and type(key) == "string" then folder:FindFirstChild(key) else nil
@@ -254,7 +292,7 @@ end
 type Live = {
 	slot: HatchModel.Slot, col: HatchModel.Column, holder: Frame, pod: CanvasGroup, glow: Frame, cracks: { Frame },
 	art: GuiObject?, fired: { [number]: boolean }, burstDone: boolean, revealDone: boolean, raysOn: boolean,
-	spin: Spin?, buildOn: boolean, darkOn: boolean,
+	spin: Spin?, buildOn: boolean, darkOn: boolean, egg: HatchEgg.Egg?,
 }
 
 local function sizes(form: string): HatchModel.Sizes
@@ -267,8 +305,9 @@ end
 -- Builds the reveal card under a pod: name, the rarity chip (with Shiny or Gold), power and the pen line.
 local function revealCard(stage: Frame, live: Live, form: string)
 	local col, r = live.col, live.slot.result
-	local def = Config.CreatureById[r.creatureId]
-	local row = rowOf(r.rarity)
+	local def = defOf(r)
+	local own: Exclusive? = r.exclusive
+	local row = lookOf(r)
 	local holder, face = Blocks7.block(stage, { ramp = "paper", radius = T.radius.card, outline = row.frame or T.outline.normal, edge = T.edge.card, bevel = false,
 		Size = UDim2.fromOffset(col.card.w, col.card.h), Position = UDim2.fromOffset(col.card.x, col.card.y), ZIndex = 20, Name = "Reveal" })
 	local stroke = holder:FindFirstChildWhichIsA("UIStroke", true)
@@ -284,12 +323,19 @@ local function revealCard(stage: Frame, live: Live, form: string)
 	local rarityName = (Config.RarityById[r.rarity] or { displayName = r.rarity }).displayName
 	local word = if finish and finish.displayName ~= "" then finish.displayName .. " " .. rarityName else rarityName
 	local rp, rs = local_(col.rarity)
-	TierWord.build(face, { Name = "Rarity", Size = rs, Position = rp, ZIndex = 22, size = T.type("label", form), text = string.upper(word), rarity = r.rarity })
+	if own then
+		Blocks7.text(face, { text = string.upper(own.label or HatchCopy.exclusive), token = "heading", form = form, colour = mix(row.edge, 0x000000, 0.1), Size = rs, Position = rp, ZIndex = 22, fit = true, Name = "Rarity" })
+	else
+		TierWord.build(face, { Name = "Rarity", Size = rs, Position = rp, ZIndex = 22, size = T.type("label", form), text = string.upper(word), rarity = r.rarity })
+	end
 	local pp, ps = local_(col.power)
-	local power = powerOf(r.uid)
+	local power = if own then nil else powerOf(r.uid)
 	-- 16 Dec: the coin rate beside the power, so a pull's worth reads at once
 	local rate = if type(r.incomePerSecond) == "number" and r.incomePerSecond > 0 then HatchCopy.render(AltarCopy.coinsPerSec, { rate = Format.rate(r.incomePerSecond) }) else nil
 	local function powerLine(pw: string?): string
+		if own then
+			return own.line or ""
+		end
 		local a = if pw then HatchCopy.render(HatchCopy.power, { power = pw }) else ""
 		return if rate then (if a ~= "" then a .. "   " .. rate else rate) else a
 	end
@@ -304,7 +350,7 @@ local function revealCard(stage: Frame, live: Live, form: string)
 		Motion.popIn(holder, { from = 0.6 })
 	end
 	-- the power comes from the pen entry; fill it in when the state catches up
-	if not power then
+	if not power and not own then
 		task.delay(0.4, function()
 			local p2 = powerOf(r.uid)
 			local lbl = face:FindFirstChild("Power")
@@ -317,7 +363,8 @@ end
 
 local function burst(stage: Frame, root: Frame, live: Live)
 	local p, r = live.slot.plan, live.slot.result
-	local row = rowOf(r.rarity)
+	local row = lookOf(r)
+	local own = if r.exclusive then defOf(r) else nil
 	local podAbs = live.holder.AbsolutePosition + live.holder.AbsoluteSize / 2
 	live.pod.Visible = false
 	local build = live.holder:FindFirstChild("BuildBeam")
@@ -371,7 +418,11 @@ local function burst(stage: Frame, root: Frame, live: Live)
 		band.Position = UDim2.fromOffset(0, live.col.pod.y + live.col.pod.h + 8)
 		band.ZIndex = 26
 		band.Parent = stage
-		TierWord.build(band, { Name = "Rarity", Size = UDim2.fromScale(1, 1), ZIndex = 27, size = math.floor(bandH * 0.62), text = string.upper(rarityName), rarity = r.rarity })
+		if r.exclusive then
+			Blocks7.text(band, { text = string.upper(r.exclusive.label or HatchCopy.exclusive), token = "heading", form = Ui.form(), colour = row.top, onColour = true, Size = UDim2.fromScale(1, 1), ZIndex = 27, fit = true, Name = "Rarity" })
+		else
+			TierWord.build(band, { Name = "Rarity", Size = UDim2.fromScale(1, 1), ZIndex = 27, size = math.floor(bandH * 0.62), text = string.upper(rarityName), rarity = r.rarity })
+		end
 		if not Motion.isReduced() then
 			Motion.slideIn(band, "left")
 		end
@@ -386,12 +437,13 @@ local function burst(stage: Frame, root: Frame, live: Live)
 	end
 	-- the creature where the pod was: its own model spinning when it is loaded, else its icon
 	local size = math.floor(live.col.pod.w * 0.92)
-	local vp, spin = modelView(live.holder, r.creatureId, size, 6)
-	local art: GuiObject = if vp then vp else creatureArt(live.holder, r.creatureId, size, 6)
+	local vp, spin = modelView(live.holder, r.creatureId, size, 6, own)
+	local art: GuiObject = if vp then vp else creatureArt(live.holder, r.creatureId, size, 6, own)
 	live.art = art
 	live.spin = spin
 	if not Motion.isReduced() then
-		Motion.popIn(art, { from = 0.3 })
+		-- out of the painting: it starts small inside the frame and comes forward
+		Motion.popIn(art, { from = if r.exclusive then 0.12 else 0.3 })
 	end
 	if p.variant then
 		local look = if r.finish == Config.RarityTables.shinyFinishId then "shiny" else "golden"
@@ -439,7 +491,7 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 		local glow = Instance.new("Frame")
 		glow.Name = "Glow"
 		glow.BorderSizePixel = 0
-		glow.BackgroundColor3 = Ui.rgb(rowOf(sl.result.rarity).glow)
+		glow.BackgroundColor3 = Ui.rgb(lookOf(sl.result).glow)
 		glow.BackgroundTransparency = 1
 		glow.AnchorPoint = Vector2.new(0.5, 0.5)
 		glow.Position = UDim2.fromScale(0.5, 0.55)
@@ -460,8 +512,15 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 		img.Position = UDim2.fromScale(0.5, 0.5)
 		img.ZIndex = 4
 		-- Rare and better: the cracks glow in the rarity colour
-		local cracks = drawCracks(pod, col.pod.w, 5, if sl.plan.fx.glowCracks then rowOf(sl.result.rarity).glow else nil)
-		table.insert(lives, { slot = sl, col = col, holder = holder, pod = pod, glow = glow, cracks = cracks, fired = {}, burstDone = false, revealDone = false, raysOn = false, buildOn = false, darkOn = false })
+		local cracks = drawCracks(pod, col.pod.w, 5, if sl.plan.fx.glowCracks then lookOf(sl.result).glow else nil)
+		-- the real egg; without one the 2D pod above plays, exactly as it always has
+		local made, got = pcall(HatchEgg.new, holder, ctx.eggId, col.pod.w, lookOf(sl.result).glow, { reduced = opts.reduced == true, step = sl.plan.step })
+		if not made then
+			warn("Hatch: 3D egg: " .. tostring(got))
+		end
+		local egg: HatchEgg.Egg? = if made then got else nil
+		pod.Visible = egg == nil
+		table.insert(lives, { slot = sl, col = col, holder = holder, pod = pod, glow = glow, cracks = cracks, fired = {}, burstDone = false, revealDone = false, raysOn = false, buildOn = false, darkOn = false, egg = egg })
 	end
 	-- the bottom bar: the hint, and Stop / Faster while Auto open runs
 	-- the first Auto open of the session says what it does on the hint line (its one-time intro)
@@ -625,6 +684,15 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 			if lt < 0 then
 				continue
 			end
+			if l.egg then
+				local fine, why = pcall(l.egg.step, p, lt)
+				if not fine then -- a broken picture must never hold up a pet: back to the 2D pod
+					warn("Hatch: 3D egg: " .. tostring(why))
+					l.egg.destroy()
+					l.egg = nil
+					l.pod.Visible = not l.burstDone
+				end
+			end
 			if lt < p.burst then
 				-- the drop: from above with a bounce on landing
 				local k = math.clamp(lt / math.max(0.01, p.drop), 0, 1)
@@ -642,7 +710,7 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 					local bm = Instance.new("Frame")
 					bm.Name = "BuildBeam"
 					bm.BorderSizePixel = 0
-					bm.BackgroundColor3 = Ui.rgb(rowOf(l.slot.result.rarity).glow)
+					bm.BackgroundColor3 = Ui.rgb(lookOf(l.slot.result).glow)
 					bm.BackgroundTransparency = 0.4
 					bm.AnchorPoint = Vector2.new(0.5, 1)
 					bm.Position = UDim2.fromScale(0.5, 0.55)
@@ -663,11 +731,14 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 					sc.Scale = 1 + 0.08 * g
 					if p.fx.rise > 0 and not opts.reduced then
 						l.pod.Position = UDim2.fromScale(0.5, 0.5 - p.fx.rise * g)
+						if l.egg then
+							l.egg.frame.Position = l.pod.Position
+						end
 					end
 					-- Epic spins beams behind the pod; Legendary and better turn gold rays (and Shiny or Gold their own)
 					if (p.rays or (p.fx.spin and not opts.reduced)) and not l.raysOn then
 						l.raysOn = true
-						Motion.rays(l.holder, if p.fx.gold then T.rarity.Legendary.glow else rowOf(l.slot.result.rarity).glow)
+						Motion.rays(l.holder, if p.fx.gold then T.rarity.Legendary.glow else lookOf(l.slot.result).glow)
 					end
 				end
 			elseif not l.burstDone then
@@ -695,6 +766,11 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 	end
 	-- leave quickly; the next screen (or the world) comes straight in
 	local watched = os.clock() - started
+	for _, l in lives do
+		if l.egg then
+			l.egg.destroy()
+		end
+	end
 	stage:Destroy()
 	return watched, skipped
 end
@@ -807,6 +883,9 @@ local function present(root: Frame, results: { any }, ctx: Ctx)
 			watched += w
 			skipped = skipped or s
 		end
+	end
+	if ctx.mode == "exclusive" then
+		return -- the store counts, records and pens its own
 	end
 	hatchesThisSession += #results
 	local uids: { string } = {}
@@ -929,6 +1008,9 @@ local function runner()
 				end
 			end
 		end
+		if req.done then
+			task.spawn(req.done)
+		end
 	end
 	root:Destroy()
 	g.Enabled = false
@@ -978,6 +1060,19 @@ function Hatch.play(results: any, ctx: Ctx?)
 		end
 	end
 	enqueue({ results = list, ctx = ctx or {} })
+end
+
+-- The store's pod. Call it once the server has said which animal it is; it queues like any hatch, holds the centre and
+-- can be skipped. onDone runs when its screen has closed. The timing is a Legendary's, whatever the animal: the length of
+-- the hatch gives nothing away, and neither does the picture on the canvas.
+function Hatch.playExclusive(info: Exclusive, onDone: (() -> ())?)
+	local result = { uid = "exclusive:" .. info.template, creatureId = info.template, rarity = "Legendary", finish = if info.gold then "Gold" else "None", isNewToIndex = true, exclusive = info }
+	enqueue({ results = { result }, ctx = { mode = "exclusive", eggId = info.eggId or "MasterpiecePod", art = "shop_egg" }, done = onDone })
+end
+
+-- What the pod shop sells this player now: the EggShopState slots. World/Eggs/EggShow dresses the hub shelf from it.
+function Hatch.slots(): { any }
+	return if hooks then hooks.slots() else {}
 end
 
 -- fn(result) runs once per hatch screen with the best hand-opened pet, after the screen closes (not for Auto open).

@@ -7,9 +7,10 @@ local NotifyPrep = {}
 -- Every Copy.toasts key this module can return; DevChecks and the tests assert they exist.
 NotifyPrep.toastKeys = {
 	"Tamed", "IslandUnlocked", "IslandLocked", "Locked", "PenFull", "DailyGiftReady",
-	"StageUnlocked", "StageFirstEntry", "ChestFound", "PetSlotGained", "PetSlotGainedOne", "PetLevelUp", "AlphaAppeared", "IslandOpensSoon", "GateStuckOffer",
+	"StageUnlocked", "StageFirstEntry", "ChestFound", "PetSlotGained", "PetSlotGainedOne", "PetLevelUp", "AlphaAppeared", "IslandOpensSoon",
 	"InviteFriendJoined", "InviteWelcome", "IndexMilestone", "QuestComplete", "QuestClaimed", "QuestsRefreshed",
 	"TeamTame", "TeamTameAssist",
+	"StoreAnimal", "StoreTrialEnded", "StoreGiftIn", "StoreGiftSent", "StoreGiftBack", "LuckySplatUsed", -- robux12
 }
 
 export type Action = { kind: string, key: string?, params: { [string]: any }?, panel: string?, args: any? }
@@ -20,6 +21,7 @@ export type Ctx = {
 	stageName: ((string) -> string?)?, -- StageId -> display name
 	creatureName: ((string) -> string?)?,
 	petName: ((string) -> string?)?, -- pen uid -> species name
+	itemName: ((string) -> string?)?, -- robux12: Config.Products id -> display name
 	coins: ((number) -> string)?, -- abbreviates a coin amount (Format.coins); plain tostring without it
 }
 
@@ -78,6 +80,9 @@ function NotifyPrep.prepare(key: string, params: { [string]: any }?, ctx: Ctx): 
 	end
 	if type(p.creatureId) == "string" and ctx.creatureName then
 		p.creature = ctx.creatureName(p.creatureId :: string) or p.creatureId
+	end
+	if type(p.productId) == "string" and ctx.itemName then
+		p.item = ctx.itemName(p.productId :: string) or p.productId
 	end
 	if type(p.uid) == "string" and ctx.petName then
 		p.pet = ctx.petName(p.uid :: string) or "Pet"

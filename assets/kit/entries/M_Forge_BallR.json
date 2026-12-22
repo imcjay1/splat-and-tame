@@ -1,0 +1,98 @@
+{
+  "name": "M_Forge_BallR",
+  "kitId": "M_Forge_BallR",
+  "def": "tools/voxel/defs/machines/M_Forge.py",
+  "variant": "BallR",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 104,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    28,
+    20
+  ],
+  "span": 28,
+  "footprintStuds": [
+    12.0,
+    14.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    2.0,
+    2.0,
+    2.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -8.0,
+    0.75
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 104,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 58,
+  "roles": [
+    "accent2",
+    "accent2.light",
+    "accent2.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Forge_BallR",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 104,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.0,
+        2.0,
+        2.5
+      ],
+      "centre": [
+        0.0,
+        8.0,
+        -0.75
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "2163d9b8f5682113",
+  "glbHash": "7f515e0a99ad429d",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Forge_BallR.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

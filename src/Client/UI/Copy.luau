@@ -41,6 +41,14 @@ Copy.toasts = {
 	SettingSaved = { text = "Saved", tone = "info", seconds = 1.2 },
 	PurchaseThanks = { text = "Thank you", tone = "good" },
 	NotForSale = { text = "Not on sale yet", tone = "info" },
+	-- robux12 (docs/robux12.md E): the store's own events. The words of the store itself are Store/StoreCopy.
+	StoreAnimal = { text = "{creature} has moved into your pen", tone = "good", seconds = 4 },
+	StoreTrialEnded = { text = "Your free trial of {item} has ended", tone = "info", seconds = 5 },
+	StoreGiftIn = { text = "{name} gave you {item}", tone = "good", seconds = 5 },
+	StoreGiftSent = { text = "{name} will get {item}", tone = "good", seconds = 4 },
+	StoreGiftBack = { text = "{name} has {item} already. Give it to somebody else", tone = "info", seconds = 6 },
+	LuckySplatUsed = { text = "Lucky Splat used. {left} left", tone = "good", seconds = 3 },
+	PodsBlocked = { text = "Coin pods are closed for this account", tone = "info", seconds = 4 },
 	RateLimited = { text = "Slow down a little", tone = "info", seconds = 1.5 },
 	IslandLocked = { text = "{island} needs {needs}", tone = "bad", seconds = 3.5 },
 	-- stages (world spec 3.6, 5 and 8.6)
@@ -53,7 +61,6 @@ Copy.toasts = {
 	PetLevelUp = { text = "{pet} is level {level}", tone = "good", seconds = 2.5 },
 	AlphaAppeared = { text = "An Alpha {creature} appeared in {stage}", tone = "warn", seconds = 4 },
 	IslandOpensSoon = { text = "{island} opens soon", tone = "info", seconds = 3.5 },
-	GateStuckOffer = { text = "{stage} is a bit out of reach. A coin boost can help.", tone = "info", seconds = 4 },
 	LockedStage = { text = "{stage} is not open yet", tone = "bad", seconds = 3 },
 	GateNeedCoins = { text = "Need {cost} coins for this gate", tone = "bad", seconds = 3 },
 	GateNeeds = { text = "Gate needs {needs}", tone = "bad", seconds = 3.5 },
@@ -156,6 +163,7 @@ Copy.codeToKey = {
 	OutOfStock = "OutOfStock",
 	Busy = "Busy",
 	RateLimited = "RateLimited",
+	PodsBlocked = "PodsBlocked", -- robux12: Data/StoreRules.coinPodsBlocked
 	TooFar = "TooFar", -- BuyEgg's stand distance check (it had no toast, so the buy failed silently)
 	Invalid = "TooFar", -- the stand distance check is the usual cause of Invalid on BuyUpgrade
 }
@@ -390,8 +398,6 @@ Copy.panels = {
 	unlockFree = "Open {stage}?",
 	unlockButton = "Unlock",
 	unlockLater = "Not now",
-	offerTitle = "Special offer",
-	offerNoThanks = "Not now",
 	-- overhaul (spec 7.4 plus Builder B's requests)
 	tabPasses = "Passes",
 	tabBoosts = "Boosts",
@@ -623,21 +629,13 @@ Copy.busier = {
 	stay = "Stay",
 }
 
--- Offer card kicker per OfferTrigger reason (Offers.show). Unknown reasons use Copy.panels.offerTitle.
-Copy.offerKickers = {
-	GateStuck = "Stuck at a gate?",
-	PenFull = "Pen full?",
-	Pity = "Special offer",
-	Rebirth = "Special offer",
-}
-
 -- Result code of a failed stage Function -> toast key, per call.
 -- ClaimQuest: Invalid means the quest is gone or was replaced (the shared map would say "Move closer to the stand").
 Copy.questCodeToKey = { Invalid = "QuestChanged", NotReady = "NotReady", Busy = "Busy", RateLimited = "RateLimited" }
 Copy.gateCodeToKey = { NotEnoughCoins = "GateNeedCoins", Locked = "GateLocked", TooFar = "GateTooFar", Invalid = "GateAlreadyOpen", Busy = "Busy", RateLimited = "RateLimited" }
 Copy.travelCodeToKey = { Locked = "TravelLocked", Busy = "TravelBusy", Invalid = "TravelLocked", RateLimited = "TravelBusy" }
 Copy.petCodeToKey = { NoSlot = "PetNoSlot", Invalid = "PetInvalid", RateLimited = "RateLimited", Busy = "Busy" }
-Copy.stageEggCodeToKey = { Locked = "TravelStageLocked", NotEnoughCoins = "NotEnoughCoins", OutOfStock = "OutOfStock", PenFull = "PenFull", TooFar = "StageEggTooFar", Invalid = "StageEggTooFar", Busy = "Busy", RateLimited = "RateLimited" }
+Copy.stageEggCodeToKey = { Locked = "TravelStageLocked", NotEnoughCoins = "NotEnoughCoins", OutOfStock = "OutOfStock", PenFull = "PenFull", PodsBlocked = "PodsBlocked", TooFar = "StageEggTooFar", Invalid = "StageEggTooFar", Busy = "Busy", RateLimited = "RateLimited" }
 
 -- Fill {placeholders}. fmt(name, value) -> string lets the caller abbreviate numbers per field.
 -- Words the blaster floats over a creature (Blaster/CombatCopy reads these).
@@ -724,18 +722,6 @@ function Copy.all(): { string }
 	return out
 end
 
--- Player-facing product blurbs, keyed by Config.Products id. Written to the player ("you"), never copied from
--- Products.grants, which is a spec for Commerce.
-Copy.shopBlurbs = {
-	DoubleCoins = "Doubles the coins you earn, for good.",
-	AutoTag = "Tags the nearest creature while you stand still.",
-	BiggerPen = "Adds 10 slots to your pen.",
-	VIP = "A gold chat tag, a gold paint colour and a little extra luck.",
-	LuckyLure = "Calls in a Rare or better creature that only you can tag.",
-	LuckBoost30 = "Doubles your luck for 30 minutes. Extra time adds on.",
-	PetSlots = "Two more pet slots, so more pets follow you and add their bonuses.",
-}
-
 -- ui7: HUD and notification flow (brief 2)
 Copy.ui7Hud = {
 	players = "Players",
@@ -784,38 +770,16 @@ Copy.ui7 = {
 -- ui7: shop and remaining panels (brief 4). Shop card lines follow the mock (ui7_mock_shop_*): one benefit line on
 -- PC (two at most), a shorter one on phones.
 Copy.ui7shop = {
-	tabs = { Passes = "Passes", Boosts = "Boosts", Eggs = "Eggs", Blasters = "Blasters" },
+	-- robux12: the words of the Store tab are Store/StoreCopy
+	tabs = { Store = "Store", Eggs = "Eggs", Blasters = "Blasters" },
 	caption = {
 		Blasters = "Bigger blasters paint faster",
-		Passes = "Passes are yours for good",
-		Boosts = "Boosts stack with your passes",
+		Store = "Passes and animals are yours for good",
 		Eggs = "Pods restock in {time}",
 	},
-	blurbs = {
-		DoubleCoins = "Double every coin you earn, for good.",
-		AutoTag = "Tags the nearest creature for you.",
-		BiggerPen = "10 more pen slots.",
-		VIP = "Gold tag, gold paint, extra luck.",
-		PetSlots = "Bring two more pets with you.",
-		LuckyLure = "Calls a Rare or better, just for you.",
-		LuckBoost30 = "Double luck for 30 minutes.",
-	},
-	short = {
-		DoubleCoins = "Double coins, for good",
-		AutoTag = "Tags creatures for you",
-		BiggerPen = "10 more pen slots",
-		VIP = "Gold tag, paint and luck",
-		PetSlots = "Two more pets",
-		LuckyLure = "A Rare or better",
-		LuckBoost30 = "2x luck, 30 min",
-	},
-	owned = "Owned",
-	soon = "Coming soon",
 	soldOut = "Sold out",
 	locked = "Locked",
 	opensAt = "Opens at {island}", -- a locked pod of an island not open yet (the shelf's promise cards)
-	mostPopular = "MOST POPULAR",
-	bestValue = "BEST VALUE",
 	bestForYou = "BEST FOR YOU",
 	stock = "{stock} left",
 	eggsEmpty = "Walk to the Pod Shop at home to see today's pods.",

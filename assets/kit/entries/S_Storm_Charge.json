@@ -1,0 +1,99 @@
+{
+  "name": "S_Storm_Charge",
+  "kitId": "S_Storm_Charge",
+  "def": "tools/voxel/defs/signs/S_Storm.py",
+  "variant": "Charge",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 56,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    10,
+    4,
+    10
+  ],
+  "span": 10,
+  "footprintStuds": [
+    5.0,
+    2.0,
+    5.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    2.0,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 56,
+  "budget": 80,
+  "overBudget": false,
+  "voxelCount": 272,
+  "roles": [
+    "glow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Storm_Charge_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 56,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        5.0,
+        2.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "colour": {
+        "storm_a": "#3FE0D0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "156ba06aee8ae3f5",
+  "glbHash": "9112a2fe5183e26a",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Storm_Charge.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

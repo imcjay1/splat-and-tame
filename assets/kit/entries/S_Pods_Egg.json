@@ -1,0 +1,123 @@
+{
+  "name": "S_Pods_Egg",
+  "kitId": "S_Pods_Egg",
+  "def": "tools/voxel/defs/signs/S_Pods.py",
+  "variant": "Egg",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    14,
+    11,
+    12
+  ],
+  "span": 14,
+  "footprintStuds": [
+    7.0,
+    5.5,
+    6.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    4.5,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 594,
+  "budget": 600,
+  "overBudget": false,
+  "voxelCount": 438,
+  "roles": [
+    "ink",
+    "jelly_lime",
+    "trim"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Pods_Egg",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 432,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.0,
+        4.5,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Pods_Egg_JellyLime",
+      "material": "Glass",
+      "textured": false,
+      "tris": 162,
+      "transparency": 0.25,
+      "role": "jelly_lime",
+      "size": [
+        5.5,
+        3.0,
+        5.0
+      ],
+      "centre": [
+        -0.25,
+        3.0,
+        0.0
+      ],
+      "colour": {
+        "hub": "#8BE06A"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "9c347808a91b08ef",
+  "glbHash": "247c37e7e7777d2d",
+  "textureHash": {
+    "hub": "e00889a4ede39d97"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Pods_Egg.glb",
+    "texture:hub": "assets/kit/textures/S_Pods_Egg__hub.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.022,
+    "bake": 0.093,
+    "render": 0.0
+  }
+}

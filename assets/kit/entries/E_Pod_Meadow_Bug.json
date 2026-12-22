@@ -1,0 +1,119 @@
+{
+  "name": "E_Pod_Meadow_Bug",
+  "kitId": "E_Pod_Meadow_Bug",
+  "def": "tools/voxel/defs/eggs/E_Pod_Meadow.py",
+  "variant": "Bug",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 84,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    1.0,
+    1.5,
+    0.75
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    2.375
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 84,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 51,
+  "roles": [
+    "berry",
+    "berry.light",
+    "ink",
+    "window"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Meadow_Bug",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 80,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        1.0,
+        1.5,
+        0.75
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        -2.375
+      ],
+      "colour": null
+    },
+    {
+      "name": "E_Pod_Meadow_Bug_Window",
+      "material": "Plastic",
+      "textured": true,
+      "tris": 4,
+      "transparency": 0.0,
+      "role": "window",
+      "size": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "centre": [
+        -0.125,
+        3.375,
+        -2.375
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "4082228ef103f3bb",
+  "glbHash": "59ed71dcab2333b8",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Meadow_Bug.glb"
+  },
+  "timings": {
+    "build": 0.009,
+    "mesh": 0.013,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

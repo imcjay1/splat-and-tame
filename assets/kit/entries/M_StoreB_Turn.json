@@ -1,0 +1,97 @@
+{
+  "name": "M_StoreB_Turn",
+  "kitId": "M_StoreB_Turn",
+  "def": "tools/voxel/defs/machines/M_StoreB.py",
+  "variant": "Turn",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 90,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    8,
+    16
+  ],
+  "span": 16,
+  "footprintStuds": [
+    8.0,
+    4.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    1.0,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 90,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 160,
+  "roles": [
+    "accent2",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_StoreB_Turn",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 90,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        1.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "b2faaa2dccb9dc5e",
+  "glbHash": "1950a67b949f7eb2",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_StoreB_Turn.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

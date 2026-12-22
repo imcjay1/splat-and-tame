@@ -1,0 +1,509 @@
+{
+ "note": "Every premium12 icon and where it comes from. python3 tools/ui7/make12.py <SRC> rebuilds them all. SRC holds the Runway sheets under these file names (kept outside git, 7 MB each: /home/claude/shared/out/icons12_src; or fetch them again by task id). '-' = cell not used. perKey: cutting options for one icon.",
+ "sheets": [
+  {
+   "file": "M1.png",
+   "task": "93f0b534-e121-4267-95a2-e6ef587401f8",
+   "grid": "3x3",
+   "title": "creatures 1: the puff, the style anchor of every later sheet",
+   "names": [
+    "tame",
+    "pets",
+    "pet_level",
+    "golden",
+    "shiny",
+    "alpha",
+    "-",
+    "node_longnap",
+    "node_mastertamer"
+   ]
+  },
+  {
+   "file": "C2.png",
+   "task": "e583ad19-f5eb-4806-9357-963fab38bc6f",
+   "grid": "3x3",
+   "title": "creatures 2",
+   "names": [
+    "node_alphapack",
+    "node_frenzy",
+    "node_fetch",
+    "node_trainer",
+    "node_deeppockets",
+    "branch_companion",
+    "pen_full",
+    "-",
+    "node_treasurenose"
+   ]
+  },
+  {
+   "file": "PL.png",
+   "task": "c954fc61-6adc-4209-9bb8-39120565aaff",
+   "grid": "3x3",
+   "title": "places",
+   "names": [
+    "fuse",
+    "shop",
+    "shop_egg",
+    "quests",
+    "rebirth",
+    "skills",
+    "map",
+    "index",
+    "leaderboard"
+   ]
+  },
+  {
+   "file": "IS.png",
+   "task": "2da8c618-17b5-4bdb-97fb-0c8d0a557fbf",
+   "grid": "3x3",
+   "title": "islands",
+   "names": [
+    "island_meadow",
+    "island_candy",
+    "island_crystal",
+    "-",
+    "island_hub",
+    "-",
+    "-",
+    "-",
+    "egg"
+   ]
+  },
+  {
+   "file": "FO.png",
+   "task": "9af8aae7-de4d-4499-b043-50bfbe6e73ad",
+   "grid": "3x3",
+   "title": "coins and prizes",
+   "names": [
+    "branch_fortune",
+    "node_coinsense",
+    "node_nightshift",
+    "node_goldentouch",
+    "-",
+    "daily",
+    "goals",
+    "medal",
+    "stat_luck"
+   ]
+  },
+  {
+   "file": "PA.png",
+   "task": "68664335-c0f5-4c8c-a6a1-d7329598918f",
+   "grid": "3x3",
+   "title": "paint",
+   "names": [
+    "-",
+    "node_bigsplat",
+    "-",
+    "stat_crit",
+    "node_splatcrit",
+    "node_heavypaint",
+    "node_thickpaint",
+    "node_stickypaint",
+    "stat_range"
+   ]
+  },
+  {
+   "file": "SH.png",
+   "task": "a0514334-2640-4b27-b573-170660b27e0e",
+   "grid": "3x3",
+   "title": "chests, bottles, crown, clocks",
+   "names": [
+    "chest",
+    "chest_open",
+    "-",
+    "-",
+    "shop_luckylure",
+    "shop_luckboost",
+    "crown",
+    "rush",
+    "weekly"
+   ]
+  },
+  {
+   "file": "TA.png",
+   "task": "46f17121-6f11-48e5-9bed-1992ee1eddd2",
+   "grid": "3x3",
+   "title": "taming",
+   "names": [
+    "branch_taming",
+    "node_firmgrip",
+    "node_tracker",
+    "node_patience",
+    "node_scholar",
+    "-",
+    "node_packbond",
+    "node_whistle",
+    "-"
+   ]
+  },
+  {
+   "file": "SY.png",
+   "task": "b8678837-2eb0-4423-934f-50dc7e139553",
+   "grid": "3x3",
+   "title": "stats",
+   "names": [
+    "node_thrifty",
+    "node_luckystreak",
+    "node_glint",
+    "stat_speed",
+    "stat_petpower",
+    "skillpoint",
+    "rare",
+    "streak",
+    "stat_xp"
+   ]
+  },
+  {
+   "file": "UI.png",
+   "task": "c365052d-45d6-428d-8550-17968829134d",
+   "grid": "4x4",
+   "title": "interface symbols",
+   "names": [
+    "-",
+    "-",
+    "plus",
+    "arrow_right",
+    "skip",
+    "-",
+    "lock",
+    "unlock",
+    "info",
+    "warning",
+    "alert",
+    "level_up",
+    "lightning",
+    "heart",
+    "sparkle",
+    "-"
+   ]
+  },
+  {
+   "file": "MI.png",
+   "task": "f8e3c561-bcdc-4b95-83d6-8573c35f50af",
+   "grid": "3x3",
+   "title": "settings, second tries",
+   "names": [
+    "music",
+    "sound",
+    "settings",
+    "clock",
+    "node_longbarrel",
+    "node_splash",
+    "collect",
+    "island",
+    "island_storm"
+   ]
+  },
+  {
+   "file": "LU.png",
+   "task": "a6fb598b-7670-4926-bc91-3818b11e7756",
+   "grid": "3x3",
+   "title": "the Luck branch, second tries",
+   "names": [
+    "branch_luck",
+    "node_luckycharm",
+    "node_fourleaf",
+    "node_goldrush",
+    "node_rainboweye",
+    "node_clover",
+    "node_jackpot",
+    "flock",
+    "-"
+   ]
+  },
+  {
+   "file": "S1.png",
+   "task": "d3da1135-a6dc-42e2-a9e1-523063277f22",
+   "grid": "3x3",
+   "title": "store 1",
+   "names": [
+    "store_biggerpen",
+    "-",
+    "-",
+    "store_petslots",
+    "store_vip",
+    "store_fullpaintbox",
+    "store_luckysplat1",
+    "-",
+    "store_offlinedouble"
+   ]
+  },
+  {
+   "file": "S2.png",
+   "task": "ec627cde-26b5-4184-b316-55347188bffd",
+   "grid": "3x3",
+   "title": "store 2",
+   "names": [
+    "store_luckboost30",
+    "store_luckboost120",
+    "store_paintstorm15",
+    "store_coinrush15",
+    "store_haul_s",
+    "store_haul_m",
+    "store_haul_l",
+    "store_gift",
+    "store_trial"
+   ]
+  },
+  {
+   "file": "S3.png",
+   "task": "0954281f-e967-4bc5-8db4-cc4c151f670c",
+   "grid": "3x3",
+   "title": "store 3: gate tickets, stamps, the gift ribbon",
+   "names": [
+    "store_gate_meadow",
+    "store_gate_candy",
+    "store_gate_crystal",
+    "store_gate_storm",
+    "store_yours",
+    "store_details",
+    "store_ribbon",
+    "node_forgemaster",
+    "pen"
+   ]
+  },
+  {
+   "file": "S4.png",
+   "task": "b64327c6-4c69-48de-b5ee-e57d350cc016",
+   "grid": "2x2",
+   "title": "store 4: second tries",
+   "names": [
+    "store_autotag",
+    "store_doublecoins",
+    "store_luckysplat5",
+    "-"
+   ]
+  }
+ ],
+ "perKey": {
+  "node_overcharge": {
+   "lift": 0.7
+  },
+  "node_longbarrel": {
+   "lift": 0.7
+  },
+  "fuse": {
+   "lift": 0.55,
+   "val": 1.12
+  },
+  "node_trainer": {
+   "lift": 0.8
+  },
+  "store_autotag": {
+   "lift": 0.6
+  },
+  "rare": {
+   "val": 1.08
+  },
+  "music": {
+   "val": 1.12
+  },
+  "island_meadow": {
+   "val": 1.12
+  },
+  "pen": {
+   "val": 1.2,
+   "lift": 0.4
+  },
+  "node_patience": {
+   "val": 1.12
+  }
+ },
+ "renders": {
+  "coin": "V/coin az=-22 el=12",
+  "stat_coins": "V/coin_stack,n=4:0,0,0 V/coin,r=11:-9,9,-13:-14 az=-14 el=22",
+  "branch_blaster": "W_SplatPistol@hub glow=FF4F9A az=55 el=20",
+  "node_quicktrigger": "W_Sprinkler@hub V/bolt,d=5:3.1,1.7,0.1:38:0.12 glow=2FE6C8 az=55 el=20",
+  "stat_firerate": "W_RainbowRepeater@hub glow=FFD23C az=48 el=20 V/ball,r=6:0,1.9,-4.1:0:0.13",
+  "node_rapidfire": "W_BubbleBlaster@hub glow=4FB8FF az=48 el=20 V/ball,colour=4FB8FF,light=E4F6FF,r=5:0,2.6,-3.9:0:0.12 V/ball,colour=7FD0FF,light=FFFFFF,r=3:0,3.5,-4.4:0:0.12 V/ball,colour=7FD0FF,light=FFFFFF,r=3:0,1.4,-4.6:0:0.12",
+  "node_overcharge": "W_StormCannon@hub glow=B27CFF az=50 el=20 V/bolt,d=5:4,2.0,-3.2:32:0.17 V/bolt,d=5:1,5.6,-3.4:32:0.12",
+  "upgrade": "W_SplatPistol@hub V/arrow_up,d=5:2.5,1.3,0.55:38:0.115 glow=FF4F9A az=55 el=20",
+  "gate": "G_GateArch_Meadow@meadow G_GateBarrier_A@candy az=24 el=12 glow=FF4F9A",
+  "check": "V/tick az=-16 el=12",
+  "close": "V/cross az=-16 el=12",
+  "star": "V/star,d=6 az=-16 el=10",
+  "guide_arrow": "V/arrow_down az=-14 el=10",
+  "stat_paint": "V/paint az=-18 el=8"
+ },
+ "renderBuild": "python3 tools/voxel/build.py W_SplatPistol W_Sprinkler W_BubbleBlaster W_RainbowRepeater W_StormCannon G_GateArch G_GateBarrier --jobs 1",
+ "pods": {
+  "egg_meadow_1": "WindmillPod",
+  "egg_meadow_2": "OrchardPod",
+  "egg_meadow_3": "BluffPod",
+  "egg_meadow_4": "CrownPod",
+  "egg_candy_1": "GumdropPod",
+  "egg_candy_2": "JellyPod",
+  "egg_candy_3": "FizzPod",
+  "egg_candy_4": "SugarloafPod",
+  "egg_crystal_1": "FrostPod",
+  "egg_crystal_2": "GlassPod",
+  "egg_crystal_3": "QuarryPod",
+  "egg_crystal_4": "CrownShardPod",
+  "egg_storm_1": "SquallPod",
+  "egg_storm_2": "AnvilPod",
+  "egg_storm_3": "NimbusPod",
+  "egg_storm_4": "ThunderPod",
+  "pod_meadow": "MeadowPod",
+  "pod_candy": "CandyPod",
+  "pod_crystal": "CrystalPod",
+  "pod_storm": "StormPod",
+  "pod_prism": "PrismPod",
+  "store_masterpiecepod": "MasterpiecePod"
+ },
+ "locked": {
+  "pod_candy_locked": "pod_candy",
+  "pod_crystal_locked": "pod_crystal",
+  "pod_storm_locked": "pod_storm"
+ },
+ "copies": {
+  "shop_biggerpen": "store_biggerpen",
+  "shop_doublecoins": "store_doublecoins",
+  "shop_autotag": "store_autotag",
+  "shop_vip": "store_vip",
+  "shop_petslots": "store_petslots"
+ },
+ "gifts": {
+  "store_gift_biggerpen": "store_biggerpen",
+  "store_gift_doublecoins": "store_doublecoins",
+  "store_gift_autotag": "store_autotag",
+  "store_gift_petslots": "store_petslots",
+  "store_gift_vip": "store_vip",
+  "store_gift_rollodillo": "store_rollodillo",
+  "store_gift_sledgehog": "store_sledgehog"
+ },
+ "animals": {
+  "store_rollodillo": "rollodillo",
+  "store_sledgehog": "sledgehog"
+ },
+ "storeArt": {
+  "StarterSplash": [
+   "store_startersplash",
+   "F58A2E"
+  ],
+  "BiggerPen": [
+   "store_biggerpen",
+   "45B955"
+  ],
+  "DoubleCoins": [
+   "store_doublecoins",
+   "8A5BE0"
+  ],
+  "AutoTag": [
+   "store_autotag",
+   "22B5AE"
+  ],
+  "PetSlots": [
+   "store_petslots",
+   "F7C548"
+  ],
+  "VIP": [
+   "store_vip",
+   "8A5BE0"
+  ],
+  "FullPaintbox": [
+   "store_fullpaintbox",
+   "3B8DE8"
+  ],
+  "Rollodillo": [
+   "store_rollodillo",
+   "22B5AE"
+  ],
+  "Sledgehog": [
+   "store_sledgehog",
+   "3B8DE8"
+  ],
+  "MasterpiecePod": [
+   "store_masterpiecepod",
+   "F0569B"
+  ],
+  "MasterpieceSet": [
+   "store_masterpieceset",
+   "8A5BE0"
+  ],
+  "LuckySplat1": [
+   "store_luckysplat1",
+   "8A5BE0"
+  ],
+  "LuckySplat5": [
+   "store_luckysplat5",
+   "8A5BE0"
+  ],
+  "LuckBoost30": [
+   "store_luckboost30",
+   "F2A21E"
+  ],
+  "LuckBoost120": [
+   "store_luckboost120",
+   "F2A21E"
+  ],
+  "PaintStorm15": [
+   "store_paintstorm15",
+   "3B8DE8"
+  ],
+  "CoinRush15": [
+   "store_coinrush15",
+   "22B5AE"
+  ],
+  "GateTicketMeadow": [
+   "store_gate_meadow",
+   "F7C548"
+  ],
+  "GateTicketCandy": [
+   "store_gate_candy",
+   "22B5AE"
+  ],
+  "GateTicketCrystal": [
+   "store_gate_crystal",
+   "3FB6F0"
+  ],
+  "GateTicketStorm": [
+   "store_gate_storm",
+   "8A5BE0"
+  ],
+  "CoinHaulS": [
+   "store_haul_s",
+   "3B8DE8"
+  ],
+  "CoinHaulM": [
+   "store_haul_m",
+   "22B5AE"
+  ],
+  "CoinHaulL": [
+   "store_haul_l",
+   "8A5BE0"
+  ],
+  "OfflineDouble": [
+   "store_offlinedouble",
+   "8A5BE0"
+  ],
+  "Gift_BiggerPen": [
+   "store_gift_biggerpen",
+   "45B955"
+  ],
+  "Gift_DoubleCoins": [
+   "store_gift_doublecoins",
+   "8A5BE0"
+  ],
+  "Gift_AutoTag": [
+   "store_gift_autotag",
+   "22B5AE"
+  ],
+  "Gift_PetSlots": [
+   "store_gift_petslots",
+   "F7C548"
+  ],
+  "Gift_VIP": [
+   "store_gift_vip",
+   "8A5BE0"
+  ],
+  "Gift_Rollodillo": [
+   "store_gift_rollodillo",
+   "22B5AE"
+  ],
+  "Gift_Sledgehog": [
+   "store_gift_sledgehog",
+   "3B8DE8"
+  ]
+ }
+}

@@ -22,6 +22,15 @@
 --       FeatureGate unlocks fire); a lower n is written directly.
 --     "setindex" (arg = n): the Index holds exactly n species (Config.Creatures order, one catch each).
 --     "fire" (arg = nil | filter): same as "tame" (kept for testers who look for a shot hook).
+--   robux12 store (docs/robux12.md; all Studio only, all through the real grant path, no Robux involved):
+--     "store" (arg = "open" | "closed"): open = items with no Roblox id yet, or no model yet, are shown and can be
+--       "bought" from the shop with their Config price (the prompt is skipped and a simulated receipt runs). Whole server.
+--     "receipt" (arg = itemId, or "<itemId> <purchaseId>"): a paid receipt for a product, or a bought pass. The same
+--       purchaseId twice must grant once. Returns granted = true | false.
+--     "trial" (arg = "<passId> on" | "<passId> off"): Roblox reports a free trial started, or ended.
+--     "policy" (arg = "restricted" | "open"): this player may not / may buy random items.
+--     "storereset": empties the player's store data (animals, tokens, pod, day count, offer history) and passes.
+--   Chat: /store, /receipt, /trial, /policy, /storereset with the same args.
 --   Chat: /tame [filter], /tamen <n>, /setlevel <n>, /setindex <n>.
 --   Command bar: game.ServerStorage.DevHooks.Call:Invoke(game.Players:GetPlayers()[1].UserId, "tame", "Rare")
 -- The hook exists because command-bar code gets its own copy of every module, so it cannot require
@@ -76,6 +85,45 @@ local function parsePasses(arg: any): { [string]: boolean }?
 		want[found] = true
 	end
 	return want
+end
+
+-- robux12: the store hooks. nil and a reason when the arg is wrong.
+local function storeAction(player: Player, action: string, arg: string): ({ [string]: any }?, string?)
+	-- required lazily: CommerceService requires DataService through its start
+	local Commerce = require(script.Parent.Parent.Commerce.CommerceService) :: any
+	if action == "store" then
+		if arg ~= "open" and arg ~= "closed" then
+			return nil, "store needs open or closed"
+		end
+		workspace:SetAttribute("StoreDevOpen", arg == "open")
+		return { store = arg }
+	elseif action == "receipt" then
+		local itemId, purchaseId = string.match(arg, "^(%S+)%s*(%S*)$")
+		if itemId == nil then
+			return nil, "receipt needs an item id"
+		end
+		local granted, note = Commerce.devReceipt(player, itemId, if purchaseId ~= "" then purchaseId else nil)
+		return { granted = granted, note = note }
+	elseif action == "trial" then
+		local passId, on = string.match(arg, "^(%S+)%s+(%S+)$")
+		if passId == nil or (on ~= "on" and on ~= "off") then
+			return nil, "trial needs \"<passId> on\" or \"<passId> off\""
+		end
+		if not Commerce.devTrial(player, passId, on == "on") then
+			return nil, "unknown pass " .. passId
+		end
+		return { trial = passId .. " " .. on }
+	elseif action == "policy" then
+		if arg ~= "restricted" and arg ~= "open" then
+			return nil, "policy needs restricted or open"
+		end
+		Commerce.devPolicy(player, arg == "restricted")
+		return { policy = arg }
+	end
+	if not Commerce.devReset(player) then
+		return nil, "profile not loaded"
+	end
+	return {}
 end
 
 local function run(player: Player, action: string, arg: any): { [string]: any }
@@ -268,6 +316,20 @@ local function run(player: Player, action: string, arg: any): { [string]: any }
 		if DataService.devSetIndex(player, n) < 0 then
 			return { ok = false, error = "setindex is Studio only" }
 		end
+	elseif action == "store" or action == "receipt" or action == "trial" or action == "policy" or action == "storereset" then
+		if not RunService:IsStudio() then
+			return { ok = false, error = action .. " is Studio only" }
+		end
+		local extra, why = storeAction(player, action, if type(arg) == "string" then arg else "")
+		if extra == nil then
+			return { ok = false, error = why }
+		end
+		local state = DataService.devState(player) or {}
+		for k, v in extra do
+			state[k] = v
+		end
+		state.ok = true
+		return state
 	elseif action ~= "state" then
 		return { ok = false, error = "unknown action " .. tostring(action) }
 	end
@@ -280,7 +342,8 @@ local function run(player: Player, action: string, arg: any): { [string]: any }
 end
 DevCommands.run = run
 
-local function addCommand(name: string, handler: (Player, string) -> ())
+-- wholeLine: hand over everything after the command, not only its first word.
+local function addCommand(name: string, handler: (Player, string) -> (), wholeLine: boolean?)
 	local cmd = Instance.new("TextChatCommand")
 	cmd.Name = "Dev_" .. name
 	cmd.PrimaryAlias = "/" .. name
@@ -288,7 +351,7 @@ local function addCommand(name: string, handler: (Player, string) -> ())
 	cmd.Triggered:Connect(function(source: TextSource, text: string)
 		local player = Players:GetPlayerByUserId(source.UserId)
 		if player then
-			local arg = string.match(text, "^/%S+%s+(%S+)")
+			local arg = string.match(text, if wholeLine then "^/%S+%s+(.-)%s*$" else "^/%S+%s+(%S+)")
 			handler(player, arg or "")
 		end
 	end)
@@ -326,6 +389,12 @@ function DevCommands.start()
 	addCommand("setindex", function(player, arg)
 		run(player, "setindex", arg)
 	end)
+
+	for _, name in { "store", "receipt", "trial", "policy", "storereset" } do
+		addCommand(name, function(player, arg)
+			run(player, name, arg)
+		end, true)
+	end
 
 	local folder = Instance.new("Folder")
 	folder.Name = "DevHooks"

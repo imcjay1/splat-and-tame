@@ -1,0 +1,103 @@
+{
+  "name": "E_Pod_Anvil_Up",
+  "kitId": "E_Pod_Anvil_Up",
+  "def": "tools/voxel/defs/eggs/E_Pod_Anvil.py",
+  "variant": "Up",
+  "group": "eggs",
+  "category": "eggs",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1382,
+  "tags": [
+    "egg",
+    "floating",
+    "exempt-span"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "pods"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    40,
+    48,
+    40
+  ],
+  "span": 48,
+  "footprintStuds": [
+    10.0,
+    12.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    6.25,
+    3.25,
+    4.5
+  ],
+  "pivotOffset": [
+    -0.375,
+    -3.875,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1382,
+  "budget": 1700,
+  "overBudget": false,
+  "voxelCount": 1850,
+  "roles": [
+    "gold.light",
+    "ink.light",
+    "metal",
+    "metal.dark",
+    "metal.light",
+    "metal.shade",
+    "roof"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "E_Pod_Anvil_Up",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1382,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.25,
+        3.25,
+        4.5
+      ],
+      "centre": [
+        0.375,
+        3.875,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "489b0a35a6ffa704",
+  "glbHash": "695dbb6884e0aa25",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/E_Pod_Anvil_Up.glb"
+  },
+  "timings": {
+    "build": 0.03,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

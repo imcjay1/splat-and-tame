@@ -1,0 +1,118 @@
+{
+  "name": "M_PortalCandy_Lolli",
+  "kitId": "M_PortalCandy_Lolli",
+  "def": "tools/voxel/defs/machines/M_PortalCandy.py",
+  "variant": "Lolli",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 452,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "candy_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    58,
+    12
+  ],
+  "span": 58,
+  "footprintStuds": [
+    24.0,
+    29.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    7.0,
+    7.0,
+    2.0
+  ],
+  "pivotOffset": [
+    8.0,
+    -22.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 452,
+  "budget": 3200,
+  "overBudget": false,
+  "voxelCount": 656,
+  "roles": [
+    "berry",
+    "jelly",
+    "jelly_blue",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PortalCandy_Lolli",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 312,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        7.0,
+        7.0,
+        2.0
+      ],
+      "centre": [
+        -8.0,
+        22.5,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_PortalCandy_Lolli_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 140,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        6.0,
+        6.0,
+        2.0
+      ],
+      "centre": [
+        -8.0,
+        22.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "c26362b99b4f46f2",
+  "glbHash": "6b34642fecb2bb5c",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PortalCandy_Lolli.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.009,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "name": "S_Fuse_HalfR",
+  "kitId": "S_Fuse_HalfR",
+  "def": "tools/voxel/defs/signs/S_Fuse.py",
+  "variant": "HalfR",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "F",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    26,
+    24,
+    10
+  ],
+  "span": 26,
+  "footprintStuds": [
+    6.5,
+    6.0,
+    2.5
+  ],
+  "meshSizeStuds": [
+    3.5,
+    5.75,
+    2.25
+  ],
+  "pivotOffset": [
+    1.25,
+    -3.125,
+    0.125
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 728,
+  "budget": 820,
+  "overBudget": false,
+  "voxelCount": 1611,
+  "roles": [
+    "ink",
+    "jelly_blue",
+    "jelly_blue.light"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Fuse_HalfR",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 344,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.5,
+        5.75,
+        1.5
+      ],
+      "centre": [
+        -1.25,
+        3.125,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Fuse_HalfR_JellyBlue",
+      "material": "Glass",
+      "textured": false,
+      "tris": 192,
+      "transparency": 0.25,
+      "role": "jelly_blue",
+      "size": [
+        3.0,
+        5.25,
+        1.75
+      ],
+      "centre": [
+        -1.25,
+        3.125,
+        0.125
+      ],
+      "colour": {
+        "hub": "#62AEF5"
+      }
+    },
+    {
+      "name": "S_Fuse_HalfR_JellyBlueLight",
+      "material": "Glass",
+      "textured": false,
+      "tris": 192,
+      "transparency": 0.25,
+      "role": "jelly_blue.light",
+      "size": [
+        3.0,
+        5.25,
+        0.5
+      ],
+      "centre": [
+        -1.25,
+        3.125,
+        -1.0
+      ],
+      "colour": {
+        "hub": "#B4D8F8"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "40c0edf2e1305ddb",
+  "glbHash": "0ff9ab6e20e0f74d",
+  "textureHash": {
+    "hub": "eb20dc91a0e17fb2"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Fuse_HalfR.glb",
+    "texture:hub": "assets/kit/textures/S_Fuse_HalfR__hub.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.028,
+    "render": 0.0
+  }
+}

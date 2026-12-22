@@ -2812,7 +2812,6 @@ end
 
 -------------------------------------------------------------------------------- lure queue and AutoTag
 local pendingLure: { [number]: boolean } = {}
-local stillStates: { [Player]: AutoTagLogic.Still } = {}
 local lastAutoShot: { [Player]: number } = {}
 
 -- Spawns a queued lure once the player has a character; the flag is cleared first so it can never
@@ -2832,8 +2831,8 @@ local function flushLure(player: Player)
 	CreatureService.spawnReservedNear(player, LURE_WEIGHTS, "Lure")
 end
 
--- AutoTag pass: a player who has stood still for 1.5 s with the blaster equipped fires at the nearest
--- visible aimable creature through the normal shot path (same cooldown, range, line of sight).
+-- AutoTag pass: a player with the blaster in hand, walking or standing, fires at the nearest visible aimable
+-- creature through the normal shot path (same range and line of sight, at most half the blaster's own fire rate).
 local function autoTagLoop()
 	while true do
 		task.wait(0.1)
@@ -2847,23 +2846,14 @@ local function autoTagLoop()
 				if root and hum and hum.Health > 0 and char and char:FindFirstChild("Blaster") then
 					has = DataService.hasPass(p, "AutoTag")
 				end
-				if not has or not root or not hum then
-					stillStates[p] = nil
-				else
+				if has and root and hum then
 					local pos = root.Position
-					local s = stillStates[p]
-					if not s then
-						s = AutoTagLogic.newStill(now, pos.X, pos.Y, pos.Z)
-						stillStates[p] = s
-					end
-					local moving = hum.MoveDirection.Magnitude > 0.01
-					if moving then
+					if hum.MoveDirection.Magnitude > 0.01 then
 						movedAt[p.UserId] = now
 					end
-					local still = AutoTagLogic.step(s, now, pos.X, pos.Y, pos.Z, moving)
 					local st = shooters[p]
 					local ready = st == nil or now >= st.tat - COOLDOWN_TOLERANCE
-					if still and ready and AutoTagLogic.intervalReady(lastAutoShot[p], now) then
+					if ready and AutoTagLogic.intervalReady(lastAutoShot[p], now, ShotMath.intervalFor(CombatService.getStats(p).fireRate)) then
 						buildLosFilter()
 						local origin = pos + Vector3.new(0, 1.5, 0)
 						local range = rangeFor(p)
@@ -2923,7 +2913,6 @@ end
 local function onPlayerRemoving(player: Player)
 	lastAutoShot[player] = nil
 	pendingLure[player.UserId] = nil
-	stillStates[player] = nil
 	shooters[player] = nil
 	petNextAt[player] = nil
 	playerPos[player.UserId] = nil

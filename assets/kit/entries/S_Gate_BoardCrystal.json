@@ -1,0 +1,128 @@
+{
+  "name": "S_Gate_BoardCrystal",
+  "kitId": "S_Gate_BoardCrystal",
+  "def": "tools/voxel/defs/signs/S_Gate.py",
+  "variant": "BoardCrystal",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "crystal_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    32,
+    18,
+    6
+  ],
+  "span": 32,
+  "footprintStuds": [
+    16.0,
+    9.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    15.0,
+    9.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 622,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 2512,
+  "roles": [
+    "cloth",
+    "glass",
+    "ice.light",
+    "ink",
+    "jelly_lime",
+    "roof",
+    "snow",
+    "trim"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Gate_BoardCrystal",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 586,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        15.0,
+        9.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Gate_BoardCrystal_JellyLime",
+      "material": "Glass",
+      "textured": false,
+      "tris": 36,
+      "transparency": 0.25,
+      "role": "jelly_lime",
+      "size": [
+        12.0,
+        5.0,
+        0.0
+      ],
+      "centre": [
+        0.0,
+        4.5,
+        1.5
+      ],
+      "colour": {
+        "crystal_a": "#8BE06A"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "70fccf67c4e3c5ed",
+  "glbHash": "b0571de1f59fc4ee",
+  "textureHash": {
+    "crystal_a": "af24b908dff0509c"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Gate_BoardCrystal.glb",
+    "texture:crystal_a": "assets/kit/textures/S_Gate_BoardCrystal__crystal_a.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.143,
+    "render": 0.0
+  }
+}

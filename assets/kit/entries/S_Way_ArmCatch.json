@@ -1,0 +1,104 @@
+{
+  "name": "S_Way_ArmCatch",
+  "kitId": "S_Way_ArmCatch",
+  "def": "tools/voxel/defs/signs/S_Way.py",
+  "variant": "ArmCatch",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "F",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    52,
+    16,
+    6
+  ],
+  "span": 52,
+  "footprintStuds": [
+    13.0,
+    4.0,
+    1.5
+  ],
+  "meshSizeStuds": [
+    13.0,
+    4.0,
+    1.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 296,
+  "budget": 460,
+  "overBudget": false,
+  "voxelCount": 3972,
+  "roles": [
+    "ink",
+    "orange",
+    "orange.light",
+    "orange.shade",
+    "snow"
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 256,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Way_ArmCatch",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 296,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        13.0,
+        4.0,
+        1.5
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "60a56260350372f8",
+  "glbHash": "a431c399e18dc6d8",
+  "textureHash": {
+    "hub": "8688fc01b543f10d"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Way_ArmCatch.glb",
+    "texture:hub": "assets/kit/textures/S_Way_ArmCatch__hub.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.018,
+    "render": 0.0
+  }
+}

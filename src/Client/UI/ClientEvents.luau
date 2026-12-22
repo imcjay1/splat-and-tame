@@ -24,6 +24,16 @@ function ClientEvents.shopOpened(minutes: number, source: string): string
 	return string.format("%d|%s", math.floor(minutes), clean(source))
 end
 
+-- robux12 store: StoreItemSeen (value = place on the shelf) and StoreItemOpened (value = minutes played)
+function ClientEvents.storeItem(value: number, itemId: string, source: string): string
+	return string.format("%d|%s|%s", math.max(0, math.floor(value)), clean(itemId), clean(source))
+end
+
+-- answer: buy | no | left
+function ClientEvents.offerAnswered(minutes: number, offerId: string, reason: string, answer: string): string
+	return string.format("%d|%s|%s|%s", math.max(0, math.floor(minutes)), clean(offerId), clean(reason), clean(answer))
+end
+
 -- pass 9: the Settings UI size option ("90|small", "100|normal", "115|large")
 function ClientEvents.uiSizeChanged(size: string): string
 	local factor = if size == "small" then 90 elseif size == "large" then 115 else 100
