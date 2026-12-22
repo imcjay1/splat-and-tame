@@ -5,6 +5,7 @@ local fs = require("@lune/fs")
 local t = require("./lib/t")
 local L = require("../src/Shared/Config/HubLayout")
 local PetStage = require("../src/Shared/Logic/PetStage")
+local IslandPortal = require("../src/Shared/Logic/IslandPortal")
 
 type Box = { name: string, x0: number, z0: number, x1: number, z1: number }
 local function box(name: string, x: number, z: number, w: number, d: number): Box
@@ -164,6 +165,24 @@ t.test("every portal can be read from the avenue: its face to you, nothing in fr
 		for k = i + 1, #L.portals do
 			local a, b = L.portals[i], L.portals[k]
 			t.ok(dist(a.x, a.z, b.x, b.z) >= 36, a.id .. " and " .. b.id .. " have room between them")
+		end
+	end
+end)
+
+t.test("coming home you walk out of the island's own portal, onto clear ground, never into another one", function()
+	local E, f, w = IslandPortal.EXIT, L.floors.Portals, L.paths.Portals
+	local function on(r: { number }, x: number, z: number): boolean
+		return x >= r[1] and x <= r[3] and z >= r[2] and z <= r[4]
+	end
+	t.ok(E.from >= 4 and E.to > E.from, "clear of the doorway you came out of, then out")
+	for _, s in L.portals do
+		local n = math.sqrt(s.face[1] ^ 2 + s.face[2] ^ 2)
+		for d = E.from, E.to do
+			local x, z = s.x + s.face[1] / n * d, s.z + s.face[2] / n * d
+			t.ok(on(f, x, z) or on(w, x, z), s.id .. " walks on the portal ground")
+			for _, o in L.portals do
+				t.ok(o == s or dist(x, z, o.x, o.z) >= 15, s.id .. " walks you towards " .. o.id)
+			end
 		end
 	end
 end)

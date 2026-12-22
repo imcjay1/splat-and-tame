@@ -90,6 +90,7 @@ end
 IndexLook.HEADER = { h = { 76, 64, 64 }, pad = { 12, 14, 14 }, name = { 26, 24, 24 }, bar = { 20, 20, 20 }, chip = { 40, 40, 40 } }
 IndexLook.BAR_MAX = 280
 IndexLook.MAX_SHARE = 0.45
+IndexLook.STACK_W = 480 -- narrower than this (a phone held upright) the chips take a row of their own under the set
 
 -- The header card across `w` design px: the set's name over its bar on the left; on the right, side by side, the next
 -- milestone chip and the goal (the set bonus chip, or its Claim button). `hasGoal` is false on Rares, which has no
@@ -100,17 +101,22 @@ function IndexLook.header(w: number, form: string?, hasGoal: boolean, pips: numb
 	local H = IndexLook.HEADER
 	local h, pad = pick(H.h, form), pick(H.pad, form)
 	local nameH, barH, chipH = pick(H.name, form), pick(H.bar, form), pick(H.chip, form)
-	local cap = math.floor(w * IndexLook.MAX_SHARE)
+	local stack = w < IndexLook.STACK_W
+	local cap = if stack then w else math.floor(w * IndexLook.MAX_SHARE)
 	-- 8 px between the drawn edges of the next chip (2 px outline) and the goal, which can be the gold Claim button
 	-- (3 px outline): the boxes sit 8 + 2 + 3 apart (owner's rule: nothing touches, no exclusions)
 	local gap = 13
 	-- the right cluster: next chip then goal, each a share of what is left after the left column's minimum
 	local nextW = math.min(math.floor(w * 0.22), 200)
 	local goalW = if hasGoal then math.min(math.floor(w * 0.24), 220) else 0
-	local rightW = nextW + (if hasGoal then gap + goalW else 0)
+	if stack then
+		nextW = if hasGoal then math.floor((w - 2 * pad - gap) / 2) else w - 2 * pad
+		goalW = if hasGoal then nextW else 0
+	end
+	local rightW = if stack then -24 else nextW + (if hasGoal then gap + goalW else 0)
 	local leftW = math.min(cap, w - 2 * pad - rightW - 24)
 	local top = math.floor((h - (nameH + IndexLook.STAMP.rowGap + barH)) / 2)
-	local cy = math.floor((h - chipH) / 2)
+	local cy = if stack then h else math.floor((h - chipH) / 2)
 	local goalX = w - pad - goalW
 	local nextX = if hasGoal then goalX - gap - nextW else w - pad - nextW
 	local name = { x = pad, y = top, w = leftW, h = nameH }
@@ -141,7 +147,7 @@ function IndexLook.header(w: number, form: string?, hasGoal: boolean, pips: numb
 		}
 	end
 	return {
-		h = h,
+		h = if stack then h + chipH + pad else h,
 		name = name,
 		bar = bar,
 		next = { x = nextX, y = cy, w = nextW, h = chipH },

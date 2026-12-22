@@ -18,7 +18,8 @@ year old straight into the action.
 - Each area has painted ground in its colour and one sign (tag BigSign). Finger posts, the paw trail, the plot frames, the
   showcase, the Pet Pods, Fuse and Skills signs and the island name plates on the portals are gone.
 - All four bridges are open: the east landing has the portals round its edge, with the way to the bridge clear through the middle. The Catch Pets arch stays on Puffmeadow's bridge.
-- Every island has a HOME portal beside its first pad (IslandGate, IslandId Home).
+- Every island has a HOME portal beside its first pad (IslandGate, IslandId Home). It brings the player out of that
+  island's own portal on the hub, walking (Travel.walkOut, IslandPortal.EXIT).
 
 ## The pen (Logic/PetStage, Server/World/PlotStage, Client/World/PlotSigns)
 
@@ -49,3 +50,14 @@ the islands are fine). They put things back where they were. assets/world/layout
 tests/hub13.spec.luau (nothing on a pen, nothing in anything, open bridges, areas, walks), isle5, ftue11_spawn, penview11,
 world_plotdecor, qa11c_layout pass with the small runner. qa11b_fixes, clean11_hud and pen_life need Lune itself: they were
 changed for the new layout and only syntax-checked here.
+
+## Loading and upright phones (22 Dec, Cameron on an iPhone 13)
+
+- Streaming radius 384 (was 512: the islands' detail streamed in behind their far meshes from the hub). Stages'
+  Functional models are PersistentPerPlayer; Server/World/StagePersist gives each player their own few
+  (Logic/StageWindow). At the spawn: 6,956 to 2,397 MeshParts, 658 to 240 textures.
+- The join cover is a loading screen again: name and bar, waits for the art round the player (Client/Intro/NearArt),
+  gone by 8 s (FadeModel.MAX_WAIT).
+- A phone held upright has its own HUD (Layout.hudUpright). Panels take the full height; five tabs show as pictures.
+- Phones: "Equip best" is the first tile in Pets.
+- Roblox's camera ignores a CFrame written while it runs: hand it over with CameraLease (World/ArriveView.setView).

@@ -185,6 +185,8 @@ export type Hud = {
 	centre: Rect,
 	-- compact phones (Layout.hudCompact); elsewhere compact is false, more and goalTab are zero and xpScale is 1
 	compact: boolean,
+	upright: boolean?, -- the compact HUD on a phone held upright (Layout.hudUpright)
+	goalAlone: Rect?, -- upright: the objective's place while there is no stage pill beside it
 	more: Rect, -- the "more" button the utility tiles fan out of
 	gateIcon: boolean?, -- compact: false where the gate chip is narrowed clear of the touch tiles (no icon)
 	fanOverStage: boolean?,
@@ -644,9 +646,105 @@ function Layout.hudCompact(info: Info, buttonCount: number, opts: { quest: boole
 	}
 end
 
+-- A phone held upright (Cameron, 22 Dec: "vertical phone, looks bad ... covering too much central screen"). The compact
+-- phone HUD stood up: the icon rail down the left edge, the coin plate top centre with the objective under it, More in
+-- the top right corner with the stage pill under it, and the thin XP bar at the foot between the thumbstick and jump.
+-- The level bar used to lie across the middle, over the crosshair. Sizes are points, as in hudCompact; the same
+-- `compact` behaviour (the objective folds to its icon, the gate detail shows on a tap, More opens the sheet).
+Layout.UPRIGHT = { coinW = 172, coinH = 36, objW = 236, stageW = 148, xpW = 168, stickW = 116, jumpW = 104 }
+function Layout.isUpright(info: Info): boolean
+	return info.form == "phone" and not info.landscape and info.viewW * info.scale <= Layout.COMPACT_SHORT
+end
+
+function Layout.hudUpright(info: Info, buttonCount: number, opts: { quest: boolean?, utility: number?, players: boolean? }?): Hud
+	local o = opts or {}
+	local W, H, m, s = info.viewW, info.viewH, Layout.hudMargins(info), info.scale
+	local K, U = Layout.COMPACT, Layout.UPRIGHT
+	local function p(pt: number): number
+		return pt / s
+	end
+	local T = p(K.touch)
+	local g, gv = Layout.tileGapPx(info)
+	local ghg, gvg = Layout.groupHGap(info), Layout.groupVGap(info)
+	local zones = Layout.phoneZones(info)
+	local fire = Layout.fireButton(info)
+
+	-- the rail: one column while it ends above the thumbstick, else two
+	local mainN = math.max(1, buttonCount or 6)
+	local railCols = if m.top + mainN * T + (mainN - 1) * gv <= zones.stick.y then 1 else 2
+	local railRows = math.ceil(mainN / railCols)
+	local side = { x = m.left, y = m.top, w = railCols * T + (railCols - 1) * g, h = railRows * T + (railRows - 1) * gv }
+	local more = { x = W - m.right - T, y = m.top, w = T, h = T }
+
+	-- centred on the screen, as wide as the narrower side allows
+	local left, right = side.x + side.w + ghg, more.x - ghg
+	local half = math.min(W / 2 - left, right - W / 2)
+	local function centred(w: number, y: number, h: number): Rect
+		local ww = math.min(w, 2 * half)
+		return { x = (W - ww) / 2, y = y, w = ww, h = h }
+	end
+	local coins = centred(p(U.coinW), m.top, p(U.coinH))
+	-- the second row: the objective and the stage pill side by side. In the first minutes there is no stage pill yet and
+	-- the objective has the row to itself, centred (goalAlone; Hud picks it).
+	local rowY = math.max(coins.y + coins.h, more.y + more.h) + gvg
+	local goalAlone = centred(p(U.objW), rowY, T)
+	local stage = { x = W - m.right - p(U.stageW), y = rowY, w = p(U.stageW), h = T }
+	local goalW = math.min(p(U.objW), stage.x - ghg - left)
+	local goal = { x = stage.x - ghg - goalW, y = rowY, w = goalW, h = T }
+	local goalTab = { x = goal.x + goal.w - T, y = goal.y, w = T, h = T }
+	local quest = { x = goal.x, y = goal.y + goal.h, w = goal.w, h = 0 }
+	local gateW = math.min(p(K.gateW), W - m.right - left)
+	local gateChip = { x = W - m.right - gateW, y = stage.y + stage.h + Layout.vGap(info), w = gateW, h = p(K.gateH) }
+
+	-- the utility tiles never stand here (More opens the sheet); their block still wants a place
+	local utilTotal = math.max(0, o.utility or 4) + (if o.players == true then 1 else 0)
+	local utility = { x = more.x, y = stage.y + stage.h + gvg, w = T, h = if utilTotal > 0 then utilTotal * T + (utilTotal - 1) * gv else 0 }
+	local players = { x = utility.x, y = utility.y, w = 0, h = 0 }
+	if o.players == true then
+		players = { x = utility.x, y = utility.y + utility.h - T, w = T, h = T }
+	end
+
+	local toasts = centred(p(K.toastW), gateChip.y + gateChip.h + gvg, T)
+	-- between the thumbstick and the jump button
+	-- (the landscape keep-outs are 220 and 180 pt wide, more than an upright phone has between them)
+	local keep: { Rect } = {
+		{ x = 0, y = H - p(200), w = p(U.stickW), h = p(200) }, { x = W - p(U.jumpW), y = H - p(180), w = p(U.jumpW), h = p(180) },
+	}
+	local xp0, xp1 = keep[1].x + keep[1].w + 1, keep[2].x - 1
+	local xpW = math.min(p(U.xpW), xp1 - xp0)
+	local xp = { x = math.clamp((W - xpW) / 2, xp0, xp1 - xpW), y = H - m.bottom - p(K.xpH), w = xpW, h = p(K.xpH) }
+	-- the coach's line: just above the fire button, under the player's feet
+	local tipW = math.min(p(K.tipW), W - 2 * (m.right + p(56) + Layout.hGap(info))) -- clear of the auto-run tile at the edge
+	local tip = { x = (W - tipW) / 2, y = fire.y - gvg - p(K.tipH), w = tipW, h = p(K.tipH) }
+
+	local fireZone: Rect = { x = W * 0.62, y = H * 0.50, w = W * 0.38, h = H * 0.50 }
+	local freeL, freeR = side.x + side.w + 8, fireZone.x - 8
+	local paintW = math.max(100, math.min(260, freeR - freeL))
+	local paint: Rect = { x = freeL + math.max(0, (freeR - freeL - paintW) / 2), y = H * 0.58, w = paintW, h = 56 }
+	local incW = math.floor(coins.w * 0.36)
+	local incH = math.min(p(24), coins.h - p(6))
+	local income: Rect = { x = coins.x + coins.w - incW - p(5), y = coins.y + (coins.h - incH) / 2, w = incW, h = incH }
+	local boardW = math.min(300, W - m.left - m.right)
+	local boardTop = stage.y + stage.h + 8
+	local board: Rect = { x = W - m.right - boardW, y = boardTop, w = boardW, h = math.max(0, H - m.bottom - boardTop) }
+	local zero = { x = W - m.right, y = m.top, w = 0, h = 0 }
+	return {
+		coins = coins, pill = coins, income = income, goal = goal, objective = goal, quest = quest, flock = zero, pen = zero,
+		strip = stage, stage = stage, gateChip = gateChip, gateIcon = true,
+		side = side, rail = side, sideCols = railCols, sideRows = railRows, sideSize = T, sideGap = g, sideGapV = gv,
+		utility = utility, utilCols = 1, utilRows = math.max(1, utilTotal), utilSize = T, utilGap = g, utilGapV = gv, utilDir = "grid", utilCount = utilTotal,
+		players = players, xp = xp, tip = tip, board = board,
+		paint = paint, toasts = toasts, toastRows = 1, fireZone = fireZone,
+		keepOuts = keep, centre = zones.centre,
+		compact = true, upright = true, more = more, goalTab = goalTab, goalAlone = goalAlone, xpScale = K.xpDrawn / s, fire = fire,
+	}
+end
+
 function Layout.hud(info: Info, buttonCount: number, opts: { quest: boolean?, utility: number?, players: boolean? }?): Hud
 	if info.compact then
 		return Layout.hudCompact(info, buttonCount, opts)
+	elseif Layout.isUpright(info) then
+		return Layout.hudUpright(info, buttonCount, opts)
 	end
 	local o = opts or {}
 	local W, H, m = info.viewW, info.viewH, Layout.hudMargins(info)

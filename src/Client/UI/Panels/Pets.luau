@@ -181,6 +181,21 @@ local function sortChip(parent: Instance, api: any, r: PageLayout.Rect, isSort: 
 	return holder
 end
 
+-- Would Equip best change the team (set by teamStrip each render, read by the phone's tile)?
+local bestNow = false
+local function equipBestTap(api: any, differs: boolean)
+	if not differs then
+		notice(api, HatchCopy.equipBestSame, "info")
+		Deps.Net.send("ClientEvent", "EquipBestUsed", ClientEvents.equipBestUsed(false, "strip"))
+		return
+	end
+	local res = PetsNet.equipBest(api)
+	Deps.Net.send("ClientEvent", "EquipBestUsed", ClientEvents.equipBestUsed(res ~= nil and res.ok == true, "strip"))
+	if res and res.ok then
+		notice(api, HatchCopy.equipBestDone, "good")
+	end
+end
+
 local function teamStrip(parent: Instance, api: any, P: PageLayout.Page, shown: { PetView.Slot }, cards: { PetsModel.Card }, depsNow: PetsModel.Deps): GuiObject
 	local S = P.strip
 	local holder, face = Blocks7.block(parent, { ramp = "paper", radius = T7.radius.card, outline = T7.outline.normal, edge = T7.edge.card, bevel = false,
@@ -209,24 +224,19 @@ local function teamStrip(parent: Instance, api: any, P: PageLayout.Page, shown: 
 	end
 	-- pass 9: Equip best. Green when it would change the team, quiet when the best pets are already out.
 	local differs = PetsModel.bestDiffers(cards, open)
+	bestNow = differs
 	local bp0, bs0 = at(S.best)
 	local compactBest = S.label.w <= 0
-	Blocks7.button(face, {
+	local bestBtn = Blocks7.button(face, {
 		variant = if differs then "primary" else "quiet", text = if compactBest then "" else HatchCopy.equipBest, icon = "crown", token = "label", form = api.form,
 		Name = "EquipBest", Size = bs0, Position = bp0, ZIndex = 6, audio = api.audio,
 		onClick = function()
-			if not differs then
-				notice(api, HatchCopy.equipBestSame, "info")
-				Deps.Net.send("ClientEvent", "EquipBestUsed", ClientEvents.equipBestUsed(false, "strip"))
-				return
-			end
-			local res = PetsNet.equipBest(api)
-			Deps.Net.send("ClientEvent", "EquipBestUsed", ClientEvents.equipBestUsed(res ~= nil and res.ok == true, "strip"))
-			if res and res.ok then
-				notice(api, HatchCopy.equipBestDone, "good")
-			end
+			equipBestTap(api, differs)
 		end,
 	})
+	if not compactBest then
+		bestBtn:SetAttribute("OnboardingKey", "EquipBest") -- phones: the grid's tile carries it
+	end
 	table.clear(slotTiles)
 	for i, s in shown do
 		local r = S.slots[i]
@@ -404,6 +414,32 @@ local function selectTile(parent: Instance, api: any, r: PageLayout.Rect, on: bo
 	return holder
 end
 
+-- Cameron on his iPhone, 22 Dec: "being able to equip best pets ... should be made much easier to see, I couldn't find
+-- it". On a phone it was a crown with no words. It is the first tile now, with its name: green while it would change
+-- the team, plain once the best pets are out.
+local function bestTile(parent: Instance, api: any, r: PageLayout.Rect, differs: boolean, order: number): GuiObject
+	local holder, face = Blocks7.block(parent, { ramp = if differs then "green" else "paper", radius = T7.radius.card, outline = T7.outline.normal, edge = T7.edge.card, bevel = false,
+		className = "TextButton", Size = UDim2.fromOffset(r.w, r.h), Position = UDim2.fromOffset(r.x, r.y), ZIndex = 4, Name = "EquipBestTile", LayoutOrder = order })
+	local L = PageLayout.tile(r.w, r.h, T7.edge.card)
+	local art = Blocks7.icon("crown", L.art.w, face)
+	art.AnchorPoint = Vector2.new(0.5, 0)
+	art.Position = UDim2.new(0.5, 0, 0, L.art.y)
+	art.ZIndex = 6
+	Blocks7.text(face, { text = HatchCopy.equipBest, token = "label", form = api.form, colour = if differs then T7.colours.white else INK, onColour = differs,
+		Size = UDim2.fromOffset(L.name.w, L.name.h), Position = UDim2.fromOffset(L.name.x, L.name.y), ZIndex = 6, fit = true })
+	holder:SetAttribute("OnboardingKey", "EquipBest")
+	local btn = face :: any
+	Blocks7.pressable(btn, face)
+	btn.Activated:Connect(function()
+		api.audio.play("uiClick", 0.5)
+		equipBestTap(api, differs)
+	end)
+	return holder
+end
+local function hasBestTile(api: any, cards: { any }): boolean
+	return api.form == "phone" and not sel.on and #cards > 0
+end
+
 -- The ready scan for this render (pass 11): which pets can fuse or level up now, and what the two "all ready" tiles
 -- would do. Built once per render, before the page, because the tiles add to the grid's cell count.
 type ReadyNow = { scan: ReadyModel.Scan, fuse: MultiSelect.FusePlan, level: MultiSelect.UpgradePlan, extra: number }
@@ -424,6 +460,9 @@ local function computeReady(api: any, state: any, depsNow: PetsModel.Deps, cards
 	local extra = 0
 	if not sel.on then
 		extra = (if fuse.n > 0 then 1 else 0) + (if #level.uids > 0 then 1 else 0)
+	end
+	if hasBestTile(api, cards) then
+		extra += 1
 	end
 	return { scan = scan, fuse = fuse, level = level, extra = extra }
 end
@@ -738,10 +777,16 @@ local function renderGrid(parent: Instance, api: any, P: PageLayout.Page, state:
 	lastShown = list
 	local cells: { GuiObject } = {}
 	-- "Get more pets" is the FIRST tile, so it is in view however far the collection scrolls (QA ui8); Select is the second
-	local more = PageLayout.cell(g, 1)
-	table.insert(cells, getMoreTile(scroll, api, more, #cards, state.penCapacity or #cards, 1))
-	table.insert(cells, selectTile(scroll, api, PageLayout.cell(g, 2), sel.on, 2))
-	local head = 2 -- cells before the first pet
+	-- (on a phone Equip best goes before both)
+	local head = 0 -- cells before the first pet
+	if hasBestTile(api, cards) then
+		head = 1
+		table.insert(cells, bestTile(scroll, api, PageLayout.cell(g, 1), bestNow, 1))
+	end
+	local more = PageLayout.cell(g, head + 1)
+	table.insert(cells, getMoreTile(scroll, api, more, #cards, state.penCapacity or #cards, head + 1))
+	table.insert(cells, selectTile(scroll, api, PageLayout.cell(g, head + 2), sel.on, head + 2))
+	head += 2
 	if not sel.on and readyNow.fuse.n > 0 then
 		head += 1
 		local fp, total = readyNow.fuse, #readyNow.scan.fuseCards

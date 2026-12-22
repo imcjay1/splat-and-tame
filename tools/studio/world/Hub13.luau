@@ -431,7 +431,8 @@ function H.homes(out: { string }?)
 			local m = h.Functional.Portals["Portal_" .. s.id]:Clone()
 			m.Name = "HomePortal"
 			local from = CFrame.new(s.x, 0, s.z) * facing(s.face)
-			local ground = pad.CFrame * CFrame.new(L.home.x, -pad.Size.Y / 2, L.home.z)
+			local hx, hz = L.homeAt(s.id)
+			local ground = pad.CFrame * CFrame.new(hx, -pad.Size.Y / 2, hz)
 			-- its front (+Z) to the pad
 			local look = pad.Position - ground.Position
 			local to = CFrame.new(ground.Position) * facing({ look.X, look.Z })
@@ -540,6 +541,15 @@ function H.check(): string
 				homes += 1
 			else
 				gates += 1
+			end
+		end
+	end
+	for _, g in CollectionService:GetTagged("IslandGate") do -- a way home inside the way back to another island goes to the wrong place
+		if g:IsDescendantOf(Workspace) and g:GetAttribute("IslandId") == "Home" then
+			for _, p in CollectionService:GetTagged("IslandPortal") do
+				if p:IsDescendantOf(Workspace) and (p.Position - g.Position).Magnitude < 20 then
+					say("way home", false, g:GetFullName() .. " stands in " .. p:GetFullName())
+				end
 			end
 		end
 	end

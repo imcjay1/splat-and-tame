@@ -72,8 +72,15 @@ local HubLayout = {
 	-- painted the same colour: the way from an area's gate to the area
 	paths = { Portals = { 32, 4, 145, 40 } } :: { [string]: { number } },
 	-- the way home from an island: beside where the player lands on its first stage, in that pad's own frame
-	home = { x = -15, z = 4, scale = 0.55 },
+	-- Thunderhead's portal back to Glassreach stands where the others have room: 4 studs from it, going home carried you there
+	home = { x = -15, z = 4, scale = 0.55, at = { Storm = { 4, -20 } } :: { [string]: { number } } },
 }
+
+-- where an island's way home stands, in its first pad's frame
+function HubLayout.homeAt(id: string): (number, number)
+	local a = HubLayout.home.at[id]
+	return if a then a[1] else HubLayout.home.x, if a then a[2] else HubLayout.home.z
+end
 
 function HubLayout.pad(i: number): (number, number)
 	local p = HubLayout.plots[i]

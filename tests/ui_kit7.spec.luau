@@ -141,7 +141,8 @@ t.test("panel size and anchor per form: phones 90 x 82 percent under the top bar
 			t.eq(s.anchor, "top", v.name)
 			-- landscape 90 percent; held upright the width is the scarce side and the panel takes 94 percent (pass 9)
 			t.ok(cw > 0.88 and cw <= (if v.w < v.h then 0.94 else 0.9), v.name .. " width " .. cw)
-			t.ok(ch > 0.70 and ch <= 0.82, v.name .. " height " .. ch)
+			-- (and, 22 Dec, all the height there is: a third of an upright phone was left empty under the panel)
+			t.ok(ch > 0.70 and ch <= (if v.w < v.h then 0.95 else 0.82), v.name .. " height " .. ch)
 			t.ok(s.y * info.scale >= 58, v.name .. ": starts under the Roblox top bar row")
 		else
 			t.eq(s.anchor, "centre", v.name)

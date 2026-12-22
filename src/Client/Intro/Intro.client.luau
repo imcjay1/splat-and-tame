@@ -2,10 +2,12 @@
 -- The join cover (Rojo: StarterPlayer.StarterPlayerScripts.Client.Intro.Intro). Owner, 15 Dec: "Remove the old loading
 -- screen". No studio intro, no title card, no play prompt: Roblox's own loading screen is removed, a plain sky
 -- cover hides the half-loaded world, and once the player's data, character and plot are there (FadeModel.ready, never
--- more than 10 s) it fades straight into the game. IntroSignal still hands over to everything that waited on the
+-- more than 8 s) it fades straight into the game. IntroSignal still hands over to everything that waited on the
 -- title (onboarding, music, the HUD entrance, Welcome back): active -> revealing (the fade starts) -> done.
 -- 17 Dec: the Kaizen Games studio splash is back, short (SplashModel): it plays over the cover while loading, fades
 -- (about 2.3 s at most, tap to skip after 0.5 s, static 1.5 s with reduced motion), and only then can the cover lift.
+-- 22 Dec (Cameron, iPhone 13): the cover is a real loading screen again: the game's name and a bar, up until the art
+-- round the player is in (NearArt) as well as the data, and gone by 8 s whatever is missing.
 -- IntroSignal stays "active" throughout, so the HUD, onboarding and the arrival drop (FirstSession, which holds its
 -- camera lease until "revealing") all wait behind the splash and the cover.
 
@@ -23,6 +25,7 @@ local UserInputService = game:GetService("UserInputService")
 local FadeModel = require(script.Parent:WaitForChild("FadeModel"))
 local SplashModel = require(script.Parent:WaitForChild("SplashModel"))
 local IntroSignal = require(script.Parent:WaitForChild("IntroSignal"))
+local NearArt = require(script.Parent:WaitForChild("NearArt"))
 
 local player = Players.LocalPlayer
 IntroSignal.set("active")
@@ -31,7 +34,7 @@ local gui = Instance.new("ScreenGui")
 gui.Name = "SplatJoinCover"
 gui.IgnoreGuiInset = true
 gui.ResetOnSpawn = false
-gui.DisplayOrder = 1000
+gui.DisplayOrder = 3000 -- over everything, the fire button (2000) too
 local cover = Instance.new("Frame")
 cover.Name = "Cover"
 cover.BorderSizePixel = 0
@@ -44,6 +47,51 @@ grad.Color = ColorSequence.new(Color3.fromRGB(0x62, 0xC0, 0xFF), Color3.fromRGB(
 grad.Rotation = 90
 grad.Parent = cover
 cover.Parent = gui
+-- the name and the bar, sized from the screen's width so they fit a phone either way up
+local INK = Color3.fromRGB(0x1B, 0x1B, 0x40)
+local box = Instance.new("Frame")
+box.Name = "Loading"
+box.BackgroundTransparency = 1
+box.AnchorPoint = Vector2.new(0.5, 0.5)
+box.Position = UDim2.fromScale(0.5, 0.5)
+box.Size = UDim2.fromScale(0.78, 0.4)
+box.Parent = cover
+local boxMax = Instance.new("UISizeConstraint")
+boxMax.MaxSize = Vector2.new(560, 260)
+boxMax.Parent = box
+local title = Instance.new("TextLabel")
+title.Name = "Title"
+title.BackgroundTransparency = 1
+title.Size = UDim2.fromScale(1, 0.6)
+title.Font = Enum.Font.LuckiestGuy
+title.Text = "SPLAT & TAME"
+title.TextColor3 = Color3.new(1, 1, 1)
+title.TextScaled = true
+title.Parent = box
+local titleLine = Instance.new("UIStroke")
+titleLine.Color = INK
+titleLine.Thickness = 5
+titleLine.Parent = title
+local track = Instance.new("Frame")
+track.Name = "Track"
+track.AnchorPoint = Vector2.new(0.5, 0)
+track.Position = UDim2.fromScale(0.5, 0.72)
+track.Size = UDim2.new(0.8, 0, 0, 22)
+track.BackgroundColor3 = INK
+track.BorderSizePixel = 0
+track.Parent = box
+local trackRound = Instance.new("UICorner")
+trackRound.CornerRadius = UDim.new(1, 0)
+trackRound.Parent = track
+local fill = Instance.new("Frame")
+fill.Name = "Fill"
+fill.Position = UDim2.fromOffset(4, 4)
+fill.Size = UDim2.new(0, 14, 1, -8)
+fill.BackgroundColor3 = Color3.fromRGB(0x4C, 0xD9, 0x4F)
+fill.BorderSizePixel = 0
+fill.Parent = track
+local fillRound = trackRound:Clone()
+fillRound.Parent = fill
 gui.Parent = player:WaitForChild("PlayerGui")
 
 local function reducedMotion(): boolean
@@ -63,7 +111,7 @@ local splashGui = Instance.new("ScreenGui")
 splashGui.Name = "SplatStudioSplash"
 splashGui.IgnoreGuiInset = true
 splashGui.ResetOnSpawn = false
-splashGui.DisplayOrder = 1001
+splashGui.DisplayOrder = 3001
 splashGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 local splashBg = Instance.new("Frame")
 splashBg.Name = "White"
@@ -140,6 +188,33 @@ task.spawn(function()
 	dataReady = ok
 end)
 
+-- the art: the HUD's pictures at once, the world round the player as soon as they stand in it
+local artTotal, artDone, artReady = 0, 0, false
+local function preload(list: { any })
+	artTotal += #list
+	pcall(function()
+		ContentProvider:PreloadAsync(list, function()
+			artDone += 1
+		end)
+	end)
+end
+task.spawn(function()
+	local iconsIn = false
+	task.spawn(function()
+		preload(NearArt.icons())
+		iconsIn = true
+	end)
+	while not (player.Character and player.Character:FindFirstChild("HumanoidRootPart")) or player:GetAttribute("PlotIndex") == nil do
+		task.wait(0.05)
+	end
+	task.wait(0.3) -- the parts round the pad stream in just after the character
+	preload(NearArt.world())
+	while not iconsIn do
+		task.wait(0.05)
+	end
+	artReady = true
+end)
+
 -- splash first, then the cover: the reveal waits for both
 local splashGone = false
 task.spawn(function()
@@ -162,14 +237,19 @@ task.spawn(function()
 	splashGone = true
 end)
 
+local shownShare = 0
 while true do
 	local char = player.Character
 	local signals: FadeModel.Signals = {
 		dataReady = dataReady,
 		character = char ~= nil and char:FindFirstChild("HumanoidRootPart") ~= nil,
 		plot = player:GetAttribute("PlotIndex") ~= nil,
+		art = artReady,
 		elapsed = os.clock() - t0,
 	}
+	-- never backwards (the list grows when the world's part of it is known)
+	shownShare = math.max(shownShare, FadeModel.progress(signals, if artTotal > 0 then artDone / artTotal else 0))
+	fill.Size = UDim2.new(shownShare, -8 * shownShare + 14 * (1 - shownShare), 1, -8)
 	if FadeModel.ready(signals) then
 		loadedAt = loadedAt or signals.elapsed
 		if splashGone then
@@ -181,6 +261,7 @@ end
 
 IntroSignal.set("revealing")
 local secs = FadeModel.fadeSeconds(reducedMotion())
+box:Destroy()
 TweenService:Create(cover, TweenInfo.new(secs, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 }):Play()
 task.delay(secs + 0.05, function()
 	gui:Destroy()

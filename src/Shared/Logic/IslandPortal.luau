@@ -20,6 +20,9 @@ IslandPortal.NEAR = 14 -- studs: the buy card's walk-up radius R (UI/WalkUp: ope
 IslandPortal.ENTER = 4.5 -- studs from the doorway centre (flat): walking in carries an open portal's traveller
 IslandPortal.RADIUS = 24 -- the server's UnlockStage reach from a portal: at least NEAR + WalkUp.CLOSE_EXTRA (6) + 2, so a
 -- buy from a card that is still open is never refused (tests/world_island11.spec.luau pins it)
+-- Coming home (Server/Data/Travel): studs out from the hub doorway where the player appears, clear of the part that
+-- would carry them straight back, and where their steps end.
+IslandPortal.EXIT = { from = 5, to = 12 }
 IslandPortal.TRAVEL_COOLDOWN = 4 -- seconds before the same player can be carried again (arrivals never bounce back)
 IslandPortal.FEATURE = "island_portal" -- FeatureGate id: the buy card and the beacon guidance wait for it
 

@@ -115,7 +115,8 @@ t.test("the crosshair's DisplayOrder is above every other ScreenGui in the codeb
 	luauFiles("src", files)
 	local maxOther, seen = -math.huge, 0
 	for _, f in files do
-		local src = fs.readFile(f)
+		-- the loading screen covers everything, the crosshair too (22 Dec: it and the fire button showed on top of it)
+		local src = if f == "src/Client/Intro/Intro.client.luau" then "" else fs.readFile(f)
 		for v in string.gmatch(src, "DisplayOrder%s*=%s*(%-?%d+)") do
 			seen += 1
 			maxOther = math.max(maxOther, tonumber(v) :: number)
