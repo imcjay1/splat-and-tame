@@ -30,6 +30,39 @@ function TierArt.sequence(list: { number }): ColorSequence
 	return ColorSequence.new(pts)
 end
 
+-- A Theme7.rarity row in a luck tier's colours, for a reveal that is about the luck (Cinematics): ribbon, paint splat,
+-- plinth and glow. `base` keeps whatever the tier does not say.
+function TierArt.row(tier: string, base: any): any
+	local look = TierArt.look[tier]
+	if not look then
+		return base
+	end
+	local row = table.clone(base)
+	local f = look.face
+	row.top, row.base, row.bottom = f[1], f[math.ceil(#f / 2)], f[#f]
+	row.edge, row.glow = look.edge, look.glow
+	return row
+end
+
+-- One letter of a word in the tier's colours. Rainbow: every letter its own colour, so it reads as a rainbow at once.
+function TierArt.letter(label: TextLabel, tier: string, i: number)
+	local look = TierArt.look[tier]
+	if not look then
+		return
+	end
+	label.TextColor3 = Color3.new(1, 1, 1)
+	local old = label:FindFirstChildOfClass("UIGradient")
+	if old then
+		old:Destroy()
+	end
+	if tier == "Rainbow" then
+		local c = look.face[(i - 1) % #look.face + 1]
+		TierArt.gradient(label, { look.text[(i - 1) % #look.text + 1], c }, 90)
+	else
+		TierArt.gradient(label, look.text, 90)
+	end
+end
+
 function TierArt.gradient(parent: Instance, list: { number }, rotation: number, spinSeconds: number?): UIGradient
 	local g = Instance.new("UIGradient")
 	g.Color = TierArt.sequence(list)

@@ -41,6 +41,11 @@ local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
 local FxScreen = require(script.Parent.FxScreen)
+local Luck = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("Luck")) :: any
+local PetDress = require(script.Parent.Parent:WaitForChild("Pets"):WaitForChild("PetDress")) :: any
+local PetPopupModel = require(script.Parent.PetPopupModel)
+local TierArt = require(script.Parent.TierArt)
+local TierFx = require(script.Parent.Parent:WaitForChild("Pets"):WaitForChild("TierFx")) :: any
 local Hud = require(script.Parent.Hud)
 local Layout = require(script.Parent.Layout)
 local Motion = require(script.Parent.Motion)
@@ -210,6 +215,11 @@ local function resolveStage(result: any): Model?
 end
 
 ------------------------------------------------------------------------ what the card says
+-- The luck that landed on this pet, when a full-screen reveal can show it: "Gold", "Rainbow" or "Cosmic".
+local function luckOf(result: any, onStage: boolean): string?
+	return if onStage and type(result.tier) == "string" and TierArt.look[result.tier] then result.tier else nil
+end
+
 local function cardSpec(result: any, rarity: any, plan: CinematicTimeline.Plan, jackpot: boolean): CinematicCard.Spec
 	local def = Config.CreatureById[result.creatureId]
 	local finish = Config.FinishById[result.finish]
@@ -218,8 +228,11 @@ local function cardSpec(result: any, rarity: any, plan: CinematicTimeline.Plan, 
 	if isAlpha then
 		name = Copy.render(Copy.cinematic.alphaName, { creature = name })
 	end
+	local luck = luckOf(result, plan.style == "stage")
+	local mult = if luck then PetPopupModel.multText(Luck.tierOf(luck, Config.LuckTiers or Luck.DEFAULT_TIERS).power) else nil
 	return {
 		stage = plan.style == "stage",
+		luck = if jackpot then luck else nil,
 		rarity = if jackpot and rarity.rank < 5 then "Legendary" else result.rarity,
 		-- the jackpot is about the luck that landed, not the (often Common) animal it landed on
 		tier = if jackpot and type(result.tier) == "string" and result.tier ~= "Normal" then result.tier else rarity.displayName,
@@ -229,11 +242,15 @@ local function cardSpec(result: any, rarity: any, plan: CinematicTimeline.Plan, 
 		odds = if rarity.rank >= 4 and not jackpot and type(result.oddsOneIn) == "number" then result.oddsOneIn else nil,
 		income = Copy.render(Copy.cinematic.income, { rate = Format.rate(result.incomePerSecond or 0) }),
 		note = if result.penFull then Copy.cinematic.penFull elseif isAlpha then Copy.cinematic.alphaMeta else nil,
-		finish = if finish and result.finish ~= "None" and finish.displayName ~= "" then finish.displayName else nil,
+		finish = if finish and result.finish ~= "None" and finish.displayName ~= "" then finish.displayName
+			elseif jackpot then mult elseif luck then luck .. " " .. tostring(mult) else nil,
 	}
 end
 
-local function confettiPalette(rarityId: string): { number }
+local function confettiPalette(rarityId: string, luck: string?): { number }
+	if luck then
+		return TierArt.look[luck].face
+	end
 	local row = (Theme7.rarity :: any)[rarityId] or Theme7.rarity.Common
 	local recipe = if row.animated == "aurora" then Theme7.recipes.aurora elseif row.animated == "mythic" then Theme7.recipes.mythic else nil
 	if recipe then
@@ -281,6 +298,10 @@ local function runOne(item: CinematicQueue.Item)
 	local b = plan.beats
 	local spec = cardSpec(result, rarity, plan, jackpot)
 	local row = (Theme7.rarity :: any)[spec.rarity] or Theme7.rarity.Common
+	if spec.luck then
+		row = TierArt.row(spec.luck, row)
+	end
+	local luck = luckOf(result, onStage)
 
 	------------------------------------------------------------------ cast and stage
 	-- its mesh and texture first: a pet seen for the first time stood there grey (seen in Studio). Never waits long.
@@ -476,7 +497,7 @@ local function runOne(item: CinematicQueue.Item)
 			return
 		end
 		left = true
-		if params and CinematicState.wanted(uid) then
+		if params and CinematicState.wanted(uid) and not luck then
 			params.stays = true -- a luck spin wants this very animal next: it keeps standing there
 		end
 		leftAt = os.clock() - t0
@@ -489,7 +510,7 @@ local function runOne(item: CinematicQueue.Item)
 		if endsOnCard and not skipped then
 			reward = UnlockCard.show({
 				root = root :: Frame, vw = vw, vh = vh, scale = scale, from = from, creatureId = result.creatureId, rarity = spec.rarity, rank = plan.rank,
-				tier = spec.tier, name = spec.name, odds = spec.odds, palette = confettiPalette(spec.rarity), sound = sfxOn,
+				tier = spec.tier, name = spec.name, odds = spec.odds, palette = confettiPalette(spec.rarity, spec.luck), sound = sfxOn,
 				target = function()
 					local b = Hud.buttonObject("index")
 					return if b and b.Visible then b else Hud.buttonObject("pets")
@@ -519,6 +540,16 @@ local function runOne(item: CinematicQueue.Item)
 	at(plan.ui.ribbon, card.ribbon)
 	at(plan.ui.name, card.name)
 	at(plan.ui.word, card.word)
+	if luck and model then
+		CinematicState.showTier(uid)
+		-- cine1: the pet turns Gold, Rainbow or Cosmic here, in the light of the flash, as its word lands
+		at(plan.ui.word, function()
+			model:SetAttribute("LuckTier", luck)
+			pcall(PetDress.still, model, result.creatureId, "Meadow", result.finish, 0)
+			TierFx.set(model, luck)
+			TierFx.burst(model, luck)
+		end)
+	end
 	at(plan.ui.stamp, card.stamp)
 	at(plan.ui.odds, card.odds)
 	at(plan.ui.income, card.income)
@@ -528,7 +559,7 @@ local function runOne(item: CinematicQueue.Item)
 	if plan.confetti > 0 then
 		at(plan.ui.confetti or b.flash, function()
 			local px = screenOf(subject)
-			Motion.confetti(px, plan.confetti, confettiPalette(spec.rarity), { spread = if onStage then 1.2 else nil })
+			Motion.confetti(px, plan.confetti, confettiPalette(spec.rarity, spec.luck), { spread = if onStage then 1.2 else nil })
 		end)
 	end
 	if onStage then

@@ -112,37 +112,52 @@
    "kit": "B_BridgeGrand_32_A",
    "p": [
     48.0,
-    -10.0,
+    -10.05,
     -160.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "detail",
-   "role": "bridge"
+   "role": "bridge",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "B_BridgeGrand_32_A",
    "p": [
     48.0,
-    -10.0,
+    -10.05,
     -192.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "detail",
-   "role": "bridge"
+   "role": "bridge",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "B_BridgeGrand_32_A",
    "p": [
     48.0,
-    -10.0,
+    -10.05,
     -224.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "detail",
-   "role": "bridge"
+   "role": "bridge",
+   "nudge": [
+    0.0,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "H_Lantern_A",

@@ -838,6 +838,13 @@ start = function(key: string, spec: Spec)
 		end
 		CinematicState.wait(uid, false)
 	end
+	if (spec.kind == "luck" or spec.kind == "jackpot") and CinematicState.tierShown(uid) then
+		if kept and uid then
+			StandIn.drop(uid)
+		end
+		finished(key) -- its reveal already turned it Gold, Rainbow or Cosmic
+		return
+	end
 	-- a Legendary or better has the screen, or the hatch does: wait (polled, not per frame) until it is done
 	while CinematicState.stage() and os.clock() - t0 < MOMENT_WAIT do
 		task.wait(0.2)
