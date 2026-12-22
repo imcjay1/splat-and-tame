@@ -13,7 +13,7 @@ before isle5c; not published.
 
 ## Not done
 - Lune tests and `tools/analyze.sh` have NOT been run on any of this. Run both before merging to main.
-- Cherrynip has no model: its four images are not uploaded yet. Its mesh waits in ServerStorage.Acornip_static. A missing
+- Cherrynip: built 22 Dec from Acornip_static. Roblox blanks the name of its images (####), so search by exact # length. A missing
   model never spawns.
 - Phones, Shiny and Gold skins and most clips in motion are untested. The isle5c pen has not been checked by this chat.
 - Art files (models, textures) are not in this branch: the repo is public and they are large. They are on the Mac.

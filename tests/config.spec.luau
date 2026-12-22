@@ -77,8 +77,7 @@ t.test("every creature has an icon (14 Dec 2026: the pass 4 icons landed; pendin
 	local ids = {}
 	for _, c in Creatures do
 		ids[c.id] = true
-		-- Cherrynip's images are not uploaded yet (assets/creatures/original/SET3_HANDOFF.md)
-		t.ok(c.id == "Cherrynip" or Icons[c.id] ~= nil and string.match(Icons[c.id], "^rbxassetid://%d+$") ~= nil, "icon for " .. c.id)
+		t.ok(Icons[c.id] ~= nil and string.match(Icons[c.id], "^rbxassetid://%d+$") ~= nil, "icon for " .. c.id)
 	end
 	for id in pending do
 		t.ok(ids[id], "pending art id " .. id .. " is not a creature")
