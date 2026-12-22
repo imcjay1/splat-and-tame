@@ -1,6 +1,6 @@
 {
- "note": "Our own generated art (Runway, 14 Dec 2026), 512 x 512 RGBA, palette-quantised. Asset ids are filled by the orchestrator after upload. Pass 2 (14 Dec 2026): 32 more icons from sheets G, H, I; same 512 px canvas, 6% padding, palette-quantised. Pass 3 (14 Dec 2026): 26 more from sheets J, K (a distinct egg per island and stage tier, a pod per hub pod, an icon per island); same canvas and quantising. Locked pods (14 Dec 2026): pod_candy/crystal/storm at 22% saturation (PIL, no Runway), for the shelf's locked cards. Guide arrow (14 Dec 2026, ui9/arrow2): guide_arrow, one 1K transparent generation (sheet L), largest component cut, 6% padding, 512 px, palette-quantised; checked as a down arrow at 16, 24 and 32 px.",
- "style": "chunky voxel-pixel 3D toy, soft bevels, matte clay plastic, top-left light, dark outline, three-quarter view; sheet A (HUD) is the style reference for every later sheet",
+ "note": "Our own generated art (Runway, 14 Dec 2026), 512 x 512 RGBA, palette-quantised. Asset ids are filled by the orchestrator after upload. Pass 2 (14 Dec 2026): 32 more icons from sheets G, H, I; same 512 px canvas, 6% padding, palette-quantised. Pass 3 (14 Dec 2026): 26 more from sheets J, K (a distinct egg per island and stage tier, a pod per hub pod, an icon per island); same canvas and quantising. Locked pods (14 Dec 2026): pod_candy/crystal/storm at 22% saturation (PIL, no Runway), for the shelf's locked cards. Guide arrow (14 Dec 2026, ui9/arrow2): guide_arrow, one 1K transparent generation (sheet L), largest component cut, 6% padding, 512 px, palette-quantised; checked as a down arrow at 16, 24 and 32 px. Premium12 (22 Dec 2026): every icon but robux redrawn as our own world in solid voxels; recipe, sheets and credits in docs/icons12.md and tools/ui7/icons12.json.",
+ "style": "premium12: solid 3D voxel toys built from chunky cubes, three-quarter camera, soft key light from the upper left, one 10 px ink outline (#1B1D42), art fills 88 percent of 512 px; the paint, the coin, the blasters, the gates and the pods are the game's own models",
  "runway": {
   "model": "nano-banana-3",
   "generations": 12,
@@ -766,7 +766,9 @@
   "reducedMotion": "clock",
   "music": "music",
   "sfx": "sound",
-  "skipCinematics": "skip"
+  "skipCinematics": "skip",
+  "autoFire": "lightning",
+  "rewardsFull": "medal"
  },
  "feature": {
   "Fusion": "fuse",
@@ -814,5 +816,317 @@
   "CandyPod": "pod_candy_locked",
   "CrystalPod": "pod_crystal_locked",
   "StormPod": "pod_storm_locked"
+ },
+ "pending": {
+  "note": "Icons drawn but not uploaded yet. gen_icons7.py --ids moves a key from here into 'icons' (and its lookups into their sections) once it has an asset id.",
+  "icons": {
+   "branch_luck": {
+    "file": "branch_luck.png"
+   },
+   "node_clover": {
+    "file": "node_clover.png"
+   },
+   "node_fourleaf": {
+    "file": "node_fourleaf.png"
+   },
+   "node_goldrush": {
+    "file": "node_goldrush.png"
+   },
+   "node_jackpot": {
+    "file": "node_jackpot.png"
+   },
+   "node_luckycharm": {
+    "file": "node_luckycharm.png"
+   },
+   "node_rainboweye": {
+    "file": "node_rainboweye.png"
+   },
+   "store_autotag": {
+    "file": "store_autotag.png"
+   },
+   "store_biggerpen": {
+    "file": "store_biggerpen.png"
+   },
+   "store_coinrush15": {
+    "file": "store_coinrush15.png"
+   },
+   "store_details": {
+    "file": "store_details.png"
+   },
+   "store_doublecoins": {
+    "file": "store_doublecoins.png"
+   },
+   "store_fullpaintbox": {
+    "file": "store_fullpaintbox.png"
+   },
+   "store_gate_candy": {
+    "file": "store_gate_candy.png"
+   },
+   "store_gate_crystal": {
+    "file": "store_gate_crystal.png"
+   },
+   "store_gate_meadow": {
+    "file": "store_gate_meadow.png"
+   },
+   "store_gate_storm": {
+    "file": "store_gate_storm.png"
+   },
+   "store_gift": {
+    "file": "store_gift.png"
+   },
+   "store_gift_autotag": {
+    "file": "store_gift_autotag.png"
+   },
+   "store_gift_biggerpen": {
+    "file": "store_gift_biggerpen.png"
+   },
+   "store_gift_doublecoins": {
+    "file": "store_gift_doublecoins.png"
+   },
+   "store_gift_petslots": {
+    "file": "store_gift_petslots.png"
+   },
+   "store_gift_rollodillo": {
+    "file": "store_gift_rollodillo.png"
+   },
+   "store_gift_sledgehog": {
+    "file": "store_gift_sledgehog.png"
+   },
+   "store_gift_vip": {
+    "file": "store_gift_vip.png"
+   },
+   "store_haul_l": {
+    "file": "store_haul_l.png"
+   },
+   "store_haul_m": {
+    "file": "store_haul_m.png"
+   },
+   "store_haul_s": {
+    "file": "store_haul_s.png"
+   },
+   "store_luckboost120": {
+    "file": "store_luckboost120.png"
+   },
+   "store_luckboost30": {
+    "file": "store_luckboost30.png"
+   },
+   "store_luckysplat1": {
+    "file": "store_luckysplat1.png"
+   },
+   "store_luckysplat5": {
+    "file": "store_luckysplat5.png"
+   },
+   "store_masterpiecepod": {
+    "file": "store_masterpiecepod.png"
+   },
+   "store_masterpieceset": {
+    "file": "store_masterpieceset.png"
+   },
+   "store_offlinedouble": {
+    "file": "store_offlinedouble.png"
+   },
+   "store_paintstorm15": {
+    "file": "store_paintstorm15.png"
+   },
+   "store_petslots": {
+    "file": "store_petslots.png"
+   },
+   "store_ribbon": {
+    "file": "store_ribbon.png"
+   },
+   "store_rollodillo": {
+    "file": "store_rollodillo.png"
+   },
+   "store_sledgehog": {
+    "file": "store_sledgehog.png"
+   },
+   "store_startersplash": {
+    "file": "store_startersplash.png"
+   },
+   "store_trial": {
+    "file": "store_trial.png"
+   },
+   "store_vip": {
+    "file": "store_vip.png"
+   },
+   "store_yours": {
+    "file": "store_yours.png"
+   }
+  },
+  "sections": {
+   "branch": {
+    "Luck": "branch_luck"
+   },
+   "node": {
+    "LuckyCharm": "node_luckycharm",
+    "FourLeaf": "node_fourleaf",
+    "GoldRush": "node_goldrush",
+    "RainbowEye": "node_rainboweye",
+    "Clover": "node_clover",
+    "Jackpot": "node_jackpot"
+   },
+   "storeItem": {
+    "StarterSplash": "store_startersplash",
+    "BiggerPen": "store_biggerpen",
+    "DoubleCoins": "store_doublecoins",
+    "AutoTag": "store_autotag",
+    "PetSlots": "store_petslots",
+    "VIP": "store_vip",
+    "FullPaintbox": "store_fullpaintbox",
+    "Rollodillo": "store_rollodillo",
+    "Sledgehog": "store_sledgehog",
+    "MasterpiecePod": "store_masterpiecepod",
+    "MasterpieceSet": "store_masterpieceset",
+    "LuckySplat1": "store_luckysplat1",
+    "LuckySplat5": "store_luckysplat5",
+    "LuckBoost30": "store_luckboost30",
+    "LuckBoost120": "store_luckboost120",
+    "PaintStorm15": "store_paintstorm15",
+    "CoinRush15": "store_coinrush15",
+    "GateTicketMeadow": "store_gate_meadow",
+    "GateTicketCandy": "store_gate_candy",
+    "GateTicketCrystal": "store_gate_crystal",
+    "GateTicketStorm": "store_gate_storm",
+    "CoinHaulS": "store_haul_s",
+    "CoinHaulM": "store_haul_m",
+    "CoinHaulL": "store_haul_l",
+    "OfflineDouble": "store_offlinedouble",
+    "Gift_BiggerPen": "store_gift_biggerpen",
+    "Gift_DoubleCoins": "store_gift_doublecoins",
+    "Gift_AutoTag": "store_gift_autotag",
+    "Gift_PetSlots": "store_gift_petslots",
+    "Gift_VIP": "store_gift_vip",
+    "Gift_Rollodillo": "store_gift_rollodillo",
+    "Gift_Sledgehog": "store_gift_sledgehog"
+   }
+  },
+  "store": {
+   "StarterSplash": {
+    "file": "../../store/store12_StarterSplash.png"
+   },
+   "BiggerPen": {
+    "file": "../../store/store12_BiggerPen.png"
+   },
+   "DoubleCoins": {
+    "file": "../../store/store12_DoubleCoins.png"
+   },
+   "AutoTag": {
+    "file": "../../store/store12_AutoTag.png"
+   },
+   "PetSlots": {
+    "file": "../../store/store12_PetSlots.png"
+   },
+   "VIP": {
+    "file": "../../store/store12_VIP.png"
+   },
+   "FullPaintbox": {
+    "file": "../../store/store12_FullPaintbox.png"
+   },
+   "Rollodillo": {
+    "file": "../../store/store12_Rollodillo.png"
+   },
+   "Sledgehog": {
+    "file": "../../store/store12_Sledgehog.png"
+   },
+   "MasterpiecePod": {
+    "file": "../../store/store12_MasterpiecePod.png"
+   },
+   "MasterpieceSet": {
+    "file": "../../store/store12_MasterpieceSet.png"
+   },
+   "LuckySplat1": {
+    "file": "../../store/store12_LuckySplat1.png"
+   },
+   "LuckySplat5": {
+    "file": "../../store/store12_LuckySplat5.png"
+   },
+   "LuckBoost30": {
+    "file": "../../store/store12_LuckBoost30.png"
+   },
+   "LuckBoost120": {
+    "file": "../../store/store12_LuckBoost120.png"
+   },
+   "PaintStorm15": {
+    "file": "../../store/store12_PaintStorm15.png"
+   },
+   "CoinRush15": {
+    "file": "../../store/store12_CoinRush15.png"
+   },
+   "GateTicketMeadow": {
+    "file": "../../store/store12_GateTicketMeadow.png"
+   },
+   "GateTicketCandy": {
+    "file": "../../store/store12_GateTicketCandy.png"
+   },
+   "GateTicketCrystal": {
+    "file": "../../store/store12_GateTicketCrystal.png"
+   },
+   "GateTicketStorm": {
+    "file": "../../store/store12_GateTicketStorm.png"
+   },
+   "CoinHaulS": {
+    "file": "../../store/store12_CoinHaulS.png"
+   },
+   "CoinHaulM": {
+    "file": "../../store/store12_CoinHaulM.png"
+   },
+   "CoinHaulL": {
+    "file": "../../store/store12_CoinHaulL.png"
+   },
+   "OfflineDouble": {
+    "file": "../../store/store12_OfflineDouble.png"
+   },
+   "Gift_BiggerPen": {
+    "file": "../../store/store12_Gift_BiggerPen.png"
+   },
+   "Gift_DoubleCoins": {
+    "file": "../../store/store12_Gift_DoubleCoins.png"
+   },
+   "Gift_AutoTag": {
+    "file": "../../store/store12_Gift_AutoTag.png"
+   },
+   "Gift_PetSlots": {
+    "file": "../../store/store12_Gift_PetSlots.png"
+   },
+   "Gift_VIP": {
+    "file": "../../store/store12_Gift_VIP.png"
+   },
+   "Gift_Rollodillo": {
+    "file": "../../store/store12_Gift_Rollodillo.png"
+   },
+   "Gift_Sledgehog": {
+    "file": "../../store/store12_Gift_Sledgehog.png"
+   }
+  }
+ },
+ "storeItem": {},
+ "aliases": {
+  "note": "Second names for the same picture: the store screen (StoreModel.ART) asks for shop_*, the files are store_*.",
+  "shop_startersplash": "store_startersplash",
+  "shop_rollodillo": "store_rollodillo",
+  "shop_sledgehog": "store_sledgehog",
+  "shop_fullpaintbox": "store_fullpaintbox",
+  "shop_masterpiecepod": "store_masterpiecepod",
+  "shop_masterpieceset": "store_masterpieceset",
+  "shop_luckysplat1": "store_luckysplat1",
+  "shop_luckysplat5": "store_luckysplat5",
+  "shop_luckboost120": "store_luckboost120",
+  "shop_paintstorm": "store_paintstorm15",
+  "shop_coinrush": "store_coinrush15",
+  "shop_doubleit": "store_offlinedouble",
+  "shop_ticket_meadow": "store_gate_meadow",
+  "shop_ticket_candy": "store_gate_candy",
+  "shop_ticket_crystal": "store_gate_crystal",
+  "shop_ticket_storm": "store_gate_storm",
+  "shop_coinhaul_s": "store_haul_s",
+  "shop_coinhaul_m": "store_haul_m",
+  "shop_coinhaul_l": "store_haul_l",
+  "shop_gift_biggerpen": "store_gift_biggerpen",
+  "shop_gift_doublecoins": "store_gift_doublecoins",
+  "shop_gift_autotag": "store_gift_autotag",
+  "shop_gift_petslots": "store_gift_petslots",
+  "shop_gift_vip": "store_gift_vip",
+  "shop_gift_rollodillo": "store_gift_rollodillo",
+  "shop_gift_sledgehog": "store_gift_sledgehog"
  }
 }

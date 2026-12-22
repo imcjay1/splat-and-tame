@@ -1,0 +1,867 @@
+{
+ "note": "Upload these, then write {key: id} to a json file and run: python3 tools/ui7/gen_icons7.py --ids ids.json [--assets]. sameAs: byte-for-byte picture of another key, upload once and give both keys the same id (gen_icons7 fills it in if you leave it out). store: the square pictures for each pass and product on the Creator Dashboard; key 'store:<ProductId>' if you also want them in Icons7.store.",
+ "replaced": [
+  {
+   "key": "alert",
+   "file": "assets/ui7/icons/alert.png"
+  },
+  {
+   "key": "alpha",
+   "file": "assets/ui7/icons/alpha.png"
+  },
+  {
+   "key": "arrow_right",
+   "file": "assets/ui7/icons/arrow_right.png"
+  },
+  {
+   "key": "branch_blaster",
+   "file": "assets/ui7/icons/branch_blaster.png"
+  },
+  {
+   "key": "branch_companion",
+   "file": "assets/ui7/icons/branch_companion.png"
+  },
+  {
+   "key": "branch_fortune",
+   "file": "assets/ui7/icons/branch_fortune.png"
+  },
+  {
+   "key": "branch_taming",
+   "file": "assets/ui7/icons/branch_taming.png"
+  },
+  {
+   "key": "check",
+   "file": "assets/ui7/icons/check.png"
+  },
+  {
+   "key": "chest",
+   "file": "assets/ui7/icons/chest.png"
+  },
+  {
+   "key": "chest_open",
+   "file": "assets/ui7/icons/chest_open.png"
+  },
+  {
+   "key": "clock",
+   "file": "assets/ui7/icons/clock.png"
+  },
+  {
+   "key": "close",
+   "file": "assets/ui7/icons/close.png"
+  },
+  {
+   "key": "coin",
+   "file": "assets/ui7/icons/coin.png"
+  },
+  {
+   "key": "collect",
+   "file": "assets/ui7/icons/collect.png"
+  },
+  {
+   "key": "crown",
+   "file": "assets/ui7/icons/crown.png"
+  },
+  {
+   "key": "daily",
+   "file": "assets/ui7/icons/daily.png"
+  },
+  {
+   "key": "egg",
+   "file": "assets/ui7/icons/egg.png"
+  },
+  {
+   "key": "egg_candy_1",
+   "file": "assets/ui7/icons/egg_candy_1.png"
+  },
+  {
+   "key": "egg_candy_2",
+   "file": "assets/ui7/icons/egg_candy_2.png"
+  },
+  {
+   "key": "egg_candy_3",
+   "file": "assets/ui7/icons/egg_candy_3.png"
+  },
+  {
+   "key": "egg_candy_4",
+   "file": "assets/ui7/icons/egg_candy_4.png"
+  },
+  {
+   "key": "egg_crystal_1",
+   "file": "assets/ui7/icons/egg_crystal_1.png"
+  },
+  {
+   "key": "egg_crystal_2",
+   "file": "assets/ui7/icons/egg_crystal_2.png"
+  },
+  {
+   "key": "egg_crystal_3",
+   "file": "assets/ui7/icons/egg_crystal_3.png"
+  },
+  {
+   "key": "egg_crystal_4",
+   "file": "assets/ui7/icons/egg_crystal_4.png"
+  },
+  {
+   "key": "egg_meadow_1",
+   "file": "assets/ui7/icons/egg_meadow_1.png"
+  },
+  {
+   "key": "egg_meadow_2",
+   "file": "assets/ui7/icons/egg_meadow_2.png"
+  },
+  {
+   "key": "egg_meadow_3",
+   "file": "assets/ui7/icons/egg_meadow_3.png"
+  },
+  {
+   "key": "egg_meadow_4",
+   "file": "assets/ui7/icons/egg_meadow_4.png"
+  },
+  {
+   "key": "egg_storm_1",
+   "file": "assets/ui7/icons/egg_storm_1.png"
+  },
+  {
+   "key": "egg_storm_2",
+   "file": "assets/ui7/icons/egg_storm_2.png"
+  },
+  {
+   "key": "egg_storm_3",
+   "file": "assets/ui7/icons/egg_storm_3.png"
+  },
+  {
+   "key": "egg_storm_4",
+   "file": "assets/ui7/icons/egg_storm_4.png"
+  },
+  {
+   "key": "flock",
+   "file": "assets/ui7/icons/flock.png"
+  },
+  {
+   "key": "fuse",
+   "file": "assets/ui7/icons/fuse.png"
+  },
+  {
+   "key": "gate",
+   "file": "assets/ui7/icons/gate.png"
+  },
+  {
+   "key": "goals",
+   "file": "assets/ui7/icons/goals.png"
+  },
+  {
+   "key": "golden",
+   "file": "assets/ui7/icons/golden.png"
+  },
+  {
+   "key": "guide_arrow",
+   "file": "assets/ui7/icons/guide_arrow.png"
+  },
+  {
+   "key": "heart",
+   "file": "assets/ui7/icons/heart.png"
+  },
+  {
+   "key": "index",
+   "file": "assets/ui7/icons/index.png"
+  },
+  {
+   "key": "info",
+   "file": "assets/ui7/icons/info.png"
+  },
+  {
+   "key": "island",
+   "file": "assets/ui7/icons/island.png"
+  },
+  {
+   "key": "island_candy",
+   "file": "assets/ui7/icons/island_candy.png"
+  },
+  {
+   "key": "island_crystal",
+   "file": "assets/ui7/icons/island_crystal.png"
+  },
+  {
+   "key": "island_hub",
+   "file": "assets/ui7/icons/island_hub.png"
+  },
+  {
+   "key": "island_meadow",
+   "file": "assets/ui7/icons/island_meadow.png"
+  },
+  {
+   "key": "island_storm",
+   "file": "assets/ui7/icons/island_storm.png"
+  },
+  {
+   "key": "leaderboard",
+   "file": "assets/ui7/icons/leaderboard.png"
+  },
+  {
+   "key": "level_up",
+   "file": "assets/ui7/icons/level_up.png"
+  },
+  {
+   "key": "lightning",
+   "file": "assets/ui7/icons/lightning.png"
+  },
+  {
+   "key": "lock",
+   "file": "assets/ui7/icons/lock.png"
+  },
+  {
+   "key": "map",
+   "file": "assets/ui7/icons/map.png"
+  },
+  {
+   "key": "medal",
+   "file": "assets/ui7/icons/medal.png"
+  },
+  {
+   "key": "music",
+   "file": "assets/ui7/icons/music.png"
+  },
+  {
+   "key": "node_alphahunter",
+   "file": "assets/ui7/icons/node_alphahunter.png"
+  },
+  {
+   "key": "node_alphapack",
+   "file": "assets/ui7/icons/node_alphapack.png"
+  },
+  {
+   "key": "node_bigsplat",
+   "file": "assets/ui7/icons/node_bigsplat.png"
+  },
+  {
+   "key": "node_coinsense",
+   "file": "assets/ui7/icons/node_coinsense.png"
+  },
+  {
+   "key": "node_deeppockets",
+   "file": "assets/ui7/icons/node_deeppockets.png"
+  },
+  {
+   "key": "node_fetch",
+   "file": "assets/ui7/icons/node_fetch.png"
+  },
+  {
+   "key": "node_firmgrip",
+   "file": "assets/ui7/icons/node_firmgrip.png"
+  },
+  {
+   "key": "node_forgemaster",
+   "file": "assets/ui7/icons/node_forgemaster.png"
+  },
+  {
+   "key": "node_frenzy",
+   "file": "assets/ui7/icons/node_frenzy.png"
+  },
+  {
+   "key": "node_glint",
+   "file": "assets/ui7/icons/node_glint.png"
+  },
+  {
+   "key": "node_goldentouch",
+   "file": "assets/ui7/icons/node_goldentouch.png"
+  },
+  {
+   "key": "node_heavypaint",
+   "file": "assets/ui7/icons/node_heavypaint.png"
+  },
+  {
+   "key": "node_longbarrel",
+   "file": "assets/ui7/icons/node_longbarrel.png"
+  },
+  {
+   "key": "node_longnap",
+   "file": "assets/ui7/icons/node_longnap.png"
+  },
+  {
+   "key": "node_luckystreak",
+   "file": "assets/ui7/icons/node_luckystreak.png"
+  },
+  {
+   "key": "node_mastertamer",
+   "file": "assets/ui7/icons/node_mastertamer.png"
+  },
+  {
+   "key": "node_nightshift",
+   "file": "assets/ui7/icons/node_nightshift.png"
+  },
+  {
+   "key": "node_overcharge",
+   "file": "assets/ui7/icons/node_overcharge.png"
+  },
+  {
+   "key": "node_packbond",
+   "file": "assets/ui7/icons/node_packbond.png"
+  },
+  {
+   "key": "node_patience",
+   "file": "assets/ui7/icons/node_patience.png"
+  },
+  {
+   "key": "node_quicktrigger",
+   "file": "assets/ui7/icons/node_quicktrigger.png"
+  },
+  {
+   "key": "node_rapidfire",
+   "file": "assets/ui7/icons/node_rapidfire.png"
+  },
+  {
+   "key": "node_scholar",
+   "file": "assets/ui7/icons/node_scholar.png"
+  },
+  {
+   "key": "node_splash",
+   "file": "assets/ui7/icons/node_splash.png"
+  },
+  {
+   "key": "node_splatcrit",
+   "file": "assets/ui7/icons/node_splatcrit.png"
+  },
+  {
+   "key": "node_stickypaint",
+   "file": "assets/ui7/icons/node_stickypaint.png"
+  },
+  {
+   "key": "node_thickpaint",
+   "file": "assets/ui7/icons/node_thickpaint.png"
+  },
+  {
+   "key": "node_thrifty",
+   "file": "assets/ui7/icons/node_thrifty.png"
+  },
+  {
+   "key": "node_tracker",
+   "file": "assets/ui7/icons/node_tracker.png"
+  },
+  {
+   "key": "node_trainer",
+   "file": "assets/ui7/icons/node_trainer.png"
+  },
+  {
+   "key": "node_treasurenose",
+   "file": "assets/ui7/icons/node_treasurenose.png"
+  },
+  {
+   "key": "node_whistle",
+   "file": "assets/ui7/icons/node_whistle.png"
+  },
+  {
+   "key": "pen",
+   "file": "assets/ui7/icons/pen.png"
+  },
+  {
+   "key": "pen_full",
+   "file": "assets/ui7/icons/pen_full.png"
+  },
+  {
+   "key": "pet_level",
+   "file": "assets/ui7/icons/pet_level.png"
+  },
+  {
+   "key": "pets",
+   "file": "assets/ui7/icons/pets.png"
+  },
+  {
+   "key": "plus",
+   "file": "assets/ui7/icons/plus.png"
+  },
+  {
+   "key": "pod_candy",
+   "file": "assets/ui7/icons/pod_candy.png"
+  },
+  {
+   "key": "pod_candy_locked",
+   "file": "assets/ui7/icons/pod_candy_locked.png"
+  },
+  {
+   "key": "pod_crystal",
+   "file": "assets/ui7/icons/pod_crystal.png"
+  },
+  {
+   "key": "pod_crystal_locked",
+   "file": "assets/ui7/icons/pod_crystal_locked.png"
+  },
+  {
+   "key": "pod_meadow",
+   "file": "assets/ui7/icons/pod_meadow.png"
+  },
+  {
+   "key": "pod_prism",
+   "file": "assets/ui7/icons/pod_prism.png"
+  },
+  {
+   "key": "pod_storm",
+   "file": "assets/ui7/icons/pod_storm.png"
+  },
+  {
+   "key": "pod_storm_locked",
+   "file": "assets/ui7/icons/pod_storm_locked.png"
+  },
+  {
+   "key": "quests",
+   "file": "assets/ui7/icons/quests.png"
+  },
+  {
+   "key": "rare",
+   "file": "assets/ui7/icons/rare.png"
+  },
+  {
+   "key": "rebirth",
+   "file": "assets/ui7/icons/rebirth.png"
+  },
+  {
+   "key": "rush",
+   "file": "assets/ui7/icons/rush.png"
+  },
+  {
+   "key": "settings",
+   "file": "assets/ui7/icons/settings.png"
+  },
+  {
+   "key": "shiny",
+   "file": "assets/ui7/icons/shiny.png"
+  },
+  {
+   "key": "shop",
+   "file": "assets/ui7/icons/shop.png"
+  },
+  {
+   "key": "shop_autotag",
+   "file": "assets/ui7/icons/shop_autotag.png",
+   "sameAs": "store_autotag"
+  },
+  {
+   "key": "shop_biggerpen",
+   "file": "assets/ui7/icons/shop_biggerpen.png",
+   "sameAs": "store_biggerpen"
+  },
+  {
+   "key": "shop_doublecoins",
+   "file": "assets/ui7/icons/shop_doublecoins.png",
+   "sameAs": "store_doublecoins"
+  },
+  {
+   "key": "shop_egg",
+   "file": "assets/ui7/icons/shop_egg.png"
+  },
+  {
+   "key": "shop_luckboost",
+   "file": "assets/ui7/icons/shop_luckboost.png"
+  },
+  {
+   "key": "shop_luckylure",
+   "file": "assets/ui7/icons/shop_luckylure.png"
+  },
+  {
+   "key": "shop_petslots",
+   "file": "assets/ui7/icons/shop_petslots.png",
+   "sameAs": "store_petslots"
+  },
+  {
+   "key": "shop_vip",
+   "file": "assets/ui7/icons/shop_vip.png",
+   "sameAs": "store_vip"
+  },
+  {
+   "key": "skillpoint",
+   "file": "assets/ui7/icons/skillpoint.png"
+  },
+  {
+   "key": "skills",
+   "file": "assets/ui7/icons/skills.png"
+  },
+  {
+   "key": "skip",
+   "file": "assets/ui7/icons/skip.png"
+  },
+  {
+   "key": "sound",
+   "file": "assets/ui7/icons/sound.png"
+  },
+  {
+   "key": "sparkle",
+   "file": "assets/ui7/icons/sparkle.png"
+  },
+  {
+   "key": "star",
+   "file": "assets/ui7/icons/star.png"
+  },
+  {
+   "key": "stat_coins",
+   "file": "assets/ui7/icons/stat_coins.png"
+  },
+  {
+   "key": "stat_crit",
+   "file": "assets/ui7/icons/stat_crit.png"
+  },
+  {
+   "key": "stat_firerate",
+   "file": "assets/ui7/icons/stat_firerate.png"
+  },
+  {
+   "key": "stat_luck",
+   "file": "assets/ui7/icons/stat_luck.png"
+  },
+  {
+   "key": "stat_paint",
+   "file": "assets/ui7/icons/stat_paint.png"
+  },
+  {
+   "key": "stat_petpower",
+   "file": "assets/ui7/icons/stat_petpower.png"
+  },
+  {
+   "key": "stat_range",
+   "file": "assets/ui7/icons/stat_range.png"
+  },
+  {
+   "key": "stat_speed",
+   "file": "assets/ui7/icons/stat_speed.png"
+  },
+  {
+   "key": "stat_xp",
+   "file": "assets/ui7/icons/stat_xp.png"
+  },
+  {
+   "key": "streak",
+   "file": "assets/ui7/icons/streak.png"
+  },
+  {
+   "key": "tame",
+   "file": "assets/ui7/icons/tame.png"
+  },
+  {
+   "key": "unlock",
+   "file": "assets/ui7/icons/unlock.png"
+  },
+  {
+   "key": "upgrade",
+   "file": "assets/ui7/icons/upgrade.png"
+  },
+  {
+   "key": "warning",
+   "file": "assets/ui7/icons/warning.png"
+  },
+  {
+   "key": "weekly",
+   "file": "assets/ui7/icons/weekly.png"
+  }
+ ],
+ "new": [
+  {
+   "key": "branch_luck",
+   "file": "assets/ui7/icons/branch_luck.png"
+  },
+  {
+   "key": "node_clover",
+   "file": "assets/ui7/icons/node_clover.png"
+  },
+  {
+   "key": "node_fourleaf",
+   "file": "assets/ui7/icons/node_fourleaf.png"
+  },
+  {
+   "key": "node_goldrush",
+   "file": "assets/ui7/icons/node_goldrush.png"
+  },
+  {
+   "key": "node_jackpot",
+   "file": "assets/ui7/icons/node_jackpot.png"
+  },
+  {
+   "key": "node_luckycharm",
+   "file": "assets/ui7/icons/node_luckycharm.png"
+  },
+  {
+   "key": "node_rainboweye",
+   "file": "assets/ui7/icons/node_rainboweye.png"
+  },
+  {
+   "key": "store_autotag",
+   "file": "assets/ui7/icons/store_autotag.png"
+  },
+  {
+   "key": "store_biggerpen",
+   "file": "assets/ui7/icons/store_biggerpen.png"
+  },
+  {
+   "key": "store_coinrush15",
+   "file": "assets/ui7/icons/store_coinrush15.png"
+  },
+  {
+   "key": "store_details",
+   "file": "assets/ui7/icons/store_details.png"
+  },
+  {
+   "key": "store_doublecoins",
+   "file": "assets/ui7/icons/store_doublecoins.png"
+  },
+  {
+   "key": "store_fullpaintbox",
+   "file": "assets/ui7/icons/store_fullpaintbox.png"
+  },
+  {
+   "key": "store_gate_candy",
+   "file": "assets/ui7/icons/store_gate_candy.png"
+  },
+  {
+   "key": "store_gate_crystal",
+   "file": "assets/ui7/icons/store_gate_crystal.png"
+  },
+  {
+   "key": "store_gate_meadow",
+   "file": "assets/ui7/icons/store_gate_meadow.png"
+  },
+  {
+   "key": "store_gate_storm",
+   "file": "assets/ui7/icons/store_gate_storm.png"
+  },
+  {
+   "key": "store_gift",
+   "file": "assets/ui7/icons/store_gift.png"
+  },
+  {
+   "key": "store_gift_autotag",
+   "file": "assets/ui7/icons/store_gift_autotag.png"
+  },
+  {
+   "key": "store_gift_biggerpen",
+   "file": "assets/ui7/icons/store_gift_biggerpen.png"
+  },
+  {
+   "key": "store_gift_doublecoins",
+   "file": "assets/ui7/icons/store_gift_doublecoins.png"
+  },
+  {
+   "key": "store_gift_petslots",
+   "file": "assets/ui7/icons/store_gift_petslots.png"
+  },
+  {
+   "key": "store_gift_rollodillo",
+   "file": "assets/ui7/icons/store_gift_rollodillo.png"
+  },
+  {
+   "key": "store_gift_sledgehog",
+   "file": "assets/ui7/icons/store_gift_sledgehog.png"
+  },
+  {
+   "key": "store_gift_vip",
+   "file": "assets/ui7/icons/store_gift_vip.png"
+  },
+  {
+   "key": "store_haul_l",
+   "file": "assets/ui7/icons/store_haul_l.png"
+  },
+  {
+   "key": "store_haul_m",
+   "file": "assets/ui7/icons/store_haul_m.png"
+  },
+  {
+   "key": "store_haul_s",
+   "file": "assets/ui7/icons/store_haul_s.png"
+  },
+  {
+   "key": "store_luckboost120",
+   "file": "assets/ui7/icons/store_luckboost120.png"
+  },
+  {
+   "key": "store_luckboost30",
+   "file": "assets/ui7/icons/store_luckboost30.png"
+  },
+  {
+   "key": "store_luckysplat1",
+   "file": "assets/ui7/icons/store_luckysplat1.png"
+  },
+  {
+   "key": "store_luckysplat5",
+   "file": "assets/ui7/icons/store_luckysplat5.png"
+  },
+  {
+   "key": "store_masterpiecepod",
+   "file": "assets/ui7/icons/store_masterpiecepod.png"
+  },
+  {
+   "key": "store_masterpieceset",
+   "file": "assets/ui7/icons/store_masterpieceset.png"
+  },
+  {
+   "key": "store_offlinedouble",
+   "file": "assets/ui7/icons/store_offlinedouble.png"
+  },
+  {
+   "key": "store_paintstorm15",
+   "file": "assets/ui7/icons/store_paintstorm15.png"
+  },
+  {
+   "key": "store_petslots",
+   "file": "assets/ui7/icons/store_petslots.png"
+  },
+  {
+   "key": "store_ribbon",
+   "file": "assets/ui7/icons/store_ribbon.png"
+  },
+  {
+   "key": "store_rollodillo",
+   "file": "assets/ui7/icons/store_rollodillo.png"
+  },
+  {
+   "key": "store_sledgehog",
+   "file": "assets/ui7/icons/store_sledgehog.png"
+  },
+  {
+   "key": "store_startersplash",
+   "file": "assets/ui7/icons/store_startersplash.png"
+  },
+  {
+   "key": "store_trial",
+   "file": "assets/ui7/icons/store_trial.png"
+  },
+  {
+   "key": "store_vip",
+   "file": "assets/ui7/icons/store_vip.png"
+  },
+  {
+   "key": "store_yours",
+   "file": "assets/ui7/icons/store_yours.png"
+  }
+ ],
+ "store": [
+  {
+   "product": "StarterSplash",
+   "file": "assets/store/store12_StarterSplash.png"
+  },
+  {
+   "product": "BiggerPen",
+   "file": "assets/store/store12_BiggerPen.png"
+  },
+  {
+   "product": "DoubleCoins",
+   "file": "assets/store/store12_DoubleCoins.png"
+  },
+  {
+   "product": "AutoTag",
+   "file": "assets/store/store12_AutoTag.png"
+  },
+  {
+   "product": "PetSlots",
+   "file": "assets/store/store12_PetSlots.png"
+  },
+  {
+   "product": "VIP",
+   "file": "assets/store/store12_VIP.png"
+  },
+  {
+   "product": "FullPaintbox",
+   "file": "assets/store/store12_FullPaintbox.png"
+  },
+  {
+   "product": "Rollodillo",
+   "file": "assets/store/store12_Rollodillo.png"
+  },
+  {
+   "product": "Sledgehog",
+   "file": "assets/store/store12_Sledgehog.png"
+  },
+  {
+   "product": "MasterpiecePod",
+   "file": "assets/store/store12_MasterpiecePod.png"
+  },
+  {
+   "product": "MasterpieceSet",
+   "file": "assets/store/store12_MasterpieceSet.png"
+  },
+  {
+   "product": "LuckySplat1",
+   "file": "assets/store/store12_LuckySplat1.png"
+  },
+  {
+   "product": "LuckySplat5",
+   "file": "assets/store/store12_LuckySplat5.png"
+  },
+  {
+   "product": "LuckBoost30",
+   "file": "assets/store/store12_LuckBoost30.png"
+  },
+  {
+   "product": "LuckBoost120",
+   "file": "assets/store/store12_LuckBoost120.png"
+  },
+  {
+   "product": "PaintStorm15",
+   "file": "assets/store/store12_PaintStorm15.png"
+  },
+  {
+   "product": "CoinRush15",
+   "file": "assets/store/store12_CoinRush15.png"
+  },
+  {
+   "product": "GateTicketMeadow",
+   "file": "assets/store/store12_GateTicketMeadow.png"
+  },
+  {
+   "product": "GateTicketCandy",
+   "file": "assets/store/store12_GateTicketCandy.png"
+  },
+  {
+   "product": "GateTicketCrystal",
+   "file": "assets/store/store12_GateTicketCrystal.png"
+  },
+  {
+   "product": "GateTicketStorm",
+   "file": "assets/store/store12_GateTicketStorm.png"
+  },
+  {
+   "product": "CoinHaulS",
+   "file": "assets/store/store12_CoinHaulS.png"
+  },
+  {
+   "product": "CoinHaulM",
+   "file": "assets/store/store12_CoinHaulM.png"
+  },
+  {
+   "product": "CoinHaulL",
+   "file": "assets/store/store12_CoinHaulL.png"
+  },
+  {
+   "product": "OfflineDouble",
+   "file": "assets/store/store12_OfflineDouble.png"
+  },
+  {
+   "product": "Gift_BiggerPen",
+   "file": "assets/store/store12_Gift_BiggerPen.png"
+  },
+  {
+   "product": "Gift_DoubleCoins",
+   "file": "assets/store/store12_Gift_DoubleCoins.png"
+  },
+  {
+   "product": "Gift_AutoTag",
+   "file": "assets/store/store12_Gift_AutoTag.png"
+  },
+  {
+   "product": "Gift_PetSlots",
+   "file": "assets/store/store12_Gift_PetSlots.png"
+  },
+  {
+   "product": "Gift_VIP",
+   "file": "assets/store/store12_Gift_VIP.png"
+  },
+  {
+   "product": "Gift_Rollodillo",
+   "file": "assets/store/store12_Gift_Rollodillo.png"
+  },
+  {
+   "product": "Gift_Sledgehog",
+   "file": "assets/store/store12_Gift_Sledgehog.png"
+  }
+ ],
+ "waiting": {},
+ "unchanged": [
+  "robux"
+ ],
+ "animalsNote": "Dribbles, Rollodillo, Sledgehog and the Masterpiece Set use the models of branch premium12/pets as they were at 14:15 on 22 Dec, before that branch was committed. If a model changes: tools/ui7/render_animal.py, then make12.py (docs/icons12.md)."
+}
