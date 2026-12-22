@@ -44,8 +44,9 @@ function StoreParts.control(parent: Instance, api: any, row: any, at: Place, sou
 		end }))
 end
 
--- The coloured tile with the item's animal (when its model exists) or picture. Returns the tile and reveal().
-function StoreParts.picture(parent: Instance, id: string, at: Place, artSize: number, live: boolean, shadow: boolean?): (GuiObject, () -> ())
+-- The coloured tile with the item's animal (when its model exists) or picture. Returns the tile, reveal() and
+-- trick(startedAt) (AnimalView).
+function StoreParts.picture(parent: Instance, id: string, at: Place, artSize: number, live: boolean, shadow: boolean?): (GuiObject, () -> (), (number) -> boolean)
 	local Deps = require(UI.Deps)
 	local tile = Blocks7.artTile(parent, StoreModel.tile(id), { Size = at.Size, Position = at.Position, ZIndex = at.ZIndex })
 	local hold = Instance.new("Frame")
@@ -56,8 +57,8 @@ function StoreParts.picture(parent: Instance, id: string, at: Place, artSize: nu
 	hold.ZIndex = (at.ZIndex or 3) + 2
 	hold.Parent = parent
 	local animal = if live then StoreModel.animalOf(Deps.Config, id) else nil
-	local reveal = AnimalView.fill(hold, animal, StoreModel.art(id, Blocks7.hasIcon), artSize, (at.ZIndex or 3) + 2, shadow)
-	return tile, reveal
+	local reveal, trick = AnimalView.fill(hold, animal, StoreModel.art(id, Blocks7.hasIcon), artSize, (at.ZIndex or 3) + 2, shadow)
+	return tile, reveal, trick
 end
 
 -- "Until 31 Jan" on a seasonal item, "Trying it: this visit" on a running trial. A date is only ever a real one.

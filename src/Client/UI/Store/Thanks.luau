@@ -140,8 +140,10 @@ local function card(productId: string, data: any, saved: boolean)
 	end
 	shown += 1
 	local holder: GuiObject? = nil
+	-- not a tile on the unlock summary: a pod's animals are opened here one by one. No ttl, and the top priority, so a
+	-- crowded queue (PresentQueue.config.cap) drops something else, never what was paid for.
 	Present.enqueue({
-		id = "storeThanks:" .. tostring(shown), priority = Present.priority.high, maxSeconds = 45,
+		id = "storeThanks:" .. tostring(shown), priority = Present.priority.urgent, maxSeconds = 45,
 		show = function(done: () -> ())
 			local size = parent.AbsoluteSize / math.max(0.01, Ui.scale()) -- design px, as the root's children are placed
 			local w, h = math.min(420, size.X * 0.8), math.min(380, size.Y * 0.8)

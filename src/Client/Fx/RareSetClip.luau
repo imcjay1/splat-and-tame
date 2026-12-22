@@ -11,6 +11,8 @@
 
 local ClipLib = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Clips"):WaitForChild("ClipLib")) :: any
 
+local Veil = require(script.Parent.Veil)
+
 local RareSetClip = {}
 
 type Track = { times: { number }, cfs: { CFrame } }
@@ -31,8 +33,9 @@ export type Rig = {
 	parts: { BasePart }, cfs: { CFrame },
 	last: string?, lastT: number, from: string?, fromT: number, mix: number, -- the crossfade
 	sized: number, -- the last squash written, so sizes are only touched when they change
+	veil: Veil.Veil?, -- Blendle: his skin fades with his Trick and Reveal, and is whole in every other clip
 }
-export type Opts = { tall: number?, scale: number?, glanceYaw: number?, glancePitch: number?, dt: number? }
+export type Opts = { tall: number?, scale: number?, glanceYaw: number?, glancePitch: number?, dt: number?, direct: boolean? } -- direct: the copy is not in the Workspace (a ViewportFrame)
 
 RareSetClip.FADE = 0.14 -- seconds between two clips
 local IDENT = CFrame.identity
@@ -144,6 +147,7 @@ function RareSetClip.capture(model: Model, source: Instance?, reveal: any): Rig
 	local rig: Rig = {
 		model = model, nodes = {}, scale = model:GetScale(), rootAt = if root then base:ToObjectSpace(root.CFrame) else IDENT, rootPart = root,
 		source = source, reveal = reveal, clips = {}, parts = {}, cfs = {}, last = nil, lastT = 0, from = nil, fromT = 0, mix = 1, sized = 1,
+		veil = Veil.bind(model),
 	}
 	local index: { [BasePart]: number } = {}
 	local rest: { CFrame } = {} -- rest pose from the base, for the squash
@@ -267,7 +271,16 @@ function RareSetClip.pose(rig: Rig, base: CFrame, clip: string?, t: number, o: O
 	if rig.rootPart then
 		rig.rootPart.CFrame = base * rig.rootAt
 	end
-	workspace:BulkMoveTo(rig.parts, rig.cfs, Enum.BulkMoveMode.FireCFrameChanged)
+	if o.direct then
+		for i, part in rig.parts do
+			part.CFrame = rig.cfs[i]
+		end
+	else
+		workspace:BulkMoveTo(rig.parts, rig.cfs, Enum.BulkMoveMode.FireCFrameChanged)
+	end
+	if rig.veil then
+		rig.veil.at(if now then clip else nil, t)
+	end
 end
 
 return RareSetClip

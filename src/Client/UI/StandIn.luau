@@ -375,8 +375,9 @@ function StandIn.hold(uid: string, creatureId: any, at: Vector3?, beside: boolea
 		if src then
 			local c = src:Clone()
 			copy = c
-			local rarity = Config.RarityById[(Config.CreatureById[creatureId] or {}).rarity]
-			if rarity and type(rarity.scale) == "number" then
+			local row = Config.CreatureById[creatureId] or {} -- (robux12: a store animal is built at its finished size)
+			local rarity = Config.RarityById[row.rarity]
+			if rarity and row.exclusive ~= true and type(rarity.scale) == "number" then
 				c:ScaleTo(c:GetScale() * rarity.scale)
 			end
 		end

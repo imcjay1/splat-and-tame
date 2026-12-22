@@ -436,4 +436,10 @@ The thresholds are our own starting points, to be replaced by our data.
 - **The gate ticket's button** (`UI/Store/GateButton`) sits beside the gate card in the prompt dock, over it on a phone, with its live price (G on a keyboard, D-pad up on a gamepad). `GateOffer.get(stageId)` decides whether there is one.
 - **The Index** lists the shop animals on its Rares tab, dark until owned; no reward needs them.
 - **The premium pod's model** is `ReplicatedStorage.EggTemplates.MasterpiecePod` (`Store.pod.modelKey`).
+- **Tricks and Blendle's veil:** `UI/Store/Performer` plays a shop animal's Idle and Trick with `Fx/RareSetClip` on the podiums
+  (every 12 to 20 s while the player is within 40 studs) and in the shop's 3D view (once as its page opens, and on a tap). In the pen
+  the nearest bought animal of the player's own does it as its plinth turn, 45 to 90 s apart, never with Low effects or Reduce motion.
+  Timing: `Fx/TrickLogic`. `Fx/Veil` (sums: `Fx/VeilLogic`) fades Blendle and changes his coat to the player's paint colour wherever
+  his Trick plays; he keeps his own coat until his first Trick (the colour of the ground under him is not read).
+  Store animals are never multiplied by `Rarities.scale` (podium, reveal, follower); the pen sizes every pet to its step as before.
 - **For other agents:** a hub podium is any Model tagged `StorePodium` with attribute `StoreItem` (a product id) and, for the big one, `Hero = true`.

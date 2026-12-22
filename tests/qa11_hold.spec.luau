@@ -56,6 +56,7 @@ local SUMMARY: { { string } } = {
 local NOT_SUMMARY: { [string]: string } = {
 	["src/Client/UI/Offers.luau"] = "offer with a buy button",
 	["src/Client/UI/BusierOffer.luau"] = "server-hop choice",
+	["src/Client/UI/Store/Thanks.luau"] = "the receipt of a real purchase: the player pays, then opens each bought animal in turn; a summary tile would never call its show()",
 	["src/Client/Retention/Boosts.client.luau"] = "Roblox favourite prompt (external)",
 	["src/Client/UI/UnlockSummary.luau"] = "the summary panel itself",
 	["src/Client/UI/RewardCard.luau"] = "its fallback card (the summary route above it is checked in SUMMARY)",
