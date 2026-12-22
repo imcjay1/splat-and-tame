@@ -9,7 +9,7 @@ year old straight into the action.
 | Where | What |
 | --- | --- |
 | West avenue, orange UPGRADES gate | the six stat stands and the luck stand, one shared set (each shows your own level) |
-| East avenue, blue PORTALS gate | the four island portals at 0.7 size with their name signs |
+| East avenue, blue PORTALS gate | the four island portals (front two 0.7 size, back two 0.9) with their name signs, in a horseshoe on the landing at its end, all facing the avenue |
 | North west, pink SHOP | pod shop and pods, paint nest, daily gift, store podiums |
 | North east, purple MACHINES | Index, Fusion Forge, Rebirth, Skill Shrine |
 | South landing | Top Players boards, podium, group board |
@@ -17,7 +17,7 @@ year old straight into the action.
 
 - Each area has painted ground in its colour and one sign (tag BigSign). Finger posts, the paw trail, the plot frames, the
   showcase, the Pet Pods, Fuse and Skills signs and the island name plates on the portals are gone.
-- All four bridges are open: nothing stands on their landings. The Catch Pets arch stays on Puffmeadow's bridge.
+- All four bridges are open: the east landing has the portals round its edge, with the way to the bridge clear through the middle. The Catch Pets arch stays on Puffmeadow's bridge.
 - Every island has a HOME portal beside its first pad (IslandGate, IslandId Home).
 
 ## The pen (Logic/PetStage, Server/World/PlotStage, Client/World/PlotSigns)
@@ -31,14 +31,14 @@ of 1,000 shadow draws); the blob under each stays.
 ## The first minutes
 
 Pad, first animal and pen in one view; the arrow to Fire Rate (about 70 studs from plots 1 and 2); then to Puffmeadow's
-portal across the fountain (100 studs), which lands beside the first animals. HubRoute sends any arrow that points at an
+portal past the fountain (about 205 studs, on the east landing), which lands beside the first animals. HubRoute sends any arrow that points at an
 island into that island's portal while the player is on the hub. ArriveView puts the camera behind the player after a
 portal or map jump, turned aside if a waypoint post would block it. A player steps out facing the island's first gate.
 
 ## Rebuilding
 
 `tools/studio/world/Hub13.luau` moved the live place once (`run` refuses twice). Safe to run again after changing
-HubLayout: `pens()`, `signs()`, `homes()`; `check()` lists what stands where. Taken-away pieces are in
+HubLayout: `pens()`, `portals()`, `signs()`, `homes()`; `check()` lists what stands where. Taken-away pieces are in
 ServerStorage.RetiredHub13 with their tags in an attribute; delete it once nobody wants the old hub back.
 
 Never run on this place again: BuildStages.buildHub, MapRing, MachinesBuild and SignsBuild for the hub (gates and altars on

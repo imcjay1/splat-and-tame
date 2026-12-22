@@ -32,7 +32,10 @@ local function things(): { Box }
 		table.insert(out, box(s.id, s.x, s.z, 12, 6))
 	end
 	for _, s in L.portals do
-		table.insert(out, box("portal " .. s.id, s.x, s.z, 24 * L.portalScale, 6 * L.portalScale))
+		-- 24 wide, 6 deep, turned to its face: the box round it
+		local n = math.sqrt(s.face[1] ^ 2 + s.face[2] ^ 2)
+		local c, k = math.abs(s.face[2] / n), math.abs(s.face[1] / n)
+		table.insert(out, box("portal " .. s.id, s.x, s.z, (24 * c + 6 * k) * s.scale, (24 * k + 6 * c) * s.scale))
 	end
 	for _, s in L.machines do
 		table.insert(out, box(s.id, s.x, s.z, 13, 12))
@@ -122,8 +125,9 @@ t.test("the first ten minutes are short walks, shortest for the plots given out 
 		local k = if i <= 4 then 1 else 2
 		worst[k] = math.max(worst[k], walk)
 	end
-	t.ok(worst[1] <= 190, string.format("pad to stats to portal %.0f studs", worst[1]))
-	t.ok(worst[2] <= 235, string.format("from the far plots %.0f studs", worst[2]))
+	-- 22 Dec: about 105 studs (5 seconds) longer than when the portals stood face to face in the avenue, too close to read
+	t.ok(worst[1] <= 295, string.format("pad to stats to portal %.0f studs", worst[1]))
+	t.ok(worst[2] <= 340, string.format("from the far plots %.0f studs", worst[2]))
 	local prev = 0
 	for i in L.plots do
 		local x, z = L.pad(i)
@@ -131,6 +135,35 @@ t.test("the first ten minutes are short walks, shortest for the plots given out 
 		if i % 2 == 1 then
 			t.ok(d >= prev - 1, "plot " .. i .. " is no nearer than the pair before")
 			prev = d
+		end
+	end
+end)
+
+t.test("every portal can be read from the avenue: its face to you, nothing in front of it, island order left to right", function()
+	for _, x in { 90, 110, 130 } do -- walking up the middle
+		local z = L.fountain.z
+		local last = -math.huge
+		for _, s in L.portals do
+			local d = dist(x, z, s.x, s.z)
+			local n = math.sqrt(s.face[1] ^ 2 + s.face[2] ^ 2)
+			local facing = ((x - s.x) * s.face[1] + (z - s.z) * s.face[2]) / (d * n)
+			t.ok(facing >= 0.7, string.format("%s is turned %.0f degrees away from x %d", s.id, math.deg(math.acos(facing)), x))
+			local angle = math.atan2(s.z - z, s.x - x)
+			t.ok(angle > last, s.id .. " comes after the one before it")
+			last = angle
+			for _, o in L.portals do -- the sight line passes clear of the arches in front, and of half the name too once you are close
+				if o ~= s then
+					local along = ((o.x - x) * (s.x - x) + (o.z - z) * (s.z - z)) / d
+					local off = math.abs((o.x - x) * (s.z - z) - (o.z - z) * (s.x - x)) / d
+					t.ok(along <= 0 or along >= d or off >= 12 * o.scale + (if x >= 110 then 6 else 0), o.id .. " hides the middle of " .. s.id .. " from x " .. x)
+				end
+			end
+		end
+	end
+	for i = 1, #L.portals do
+		for k = i + 1, #L.portals do
+			local a, b = L.portals[i], L.portals[k]
+			t.ok(dist(a.x, a.z, b.x, b.z) >= 36, a.id .. " and " .. b.id .. " have room between them")
 		end
 	end
 end)

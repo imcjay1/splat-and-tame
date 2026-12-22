@@ -8,13 +8,14 @@
 --
 --        SHOP (north west)      |  bridge  |     MACHINES (north east)
 --        pens 5 1               |  street  |     pens 6 2
---        UPGRADES (west avenue) | fountain |     PORTALS (east avenue)
+--        UPGRADES (west avenue) | fountain |     PORTALS (gate on the east avenue, portals on its landing)
 --        pens 3 7               |  street  |     pens 4 8
 --                               | TOP PLAYERS on the south landing
 --
 -- face: the way a thing's front looks, as { x, z }.
 
 export type Spot = { id: string, x: number, z: number, face: { number } }
+export type Portal = { id: string, x: number, z: number, face: { number }, scale: number }
 
 local S, N, E, W = { 0, 1 }, { 0, -1 }, { 1, 0 }, { -1, 0 }
 
@@ -40,11 +41,13 @@ local HubLayout = {
 		{ id = "PenSpace", x = -48, z = 36, face = N }, { id = "PetPower", x = -62, z = 36, face = N },
 		{ id = "PetRange", x = -76, z = 36, face = N },
 	} :: { Spot },
+	-- Cameron, 22 Dec: "they are opposite each other so close they are hard to read". A horseshoe on the east landing,
+	-- open to the avenue: every name faces whoever walks up, in island order from left to right. The back two stand
+	-- either side of the bridge, bigger because they are further off; the front two are small enough not to cover them.
 	portals = {
-		{ id = "Meadow", x = 52, z = 7, face = S }, { id = "Candy", x = 82, z = 7, face = S },
-		{ id = "Crystal", x = 52, z = 37, face = N }, { id = "Storm", x = 82, z = 37, face = N },
-	} :: { Spot },
-	portalScale = 0.7,
+		{ id = "Meadow", x = 155, z = -7, face = { -1, 0.8 }, scale = 0.7 }, { id = "Candy", x = 197, z = -0.5, face = W, scale = 0.9 },
+		{ id = "Crystal", x = 197, z = 44.5, face = W, scale = 0.9 }, { id = "Storm", x = 155, z = 51, face = { -1, -0.8 }, scale = 0.7 },
+	} :: { Portal },
 	shop = {
 		{ id = "Pods", x = -62, z = -131, face = S }, { id = "Nest", x = -40, z = -122, face = S },
 		{ id = "Gift", x = -91, z = -126, face = S }, { id = "Store", x = -116, z = -123, face = S },
@@ -64,8 +67,10 @@ local HubLayout = {
 	},
 	-- the painted ground of each area: x0, z0, x1, z1
 	floors = {
-		Upgrades = { -98, 4, -32, 40 }, Portals = { 32, 4, 98, 40 }, Shop = { -132, -140, -32, -102 }, Machines = { 32, -140, 132, -102 },
+		Upgrades = { -98, 4, -32, 40 }, Portals = { 145, -13, 205, 57 }, Shop = { -132, -140, -32, -102 }, Machines = { 32, -140, 132, -102 },
 	},
+	-- painted the same colour: the way from an area's gate to the area
+	paths = { Portals = { 32, 4, 145, 40 } } :: { [string]: { number } },
 	-- the way home from an island: beside where the player lands on its first stage, in that pad's own frame
 	home = { x = -15, z = 4, scale = 0.55 },
 }

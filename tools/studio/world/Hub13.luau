@@ -289,21 +289,7 @@ local function areas(out: { string })
 	wall("Hub13_Group", Vector3.new(2, 14, 11), CFrame.new(gb.x, 7, gb.z))
 	retire(h.Functional.Leaderboard) -- highest stage: the same names are on the podium
 
-	-- PORTALS: the four, smaller, side by side; the bridges have nothing in front of them
-	for _, s in L.portals do
-		local portal = h.Functional.Portals["Portal_" .. s.id]
-		local old = baseOf(portal)
-		local flat = CFrame.new(old.Position) * old.Rotation -- its +Z is its front
-		local target = CFrame.new(s.x, 0, s.z) * facing(s.face)
-		local M = target * flat:Inverse()
-		move(portal, M, L.portalScale, flat)
-		move(s12["Sign_" .. s.id], M, L.portalScale, flat)
-		for _, sx in { -1, 1 } do
-			wall("Hub13_Portal", Vector3.new(3, 20, 4), target * CFrame.new(sx * 7, 10, 0))
-		end
-	end
-	local meadow = find(L.portals, "Meadow")
-	mk.Guide_Bridge.CFrame = CFrame.new(meadow.x, 5, meadow.z)
+	H.portals(out)
 
 	-- signs that go: one an area is enough
 	for _, n in { "Sign_Pods", "Sign_Fuse", "Sign_Skills", "PawTrail12" } do
@@ -313,6 +299,60 @@ local function areas(out: { string })
 		retire(s12:FindFirstChild("FingerPost12_" .. i))
 	end
 	table.insert(out, "areas: upgrades, machines, shop, top players, portals")
+end
+
+------------------------------------------------------------------------ the portals
+-- Safe to run again after changing HubLayout.portals: it works from where each one stands now and how big
+-- it is (attribute Scale; none is full size).
+local function scaleNow(inst: Instance): number
+	local k = inst:GetAttribute("Scale")
+	if type(k) == "number" then
+		return k
+	end
+	for _, d in inst:GetDescendants() do
+		local v = d:GetAttribute("Scale")
+		if type(v) == "number" then
+			return v
+		end
+	end
+	return 1
+end
+
+function H.portals(out: { string }?)
+	local h = hub()
+	local col = h.Collision
+	for _, w in col:GetChildren() do
+		if w.Name == "Hub13_Portal" then
+			w:Destroy()
+		end
+	end
+	for _, s in L.portals do
+		local portal, sign = h.Functional.Portals["Portal_" .. s.id], h.Signs12["Sign_" .. s.id]
+		local old = baseOf(portal)
+		local flat = CFrame.new(old.Position) * old.Rotation -- its +Z is its front
+		local target = CFrame.new(s.x, 0, s.z) * facing(s.face)
+		local M = target * flat:Inverse()
+		for _, inst in { portal, sign } do
+			move(inst, M, s.scale / scaleNow(inst), flat)
+			local all = inst:GetDescendants()
+			table.insert(all, inst)
+			for _, d in all do
+				-- move writes the step it made; what the client wants is the size against how the piece was drawn
+				if d:GetAttribute("Scale") ~= nil then
+					d:SetAttribute("Scale", s.scale)
+				end
+			end
+		end
+		for _, sx in { -1, 1 } do
+			wall("Hub13_Portal", Vector3.new(4.3, 20, 4.8) * s.scale, target * CFrame.new(sx * 10 * s.scale, 10 * s.scale, 0))
+		end
+		if s.id == "Meadow" then
+			h.Functional.Markers.Guide_Bridge.CFrame = CFrame.new(s.x, 5, s.z)
+		end
+	end
+	if out then
+		table.insert(out, "portals: " .. #L.portals)
+	end
 end
 
 ------------------------------------------------------------------------ the area signs and their ground
@@ -350,9 +390,10 @@ function H.signs(out: { string }?)
 		CollectionService:AddTag(board, "BigSign")
 		m.PrimaryPart = board
 		m.Parent = f
-		local fl = L.floors[s.id]
-		local g = part("Ground_" .. s.id, Vector3.new(fl[3] - fl[1], 0.1, fl[4] - fl[2]), CFrame.new((fl[1] + fl[3]) / 2, 0.25, (fl[2] + fl[4]) / 2), pale(s.colour, 0.62), f, false)
-		g.CastShadow = false
+		for _, fl in { L.floors[s.id], L.paths[s.id] } do
+			local g = part("Ground_" .. s.id, Vector3.new(fl[3] - fl[1], 0.1, fl[4] - fl[2]), CFrame.new((fl[1] + fl[3]) / 2, 0.25, (fl[2] + fl[4]) / 2), pale(s.colour, 0.62), f, false)
+			g.CastShadow = false
+		end
 	end
 	if out then
 		table.insert(out, "signs: " .. #L.signs)
@@ -400,7 +441,7 @@ function H.homes(out: { string }?)
 				end
 			end
 			m.Parent = (Workspace :: any).Islands[s.id]
-			move(m, to * from:Inverse(), L.home.scale / L.portalScale, from)
+			move(m, to * from:Inverse(), L.home.scale / s.scale, from)
 			for _, d in m:GetDescendants() do
 				if d:GetAttribute("Scale") then
 					d:SetAttribute("Scale", L.home.scale)
