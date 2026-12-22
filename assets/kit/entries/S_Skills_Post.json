@@ -1,0 +1,103 @@
+{
+  "name": "S_Skills_Post",
+  "kitId": "S_Skills_Post",
+  "def": "tools/voxel/defs/signs/S_Skills.py",
+  "variant": "Post",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 288,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "crystal_c"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    6,
+    72,
+    6
+  ],
+  "span": 72,
+  "footprintStuds": [
+    3.0,
+    36.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    36.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -18.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 288,
+  "budget": 500,
+  "overBudget": false,
+  "voxelCount": 1356,
+  "roles": [
+    "gold",
+    "ice.light",
+    "roof",
+    "roof.light",
+    "roof.shade",
+    "snow",
+    "stone"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Skills_Post",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 288,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.0,
+        36.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        18.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "61f263b46e4ae042",
+  "glbHash": "70dcfc69c900d2c6",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Skills_Post.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

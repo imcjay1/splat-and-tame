@@ -1,0 +1,120 @@
+{
+  "name": "S_Catch_Roller",
+  "kitId": "S_Catch_Roller",
+  "def": "tools/voxel/defs/signs/S_Catch.py",
+  "variant": "Roller",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 90,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    14,
+    6
+  ],
+  "span": 16,
+  "footprintStuds": [
+    8.0,
+    7.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    6.5,
+    2.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.25,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 90,
+  "budget": 300,
+  "overBudget": false,
+  "voxelCount": 458,
+  "roles": [
+    "jelly_blue",
+    "jelly_lime",
+    "jelly_lime.light",
+    "jelly_lime.shade",
+    "metal"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Catch_Roller",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 40,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        8.0,
+        3.5,
+        1.5
+      ],
+      "centre": [
+        0.0,
+        4.25,
+        -0.25
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Catch_Roller_JellyLime",
+      "material": "Glass",
+      "textured": true,
+      "tris": 50,
+      "transparency": 0.25,
+      "role": "jelly_lime",
+      "size": [
+        7.0,
+        6.5,
+        2.5
+      ],
+      "centre": [
+        0.0,
+        3.25,
+        -0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "d2d8c7cfaad10593",
+  "glbHash": "8a9c5a7ec213c4ed",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Catch_Roller.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

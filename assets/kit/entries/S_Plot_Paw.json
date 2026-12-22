@@ -1,0 +1,144 @@
+{
+  "name": "S_Plot_Paw",
+  "kitId": "S_Plot_Paw",
+  "def": "tools/voxel/defs/signs/S_Plot.py",
+  "variant": "Paw",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    12,
+    4
+  ],
+  "span": 12,
+  "footprintStuds": [
+    6.0,
+    6.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    5.5,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 438,
+  "budget": 460,
+  "overBudget": false,
+  "voxelCount": 410,
+  "roles": [
+    "ink",
+    "jelly",
+    "jelly.light"
+  ],
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Plot_Paw",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 176,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.0,
+        5.5,
+        1.5
+      ],
+      "centre": [
+        0.0,
+        2.75,
+        0.25
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Plot_Paw_Jelly",
+      "material": "Glass",
+      "textured": false,
+      "tris": 130,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        6.0,
+        4.5,
+        1.5
+      ],
+      "centre": [
+        0.0,
+        2.75,
+        -0.25
+      ],
+      "colour": {
+        "hub": "#FF6F9C"
+      }
+    },
+    {
+      "name": "S_Plot_Paw_JellyLight",
+      "material": "Glass",
+      "textured": false,
+      "tris": 132,
+      "transparency": 0.25,
+      "role": "jelly.light",
+      "size": [
+        6.0,
+        3.5,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        3.25,
+        -0.75
+      ],
+      "colour": {
+        "hub": "#FECCDB"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "3ce2aa004db5a3d3",
+  "glbHash": "e0e5b42c9c1359e3",
+  "textureHash": {
+    "hub": "76644153d8ad6438"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Plot_Paw.glb",
+    "texture:hub": "assets/kit/textures/S_Plot_Paw__hub.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.004,
+    "render": 0.0
+  }
+}

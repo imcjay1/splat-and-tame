@@ -1,0 +1,101 @@
+{
+  "name": "S_Fuse_Post",
+  "kitId": "S_Fuse_Post",
+  "def": "tools/voxel/defs/signs/S_Fuse.py",
+  "variant": "Post",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 192,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    8,
+    36,
+    8
+  ],
+  "span": 36,
+  "footprintStuds": [
+    4.0,
+    18.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    18.0,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -9.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 192,
+  "budget": 400,
+  "overBudget": false,
+  "voxelCount": 876,
+  "roles": [
+    "gold",
+    "metal",
+    "metal.light",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Fuse_Post",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 192,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        18.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        9.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "04f8147a3fa9dede",
+  "glbHash": "dcf1c0968e2308ad",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Fuse_Post.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

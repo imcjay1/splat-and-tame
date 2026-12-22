@@ -1,0 +1,106 @@
+{
+  "name": "S_Catch_Sign",
+  "kitId": "S_Catch_Sign",
+  "def": "tools/voxel/defs/signs/S_Catch.py",
+  "variant": "Sign",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1282,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    56,
+    50,
+    12
+  ],
+  "span": 56,
+  "footprintStuds": [
+    28.0,
+    25.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    26.0,
+    24.0,
+    4.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -12.0,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1282,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 8117,
+  "roles": [
+    "bark",
+    "cloth2.light",
+    "ink",
+    "metal",
+    "orange",
+    "orange.light",
+    "snow",
+    "stone.shade",
+    "trim",
+    "wood.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Catch_Sign",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1282,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        26.0,
+        24.0,
+        4.5
+      ],
+      "centre": [
+        0.0,
+        12.0,
+        -0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "db949443a0e7ec1d",
+  "glbHash": "284cd14f8e511d8c",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Catch_Sign.glb"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.007,
+    "bake": 0.031,
+    "render": 0.0
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "name": "S_Fuse_Rail",
+  "kitId": "S_Fuse_Rail",
+  "def": "tools/voxel/defs/signs/S_Fuse.py",
+  "variant": "Rail",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 280,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    84,
+    10,
+    10
+  ],
+  "span": 84,
+  "footprintStuds": [
+    42.0,
+    5.0,
+    5.0
+  ],
+  "meshSizeStuds": [
+    42.0,
+    4.0,
+    4.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.5,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 280,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 1802,
+  "roles": [
+    "gold",
+    "gold.light",
+    "gold.shade",
+    "metal",
+    "metal.light",
+    "orange",
+    "scorch"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Fuse_Rail",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 280,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        42.0,
+        4.0,
+        4.5
+      ],
+      "centre": [
+        0.0,
+        2.5,
+        0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "9c1df948c033ba59",
+  "glbHash": "328276d041af5208",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Fuse_Rail.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

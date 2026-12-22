@@ -1,0 +1,104 @@
+{
+  "name": "S_Gate_LockMeadow",
+  "kitId": "S_Gate_LockMeadow",
+  "def": "tools/voxel/defs/signs/S_Gate.py",
+  "variant": "LockMeadow",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "META['texture']",
+  "sharedTris": null,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    14,
+    14,
+    6
+  ],
+  "span": 14,
+  "footprintStuds": [
+    7.0,
+    7.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    7.0,
+    6.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 116,
+  "budget": 420,
+  "overBudget": false,
+  "voxelCount": 888,
+  "roles": [
+    "gold",
+    "gold.light",
+    "gold.shade",
+    "ink"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Gate_LockMeadow",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 116,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        7.0,
+        6.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "004ce6b50c453987",
+  "glbHash": "586be92993114bc8",
+  "textureHash": {
+    "meadow_a": "02827cac5e19ac8f"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Gate_LockMeadow.glb",
+    "texture:meadow_a": "assets/kit/textures/S_Gate_LockMeadow__meadow_a.png",
+    "preview:meadow_a": "assets/kit/previews/S_Gate_LockMeadow__meadow_a.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.004,
+    "render": 0.292
+  }
+}

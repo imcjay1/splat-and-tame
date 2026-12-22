@@ -1,0 +1,119 @@
+{
+  "name": "S_Gate_BracketCandy",
+  "kitId": "S_Gate_BracketCandy",
+  "def": "tools/voxel/defs/signs/S_Gate.py",
+  "variant": "BracketCandy",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 84,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "candy_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    34,
+    8,
+    8
+  ],
+  "span": 34,
+  "footprintStuds": [
+    17.0,
+    4.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    17.0,
+    2.0,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 84,
+  "budget": 220,
+  "overBudget": false,
+  "voxelCount": 248,
+  "roles": [
+    "jelly",
+    "jelly.light",
+    "snow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Gate_BracketCandy",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 28,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        17.0,
+        1.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        -1.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Gate_BracketCandy_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 56,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        17.0,
+        2.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "a552d18aafa21871",
+  "glbHash": "a045c936eafafd2e",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Gate_BracketCandy.glb",
+    "preview:candy_a": "assets/kit/previews/S_Gate_BracketCandy__candy_a.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.068,
+    "render": 0.16
+  }
+}

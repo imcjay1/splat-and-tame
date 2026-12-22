@@ -1,0 +1,126 @@
+{
+  "name": "S_Meadow_Sign",
+  "kitId": "S_Meadow_Sign",
+  "def": "tools/voxel/defs/signs/S_Meadow.py",
+  "variant": "Sign",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1770,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    56,
+    34,
+    12
+  ],
+  "span": 56,
+  "footprintStuds": [
+    28.0,
+    17.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    26.5,
+    14.5,
+    6.0
+  ],
+  "pivotOffset": [
+    0.25,
+    -8.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1770,
+  "budget": 2200,
+  "overBudget": false,
+  "voxelCount": 5757,
+  "roles": [
+    "bark",
+    "bark.light",
+    "gold",
+    "ink",
+    "jelly",
+    "jelly_lime",
+    "leaf",
+    "leaf.light",
+    "path.shade",
+    "snow",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Meadow_Sign",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1238,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        26.5,
+        14.0,
+        5.5
+      ],
+      "centre": [
+        -0.25,
+        8.0,
+        0.25
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Meadow_Sign_JellyLime",
+      "material": "Glass",
+      "textured": true,
+      "tris": 532,
+      "transparency": 0.25,
+      "role": "jelly_lime",
+      "size": [
+        24.5,
+        14.5,
+        3.5
+      ],
+      "centre": [
+        0.75,
+        8.25,
+        -1.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "9f56a7e01be9d845",
+  "glbHash": "71f68d0dc7ab238c",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Meadow_Sign.glb"
+  },
+  "timings": {
+    "build": 0.004,
+    "mesh": 0.013,
+    "bake": 0.031,
+    "render": 0.0
+  }
+}

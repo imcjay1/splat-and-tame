@@ -1,0 +1,117 @@
+{
+  "name": "S_Candy_Drop",
+  "kitId": "S_Candy_Drop",
+  "def": "tools/voxel/defs/signs/S_Candy.py",
+  "variant": "Drop",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 66,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "candy_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    4,
+    5,
+    4
+  ],
+  "span": 5,
+  "footprintStuds": [
+    2.0,
+    2.5,
+    2.0
+  ],
+  "meshSizeStuds": [
+    2.0,
+    2.0,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 66,
+  "budget": 80,
+  "overBudget": false,
+  "voxelCount": 40,
+  "roles": [
+    "jelly.light",
+    "snow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Candy_Drop",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 12,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "centre": [
+        0.75,
+        1.25,
+        -0.25
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Candy_Drop_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 54,
+      "transparency": 0.25,
+      "role": "jelly.light",
+      "size": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "0a1f6d31def4271f",
+  "glbHash": "1ea70be7ce4141b9",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Candy_Drop.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

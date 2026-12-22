@@ -1,0 +1,118 @@
+{
+  "name": "S_Leg_Candy",
+  "kitId": "S_Leg_Candy",
+  "def": "tools/voxel/defs/signs/S_Leg.py",
+  "variant": "Candy",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 126,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "candy_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    6,
+    28,
+    6
+  ],
+  "span": 28,
+  "footprintStuds": [
+    3.0,
+    14.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    14.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 126,
+  "budget": 420,
+  "overBudget": false,
+  "voxelCount": 488,
+  "roles": [
+    "accent2",
+    "jelly",
+    "snow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Leg_Candy",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 76,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.0,
+        13.5,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        6.75,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Leg_Candy_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 50,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        2.0,
+        12.5,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        7.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "0fee567c509c8328",
+  "glbHash": "ab88fe3c9ec5b8a5",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Leg_Candy.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.01,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "name": "S_Top_Flag",
+  "kitId": "S_Top_Flag",
+  "def": "tools/voxel/defs/signs/S_Top.py",
+  "variant": "Flag",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 108,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    10,
+    8,
+    2
+  ],
+  "span": 10,
+  "footprintStuds": [
+    5.0,
+    4.0,
+    1.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    4.0,
+    1.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 108,
+  "budget": 120,
+  "overBudget": false,
+  "voxelCount": 136,
+  "roles": [
+    "jelly",
+    "jelly.shade",
+    "snow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Top_Flag",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 12,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        1.0,
+        1.0,
+        0.5
+      ],
+      "centre": [
+        1.0,
+        2.5,
+        -0.25
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Top_Flag_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 96,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        5.0,
+        4.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "2cc40a6924d7c720",
+  "glbHash": "defb22fbd4ba2d1a",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Top_Flag.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

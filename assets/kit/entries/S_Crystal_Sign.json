@@ -1,0 +1,109 @@
+{
+  "name": "S_Crystal_Sign",
+  "kitId": "S_Crystal_Sign",
+  "def": "tools/voxel/defs/signs/S_Crystal.py",
+  "variant": "Sign",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 1638,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "crystal_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    60,
+    50,
+    14
+  ],
+  "span": 60,
+  "footprintStuds": [
+    30.0,
+    25.0,
+    7.0
+  ],
+  "meshSizeStuds": [
+    30.0,
+    24.5,
+    7.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -12.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 780,
+  "budget": 2000,
+  "overBudget": false,
+  "voxelCount": 9240,
+  "roles": [
+    "cloth",
+    "cloth.light",
+    "glass",
+    "ice",
+    "ice.light",
+    "roof",
+    "roof.light",
+    "snow",
+    "window",
+    "window.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Crystal_Sign",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 780,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        30.0,
+        24.5,
+        7.0
+      ],
+      "centre": [
+        0.0,
+        12.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "5df6e5144c1512ba",
+  "glbHash": "f2fcc580a21b9e77",
+  "textureHash": {
+    "crystal_a": "4461b07d4ff86680"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Crystal_Sign.glb",
+    "texture:crystal_a": "assets/kit/textures/S_Crystal_Sign__crystal_a.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.009,
+    "bake": 0.029,
+    "render": 0.0
+  }
+}

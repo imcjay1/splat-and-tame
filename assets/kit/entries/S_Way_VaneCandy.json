@@ -1,0 +1,119 @@
+{
+  "name": "S_Way_VaneCandy",
+  "kitId": "S_Way_VaneCandy",
+  "def": "tools/voxel/defs/signs/S_Way.py",
+  "variant": "VaneCandy",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 352,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "candy_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    18,
+    12,
+    4
+  ],
+  "span": 18,
+  "footprintStuds": [
+    9.0,
+    6.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    9.0,
+    6.0,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 352,
+  "budget": 360,
+  "overBudget": false,
+  "voxelCount": 432,
+  "roles": [
+    "ink",
+    "jelly",
+    "jelly.light",
+    "jelly.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Way_VaneCandy",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 160,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        9.0,
+        6.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Way_VaneCandy_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 192,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        8.0,
+        5.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "a088ed3b546be11b",
+  "glbHash": "4f781da61f92140a",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Way_VaneCandy.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "name": "S_Gate_BracketCrystal",
+  "kitId": "S_Gate_BracketCrystal",
+  "def": "tools/voxel/defs/signs/S_Gate.py",
+  "variant": "BracketCrystal",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 76,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "crystal_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    34,
+    8,
+    8
+  ],
+  "span": 34,
+  "footprintStuds": [
+    17.0,
+    4.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    17.0,
+    2.0,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 76,
+  "budget": 220,
+  "overBudget": false,
+  "voxelCount": 248,
+  "roles": [
+    "metal.shade",
+    "roof",
+    "roof.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Gate_BracketCrystal",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 76,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        17.0,
+        2.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "887f0d511e64d70d",
+  "glbHash": "aed127355cac5a5a",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Gate_BracketCrystal.glb",
+    "preview:crystal_a": "assets/kit/previews/S_Gate_BracketCrystal__crystal_a.png"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.065,
+    "render": 0.15
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "name": "S_Meadow_Petal",
+  "kitId": "S_Meadow_Petal",
+  "def": "tools/voxel/defs/signs/S_Meadow.py",
+  "variant": "Petal",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 124,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    8,
+    9,
+    4
+  ],
+  "span": 9,
+  "footprintStuds": [
+    4.0,
+    4.5,
+    2.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    4.5,
+    1.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 124,
+  "budget": 200,
+  "overBudget": false,
+  "voxelCount": 160,
+  "roles": [
+    "jelly",
+    "jelly.light",
+    "jelly.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Meadow_Petal_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 124,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        4.0,
+        4.5,
+        1.5
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "0eb5139dbc1df4d2",
+  "glbHash": "679db70efcac1514",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Meadow_Petal.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "name": "S_Leg_Storm",
+  "kitId": "S_Leg_Storm",
+  "def": "tools/voxel/defs/signs/S_Leg.py",
+  "variant": "Storm",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 174,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    6,
+    28,
+    6
+  ],
+  "span": 28,
+  "footprintStuds": [
+    3.0,
+    14.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    14.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 108,
+  "budget": 420,
+  "overBudget": false,
+  "voxelCount": 608,
+  "roles": [
+    "accent",
+    "metal",
+    "metal.light",
+    "roof"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Leg_Storm",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 108,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.0,
+        14.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "f570d0e0f182d945",
+  "glbHash": "6a4431387c823f1a",
+  "textureHash": {
+    "storm_a": "c0524c3bc84fc134"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Leg_Storm.glb",
+    "texture:storm_a": "assets/kit/textures/S_Leg_Storm__storm_a.png"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.007,
+    "render": 0.0
+  }
+}

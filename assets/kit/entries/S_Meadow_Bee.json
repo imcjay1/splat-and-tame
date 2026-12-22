@@ -1,0 +1,126 @@
+{
+  "name": "S_Meadow_Bee",
+  "kitId": "S_Meadow_Bee",
+  "def": "tools/voxel/defs/signs/S_Meadow.py",
+  "variant": "Bee",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "F",
+  "texture": "unique",
+  "textureReason": "over budget with the area atlas",
+  "sharedTris": 426,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow_a"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    18,
+    12,
+    10
+  ],
+  "span": 18,
+  "footprintStuds": [
+    4.5,
+    3.0,
+    2.5
+  ],
+  "meshSizeStuds": [
+    4.25,
+    2.5,
+    2.5
+  ],
+  "pivotOffset": [
+    -0.125,
+    -1.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 320,
+  "budget": 400,
+  "overBudget": false,
+  "voxelCount": 892,
+  "roles": [
+    "berry",
+    "gold",
+    "gold.light",
+    "ink",
+    "jelly",
+    "snow"
+  ],
+  "atlas": {
+    "width": 256,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Meadow_Bee",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 296,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.25,
+        2.5,
+        2.5
+      ],
+      "centre": [
+        0.125,
+        1.75,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Meadow_Bee_Jelly",
+      "material": "Glass",
+      "textured": false,
+      "tris": 24,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        0.25,
+        0.25,
+        2.5
+      ],
+      "centre": [
+        -1.875,
+        1.125,
+        0.0
+      ],
+      "colour": {
+        "meadow_a": "#FF6F9C"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "69db8bf988a902b9",
+  "glbHash": "1ef97bd1bcc07137",
+  "textureHash": {
+    "meadow_a": "a7e5ce136ceaabf6"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Meadow_Bee.glb",
+    "texture:meadow_a": "assets/kit/textures/S_Meadow_Bee__meadow_a.png"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.004,
+    "bake": 0.01,
+    "render": 0.0
+  }
+}

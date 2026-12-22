@@ -1,0 +1,101 @@
+{
+  "name": "S_Top_MedalCoin",
+  "kitId": "S_Top_MedalCoin",
+  "def": "tools/voxel/defs/signs/S_Top.py",
+  "variant": "MedalCoin",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "unique",
+  "textureReason": "area atlas costs over 1.5x the triangles",
+  "sharedTris": 188,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    12,
+    4
+  ],
+  "span": 12,
+  "footprintStuds": [
+    6.0,
+    6.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    6.0,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 84,
+  "budget": 420,
+  "overBudget": false,
+  "voxelCount": 480,
+  "roles": [
+    "gold",
+    "ink"
+  ],
+  "atlas": {
+    "width": 128,
+    "height": 128,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Top_MedalCoin",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 84,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.0,
+        6.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "4b2a8a0aa3206bd0",
+  "glbHash": "cb044ad4176eec1f",
+  "textureHash": {
+    "hub": "d81b93fbfe5cf687"
+  },
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Top_MedalCoin.glb",
+    "texture:hub": "assets/kit/textures/S_Top_MedalCoin__hub.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.004,
+    "render": 0.0
+  }
+}

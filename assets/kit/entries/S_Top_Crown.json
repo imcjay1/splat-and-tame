@@ -1,0 +1,123 @@
+{
+  "name": "S_Top_Crown",
+  "kitId": "S_Top_Crown",
+  "def": "tools/voxel/defs/signs/S_Top.py",
+  "variant": "Crown",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 382,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    9,
+    12
+  ],
+  "span": 12,
+  "footprintStuds": [
+    6.0,
+    4.5,
+    6.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    4.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 382,
+  "budget": 420,
+  "overBudget": false,
+  "voxelCount": 788,
+  "roles": [
+    "berry",
+    "gold",
+    "gold.light",
+    "gold.shade",
+    "jelly",
+    "jelly.light",
+    "jelly_blue",
+    "jelly_lime"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Top_Crown",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 342,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.0,
+        4.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Top_Crown_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 40,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        5.0,
+        3.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        1.5,
+        -0.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "d34c98a45dc5f602",
+  "glbHash": "046ee8d69780a483",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Top_Crown.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

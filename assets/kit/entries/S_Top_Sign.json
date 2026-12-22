@@ -1,0 +1,108 @@
+{
+  "name": "S_Top_Sign",
+  "kitId": "S_Top_Sign",
+  "def": "tools/voxel/defs/signs/S_Top.py",
+  "variant": "Sign",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 1336,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    92,
+    24,
+    12
+  ],
+  "span": 92,
+  "footprintStuds": [
+    46.0,
+    12.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    45.0,
+    12.0,
+    5.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.0,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1336,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 8261,
+  "roles": [
+    "bark",
+    "cloth2",
+    "gold",
+    "gold.light",
+    "ink",
+    "roof",
+    "roof.light",
+    "snow",
+    "stone",
+    "stone.light",
+    "trim",
+    "wood.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Top_Sign",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1336,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        45.0,
+        12.0,
+        5.5
+      ],
+      "centre": [
+        0.0,
+        6.0,
+        0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "89ec9134e9c20679",
+  "glbHash": "7af1680e843b6acc",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Top_Sign.glb"
+  },
+  "timings": {
+    "build": 0.003,
+    "mesh": 0.009,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

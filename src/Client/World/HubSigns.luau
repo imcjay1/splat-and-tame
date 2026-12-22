@@ -1,4 +1,7 @@
 --!strict
+-- premium12: the nine names are built signs now (World/Signs, placed by tools/studio/world/SignsBuild). What is left here:
+-- the words on the index boards' plates, `board` (the text helper PlotSigns uses), and the old flat boards for a place
+-- where the tool has not run yet.
 -- isle5: the hub's big name boards (tag BigSign, built from hub.json functional.signs by tools/studio/BuildStages with
 -- attributes Text, Icon, Colour). One bold name and one picture on both faces, large enough to read from the other end
 -- of the street, so nobody has to walk up to a building to find out what it is. Client-side, cosmetic.
@@ -14,7 +17,10 @@ local HubSigns = {}
 HubSigns.TAG = "BigSign"
 local INK = Color3.fromRGB(27, 29, 66)
 local FONT = Font.new("rbxasset://fonts/families/LuckiestGuy.json", Enum.FontWeight.Regular)
-local PX = 24 -- pixels a stud
+-- pixels a stud. Text is capped at MAX_TEXT: 80 px and more, on dozens of faces, emptied Roblox's glyph cache and letters
+-- went missing at distance ("CA C", blank planks: seen on 22 Dec)
+local PX = 20
+local MAX_TEXT = 60
 local FAR = 420 -- the whole hub
 
 -- A SurfaceGui filling one face of `part` with one line of outlined text (and a picture before it). Returns the label.
@@ -52,9 +58,12 @@ function HubSigns.board(part: BasePart, face: Enum.NormalId, name: string, icon:
 	l.TextColor3 = Color3.new(1, 1, 1)
 	l.TextScaled = true
 	l.Parent = gui
+	local cap = Instance.new("UITextSizeConstraint")
+	cap.MaxTextSize = MAX_TEXT
+	cap.Parent = l
 	local st = Instance.new("UIStroke")
 	st.Color = INK
-	st.Thickness = 5
+	st.Thickness = 3
 	st.Parent = l
 	gui.Parent = part
 	return l
@@ -73,17 +82,33 @@ local function onSign(inst: Instance)
 	HubSigns.board(inst, Enum.NormalId.Back, "WordsBack", key, text)
 end
 
--- onb2: two kit pieces have a blank plate made for a name (their `plateFront` socket: the pod shop's fascia and each
--- plot's creature board). Nothing was ever written on them, so the first thing a new player saw was two grey boards.
--- size, centre: the socket in studs from the piece's bottom centre.
-local PLATES: { [string]: { size: Vector2, y: number, icon: string, text: string, stacked: boolean? } } = {
-	H_EggShop_A = { size = Vector2.new(14, 2.5), y = 13.25, icon = "egg", text = "HATCH PETS" },
-	P_IndexBoard_A = { size = Vector2.new(8, 5), y = 8.5, icon = "index", text = "INDEX", stacked = true },
+-- Kit pieces with a blank pale plate made for a name (their `plateFront` socket: size and centre in studs from the
+-- piece's bottom centre). The index plate is the same on the old board and the new book (docs/machines12.md): the word in
+-- blue paint on the plate itself. The pod shop's plank is lettered only where the great PET PODS sign is not standing.
+type Plate = { size: Vector2, at: Vector3, icon: string, text: string, shop: boolean? }
+local INDEX: Plate = { size = Vector2.new(8, 5), at = Vector3.new(0, 8.5, -3), icon = "index", text = "INDEX" }
+local PLATES: { [string]: Plate } = {
+	H_EggShop_A = { size = Vector2.new(14, 2.5), at = Vector3.new(0, 13.25, -11), icon = "egg", text = "HATCH PETS", shop = true },
+	P_IndexBoard_A = INDEX, M_Index_Body = INDEX,
 }
+local BLUE, PINK = Color3.fromRGB(20, 89, 196), Color3.fromRGB(255, 79, 163)
+
+local function podSign(): boolean
+	for _, m in CollectionService:GetTagged("Sign12") do
+		if m:GetAttribute("SignId") == "Pods" then
+			return true
+		end
+	end
+	return false
+end
 
 local function onPiece(inst: Instance)
 	local spec = PLATES[inst.Name]
-	if not spec or not inst:IsA("MeshPart") or inst:FindFirstChild("NamePlateFace") then
+	local piece = inst.Parent
+	if not spec or not inst:IsA("MeshPart") or not piece or not piece:IsA("Model") or piece:FindFirstChild("NamePlateFace") then
+		return
+	end
+	if spec.shop and podSign() then
 		return
 	end
 	local p = Instance.new("Part")
@@ -91,23 +116,31 @@ local function onPiece(inst: Instance)
 	p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = true, false, false, false, false
 	p.Transparency = 1
 	p.Size = Vector3.new(spec.size.X, spec.size.Y, 0.1)
-	p.CFrame = inst.CFrame * CFrame.new(0, spec.y - inst.Size.Y / 2, -inst.Size.Z / 2 - 0.08)
-	p.Parent = inst
+	-- the piece Model's pivot is its bottom centre (KitLoader sets it)
+	p.CFrame = piece:GetPivot() * CFrame.new(spec.at + Vector3.new(0, 0, -0.08))
+	p.Parent = piece
 	local label = HubSigns.board(p, Enum.NormalId.Front, "Words", spec.icon, spec.text)
 	local gui = label.Parent :: SurfaceGui
-	local bg = Instance.new("Frame")
-	bg.Name = "Paint"
-	bg.BorderSizePixel = 0
-	bg.Size = UDim2.fromScale(1, 1)
-	bg.BackgroundColor3 = if spec.stacked then Color3.fromRGB(47, 155, 255) else Color3.fromRGB(255, 79, 163)
-	bg.ZIndex = 0
-	bg.Parent = gui
-	if spec.stacked then
-		local il = gui:FindFirstChild("Icon") :: ImageLabel?
-		if il then
-			il.AnchorPoint, il.Position, il.Size = Vector2.new(0.5, 0), UDim2.fromScale(0.5, 0.04), UDim2.fromScale(0.5, 0.6)
-		end
-		label.Position, label.Size = UDim2.fromScale(0.08, 0.66), UDim2.fromScale(0.84, 0.28)
+	if spec.shop then
+		local bg = Instance.new("Frame")
+		bg.Name = "Paint"
+		bg.BorderSizePixel = 0
+		bg.Size = UDim2.fromScale(1, 1)
+		bg.BackgroundColor3 = PINK
+		bg.ZIndex = 0
+		bg.Parent = gui
+		return
+	end
+	-- paper and paint: the picture over the word, no box round them
+	local il = gui:FindFirstChild("Icon") :: ImageLabel?
+	if il then
+		il.AnchorPoint, il.Position, il.Size = Vector2.new(0.5, 0), UDim2.fromScale(0.5, 0.05), UDim2.fromScale(0.5, 0.56)
+	end
+	label.Position, label.Size = UDim2.fromScale(0.06, 0.6), UDim2.fromScale(0.88, 0.34)
+	label.TextColor3 = BLUE
+	local st = label:FindFirstChildOfClass("UIStroke")
+	if st then
+		st:Destroy()
 	end
 end
 

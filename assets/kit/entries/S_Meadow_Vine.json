@@ -1,0 +1,120 @@
+{
+  "name": "S_Meadow_Vine",
+  "kitId": "S_Meadow_Vine",
+  "def": "tools/voxel/defs/signs/S_Meadow.py",
+  "variant": "Vine",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 190,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    6,
+    16,
+    4
+  ],
+  "span": 16,
+  "footprintStuds": [
+    3.0,
+    8.0,
+    2.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    8.0,
+    1.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.0,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 190,
+  "budget": 260,
+  "overBudget": false,
+  "voxelCount": 91,
+  "roles": [
+    "gold",
+    "jelly",
+    "jelly_lime",
+    "leaf",
+    "leaf.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Meadow_Vine",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 124,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.0,
+        8.0,
+        1.5
+      ],
+      "centre": [
+        -0.5,
+        4.0,
+        -0.25
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Meadow_Vine_JellyLime",
+      "material": "Glass",
+      "textured": true,
+      "tris": 66,
+      "transparency": 0.25,
+      "role": "jelly_lime",
+      "size": [
+        2.5,
+        7.5,
+        1.5
+      ],
+      "centre": [
+        0.25,
+        3.75,
+        -0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "6a64938e9c243689",
+  "glbHash": "8eaf3a6c8eb811f0",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Meadow_Vine.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

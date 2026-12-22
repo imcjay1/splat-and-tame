@@ -1,0 +1,99 @@
+{
+  "name": "S_Skills_Star",
+  "kitId": "S_Skills_Star",
+  "def": "tools/voxel/defs/signs/S_Skills.py",
+  "variant": "Star",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 84,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    8,
+    8,
+    2
+  ],
+  "span": 8,
+  "footprintStuds": [
+    4.0,
+    4.0,
+    1.0
+  ],
+  "meshSizeStuds": [
+    3.5,
+    3.5,
+    1.0
+  ],
+  "pivotOffset": [
+    0.25,
+    -2.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 84,
+  "budget": 120,
+  "overBudget": false,
+  "voxelCount": 50,
+  "roles": [
+    "glow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Skills_Star_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 84,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        3.5,
+        3.5,
+        1.0
+      ],
+      "centre": [
+        -0.25,
+        2.25,
+        0.0
+      ],
+      "colour": {
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "cc5d003781443027",
+  "glbHash": "dbb57eb6ac87a1a7",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Skills_Star.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

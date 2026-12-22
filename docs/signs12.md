@@ -8,7 +8,8 @@ runtime: `src/Client/World/Signs/Signs.luau`, Studio: `tools/studio/world/SignsB
 
 1. Coloured planks hung in the air with nothing holding them. Four islands shared one icon.
 2. The words were 80 to 110 px SurfaceGui text with a 5 px stroke on 40 faces. Roblox's glyph cache runs out and drops
-   letters (seen: "CA C", empty planks). Cure: **names that never change are voxel meshes**; text stays only for prices,
+   letters (seen: "CA C", empty planks). That is the likely cause, read from the screenshots and not proved in Studio.
+   Cure: **names that never change are voxel meshes**; text stays only for prices,
    levels and player names, at 60 px or less.
 3. Fuse, Skills and Pet Pods faced away from the street (it did not show because both faces carried the words).
 
@@ -20,11 +21,11 @@ All times in seconds; every motion is a pure function of the shared clock.
 | Sign | One idea | Layered motions (period) | When a player comes close |
 | --- | --- | --- | --- |
 | Puffmeadow | A garden that is visited: a bee lands on the flower beside PUFF and the flower gives way under it | flower opens and folds, 6 petals one after another (12); bee flies a loop, lands, wipes, leaves (12); wings (0.12); big leaves breathe (5.2); vines swing with a lag (4.1) | the flower opens wide and turns to look at the player |
-| Sugar Shelf | A cherry plays the marshmallow letters of SUGAR like piano keys, drops in the icing and pops up at the other end | cherry hops (9); each letter sinks and springs back (on the hop); icing drip swells, stretches, falls (6.3); lollipops turn, wind up, spin (9) | the letters bounce hello in a wave |
+| Sugar Shelf | A cherry plays the marshmallow letters of SUGAR like piano keys, drops in the icing and pops up at the other end; the icing drips onto a lollipop and sets it spinning | cherry hops (9); each letter sinks and springs back (on the hop); icing drip swells, stretches, falls (6.3); lollipops turn, wind up, spin (9) | the letters bounce hello in a wave |
 | Glassreach | A wall of mirrors: a bar of light walks behind the letters, each one turns full circle as it passes, and the prism at the end throws a fan of colour | light bar (10); letters turn with overshoot (on the bar); prism and three rays (10); two shards orbit (14) | the rays stay out and point at the player's side |
-| Thunderhead | The cloud winds itself up and strikes its own name | charge rings climb the rod (8); two cloud lobes squeeze and sink, then recoil (8); wind cups speed up (8); bolt, and the name jolts on its springs (8) | the cloud leans over the player and rumbles |
+| Thunderhead | The cloud winds itself up and strikes its own name | charge rings climb the rod (8); two cloud lobes squeeze and sink, then recoil (8); wind cups speed up (8); bolt strikes in front, the name lights up once and jolts on its springs (8) | the cloud leans over the player and rumbles |
 | Pet Pods | The O of PODS is an egg and somebody lives in it | egg rocks, harder each time (9); lid lifts, a face rises, looks left and right, ducks (9); pupils (9); straw settles after the slam (9) | it comes up at once and watches the player walk |
-| Fuse Pets | Two half paws orbit, wind up and slam into one gold paw; the two words are pushed together by the blow | halves orbit and close (8); gold paw pops, flips, rests, splits (8); FUSE and PETS clap (8) | the orbit tightens, the halves tremble to join |
+| Fuse Pets | Two half paws orbit, wind up and slam into one gold paw, which drops between the words and shoves them apart | halves orbit and close (8); gold paw pops, flips, rests, splits (8); FUSE and PETS are knocked aside and spring back (8) | the orbit tightens, the halves tremble to join |
 | Skills | Somebody is drawing a constellation: a comet goes star to star, lights them, and they join up as a paw | comet (11); 5 stars twirl as they light (11); 5 lines (11); orrery ring with a moon (24) | all stars light and the ring tips towards the player |
 | Top Players | Nobody keeps the crown: it hops from third step to second to first, flips, and is off again | crown hop with squash of the steps (9); each step rises to meet it (9); two pennants (3.3) | the crown bows |
 | Catch Pets | A roller paints the arrow that sends you over the bridge, again and again | roller strokes (9); four dabs of paint land (9); the arrow presses down twice (9); the paint slides off, bucket sways (9) | the arrow presses down again |
@@ -33,10 +34,8 @@ All times in seconds; every motion is a pure function of the shared clock.
 
 | Piece | One idea | Motion |
 | --- | --- | --- |
-| Gate boards, 80, one look an island | A plaque on an axle: price on the front, a big tick on the back, a real padlock hung in front | short: still. Payable: the lock strains, shakes and drops back. Opening: the shackle flies up, the lock falls, the plaque flips over. Open: small, calm, tick |
-| Stand heads, 6 | The thing itself on top of the board, in the upgrade's colour | Fire Rate: three recoils. Range: the telescope searches. Paint: the bucket tips. Pen: the pen's gate swings up. Pet Range: the paw pings. Pet Power: the paw stamps |
+| Gate boards, 80, one look an island | A plaque on an axle: price on the front, a big tick on the back, a real padlock hung in front | short: still. Payable: the lock strains downward, shakes and springs back (never over the price). Opening: the shackle flies up, the lock falls, the plaque flips over. Open: small, calm, tick |
 | Leaderboards | The frames have a wooden back with a painted podium; a medal on each says what it ranks | medals flip, one after the other |
-| Index head | An open book whose page turns | page |
 | Group board | Two paws, a high five | clap |
 | Plot banner | A carved frame round the name plate with two paws | paws clap when the owner earns |
 | Waypoint post, 80 | A signpost whose arrow swings to the next gate, and the stage's number | the arrow swings and settles |
@@ -45,16 +44,32 @@ All times in seconds; every motion is a pure function of the shared clock.
 
 ## Wayfinding: a new player at any plot
 
-- Eight finger posts stand where each plot's path meets the street, 14 studs from the spawn pad: CATCH (orange, to the
-  bridge) above PODS (pink, to the shop). Both arms read from both sides.
+- Eight finger posts stand just inside the kerb (28.5 studs from the street's middle, 10 north of each plot's middle),
+  between the spawn pad and the street: CATCH (orange, to the bridge) above PODS (pink, to the shop). Both arms read from
+  both sides. Before, nothing at the plots pointed anywhere.
 - The paw trail runs the whole street. The step always runs north, to the bridge, so from any plot the street itself
   says which way.
 - The CATCH PETS gantry stands on two posts over the bridge mouth with an arrow that points down at the deck, not sideways.
 - On the islands the waypoint post's arrow is set to the next stage's gate.
 
-## Space on the upgrade stands (for the machines agent)
+## Upgrade stands: the split with the machines agent
 
-I own the board FACE (`BoardText.SOCKETS.stand`: 7 x 4 studs, centre 0, 7, 3.0, looking +Z) and a HEAD box on top of the
-board: x -3 to 3, y 9.5 to 13, z 1 to 3.5, in the stand's own frame. Please leave that box empty, end the board at y 9.5,
-keep the plate light (cream) with no text or picture on it, and put moving parts elsewhere. The head is a child Model named
-`Sign12Head` of the tagged stand Model, so StandGate and CameraClear treat it like the stand.
+The 3D object above each stand and the Index book are the machines agent's. This branch owns the board FACES only
+(`BoardPainter.paintStand`, same socket and same face as before): a band in the upgrade's colour, the level very big, five
+pips in one frame, coin and price (green when it can be paid). Five GUI objects at most.
+
+## As built
+
+110 kit pieces. The four island signs stand on legs on their portals (from y 29.5); Pods, Fuse, Skills and Catch have
+posts of their own with small collision boxes; Top Players stands over the leaderboards.
+
+| Sign | Triangles, all pieces |
+| --- | --- |
+| Meadow 4032, Candy 3976, Crystal 3312, Storm 4018, Pods 3828, Fuse 3792, Skills 3990, Top 1970, Catch 2296 | 31214 for the nine |
+| Gate board (bracket, board, lock, shackle) | Meadow 688, Candy 1432, Crystal 1174, Storm 472 |
+| Waypoint post 476 to 524, finger post 1190, plot frame with paws 1082, leaderboard back and medal 96 to 452, paw print 136 | |
+
+Run last, after the machines and egg tools: `SignsBuild.run()`, then `check()`. `undo()` brings the flat boards back.
+Until it has run, the old flat boards, the billboard on gates and the HATCH PETS plank go on working.
+Look at it without Studio: `python3 tools/voxel/defs/signs/_run.py` (needs the S_ meshes built). Review sheets:
+`assets/kit/previews/contact_signs12.png`, `contact_signs12_film.png`, `vignette_signs12_hub.png`.

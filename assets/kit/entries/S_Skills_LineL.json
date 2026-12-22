@@ -1,0 +1,99 @@
+{
+  "name": "S_Skills_LineL",
+  "kitId": "S_Skills_LineL",
+  "def": "tools/voxel/defs/signs/S_Skills.py",
+  "variant": "LineL",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 12,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    2,
+    2
+  ],
+  "span": 12,
+  "footprintStuds": [
+    6.0,
+    1.0,
+    1.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    0.5,
+    0.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.25,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 12,
+  "budget": 40,
+  "overBudget": false,
+  "voxelCount": 12,
+  "roles": [
+    "glow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Skills_LineL_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 12,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        6.0,
+        0.5,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        0.25,
+        -0.25
+      ],
+      "colour": {
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "1ee354b62ba8eb3e",
+  "glbHash": "2979ff706d59d627",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Skills_LineL.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.0,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

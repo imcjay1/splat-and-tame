@@ -1,0 +1,122 @@
+{
+  "name": "S_Pods_Pal",
+  "kitId": "S_Pods_Pal",
+  "def": "tools/voxel/defs/signs/S_Pods.py",
+  "variant": "Pal",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 278,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    11,
+    8
+  ],
+  "span": 12,
+  "footprintStuds": [
+    6.0,
+    5.5,
+    4.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    5.5,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 278,
+  "budget": 420,
+  "overBudget": false,
+  "voxelCount": 536,
+  "roles": [
+    "ink",
+    "jelly",
+    "jelly.light",
+    "jelly_blue",
+    "jelly_blue.light",
+    "snow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Pods_Pal",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 36,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        2.5,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        -1.75
+      ],
+      "colour": null
+    },
+    {
+      "name": "S_Pods_Pal_JellyBlue",
+      "material": "Glass",
+      "textured": true,
+      "tris": 242,
+      "transparency": 0.25,
+      "role": "jelly_blue",
+      "size": [
+        5.0,
+        5.5,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        2.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "1726b9ab73394316",
+  "glbHash": "ba3b425578617d17",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Pods_Pal.glb",
+    "preview:hub": "assets/kit/previews/S_Pods_Pal__hub.png"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.273
+  }
+}

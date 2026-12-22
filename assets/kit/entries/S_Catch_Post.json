@@ -1,0 +1,102 @@
+{
+  "name": "S_Catch_Post",
+  "kitId": "S_Catch_Post",
+  "def": "tools/voxel/defs/signs/S_Catch.py",
+  "variant": "Post",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 212,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    6,
+    62,
+    6
+  ],
+  "span": 62,
+  "footprintStuds": [
+    3.0,
+    31.0,
+    3.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    31.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -15.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 212,
+  "budget": 400,
+  "overBudget": false,
+  "voxelCount": 1236,
+  "roles": [
+    "bark",
+    "bark.light",
+    "orange",
+    "orange.light",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Catch_Post",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 212,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.0,
+        31.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        15.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "e970c5b36bfb51d0",
+  "glbHash": "9fd47a0b6f165088",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Catch_Post.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

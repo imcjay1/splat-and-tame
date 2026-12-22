@@ -1,4 +1,6 @@
 --!strict
+-- premium12: what a gate says is decided here, and shown by the real board on the arch (World/Signs/GateBoards: price on
+-- the front, padlock, tick on the back). The billboard below is only for a gate with no board on it yet.
 -- Gate sign UI: a billboard over every StageGate showing the price with a padlock, or "Ready!" with a gold glow when
 -- the gate can be opened (pass 9; the requirements and what lives beyond are on the approach card, PromptUi). World's
 -- ProximityPrompt opens it through UnlockStage. The sign repaints only when what it shows changes. Roblox runtime; the maths is StageModel.
@@ -19,6 +21,8 @@ local Onboarding = script.Parent.Parent:WaitForChild("Onboarding")
 local Paint = require(Onboarding:WaitForChild("Paint"))
 local PaintLayout = require(Onboarding:WaitForChild("PaintLayout"))
 
+local GateBoards = require(script.Parent.Parent:WaitForChild("World"):WaitForChild("Signs"):WaitForChild("GateBoards"))
+
 local GateSigns = {}
 
 local T7 = Theme7
@@ -29,6 +33,7 @@ local idx = Deps.stages
 -- only adds the live per-player part. Pass 9: just the price and a padlock (or "Ready!" with a gold glow), big enough
 -- to read from 40 studs; the detail is the approach card at the gate (PromptUi). Shown within 60 studs.
 local SHOW_WITHIN = 60 -- studs
+local BOARD_WITHIN = 200 -- studs: a real board is read from further off, so its colour must be right from there
 local PHONE_H, PHONE_SCALE = 500, 0.6 -- viewport height under which the sign is drawn smaller
 
 type Sign = { stageId: string, anchor: Part, gui: BillboardGui, face: any, holder: any, key: string, ready: boolean, loop: any, board: Instance?, fit: UIScale }
@@ -144,10 +149,21 @@ local function refresh(s: Sign, force: boolean?)
 	end
 	local gate = Model.gateView(state, stage, ClientState.coinsNow(), { creatures = Config.Creatures, rarityById = Config.RarityById })
 	local open = Model.isUnlocked(state, stage.id)
-	s.gui.Enabled = not open
+	-- the same three facts the billboard shows: open, ready, or the price (red while the coins are short). A gate that
+	-- costs nothing says the ready word, as before
+	local onArch = GateBoards.set(s.stageId, {
+		state = if open then "open" elseif gate.ready then "ready" elseif gate.affordable then "locked" else "short",
+		text = if gate.cost > 0 then Format.coins(gate.cost) else (if gate.ready then Copy.promptUi.signReady else ""),
+		coin = gate.cost > 0,
+	})
+	s.gui.Enabled = not open and not onArch
 	local cam = workspace.CurrentCamera
 	s.fit.Scale = if cam and cam.ViewportSize.Y < PHONE_H then PHONE_SCALE else 1
 	refreshBoard(s, open)
+	if onArch then
+		s.key = "" -- nothing to draw; painted afresh should the board ever go
+		return
+	end
 	local key = keyFor(state, stage, gate)
 	if key == s.key and not force then
 		return
@@ -222,6 +238,7 @@ function GateSigns.onResult(stageId: string, res: any)
 		if s.stageId == stageId then
 			if not ok then
 				Motion.shake(s.holder)
+				GateBoards.refuse(stageId)
 			end
 			refresh(s, true)
 		end
@@ -242,7 +259,7 @@ function GateSigns.init()
 			local dist = if root ~= nil and root:IsA("BasePart") then (root.Position - s.anchor.Position).Magnitude else math.huge
 			-- gate11: up close the approach card (PromptUi) shows the same price, so the sign steps aside
 			s.gui.MaxDistance = if dist < Config.Economy.stage.gateRadius + 10 then 0.1 else SHOW_WITHIN
-			if dist < SHOW_WITHIN + 20 then
+			if dist < BOARD_WITHIN then
 				refresh(s)
 			end
 		end

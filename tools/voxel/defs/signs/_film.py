@@ -14,6 +14,10 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
 from voxkit import glb, kit, palette as palmod, scene  # noqa: E402
 
+def _np():
+    return np
+
+
 _ents, _glb, _atlas, _pal = {}, {}, {}, {}
 
 

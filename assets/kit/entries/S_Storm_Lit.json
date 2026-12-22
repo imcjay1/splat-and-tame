@@ -1,0 +1,99 @@
+{
+  "name": "S_Storm_Lit",
+  "kitId": "S_Storm_Lit",
+  "def": "tools/voxel/defs/signs/S_Storm.py",
+  "variant": "Lit",
+  "group": "signs",
+  "category": "signs",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "default",
+  "sharedTris": 520,
+  "tags": [
+    "sign",
+    "exempt-span",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    58,
+    30,
+    2
+  ],
+  "span": 58,
+  "footprintStuds": [
+    29.0,
+    15.0,
+    1.0
+  ],
+  "meshSizeStuds": [
+    24.5,
+    10.5,
+    0.5
+  ],
+  "pivotOffset": [
+    0.25,
+    -7.75,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 520,
+  "budget": 700,
+  "overBudget": false,
+  "voxelCount": 436,
+  "roles": [
+    "glow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "S_Storm_Lit_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 520,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        24.5,
+        10.5,
+        0.5
+      ],
+      "centre": [
+        -0.25,
+        7.75,
+        -0.25
+      ],
+      "colour": {
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "fefbb3419b0362a3",
+  "glbHash": "6c0e62f554b0a493",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/S_Storm_Lit.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}
