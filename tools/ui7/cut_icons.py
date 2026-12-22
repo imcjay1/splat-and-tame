@@ -5,6 +5,7 @@
   cut_icons.py sheet SHEET.png 3x3 OUTDIR name1 name2 - name4 ...    (reading order, "-" skips a cell)
   cut_icons.py one   IN.png OUTDIR name                              (a render from render_kit_icon.py)
 Options (anywhere): --sat 1.15  --val 1.0  --outline 10  --fill 0.88  --key 00FF00 (sheet on a flat colour, not alpha)
+                    --lift 0.8 (open up near-black tones, for iron and night colours that sit on navy)
                     --drop 0.004 (throw away loose bits smaller than this share of the icon)
 """
 import sys
@@ -23,6 +24,8 @@ def load(path, key=None):
         k = np.array([int(key[i:i + 2], 16) for i in (0, 2, 4)], np.float32)
         d = np.abs(a[..., :3] - k).max(-1)
         a[..., 3] = np.clip((d - 40) / 90, 0, 1) * 255
+    if not key:
+        a = despeck(a)
     # firm edge: soft glows and shadows under half cover go, the rest keeps a one pixel ramp
     al = a[..., 3] / 255
     a[..., 3] = np.clip((al - 0.35) / 0.45, 0, 1) * 255
@@ -34,15 +37,57 @@ def load(path, key=None):
     return a
 
 
+def despeck(a):
+    """Seams between two kit parts can render as small pure black dots: fill them from round about."""
+    black = (a[..., :3].max(-1) < 14) & (a[..., 3] > 200)
+    lab, n = ndimage.label(black)
+    if not n:
+        return a
+    size = ndimage.sum(black, lab, range(1, n + 1))
+    m = np.isin(lab, 1 + np.where(size < black.size * 0.0012)[0])
+    m = ndimage.binary_dilation(m, iterations=2) & (a[..., 3] > 200) if m.any() else m
+    if m.any():
+        import cv2
+        rgb = cv2.inpaint(np.clip(a[..., :3], 0, 255).astype(np.uint8), m.astype(np.uint8), 4, cv2.INPAINT_TELEA)
+        a[..., :3][m] = rgb[m]
+    return a
+
+
+def lift(rgb, k):
+    """Open up the darkest tones towards slate blue, so iron and night colours do not sink into the navy plates."""
+    d = (1 - np.clip(rgb.max(-1, keepdims=True) / 150, 0, 1)) * k
+    return rgb + d * np.array([70, 78, 120], np.float32)
+
+
 def grade(rgb, sat, val):
     g = rgb @ np.array([0.299, 0.587, 0.114], np.float32)
     return np.clip((g[..., None] + (rgb - g[..., None]) * sat) * val, 0, 255)
 
 
-def finish(a, out, sat=1.15, val=1.0, outline=10, fill=0.88):
+def palette_png(a):
+    """256 colours chosen by k-means over colour and alpha together: a quarter of the size, no visible change."""
+    import cv2
+    from scipy.spatial import cKDTree
+    flat = a.reshape(-1, 4).astype(np.float32)
+    vis = flat[flat[:, 3] > 0]
+    pick = vis[np.random.default_rng(0).choice(len(vis), min(len(vis), 24000), replace=False)]
+    cv2.setRNGSeed(1)
+    _, _, pal = cv2.kmeans(pick, 255, None, (cv2.TERM_CRITERIA_MAX_ITER + cv2.TERM_CRITERIA_EPS, 14, 0.5), 1, cv2.KMEANS_PP_CENTERS)
+    pal = np.concatenate([np.zeros((1, 4), np.float32), pal])
+    pal[np.abs(pal[:, 3] - 255) < 3, 3] = 255
+    ix = cKDTree(pal).query(flat)[1].astype(np.uint8)
+    ix[flat[:, 3] == 0] = 0
+    p8 = np.clip(pal + 0.5, 0, 255).astype(np.uint8)
+    im = Image.fromarray(ix.reshape(a.shape[:2]), "P")
+    im.putpalette(p8[:, :3].tobytes())
+    im.info["transparency"] = bytes(p8[:, 3].tolist())
+    return im
+
+
+def finish(a, out, sat=1.15, val=1.0, outline=10, fill=0.88, dark=0.0):
     ys, xs = np.where(a[..., 3] > 127)
     a = a[max(0, ys.min() - 2):ys.max() + 3, max(0, xs.min() - 2):xs.max() + 3].copy()
-    a[..., :3] = grade(a[..., :3], sat, val)
+    a[..., :3] = lift(grade(a[..., :3], sat, val), dark)
     h, w = a.shape[:2]
     # draw at twice the size so the outline is smooth
     S = SIZE * 2
@@ -75,8 +120,7 @@ def finish(a, out, sat=1.15, val=1.0, outline=10, fill=0.88):
     small[..., 3] = np.where(small[..., 3] < 6, 0, small[..., 3])
     small[small[..., 3] == 0] = 0
     res = Image.fromarray(np.clip(small + 0.5, 0, 255).astype(np.uint8), "RGBA")
-    res.quantize(256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(out, optimize=True) \
-        if False else res.save(out, optimize=True)
+    palette_png(np.array(res)).save(out, optimize=True)
     return (W, H)
 
 
@@ -101,7 +145,7 @@ def cut_sheet(a, cols, rows, drop):
 
 
 def main():
-    argv, opt = [], dict(sat=1.15, val=1.0, outline=10, fill=0.88, key=None, drop=0.004)
+    argv, opt = [], dict(sat=1.15, val=1.0, outline=10, fill=0.88, key=None, drop=0.004, lift=0.0)
     it = iter(sys.argv[1:])
     for s in it:
         if s.startswith("--"):
@@ -109,7 +153,7 @@ def main():
             opt[s[2:]] = v if s == "--key" else float(v)
         else:
             argv.append(s)
-    kw = dict(sat=opt["sat"], val=opt["val"], outline=int(opt["outline"]), fill=opt["fill"])
+    kw = dict(sat=opt["sat"], val=opt["val"], outline=int(opt["outline"]), fill=opt["fill"], dark=opt["lift"])
     if argv[0] == "one":
         finish(load(argv[1], opt["key"]), f"{argv[2]}/{argv[3]}.png", **kw)
         return

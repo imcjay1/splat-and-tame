@@ -9,8 +9,10 @@
   python3 tools/ui7/render_kit_icon.py out.png "V/ball,colour=FF4F9A,r=5:3,2,-6:0:0.2"
 
 A piece is KitId@palette[:x,y,z[:turn degrees[:scale]]] in studs, front = -Z as in the kit. Several pieces make one scene.
+More per piece: KitId@palette#FFD23E sets that piece's Neon colour; a fifth field roll,cx,cy,cz turns it about the front
+axis through a point. KIT_ROOT=/path reads the meshes of another checkout.
 Settings: az, el (camera, degrees; az 0 looks at the front, positive swings to the piece's right), size, samples,
-sat (saturation, 1.25 matches the painted icons), glow (hex colour of Neon parts, e.g. the paint tank).
+sat (saturation, 1.25 matches the painted icons), fit=<piece> (frame that piece, to line two renders up as layers), glow (hex colour of Neon parts, e.g. the paint tank).
 Run it through tools/ui7/cut_icons.py afterwards for the padding and the ink outline.
 """
 import json
@@ -23,7 +25,7 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.environ.get("KIT_ROOT") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CT = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 NC = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
 
@@ -117,7 +119,7 @@ def add_prop(spec):
     args = {}
     for a in kw:
         k, v = a.split("=")
-        args[k] = v if k in ("colour", "light", "shine", "mark", "emblem") else float(v)
+        args[k] = v if k in ("colour", "light", "shine", "mark", "paint", "label") else float(v)
     pos = [float(v) for v in parts[1].split(",")] if len(parts) > 1 and parts[1] else [0, 0, 0]
     turn = math.radians(float(parts[2])) if len(parts) > 2 and parts[2] else 0
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -130,6 +132,9 @@ def add_piece(spec, glow, sat):
         return add_prop(spec)
     parts = spec.split(":")
     kid, pal = parts[0].split("@")
+    if "#" in pal:
+        pal, glow = pal.split("#")
+    roll = [float(v) for v in parts[4].split(",")] if len(parts) > 4 and parts[4] else None
     pos = [float(v) for v in parts[1].split(",")] if len(parts) > 1 and parts[1] else [0, 0, 0]
     turn = math.radians(float(parts[2])) if len(parts) > 2 and parts[2] else 0
     scale = float(parts[3]) if len(parts) > 3 else 1
@@ -145,6 +150,9 @@ def add_piece(spec, glow, sat):
     for name, v, uv, tri, mat in read_glb(f"{ROOT}/{entry['files']['glb']}"):
         # the exporter mirrors Z in the GLB (voxkitFlipZ): undo it, so -Z is the front again
         x, y, z = v[:, 0] * scale, v[:, 1] * scale, -v[:, 2] * scale
+        if roll:
+            c, s = math.cos(math.radians(roll[0])), math.sin(math.radians(roll[0]))
+            x, y = (x - roll[1]) * c - (y - roll[2]) * s + roll[1], (x - roll[1]) * s + (y - roll[2]) * c + roll[2]
         c, s = math.cos(turn), math.sin(turn)
         X, Z = x * c - z * s + pos[0], x * s + z * c + pos[2]
         # studs (X right, Y up, -Z front) -> Blender (X right, Z up, -Y front)
@@ -175,14 +183,19 @@ def main():
     opt = dict(az="-40", el="22", size="768", samples="40", sat="1.25", glow="")
     pieces = []
     for a in rest:
-        if "=" in a and "/" not in a and "@" not in a:
-            k, v = a.split("=")
+        if a.startswith("fit=") or ("=" in a and "/" not in a and "@" not in a):
+            k, v = a.split("=", 1)
             opt[k] = v
         else:
             pieces.append(a)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     pts = np.concatenate([add_piece(p, opt["glow"], float(opt["sat"])) for p in pieces])
+    if opt.get("fit"):  # frame another piece instead, so two renders line up as layers
+        have = set(bpy.data.objects)
+        pts = add_piece(opt["fit"], opt["glow"], 1.0)
+        for ob in set(bpy.data.objects) - have:
+            bpy.data.objects.remove(ob)
     az, el = math.radians(float(opt["az"])), math.radians(float(opt["el"]))
     d = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
@@ -218,7 +231,7 @@ def main():
     sc.render.engine = "CYCLES"
     sc.cycles.samples = int(opt["samples"])
     sc.cycles.use_denoising = True
-    sc.cycles.max_bounces = 3
+    sc.cycles.max_bounces = 4
     sc.view_settings.view_transform = "Standard"
     sc.render.film_transparent = True
     sc.render.resolution_x = sc.render.resolution_y = int(opt["size"])

@@ -37,6 +37,31 @@ def in_splat(x, y, r, seed=0.0):
     return False
 
 
+# The emblem on the coin, drawn by hand: at 15 cells across, a rule cannot place eight clean drips.
+EMBLEM = """
+......XX.......
+.XX...XX...XXX.
+.XXX..XX..XXXX.
+..XXXXXXXXXXX..
+...XXXXXXXX....
+...XXXXXXXXX...
+XX.XXXXXXXXXXX.
+XXXXXXXXXXXXXXX
+XX.XXXXXXXXX.XX
+...XXXXXXXXX...
+..XXXXXXXXXX...
+.XXXX.XX..XXX..
+.XXX..XX...XX..
+......XXX......
+.......XX......
+""".strip().splitlines()
+
+
+def in_emblem(x, y):
+    row, col = 7 - y, x + 7
+    return 0 <= row < 15 and 0 <= col < 15 and EMBLEM[row][col] == "X"
+
+
 def splat(colour=PINK, r=13, shine="FFFFFF", d=4):
     r, d = float(r), int(d)
 
@@ -57,7 +82,7 @@ def coin(r=13, d=5, mark=PINK):
         if q > r + 0.35 - (0.9 if z in (0, d - 1) else 0):
             return None
         if z == 0 and q <= r - 2.6:                                    # sunk face with the raised emblem
-            return mark if in_splat(x, y, r * 0.68, 0.35) else None
+            return mark if in_emblem(round(x * 13 / r), round(y * 13 / r)) else None
         if z == 1 and q <= r - 2.6:
             return GOLD
         return GOLD_L if z == 0 else ("F2A516" if (int(math.degrees(math.atan2(y, x)) // 12) % 2) and q > r - 1 else GOLD)
@@ -99,6 +124,38 @@ def star(colour=GOLD, light=GOLD_L, r=12, d=5):
     return _poly(poly, colour, light, r, d)
 
 
+def tin(paint=PINK, label="7E55E0", front=0, r=13, h=17):
+    """An open paint tin, brim full, paint running down its front. front=1: only the half towards the viewer, to be laid
+    over whatever climbs out of it."""
+    r, h, out = float(r), int(h), {}
+    drip = {-9: 5, -8: 6, -7: 3, -3: 8, -2: 10, -1: 9, 0: 4, 4: 5, 5: 7, 6: 5, 9: 3, 10: 4}
+    n = int(r + 2)
+    for x in range(-n, n + 1):
+        for z in range(-n, n + 1):
+            q = math.hypot(x, z)
+            if front and z > -3:
+                continue
+            for y in range(h):
+                rim = y >= h - 2
+                if q > r + (1.0 if rim or y < 1 else 0):
+                    continue
+                if q < r - 1.6:
+                    if y == h - 2 and not front:
+                        out[(x, y, z)] = paint
+                    elif y < h - 2 and not front:
+                        out[(x, y, z)] = paint
+                    continue
+                c = "C3CEE4" if rim or y < 1 else "93A1C2"
+                if 3 <= y <= h - 6:
+                    c = label
+                    if abs(x) <= 4 and in_splat(x, y - (h - 3) / 2.0 + 0.5, 4.6, 0.35):
+                        c = "FFF4D6"
+                if z < 0 and q > r - 1.2 and x in drip and y >= h - drip[x]:
+                    c = paint
+                out[(x, y, z)] = c
+    return out
+
+
 def _inside(poly, x, y):
     c, j = False, len(poly) - 1
     for i in range(len(poly)):
@@ -134,4 +191,4 @@ def ball(colour=PINK, light="FFB3D6", r=5):
     return out
 
 
-MODELS = {k: v for k, v in list(globals().items()) if callable(v) and not k.startswith("_") and k not in ("in_splat",)}
+MODELS = {k: v for k, v in list(globals().items()) if callable(v) and not k.startswith("_") and k not in ("in_splat", "in_emblem")}
