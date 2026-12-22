@@ -30,3 +30,5 @@ t.test("living props: known kinds, capped, and barely moved", function()
 		t.ok(y == 0 and math.abs(rx) < 0.05 and math.abs(rz) < 0.05)
 	end
 end)
+
+return t.finish()
