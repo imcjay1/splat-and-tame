@@ -249,7 +249,7 @@ class Pose(dict):
         s.setdefault(b, {})["at"] = (tuple(pos), tuple(rot), k); return s
 def shut(p, k): p.loc("Lids", y=-2.45 * k)
 def blink(p, t, *times):
-    for a in times: shut(p, hold(t, a, a + .16, .05, .06))
+    for a in times: shut(p, hold(t, a, a + .27, .05, .06))
 
 def rotm(rx, ry, rz):
     a, b, c = (math.radians(v) for v in (rx, ry, rz)); ca, sa, cb, sb, cc, sc = math.cos(a), math.sin(a), math.cos(b), math.sin(b), math.cos(c), math.sin(c)
@@ -376,6 +376,11 @@ def rig(c, clips):
     d = dict(parts=parts, bones={n: [b["parent"], R(b["pivot"])] for n, b in c.bones.items()}, clips=out)
     if c.rest: d["rest"] = {b: [round(float(v), 5) for v in m2q(M @ rotm(*r) @ M.T)] for b, r in c.rest.items()}
     return d, sizes
+
+def slim(clips, trick=16):
+    """The set's phone budget (about 250 KB of packed text for six animals): fewer frames where the eye does not miss them."""
+    cap = dict(Idle=12, Trick=trick, Reveal=16, Celebrate=16, Eat=16)
+    return {k: dict(v, fps=min(v["fps"], cap.get(k, 99)), tol=tuple(x * 1.25 for x in v.get("tol", (1 / 260, 1.0)))) for k, v in clips.items()}
 
 # ------------------------------------------------------------------ quick pictures
 _L = None

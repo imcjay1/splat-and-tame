@@ -10,7 +10,7 @@ copied). Ideas and prices: `docs/robux12.md` sections B and F. **None goes on sa
 | Astrotter | An otter astronaut who lies back and juggles a ringed planet | 6.7 | 14 | 7,746 | 4.8 s |
 | Sledgehog | A hedgehog with icicle spines who never gets off his sledge | 5.2 | 14 | 4,836 | 4.0 s |
 | Blendle | A chameleon who melts into the paint, all but his eyes and grin | 5.0 | 14 | 3,718 | 4.0 s |
-| Swatchtail | A peacock whose tail is a fan deck of seven colour cards | 5.8 | 16 | 2,390 | 4.6 s |
+| Swatchtail | A peacock whose tail is a fan deck of seven colour cards | 6.0 | 16 | 2,306 | 4.6 s |
 
 Heights are the finished size. **Do not also scale them by `Rarities.scale`.**
 
@@ -28,7 +28,7 @@ Heights are the finished size. **Do not also scale them by `Rarities.scale`.**
    `print(loadstring(game.ServerStorage.WorldTools.Store12.BuildStore12.Source)().run({ Dribbles = { base = 1 }, Blendle = { base = 2, coats = { Red = 3, Blue = 4, Green = 5, Gold = 6, Violet = 7, Aqua = 8, Pink = 9, Orange = 10 } } }))`
    Every line should read `missing=[]`. Astrotter also says `glass=1`, Swatchtail `turned=7`.
 3. `.check()` from the same module: every animal `ok`.
-4. `loadstring(game.ServerStorage.WorldTools.ClipPack.Source)().run()`. The six add about 280 KB of clip text.
+4. `loadstring(game.ServerStorage.WorldTools.ClipPack.Source)().run()`. The six add about 252 KB of clip text.
 5. `python3 -I tools/studio/world/Store12/apply_ids.py ids.json` for icons and skins (same shape of file as set 3).
 6. Delete the imported `_static` models. `.undo()` takes the animals out again.
 

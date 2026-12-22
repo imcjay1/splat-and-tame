@@ -125,4 +125,6 @@ def reveal(t):
 TOL = (1 / 140, 2.4)
 CLIPS = dict(Idle=dict(fn=idle, len=7.0, loop=True, fps=15, tol=(1 / 160, 2.0), wind=(120, 260, 30)), Walk=dict(fn=walk, len=.9, loop=True, fps=20, wind=(0, 350, 0)), Run=dict(fn=run, len=.7, loop=True, fps=20, wind=(0, 1500, 60), under=True, tol=(1 / 200, 1.6)), Eat=dict(fn=eat, len=1.2, loop=False, fps=20),
     Celebrate=dict(fn=celebrate, len=1.35, loop=False, fps=20), Spawn=dict(fn=spawn, len=.95, loop=False, fps=20), Trick=dict(fn=trick, len=4.2, loop=False, fps=20, tol=TOL, under=True), Reveal=dict(fn=reveal, len=4.0, loop=False, fps=20, tol=TOL))
+CLIPS = slim(CLIPS)
 HERO = ("Reveal", 3.9, -28, 10); ZOOM = .92; STAND = ("Idle", 0.)
+STRIP = .62
