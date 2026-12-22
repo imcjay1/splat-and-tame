@@ -21,6 +21,7 @@ local HatchModel = {}
 export type Result = {
 	uid: string, creatureId: string, rarity: string, finish: string?, isNewToIndex: boolean?, penFull: boolean?,
 	incomePerSecond: number?,
+	exclusive: any?, -- a store animal's own name, colour and model (Hatch.playExclusive); nil for everything hatched
 }
 export type Cue = { t: number, key: string, fallback: string, volume: number }
 export type Plan = {

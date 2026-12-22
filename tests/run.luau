@@ -3,6 +3,14 @@
 local fs = require("@lune/fs")
 local process = require("@lune/process")
 
+-- Lune 0.10.4's JIT crashes (exit 139, no message) on eggs12_motion.spec, so the suite runs itself again with it off.
+if process.env.LUNE_LUAU_JIT ~= "false" then
+	local env = table.clone(process.env :: any)
+	env.LUNE_LUAU_JIT = "false"
+	local r = process.exec("lune", { "run", "tests/run.luau" }, { env = env, stdio = "forward" })
+	process.exit(r.code)
+end
+
 local total, bad = 0, 0
 local files = fs.readDir("tests")
 table.sort(files)
