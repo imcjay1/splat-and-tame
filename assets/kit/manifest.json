@@ -71367,6 +71367,8286 @@
       "sockets": null,
       "glb": "assets/kit/meshes/L_ThunderAnvil_Stalk.glb"
     },
+    "M_BlasterRange_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        30,
+        12
+      ],
+      "sizeStuds": [
+        10.0,
+        13.0,
+        6.0
+      ],
+      "footprintStuds": [
+        10.0,
+        15.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -6.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 768,
+      "parts": [
+        {
+          "name": "M_BlasterRange_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            10.0,
+            13.0,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            6.5,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_BlasterRange_Body_JellyBlue",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_blue",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            8.0,
+            12.0,
+            5.5
+          ],
+          "centre": [
+            0.0,
+            7.0,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_BlasterRange_Body.glb"
+    },
+    "M_BlasterRange_Crank": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        30,
+        12
+      ],
+      "sizeStuds": [
+        3.0,
+        3.5,
+        1.0
+      ],
+      "footprintStuds": [
+        10.0,
+        15.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.75,
+        -2.5
+      ],
+      "groundY": null,
+      "tris": 106,
+      "parts": [
+        {
+          "name": "M_BlasterRange_Crank",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            3.5,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            2.5
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_BlasterRange_Crank_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "centre": [
+            1.25,
+            2.75,
+            2.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_BlasterRange_Crank.glb"
+    },
+    "M_BlasterRange_Tube": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        30,
+        12
+      ],
+      "sizeStuds": [
+        6.0,
+        4.5,
+        4.0
+      ],
+      "footprintStuds": [
+        10.0,
+        15.0,
+        6.0
+      ],
+      "pivotOffset": [
+        2.0,
+        -12.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 372,
+      "parts": [
+        {
+          "name": "M_BlasterRange_Tube",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            4.5,
+            4.0
+          ],
+          "centre": [
+            -2.0,
+            12.75,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_BlasterRange_Tube_JellyBlue",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_blue",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            4.5,
+            4.0,
+            3.0
+          ],
+          "centre": [
+            -2.25,
+            13.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_BlasterRange_Tube.glb"
+    },
+    "M_BlasterRange_Tube1": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        30,
+        12
+      ],
+      "sizeStuds": [
+        5.0,
+        3.0,
+        3.0
+      ],
+      "footprintStuds": [
+        10.0,
+        15.0,
+        6.0
+      ],
+      "pivotOffset": [
+        1.0,
+        -12.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 100,
+      "parts": [
+        {
+          "name": "M_BlasterRange_Tube1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            3.0,
+            3.0
+          ],
+          "centre": [
+            -1.0,
+            12.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_BlasterRange_Tube1.glb"
+    },
+    "M_BlasterRange_Tube2": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        30,
+        12
+      ],
+      "sizeStuds": [
+        5.5,
+        3.0,
+        3.0
+      ],
+      "footprintStuds": [
+        10.0,
+        15.0,
+        6.0
+      ],
+      "pivotOffset": [
+        0.25,
+        -12.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 144,
+      "parts": [
+        {
+          "name": "M_BlasterRange_Tube2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            2.0,
+            2.0
+          ],
+          "centre": [
+            -0.75,
+            12.5,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_BlasterRange_Tube2_JellyBlue",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_blue",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            1.0,
+            3.0,
+            3.0
+          ],
+          "centre": [
+            2.0,
+            12.5,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_BlasterRange_Tube2_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0",
+            "meadow_a": "#FFE9A0",
+            "candy_a": "#8FF0D0",
+            "crystal_a": "#9AD8FF",
+            "storm_a": "#3FE0D0"
+          },
+          "size": [
+            0.5,
+            2.0,
+            2.0
+          ],
+          "centre": [
+            2.25,
+            12.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_BlasterRange_Tube2.glb"
+    },
+    "M_Bounce_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "F",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        24,
+        8,
+        24
+      ],
+      "sizeStuds": [
+        6.0,
+        0.75,
+        6.0
+      ],
+      "footprintStuds": [
+        6.0,
+        2.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.375,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 276,
+      "parts": [
+        {
+          "name": "M_Bounce_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            0.75,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            0.375,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Bounce_Body.glb"
+    },
+    "M_Bounce_Coil": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "F",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        24,
+        8,
+        24
+      ],
+      "sizeStuds": [
+        4.0,
+        0.5,
+        4.0
+      ],
+      "footprintStuds": [
+        6.0,
+        2.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 114,
+      "parts": [
+        {
+          "name": "M_Bounce_Coil",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            0.5,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Bounce_Coil.glb"
+    },
+    "M_Bounce_Cushion": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "F",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        24,
+        8,
+        24
+      ],
+      "sizeStuds": [
+        4.0,
+        0.5,
+        4.0
+      ],
+      "footprintStuds": [
+        6.0,
+        2.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 182,
+      "parts": [
+        {
+          "name": "M_Bounce_Cushion",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            0.5,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Bounce_Cushion.glb"
+    },
+    "M_Chest_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "F",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        20,
+        20,
+        16
+      ],
+      "sizeStuds": [
+        5.0,
+        2.25,
+        4.0
+      ],
+      "footprintStuds": [
+        5.0,
+        5.0,
+        4.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.125,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 214,
+      "parts": [
+        {
+          "name": "M_Chest_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            2.25,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            1.125,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Chest_Body.glb"
+    },
+    "M_Chest_Goo": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "F",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        20,
+        20,
+        16
+      ],
+      "sizeStuds": [
+        3.5,
+        1.0,
+        2.5
+      ],
+      "footprintStuds": [
+        5.0,
+        5.0,
+        4.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 72,
+      "parts": [
+        {
+          "name": "M_Chest_Goo",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.5,
+            1.0,
+            2.5
+          ],
+          "centre": [
+            0.0,
+            2.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Chest_Goo.glb"
+    },
+    "M_Chest_Lid": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "F",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        20,
+        20,
+        16
+      ],
+      "sizeStuds": [
+        5.0,
+        1.5,
+        4.0
+      ],
+      "footprintStuds": [
+        5.0,
+        5.0,
+        4.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 176,
+      "parts": [
+        {
+          "name": "M_Chest_Lid",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            1.5,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Chest_Lid.glb"
+    },
+    "M_FireRate_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        30,
+        12
+      ],
+      "sizeStuds": [
+        10.0,
+        10.5,
+        6.0
+      ],
+      "footprintStuds": [
+        10.0,
+        15.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -5.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 474,
+      "parts": [
+        {
+          "name": "M_FireRate_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            10.0,
+            10.5,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            5.25,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_FireRate_Body_JellyBlue",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_blue",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            10.0,
+            7.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            5.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_FireRate_Body.glb"
+    },
+    "M_FireRate_Bucket": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        30,
+        12
+      ],
+      "sizeStuds": [
+        3.0,
+        3.5,
+        3.0
+      ],
+      "footprintStuds": [
+        10.0,
+        15.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -3.5,
+        -11.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 210,
+      "parts": [
+        {
+          "name": "M_FireRate_Bucket",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            2.0,
+            3.0
+          ],
+          "centre": [
+            3.5,
+            11.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_FireRate_Bucket_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            3.0,
+            3.0,
+            3.0
+          ],
+          "centre": [
+            3.5,
+            12.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_FireRate_Bucket.glb"
+    },
+    "M_FireRate_Gun": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        30,
+        12
+      ],
+      "sizeStuds": [
+        4.0,
+        3.5,
+        4.0
+      ],
+      "footprintStuds": [
+        10.0,
+        15.0,
+        6.0
+      ],
+      "pivotOffset": [
+        3.0,
+        -12.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 112,
+      "parts": [
+        {
+          "name": "M_FireRate_Gun",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            3.5,
+            4.0
+          ],
+          "centre": [
+            -3.0,
+            12.25,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_FireRate_Gun_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            1.5,
+            2.0,
+            0.0
+          ],
+          "centre": [
+            -2.75,
+            12.5,
+            2.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_FireRate_Gun_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0",
+            "meadow_a": "#FFE9A0",
+            "candy_a": "#8FF0D0",
+            "crystal_a": "#9AD8FF",
+            "storm_a": "#3FE0D0"
+          },
+          "size": [
+            2.0,
+            0.0,
+            3.0
+          ],
+          "centre": [
+            -3.0,
+            14.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_FireRate_Gun.glb"
+    },
+    "M_FireRate_Lid": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        30,
+        12
+      ],
+      "sizeStuds": [
+        3.0,
+        1.0,
+        4.0
+      ],
+      "footprintStuds": [
+        10.0,
+        15.0,
+        6.0
+      ],
+      "pivotOffset": [
+        3.0,
+        -14.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 42,
+      "parts": [
+        {
+          "name": "M_FireRate_Lid",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            1.0,
+            4.0
+          ],
+          "centre": [
+            -3.0,
+            14.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_FireRate_Lid.glb"
+    },
+    "M_FireRate_Rotor": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        30,
+        12
+      ],
+      "sizeStuds": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "footprintStuds": [
+        10.0,
+        15.0,
+        6.0
+      ],
+      "pivotOffset": [
+        1.0,
+        -12.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 276,
+      "parts": [
+        {
+          "name": "M_FireRate_Rotor",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            3.0,
+            3.0
+          ],
+          "centre": [
+            -1.0,
+            12.5,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_FireRate_Rotor_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            0.5,
+            3.0,
+            1.0
+          ],
+          "centre": [
+            -0.75,
+            12.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_FireRate_Rotor.glb"
+    },
+    "M_FireRate_Shot": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        30,
+        12
+      ],
+      "sizeStuds": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "footprintStuds": [
+        10.0,
+        15.0,
+        6.0
+      ],
+      "pivotOffset": [
+        2.75,
+        -12.75,
+        -0.25
+      ],
+      "groundY": null,
+      "tris": 20,
+      "parts": [
+        {
+          "name": "M_FireRate_Shot_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            1.5,
+            1.5,
+            1.5
+          ],
+          "centre": [
+            -2.75,
+            12.75,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_FireRate_Shot.glb"
+    },
+    "M_Forge_ArmL": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        28,
+        20
+      ],
+      "sizeStuds": [
+        6.0,
+        2.0,
+        3.0
+      ],
+      "footprintStuds": [
+        12.0,
+        14.0,
+        10.0
+      ],
+      "pivotOffset": [
+        2.0,
+        -10.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 70,
+      "parts": [
+        {
+          "name": "M_Forge_ArmL",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            2.0,
+            3.0
+          ],
+          "centre": [
+            -2.0,
+            10.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Forge_ArmL.glb"
+    },
+    "M_Forge_ArmR": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        28,
+        20
+      ],
+      "sizeStuds": [
+        6.0,
+        2.0,
+        3.0
+      ],
+      "footprintStuds": [
+        12.0,
+        14.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -2.0,
+        -10.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 80,
+      "parts": [
+        {
+          "name": "M_Forge_ArmR",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            2.0,
+            3.0
+          ],
+          "centre": [
+            2.0,
+            10.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Forge_ArmR.glb"
+    },
+    "M_Forge_BallL": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        28,
+        20
+      ],
+      "sizeStuds": [
+        2.0,
+        2.0,
+        2.5
+      ],
+      "footprintStuds": [
+        12.0,
+        14.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        0.75
+      ],
+      "groundY": null,
+      "tris": 104,
+      "parts": [
+        {
+          "name": "M_Forge_BallL",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.0,
+            2.0,
+            2.5
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            -0.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Forge_BallL.glb"
+    },
+    "M_Forge_BallR": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        28,
+        20
+      ],
+      "sizeStuds": [
+        2.0,
+        2.0,
+        2.5
+      ],
+      "footprintStuds": [
+        12.0,
+        14.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        0.75
+      ],
+      "groundY": null,
+      "tris": 104,
+      "parts": [
+        {
+          "name": "M_Forge_BallR",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.0,
+            2.0,
+            2.5
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            -0.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Forge_BallR.glb"
+    },
+    "M_Forge_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        28,
+        20
+      ],
+      "sizeStuds": [
+        12.0,
+        14.0,
+        10.0
+      ],
+      "footprintStuds": [
+        12.0,
+        14.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 806,
+      "parts": [
+        {
+          "name": "M_Forge_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            12.0,
+            14.0,
+            10.0
+          ],
+          "centre": [
+            0.0,
+            7.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Forge_Body.glb"
+    },
+    "M_Forge_Core": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        28,
+        20
+      ],
+      "sizeStuds": [
+        5.0,
+        0.5,
+        5.0
+      ],
+      "footprintStuds": [
+        12.0,
+        14.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -5.25,
+        0.5
+      ],
+      "groundY": null,
+      "tris": 84,
+      "parts": [
+        {
+          "name": "M_Forge_Core_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            5.0,
+            0.5,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            5.25,
+            -0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Forge_Core.glb"
+    },
+    "M_Forge_Gear": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        28,
+        20
+      ],
+      "sizeStuds": [
+        3.0,
+        2.5,
+        1.0
+      ],
+      "footprintStuds": [
+        12.0,
+        14.0,
+        10.0
+      ],
+      "pivotOffset": [
+        2.0,
+        -12.75,
+        2.0
+      ],
+      "groundY": null,
+      "tris": 56,
+      "parts": [
+        {
+          "name": "M_Forge_Gear",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            2.5,
+            1.0
+          ],
+          "centre": [
+            -2.0,
+            12.75,
+            -2.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Forge_Gear.glb"
+    },
+    "M_Forge_Pot": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        28,
+        20
+      ],
+      "sizeStuds": [
+        6.0,
+        4.0,
+        6.5
+      ],
+      "footprintStuds": [
+        12.0,
+        14.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.5,
+        0.75
+      ],
+      "groundY": null,
+      "tris": 480,
+      "parts": [
+        {
+          "name": "M_Forge_Pot",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            4.0,
+            6.5
+          ],
+          "centre": [
+            0.0,
+            4.5,
+            -0.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Forge_Pot.glb"
+    },
+    "M_Forge_Ram": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        28,
+        20
+      ],
+      "sizeStuds": [
+        4.0,
+        4.5,
+        4.0
+      ],
+      "footprintStuds": [
+        12.0,
+        14.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -11.25,
+        0.5
+      ],
+      "groundY": null,
+      "tris": 116,
+      "parts": [
+        {
+          "name": "M_Forge_Ram",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            4.5,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            11.25,
+            -0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Forge_Ram.glb"
+    },
+    "M_Forge_Star": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        28,
+        20
+      ],
+      "sizeStuds": [
+        3.5,
+        3.5,
+        1.5
+      ],
+      "footprintStuds": [
+        12.0,
+        14.0,
+        10.0
+      ],
+      "pivotOffset": [
+        0.25,
+        -4.25,
+        0.75
+      ],
+      "groundY": null,
+      "tris": 98,
+      "parts": [
+        {
+          "name": "M_Forge_Star",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.5,
+            3.5,
+            1.5
+          ],
+          "centre": [
+            -0.25,
+            4.25,
+            -0.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Forge_Star.glb"
+    },
+    "M_Gift_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        22,
+        12
+      ],
+      "sizeStuds": [
+        6.0,
+        6.0,
+        6.0
+      ],
+      "footprintStuds": [
+        6.0,
+        11.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 202,
+      "parts": [
+        {
+          "name": "M_Gift_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            6.0,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_Gift_Body_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            4.0,
+            0.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            6.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Gift_Body.glb"
+    },
+    "M_Gift_Bow": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        22,
+        12
+      ],
+      "sizeStuds": [
+        5.0,
+        2.0,
+        3.5
+      ],
+      "footprintStuds": [
+        6.0,
+        11.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.5,
+        0.25
+      ],
+      "groundY": null,
+      "tris": 136,
+      "parts": [
+        {
+          "name": "M_Gift_Bow",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            2.0,
+            3.5
+          ],
+          "centre": [
+            0.0,
+            8.5,
+            -0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Gift_Bow.glb"
+    },
+    "M_Gift_Eyelids": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        22,
+        12
+      ],
+      "sizeStuds": [
+        3.0,
+        1.5,
+        0.5
+      ],
+      "footprintStuds": [
+        6.0,
+        11.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.75,
+        2.75
+      ],
+      "groundY": null,
+      "tris": 40,
+      "parts": [
+        {
+          "name": "M_Gift_Eyelids",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            1.5,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            3.75,
+            -2.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Gift_Eyelids.glb"
+    },
+    "M_Gift_Lid": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        22,
+        12
+      ],
+      "sizeStuds": [
+        6.0,
+        1.5,
+        6.0
+      ],
+      "footprintStuds": [
+        6.0,
+        11.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -6.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 84,
+      "parts": [
+        {
+          "name": "M_Gift_Lid",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            1.5,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            6.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Gift_Lid.glb"
+    },
+    "M_Gift_Prize": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        22,
+        12
+      ],
+      "sizeStuds": [
+        3.5,
+        3.5,
+        1.5
+      ],
+      "footprintStuds": [
+        6.0,
+        11.0,
+        6.0
+      ],
+      "pivotOffset": [
+        0.25,
+        -3.75,
+        0.25
+      ],
+      "groundY": null,
+      "tris": 98,
+      "parts": [
+        {
+          "name": "M_Gift_Prize",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.5,
+            3.5,
+            1.0
+          ],
+          "centre": [
+            -0.25,
+            3.75,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_Gift_Prize_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            0.5,
+            1.0,
+            0.5
+          ],
+          "centre": [
+            -0.25,
+            3.5,
+            -0.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Gift_Prize.glb"
+    },
+    "M_Index_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        40,
+        12
+      ],
+      "sizeStuds": [
+        10.0,
+        19.5,
+        6.0
+      ],
+      "footprintStuds": [
+        10.0,
+        20.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -9.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 902,
+      "parts": [
+        {
+          "name": "M_Index_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            10.0,
+            19.5,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            9.75,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_Index_Body_JellyLime",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_lime.shade",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            6.0,
+            1.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            4.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": {
+        "plateFront": {
+          "face": "Front",
+          "sizeStuds": [
+            8,
+            5
+          ],
+          "centreStuds": [
+            0,
+            8.5,
+            -3
+          ],
+          "note": "as P_IndexBoard"
+        }
+      },
+      "glb": "assets/kit/meshes/M_Index_Body.glb"
+    },
+    "M_Index_Page": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        40,
+        12
+      ],
+      "sizeStuds": [
+        4.5,
+        5.0,
+        1.5
+      ],
+      "footprintStuds": [
+        10.0,
+        20.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -2.25,
+        -16.0,
+        -1.75
+      ],
+      "groundY": null,
+      "tris": 210,
+      "parts": [
+        {
+          "name": "M_Index_Page",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            5.0,
+            1.0
+          ],
+          "centre": [
+            2.25,
+            16.0,
+            2.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_Index_Page_JellyLime",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            3.0,
+            3.0,
+            0.5
+          ],
+          "centre": [
+            2.5,
+            16.5,
+            1.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": {
+        "plateFront": {
+          "face": "Front",
+          "sizeStuds": [
+            8,
+            5
+          ],
+          "centreStuds": [
+            0,
+            8.5,
+            -3
+          ],
+          "note": "as P_IndexBoard"
+        }
+      },
+      "glb": "assets/kit/meshes/M_Index_Page.glb"
+    },
+    "M_Index_Ribbon": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        40,
+        12
+      ],
+      "sizeStuds": [
+        1.0,
+        3.5,
+        0.5
+      ],
+      "footprintStuds": [
+        10.0,
+        20.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -11.75,
+        -1.75
+      ],
+      "groundY": null,
+      "tris": 20,
+      "parts": [
+        {
+          "name": "M_Index_Ribbon",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.0,
+            3.5,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            11.75,
+            1.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": {
+        "plateFront": {
+          "face": "Front",
+          "sizeStuds": [
+            8,
+            5
+          ],
+          "centreStuds": [
+            0,
+            8.5,
+            -3
+          ],
+          "note": "as P_IndexBoard"
+        }
+      },
+      "glb": "assets/kit/meshes/M_Index_Ribbon.glb"
+    },
+    "M_Luck_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        16,
+        30,
+        10
+      ],
+      "sizeStuds": [
+        8.0,
+        14.5,
+        5.0
+      ],
+      "footprintStuds": [
+        8.0,
+        15.0,
+        5.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 642,
+      "parts": [
+        {
+          "name": "M_Luck_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            14.0,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            7.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_Luck_Body_JellyLime",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_lime.shade",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            6.0,
+            13.5,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            7.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Luck_Body.glb"
+    },
+    "M_Luck_Clover": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        16,
+        30,
+        10
+      ],
+      "sizeStuds": [
+        6.0,
+        6.5,
+        2.0
+      ],
+      "footprintStuds": [
+        8.0,
+        15.0,
+        5.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -9.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 264,
+      "parts": [
+        {
+          "name": "M_Luck_Clover",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.5,
+            4.0,
+            2.0
+          ],
+          "centre": [
+            0.25,
+            8.5,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_Luck_Clover_JellyLime",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            6.0,
+            6.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            10.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Luck_Clover.glb"
+    },
+    "M_Luck_Coin": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        16,
+        30,
+        10
+      ],
+      "sizeStuds": [
+        2.0,
+        2.5,
+        0.5
+      ],
+      "footprintStuds": [
+        8.0,
+        15.0,
+        5.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.75,
+        -1.25
+      ],
+      "groundY": null,
+      "tris": 44,
+      "parts": [
+        {
+          "name": "M_Luck_Coin",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.0,
+            2.5,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            3.75,
+            1.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Luck_Coin.glb"
+    },
+    "M_Luck_Flap": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        16,
+        30,
+        10
+      ],
+      "sizeStuds": [
+        2.0,
+        2.5,
+        1.5
+      ],
+      "footprintStuds": [
+        8.0,
+        15.0,
+        5.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -13.75,
+        -0.25
+      ],
+      "groundY": null,
+      "tris": 36,
+      "parts": [
+        {
+          "name": "M_Luck_Flap",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.0,
+            2.5,
+            1.5
+          ],
+          "centre": [
+            0.0,
+            13.75,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Luck_Flap.glb"
+    },
+    "M_Nest_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "F",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        20,
+        18,
+        20
+      ],
+      "sizeStuds": [
+        4.5,
+        2.25,
+        5.0
+      ],
+      "footprintStuds": [
+        5.0,
+        4.5,
+        5.0
+      ],
+      "pivotOffset": [
+        -0.25,
+        -1.125,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 266,
+      "parts": [
+        {
+          "name": "M_Nest_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            2.25,
+            5.0
+          ],
+          "centre": [
+            0.25,
+            1.125,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Nest_Body.glb"
+    },
+    "M_Nest_Bowl": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "F",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        20,
+        18,
+        20
+      ],
+      "sizeStuds": [
+        5.0,
+        1.75,
+        5.0
+      ],
+      "footprintStuds": [
+        5.0,
+        4.5,
+        5.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.125,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 500,
+      "parts": [
+        {
+          "name": "M_Nest_Bowl",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            1.75,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            3.125,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Nest_Bowl.glb"
+    },
+    "M_Nest_Sprig": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "F",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        20,
+        18,
+        20
+      ],
+      "sizeStuds": [
+        1.5,
+        2.25,
+        0.5
+      ],
+      "footprintStuds": [
+        5.0,
+        4.5,
+        5.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.125,
+        2.25
+      ],
+      "groundY": null,
+      "tris": 42,
+      "parts": [
+        {
+          "name": "M_Nest_Sprig",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.5,
+            2.25,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            1.125,
+            -2.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Nest_Sprig.glb"
+    },
+    "M_PaintStrength_Blob": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        34,
+        12
+      ],
+      "sizeStuds": [
+        5.0,
+        1.5,
+        5.0
+      ],
+      "footprintStuds": [
+        10.0,
+        17.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -10.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 86,
+      "parts": [
+        {
+          "name": "M_PaintStrength_Blob_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            5.0,
+            1.5,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            10.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PaintStrength_Blob.glb"
+    },
+    "M_PaintStrength_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        34,
+        12
+      ],
+      "sizeStuds": [
+        10.0,
+        15.5,
+        6.0
+      ],
+      "footprintStuds": [
+        10.0,
+        17.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 732,
+      "parts": [
+        {
+          "name": "M_PaintStrength_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            10.0,
+            15.0,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            7.5,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_PaintStrength_Body_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            10.0,
+            14.5,
+            5.5
+          ],
+          "centre": [
+            0.0,
+            8.25,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PaintStrength_Body.glb"
+    },
+    "M_PaintStrength_Ram": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        34,
+        12
+      ],
+      "sizeStuds": [
+        6.0,
+        5.5,
+        3.0
+      ],
+      "footprintStuds": [
+        10.0,
+        17.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -14.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 54,
+      "parts": [
+        {
+          "name": "M_PaintStrength_Ram",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            5.5,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            14.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PaintStrength_Ram.glb"
+    },
+    "M_PaintStrength_SquirtL": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        34,
+        12
+      ],
+      "sizeStuds": [
+        2.0,
+        1.0,
+        3.5
+      ],
+      "footprintStuds": [
+        10.0,
+        17.0,
+        6.0
+      ],
+      "pivotOffset": [
+        1.5,
+        -10.5,
+        -0.25
+      ],
+      "groundY": null,
+      "tris": 46,
+      "parts": [
+        {
+          "name": "M_PaintStrength_SquirtL_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            2.0,
+            1.0,
+            3.5
+          ],
+          "centre": [
+            -1.5,
+            10.5,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PaintStrength_SquirtL.glb"
+    },
+    "M_PaintStrength_SquirtR": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        34,
+        12
+      ],
+      "sizeStuds": [
+        2.0,
+        1.0,
+        3.5
+      ],
+      "footprintStuds": [
+        10.0,
+        17.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -1.5,
+        -10.5,
+        -0.25
+      ],
+      "groundY": null,
+      "tris": 46,
+      "parts": [
+        {
+          "name": "M_PaintStrength_SquirtR_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            2.0,
+            1.0,
+            3.5
+          ],
+          "centre": [
+            1.5,
+            10.5,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PaintStrength_SquirtR.glb"
+    },
+    "M_PaintStrength_Weight": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        34,
+        12
+      ],
+      "sizeStuds": [
+        4.0,
+        1.0,
+        4.0
+      ],
+      "footprintStuds": [
+        10.0,
+        17.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -15.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 100,
+      "parts": [
+        {
+          "name": "M_PaintStrength_Weight",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            1.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            15.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PaintStrength_Weight.glb"
+    },
+    "M_PenSpace_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        30,
+        12
+      ],
+      "sizeStuds": [
+        10.0,
+        12.5,
+        6.0
+      ],
+      "footprintStuds": [
+        10.0,
+        15.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -6.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 630,
+      "parts": [
+        {
+          "name": "M_PenSpace_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            10.0,
+            12.0,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            6.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_PenSpace_Body_JellyLime",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            10.0,
+            11.5,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            6.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PenSpace_Body.glb"
+    },
+    "M_PenSpace_FenceL": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        30,
+        12
+      ],
+      "sizeStuds": [
+        5.5,
+        3.0,
+        5.5
+      ],
+      "footprintStuds": [
+        10.0,
+        15.0,
+        6.0
+      ],
+      "pivotOffset": [
+        0.75,
+        -11.5,
+        -0.25
+      ],
+      "groundY": null,
+      "tris": 176,
+      "parts": [
+        {
+          "name": "M_PenSpace_FenceL",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            1.5,
+            5.0
+          ],
+          "centre": [
+            -0.75,
+            11.25,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_PenSpace_FenceL_JellyLime",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            5.5,
+            3.0,
+            5.5
+          ],
+          "centre": [
+            -0.75,
+            11.5,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PenSpace_FenceL.glb"
+    },
+    "M_PenSpace_FenceR": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        30,
+        12
+      ],
+      "sizeStuds": [
+        5.5,
+        3.0,
+        5.5
+      ],
+      "footprintStuds": [
+        10.0,
+        15.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.75,
+        -11.5,
+        -0.25
+      ],
+      "groundY": null,
+      "tris": 180,
+      "parts": [
+        {
+          "name": "M_PenSpace_FenceR",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            1.5,
+            5.5
+          ],
+          "centre": [
+            0.75,
+            11.25,
+            0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_PenSpace_FenceR_JellyLime",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            5.5,
+            3.0,
+            5.5
+          ],
+          "centre": [
+            0.75,
+            11.5,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PenSpace_FenceR.glb"
+    },
+    "M_PenSpace_Pup": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        30,
+        12
+      ],
+      "sizeStuds": [
+        3.0,
+        4.0,
+        3.5
+      ],
+      "footprintStuds": [
+        10.0,
+        15.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -12.0,
+        0.25
+      ],
+      "groundY": null,
+      "tris": 144,
+      "parts": [
+        {
+          "name": "M_PenSpace_Pup",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            4.0,
+            3.5
+          ],
+          "centre": [
+            0.0,
+            12.0,
+            -0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_PenSpace_Pup_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            1.0,
+            0.5,
+            0.0
+          ],
+          "centre": [
+            0.0,
+            11.25,
+            1.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PenSpace_Pup.glb"
+    },
+    "M_PetPower_Bar": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        32,
+        12
+      ],
+      "sizeStuds": [
+        12.0,
+        5.0,
+        5.0
+      ],
+      "footprintStuds": [
+        12.0,
+        16.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -13.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 556,
+      "parts": [
+        {
+          "name": "M_PetPower_Bar",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            12.0,
+            5.0,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            13.5,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_PetPower_Bar_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            9.0,
+            5.0,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            13.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PetPower_Bar.glb"
+    },
+    "M_PetPower_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        32,
+        12
+      ],
+      "sizeStuds": [
+        10.0,
+        13.5,
+        6.0
+      ],
+      "footprintStuds": [
+        12.0,
+        16.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -6.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 560,
+      "parts": [
+        {
+          "name": "M_PetPower_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            10.0,
+            13.5,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            6.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PetPower_Body.glb"
+    },
+    "M_PetPower_Paw": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        32,
+        12
+      ],
+      "sizeStuds": [
+        5.0,
+        7.5,
+        4.0
+      ],
+      "footprintStuds": [
+        12.0,
+        16.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -10.75,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 196,
+      "parts": [
+        {
+          "name": "M_PetPower_Paw",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            7.5,
+            3.5
+          ],
+          "centre": [
+            0.0,
+            10.75,
+            0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_PetPower_Paw_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            5.0,
+            3.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            12.5,
+            2.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PetPower_Paw.glb"
+    },
+    "M_PetPower_WeightL": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        32,
+        12
+      ],
+      "sizeStuds": [
+        1.0,
+        3.0,
+        3.0
+      ],
+      "footprintStuds": [
+        12.0,
+        16.0,
+        6.0
+      ],
+      "pivotOffset": [
+        4.5,
+        -13.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 68,
+      "parts": [
+        {
+          "name": "M_PetPower_WeightL",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.0,
+            3.0,
+            3.0
+          ],
+          "centre": [
+            -4.5,
+            13.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PetPower_WeightL.glb"
+    },
+    "M_PetPower_WeightR": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        32,
+        12
+      ],
+      "sizeStuds": [
+        1.0,
+        3.0,
+        3.0
+      ],
+      "footprintStuds": [
+        12.0,
+        16.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -4.5,
+        -13.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 68,
+      "parts": [
+        {
+          "name": "M_PetPower_WeightR",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.0,
+            3.0,
+            3.0
+          ],
+          "centre": [
+            4.5,
+            13.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PetPower_WeightR.glb"
+    },
+    "M_PetRange_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        32,
+        12
+      ],
+      "sizeStuds": [
+        10.0,
+        11.0,
+        6.0
+      ],
+      "footprintStuds": [
+        10.0,
+        16.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -5.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 824,
+      "parts": [
+        {
+          "name": "M_PetRange_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            10.0,
+            11.0,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            5.5,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_PetRange_Body_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0",
+            "meadow_a": "#FFE9A0",
+            "candy_a": "#8FF0D0",
+            "crystal_a": "#9AD8FF",
+            "storm_a": "#3FE0D0"
+          },
+          "size": [
+            2.0,
+            1.5,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            2.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PetRange_Body.glb"
+    },
+    "M_PetRange_EarL": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        32,
+        12
+      ],
+      "sizeStuds": [
+        1.5,
+        3.5,
+        2.0
+      ],
+      "footprintStuds": [
+        10.0,
+        16.0,
+        6.0
+      ],
+      "pivotOffset": [
+        2.25,
+        -12.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 36,
+      "parts": [
+        {
+          "name": "M_PetRange_EarL",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.5,
+            3.5,
+            2.0
+          ],
+          "centre": [
+            -2.25,
+            12.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PetRange_EarL.glb"
+    },
+    "M_PetRange_EarR": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        32,
+        12
+      ],
+      "sizeStuds": [
+        1.5,
+        3.5,
+        2.0
+      ],
+      "footprintStuds": [
+        10.0,
+        16.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -2.25,
+        -12.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 36,
+      "parts": [
+        {
+          "name": "M_PetRange_EarR",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.5,
+            3.5,
+            2.0
+          ],
+          "centre": [
+            2.25,
+            12.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PetRange_EarR.glb"
+    },
+    "M_PetRange_Head": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        32,
+        12
+      ],
+      "sizeStuds": [
+        4.0,
+        5.0,
+        5.0
+      ],
+      "footprintStuds": [
+        10.0,
+        16.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -13.0,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 198,
+      "parts": [
+        {
+          "name": "M_PetRange_Head",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            5.0,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            13.0,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PetRange_Head.glb"
+    },
+    "M_PetRange_Ring": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        32,
+        12
+      ],
+      "sizeStuds": [
+        6.0,
+        0.5,
+        6.0
+      ],
+      "footprintStuds": [
+        10.0,
+        16.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -10.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 176,
+      "parts": [
+        {
+          "name": "M_PetRange_Ring_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0",
+            "meadow_a": "#FFE9A0",
+            "candy_a": "#8FF0D0",
+            "crystal_a": "#9AD8FF",
+            "storm_a": "#3FE0D0"
+          },
+          "size": [
+            6.0,
+            0.5,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            10.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PetRange_Ring.glb"
+    },
+    "M_Podium123_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        56,
+        30,
+        16
+      ],
+      "sizeStuds": [
+        28.0,
+        15.0,
+        8.0
+      ],
+      "footprintStuds": [
+        28.0,
+        15.0,
+        8.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 832,
+      "parts": [
+        {
+          "name": "M_Podium123_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            28.0,
+            15.0,
+            8.0
+          ],
+          "centre": [
+            0.0,
+            7.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Podium123_Body.glb"
+    },
+    "M_Podium123_Cannon": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        56,
+        30,
+        16
+      ],
+      "sizeStuds": [
+        4.0,
+        4.5,
+        3.0
+      ],
+      "footprintStuds": [
+        28.0,
+        15.0,
+        8.0
+      ],
+      "pivotOffset": [
+        12.0,
+        -3.25,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 180,
+      "parts": [
+        {
+          "name": "M_Podium123_Cannon",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            4.5,
+            3.0
+          ],
+          "centre": [
+            -12.0,
+            3.25,
+            0.5
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_Podium123_Cannon_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            2.0,
+            3.0,
+            2.0
+          ],
+          "centre": [
+            -12.0,
+            3.5,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Podium123_Cannon.glb"
+    },
+    "M_Podium123_Flag": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        56,
+        30,
+        16
+      ],
+      "sizeStuds": [
+        4.0,
+        4.0,
+        1.0
+      ],
+      "footprintStuds": [
+        28.0,
+        15.0,
+        8.0
+      ],
+      "pivotOffset": [
+        12.0,
+        -9.5,
+        -2.5
+      ],
+      "groundY": null,
+      "tris": 140,
+      "parts": [
+        {
+          "name": "M_Podium123_Flag",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            4.0,
+            1.0
+          ],
+          "centre": [
+            -12.0,
+            9.5,
+            2.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Podium123_Flag.glb"
+    },
+    "M_PortalCandy_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        48,
+        58,
+        12
+      ],
+      "sizeStuds": [
+        24.0,
+        25.5,
+        6.0
+      ],
+      "footprintStuds": [
+        24.0,
+        29.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -12.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2998,
+      "parts": [
+        {
+          "name": "M_PortalCandy_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            24.0,
+            25.5,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            12.75,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_PortalCandy_Body_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            23.0,
+            25.5,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            12.75,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_PortalCandy_Body_Water",
+          "material": "Glass",
+          "textured": true,
+          "role": "water",
+          "transparency": 0.35,
+          "colour": null,
+          "size": [
+            10.0,
+            22.0,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            12.0,
+            -0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PortalCandy_Body.glb"
+    },
+    "M_PortalCandy_Cherry": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        48,
+        58,
+        12
+      ],
+      "sizeStuds": [
+        2.0,
+        3.0,
+        2.5
+      ],
+      "footprintStuds": [
+        24.0,
+        29.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -25.5,
+        -1.75
+      ],
+      "groundY": null,
+      "tris": 84,
+      "parts": [
+        {
+          "name": "M_PortalCandy_Cherry",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.0,
+            3.0,
+            2.5
+          ],
+          "centre": [
+            0.0,
+            25.5,
+            1.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PortalCandy_Cherry.glb"
+    },
+    "M_PortalCandy_Lolli": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        48,
+        58,
+        12
+      ],
+      "sizeStuds": [
+        7.0,
+        7.0,
+        2.0
+      ],
+      "footprintStuds": [
+        24.0,
+        29.0,
+        6.0
+      ],
+      "pivotOffset": [
+        8.0,
+        -22.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 452,
+      "parts": [
+        {
+          "name": "M_PortalCandy_Lolli",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            7.0,
+            7.0,
+            2.0
+          ],
+          "centre": [
+            -8.0,
+            22.5,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_PortalCandy_Lolli_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            6.0,
+            6.0,
+            2.0
+          ],
+          "centre": [
+            -8.0,
+            22.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PortalCandy_Lolli.glb"
+    },
+    "M_PortalCrystal_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        48,
+        58,
+        12
+      ],
+      "sizeStuds": [
+        24.0,
+        23.0,
+        6.0
+      ],
+      "footprintStuds": [
+        24.0,
+        29.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -11.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1540,
+      "parts": [
+        {
+          "name": "M_PortalCrystal_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            24.0,
+            18.5,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            9.25,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_PortalCrystal_Body_Water",
+          "material": "Glass",
+          "textured": true,
+          "role": "water",
+          "transparency": 0.35,
+          "colour": null,
+          "size": [
+            10.0,
+            22.0,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            12.0,
+            -0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_PortalCrystal_Body_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "crystal_a": "#9AD8FF"
+          },
+          "size": [
+            12.0,
+            2.0,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            5.5,
+            2.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PortalCrystal_Body.glb"
+    },
+    "M_PortalCrystal_Heart": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        48,
+        58,
+        12
+      ],
+      "sizeStuds": [
+        2.0,
+        2.5,
+        2.0
+      ],
+      "footprintStuds": [
+        24.0,
+        29.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -24.25,
+        -1.5
+      ],
+      "groundY": null,
+      "tris": 48,
+      "parts": [
+        {
+          "name": "M_PortalCrystal_Heart_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "crystal_a": "#9AD8FF"
+          },
+          "size": [
+            2.0,
+            2.5,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            24.25,
+            1.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PortalCrystal_Heart.glb"
+    },
+    "M_PortalCrystal_Shard": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        48,
+        58,
+        12
+      ],
+      "sizeStuds": [
+        3.0,
+        4.5,
+        3.0
+      ],
+      "footprintStuds": [
+        24.0,
+        29.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -25.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 84,
+      "parts": [
+        {
+          "name": "M_PortalCrystal_Shard",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            4.5,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            25.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PortalCrystal_Shard.glb"
+    },
+    "M_PortalMeadow_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        48,
+        58,
+        12
+      ],
+      "sizeStuds": [
+        24.0,
+        29.0,
+        6.0
+      ],
+      "footprintStuds": [
+        24.0,
+        29.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -14.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 3366,
+      "parts": [
+        {
+          "name": "M_PortalMeadow_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            24.0,
+            29.0,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            14.5,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_PortalMeadow_Body_Water",
+          "material": "Glass",
+          "textured": true,
+          "role": "water",
+          "transparency": 0.35,
+          "colour": null,
+          "size": [
+            10.0,
+            22.0,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            12.0,
+            -0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PortalMeadow_Body.glb"
+    },
+    "M_PortalMeadow_Heart": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        48,
+        58,
+        12
+      ],
+      "sizeStuds": [
+        4.0,
+        4.0,
+        1.0
+      ],
+      "footprintStuds": [
+        24.0,
+        29.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -23.5,
+        -2.5
+      ],
+      "groundY": null,
+      "tris": 88,
+      "parts": [
+        {
+          "name": "M_PortalMeadow_Heart",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            4.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            23.5,
+            2.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PortalMeadow_Heart.glb"
+    },
+    "M_PortalMeadow_PetalA": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        48,
+        58,
+        12
+      ],
+      "sizeStuds": [
+        6.0,
+        6.0,
+        0.5
+      ],
+      "footprintStuds": [
+        24.0,
+        29.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -23.5,
+        -2.25
+      ],
+      "groundY": null,
+      "tris": 128,
+      "parts": [
+        {
+          "name": "M_PortalMeadow_PetalA",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            6.0,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            23.5,
+            2.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PortalMeadow_PetalA.glb"
+    },
+    "M_PortalMeadow_PetalB": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        48,
+        58,
+        12
+      ],
+      "sizeStuds": [
+        8.0,
+        8.0,
+        0.5
+      ],
+      "footprintStuds": [
+        24.0,
+        29.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -23.5,
+        -1.75
+      ],
+      "groundY": null,
+      "tris": 152,
+      "parts": [
+        {
+          "name": "M_PortalMeadow_PetalB",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            8.0,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            23.5,
+            1.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PortalMeadow_PetalB.glb"
+    },
+    "M_PortalMeadow_Vine": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        48,
+        58,
+        12
+      ],
+      "sizeStuds": [
+        1.5,
+        7.0,
+        1.5
+      ],
+      "footprintStuds": [
+        24.0,
+        29.0,
+        6.0
+      ],
+      "pivotOffset": [
+        4.25,
+        -14.5,
+        -2.25
+      ],
+      "groundY": null,
+      "tris": 106,
+      "parts": [
+        {
+          "name": "M_PortalMeadow_Vine",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.5,
+            7.0,
+            1.5
+          ],
+          "centre": [
+            -4.25,
+            14.5,
+            2.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PortalMeadow_Vine.glb"
+    },
+    "M_PortalStorm_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        48,
+        58,
+        12
+      ],
+      "sizeStuds": [
+        24.0,
+        28.5,
+        6.0
+      ],
+      "footprintStuds": [
+        24.0,
+        29.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -14.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2594,
+      "parts": [
+        {
+          "name": "M_PortalStorm_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            24.0,
+            28.5,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            14.25,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_PortalStorm_Body_Water",
+          "material": "Glass",
+          "textured": true,
+          "role": "water",
+          "transparency": 0.35,
+          "colour": null,
+          "size": [
+            10.0,
+            20.5,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            11.25,
+            -0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PortalStorm_Body.glb"
+    },
+    "M_PortalStorm_Coil": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        48,
+        58,
+        12
+      ],
+      "sizeStuds": [
+        5.0,
+        4.0,
+        5.0
+      ],
+      "footprintStuds": [
+        24.0,
+        29.0,
+        6.0
+      ],
+      "pivotOffset": [
+        8.5,
+        -20.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 272,
+      "parts": [
+        {
+          "name": "M_PortalStorm_Coil",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            4.0,
+            5.0
+          ],
+          "centre": [
+            -8.5,
+            20.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PortalStorm_Coil.glb"
+    },
+    "M_PortalStorm_Needle": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        48,
+        58,
+        12
+      ],
+      "sizeStuds": [
+        2.0,
+        4.0,
+        1.0
+      ],
+      "footprintStuds": [
+        24.0,
+        29.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -25.5,
+        -2.5
+      ],
+      "groundY": null,
+      "tris": 52,
+      "parts": [
+        {
+          "name": "M_PortalStorm_Needle",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.0,
+            4.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            25.5,
+            2.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PortalStorm_Needle.glb"
+    },
+    "M_PortalStorm_Valve": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        48,
+        58,
+        12
+      ],
+      "sizeStuds": [
+        4.0,
+        4.0,
+        4.0
+      ],
+      "footprintStuds": [
+        24.0,
+        29.0,
+        6.0
+      ],
+      "pivotOffset": [
+        8.5,
+        -24.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 68,
+      "parts": [
+        {
+          "name": "M_PortalStorm_Valve",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "centre": [
+            -8.5,
+            24.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_PortalStorm_Valve.glb"
+    },
+    "M_Rebirth_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        40,
+        12
+      ],
+      "sizeStuds": [
+        10.0,
+        16.0,
+        6.0
+      ],
+      "footprintStuds": [
+        10.0,
+        20.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 710,
+      "parts": [
+        {
+          "name": "M_Rebirth_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            10.0,
+            16.0,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Rebirth_Body.glb"
+    },
+    "M_Rebirth_Glass": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        40,
+        12
+      ],
+      "sizeStuds": [
+        5.0,
+        8.0,
+        5.0
+      ],
+      "footprintStuds": [
+        10.0,
+        20.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -10.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 560,
+      "parts": [
+        {
+          "name": "M_Rebirth_Glass",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            8.0,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            10.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_Rebirth_Glass_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            10.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Rebirth_Glass.glb"
+    },
+    "M_Rebirth_Orb": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        40,
+        12
+      ],
+      "sizeStuds": [
+        3.5,
+        3.5,
+        2.0
+      ],
+      "footprintStuds": [
+        10.0,
+        20.0,
+        6.0
+      ],
+      "pivotOffset": [
+        0.25,
+        -17.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 98,
+      "parts": [
+        {
+          "name": "M_Rebirth_Orb",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.5,
+            3.5,
+            1.0
+          ],
+          "centre": [
+            -0.25,
+            17.75,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_Rebirth_Orb_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            1.0,
+            1.5,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            17.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Rebirth_Orb.glb"
+    },
+    "M_Rebirth_Tick": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        20,
+        40,
+        12
+      ],
+      "sizeStuds": [
+        9.0,
+        8.0,
+        4.0
+      ],
+      "footprintStuds": [
+        10.0,
+        20.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -11.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 60,
+      "parts": [
+        {
+          "name": "M_Rebirth_Tick",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            9.0,
+            8.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            11.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Rebirth_Tick.glb"
+    },
+    "M_Showcase_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "F",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        28,
+        18,
+        28
+      ],
+      "sizeStuds": [
+        7.0,
+        1.25,
+        7.0
+      ],
+      "footprintStuds": [
+        7.0,
+        4.5,
+        7.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.625,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 392,
+      "parts": [
+        {
+          "name": "M_Showcase_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            7.0,
+            1.25,
+            7.0
+          ],
+          "centre": [
+            0.0,
+            0.625,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Showcase_Body.glb"
+    },
+    "M_Showcase_Lamp": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "F",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        28,
+        18,
+        28
+      ],
+      "sizeStuds": [
+        1.0,
+        2.5,
+        1.5
+      ],
+      "footprintStuds": [
+        7.0,
+        4.5,
+        7.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.75,
+        2.75
+      ],
+      "groundY": null,
+      "tris": 52,
+      "parts": [
+        {
+          "name": "M_Showcase_Lamp",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.0,
+            2.5,
+            1.25
+          ],
+          "centre": [
+            0.0,
+            1.75,
+            -2.875
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_Showcase_Lamp_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            0.5,
+            0.5,
+            0.25
+          ],
+          "centre": [
+            0.0,
+            2.5,
+            -2.125
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Showcase_Lamp.glb"
+    },
+    "M_Showcase_Rim": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "F",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        28,
+        18,
+        28
+      ],
+      "sizeStuds": [
+        6.0,
+        0.25,
+        6.0
+      ],
+      "footprintStuds": [
+        7.0,
+        4.5,
+        7.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.125,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 144,
+      "parts": [
+        {
+          "name": "M_Showcase_Rim_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            6.0,
+            0.25,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            1.125,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Showcase_Rim.glb"
+    },
+    "M_Showcase_Turn": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "F",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        28,
+        18,
+        28
+      ],
+      "sizeStuds": [
+        5.0,
+        0.5,
+        5.0
+      ],
+      "footprintStuds": [
+        7.0,
+        4.5,
+        7.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 288,
+      "parts": [
+        {
+          "name": "M_Showcase_Turn",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            0.5,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Showcase_Turn.glb"
+    },
+    "M_Skill_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        56,
+        24
+      ],
+      "sizeStuds": [
+        12.0,
+        9.5,
+        12.0
+      ],
+      "footprintStuds": [
+        12.0,
+        28.0,
+        12.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1002,
+      "parts": [
+        {
+          "name": "M_Skill_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            12.0,
+            9.5,
+            12.0
+          ],
+          "centre": [
+            0.0,
+            4.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Skill_Body.glb"
+    },
+    "M_Skill_Core": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        56,
+        24
+      ],
+      "sizeStuds": [
+        3.0,
+        13.0,
+        4.0
+      ],
+      "footprintStuds": [
+        12.0,
+        28.0,
+        12.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -15.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 238,
+      "parts": [
+        {
+          "name": "M_Skill_Core",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            13.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            15.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_Skill_Core_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            1.0,
+            2.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            14.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Skill_Core.glb"
+    },
+    "M_Skill_Crown": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        56,
+        24
+      ],
+      "sizeStuds": [
+        4.5,
+        4.5,
+        3.0
+      ],
+      "footprintStuds": [
+        12.0,
+        28.0,
+        12.0
+      ],
+      "pivotOffset": [
+        0.25,
+        -25.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 214,
+      "parts": [
+        {
+          "name": "M_Skill_Crown",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            4.5,
+            2.0
+          ],
+          "centre": [
+            -0.25,
+            25.25,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_Skill_Crown_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            1.5,
+            1.5,
+            3.0
+          ],
+          "centre": [
+            -0.25,
+            24.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Skill_Crown.glb"
+    },
+    "M_Skill_Node": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        56,
+        24
+      ],
+      "sizeStuds": [
+        3.5,
+        3.5,
+        2.0
+      ],
+      "footprintStuds": [
+        12.0,
+        28.0,
+        12.0
+      ],
+      "pivotOffset": [
+        0.25,
+        -11.25,
+        5.0
+      ],
+      "groundY": null,
+      "tris": 156,
+      "parts": [
+        {
+          "name": "M_Skill_Node",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.5,
+            3.5,
+            1.5
+          ],
+          "centre": [
+            -0.25,
+            11.25,
+            -4.75
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_Skill_Node_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            1.0,
+            1.0,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            11.0,
+            -5.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Skill_Node.glb"
+    },
+    "M_Skill_Ring1": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        56,
+        24
+      ],
+      "sizeStuds": [
+        10.0,
+        0.5,
+        10.0
+      ],
+      "footprintStuds": [
+        12.0,
+        28.0,
+        12.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -11.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 304,
+      "parts": [
+        {
+          "name": "M_Skill_Ring1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            10.0,
+            0.5,
+            10.0
+          ],
+          "centre": [
+            0.0,
+            11.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Skill_Ring1.glb"
+    },
+    "M_Skill_Ring2": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        56,
+        24
+      ],
+      "sizeStuds": [
+        8.0,
+        0.5,
+        8.0
+      ],
+      "footprintStuds": [
+        12.0,
+        28.0,
+        12.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -15.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 236,
+      "parts": [
+        {
+          "name": "M_Skill_Ring2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            0.5,
+            8.0
+          ],
+          "centre": [
+            0.0,
+            15.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Skill_Ring2.glb"
+    },
+    "M_Skill_Ring3": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        56,
+        24
+      ],
+      "sizeStuds": [
+        6.0,
+        0.5,
+        6.0
+      ],
+      "footprintStuds": [
+        12.0,
+        28.0,
+        12.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -19.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 140,
+      "parts": [
+        {
+          "name": "M_Skill_Ring3",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            0.5,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            19.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Skill_Ring3.glb"
+    },
+    "M_SpawnPad_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "F",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        32,
+        4,
+        32
+      ],
+      "sizeStuds": [
+        6.5,
+        0.5,
+        6.5
+      ],
+      "footprintStuds": [
+        8.0,
+        1.0,
+        8.0
+      ],
+      "pivotOffset": [
+        -0.25,
+        -0.25,
+        -0.25
+      ],
+      "groundY": null,
+      "tris": 616,
+      "parts": [
+        {
+          "name": "M_SpawnPad_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.5,
+            0.5,
+            6.5
+          ],
+          "centre": [
+            0.25,
+            0.25,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_SpawnPad_Body.glb"
+    },
+    "M_SpawnPad_Drop": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "F",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        32,
+        4,
+        32
+      ],
+      "sizeStuds": [
+        0.75,
+        0.5,
+        0.75
+      ],
+      "footprintStuds": [
+        8.0,
+        1.0,
+        8.0
+      ],
+      "pivotOffset": [
+        -0.125,
+        -0.25,
+        3.625
+      ],
+      "groundY": null,
+      "tris": 38,
+      "parts": [
+        {
+          "name": "M_SpawnPad_Drop",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            0.75,
+            0.5,
+            0.75
+          ],
+          "centre": [
+            0.125,
+            0.25,
+            -3.625
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_SpawnPad_Drop.glb"
+    },
+    "M_SpawnPad_Ring": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "F",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        32,
+        4,
+        32
+      ],
+      "sizeStuds": [
+        5.0,
+        0.25,
+        5.0
+      ],
+      "footprintStuds": [
+        8.0,
+        1.0,
+        8.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.375,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 176,
+      "parts": [
+        {
+          "name": "M_SpawnPad_Ring",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            0.25,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            0.375,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_SpawnPad_Ring.glb"
+    },
+    "M_StoreA_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        16,
+        32
+      ],
+      "sizeStuds": [
+        16.0,
+        4.0,
+        16.0
+      ],
+      "footprintStuds": [
+        16.0,
+        8.0,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1046,
+      "parts": [
+        {
+          "name": "M_StoreA_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            4.0,
+            16.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_StoreA_Body.glb"
+    },
+    "M_StoreA_DropA": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        16,
+        32
+      ],
+      "sizeStuds": [
+        1.0,
+        1.5,
+        1.0
+      ],
+      "footprintStuds": [
+        16.0,
+        8.0,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 40,
+      "parts": [
+        {
+          "name": "M_StoreA_DropA",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.0,
+            1.5,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            3.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_StoreA_DropA.glb"
+    },
+    "M_StoreA_DropB": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        16,
+        32
+      ],
+      "sizeStuds": [
+        1.0,
+        1.5,
+        1.0
+      ],
+      "footprintStuds": [
+        16.0,
+        8.0,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 40,
+      "parts": [
+        {
+          "name": "M_StoreA_DropB",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.0,
+            1.5,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            3.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_StoreA_DropB.glb"
+    },
+    "M_StoreA_Lamp": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        16,
+        32
+      ],
+      "sizeStuds": [
+        3.0,
+        2.5,
+        3.0
+      ],
+      "footprintStuds": [
+        16.0,
+        8.0,
+        16.0
+      ],
+      "pivotOffset": [
+        6.0,
+        -5.25,
+        5.0
+      ],
+      "groundY": null,
+      "tris": 76,
+      "parts": [
+        {
+          "name": "M_StoreA_Lamp",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            2.5,
+            2.5
+          ],
+          "centre": [
+            -6.0,
+            5.25,
+            -5.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_StoreA_Lamp_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            1.0,
+            1.0,
+            0.5
+          ],
+          "centre": [
+            -6.0,
+            5.0,
+            -3.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_StoreA_Lamp.glb"
+    },
+    "M_StoreA_Rim": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        16,
+        32
+      ],
+      "sizeStuds": [
+        12.0,
+        0.5,
+        12.0
+      ],
+      "footprintStuds": [
+        16.0,
+        8.0,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 244,
+      "parts": [
+        {
+          "name": "M_StoreA_Rim_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            12.0,
+            0.5,
+            12.0
+          ],
+          "centre": [
+            0.0,
+            3.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_StoreA_Rim.glb"
+    },
+    "M_StoreA_Turn": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        16,
+        32
+      ],
+      "sizeStuds": [
+        10.0,
+        1.0,
+        10.0
+      ],
+      "footprintStuds": [
+        16.0,
+        8.0,
+        16.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 450,
+      "parts": [
+        {
+          "name": "M_StoreA_Turn",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            10.0,
+            1.0,
+            10.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_StoreA_Turn.glb"
+    },
+    "M_StoreB_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        16,
+        8,
+        16
+      ],
+      "sizeStuds": [
+        8.0,
+        2.0,
+        8.0
+      ],
+      "footprintStuds": [
+        8.0,
+        4.0,
+        8.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 350,
+      "parts": [
+        {
+          "name": "M_StoreB_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            2.0,
+            8.0
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_StoreB_Body.glb"
+    },
+    "M_StoreB_Drop": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        16,
+        8,
+        16
+      ],
+      "sizeStuds": [
+        1.0,
+        1.5,
+        1.0
+      ],
+      "footprintStuds": [
+        8.0,
+        4.0,
+        8.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 24,
+      "parts": [
+        {
+          "name": "M_StoreB_Drop",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.0,
+            1.5,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_StoreB_Drop.glb"
+    },
+    "M_StoreB_Turn": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "S",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        16,
+        8,
+        16
+      ],
+      "sizeStuds": [
+        5.0,
+        1.0,
+        5.0
+      ],
+      "footprintStuds": [
+        8.0,
+        4.0,
+        8.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 90,
+      "parts": [
+        {
+          "name": "M_StoreB_Turn",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            1.0,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_StoreB_Turn.glb"
+    },
+    "M_Waypoint_Body": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "F",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        32,
+        4,
+        32
+      ],
+      "sizeStuds": [
+        8.0,
+        0.75,
+        8.0
+      ],
+      "footprintStuds": [
+        8.0,
+        1.0,
+        8.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.375,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 416,
+      "parts": [
+        {
+          "name": "M_Waypoint_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            0.75,
+            8.0
+          ],
+          "centre": [
+            0.0,
+            0.375,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Waypoint_Body.glb"
+    },
+    "M_Waypoint_Ring": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "F",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        32,
+        4,
+        32
+      ],
+      "sizeStuds": [
+        6.0,
+        0.25,
+        6.0
+      ],
+      "footprintStuds": [
+        8.0,
+        1.0,
+        8.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.875,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 264,
+      "parts": [
+        {
+          "name": "M_Waypoint_Ring",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            0.25,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            0.875,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "M_Waypoint_Ring_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0",
+            "meadow_a": "#FFE9A0",
+            "candy_a": "#8FF0D0",
+            "crystal_a": "#9AD8FF",
+            "storm_a": "#3FE0D0"
+          },
+          "size": [
+            6.0,
+            0.25,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            0.875,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Waypoint_Ring.glb"
+    },
+    "M_Waypoint_Star": {
+      "category": "prop",
+      "group": "machines",
+      "tier": "F",
+      "tags": [
+        "machine",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub",
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        32,
+        4,
+        32
+      ],
+      "sizeStuds": [
+        3.0,
+        0.25,
+        3.0
+      ],
+      "footprintStuds": [
+        8.0,
+        1.0,
+        8.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.875,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 160,
+      "parts": [
+        {
+          "name": "M_Waypoint_Star",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            0.25,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            0.875,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/M_Waypoint_Star.glb"
+    },
     "N_Boulder_XL_A": {
       "category": "rock",
       "group": "nature",
