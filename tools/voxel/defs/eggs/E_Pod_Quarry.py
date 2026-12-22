@@ -2,19 +2,19 @@
 the rock face drops open to be loaded."""
 from _eggkit import *
 
-META = meta(["Low", "Up", "Cart", "Face"], budget=2200)
+META = meta(["Low", "Up", "Cart", "Face"], budget=2300)
 
 
 def build(g, ctx):
     part = ctx.params["part"]
-    E = Egg(g, R=9, H=22, seam=11, bite=0, cut=0.6)
+    E = Egg(g, R=9, H=22, seam=11, bite=0, cut=0.6, course=2)
     face = (np.abs(E.x) < 4.1) & (E.z < 0) & (g.Y >= 13) & (g.Y < 19) & (E.rr > E.prof - 1.6)
     if part in ("Low", "Up"):
         m = E.cut(part)
         fac = (E.sector(7, 0.03) * 3 + g.Y // 4 * 2) % 5
-        for i, role in enumerate(("cliff", "cliff.shade", "cliff", "cliff.light", "cliff.shade")):
+        for i, role in enumerate(("cliff.light", "cliff", "cliff", "stone.shade", "cliff")):
             g.paint(m & (fac == i), role)
-        g.paint(m & (g.Y < 2), "cliff.dark")
+        g.paint(m & (g.Y < 2), "cliff.shade")
         # veins: a jagged line of ore climbing round the rock, with nuggets standing proud
         for ph, role, lit in ((0.0, "gold", "gold.light"), (0.5, "leaf_alt", "leaf_alt.light")):
             t = ((E.a / (2 * math.pi)) + ph) % 1.0
@@ -26,15 +26,15 @@ def build(g, ctx):
             x, z = round(20 + math.sin(t) * pr), round(20 - math.cos(t) * pr)
             g.box(x - 1, y - 1, z - 1, x + 1, y + 1, z + 1, role)
         if part == "Low":  # sleepers and two rails on a ledge
-            ring(g, 20, 20, 8, 12.4, 7, 8, "wood")
-            led = g.solid & (g.Y == 7) & (E.r > 8.4)
+            ring(g, 20, 20, 8, 12.4, 3, 4, "wood")
+            led = g.solid & (g.Y == 3) & (E.r > 8.4)
             g.paint(led & (E.sector(28) % 2 == 0), "wood.shade")
-            ring(g, 20, 20, 9.1, 10, 8, 9, "metal.light")
-            ring(g, 20, 20, 11.2, 12.2, 8, 9, "metal.light")
+            ring(g, 20, 20, 9.6, 10.4, 4, 5, "metal.light")
+            ring(g, 20, 20, 11.4, 12.2, 4, 5, "metal.light")
             for k in range(8):
                 t = math.radians(k * 45 + 22.5)
                 x, z = round(20 + math.sin(t) * 11), round(20 - math.cos(t) * 11)
-                g.box(x - 1, 0, z - 1, x + 1, 7, z + 1, "wood.shade")
+                g.box(x - 1, 0, z - 1, x + 1, 3, z + 1, "wood.shade")
         else:
             g.fill(face, None)
             back = (np.abs(E.x) < 4.1) & (E.z < 0) & (g.Y >= 13) & (g.Y < 19) & (E.rr > E.prof - 3.2) & (E.rr <= E.prof - 1.6)
@@ -54,15 +54,15 @@ def build(g, ctx):
         g.box(16, 12, 11, 18, 14, 13, "metal")
         g.box(22, 12, 11, 24, 14, 13, "metal")
     if part == "Cart":
-        g.box(17, 10, 6, 23, 14, 12, "metal")
-        g.box(18, 12, 7, 22, 14, 11, None)
-        g.box(17, 13, 6, 23, 14, 7, "metal.light")
-        g.box(17, 13, 11, 23, 14, 12, "metal.light")
-        g.box(17, 13, 6, 18, 14, 12, "metal.light")
-        g.box(22, 13, 6, 23, 14, 12, "metal.light")
-        g.box(18, 12, 7, 22, 14, 11, "gold")
-        g.box(19, 14, 8, 21, 15, 10, "gold.light")
-        g.box(18, 14, 9, 19, 15, 11, "leaf_alt.light")
+        g.box(17, 6, 6, 23, 10, 12, "metal")
+        g.box(18, 8, 7, 22, 10, 11, None)
+        g.box(17, 9, 6, 23, 10, 7, "metal.light")
+        g.box(17, 9, 11, 23, 10, 12, "metal.light")
+        g.box(17, 9, 6, 18, 10, 12, "metal.light")
+        g.box(22, 9, 6, 23, 10, 12, "metal.light")
+        g.box(18, 8, 7, 22, 10, 11, "gold")
+        g.box(19, 10, 8, 21, 11, 10, "gold.light")
+        g.box(18, 10, 9, 19, 11, 11, "leaf_alt.light")
         for x in (17, 21):
             for z in (6, 10):
-                g.box(x, 9, z, x + 2, 11, z + 2, "wood.dark")
+                g.box(x, 5, z, x + 2, 7, z + 2, "wood.dark")

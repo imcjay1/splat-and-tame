@@ -18,7 +18,7 @@ def meta(parts, budget=1500, size=None, **kw):
     """META for an egg def: one variant per part, all in the shared grid."""
     m = {
         "tier": "F", "size": size or (W, HH, D), "category": "eggs", "palettes": ["pods"], "collision": "none",
-        "tags": ["egg", "floating", "exempt-span"], "budget": budget,
+        "tags": ["egg", "floating", "exempt-span"], "budget": budget, "texture": "shared",  # never a texture of its own: 80 pieces, one atlas
         "variants": {p: {"part": p} for p in parts},
     }
     m.update(kw)
@@ -28,14 +28,14 @@ def meta(parts, budget=1500, size=None, **kw):
 class Egg:
     """The body: radius R and height H in voxels, widest at `belly` of its height; `tip` > 0.5 makes a pointier top."""
 
-    def __init__(self, g, R=8.0, H=20, belly=0.40, tip=0.58, seam=None, teeth=6, bite=2, wall=2.0, flat=0.84, cut=0.0, cx=C, cz=C):
+    def __init__(self, g, R=8.0, H=20, belly=0.40, tip=0.58, seam=None, teeth=6, bite=2, wall=2.0, flat=0.84, cut=0.0, cx=C, cz=C, course=1):
         self.g, self.R, self.H = g, R, H
         X, Y, Z = g.X + 0.5 - cx, g.Y, g.Z + 0.5 - cz
         self.x, self.z = X, Z
         self.y = Y
         self.r = np.sqrt(X * X + Z * Z)
         self.a = np.arctan2(X, -Z)  # 0 at the front (-Z), positive to the right (+X)
-        yy = (Y + 0.5) / H
+        yy = ((Y // course) * course + course / 2) / H  # course 2: two-row bricks, chunkier and half the triangles
         lower = np.sqrt(np.clip(1 - ((belly - yy) / belly) ** 2 * flat, 0, 1))
         u = np.clip((yy - belly) / (1 - belly), 0, 1)
         upper = np.clip(1 - u * u, 0, 1) ** tip

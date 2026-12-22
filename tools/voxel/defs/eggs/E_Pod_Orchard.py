@@ -2,7 +2,7 @@
 and a worm who lives in the knot-hole."""
 from _eggkit import *
 
-META = meta(["Low", "Up", "Apple", "Worm"])
+META = meta(["Low", "Up", "Apple", "Worm"], budget=2000)
 
 
 def apple(g, cx, cy, cz, s=2):
@@ -15,7 +15,7 @@ def apple(g, cx, cy, cz, s=2):
 
 def build(g, ctx):
     part = ctx.params["part"]
-    E = Egg(g, R=9, H=22, seam=11, bite=3, teeth=7)
+    E = Egg(g, R=9, H=22, seam=11, bite=3, teeth=6, course=2)
     m = E.cut(part)
     if part == "Low":
         E.lit(m, "bark.light", None, None)

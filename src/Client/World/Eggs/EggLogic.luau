@@ -237,8 +237,9 @@ function STORY.BluffPod(rig, pod, s, t, _m, k, a)
 		is.rz = 0.09 * sin(3 * g + i)
 	end
 	-- knock: pushed up from below, the lid lifts a crack and claps
-	up.y += a * 0.28 * abs(ring(k, 1.7, 5))
-	root.y += a * 0.05 * max(0, ring(k, 3, 6))
+	up.y += a * 0.4 * abs(ring(k, 1.7, 4))
+	up.rx += a * 0.12 * abs(ring(k, 1.7, 4))
+	root.y += a * 0.07 * max(0, ring(k, 3, 6))
 end
 
 -- The petals fold in, the crown comes down on the head and is worn for a moment, then everything opens at once.
@@ -249,7 +250,7 @@ function STORY.CrownPod(rig, pod, s, t, m, k, a)
 	local shut = ramp(s, 2.6, 5.4) * (1 - spring(since, 0.95, 3.6))
 	for i, p in rig.parts.Petal do
 		-- positive leans the petal in over the egg
-		p.rx = 0.46 * shut - 0.06 + 0.03 * sin(2 * g + i * 1.05) + 0.02 * hold(s, 5.6, 6, 7, 7.2) * sin(s * 44 + i)
+		p.rx = 0.27 * shut - 0.08 + 0.03 * sin(2 * g + i * 1.05) + 0.02 * hold(s, 5.6, 6, 7, 7.2) * sin(s * 44 + i)
 		p.rx += m.near * 0.05 * sin(4 * g + i * 2.1) - a * 0.12 * ring(k - i * 0.03, 1.6, 3.6)
 	end
 	local worn = ramp(s, 4, 5.6)
@@ -403,7 +404,7 @@ function STORY.CrystalPod(rig, pod, s, _t, m, k, a)
 	for i, id in SHARDS do
 		local p = rig.parts[id][1]
 		local at = 1.2 + (i - 1) * 0.95
-		local size = 0.42 + 0.58 * spring(s - at, 1.7, 5) * (1 - ramp(s, 7.2, 7.6)) + 0.1 * m.near * (0.5 + 0.5 * m.keen)
+		local size = 0.6 + 0.4 * spring(s - at, 1.7, 5) * (1 - ramp(s, 7.2, 7.6)) + 0.1 * m.near * (0.5 + 0.5 * m.keen)
 		p.w *= size
 		p.h *= size * (1 + a * 0.12 * ring(k, 4.6, 5))
 		p.rz = 0.03 * hold(s, 4.2, 4.6, 6.8, 7.2) * sin(s * 30 + i)
@@ -458,9 +459,9 @@ function STORY.GlassPod(rig, pod, s, t, m, k, a)
 	prism.h *= 0.9 + 0.22 * flare + 0.1 * m.keen
 	prism.lit = 0.55 + 0.45 * max(flare, m.near)
 	-- knock: a lantern on a hook: a slow swing about its foot, the hoops answer late
-	root.rz += a * 0.12 * ring(k, 0.9, 2)
-	h1.rx += a * 0.2 * ring(k - 0.12, 0.9, 1.8)
-	h2.rx -= a * 0.2 * ring(k - 0.2, 0.9, 1.8)
+	root.rz += a * 0.17 * ring(k, 0.9, 1.9)
+	h1.rx += a * 0.36 * ring(k - 0.12, 0.9, 1.8)
+	h2.rx -= a * 0.36 * ring(k - 0.2, 0.9, 1.8)
 	prism.x = -a * 0.16 * ring(k - 0.1, 0.9, 1.8)
 end
 
@@ -474,7 +475,7 @@ function STORY.QuarryPod(rig, _pod, s, _t, m, k, a)
 	cart.ry = -lap
 	cart.x, cart.z = 2.75 * sin(lap), 2.75 * (1 - cos(lap))
 	local moving = clamp01(sin(u * math.pi) * 2)
-	cart.y = 0.03 * moving * abs(sin(s * 24))
+	cart.y = 0.03 * moving * abs(sin(s * TAU * 4))
 	cart.rz = 0.05 * moving * sin(s * TAU * 2) + 0.14 * ring(s - 4, 1.8, 3.4) + 0.12 * hold(s, 7.2, 7.4, 7.6, 8.2)
 	-- the face: trembles, falls open, bounces on its hinge, is hauled up and slams
 	local drop = spring(s - 4.7, 1.1, 3.8) * (1 - ramp(s, 6.3, 7))
@@ -482,10 +483,6 @@ function STORY.QuarryPod(rig, _pod, s, _t, m, k, a)
 	squash(cart, 0.18 * ring(s - 5.3, 2.2, 5) + 0.12 * ring(s - 5.7, 2.2, 5)) -- two lumps land in it
 	up.y = 0.07 * max(0, ring(s - 7, 2.4, 6))
 	root.rz += 0.03 * ring(s - 7, 2, 4)
-	rig.eyes.y = -0.1 + 0.15 * hold(s, 5.5, 5.8, 6, 6.3)
-	rig.eyes.z = 0.6 * (1 - hold(s, 5, 5.3, 6, 6.4))
-	rig.eyes.h = max(0.12, 1 - blinks(s, 5.5, 5.9))
-	rig.eyes.lit = if drop > 0.35 then 1 else 0
 	up.lit = 0.5 + 0.5 * max(m.near, hold(s, 4.6, 5, 6.4, 7))
 	-- knock: something heavy shifts; the face jumps on its hinge
 	root.rx += a * 0.07 * ring(k, 1.3, 4.2)
@@ -512,6 +509,7 @@ function STORY.CrownShardPod(rig, pod, s, t, m, k, a)
 		p.rx = 0.5 * away * sin(g + i * 1.3)
 		p.rz = 0.6 * away * cos(g + i * 0.8)
 		p.w *= 1 + 0.22 * max(0, ring(s - at - 0.7, 2.6, 7))
+		p.y += a * 0.45 * max(0, ring(k - 0.1 - i * 0.04, 1.3, 3)) -- they jump when it knocks
 	end
 	gem.y = 0.2 * sin(g * 2) - 1.05 * all + arc(s, 10.7, 12, 0.9)
 	gem.ry = -g * 2 - TAU * ramp(s, 6.4, 8.4)
@@ -520,7 +518,7 @@ function STORY.CrownShardPod(rig, pod, s, t, m, k, a)
 	squash(root, 0.05 * ring(s - 7, 1.6, 4))
 	peep(rig, pod, 0.5 * hold(s, 8, 8.4, 9.9, 10.3), blinks(s, 8.8, 9.5))
 	-- knock: bows its head as if the crown were heavy
-	root.rx -= a * 0.11 * hold(k, 0, 0.25, 0.5, 1.1)
+	root.rx -= a * 0.17 * hold(k, 0, 0.25, 0.5, 1.1)
 	root.y += a * m.keen * arc(k, 0.55, 0.95, 0.3)
 	gem.y += a * 0.4 * max(0, ring(k - 0.1, 1, 3))
 end
@@ -665,10 +663,10 @@ function STORY.ThunderPod(rig, pod, s, t, m, k, a)
 		local struck = 0
 		for n = i, 24, 6 do
 			if s >= ROLL[n] then
-				struck = max(struck, exp(-(s - ROLL[n]) * 9))
+				struck = max(struck, clamp01((s - ROLL[n]) / 0.05) * exp(-(s - ROLL[n]) * 9))
 			end
 		end
-		local boom = if since >= 0 then exp(-since * 3.4) * cos(since * 15) else 0
+		local boom = if since >= 0 then clamp01(since / 0.05) * exp(-since * 3.4) * cos(since * 15) else 0
 		-- ride the hoop: turn about its middle (3.4 below the drum's joint), then the stroke itself
 		d.rz = th
 		d.x, d.y = -3.4 * sin(th), 3.4 * (cos(th) - 1)
@@ -744,7 +742,7 @@ function STORY.MasterpiecePod(rig, pod, s, t, m, k, a)
 	local dab = first * 0.28 * abs(sin((s - 1.3) * 7.5)) + second * 0.28 * abs(sin((s - 4) * 7.5))
 	local start = ring(s - 6.6, 1.8, 2.8)
 	local nudge = hold(s, 7.9, 8.4, 8.5, 9.2)
-	brush.x = -0.35 * first - 4.9 * second - 1.2 * hold(s, 7.4, 8.2, 8.8, 9.8) + 0.12 * sin(3 * g)
+	brush.x = -0.9 * first - 6.2 * second - 1.5 * hold(s, 7.4, 8.2, 8.8, 9.8) + 0.12 * sin(3 * g)
 	brush.y = 0.7 * first + 0.5 * second + 0.18 * sin(2 * g) + 0.7 * max(0, start) - 1.2 * nudge
 	brush.z = 0.55 * (first + second) + dab * 0.5 - 0.7 * max(0, start) + 0.4 * nudge
 	brush.rz = 0.35 * first - 0.4 * second + 0.1 * sin(g) + 0.5 * start + 1.2 * nudge
@@ -790,6 +788,13 @@ function EggLogic.pose(id: string, pod: any, rig: Rig, t: number, m: Mood)
 	squash(rig.root, 0.012 * sin(TAU * 2 * t / pod.period))
 	local story = STORY[id] or EggLogic.plain
 	story(rig, pod, t % pod.period, t, m, t % pod.knock, EggLogic.knockPower(m))
+end
+
+-- The pose far-off pods and Reduce motion show: the story's most finished moment (pod.rest seconds in, default its start).
+local STILL: Mood = { near = 0, keen = 0, yaw = 0 }
+function EggLogic.still(id: string, pod: any, rig: Rig)
+	EggLogic.pose(id, pod, rig, pod.rest or 0, STILL)
+	rig.eyes.lit = 0
 end
 
 ------------------------------------------------------------------------ noticing a player

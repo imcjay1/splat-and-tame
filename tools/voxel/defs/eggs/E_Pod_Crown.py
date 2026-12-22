@@ -7,33 +7,33 @@ META = meta(["Low", "Up", "Petal", "Crown"], budget=2400)
 
 def build(g, ctx):
     part = ctx.params["part"]
-    E = Egg(g, R=9.5, H=24, seam=13, bite=2, teeth=8)
+    E = Egg(g, R=9.5, H=24, seam=13, bite=2, teeth=4, course=2)
     m = E.cut(part)
     if m.any():
-        E.lit(m, "snow", "trim.light", "flower_a.light", hi=0.72, lo=0.2)
+        E.lit(m, "snow", "trim.light", "flower_a.light", hi=0.88, lo=0.05)
         # gold lattice round the middle: two crossing zigzags
-        f = (E.a / (2 * math.pi) * 8) % 1.0
+        f = (E.a / (2 * math.pi) * 6) % 1.0
         tri = np.abs(f * 2 - 1) * 6
-        for sgn in (1, -1):
-            line = np.abs((g.Y - 10) - (tri - 3) * sgn) < 0.75
+        for sgn in (1,):
+            line = np.abs((g.Y - 16) - (tri - 3) * sgn * 0.8) < 0.75
             g.paint(m & E.surface & line, "gold")
-        g.paint(m & (g.Y >= 5) & (g.Y < 6), "gold.shade")
-        g.paint(m & (g.Y >= 15) & (g.Y < 16), "gold.shade")
-        for k in range(8):
-            g.paint(m & E.spot(k * 45 + 22.5, 10.5, 1.3), "berry" if k % 2 else "grass.light")
+        g.paint(m & (g.Y == 12), "gold.shade")
+        g.paint(m & (g.Y == 20), "gold.shade")
+        for k in range(6):
+            g.paint(m & E.spot(k * 60 + 30, 16.5, 1.5), "berry" if k % 2 else "leaf_alt")
         E.inside(part)
     if part == "Petal":
         # one petal, built at the front; the game puts six round the egg
-        for y in range(0, 15):
-            out = 8 + round(4.2 * math.sin(min(1, y / 13) * math.pi * 0.62))
-            half = (2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 4, 4, 3, 2, 1)[y]
+        for y in range(0, 13):
+            out = 8 + round(4.6 * math.sin(min(1, y / 11) * math.pi * 0.6))
+            half = (2, 3, 4, 4, 5, 5, 5, 5, 5, 4, 3, 2, 1)[y]
             z = 20 - out - 1
             g.box(20 - half, y, z, 20 + half, y + 1, z + 2, "flower_a")
             g.box(20 - half, y, z, 20 - half + 1, y + 1, z + 2, "flower_a.light")
             g.box(20 + half - 1, y, z, 20 + half, y + 1, z + 2, "flower_a.light")
-            if 1 < y < 11:
+            if 1 < y < 9:
                 g.box(19, y, z, 21, y + 1, z + 1, "flower_a.shade")
-        g.paint(g.solid & (g.Y > 11), "flower_a.light")
+        g.paint(g.solid & (g.Y > 9), "flower_a.light")
         g.box(18, 0, 10, 22, 2, 13, "leaf")
     if part == "Crown":
         ring(g, 20, 20, 5, 7, 26, 29, "gold")

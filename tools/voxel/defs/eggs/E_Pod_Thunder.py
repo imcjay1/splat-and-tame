@@ -7,16 +7,14 @@ META = meta(["Low", "Up", "Hoop", "Drum", "Bolt"], budget=2600)
 
 def build(g, ctx):
     part = ctx.params["part"]
-    E = Egg(g, R=9.5, H=24, seam=13, bite=2, teeth=6)
+    E = Egg(g, R=9.5, H=24, seam=13, bite=2, teeth=4, course=2)
     m = E.cut(part)
     if m.any():
-        E.lit(m, "flower_b.dark", "flower_b.shade", "ink.light", hi=0.66, lo=0.2)
+        E.lit(m, "flower_b.dark", "flower_b.shade", "ink.light", hi=0.7, lo=0.17)
         for y in (4, 17):
             b = (E.r <= E.prof + 0.9) & (E.r > E.prof - 1.2) & (g.Y >= y) & (g.Y < y + 2) & (E.up if part == "Up" else ~E.up)
             g.fill(b, "gold")
             g.paint(b & (g.Y == y), "gold.shade")
-        f = np.abs(((E.a / (2 * math.pi) * 8)) % 1.0 - 0.5)
-        g.paint(m & E.surface & (f < 0.07) & (g.Y > 5) & (g.Y < 17), "cloth2.shade")
         E.inside(part)
     if part == "Low":
         # the badge: a neon bolt on a dark shield

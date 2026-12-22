@@ -31,6 +31,7 @@ export type Pod = {
 	rank: number, -- 1 simple (stage 5, hub), 2 richer (10), 3 with a moving feature (15), 4 crowned (20)
 	podium: string, -- KitId
 	period: number, -- seconds of its idle story
+	rest: number?, -- the moment of it that far-off pods and Reduce motion show (default 0)
 	knock: number, -- seconds between knocks when a player is near
 	seam: number, -- height where it opens
 	radius: number, -- of the egg at its widest
@@ -170,7 +171,7 @@ Spec.PODS = {
 	------------------------------------------------------------------ Glassreach
 	CrystalPod = {
 		kit = "Crystal", idea = "a cut-ice egg that grows: three clusters push out one after another, chime, and slip back in",
-		island = "Crystal", rank = 1, podium = "E_Podium_Crystal_A", period = 9.5, knock = 3.3,
+		island = "Crystal", rank = 1, podium = "E_Podium_Crystal_A", period = 9.5, rest = 5.5, knock = 3.3,
 		seam = 2.5, radius = 2, height = 5, reach = 3.4, paint = 0x8FD8FF, glow = 0xBFF4FF, burst = "shards", eyes = { 2.6, -0.95 },
 		beat = { at = 3.6, y = 5.2 },
 		parts = {
@@ -191,7 +192,7 @@ Spec.PODS = {
 	},
 	GlassPod = {
 		kit = "Glass", idea = "a gold lantern: two hoops swing round a floating prism until all three line up and it flares",
-		island = "Crystal", rank = 2, podium = "E_Podium_Crystal_B", period = 11, knock = 3.5,
+		island = "Crystal", rank = 2, podium = "E_Podium_Crystal_B", period = 11, rest = 2, knock = 3.5,
 		seam = 3, radius = 2.25, height = 5.5, reach = 3.8, paint = 0xD5C4FF, glow = 0xF3E8FF, burst = "shards", eyes = nil,
 		beat = { at = 6.5, y = 3 },
 		parts = {
@@ -202,16 +203,16 @@ Spec.PODS = {
 	QuarryPod = {
 		kit = "Quarry", idea = "cracked rock with a railway round its waist: the ore cart brakes at the front, the rock face drops open and fills it",
 		island = "Crystal", rank = 3, podium = "E_Podium_Crystal_B", period = 12, knock = 3.8,
-		seam = 2.75, radius = 2.25, height = 5.5, reach = 3.6, paint = 0xFFC632, glow = 0x9CF5E8, burst = "shards", eyes = { 4.1, -2.1 },
+		seam = 2.75, radius = 2.25, height = 5.5, reach = 3.6, paint = 0xFFC632, glow = 0x9CF5E8, burst = "shards", eyes = nil,
 		beat = { at = 5.1, y = 4 },
 		parts = {
 			{ id = "Low", joint = { 0, 0, 0 } }, { id = "Up", joint = { 0, 2.75, 0 }, neon = 0x7FF5E4 }, { id = "Face", joint = { 0, 3.2, -2.1 }, on = "Up" },
-			{ id = "Cart", joint = { 0, 2.25, -2.75 }, on = "Low" },
+			{ id = "Cart", joint = { 0, 1.25, -2.75 }, on = "Low" },
 		},
 	},
 	CrownShardPod = {
 		kit = "CrownShard", idea = "its crown is broken: six shards wander, find their places, lock together, and scatter again",
-		island = "Crystal", rank = 4, podium = "E_Podium_Crystal_C", period = 14, knock = 4.4,
+		island = "Crystal", rank = 4, podium = "E_Podium_Crystal_C", period = 14, rest = 7.6, knock = 4.4,
 		seam = 3.25, radius = 2.4, height = 6, reach = 4.2, paint = 0x5C9BF2, glow = 0xD5C4FF, burst = "shards", eyes = { 3.2, -1.0 },
 		beat = { at = 6.9, y = 6.6 },
 		parts = {
@@ -287,13 +288,13 @@ Spec.PODS = {
 	------------------------------------------------------------------ the Robux store
 	MasterpiecePod = {
 		kit = "Masterpiece", idea = "a painting that is not finished: something leans on the canvas from behind while a brush keeps touching up the frame",
-		island = "Hub", rank = 4, podium = "E_Podium_Hub_Easel", period = 11, knock = 3.6,
-		seam = 2.6, radius = 2, height = 6, reach = 3.6, paint = 0xFFC632, glow = 0xFFF1C9, burst = "paint", open = "tear", premium = true, eyes = nil,
+		island = "Hub", rank = 4, podium = "E_Podium_Hub_Star", period = 11, knock = 3.6,
+		seam = 2.6, radius = 2, height = 6, reach = 4, paint = 0xFFC632, glow = 0xFFF1C9, burst = "paint", open = "tear", premium = true, eyes = nil,
 		beat = { at = 6.6, y = 4.6 },
 		parts = {
 			{ id = "Body", joint = { 0, 0, 0 } }, { id = "Frame", joint = { 0, 3, -1.6 } },
 			{ id = "Canvas_L", joint = { -1.9, 3, -1.9 }, on = "Frame" }, { id = "Canvas_R", joint = { 1.9, 3, -1.9 }, on = "Frame" },
-			{ id = "Brush", joint = { 2.6, 4.4, -2.9 }, free = true },
+			{ id = "Brush", joint = { 3.4, 4.4, -2.9 }, free = true },
 		},
 	},
 } :: { [string]: Pod }
@@ -304,7 +305,7 @@ Spec.SEAT = {
 	E_Podium_Candy_A = 2, E_Podium_Candy_B = 2.5, E_Podium_Candy_C = 3,
 	E_Podium_Crystal_A = 2, E_Podium_Crystal_B = 2.5, E_Podium_Crystal_C = 3,
 	E_Podium_Storm_A = 2, E_Podium_Storm_B = 2.5, E_Podium_Storm_C = 3,
-	E_Podium_Hub_Tin = 2, E_Podium_Hub_Star = 3, E_Podium_Hub_Easel = 2.5,
+	E_Podium_Hub_Tin = 2, E_Podium_Hub_Star = 3,
 } :: { [string]: number }
 Spec.HUB_PODIUM = "E_Podium_Hub_Tin" -- hub slots 1 to 3: an upturned paint tin, painted in the pod's colour
 Spec.HUB_STAR_SLOT = 4

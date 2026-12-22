@@ -26,8 +26,7 @@ def build(g, ctx):
         g.fill(pl & ~cut, "metal")
         g.paint(pl & (g.Y > 11), "metal.light")
         g.paint(pl & (g.Y < 6), "metal.shade")
-        for y, x in ((14, 2), (13, 1), (12, 0), (11, -1), (10, -2), (10, -1), (10, 0), (10, 1), (9, 1), (8, 0), (7, -1), (6, -2)):  # a painted bolt
-            g.paint(pl & (np.floor(P.x) == x) & (g.Y == y), "cloth2")
-            g.paint(pl & (np.floor(P.x) == x - 1) & (g.Y == y), "cloth2")
+        for y, x0, x1 in ((14, 0, 3), (13, 0, 3), (12, -1, 2), (11, -1, 2), (10, -2, 3), (9, 0, 3), (8, -1, 2), (7, -1, 1), (6, -2, 0), (5, -2, -1)):  # a painted bolt
+            g.paint(pl & (np.floor(P.x) >= x0) & (np.floor(P.x) < x1) & (g.Y == y), "cloth2")
         for x, y in ((-5, 7), (4, 7), (-5, 12), (4, 12)):
             g.paint(pl & (np.floor(P.x) == x) & (g.Y == y), "snow.shade")
