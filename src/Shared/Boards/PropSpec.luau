@@ -67,13 +67,13 @@ PropSpec.plots = {
 }
 PropSpec.postAt = { x = 28.5, z = -10 } -- from the street's middle; from the plot's middle
 
--- The paw trail: prints down the middle of the street and on to the bridge mouth, every 9 studs, left and right in turn.
+-- The paw trail: prints down the middle of the street and on to Puffmeadow's landing (ring12), every 9 studs, left and right in turn.
 -- Points are { x, z }; the ring round the fountain (0, 22) and the store podiums near (30, 40) stay clear.
 PropSpec.trail = {
 	step = 9, wide = 2.2, y = 0.28,
 	runs = {
 		{ { 0, 126 }, { 0, 48 } },
-		{ { 0, 2 }, { 0, -92 }, { 24, -116 }, { 48, -136 } },
+		{ { 0, 2 }, { 0, -148 } },
 	},
 }
 

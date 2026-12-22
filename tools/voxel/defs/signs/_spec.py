@@ -49,7 +49,7 @@ class Sign:
 def signs():
     S = {}
     # ---------------------------------------------------------------- Puffmeadow
-    s = Sign("S_Meadow_Sign", (16, 29.5, -130), 180, 260, 3, 12)
+    s = Sign("S_Meadow_Sign", (0, 29.5, -172), 180, 260, 3, 12)
     f = (44, 25, 3.2)
     for i in range(6):
         s.add(f"Petal{i + 1}", "S_Meadow_Petal", (f[0], f[1], f[2] + 1), (4, -2.2, 2), r=(0, 0, 60 * i))
@@ -63,7 +63,7 @@ def signs():
     s.add("WingR", "S_Meadow_Wing", (44, 28.4, -2), (3, 0, 1), up="Bee", r=(0, 0, 0))
     S["Meadow"] = s
     # ---------------------------------------------------------------- Sugar Shelf
-    s = Sign("S_Candy_Sign", (-20, 29.5, -130), 180, 260, 3, 9)
+    s = Sign("S_Candy_Sign", (172, 29.5, 22), 90, 260, 3, 9)
     for i, c in enumerate("SUGAR"):
         s.add(f"L{i + 1}", f"S_Candy_Letter{c}", (16 + 8 * i, 18.2, 6), (5, 0, 3))
     s.add("Cherry", "S_Candy_Cherry", (6, 25, 7), (4, 0, 4))
@@ -73,7 +73,7 @@ def signs():
     s.add("PopR", "S_Candy_Pop", (58, 6, 7), (6, 6, 2))
     S["Candy"] = s
     # ---------------------------------------------------------------- Glassreach
-    s = Sign("S_Crystal_Sign", (-56, 29.5, -130), 180, 260, 4, 10)
+    s = Sign("S_Crystal_Sign", (0, 29.5, 172), 0, 260, 4, 10)
     for i, c in enumerate("GLASS"):
         s.add(f"T{i + 1}", f"S_Crystal_Letter{c}", (10 + 10 * i, 17, 5), (5, 0, 3))
     for i, c in enumerate("REACH"):
@@ -86,7 +86,7 @@ def signs():
     s.add("Shard2", "S_Crystal_Shard", (30, 36, 6), (2, 6, 2))
     S["Crystal"] = s
     # ---------------------------------------------------------------- Thunderhead
-    s = Sign("S_Storm_Mast", (-92, 29.5, -130), 180, 260, 3, 8)
+    s = Sign("S_Storm_Mast", (-172, 29.5, 22), 270, 260, 3, 8)
     s.add("Word", "S_Storm_Word", (28, 26, 3), (29, 29, 4))
     s.add("Lit", "S_Storm_Lit", (28, 26, -1.2), (29, 29, 1), up="Word", hide=True)
     s.add("CloudL", "S_Storm_CloudL", (20, 35, 6), (10, 0, 4))
@@ -97,7 +97,7 @@ def signs():
     s.add("Cups", "S_Storm_Cups", (2.5, 30, 6.5), (7, 0, 7))
     S["Storm"] = s
     # ---------------------------------------------------------------- Pet Pods
-    s = Sign("S_Pods_Sign", (-71.5, 11.5, 22), 270, 200, 3, 9)
+    s = Sign("S_Pods_Sign", (-62, 11.5, -118.5), 180, 200, 3, 9)
     s.add("PostL", "S_Pods_Post", (3, -23, 5), still=True)
     s.add("PostR", "S_Pods_Post", (73, -23, 5), still=True)
     s.add("Egg", "S_Pods_Egg", (45, 8, 4), (7, 0, 6))
@@ -106,7 +106,7 @@ def signs():
     s.add("Lid", "S_Pods_Lid", (45, 14, 4), (7, 0, 6), up="Egg")
     S["Pods"] = s
     # ---------------------------------------------------------------- Fuse Pets
-    s = Sign("S_Fuse_Rail", (62.5, 14.5, 22), 90, 200, 2, 8)
+    s = Sign("S_Fuse_Rail", (-98, 14.5, -134.5), 180, 200, 2, 8)
     s.add("PostL", "S_Fuse_Post", (10, -29, 5.5), still=True)
     s.add("PostR", "S_Fuse_Post", (74, -29, 5.5), still=True)
     s.add("WordL", "S_Fuse_WordL", (19, 5, 5), (18, 1, 4))
@@ -118,7 +118,7 @@ def signs():
     # ---------------------------------------------------------------- Skills
     from S_Skills import CU, CY, STARS
     import math
-    s = Sign("S_Skills_Sign", (97.5, 26, 22), 90, 220, 3, 11)
+    s = Sign("S_Skills_Sign", (-120, 26, -135.5), 180, 220, 3, 11)
     s.add("PostL", "S_Skills_Post", (3, -52, 7), still=True)
     s.add("PostR", "S_Skills_Post", (49, -52, 7), still=True)
     s.add("Ring", "S_Skills_Ring", (CU, CY, 4), (27, 27, 2))
@@ -131,7 +131,7 @@ def signs():
     s.add("Comet", "S_Skills_Comet", (CU, CY + 1, -1), (8.5, 3.5, 2))
     S["Skills"] = s
     # ---------------------------------------------------------------- Top Players
-    s = Sign("S_Top_Sign", (0, 15, 136), 0, 260, 2, 9)
+    s = Sign("S_Top_Sign", (62, 15, -137), 180, 260, 2, 9)
     for n, u in ((1, 46), (2, 32.5), (3, 59.5)):
         s.add(f"Step{n}", f"S_Top_Step{n}", (u, 18, 7.5), (6, 0, 5))
     s.add("Crown", "S_Top_Crown", (46, 34, 7.5), (6, 0, 6))
@@ -139,7 +139,7 @@ def signs():
     s.add("FlagR", "S_Top_Flag", (87, 18, 8.5), (0, 4, 1), r=(0, 180, 0))
     S["Top"] = s
     # ---------------------------------------------------------------- Catch Pets
-    s = Sign("S_Catch_Sign", (48, 7.5, -143.5), 180, 260, 3, 9)
+    s = Sign("S_Catch_Sign", (0, 7.5, -207.5), 180, 260, 3, 9)
     s.add("PostL", "S_Catch_Post", (3, -15, 7.5), still=True)
     s.add("PostR", "S_Catch_Post", (53, -15, 7.5), still=True)
     from S_Catch import AU, AY

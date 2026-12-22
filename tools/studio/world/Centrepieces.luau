@@ -17,11 +17,17 @@ local Workspace = game:GetService("Workspace")
 local C = {}
 
 C.ORIGIN = {
-	Meadow = Vector3.new(-40, 125, -691),
-	Candy = Vector3.new(800, 165, -1168),
-	Crystal = Vector3.new(-800, 205, -1168),
-	Storm = Vector3.new(0, 265, -1648),
+	-- ring12: each on its island's summit, wherever Config.Islands puts the island
+	Meadow = Vector3.new(-88, 125, -851),
+	Candy = Vector3.new(848, 125, 22),
+	Crystal = Vector3.new(0, 125, 848),
+	Storm = Vector3.new(-848, 125, 22),
 }
+-- degrees about Y: the island's turn (Config.Islands.turn quarter turns clockwise). Pieces are drawn with the hub to the south.
+C.YAW = { Meadow = 0, Candy = -90, Crystal = -180, Storm = -270 }
+local function frame(islandId: string): CFrame
+	return CFrame.new(C.ORIGIN[islandId]) * CFrame.Angles(0, math.rad(C.YAW[islandId]), 0)
+end
 
 type Field = (x: number, y: number, z: number) -> number?
 
@@ -152,7 +158,7 @@ end
 -- One piece: the boxes merged into a single part, placed at origin * at.
 function C.piece(model: Model, name: string, boxes: { Box }, opts: { joint: Vector3?, at: CFrame?, neon: boolean?, jitter: number?, glass: number?, shadow: boolean? }?): BasePart?
 	local o: any = opts or {}
-	local base = CFrame.new(C.ORIGIN[model:GetAttribute("IslandId") :: string]) * (o.at or CFrame.identity)
+	local base = frame(model:GetAttribute("IslandId") :: string) * (o.at or CFrame.identity)
 	local parts: { BasePart } = {}
 	for _, b in boxes do
 		local p = Instance.new("Part")
@@ -255,7 +261,7 @@ function C.guardian(model: Model, name: string, creatureId: string, scale: numbe
 	end
 	g.Name = name
 	g:ScaleTo(scale)
-	g:PivotTo(CFrame.new(C.ORIGIN[model:GetAttribute("IslandId") :: string]) * at)
+	g:PivotTo(frame(model:GetAttribute("IslandId") :: string) * at)
 	g:SetAttribute("Piece", name)
 	g.Parent = model
 	return g
@@ -489,7 +495,7 @@ function builders.Candy(m: Model)
 	end
 
 	-- the giant lollipop, its face to spawn
-	local face = CFrame.new(0, 190, 0) * CFrame.Angles(0, math.atan2(-800, 1168), 0)
+	local face = CFrame.new(0, 190, 0) * CFrame.identity -- its face to the hub
 	C.piece(m, "Stick", { { p = Vector3.new(0, 146, 0), s = Vector3.new(6, 32, 6), c = 0xFFF6EC }, { p = Vector3.new(0, 158, 0), s = Vector3.new(26, 7, 9), c = 0xFF5FA2 }, { p = Vector3.new(0, 158, 0), s = Vector3.new(8, 9, 11), c = 0xE8427C } })
 	C.piece(m, "Lollipop", C.voxels(Vector3.new(-37, -37, -5), Vector3.new(37, 37, 5), 3.36, function(x, y, z)
 		local r, th = math.sqrt(x * x + y * y), math.atan2(y, x)
@@ -741,6 +747,7 @@ function C.build(islandId: string): (Model, string)
 	m.ModelStreamingMode = Enum.ModelStreamingMode.Persistent
 	m:SetAttribute("IslandId", islandId)
 	m:SetAttribute("Origin", C.ORIGIN[islandId])
+	m:SetAttribute("Yaw", C.YAW[islandId])
 	m.Parent = isl
 	builders[islandId](m)
 	local parts, tris = 0, 0
@@ -787,7 +794,7 @@ function C.balloons(): number
 		end, 4))
 		if u then
 			u:SetAttribute("Index", i)
-			u.CFrame = CFrame.new(({ 270, 520, -510, 420 })[i], ({ 150, 210, 230, 330 })[i], ({ -80, -620, -620, -1080 })[i])
+			u.CFrame = CFrame.new(({ 285, 285, -285, -300 })[i], ({ 150, 195, 170, 215 })[i], ({ -290, 330, 330, -290 })[i])
 		end
 	end
 	return #m:GetChildren()

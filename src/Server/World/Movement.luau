@@ -100,7 +100,7 @@ local function sample(player: Player, now: number)
 		or hum.FloorMaterial == Enum.Material.Air or gliding(player)
 	local prev = tr.pos or pos
 	local buffs = DataBridge.getPetBuffs(player)
-	local allowed = MovementLogic.resolve(Config.Movement, buffs.Speed, Config.Pets.caps.Speed, true)
+	local allowed = MovementLogic.resolve(Config.Movement, buffs.Speed, Config.Pets.caps.Speed, true, true) -- a bridge's run counts as legal everywhere: this only logs
 	local verdict, speed = MovementLogic.sanityStep(tr.sanity, {
 		dx = pos.X - prev.X, dy = pos.Y - prev.Y, dz = pos.Z - prev.Z, dt = now - tr.at, allowed = allowed, skip = skip,
 	}, now, Config.Movement)

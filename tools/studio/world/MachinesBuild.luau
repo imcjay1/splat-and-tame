@@ -32,7 +32,7 @@ local SWAP: { { string } } = {
 }
 
 -- Pieces with no old art under them. Hub floor is y 0.
-M.PODIUM = CFrame.new(0, 0, 121) -- before the TOP PLAYERS boards at z 136, facing up the street
+M.PODIUM = CFrame.new(62, 0, -121) * CFrame.Angles(0, math.pi, 0) -- before the TOP PLAYERS boards at z -137 (ring12), facing the street
 local FOUNTAIN = Vector3.new(0, 0, 22)
 M.STORE = CFrame.lookAt(Vector3.new(20, 0, 46), Vector3.new(FOUNTAIN.X, 0, FOUNTAIN.Z)) -- the corner of the square, clear of the lantern at (30, 0, 40)
 M.STORE_SIDE = 13.5 -- studs from the hero to each small podium beside it

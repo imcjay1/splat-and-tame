@@ -368,7 +368,7 @@ local function posts(holder: Instance): number
 		local m = newSign("Post", "FingerPost12_" .. i, base, holder)
 		m:SetAttribute("Seed", i * 0.45)
 		prop(m, "Post", "S_Way_Post", base, S.post.Post)
-		for name, goal in { ArmCatch = Vector3.new(0, 0, -1), ArmPods = Vector3.new(0, 0, if plot.z < 22 then 1 else -1) } do
+		for name, goal in { ArmCatch = Vector3.new(0, 0, -1), ArmPods = Vector3.new(0, 0, -1) } do
 			local spec = S.post[name]
 			local world = CFrame.fromMatrix(base * v3(spec.j), -goal, Vector3.yAxis, (-goal):Cross(Vector3.yAxis))
 			piece(m, name, "S_Way_" .. name, world, CFrame.new(v3(spec.p) - v3(spec.j)))

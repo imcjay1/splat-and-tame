@@ -3,6 +3,7 @@
 local t = require("./lib/t")
 local Zones = require("../src/Server/World/StageZoneLogic")
 local GateLogic = require("../src/Server/World/GateLogic")
+local Bridge = require("../src/Server/World/BridgeLogic")
 local Stages = require("../src/Shared/Config/Stages") :: { any }
 local Islands = require("../src/Shared/Config/Islands") :: { any }
 
@@ -15,7 +16,8 @@ end
 local function centre(st: any): (number, number)
 	local isl = islandById[st.island]
 	local cs = isl.cellSize
-	return isl.origin.x + (st.cell.col + 0.5) * cs, isl.origin.z + (st.cell.row + 0.5) * cs
+	local col, row = Zones.turnCell(st.cell.col, st.cell.row, isl.turn)
+	return isl.origin.x + (col + 0.5) * cs, isl.origin.z + (row + 0.5) * cs
 end
 
 t.test("80 stage zones are built, in order", function()
@@ -39,8 +41,9 @@ t.test("cell corners just inside locate to the same stage, just outside to a nei
 	for _, st in Stages do
 		local isl = islandById[st.island]
 		local cs = isl.cellSize
-		local x0 = isl.origin.x + st.cell.col * cs
-		local z0 = isl.origin.z + st.cell.row * cs
+		local col, row = Zones.turnCell(st.cell.col, st.cell.row, isl.turn)
+		local x0 = isl.origin.x + col * cs
+		local z0 = isl.origin.z + row * cs
 		local a = Zones.locate(map, x0 + 0.01, z0 + 0.01)
 		t.ok(a ~= nil and a.id == st.id, st.id .. " north-west corner")
 		local b = Zones.locate(map, x0 + cs - 0.01, z0 + 0.01)
@@ -72,8 +75,9 @@ t.test("massif cells are not any stage", function()
 		if isl.id ~= "Home" then
 			local cs = isl.cellSize
 			for _, cell in { { 1, 1 }, { 1, 2 }, { 1, 3 }, { 2, 3 } } do
-				local x = isl.origin.x + (cell[1] + 0.5) * cs
-				local z = isl.origin.z + (cell[2] + 0.5) * cs
+				local col, row = Zones.turnCell(cell[1], cell[2], isl.turn)
+				local x = isl.origin.x + (col + 0.5) * cs
+				local z = isl.origin.z + (row + 0.5) * cs
 				t.eq(Zones.locate(map, x, z), nil, isl.id .. " cell " .. cell[1] .. "," .. cell[2])
 			end
 		end
@@ -86,8 +90,39 @@ t.test("hub, bridge gap and the void", function()
 	t.eq((Zones.locate(map, 143.9, -143.9) :: any).id, "Home")
 	t.eq(Zones.locate(map, 0, -200), nil, "the Puff Bridge gap is neither")
 	t.eq(Zones.locate(map, 5000, 5000), nil)
-	t.eq(Zones.locate(map, 0, -300) :: any ~= nil, true, "Meadow_01 cell starts at z -368")
-	t.eq((Zones.locate(map, 0, -300) :: any).id, "Meadow_01")
+	-- ring12: straight out along each arm of the hub's cross, the first stage of that arm's island
+	t.eq((Zones.locate(map, 0, -404) :: any).id, "Meadow_01")
+	t.eq((Zones.locate(map, 404, 22) :: any).id, "Candy_01")
+	t.eq((Zones.locate(map, 0, 404) :: any).id, "Crystal_01")
+	t.eq((Zones.locate(map, -404, 22) :: any).id, "Storm_01")
+end)
+
+t.test("ring12: one island off each arm, level with the hub, the same distance off, its bridge on the arm's middle line", function()
+	local arm = { Meadow = { 0, -1 }, Candy = { 1, 0 }, Crystal = { 0, 1 }, Storm = { -1, 0 } }
+	for _, isl in Islands do
+		local d = arm[isl.id]
+		if d then
+			t.eq(isl.origin.y, 0, isl.id)
+			local b = isl.bridge
+			local far = b.to.x * d[1] + b.to.z * d[2]
+			t.eq(far, 400, isl.id .. " stands 400 from the middle")
+			t.ok((b.from.x == b.to.x) ~= (b.from.z == b.to.z), "straight")
+			t.eq(if d[1] ~= 0 then b.to.z else b.to.x, if d[1] ~= 0 then 22 else 0, "on the arm")
+			local e = Zones.entryPoint(map, isl.id .. "_01", nil) :: any
+			t.eq(e.x * d[1] + e.z * d[2], 400 + Zones.ENTRY_INSET, "you arrive on the side the bridge lands on")
+		end
+	end
+end)
+
+t.test("ring12: on a bridge or not", function()
+	local list = Bridge.list(Islands)
+	t.eq(#list, 4)
+	for _, p in { { 0, 3, -250 }, { 300, 3, 22 }, { 5, 3, 390 }, { -210, 3, 30 } } do
+		t.eq(Bridge.on(list, p[1], p[2], p[3]), true, p[1] .. "," .. p[3])
+	end
+	for _, p in { { 0, 3, 22 }, { 40, 3, -250 }, { 0, -30, -250 }, { 0, 3, -420 }, { 300, 3, 60 } } do
+		t.eq(Bridge.on(list, p[1], p[2], p[3]), false, p[1] .. "," .. p[3])
+	end
 end)
 
 t.test("depth is 0 on an edge and grows inward", function()
@@ -116,8 +151,8 @@ t.test("pushback from a locked stage lands inside the previous stage, never in a
 		end
 		local tg = Zones.pushbackTarget(map, locked.id, unlocked, nil)
 		if locked.index == 1 then
-			-- first stage of an island: previous island's highest stage entry
-			t.eq(tg.kind, "Stage", locked.id)
+			-- first stage of an island: back over its bridge, to the hub (ring12)
+			t.eq(tg.kind, "Home", locked.id)
 		end
 		if tg.kind == "Stage" then
 			local z = Zones.locate(map, tg.x, tg.z)
@@ -134,15 +169,15 @@ t.test("pushback from a locked stage lands inside the previous stage, never in a
 end)
 
 t.test("pushback target sits on the gate edge side, near the shared edge", function()
-	-- Meadow_02 (col 1,row 4) back to Meadow_01 (col 2,row 4): shared edge is x = -64
+	-- Meadow_02 (col 1,row 4) back to Meadow_01 (col 2,row 4): shared edge is x = -112
 	local tg = Zones.pushbackTarget(map, "Meadow_02", function(id) return id == "Meadow_01" end, nil)
 	t.eq(tg.stageId, "Meadow_01")
-	t.near(tg.x, -64 + Zones.PUSH_INSET, 1e-9)
-	t.near(tg.z, -880 + 4.5 * 128, 1e-9)
+	t.near(tg.x, -112 + Zones.PUSH_INSET, 1e-9)
+	t.near(tg.z, -1040 + 4.5 * 128, 1e-9)
 end)
 
 t.test("a gate hint moves the lateral coordinate, but only within 40 studs of the middle", function()
-	local mid = -880 + 4.5 * 128
+	local mid = -1040 + 4.5 * 128
 	local near = Zones.pushbackTarget(map, "Meadow_02", function(id) return id == "Meadow_01" end, { x = 0, z = mid + 10 })
 	t.near(near.z, mid + 10, 1e-9)
 	local far = Zones.pushbackTarget(map, "Meadow_02", function(id) return id == "Meadow_01" end, { x = 0, z = mid + 900 })
@@ -163,14 +198,12 @@ t.test("previous stage not unlocked: falls back to the highest unlocked stage, t
 	t.eq(unknown.kind, "Home")
 end)
 
-t.test("first stage of a later island is pushed back to the highest unlocked stage of the island below", function()
+t.test("first stage of a later island: back to the hub, where its bridge starts (ring12)", function()
 	local tg = Zones.pushbackTarget(map, "Candy_01", function(id)
 		local z = map.byId[id]
 		return z ~= nil and z.order <= 20
 	end, nil)
-	t.eq(tg.kind, "Stage")
-	t.eq(tg.stageId, "Meadow_20")
-	t.eq((Zones.locate(map, tg.x, tg.z) :: any).id, "Meadow_20")
+	t.eq(tg.kind, "Home")
 end)
 
 t.test("entry points land on the stage they are for (all 80)", function()

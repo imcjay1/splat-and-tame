@@ -21,7 +21,7 @@ export type Zone = {
 	order: number, -- Stage.order, 0 at the hub
 	index: number, -- 1..20 within the island, 0 at the hub
 	floorY: number, -- world Y of the pad floor
-	cell: { col: number, row: number },
+	cell: { col: number, row: number }, -- as in Config.Stages, before the island's turn
 	rect: Rect, -- world x/z bounds; the Summit covers two cells
 }
 
@@ -32,7 +32,8 @@ export type IslandGrid = {
 	minZ: number,
 	maxZ: number,
 	cellSize: number,
-	grid: { [number]: Zone }, -- row * GRID + col + 1; massif cells are absent
+	turn: number, -- quarter turns clockwise (Config.Islands.turn)
+	grid: { [number]: Zone }, -- row * GRID + col + 1 of the WORLD cell; massif cells are absent
 }
 
 export type Map = {
@@ -63,6 +64,21 @@ local function inRect(r: Rect, x: number, z: number): boolean
 	return x >= r.minX and x < r.maxX and z >= r.minZ and z < r.maxZ
 end
 
+-- A config cell on an island laid down `turn` quarter turns clockwise -> its cell in the world (columns +x, rows +z).
+-- Same as CFrame.Angles(0, -turn * 90 degrees, 0) about the island's middle: 0 puts the south side south, 1 west,
+-- 2 north, 3 east.
+function StageZoneLogic.turnCell(col: number, row: number, turn: number?): (number, number)
+	local k = (turn or 0) % 4
+	if k == 1 then
+		return GRID - 1 - row, col
+	elseif k == 2 then
+		return GRID - 1 - col, GRID - 1 - row
+	elseif k == 3 then
+		return row, GRID - 1 - col
+	end
+	return col, row
+end
+
 function StageZoneLogic.build(islands: { any }, stages: { any }): Map
 	local map: Map = { zones = {}, byId = {}, byOrder = {}, islands = {}, hub = nil }
 	local gridById: { [string]: IslandGrid } = {}
@@ -82,7 +98,7 @@ function StageZoneLogic.build(islands: { any }, stages: { any }): Map
 				id = isl.id,
 				minX = isl.origin.x, minZ = isl.origin.z,
 				maxX = isl.origin.x + GRID * isl.cellSize, maxZ = isl.origin.z + GRID * isl.cellSize,
-				cellSize = isl.cellSize, grid = {},
+				cellSize = isl.cellSize, turn = (isl.turn or 0) % 4, grid = {},
 			}
 			table.insert(map.islands, g)
 			gridById[isl.id] = g
@@ -94,22 +110,22 @@ function StageZoneLogic.build(islands: { any }, stages: { any }): Map
 		local g = gridById[st.island]
 		if isl and g then
 			local cs = isl.cellSize
-			local rect: Rect = {
-				minX = isl.origin.x + st.cell.col * cs, maxX = isl.origin.x + (st.cell.col + 1) * cs,
-				minZ = isl.origin.z + st.cell.row * cs, maxZ = isl.origin.z + (st.cell.row + 1) * cs,
-			}
 			local summit = st.index == StageZoneLogic.SUMMIT_INDEX
-			if summit then
-				rect.maxZ += cs
+			local col, row = StageZoneLogic.turnCell(st.cell.col, st.cell.row, g.turn)
+			local col2, row2 = col, row
+			if summit then -- the cell one row south of its own, before the turn
+				col2, row2 = StageZoneLogic.turnCell(st.cell.col, st.cell.row + 1, g.turn)
 			end
+			local rect: Rect = {
+				minX = isl.origin.x + math.min(col, col2) * cs, maxX = isl.origin.x + (math.max(col, col2) + 1) * cs,
+				minZ = isl.origin.z + math.min(row, row2) * cs, maxZ = isl.origin.z + (math.max(row, row2) + 1) * cs,
+			}
 			local zone: Zone = {
 				id = st.id, kind = "Stage", islandId = st.island, order = st.order, index = st.index,
 				floorY = isl.origin.y + st.floorY, cell = { col = st.cell.col, row = st.cell.row }, rect = rect,
 			}
-			g.grid[st.cell.row * GRID + st.cell.col + 1] = zone
-			if summit then
-				g.grid[(st.cell.row + 1) * GRID + st.cell.col + 1] = zone
-			end
+			g.grid[row * GRID + col + 1] = zone
+			g.grid[row2 * GRID + col2 + 1] = zone
 			table.insert(map.zones, zone)
 			map.byId[st.id] = zone
 			map.byOrder[st.order] = zone
@@ -189,7 +205,7 @@ function StageZoneLogic.edgePoint(inside: Zone, other: Zone, inset: number, hint
 end
 
 -- Where a player arrives on a stage when there is no Waypoint part: just inside the gate they came
--- through (the edge shared with the previous stage), or the south edge for an island's first stage.
+-- through (the edge shared with the previous stage), or the side the bridge lands on for an island's first stage.
 function StageZoneLogic.entryPoint(map: Map, stageId: string, gateHint: number?): Vec?
 	local zone = map.byId[stageId]
 	if not zone or zone.kind ~= "Stage" then
@@ -203,7 +219,21 @@ function StageZoneLogic.entryPoint(map: Map, stageId: string, gateHint: number?)
 		end
 	end
 	local r = zone.rect
-	return { x = (r.minX + r.maxX) / 2, y = zone.floorY, z = r.maxZ - StageZoneLogic.ENTRY_INSET }
+	local turn = 0
+	for _, g in map.islands do
+		if g.id == zone.islandId then
+			turn = g.turn
+		end
+	end
+	local midX, midZ, inset = (r.minX + r.maxX) / 2, (r.minZ + r.maxZ) / 2, StageZoneLogic.ENTRY_INSET
+	if turn == 1 then
+		return { x = r.minX + inset, y = zone.floorY, z = midZ }
+	elseif turn == 2 then
+		return { x = midX, y = zone.floorY, z = r.minZ + inset }
+	elseif turn == 3 then
+		return { x = r.maxX - inset, y = zone.floorY, z = midZ }
+	end
+	return { x = midX, y = zone.floorY, z = r.maxZ - inset }
 end
 
 function StageZoneLogic.hubCentre(map: Map): Vec
@@ -216,11 +246,14 @@ end
 
 -- Where to put a player found inside a locked stage. First choice: the edge of the previous stage
 -- (the side of the gate they should be on). If that stage is not unlocked or not adjacent: the entry
--- of the highest unlocked stage below. Last resort: the hub (the runtime swaps in the plot Spawn).
+-- of the highest unlocked stage below. An island's first stage, and the last resort: the hub (the runtime swaps in the
+-- plot Spawn).
 -- Never returns a point inside a locked stage.
 function StageZoneLogic.pushbackTarget(map: Map, fromStageId: string, isUnlocked: (string) -> boolean, gate: { x: number, z: number }?): Target
 	local zone = map.byId[fromStageId]
-	if zone and zone.kind == "Stage" then
+	-- ring12: an island's first stage is reached over its bridge from the hub, so that is the side to go back to (the
+	-- stage before it is on another island)
+	if zone and zone.kind == "Stage" and zone.index > 1 then
 		for o = zone.order - 1, 1, -1 do
 			local prev = map.byOrder[o]
 			if prev and isUnlocked(prev.id) then

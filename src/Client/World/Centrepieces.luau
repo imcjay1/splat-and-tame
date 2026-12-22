@@ -38,7 +38,8 @@ local function collect(id: string, model: Model): Scene?
 	if typeof(origin) ~= "Vector3" then
 		return nil
 	end
-	local base = CFrame.new(origin)
+	local yaw = model:GetAttribute("Yaw") -- degrees: the island's turn (ring12)
+	local base = CFrame.new(origin) * CFrame.Angles(0, rad(if type(yaw) == "number" then yaw else 0), 0)
 	local sc: Scene = {
 		id = id, model = model, origin = origin, base = base, movers = {}, rigs = {}, parts = {}, cfs = {}, due = 0, beat = -1,
 		emitter = nil, ring = nil, ringSize = Vector3.zero, beams = {}, bolts = {}, rockets = {}, ready = true,
@@ -85,7 +86,7 @@ local function effects(sc: Scene, folder: Instance)
 	p.Name = "CentrepieceFx_" .. sc.id
 	p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.Transparency = true, false, false, false, 1
 	p.Size = Vector3.new(16, 6, 16)
-	p.CFrame = CFrame.new(sc.origin + look[3])
+	p.CFrame = sc.base * CFrame.new(look[3])
 	p.Parent = folder
 	local e = Instance.new("ParticleEmitter")
 	e.Enabled = false

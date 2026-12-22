@@ -39,10 +39,13 @@ t.test("the nine names of the hub, each once, looking the right way", function()
 		n += 1
 	end
 	t.eq(n, 9)
-	-- looking towards the street or the square: islands and bridge south (180), shop east (270), forge and shrine west (90)
-	t.eq(Spec.Pods.yaw, 270); t.eq(Spec.Fuse.yaw, 90); t.eq(Spec.Skills.yaw, 90); t.eq(Spec.Top.yaw, 0); t.eq(Spec.Catch.yaw, 180)
+	-- ring12: the terrace's signs look south over it (180); each island's sign looks back down its arm at the fountain
+	for _, id in { "Pods", "Fuse", "Skills", "Top", "Catch" } do
+		t.eq(Spec[id].yaw, 180, id)
+	end
+	local back = { Meadow = 180, Candy = 90, Crystal = 0, Storm = 270 }
 	for _, id in { "Meadow", "Candy", "Crystal", "Storm" } do
-		t.eq(Spec[id].yaw, 180)
+		t.eq(Spec[id].yaw, back[id], id)
 		t.ok(Spec[id].pos[2] >= 29, id .. " leaves the portal (29 studs) free")
 	end
 end)
@@ -55,7 +58,7 @@ t.test("the paw trail runs to the bridge and keeps clear of the fountain and the
 		t.ok(math.sqrt((p.x - 30) ^ 2 + (p.z - 40) ^ 2) > 13, "print " .. i .. " under a store podium")
 	end
 	local last = prints[#prints]
-	t.ok(math.abs(last.x - 48) < 8 and last.z < -126, "it ends at the bridge mouth")
+	t.ok(math.abs(last.x) < 8 and last.z < -138, "it ends on Puffmeadow's landing")
 end)
 
 t.test("a finger post stands at every plot, off the paths, the podiums and the lanterns", function()

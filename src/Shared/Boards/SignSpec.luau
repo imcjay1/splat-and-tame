@@ -10,7 +10,7 @@ export type Sign = { pos: { number }, yaw: number, radius: number, cost: number,
 
 local SignSpec: { [string]: Sign } = {
 	Meadow = {
-		pos = { 16, 29.5, -130 }, yaw = 180, radius = 260, cost = 3, period = 12,
+		pos = { 0, 29.5, -172 }, yaw = 180, radius = 260, cost = 3, period = 12,
 		parts = {
 			{ name = "Main", kit = "S_Meadow_Sign", j = { 0, 0, 0 }, o = { 0, 0, 0 }, still = true },
 			{ name = "Petal1", kit = "S_Meadow_Petal", j = { 8, 12.5, 0.9 }, o = { 0, 1.1, 0 } },
@@ -32,7 +32,7 @@ local SignSpec: { [string]: Sign } = {
 		},
 	},
 	Candy = {
-		pos = { -20, 29.5, -130 }, yaw = 180, radius = 260, cost = 3, period = 9,
+		pos = { 172, 29.5, 22 }, yaw = 90, radius = 260, cost = 3, period = 9,
 		parts = {
 			{ name = "Main", kit = "S_Candy_Sign", j = { 0, 0, 0 }, o = { 0, 0, 0 }, still = true },
 			{ name = "L1", kit = "S_Candy_LetterS", j = { -8, 9.1, 0.5 }, o = { 0, 0, 0 } },
@@ -50,7 +50,7 @@ local SignSpec: { [string]: Sign } = {
 		},
 	},
 	Crystal = {
-		pos = { -56, 29.5, -130 }, yaw = 180, radius = 260, cost = 4, period = 10,
+		pos = { 0, 29.5, 172 }, yaw = 0, radius = 260, cost = 4, period = 10,
 		parts = {
 			{ name = "Main", kit = "S_Crystal_Sign", j = { 0, 0, 0 }, o = { 0, 0, 0 }, still = true },
 			{ name = "T1", kit = "S_Crystal_LetterG", j = { -10, 8.5, 1 }, o = { 0, 0, 0 } },
@@ -75,7 +75,7 @@ local SignSpec: { [string]: Sign } = {
 		},
 	},
 	Storm = {
-		pos = { -92, 29.5, -130 }, yaw = 180, radius = 260, cost = 3, period = 8,
+		pos = { -172, 29.5, 22 }, yaw = 270, radius = 260, cost = 3, period = 8,
 		parts = {
 			{ name = "Main", kit = "S_Storm_Mast", j = { 0, 0, 0 }, o = { 0, 0, 0 }, still = true },
 			{ name = "Word", kit = "S_Storm_Word", j = { -2, 13, 1.5 }, o = { 0, -14.5, 0 } },
@@ -92,7 +92,7 @@ local SignSpec: { [string]: Sign } = {
 		},
 	},
 	Pods = {
-		pos = { -71.5, 11.5, 22 }, yaw = 270, radius = 200, cost = 3, period = 9,
+		pos = { -62, 11.5, -118.5 }, yaw = 180, radius = 200, cost = 3, period = 9,
 		parts = {
 			{ name = "Main", kit = "S_Pods_Sign", j = { 0, 0, 0 }, o = { 0, 0, 0 }, still = true },
 			{ name = "PostL", kit = "S_Pods_Post", j = { -17.5, -11.5, 0 }, o = { 0, 0, 0 }, still = true },
@@ -104,7 +104,7 @@ local SignSpec: { [string]: Sign } = {
 		},
 	},
 	Fuse = {
-		pos = { 62.5, 14.5, 22 }, yaw = 90, radius = 200, cost = 2, period = 8,
+		pos = { -98, 14.5, -134.5 }, yaw = 180, radius = 200, cost = 2, period = 8,
 		parts = {
 			{ name = "Main", kit = "S_Fuse_Rail", j = { 0, 0, 0 }, o = { 0, 0, 0 }, still = true },
 			{ name = "PostL", kit = "S_Fuse_Post", j = { -16, -14.5, -0.25 }, o = { 0, 0, 0 }, still = true },
@@ -117,7 +117,7 @@ local SignSpec: { [string]: Sign } = {
 		},
 	},
 	Skills = {
-		pos = { 97.5, 26, 22 }, yaw = 90, radius = 220, cost = 3, period = 11,
+		pos = { -120, 26, -135.5 }, yaw = 180, radius = 220, cost = 3, period = 11,
 		parts = {
 			{ name = "Main", kit = "S_Skills_Sign", j = { 0, 0, 0 }, o = { 0, 0, 0 }, still = true },
 			{ name = "PostL", kit = "S_Skills_Post", j = { -11.5, -26, -1.5 }, o = { 0, 0, 0 }, still = true },
@@ -137,7 +137,7 @@ local SignSpec: { [string]: Sign } = {
 		},
 	},
 	Top = {
-		pos = { 0, 15, 136 }, yaw = 0, radius = 260, cost = 2, period = 9,
+		pos = { 62, 15, -137 }, yaw = 180, radius = 260, cost = 2, period = 9,
 		parts = {
 			{ name = "Main", kit = "S_Top_Sign", j = { 0, 0, 0 }, o = { 0, 0, 0 }, still = true },
 			{ name = "Step1", kit = "S_Top_Step1", j = { 0, 9, -0.75 }, o = { 0, 0, 0 } },
@@ -149,7 +149,7 @@ local SignSpec: { [string]: Sign } = {
 		},
 	},
 	Catch = {
-		pos = { 48, 7.5, -143.5 }, yaw = 180, radius = 260, cost = 3, period = 9,
+		pos = { 0, 7.5, -207.5 }, yaw = 180, radius = 260, cost = 3, period = 9,
 		parts = {
 			{ name = "Main", kit = "S_Catch_Sign", j = { 0, 0, 0 }, o = { 0, 0, 0 }, still = true },
 			{ name = "PostL", kit = "S_Catch_Post", j = { -12.5, -7.5, -0.75 }, o = { 0, 0, 0 }, still = true },
