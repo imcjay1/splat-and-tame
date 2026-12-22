@@ -1,0 +1,110 @@
+{
+  "name": "M_Index_Ribbon",
+  "kitId": "M_Index_Ribbon",
+  "def": "tools/voxel/defs/machines/M_Index.py",
+  "variant": "Ribbon",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 20,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    40,
+    12
+  ],
+  "span": 40,
+  "footprintStuds": [
+    10.0,
+    20.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    1.0,
+    3.5,
+    0.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -11.75,
+    -1.75
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 20,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 13,
+  "roles": [
+    "berry"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Index_Ribbon",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 20,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        1.0,
+        3.5,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        11.75,
+        1.75
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "6c83e548360ff13d",
+  "glbHash": "db36237266661c14",
+  "textureHash": {},
+  "spec": {},
+  "sockets": {
+    "plateFront": {
+      "face": "Front",
+      "sizeStuds": [
+        8,
+        5
+      ],
+      "centreStuds": [
+        0,
+        8.5,
+        -3
+      ],
+      "note": "as P_IndexBoard"
+    }
+  },
+  "files": {
+    "glb": "assets/kit/meshes/M_Index_Ribbon.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "name": "M_SpawnPad_Ring",
+  "kitId": "M_SpawnPad_Ring",
+  "def": "tools/voxel/defs/machines/M_SpawnPad.py",
+  "variant": "Ring",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 176,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    32,
+    4,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    8.0,
+    1.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    0.25,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.375,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 176,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 64,
+  "roles": [
+    "gold",
+    "gold.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_SpawnPad_Ring",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 176,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        0.25,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        0.375,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "3265db283c9d5f86",
+  "glbHash": "ee7194ad544f3d43",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_SpawnPad_Ring.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

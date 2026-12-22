@@ -1,0 +1,99 @@
+{
+  "name": "M_StoreB_Body",
+  "kitId": "M_StoreB_Body",
+  "def": "tools/voxel/defs/machines/M_StoreB.py",
+  "variant": "Body",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 350,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    8,
+    16
+  ],
+  "span": 16,
+  "footprintStuds": [
+    8.0,
+    4.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    2.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -1.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 350,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 682,
+  "roles": [
+    "accent2",
+    "accent2.light",
+    "gold",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_StoreB_Body",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 350,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        8.0,
+        2.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "28fcc41f793f6167",
+  "glbHash": "c21f55eee93f0290",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_StoreB_Body.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

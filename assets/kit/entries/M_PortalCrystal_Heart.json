@@ -1,0 +1,98 @@
+{
+  "name": "M_PortalCrystal_Heart",
+  "kitId": "M_PortalCrystal_Heart",
+  "def": "tools/voxel/defs/machines/M_PortalCrystal.py",
+  "variant": "Heart",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 60,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "crystal_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    58,
+    12
+  ],
+  "span": 58,
+  "footprintStuds": [
+    24.0,
+    29.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    2.0,
+    3.0,
+    2.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -26.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 60,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 80,
+  "roles": [
+    "glow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PortalCrystal_Heart_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 60,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        2.0,
+        3.0,
+        2.0
+      ],
+      "centre": [
+        0.0,
+        26.5,
+        0.0
+      ],
+      "colour": {
+        "crystal_a": "#9AD8FF"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "30be048490de9af3",
+  "glbHash": "918daf60c928b9a2",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PortalCrystal_Heart.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

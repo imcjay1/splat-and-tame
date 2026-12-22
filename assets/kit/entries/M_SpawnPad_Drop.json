@@ -1,0 +1,97 @@
+{
+  "name": "M_SpawnPad_Drop",
+  "kitId": "M_SpawnPad_Drop",
+  "def": "tools/voxel/defs/machines/M_SpawnPad.py",
+  "variant": "Drop",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 38,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    32,
+    4,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    8.0,
+    1.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    0.75,
+    0.5,
+    0.75
+  ],
+  "pivotOffset": [
+    -0.125,
+    -0.25,
+    3.625
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 38,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 13,
+  "roles": [
+    "accent",
+    "accent.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_SpawnPad_Drop",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 38,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        0.75,
+        0.5,
+        0.75
+      ],
+      "centre": [
+        0.125,
+        0.25,
+        -3.625
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "bc30c0cf695bf760",
+  "glbHash": "ed8f53f0ea74b00f",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_SpawnPad_Drop.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

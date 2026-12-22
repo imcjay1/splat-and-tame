@@ -1,0 +1,126 @@
+{
+  "name": "M_Gift_Body",
+  "kitId": "M_Gift_Body",
+  "def": "tools/voxel/defs/machines/M_Gift.py",
+  "variant": "Body",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 202,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    22,
+    12
+  ],
+  "span": 22,
+  "footprintStuds": [
+    6.0,
+    11.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    6.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 202,
+  "budget": 1100,
+  "overBudget": false,
+  "voxelCount": 1332,
+  "roles": [
+    "accent",
+    "accent.light",
+    "accent.shade",
+    "glow",
+    "gold",
+    "ink",
+    "scorch",
+    "snow",
+    "stone",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Gift_Body",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 194,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.0,
+        6.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_Gift_Body_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 8,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        4.0,
+        0.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "colour": {
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "a37f7f64fbc21bf6",
+  "glbHash": "021fbdecbd7cf9cc",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Gift_Body.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

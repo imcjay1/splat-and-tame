@@ -1,0 +1,122 @@
+{
+  "name": "M_FireRate_Bucket",
+  "kitId": "M_FireRate_Bucket",
+  "def": "tools/voxel/defs/machines/M_FireRate.py",
+  "variant": "Bucket",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 210,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    30,
+    12
+  ],
+  "span": 30,
+  "footprintStuds": [
+    10.0,
+    15.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    3.5,
+    3.0
+  ],
+  "pivotOffset": [
+    -3.5,
+    -11.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 210,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 172,
+  "roles": [
+    "jelly",
+    "jelly.light",
+    "metal",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_FireRate_Bucket",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 124,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.0,
+        2.0,
+        3.0
+      ],
+      "centre": [
+        3.5,
+        11.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_FireRate_Bucket_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 86,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "centre": [
+        3.5,
+        12.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "82acb7b549222aca",
+  "glbHash": "8b9856b18f2007e9",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_FireRate_Bucket.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

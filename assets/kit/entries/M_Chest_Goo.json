@@ -1,0 +1,101 @@
+{
+  "name": "M_Chest_Goo",
+  "kitId": "M_Chest_Goo",
+  "def": "tools/voxel/defs/machines/M_Chest.py",
+  "variant": "Goo",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 72,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    20,
+    20,
+    16
+  ],
+  "span": 20,
+  "footprintStuds": [
+    5.0,
+    5.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    3.5,
+    1.0,
+    2.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 72,
+  "budget": 700,
+  "overBudget": false,
+  "voxelCount": 377,
+  "roles": [
+    "accent",
+    "accent.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Chest_Goo",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 72,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.5,
+        1.0,
+        2.5
+      ],
+      "centre": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "c1bbf2f26394dcac",
+  "glbHash": "d60566163b4976e6",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Chest_Goo.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

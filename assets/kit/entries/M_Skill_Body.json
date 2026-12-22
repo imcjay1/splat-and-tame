@@ -1,0 +1,103 @@
+{
+  "name": "M_Skill_Body",
+  "kitId": "M_Skill_Body",
+  "def": "tools/voxel/defs/machines/M_Skill.py",
+  "variant": "Body",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 1002,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    56,
+    24
+  ],
+  "span": 56,
+  "footprintStuds": [
+    12.0,
+    28.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    9.5,
+    12.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -4.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 1002,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 3260,
+  "roles": [
+    "gold",
+    "gold.dark",
+    "ink.light",
+    "sky",
+    "sky.light",
+    "sky.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Skill_Body",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 1002,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        12.0,
+        9.5,
+        12.0
+      ],
+      "centre": [
+        0.0,
+        4.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "eb01fda432e3f2cf",
+  "glbHash": "b6d739c8c6e1966b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Skill_Body.glb"
+  },
+  "timings": {
+    "build": 0.007,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

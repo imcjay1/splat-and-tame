@@ -1,0 +1,120 @@
+{
+  "name": "M_Podium123_Cannon",
+  "kitId": "M_Podium123_Cannon",
+  "def": "tools/voxel/defs/machines/M_Podium123.py",
+  "variant": "Cannon",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 180,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    56,
+    30,
+    16
+  ],
+  "span": 56,
+  "footprintStuds": [
+    28.0,
+    15.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    4.5,
+    3.0
+  ],
+  "pivotOffset": [
+    12.0,
+    -3.25,
+    -0.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 180,
+  "budget": 2200,
+  "overBudget": false,
+  "voxelCount": 208,
+  "roles": [
+    "gold",
+    "ink",
+    "ink.light",
+    "jelly",
+    "jelly_blue",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Podium123_Cannon",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 148,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        4.5,
+        3.0
+      ],
+      "centre": [
+        -12.0,
+        3.25,
+        0.5
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_Podium123_Cannon_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 32,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        2.0,
+        3.0,
+        2.0
+      ],
+      "centre": [
+        -12.0,
+        3.5,
+        0.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "e76742b54fd926e4",
+  "glbHash": "007120ce169d8ec8",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Podium123_Cannon.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.005,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

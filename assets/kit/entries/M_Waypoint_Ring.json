@@ -1,0 +1,126 @@
+{
+  "name": "M_Waypoint_Ring",
+  "kitId": "M_Waypoint_Ring",
+  "def": "tools/voxel/defs/machines/M_Waypoint.py",
+  "variant": "Ring",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 264,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    32,
+    4,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    8.0,
+    1.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    0.25,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.875,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 264,
+  "budget": 700,
+  "overBudget": false,
+  "voxelCount": 272,
+  "roles": [
+    "glow",
+    "stone"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Waypoint_Ring",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 224,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.0,
+        0.25,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        0.875,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_Waypoint_Ring_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 40,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        6.0,
+        0.25,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        0.875,
+        0.0
+      ],
+      "colour": {
+        "hub": "#FFE9A0",
+        "meadow_a": "#FFE9A0",
+        "candy_a": "#8FF0D0",
+        "crystal_a": "#9AD8FF",
+        "storm_a": "#3FE0D0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "d4afc9137647a7f1",
+  "glbHash": "471d375002e3c13b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Waypoint_Ring.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "name": "M_Chest_Lid",
+  "kitId": "M_Chest_Lid",
+  "def": "tools/voxel/defs/machines/M_Chest.py",
+  "variant": "Lid",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 176,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    20,
+    20,
+    16
+  ],
+  "span": 20,
+  "footprintStuds": [
+    5.0,
+    5.0,
+    4.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    1.5,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -2.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 176,
+  "budget": 700,
+  "overBudget": false,
+  "voxelCount": 1444,
+  "roles": [
+    "gold",
+    "metal",
+    "metal.light",
+    "wood",
+    "wood.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Chest_Lid",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 176,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        1.5,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        2.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "58550281d7c8f22d",
+  "glbHash": "79caecf06410b673",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Chest_Lid.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

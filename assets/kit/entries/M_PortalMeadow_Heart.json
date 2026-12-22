@@ -1,0 +1,98 @@
+{
+  "name": "M_PortalMeadow_Heart",
+  "kitId": "M_PortalMeadow_Heart",
+  "def": "tools/voxel/defs/machines/M_PortalMeadow.py",
+  "variant": "Heart",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 88,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    58,
+    12
+  ],
+  "span": 58,
+  "footprintStuds": [
+    24.0,
+    29.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    4.0,
+    4.0,
+    1.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -24.5,
+    -2.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 88,
+  "budget": 3600,
+  "overBudget": false,
+  "voxelCount": 104,
+  "roles": [
+    "bark",
+    "bark.light",
+    "gold"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PortalMeadow_Heart",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 88,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.0,
+        4.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        24.5,
+        2.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "64fffe12c79dcd39",
+  "glbHash": "a61aa68c65a012d8",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PortalMeadow_Heart.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

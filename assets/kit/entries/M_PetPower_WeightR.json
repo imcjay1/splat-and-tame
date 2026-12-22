@@ -1,0 +1,101 @@
+{
+  "name": "M_PetPower_WeightR",
+  "kitId": "M_PetPower_WeightR",
+  "def": "tools/voxel/defs/machines/M_PetPower.py",
+  "variant": "WeightR",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 68,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    32,
+    12
+  ],
+  "span": 32,
+  "footprintStuds": [
+    12.0,
+    16.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    1.0,
+    3.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -4.5,
+    -13.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 68,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 64,
+  "roles": [
+    "gold",
+    "sky.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PetPower_WeightR",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 68,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        1.0,
+        3.0,
+        3.0
+      ],
+      "centre": [
+        4.5,
+        13.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "4f39ec9fc5438865",
+  "glbHash": "99144f185d96fa7b",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PetPower_WeightR.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

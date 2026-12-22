@@ -1,0 +1,104 @@
+{
+  "name": "M_Waypoint_Body",
+  "kitId": "M_Waypoint_Body",
+  "def": "tools/voxel/defs/machines/M_Waypoint.py",
+  "variant": "Body",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "F",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 416,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.25,
+  "voxels": [
+    32,
+    4,
+    32
+  ],
+  "span": 32,
+  "footprintStuds": [
+    8.0,
+    1.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    0.75,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -0.375,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 416,
+  "budget": 700,
+  "overBudget": false,
+  "voxelCount": 2448,
+  "roles": [
+    "accent",
+    "path",
+    "stone",
+    "stone.light",
+    "stone.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Waypoint_Body",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 416,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        8.0,
+        0.75,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        0.375,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "22d672288b689ca2",
+  "glbHash": "6aa85191bea5c093",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Waypoint_Body.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

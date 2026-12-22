@@ -1,0 +1,97 @@
+{
+  "name": "M_Luck_Flap",
+  "kitId": "M_Luck_Flap",
+  "def": "tools/voxel/defs/machines/M_Luck.py",
+  "variant": "Flap",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 36,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    30,
+    10
+  ],
+  "span": 30,
+  "footprintStuds": [
+    8.0,
+    15.0,
+    5.0
+  ],
+  "meshSizeStuds": [
+    2.0,
+    2.5,
+    1.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -13.75,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 36,
+  "budget": 1100,
+  "overBudget": false,
+  "voxelCount": 38,
+  "roles": [
+    "berry",
+    "berry.dark"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Luck_Flap",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 36,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        2.0,
+        2.5,
+        1.5
+      ],
+      "centre": [
+        0.0,
+        13.75,
+        0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "6c7e2ab9cf90cffb",
+  "glbHash": "d6469f3c930121ad",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Luck_Flap.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

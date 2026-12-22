@@ -1,0 +1,99 @@
+{
+  "name": "M_Gift_Lid",
+  "kitId": "M_Gift_Lid",
+  "def": "tools/voxel/defs/machines/M_Gift.py",
+  "variant": "Lid",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 84,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    22,
+    12
+  ],
+  "span": 22,
+  "footprintStuds": [
+    6.0,
+    11.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    6.0,
+    1.5,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 84,
+  "budget": 1100,
+  "overBudget": false,
+  "voxelCount": 432,
+  "roles": [
+    "accent",
+    "accent.light",
+    "accent.shade",
+    "gold"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Gift_Lid",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 84,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        6.0,
+        1.5,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        6.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "99e3e537829594c6",
+  "glbHash": "cd72ef3c729f4752",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Gift_Lid.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

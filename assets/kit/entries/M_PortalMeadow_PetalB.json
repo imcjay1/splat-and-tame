@@ -1,0 +1,97 @@
+{
+  "name": "M_PortalMeadow_PetalB",
+  "kitId": "M_PortalMeadow_PetalB",
+  "def": "tools/voxel/defs/machines/M_PortalMeadow.py",
+  "variant": "PetalB",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 268,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    58,
+    12
+  ],
+  "span": 58,
+  "footprintStuds": [
+    24.0,
+    29.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    9.5,
+    0.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -24.25,
+    -1.75
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 268,
+  "budget": 3600,
+  "overBudget": false,
+  "voxelCount": 260,
+  "roles": [
+    "orange",
+    "orange.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PortalMeadow_PetalB",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 268,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        10.0,
+        9.5,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        24.25,
+        1.75
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "5de534299e49505b",
+  "glbHash": "081576edad1c2160",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PortalMeadow_PetalB.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

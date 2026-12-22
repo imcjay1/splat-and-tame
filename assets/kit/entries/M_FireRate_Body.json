@@ -1,0 +1,130 @@
+{
+  "name": "M_FireRate_Body",
+  "kitId": "M_FireRate_Body",
+  "def": "tools/voxel/defs/machines/M_FireRate.py",
+  "variant": "Body",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 474,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    30,
+    12
+  ],
+  "span": 30,
+  "footprintStuds": [
+    10.0,
+    15.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    10.5,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -5.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 474,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 2322,
+  "roles": [
+    "gold",
+    "jelly",
+    "jelly_blue",
+    "metal",
+    "metal.light",
+    "orange",
+    "orange.light",
+    "scorch",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_FireRate_Body",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 426,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        10.0,
+        10.5,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        5.25,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_FireRate_Body_JellyBlue",
+      "material": "Glass",
+      "textured": true,
+      "tris": 48,
+      "transparency": 0.25,
+      "role": "jelly_blue",
+      "size": [
+        10.0,
+        7.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        5.0,
+        0.5
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "2addd3b48dde90a0",
+  "glbHash": "ec2f1aaf5d82a194",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_FireRate_Body.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

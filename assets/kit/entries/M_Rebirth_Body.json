@@ -1,0 +1,102 @@
+{
+  "name": "M_Rebirth_Body",
+  "kitId": "M_Rebirth_Body",
+  "def": "tools/voxel/defs/machines/M_Rebirth.py",
+  "variant": "Body",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 946,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    40,
+    12
+  ],
+  "span": 40,
+  "footprintStuds": [
+    10.0,
+    20.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    16.0,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -8.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 946,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 1692,
+  "roles": [
+    "accent",
+    "gold",
+    "gold.dark",
+    "sky",
+    "sky.shade",
+    "stone",
+    "stone.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Rebirth_Body",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 946,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        10.0,
+        16.0,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "694ab0f5c94c7407",
+  "glbHash": "f05d86cf9da3254c",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Rebirth_Body.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

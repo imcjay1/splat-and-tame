@@ -44,6 +44,12 @@ def _axes(g, axis):
     return {"x": (Y, Z, X), "y": (X, Z, Y), "z": (X, Y, Z)}[axis]
 
 
+def disc2(g, a, b, r, c0, c1, inner=0.0):
+    """disc across y in half-stud stairs, for 0.25 stud grids."""
+    d = np.hypot((g.X // 2) * 2 + 1 - a, (g.Z // 2) * 2 + 1 - b)
+    return (d <= r) & (d >= inner) & (g.Y >= c0) & (g.Y < c1)
+
+
 def disc(g, axis, a, b, r, c0, c1, inner=0.0):
     """Round slab across `axis`, centre (a, b) in the other two axes (x: y,z  y: x,z  z: x,y), from c0 to c1."""
     A, B, C = _axes(g, axis)
@@ -126,3 +132,55 @@ def stand_foot(g, role="stone", x0=1, x1=19):
     g.chamfer_box(x0, 1, 0, x1, 2, 12, role, corner=2)
     m = g.is_(role) & (g.Y == 1)
     g.paint(m & (((g.X + g.Z) // 4) % 3 == 0), role + ".light")
+
+
+# ---- hub and plot pieces ---------------------------------------------------------------------------------------------
+STAR7 = ["...#...", "...#...", ".#####.", "#######", ".#####.", ".##.##.", "##...##"]
+STAR9 = ["....#....", "...###...", "...###...", "#########", ".#######.", "..#####..", "..#####..", ".###.###.", ".#.....#."]
+PAW = [".#..#.", ".#..#.", "#....#", "#.##.#", ".####.", ".####."]
+DIGITS = {"1": ["..#..", ".##..", "..#..", "..#..", "..#..", "..#..", ".###."],
+          "2": [".###.", "#...#", "....#", "...#.", "..#..", ".#...", "#####"],
+          "3": [".###.", "#...#", "....#", "..##.", "....#", "#...#", ".###."]}
+
+
+def octagon(g, cx, cz, r, y0, y1, role, step=1):
+    """step=2 on a 0.25 stud grid: half-stud stairs, half the triangles."""
+    dx, dz = np.abs((g.X // step) * step + step / 2 - cx), np.abs((g.Z // step) * step + step / 2 - cz)
+    m = (dx <= r) & (dz <= r) & (dx + dz <= r * 1.45) & (g.Y >= y0) & (g.Y < y1)
+    g.fill(m, role)
+    return m
+
+
+def gem(g, x, z, y0, h, r, role, tip=None):
+    """An upright faceted crystal: straight shaft, stepped point."""
+    for k in range(h):
+        rr = r if k < h - r * 2 else max(0.5, r - (k - (h - r * 2)) * 0.5)
+        dx, dz = np.abs(g.X + 0.5 - x), np.abs(g.Z + 0.5 - z)
+        g.fill((dx <= rr) & (dz <= rr) & (dx + dz <= rr * 1.5 + 0.1) & (g.Y == y0 + k), role if k < h - 2 or not tip else tip)
+
+
+# Portal shells: 48 x 58 x 12 voxels (24 x 29 x 6 studs), passage x 14..34, spring line y 34, rise 12: the old arch's
+# numbers, so the hub's collision and the travel pad fit without a change.
+PORTAL = (48, 58, 12)
+PL, PR, SPRING, RISE = 14, 34, 34, 12
+
+
+def opening(g, grow=0.0):
+    hw, rise = 10 + grow, RISE + grow
+    dy = np.maximum(g.Y + 0.5 - SPRING, 0)
+    return (np.abs(g.X + 0.5 - 24) <= hw * np.sqrt(np.clip(1 - (dy / rise) ** 2, 0, 1))) & (g.Y >= 2) & (g.Y < SPRING + rise)
+
+
+def pane(g):
+    g.fill(opening(g) & (g.Z == 5) & ~g.solid, "water")
+
+
+PAW2 = ["..##..##..", "..##..##..", "##......##", "##.####.##", "...####...", "..######..", "..######..", "...####..."]
+
+
+def bitmapy(g, rows, x0, z0, y0, y1, role):
+    """A picture laid flat, the top of it toward -Z."""
+    for j, row in enumerate(rows):
+        for i, ch in enumerate(row):
+            if ch == "#":
+                g.box(x0 + i, y0, z0 + j, x0 + i + 1, y1, z0 + j + 1, role)

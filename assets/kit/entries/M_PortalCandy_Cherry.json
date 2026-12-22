@@ -1,0 +1,98 @@
+{
+  "name": "M_PortalCandy_Cherry",
+  "kitId": "M_PortalCandy_Cherry",
+  "def": "tools/voxel/defs/machines/M_PortalCandy.py",
+  "variant": "Cherry",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 124,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "candy_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    58,
+    12
+  ],
+  "span": 58,
+  "footprintStuds": [
+    24.0,
+    29.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    3.0,
+    3.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -27.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 124,
+  "budget": 3200,
+  "overBudget": false,
+  "voxelCount": 90,
+  "roles": [
+    "berry",
+    "berry.light",
+    "leaf_alt"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PortalCandy_Cherry",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 124,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "centre": [
+        0.0,
+        27.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "3b07d017496786e7",
+  "glbHash": "03af819093b32e4f",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PortalCandy_Cherry.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

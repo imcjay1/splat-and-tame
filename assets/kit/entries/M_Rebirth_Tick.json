@@ -1,0 +1,97 @@
+{
+  "name": "M_Rebirth_Tick",
+  "kitId": "M_Rebirth_Tick",
+  "def": "tools/voxel/defs/machines/M_Rebirth.py",
+  "variant": "Tick",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 60,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    40,
+    12
+  ],
+  "span": 40,
+  "footprintStuds": [
+    10.0,
+    20.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    9.0,
+    8.0,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -11.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 60,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 96,
+  "roles": [
+    "accent",
+    "accent.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Rebirth_Tick",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 60,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        9.0,
+        8.0,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        11.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "bf7182593c0faf9e",
+  "glbHash": "fa5af98e968d50f4",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Rebirth_Tick.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

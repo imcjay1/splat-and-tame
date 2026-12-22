@@ -1,0 +1,99 @@
+{
+  "name": "M_PortalMeadow_Vine",
+  "kitId": "M_PortalMeadow_Vine",
+  "def": "tools/voxel/defs/machines/M_PortalMeadow.py",
+  "variant": "Vine",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 106,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "meadow_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    58,
+    12
+  ],
+  "span": 58,
+  "footprintStuds": [
+    24.0,
+    29.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    1.5,
+    7.0,
+    1.5
+  ],
+  "pivotOffset": [
+    4.25,
+    -14.5,
+    -2.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 106,
+  "budget": 3600,
+  "overBudget": false,
+  "voxelCount": 66,
+  "roles": [
+    "accent",
+    "gold",
+    "leaf",
+    "leaf.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PortalMeadow_Vine",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 106,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        1.5,
+        7.0,
+        1.5
+      ],
+      "centre": [
+        -4.25,
+        14.5,
+        2.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "4cc0d2d4dd6841c7",
+  "glbHash": "c7b3a5f1af1ca218",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PortalMeadow_Vine.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

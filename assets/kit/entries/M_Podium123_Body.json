@@ -1,0 +1,107 @@
+{
+  "name": "M_Podium123_Body",
+  "kitId": "M_Podium123_Body",
+  "def": "tools/voxel/defs/machines/M_Podium123.py",
+  "variant": "Body",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 770,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    56,
+    30,
+    16
+  ],
+  "span": 56,
+  "footprintStuds": [
+    28.0,
+    15.0,
+    8.0
+  ],
+  "meshSizeStuds": [
+    28.0,
+    7.0,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -3.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 770,
+  "budget": 2200,
+  "overBudget": false,
+  "voxelCount": 6165,
+  "roles": [
+    "accent",
+    "accent2",
+    "gold",
+    "gold.shade",
+    "ink",
+    "metal.light",
+    "metal.shade",
+    "orange",
+    "orange.shade",
+    "stone",
+    "stone.shade",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Podium123_Body",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 770,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        28.0,
+        7.0,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        3.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "15d11e1e41c2c656",
+  "glbHash": "848fb653d5de0182",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Podium123_Body.glb"
+  },
+  "timings": {
+    "build": 0.002,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

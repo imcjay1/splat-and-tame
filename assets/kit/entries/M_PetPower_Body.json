@@ -1,0 +1,109 @@
+{
+  "name": "M_PetPower_Body",
+  "kitId": "M_PetPower_Body",
+  "def": "tools/voxel/defs/machines/M_PetPower.py",
+  "variant": "Body",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 560,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    32,
+    12
+  ],
+  "span": 32,
+  "footprintStuds": [
+    12.0,
+    16.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    10.0,
+    13.5,
+    6.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -6.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 560,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 2526,
+  "roles": [
+    "gold",
+    "ink",
+    "ink.light",
+    "sky",
+    "sky.light",
+    "sky.shade",
+    "stone",
+    "stone.light",
+    "stone.shade",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PetPower_Body",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 560,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        10.0,
+        13.5,
+        6.0
+      ],
+      "centre": [
+        0.0,
+        6.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "864e9d9ef8c330c7",
+  "glbHash": "6e4bbab89122f489",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PetPower_Body.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

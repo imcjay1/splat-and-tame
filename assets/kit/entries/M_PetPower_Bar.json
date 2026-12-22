@@ -1,0 +1,122 @@
+{
+  "name": "M_PetPower_Bar",
+  "kitId": "M_PetPower_Bar",
+  "def": "tools/voxel/defs/machines/M_PetPower.py",
+  "variant": "Bar",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 556,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    32,
+    12
+  ],
+  "span": 32,
+  "footprintStuds": [
+    12.0,
+    16.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    12.0,
+    5.0,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -13.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 556,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 496,
+  "roles": [
+    "gold",
+    "ink.light",
+    "jelly",
+    "metal.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PetPower_Bar",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 380,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        12.0,
+        5.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        13.5,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_PetPower_Bar_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 176,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        9.0,
+        5.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        13.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "390c436018f05bfe",
+  "glbHash": "f437810eb6b4d18c",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PetPower_Bar.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

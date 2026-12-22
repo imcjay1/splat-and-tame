@@ -1,0 +1,133 @@
+{
+  "name": "M_Index_Page",
+  "kitId": "M_Index_Page",
+  "def": "tools/voxel/defs/machines/M_Index.py",
+  "variant": "Page",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 210,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    40,
+    12
+  ],
+  "span": 40,
+  "footprintStuds": [
+    10.0,
+    20.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    4.5,
+    5.0,
+    1.5
+  ],
+  "pivotOffset": [
+    -2.25,
+    -16.0,
+    -1.75
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 210,
+  "budget": 1500,
+  "overBudget": false,
+  "voxelCount": 132,
+  "roles": [
+    "jelly_lime",
+    "orange",
+    "stone.shade",
+    "trim",
+    "trim.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Index_Page",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 146,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.5,
+        5.0,
+        1.0
+      ],
+      "centre": [
+        2.25,
+        16.0,
+        2.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_Index_Page_JellyLime",
+      "material": "Glass",
+      "textured": true,
+      "tris": 64,
+      "transparency": 0.25,
+      "role": "jelly_lime",
+      "size": [
+        3.0,
+        3.0,
+        0.5
+      ],
+      "centre": [
+        2.5,
+        16.5,
+        1.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "3db80c00f093efd9",
+  "glbHash": "90d5bd1a73569541",
+  "textureHash": {},
+  "spec": {},
+  "sockets": {
+    "plateFront": {
+      "face": "Front",
+      "sizeStuds": [
+        8,
+        5
+      ],
+      "centreStuds": [
+        0,
+        8.5,
+        -3
+      ],
+      "note": "as P_IndexBoard"
+    }
+  },
+  "files": {
+    "glb": "assets/kit/meshes/M_Index_Page.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

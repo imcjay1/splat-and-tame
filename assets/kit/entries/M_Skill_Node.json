@@ -1,0 +1,119 @@
+{
+  "name": "M_Skill_Node",
+  "kitId": "M_Skill_Node",
+  "def": "tools/voxel/defs/machines/M_Skill.py",
+  "variant": "Node",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 156,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    56,
+    24
+  ],
+  "span": 56,
+  "footprintStuds": [
+    12.0,
+    28.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    3.5,
+    3.5,
+    2.0
+  ],
+  "pivotOffset": [
+    0.25,
+    -11.25,
+    5.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 156,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 85,
+  "roles": [
+    "glow",
+    "gold.shade",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Skill_Node",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 146,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.5,
+        3.5,
+        1.5
+      ],
+      "centre": [
+        -0.25,
+        11.25,
+        -4.75
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_Skill_Node_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 10,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        1.0,
+        1.0,
+        0.5
+      ],
+      "centre": [
+        0.0,
+        11.0,
+        -5.75
+      ],
+      "colour": {
+        "hub": "#FFE9A0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "399b810949b5b637",
+  "glbHash": "0c9b6fdf33142266",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Skill_Node.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.005,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

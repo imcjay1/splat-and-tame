@@ -1,0 +1,122 @@
+{
+  "name": "M_PetPower_Paw",
+  "kitId": "M_PetPower_Paw",
+  "def": "tools/voxel/defs/machines/M_PetPower.py",
+  "variant": "Paw",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 196,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    32,
+    12
+  ],
+  "span": 32,
+  "footprintStuds": [
+    12.0,
+    16.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    7.5,
+    4.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -10.75,
+    -0.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 196,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 552,
+  "roles": [
+    "gold",
+    "jelly",
+    "sky",
+    "sky.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PetPower_Paw",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 140,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        7.5,
+        3.5
+      ],
+      "centre": [
+        0.0,
+        10.75,
+        0.25
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_PetPower_Paw_Jelly",
+      "material": "Glass",
+      "textured": true,
+      "tris": 56,
+      "transparency": 0.25,
+      "role": "jelly",
+      "size": [
+        5.0,
+        3.0,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        12.5,
+        2.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "99093419dd86d54a",
+  "glbHash": "1a5b3d5f0f193026",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PetPower_Paw.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

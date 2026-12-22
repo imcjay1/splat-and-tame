@@ -1,0 +1,97 @@
+{
+  "name": "M_PortalStorm_Coil",
+  "kitId": "M_PortalStorm_Coil",
+  "def": "tools/voxel/defs/machines/M_PortalStorm.py",
+  "variant": "Coil",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 272,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    58,
+    12
+  ],
+  "span": 58,
+  "footprintStuds": [
+    24.0,
+    29.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    4.0,
+    5.0
+  ],
+  "pivotOffset": [
+    8.5,
+    -20.0,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 272,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 184,
+  "roles": [
+    "accent2",
+    "accent2.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PortalStorm_Coil",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 272,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        4.0,
+        5.0
+      ],
+      "centre": [
+        -8.5,
+        20.0,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "a8ded229368ef034",
+  "glbHash": "abcabe1797f96d60",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PortalStorm_Coil.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

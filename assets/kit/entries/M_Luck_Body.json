@@ -1,0 +1,122 @@
+{
+  "name": "M_Luck_Body",
+  "kitId": "M_Luck_Body",
+  "def": "tools/voxel/defs/machines/M_Luck.py",
+  "variant": "Body",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 642,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    16,
+    30,
+    10
+  ],
+  "span": 30,
+  "footprintStuds": [
+    8.0,
+    15.0,
+    5.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    14.5,
+    5.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -7.25,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 642,
+  "budget": 1100,
+  "overBudget": false,
+  "voxelCount": 1276,
+  "roles": [
+    "accent",
+    "gold",
+    "gold.dark",
+    "gold.light",
+    "jelly_lime.shade",
+    "scorch",
+    "stone",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Luck_Body",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 606,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        8.0,
+        14.0,
+        5.0
+      ],
+      "centre": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_Luck_Body_JellyLime",
+      "material": "Glass",
+      "textured": true,
+      "tris": 36,
+      "transparency": 0.25,
+      "role": "jelly_lime.shade",
+      "size": [
+        6.0,
+        13.5,
+        4.0
+      ],
+      "centre": [
+        0.0,
+        7.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "f55c9761de66d620",
+  "glbHash": "2c85a74e767d4e01",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Luck_Body.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

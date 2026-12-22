@@ -1,0 +1,102 @@
+{
+  "name": "M_FireRate_Lid",
+  "kitId": "M_FireRate_Lid",
+  "def": "tools/voxel/defs/machines/M_FireRate.py",
+  "variant": "Lid",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 42,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    30,
+    12
+  ],
+  "span": 30,
+  "footprintStuds": [
+    10.0,
+    15.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    3.0,
+    1.0,
+    4.0
+  ],
+  "pivotOffset": [
+    3.0,
+    -14.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 42,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 50,
+  "roles": [
+    "gold",
+    "metal",
+    "orange.shade"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_FireRate_Lid",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 42,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.0,
+        1.0,
+        4.0
+      ],
+      "centre": [
+        -3.0,
+        14.5,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "e6f0eac671d03194",
+  "glbHash": "ce47f86f01a6aabc",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_FireRate_Lid.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

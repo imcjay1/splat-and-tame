@@ -1,0 +1,98 @@
+{
+  "name": "M_Gift_Bow",
+  "kitId": "M_Gift_Bow",
+  "def": "tools/voxel/defs/machines/M_Gift.py",
+  "variant": "Bow",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 136,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    12,
+    22,
+    12
+  ],
+  "span": 22,
+  "footprintStuds": [
+    6.0,
+    11.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    5.0,
+    2.0,
+    3.5
+  ],
+  "pivotOffset": [
+    -0.0,
+    -8.5,
+    0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 136,
+  "budget": 1100,
+  "overBudget": false,
+  "voxelCount": 140,
+  "roles": [
+    "gold",
+    "gold.dark",
+    "gold.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Gift_Bow",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 136,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        5.0,
+        2.0,
+        3.5
+      ],
+      "centre": [
+        0.0,
+        8.5,
+        -0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "6513d6de5902ed1d",
+  "glbHash": "f5bd589a30e04bf5",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Gift_Bow.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.001,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

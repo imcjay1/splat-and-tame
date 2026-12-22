@@ -83,6 +83,7 @@ def _split(s: str) -> list[str]:
 def translate(src: str) -> str:
     out, ind = ["import math", "def _clamp(v, a, b): return max(a, min(b, v))", "class _T: pass"], 0
     src = re.sub(r"\n\s+(\+|-TAU)", r" \1", src)  # continuation lines
+    src = re.sub(r",\n\s+(?=\S)", ", ", src)
     for raw in src.splitlines():
         line = re.sub(r"\s*--.*$", "", raw).strip()
         if not line:
@@ -242,7 +243,7 @@ def strip(kind, pal="hub", n=12, az=None, el=14.0, use=False, near=0.0, grow=1.0
     p = palmod.load(spec["palette"] or pal)
     atlas = p.atlas()
     P = L.PERIOD[kind]
-    az = az if az is not None else (195.0 if kind in STANDS else 20.0)
+    az = az if az is not None else (195.0 if kind in STANDS or kind.startswith("Portal") else -22.0)
     t1 = t1 if t1 is not None else (2.2 if use else P)
     ims = []
     asp = max(0.6, min(1.25, (spec["size"][1] + 1.5) / (spec["size"][0] + 4)))
@@ -258,17 +259,76 @@ def strip(kind, pal="hub", n=12, az=None, el=14.0, use=False, near=0.0, grow=1.0
     return sheet, tris, sum(int(part_mesh(spec, q["kit"], p)[5]) for q in spec["parts"])
 
 
+def reach(kind, uses=True):
+    """Lowest and highest corner of every part over the whole loop (near 0 and 1, sizes 1 and 3) and the performance."""
+    L, spec = logic(), _spec.machines()[kind]
+    p = palmod.load(spec["palette"] or "hub")
+    box = {}
+    for q in spec["parts"]:
+        t = part_mesh(spec, q["kit"], p)[0].reshape(-1, 3)
+        u = np.unique(t.round(3), axis=0)
+        box[q["kit"]] = np.c_[u, np.ones(len(u))]
+    lo, hi = np.full(3, 1e9), np.full(3, -1e9)
+    top = ""
+    shots = [(t, 99.0) for t in np.arange(0, L.PERIOD[kind], 0.04)] + [(1.0, u) for u in np.arange(0, L.USE.get(kind, 0), 0.03)]
+    for t, u in shots:
+        for near in (0.0, 1.0):
+            for grow in ((1.0, 3.0) if kind in STANDS else (1.0,)):
+                for q, m in zip(spec["parts"], pose_all(L, kind, spec, t, near, u, grow, 1.0)):
+                    c = (box[q["kit"]] @ m.T)[:, :3]
+                    if c[:, 1].max() > hi[1]:
+                        top = q["name"]
+                    lo, hi = np.minimum(lo, c.min(0)), np.maximum(hi, c.max(0))
+    return lo, hi, top
+
+
+def sheet(path):
+    """The contact sheet: every machine beside the player block, the four portals with nobody near and somebody near,
+    and the stage pieces in all four islands' colours."""
+    L, specs = logic(), _spec.machines()
+    T = 340
+    cells = [(k, None, 0.0) for k in STANDS] + [(k, None, 0.0) for k in ("Forge", "Skill", "Podium123", "Rebirth", "Gift", "Luck", "Index", "Nest", "Showcase", "SpawnPad", "StoreA", "StoreB")]
+    cells += [(k, None, n) for k in ("PortalMeadow", "PortalCandy", "PortalCrystal", "PortalStorm") for n in (0.0, 1.0)]
+    cells += [(k, p, 0.0) for k in ("Chest", "Waypoint", "Bounce", "FireRate") for p in ("meadow_a", "candy_a", "crystal_a", "storm_a")]
+    cols = 6
+    rows = math.ceil(len(cells) / cols)
+    out = Image.new("RGB", (cols * T, rows * (T + 24)), (24, 22, 48))
+    dr = ImageDraw.Draw(out)
+    for n, (k, pal, near) in enumerate(cells):
+        spec = specs[k]
+        p = palmod.load(pal or spec["palette"] or "hub")
+        back = k in STANDS or k.startswith("Portal") or k in ("Rebirth", "Luck", "Index")
+        flat = spec["size"][1] < 5
+        mats = pose_all(L, k, spec, 2.95 if k == "Gift" else 0.0, near, 99.0, 1.0, 1.0 if k == "Gift" else 0.0)
+        im = draw(k, spec, mats, p, p.atlas(), (T, T), 200.0 if back else -28.0, 28.0 if flat else 14.0, "", STANDS.get(k))
+        x, y = (n % cols) * T, (n // cols) * (T + 24)
+        out.paste(im, (x, y))
+        tris = sum(int(part_mesh(spec, q["kit"], p)[5]) for q in spec["parts"])
+        dr.text((x + 8, y + T + 4), f"{k}{' (near)' if near else ''}{'  ' + pal if pal else ''}  {tris} tris", fill=(235, 232, 255), font=FONT)
+    out.save(path, optimize=True)
+    print(path, out.size)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", nargs="+")
+    ap.add_argument("kind", nargs="*")
+    ap.add_argument("--sheet", default=None)
     for k, v in (("pal", "hub"), ("out", None)):
         ap.add_argument("--" + k, default=v)
     for k, v in (("n", 12), ("size", 300), ("cols", 6)):
         ap.add_argument("--" + k, type=int, default=v)
     for k, v in (("az", None), ("el", 14.0), ("near", 0.0), ("grow", 1.0), ("on", 0.0), ("t0", 0.0), ("t1", None), ("look", 0.0)):
         ap.add_argument("--" + k, type=float, default=v)
+    ap.add_argument("--reach", action="store_true")
     ap.add_argument("--use", action="store_true")
     a = ap.parse_args()
+    if a.reach:
+        for k in (a.kind or _spec.machines()):
+            lo, hi, top = reach(k)
+            print(f"{k:15s} x {lo[0]:6.2f} {hi[0]:6.2f}  y {lo[1]:6.2f} {hi[1]:6.2f} ({top})  z {lo[2]:6.2f} {hi[2]:6.2f}")
+        sys.exit()
+    if a.sheet:
+        sheet(a.sheet)
     for k in a.kind:
         sh, tris, tot = strip(k, a.pal, a.n, a.az, a.el, a.use, a.near, a.grow, a.on, a.t0, a.t1, a.size, a.cols, a.look)
         o = a.out or f"/tmp/film_{k}{'_use' if a.use else ''}.png"

@@ -1,0 +1,96 @@
+{
+  "name": "M_Skill_Ring2",
+  "kitId": "M_Skill_Ring2",
+  "def": "tools/voxel/defs/machines/M_Skill.py",
+  "variant": "Ring2",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 236,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    56,
+    24
+  ],
+  "span": 56,
+  "footprintStuds": [
+    12.0,
+    28.0,
+    12.0
+  ],
+  "meshSizeStuds": [
+    8.0,
+    0.5,
+    8.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -15.75,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 236,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 52,
+  "roles": [
+    "gold"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Skill_Ring2",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 236,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        8.0,
+        0.5,
+        8.0
+      ],
+      "centre": [
+        0.0,
+        15.75,
+        0.0
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "091f810a89482795",
+  "glbHash": "fa87258f505faab7",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Skill_Ring2.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

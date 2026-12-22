@@ -1,0 +1,122 @@
+{
+  "name": "M_PenSpace_FenceL",
+  "kitId": "M_PenSpace_FenceL",
+  "def": "tools/voxel/defs/machines/M_PenSpace.py",
+  "variant": "FenceL",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 176,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    30,
+    12
+  ],
+  "span": 30,
+  "footprintStuds": [
+    10.0,
+    15.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    5.5,
+    3.0,
+    5.5
+  ],
+  "pivotOffset": [
+    0.75,
+    -11.5,
+    -0.25
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 176,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 52,
+  "roles": [
+    "jelly_lime",
+    "jelly_lime.light",
+    "wood",
+    "wood.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PenSpace_FenceL",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 46,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.5,
+        1.5,
+        5.0
+      ],
+      "centre": [
+        -0.75,
+        11.25,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_PenSpace_FenceL_JellyLime",
+      "material": "Glass",
+      "textured": true,
+      "tris": 130,
+      "transparency": 0.25,
+      "role": "jelly_lime",
+      "size": [
+        5.5,
+        3.0,
+        5.5
+      ],
+      "centre": [
+        -0.75,
+        11.5,
+        0.25
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "9949422d1c3d6954",
+  "glbHash": "87836d3c57f16da8",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PenSpace_FenceL.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

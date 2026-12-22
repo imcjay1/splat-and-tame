@@ -1,0 +1,98 @@
+{
+  "name": "M_PortalStorm_Bolt",
+  "kitId": "M_PortalStorm_Bolt",
+  "def": "tools/voxel/defs/machines/M_PortalStorm.py",
+  "variant": "Bolt",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 56,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    48,
+    58,
+    12
+  ],
+  "span": 58,
+  "footprintStuds": [
+    24.0,
+    29.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    2.0,
+    3.5,
+    1.0
+  ],
+  "pivotOffset": [
+    -0.0,
+    -27.25,
+    -1.5
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 56,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 26,
+  "roles": [
+    "glow"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_PortalStorm_Bolt_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 56,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        2.0,
+        3.5,
+        1.0
+      ],
+      "centre": [
+        0.0,
+        27.25,
+        1.5
+      ],
+      "colour": {
+        "storm_a": "#3FE0D0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "9e4af4fc82eed984",
+  "glbHash": "e7d7e8982131dfc0",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_PortalStorm_Bolt.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

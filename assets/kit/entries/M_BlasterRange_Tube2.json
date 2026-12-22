@@ -1,0 +1,146 @@
+{
+  "name": "M_BlasterRange_Tube2",
+  "kitId": "M_BlasterRange_Tube2",
+  "def": "tools/voxel/defs/machines/M_BlasterRange.py",
+  "variant": "Tube2",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 144,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub",
+    "meadow_a",
+    "candy_a",
+    "crystal_a",
+    "storm_a"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    20,
+    30,
+    12
+  ],
+  "span": 30,
+  "footprintStuds": [
+    10.0,
+    15.0,
+    6.0
+  ],
+  "meshSizeStuds": [
+    5.5,
+    3.0,
+    3.0
+  ],
+  "pivotOffset": [
+    0.25,
+    -12.5,
+    -0.0
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 144,
+  "budget": 900,
+  "overBudget": false,
+  "voxelCount": 156,
+  "roles": [
+    "glow",
+    "jelly_blue",
+    "trim"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_BlasterRange_Tube2",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 36,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        4.5,
+        2.0,
+        2.0
+      ],
+      "centre": [
+        -0.75,
+        12.5,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_BlasterRange_Tube2_JellyBlue",
+      "material": "Glass",
+      "textured": true,
+      "tris": 72,
+      "transparency": 0.25,
+      "role": "jelly_blue",
+      "size": [
+        1.0,
+        3.0,
+        3.0
+      ],
+      "centre": [
+        2.0,
+        12.5,
+        0.0
+      ],
+      "colour": null
+    },
+    {
+      "name": "M_BlasterRange_Tube2_Glow",
+      "material": "Neon",
+      "textured": false,
+      "tris": 36,
+      "transparency": 0.0,
+      "role": "glow",
+      "size": [
+        0.5,
+        2.0,
+        2.0
+      ],
+      "centre": [
+        2.25,
+        12.5,
+        0.0
+      ],
+      "colour": {
+        "hub": "#FFE9A0",
+        "meadow_a": "#FFE9A0",
+        "candy_a": "#8FF0D0",
+        "crystal_a": "#9AD8FF",
+        "storm_a": "#3FE0D0"
+      }
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "5f2a3f801216a2d2",
+  "glbHash": "ec3906545472b8d7",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_BlasterRange_Tube2.glb"
+  },
+  "timings": {
+    "build": 0.001,
+    "mesh": 0.003,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}

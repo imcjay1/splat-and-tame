@@ -1,0 +1,97 @@
+{
+  "name": "M_Forge_Star",
+  "kitId": "M_Forge_Star",
+  "def": "tools/voxel/defs/machines/M_Forge.py",
+  "variant": "Star",
+  "group": "machines",
+  "category": "prop",
+  "example": false,
+  "tier": "S",
+  "texture": "shared",
+  "textureReason": "META['texture']",
+  "sharedTris": 98,
+  "tags": [
+    "machine",
+    "floating"
+  ],
+  "solid": false,
+  "island": "any",
+  "palettes": [
+    "hub"
+  ],
+  "voxelSize": 0.5,
+  "voxels": [
+    24,
+    28,
+    20
+  ],
+  "span": 28,
+  "footprintStuds": [
+    12.0,
+    14.0,
+    10.0
+  ],
+  "meshSizeStuds": [
+    3.5,
+    3.5,
+    1.5
+  ],
+  "pivotOffset": [
+    0.25,
+    -4.25,
+    0.75
+  ],
+  "groundY": null,
+  "closedSides": [],
+  "tris": 98,
+  "budget": 2600,
+  "overBudget": false,
+  "voxelCount": 56,
+  "roles": [
+    "gold",
+    "gold.light"
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 1024,
+    "texelsPerVoxel": 4
+  },
+  "parts": [
+    {
+      "name": "M_Forge_Star",
+      "material": "SmoothPlastic",
+      "textured": true,
+      "tris": 98,
+      "transparency": 0.0,
+      "role": null,
+      "size": [
+        3.5,
+        3.5,
+        1.5
+      ],
+      "centre": [
+        -0.25,
+        4.25,
+        -0.75
+      ],
+      "colour": null
+    }
+  ],
+  "collision": [],
+  "collisionMode": "none",
+  "collisionLimit": 12,
+  "geometryHash": "852a5f1e00a318c8",
+  "glbHash": "d7fbf0369ef34909",
+  "textureHash": {},
+  "spec": {},
+  "sockets": null,
+  "files": {
+    "glb": "assets/kit/meshes/M_Forge_Star.glb"
+  },
+  "timings": {
+    "build": 0.0,
+    "mesh": 0.002,
+    "bake": 0.0,
+    "render": 0.0
+  }
+}
