@@ -33,6 +33,7 @@ export type Spec = {
 	income: string?, -- "+2.5/s"
 	note: string?, -- instead of the income: pen full, an Alpha
 	finish: string?,
+	luck: string?, -- "Gold" | "Rainbow" | "Cosmic": the word is that tier, in its own colours
 }
 export type Card = {
 	width: number, height: number, -- of the sticker, design px
@@ -226,16 +227,17 @@ local function plate(parent: Instance, text: string, icon: string?, colour: numb
 end
 
 -- The light that travels round a rare card's edge (CardFx), on the ribbon too, so the two belong together.
-local function ribbonRim(face: Frame, rarity: string)
+local function ribbonRim(face: Frame, rarity: string, luck: string?)
 	local look = CardFxSpec.look(rarity)
-	if not look.rim then
+	local rim: any = if luck then TierArt.look[luck].rim else look.rim
+	if not rim then
 		return
 	end
 	local f = Ui.make("Frame", { Name = "Rim", BackgroundTransparency = 1, Active = false, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -5, 1, -5), ZIndex = 5 }, face)
 	Ui.corner(f, math.max(Theme7.radius.button - 2, 2))
 	local st = Ui.stroke(f, 3, 0xFFFFFF)
 	st.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	TierArt.gradient(st, look.rim, 0, look.rimSeconds)
+	TierArt.gradient(st, rim, 0, if luck then 3 else look.rimSeconds)
 end
 
 local function popScale(s: UIScale, delay: number?)
@@ -249,6 +251,9 @@ end
 -- parent: the design-px root. scale: the UIScale on it. maxW: design px across.
 function CinematicCard.open(parent: Instance, spec: Spec, scale: number, maxW: number, l: CinematicLayout.Stage): Card
 	local row = rarityRow(spec.rarity)
+	if spec.luck then
+		row = TierArt.row(spec.luck, row)
+	end
 	local root = Ui.make("Frame", { Name = "Moment", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 5, Active = false }, parent)
 	local stage = spec.stage
 
@@ -299,7 +304,7 @@ function CinematicCard.open(parent: Instance, spec: Spec, scale: number, maxW: n
 	end
 	local ribbon = buildRibbon(root, ribbonW, ribbonH, row, stage, 4)
 	if stage then
-		ribbonRim(ribbon.face, spec.rarity)
+		ribbonRim(ribbon.face, spec.rarity, spec.luck)
 	end
 	local nameLetters = letters(ribbon.names, spec.name, nameSize, "display", ribbonW - 28, scale, 4, function(label)
 		label.TextColor3 = Ui.rgb(Theme7.colours.ink)
@@ -317,8 +322,13 @@ function CinematicCard.open(parent: Instance, spec: Spec, scale: number, maxW: n
 		local wordW: number
 		-- the splat is the tier's dark tone, so the bright word reads on it whatever the sky is doing behind
 		local boxW = l.word.w
+		local letterNo = 0
 		wordLetters, wordW = letters(line, spec.tier, l.wordSize, "hero", boxW * 0.9, scale, 4, function(label, px)
 			TierWord.styleLabel(label, spec.rarity, px)
+			if spec.luck then
+				letterNo += 1
+				TierArt.letter(label, spec.luck, letterNo)
+			end
 		end)
 		local h = l.wordSize * 2.1
 		local _, s1 = splat(wordBox, math.min(wordW * 1.32, boxW), h, row.edge, 1, 1)
