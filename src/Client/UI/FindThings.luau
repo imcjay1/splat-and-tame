@@ -129,7 +129,8 @@ function FindThings.candidates(kind: string): { FindLogic.Pos }
 				ok = mine ~= nil and owner.Name == mine
 			else
 				local sid = stageIdOf(inst)
-				ok = sid ~= nil and Deps.StageModel.isUnlocked(st, sid)
+				-- hub13: a stand with no stage is one of the shared set in the hub's UPGRADES area
+				ok = if sid ~= nil then Deps.StageModel.isUnlocked(st, sid) else kind == "stand"
 			end
 			if ok then
 				table.insert(out, { x = at.X, z = at.Z, key = inst })

@@ -21,6 +21,7 @@ task.spawn(safeStart, "WorldLife", script.Parent.WorldLife) -- centrepiece shows
 task.spawn(safeStart, "DeviceTuning", script.Parent.DeviceTuning) -- slow phones: Low effects for the visit, animal detail
 task.spawn(safeStart, "HubSigns", script.Parent.HubSigns) -- isle5: the hub's big name boards
 task.spawn(safeStart, "PlotSigns", script.Parent.PlotSigns) -- isle5: names on the pet stages
+task.spawn(safeStart, "ArriveView", script.Parent.ArriveView) -- hub13: the camera behind the player after a portal
 task.spawn(safeStart, "EggShow", script.Parent.Eggs.EggShow) -- premium12: the living pods on altars and in the pod shop
 task.spawn(safeStart, "GroupBoard", script.Parent.GroupBoard) -- pass 9: the Kaizen Games group board
 task.spawn(safeStart, "Machines", script.Parent:WaitForChild("Machines"):WaitForChild("Machines")) -- premium12: podiums, stands and machines

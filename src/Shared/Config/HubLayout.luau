@@ -1,0 +1,78 @@
+--!strict
+-- hub13 (Cameron, 22 Dec: "each person just has their plot of land ... one area where they can upgrade their stats, one
+-- area for anything else, machines into one section, a little portal area ... easy to navigate from the front to the
+-- back"). Where everything on the main island stands, in studs. Pure data: tools/studio/world/Hub13.luau builds the
+-- place from it, tests/hub13.spec.luau checks it, HubRoute reads the bounds.
+--
+-- North is -z. The street runs north to south, the avenue east to west, the fountain is where they cross:
+--
+--        SHOP (north west)      |  bridge  |     MACHINES (north east)
+--        pens 5 1               |  street  |     pens 6 2
+--        UPGRADES (west avenue) | fountain |     PORTALS (east avenue)
+--        pens 3 7               |  street  |     pens 4 8
+--                               | TOP PLAYERS on the south landing
+--
+-- face: the way a thing's front looks, as { x, z }.
+
+export type Spot = { id: string, x: number, z: number, face: { number } }
+
+local S, N, E, W = { 0, 1 }, { 0, -1 }, { 1, 0 }, { -1, 0 }
+
+local HubLayout = {
+	street = { x = 30 }, -- half width
+	avenue = { z0 = 4, z1 = 40, x = 136 },
+	fountain = { x = 0, z = 22, r = 12 },
+	bounds = 212, -- further out than this from the middle is not the hub any more
+
+	-- side: -1 west, 1 east. z: the middle of the plot. The nearest to the four areas come first: DataService hands
+	-- them out in this order, so a quiet server has everyone in the middle.
+	plots = {
+		{ side = -1, z = -22 }, { side = 1, z = -22 }, { side = -1, z = 66 }, { side = 1, z = 66 },
+		{ side = -1, z = -74 }, { side = 1, z = -74 }, { side = -1, z = 118 }, { side = 1, z = 118 },
+	},
+	-- in front of every pen: the pad on the street, looking at the pen, and the first animals between the two
+	padX = 16, zoneX = 32, zoneSize = { 12, 16 }, -- across the street, along it
+	penX = 47, -- the pen's front fence; Logic/PetStage says how wide and how deep
+
+	upgrades = {
+		{ id = "FireRate", x = -48, z = 8, face = S }, { id = "PaintStrength", x = -62, z = 8, face = S },
+		{ id = "BlasterRange", x = -76, z = 8, face = S }, { id = "Luck", x = -90, z = 8, face = S },
+		{ id = "PenSpace", x = -48, z = 36, face = N }, { id = "PetPower", x = -62, z = 36, face = N },
+		{ id = "PetRange", x = -76, z = 36, face = N },
+	} :: { Spot },
+	portals = {
+		{ id = "Meadow", x = 52, z = 7, face = S }, { id = "Candy", x = 82, z = 7, face = S },
+		{ id = "Crystal", x = 52, z = 37, face = N }, { id = "Storm", x = 82, z = 37, face = N },
+	} :: { Spot },
+	portalScale = 0.7,
+	shop = {
+		{ id = "Pods", x = -62, z = -131, face = S }, { id = "Nest", x = -40, z = -122, face = S },
+		{ id = "Gift", x = -91, z = -126, face = S }, { id = "Store", x = -116, z = -123, face = S },
+	} :: { Spot },
+	machines = {
+		{ id = "Index", x = 46, z = -130, face = S }, { id = "Forge", x = 70, z = -130, face = S },
+		{ id = "Rebirth", x = 94, z = -130, face = S }, { id = "Skill", x = 119, z = -130, face = S },
+	} :: { Spot },
+	top = { boards = { x = -31, z = 172, face = E }, podium = { x = 29, z = 164, face = W }, group = { x = 30, z = 192, face = W } },
+
+	-- one sign an area, the same shape everywhere; colour also paints the ground of the area
+	signs = {
+		{ id = "Upgrades", text = "UPGRADES", icon = "upgrade", colour = 0xFF8A1F, x = -36, z = 22, y = 13, wide = 28, face = E },
+		{ id = "Portals", text = "PORTALS", icon = "island", colour = 0x19A7E0, x = 36, z = 22, y = 13, wide = 28, face = W },
+		{ id = "Shop", text = "SHOP", icon = "shop", colour = 0xFF4FA3, x = -62, z = -118, y = 11, wide = 26, face = S },
+		{ id = "Machines", text = "MACHINES", icon = "fuse", colour = 0x8B5CF6, x = 82, z = -138, y = 20, wide = 30, face = S },
+	},
+	-- the painted ground of each area: x0, z0, x1, z1
+	floors = {
+		Upgrades = { -98, 4, -32, 40 }, Portals = { 32, 4, 98, 40 }, Shop = { -132, -140, -32, -102 }, Machines = { 32, -140, 132, -102 },
+	},
+	-- the way home from an island: beside where the player lands on its first stage, in that pad's own frame
+	home = { x = -15, z = 4, scale = 0.55 },
+}
+
+function HubLayout.pad(i: number): (number, number)
+	local p = HubLayout.plots[i]
+	return p.side * HubLayout.padX, p.z
+end
+
+return HubLayout

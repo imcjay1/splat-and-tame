@@ -1,12 +1,9 @@
 --!strict
--- isle5: Main Street. The pet stage's shape (Logic/PetStage) and the hub's plan (hub.json).
-local fs = require("@lune/fs")
-local serde = require("@lune/serde")
+-- isle5, hub13: the shape of the pen on every plot (Logic/PetStage). Where things stand is tests/hub13.
 local t = require("./lib/t")
 local PetStage = require("../src/Shared/Logic/PetStage")
 local PenBudget = require("../src/Client/Pen/PenBudget")
 local PlotDecor = require("../src/Shared/Config/PlotDecor")
-local hub = serde.decode("json", fs.readFile("assets/world/layouts/Hub/hub.json")) :: any
 
 local function pets(n: number): { PetStage.Item }
 	local out: { PetStage.Item } = {}
@@ -68,7 +65,7 @@ t.test("the best pet is a giant on the top step; a starter's few pets are bigger
 	end
 end)
 
-t.test("a look for every tier, a colour for every plot, the same in the layout", function()
+t.test("a look for every tier, a colour for every plot", function()
 	t.eq(#PetStage.THEMES, #PlotDecor.penLevel + 1)
 	t.eq(#PlotDecor.penLevel, #PlotDecor.rebirths)
 	local seen = {}
@@ -76,39 +73,6 @@ t.test("a look for every tier, a colour for every plot, the same in the layout",
 		local c = PetStage.plotColour(i)
 		t.ok(not seen[c], "distinct")
 		seen[c] = true
-		local want = string.format("%06X", c)
-		local found = false
-		for _, q in hub.functional.parts do
-			if q.name == "Plot" .. i .. "Border" then
-				t.eq(q.colour, want, "plot " .. i)
-				found = true
-			end
-		end
-		t.ok(found)
-	end
-end)
-
-t.test("the hub: plots face each other over the street, the stage fits, nothing stands in the lane", function()
-	local n = 0
-	for id, pl in hub.functional.plots do
-		n += 1
-		t.eq(math.abs(pl.centre[1]), 85, id)
-		t.ok(pl.front[1] * pl.centre[1] > 0, id .. " the stage is on the outer side, so it faces the street")
-		t.eq(math.min(pl.pen.size[1], pl.pen.size[3]), PetStage.WIDTH, id)
-		t.eq(math.max(pl.pen.size[1], pl.pen.size[3]), PetStage.DEPTH, id)
-		t.ok(math.abs(pl.pen.p[1]) + PetStage.DEPTH / 2 <= 140, id .. " on the island")
-		-- pieces never stand on the stage
-		for _, pc in hub.pieces do
-			if pc.p[2] >= 0 and pc.cls ~= "ground" then
-				local dx, dz = math.abs(pc.p[1] - pl.pen.p[1]), math.abs(pc.p[3] - pl.pen.p[3])
-				t.ok(dx > pl.pen.size[1] / 2 or dz > pl.pen.size[3] / 2, id .. ": " .. pc.kit .. " on the stage")
-			end
-		end
-	end
-	t.eq(n, 8)
-	for _, s in hub.functional.signs do
-		t.ok(#s.text <= 12, s.text .. " is short enough to read at a glance")
-		t.ok(s.size[2] >= 5, "big")
 	end
 end)
 

@@ -1,23 +1,24 @@
 --!strict
--- isle5 (Cameron 21 Dec: "allow for expanding plots ... players like to show off, pets should be bigger ... people want
--- others to see their pets from across the map"): the pet stage at the back of every plot. Rising steps like a
--- stadium, weakest pets on the front step, better ones higher, the best pet a giant in the middle of the top step.
--- The stage grows a step at a time with the owner's pen capacity (Pen Space, the Bigger Pen pass) or rebirths, and its
--- material climbs with the plot's tier. Pure: no requires, no Roblox globals (tests/isle5.spec.luau).
+-- hub13 (Cameron 22 Dec: "each person's place needs to have an actual pen that holds the animals ... each person just has
+-- their plot of land, which can increase"): the pen on every plot. A fenced lawn beside the street with one gate; the
+-- weaker pets by the gate, the best pet a giant at the back. It grows a row deeper with the owner's pen capacity (Pen
+-- Space, the Bigger Pen pass) or rebirths, and its fence climbs with the plot's tier. (Before that, isle5: a stadium of
+-- steps; the names Stage and row are from then.) Pure: no requires, no Roblox globals (tests/isle5.spec.luau).
 --
--- Stage frame (the pen part's, turned so local +z is the front, toward the street): x across, z from +DEPTH/2 at the
--- front edge to -DEPTH/2 at the back; y studs over the lawn. Server/World/PlotStage builds it, Server/Creatures/
--- PenDisplay stands the pets on it, Client/World/PlotSigns writes the name on its front.
+-- Pen frame (the pen part's, turned so local +z is the front, toward the street): x across, z from +DEPTH/2 at the gate
+-- to -DEPTH/2 at the back of the biggest pen; y studs over the ground. Server/World/PlotStage builds it, Server/
+-- Creatures/PenDisplay stands the pets in it, Client/World/PlotSigns writes the name over its gate.
 
 local PetStage = {}
 
-PetStage.WIDTH = 48
-PetStage.ROW_DEPTH = 10
+PetStage.WIDTH = 44 -- fence to fence
+PetStage.INNER = 41 -- what the pets share
+PetStage.ROW_DEPTH = 12
 PetStage.MIN_ROWS = 2
 PetStage.MAX_ROWS = 5
 PetStage.DEPTH = PetStage.ROW_DEPTH * PetStage.MAX_ROWS
-PetStage.FRONT_H = 5 -- the front step: tall enough to carry the owner's name in letters read from across the street
-PetStage.STEP_H = 3
+PetStage.FLOOR = 0.4 -- the lawn over the ground
+PetStage.GATE = 12 -- the way in, in the middle of the front
 PetStage.MAX_SHOWN = 24 -- best first; the rest still earn
 
 -- Body radius a pet is shown at (half its any-yaw footprint), by rarity rank, when there is room. The old pen capped a
@@ -25,16 +26,25 @@ PetStage.MAX_SHOWN = 24 -- best first; the rest still earn
 PetStage.TARGET_RADIUS = { 5.6, 5.9, 6.2, 6.5, 6.9, 7.3, 7.7 }
 PetStage.HERO_SCALE = 1.65
 PetStage.HERO_MAX_RADIUS = 12
-PetStage.HERO_WIDTH = 20 -- of the top step
-PetStage.MAX_HEIGHT = 13 -- a pet on an ordinary step (the one behind stands 3 higher)
+PetStage.HERO_WIDTH = 18 -- of the back row
+PetStage.MAX_HEIGHT = 12 -- everyone but the giant, so it shows over them
 PetStage.HERO_MAX_HEIGHT = 26
 PetStage.MIN_RADIUS = 1.6
 
-function PetStage.rowTop(row: number): number
-	return PetStage.FRONT_H + PetStage.STEP_H * (row - 1)
+-- Every row stands on the one lawn.
+function PetStage.rowTop(_row: number): number
+	return PetStage.FLOOR
 end
 
--- Row centre, z in the stage frame (row 1 = front).
+-- How deep a pen of `rows` is, and the middle of its lawn, z in the pen frame.
+function PetStage.depth(rows: number): number
+	return PetStage.ROW_DEPTH * math.clamp(rows, PetStage.MIN_ROWS, PetStage.MAX_ROWS)
+end
+function PetStage.middleZ(rows: number): number
+	return (PetStage.DEPTH - PetStage.depth(rows)) / 2
+end
+
+-- Row centre, z in the pen frame (row 1 = front).
 function PetStage.rowZ(row: number): number
 	return PetStage.DEPTH / 2 - PetStage.ROW_DEPTH * (row - 0.5)
 end
@@ -108,7 +118,7 @@ function PetStage.layout(items: { Item }, rows: number): { Cell }
 			radius = radiusFor(it, PetStage.TARGET_RADIUS[rankOf(it.rank)], math.min(w * 0.6, PetStage.ROW_DEPTH * 0.78), PetStage.MAX_HEIGHT),
 		})
 	end
-	local wing = (PetStage.WIDTH - PetStage.HERO_WIDTH) / 2
+	local wing = (PetStage.INNER - PetStage.HERO_WIDTH) / 2
 	local per = math.ceil(top / 2)
 	for k = 1, top do
 		local side = if k % 2 == 1 then -1 else 1
@@ -119,7 +129,7 @@ function PetStage.layout(items: { Item }, rows: number): { Cell }
 	for r = R - 1, 1, -1 do
 		local c = counts[r]
 		-- best of the step in the middle, then outward
-		local w = if c > 0 then PetStage.WIDTH / c else 0
+		local w = if c > 0 then PetStage.INNER / c else 0
 		for k = 1, c do
 			local off = math.floor(k / 2) * (if k % 2 == 0 then 1 else -1)
 			put(r, (off + (if c % 2 == 0 then -0.5 else 0)) * w, w)
@@ -128,15 +138,15 @@ function PetStage.layout(items: { Item }, rows: number): { Cell }
 	return out
 end
 
--- The look per plot tier (Config.PlotDecor): 0 timber, 1 stone, 2 marble, 3 gold, 4 crystal. top: the step, face: its
--- riser, trim: the lip that catches the eye, glow: the lip shines.
-export type Theme = { name: string, top: number, face: number, trim: number, glow: boolean }
+-- The look per plot tier (Config.PlotDecor): the fence's posts and rails, and the two greens of the mown lawn. glow: the
+-- post caps shine.
+export type Theme = { name: string, post: number, rail: number, lawn: { number }, glow: boolean }
 PetStage.THEMES = {
-	{ name = "Timber", top = 0xE0B177, face = 0x9A6237, trim = 0xFFF1D0, glow = false },
-	{ name = "Stone", top = 0xD9DEE8, face = 0x8790A3, trim = 0xFFFFFF, glow = false },
-	{ name = "Marble", top = 0xFFFFFF, face = 0x5C8FE8, trim = 0xFFD75A, glow = false },
-	{ name = "Gold", top = 0xFFE27A, face = 0xE39A12, trim = 0xFFF7C8, glow = true },
-	{ name = "Crystal", top = 0xD9C8FF, face = 0x6A3FE0, trim = 0x7DF3FF, glow = true },
+	{ name = "Timber", post = 0xB9783F, rail = 0xE9BE84, lawn = { 0x86DB62, 0x76CE54 }, glow = false },
+	{ name = "Picket", post = 0xFFFFFF, rail = 0xEAF1FB, lawn = { 0x86DB62, 0x76CE54 }, glow = false },
+	{ name = "Marble", post = 0x5C8FE8, rail = 0xFFFFFF, lawn = { 0x7FE07A, 0x6CD36B }, glow = false },
+	{ name = "Gold", post = 0xE39A12, rail = 0xFFD75A, lawn = { 0x9BE35F, 0x88D84E }, glow = true },
+	{ name = "Crystal", post = 0x6A3FE0, rail = 0x9BE9FF, lawn = { 0x7DE3B4, 0x69D6A4 }, glow = true },
 } :: { Theme }
 
 function PetStage.theme(tier: number?): Theme

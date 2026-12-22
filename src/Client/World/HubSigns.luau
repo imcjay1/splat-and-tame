@@ -2,8 +2,8 @@
 -- premium12: the nine names are built signs now (World/Signs, placed by tools/studio/world/SignsBuild). What is left here:
 -- the words on the index boards' plates, `board` (the text helper PlotSigns uses), and the old flat boards for a place
 -- where the tool has not run yet.
--- isle5: the hub's big name boards (tag BigSign, built from hub.json functional.signs by tools/studio/BuildStages with
--- attributes Text, Icon, Colour). One bold name and one picture on both faces, large enough to read from the other end
+-- hub13: one name board an area (tag BigSign, built from Config.HubLayout.signs by tools/studio/world/Hub13 with
+-- attributes Text, Icon). One bold name and one picture on both faces, large enough to read from the other end
 -- of the street, so nobody has to walk up to a building to find out what it is. Client-side, cosmetic.
 
 local CollectionService = game:GetService("CollectionService")
@@ -21,19 +21,21 @@ local FONT = Font.new("rbxasset://fonts/families/LuckiestGuy.json", Enum.FontWei
 -- went missing at distance ("CA C", blank planks: seen on 22 Dec)
 local PX = 20
 local MAX_TEXT = 60
+local SIGN_PX = 12 -- an area sign: MAX_TEXT is then letters 5 studs tall
 local FAR = 420 -- the whole hub
 
 -- A SurfaceGui filling one face of `part` with one line of outlined text (and a picture before it). Returns the label.
-function HubSigns.board(part: BasePart, face: Enum.NormalId, name: string, icon: string?, text: string): TextLabel
+function HubSigns.board(part: BasePart, face: Enum.NormalId, name: string, icon: string?, text: string, density: number?): TextLabel
 	local gui = Instance.new("SurfaceGui")
 	gui.Name = name
 	gui.Face = face
 	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
-	gui.PixelsPerStud = PX
+	local px = density or PX
+	gui.PixelsPerStud = px
 	gui.LightInfluence = 0
 	gui.MaxDistance = FAR
 	gui.Adornee = part
-	local h = part.Size.Y * PX
+	local h = part.Size.Y * px
 	local left = 10
 	local img = if icon then Icons7.get(icon) else ""
 	if img ~= "" then
@@ -78,8 +80,8 @@ local function onSign(inst: Instance)
 		return
 	end
 	local key = if type(icon) == "string" then icon else nil
-	HubSigns.board(inst, Enum.NormalId.Front, "WordsFront", key, text)
-	HubSigns.board(inst, Enum.NormalId.Back, "WordsBack", key, text)
+	HubSigns.board(inst, Enum.NormalId.Front, "WordsFront", key, text, SIGN_PX)
+	HubSigns.board(inst, Enum.NormalId.Back, "WordsBack", key, text, SIGN_PX)
 end
 
 -- Kit pieces with a blank pale plate made for a name (their `plateFront` socket: size and centre in studs from the

@@ -38,23 +38,4 @@ t.test("a stand board crossing the screen edge hides instead of showing clipped"
 	t.ok(StandBoard.inView({ x = 400, y = 200, w = 300, h = 160 }, 1920, 848), "a whole board shows")
 end)
 
-t.test("the Luck stand stands outside the first view from every spawn pad (p11d_11: a white block bottom-right)", function()
-	local fs = require("@lune/fs")
-	local serde = require("@lune/serde")
-	local hub = serde.decode("json", fs.readFile("assets/world/layouts/Hub/hub.json")) :: any
-	for id, pl in hub.functional.plots do
-		local fr = pl.front
-		local right = { -fr[2], fr[1] }
-		local sp = pl.spawn.p
-		local ls = pl.luckStand.p
-		-- from a zoomed-out third-person eye 16 studs behind the pad (spawn_view uses 11; Studio sat further back)
-		local ex, ez = sp[1] - fr[1] * 16, sp[3] - fr[2] * 16
-		local vx, vz = ls[1] - ex, ls[3] - ez
-		local ahead = vx * fr[1] + vz * fr[2]
-		local side = math.abs(vx * right[1] + vz * right[2]) - 3 -- its near edge (6-stud base)
-		local deg = math.deg(math.atan2(side, math.max(ahead, 0.001)))
-		t.ok(ahead <= 0 or deg >= 60, string.format("%s: %.0f degrees off the camera axis", id, deg))
-	end
-end)
-
 return t.finish()

@@ -171,7 +171,7 @@ Copy.codeToKey = {
 -- Goal card lines (one line each). ids match Goals.current.
 Copy.goals = {
 	FirstTame = "Tag the glowing creature",
-	CrossBridge = "Cross the Puff Bridge",
+	CrossBridge = "Go to Puffmeadow",
 	Tame3 = "Tame {n} to open {stage}",
 	EquipPet = "Equip your first pet",
 	BuyUpgrade = "Buy {upgrade} {where}",
@@ -529,7 +529,7 @@ Copy.stage = {
 	allOpen = "All stages open",
 	continueTo = "To {stage}",
 	continueAhead = "Then walk on to {stage}",
-	continueFresh = "Cross the bridge", -- QA ui7b N6: the longer line was cut on the strip
+	continueFresh = "Go in the portal", -- QA ui7b N6: a longer line was cut on the strip
 	bannerNew = "NEW STAGE",
 	bannerStage = "Stage {n} of 20",
 	bannerIsland = "{island}",

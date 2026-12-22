@@ -74,7 +74,7 @@ local BOB_AMP = 0.1
 local MAX_SCALED = 2 -- creatures being uniformly squashed at once (ScaleTo is not free)
 local ATTENTION_RADIUS = 30
 local SQUASH_STRENGTH = 0.7
-local PLINTH_H = 0.35 -- mirrors Server/Creatures/PenDisplay
+local PLINTH_H = 0 -- hub13: the dark discs under Epic pets went, the lawn is clear; only the giant has its mark
 local BODY_FRACTION = 0.72 -- PenRadius is half the footprint diagonal, so pets may come closer than that
 local PARTNER_RANGE = 14
 local ARRIVE = 0.5
@@ -391,9 +391,7 @@ local function readAttributes(c: Creature)
 	c.floor = if type(floor) == "number" then floor else nil
 	local whole = c.view.rect
 	if whole and c.floor and typeof(size) == "Vector3" then
-		local _, lz = PenWander.toLocal(whole, h.X, h.Z)
-		local mx, mz = PenWander.toWorld(whole, 0, lz)
-		c.step = PenWander.rect(mx, mz, whole.hx * 2, size.Z, yaw)
+		c.step = whole -- hub13: one lawn, so everyone but the giant roams all of it
 	end
 	if not c.placed then
 		c.placed = true
@@ -1265,9 +1263,6 @@ local function gatherBodies(view: PenView)
 	table.clear(view.bodies)
 	for _, c in view.list do
 		if c.placed and not c.hidden then
-			if c.star then
-				table.insert(view.bodies, { id = -c.id, x = c.home.X, z = c.home.Z, r = plinthRadius(c) * 0.8 })
-			end
 			if not c.flies or c.h < 1 then
 				table.insert(view.bodies, { id = c.id, x = c.state.x, z = c.state.z, r = c.radius * BODY_FRACTION })
 			end
@@ -1333,7 +1328,10 @@ local function slowPass(camPos: Vector3)
 	local nearest = math.huge
 	trickster = nil
 	for _, v in pens do
-		v.rect = v.rect or penRect(v.folder)
+		local wide = penRect(v.folder)
+		if wide and (v.rect == nil or wide.hx ~= v.rect.hx or wide.hz ~= v.rect.hz) then
+			v.rect = wide -- the pen grew: everyone may use the new row
+		end
 		local tall = numberAttr(v.folder, "PenStageTop", 3)
 		for _, c in v.list do
 			readAttributes(c)

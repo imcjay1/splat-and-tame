@@ -81,31 +81,8 @@ t.test("name plate lines", function()
 	t.ok(#a <= 16 + #"'s Pets", a)
 end)
 
-t.test("hub layout: the reserved spots near the spawn, and 3 board mounts", function()
+t.test("hub layout: 3 board mounts", function()
 	local hub = serde.decode("json", fs.readFile("assets/world/layouts/Hub/hub.json"))
-	for pid, pl in hub.functional.plots do
-		local sp = pl.spawn.p
-		local function near(p: { number }, r: number): boolean
-			return math.sqrt((p[1] - sp[1]) ^ 2 + (p[3] - sp[3]) ^ 2) <= r
-		end
-		t.ok(near(pl.dailyGift.p, 20), pid .. " gift chest within 20 studs of the spawn")
-		local found = { PlotNestSpot = false, PlotShowcaseSpot = false }
-		for _, mk in pl.markers do
-			for _, tag in mk.tags or {} do
-				if found[tag] ~= nil then
-					found[tag] = near(mk.p, 20)
-				end
-			end
-		end
-		t.ok(found.PlotNestSpot and found.PlotShowcaseSpot, pid .. " nest and showcase spots within 20 studs")
-		local paintNest = false
-		for _, mk in pl.markers do
-			if table.find(mk.tags or {}, World.Tags.PaintNest or "PaintNest") then
-				paintNest = true
-			end
-		end
-		t.ok(paintNest, pid .. " has a PaintNest-tagged pedestal spot")
-	end
 	local mounts = 0
 	for _, mk in hub.functional.markers do
 		for _, tag in mk.tags or {} do

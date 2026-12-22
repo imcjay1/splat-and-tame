@@ -25,14 +25,31 @@ local Travel = {}
 local lastTouch: { [Player]: number } = {}
 local connected: { [Instance]: boolean } = {}
 
-local function moveTo(player: Player, target: Instance?)
+local function moveTo(player: Player, target: Instance?, toward: Vector3?)
 	local char = player.Character
 	if not char or not target then
 		return
 	end
 	if target:IsA("Model") or target:IsA("BasePart") then
-		char:PivotTo(target:GetPivot() + LIFT)
+		local to = target:GetPivot() + LIFT
+		if toward then
+			local flat = Vector3.new(toward.X - to.X, 0, toward.Z - to.Z)
+			if flat.Magnitude > 1 then
+				to = CFrame.lookAt(to.Position, to.Position + flat)
+			end
+		end
+		char:PivotTo(to)
 	end
+end
+
+-- hub13: a player steps out of a portal looking the way they have to go, at the island's first gate.
+local function firstGate(islandId: string): Vector3?
+	for _, inst in CollectionService:GetTagged(World.Tags.StageGate) do
+		if inst:GetAttribute(World.StageAttributes.StageId) == islandId .. "_02" and inst:IsDescendantOf(Workspace) then
+			return if inst:IsA("Model") then inst:GetPivot().Position elseif inst:IsA("BasePart") then inst.Position else nil
+		end
+	end
+	return nil
 end
 
 local function homeSpawn(player: Player): Instance?
@@ -88,7 +105,7 @@ local function onGateTouched(gate: Instance, hit: BasePart)
 			warn("Travel: island " .. islandId .. " has no ArrivalPoint")
 			return
 		end
-		moveTo(player, target)
+		moveTo(player, target, firstGate(islandId))
 	else
 		-- Islands open by walking to their stage 1 gate (UnlockStage), so there is no coin offer here any more.
 		local st = DataService.getIslandStatus(player, islandId)

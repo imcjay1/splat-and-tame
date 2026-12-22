@@ -1,12 +1,12 @@
 --!strict
--- isle5: the words on every plot's pet stage (Server/World/PlotStage builds the steps). Reads the plot attributes the
+-- hub13: the one sign on every plot, over the gate of its pen (Server/World/PlotStage builds the pen). Reads the plot attributes the
 -- server's World.PlotDecor keeps (World.PlotAttributes: owner, income, steps, tier) and draws, client-side:
---   * the name plate across the front step: "<NAME>'S PETS" and "+8K / sec", in letters read from across the street;
---     "FREE PLOT" on an empty one. It is part of the stage, so nothing floats over the view (the old pen card did);
---   * the faint ghost of the next step, on your own plot only;
---   * on other players' stages, a coin pop every TICK_SECONDS through Fx.play("incomeTick") (your own pets pop theirs
+--   * the name board: "<NAME>'S PETS" and "+8K / sec", in letters read from across the street; "FREE PLOT" on an
+--     empty one. It is part of the gate, so nothing floats over the view (the old pen card did);
+--   * the pale patch of the next row, on your own plot only, with the Bigger Pen picture on it;
+--   * on other players' pens, a coin pop every TICK_SECONDS through Fx.play("incomeTick") (your own pets pop theirs
 --     one by one, Pen/PenFx);
---   * a sparkle and a short line when your own stage grows a step or gains a tier.
+--   * a sparkle and a short line when your own pen grows a row or gains a tier.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -18,6 +18,7 @@ local PetStage = require(Shared:WaitForChild("Logic"):WaitForChild("PetStage"))
 local Logic = require(script.Parent.HubSignLogic)
 local Copy = require(script.Parent.WorldCopy) :: any
 local HubSigns = require(script.Parent.HubSigns)
+local Icons7 = require(Shared:WaitForChild("Ui"):WaitForChild("Icons7")) :: any
 
 local PlotSigns = {}
 
@@ -27,6 +28,7 @@ local TICK_SECONDS = 4
 local startedAt = os.clock()
 local FLASH_SECONDS = 4
 local GOLD = Color3.fromRGB(255, 226, 92)
+local FREE = Color3.fromRGB(150, 163, 184)
 
 local player = Players.LocalPlayer
 
@@ -77,7 +79,11 @@ end
 
 local function stageTop(s: Sign): Vector3
 	local rows = numberAttr(s.plot, PA.StageRows, PetStage.MIN_ROWS)
-	return s.pen.Position + Vector3.new(0, s.pen.Size.Y / 2 + PetStage.rowTop(rows), 0)
+	local stage = s.plot:FindFirstChild("PetStage")
+	local last = stage and stage:FindFirstChild("Step" .. rows)
+	local plinth = last and last:FindFirstChild("Plinth") -- the back of the lawn, where the best pet stands
+	local at = if plinth and plinth:IsA("BasePart") then plinth.Position else s.pen.Position
+	return Vector3.new(at.X, s.pen.Position.Y + s.pen.Size.Y / 2 + PetStage.FLOOR + 6, at.Z)
 end
 
 local function sparkle(s: Sign)
@@ -128,12 +134,41 @@ local function update(s: Sign)
 	if os.clock() < s.flashUntil then
 		rate = Copy.plotUpgraded
 	end
+	-- an empty plot keeps quiet: only the ones with somebody on them have their colour
+	local plate = s.title and s.title:FindFirstAncestorWhichIsA("BasePart")
+	if plate then
+		plate.Color = if uid == 0 then FREE else Color3.fromHex(string.format("%06x", PetStage.plotColour(numberAttr(plot, "PlotIndex", 1))))
+	end
 	if s.title and s.rate then
 		s.title.Text = string.upper(title)
 		s.rate.Text = rate
 		-- a plate with no rate gives the whole width to the name
 		s.title.Size = UDim2.new(if rate == "" then 0.94 else 0.6, 0, 0.8, 0)
 	end
+end
+
+-- What the pale patch is for: the Bigger Pen picture and a plus, flat on the ground, the right way up from the gate.
+local function growMark(ghost: BasePart)
+	local gui = Instance.new("SurfaceGui")
+	gui.Name = "Grow"
+	gui.Face = Enum.NormalId.Top
+	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	gui.PixelsPerStud = 10
+	gui.LightInfluence = 0
+	gui.MaxDistance = 140
+	for i, key in { "plus", "pen" } do
+		local img = Instance.new("ImageLabel")
+		img.BackgroundTransparency = 1
+		img.Image = Icons7.get(key)
+		img.ScaleType = Enum.ScaleType.Fit
+		img.AnchorPoint = Vector2.new(0.5, 0.5)
+		img.Position = UDim2.new(0.5, if i == 1 then -46 else 46, 0.5, 0)
+		img.Size = UDim2.fromOffset(84, 84)
+		img.ImageTransparency = 0.1
+		img.Rotation = 180 -- the top face's up is the pen's front
+		img.Parent = gui
+	end
+	gui.Parent = ghost
 end
 
 -- Writes on the stage whenever the server has (re)built it.
@@ -144,7 +179,7 @@ local function dress(s: Sign)
 	if plate and plate:IsA("BasePart") and not plate:FindFirstChild("Name") then
 		local title = HubSigns.board(plate, Enum.NormalId.Back, "Name", nil, "")
 		title.AnchorPoint = Vector2.new(0, 0.5)
-		title.Position = UDim2.fromScale(0.03, 0.5)
+		title.Position = UDim2.fromScale(0.04, 0.5)
 		local rate = title:Clone()
 		rate.Name = "Rate"
 		rate.AnchorPoint = Vector2.new(1, 0.5)
@@ -159,6 +194,9 @@ local function dress(s: Sign)
 	if ghost and ghost:IsA("BasePart") then
 		local mine = ownerOf(s.plot) == player.UserId
 		ghost.LocalTransparencyModifier = if mine then 0 else 1
+		if mine and not ghost:FindFirstChild("Grow") then
+			growMark(ghost)
+		end
 	end
 end
 
