@@ -44,7 +44,7 @@ def despeck(a):
     if not n:
         return a
     size = ndimage.sum(black, lab, range(1, n + 1))
-    m = np.isin(lab, 1 + np.where(size < black.size * 0.0012)[0])
+    m = np.isin(lab, 1 + np.where(size < black.size * 0.006)[0])
     m = ndimage.binary_dilation(m, iterations=2) & (a[..., 3] > 200) if m.any() else m
     if m.any():
         import cv2

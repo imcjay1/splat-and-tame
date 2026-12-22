@@ -37,23 +37,23 @@ def in_splat(x, y, r, seed=0.0):
     return False
 
 
-# The emblem on the coin, drawn by hand: at 15 cells across, a rule cannot place eight clean drips.
+# The emblem on the coin, drawn by hand: at 15 cells across, a rule cannot make an uneven, wet splat.
 EMBLEM = """
-......XX.......
-.XX...XX...XXX.
-.XXX..XX..XXXX.
+.........XX....
+..XX.....XXX...
+.XXXX...XXX....
+..XXXXXXXXX..X.
+...XXXXXXXXXXXX
+...XXXXXXXXXXX.
 ..XXXXXXXXXXX..
-...XXXXXXXX....
-...XXXXXXXXX...
-XX.XXXXXXXXXXX.
-XXXXXXXXXXXXXXX
-XX.XXXXXXXXX.XX
-...XXXXXXXXX...
-..XXXXXXXXXX...
-.XXXX.XX..XXX..
-.XXX..XX...XX..
-......XXX......
-.......XX......
+XXXXXXXXXXXX...
+XXXXXXXXXXXXX..
+X..XXXXXXXXXXX.
+...XXXXXXX..XXX
+...XXXXXX....X.
+..XXX..XX......
+..XX...XXX.....
+........X......
 """.strip().splitlines()
 
 
@@ -72,6 +72,55 @@ def splat(colour=PINK, r=13, shine="FFFFFF", d=4):
                 return shine
             return colour
     return _fill(r + 1, d, f)
+
+
+# Wet paint on a wall: a round body, arms thrown out at uneven angles and lengths (degrees, length, bulb), and runs that
+# drip straight down (x, how far, bulb). Uneven on purpose: even knobs read as a germ, not as paint.
+BODY = 10.2
+ARMS = ((58, 17.5, 3.0), (98, 13.0, 1.9), (142, 17.0, 2.7), (184, 11.8, 1.7), (20, 13.0, 1.7), (-14, 16.0, 2.3), (212, 14.5, 1.9))
+RUNS = ((-4.2, -17.5, 3.1), (3.6, -13.0, 2.1), (8.6, -15.0, 1.9))
+DROPS = ((17.0, 7.6, 1.6), (-9.0, 16.4, 1.5), (16.5, 17.0, 1.3))
+
+
+def paint(colour="FF3F92", light="FF86BC", dark="D4246F", shine="FFFFFF"):
+    def reach(x, y):
+        """How deep inside the paint a point lies (below 0: outside)."""
+        q = math.hypot(x, y)
+        best = BODY - q
+        for deg, ln, bulb in ARMS:
+            px, py = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+            along, off = x * px + y * py, abs(-x * py + y * px)
+            if 0 < along <= ln:
+                t = min(1.0, max(0.0, (along - BODY * 0.72) / (ln - BODY * 0.72)))
+                best = max(best, 1.05 + 3.6 * (1 - t) ** 2.2 - off)               # wide where it leaves the body
+            best = max(best, bulb - math.hypot(x - ln * px, y - ln * py))
+        for a, end, bulb in RUNS:
+            if end <= y <= 0:
+                t = min(1.0, max(0.0, (-4 - y) / 6.0))
+                best = max(best, 1.3 + 1.6 * (1 - t) ** 2 - abs(x - a))
+            best = max(best, bulb - math.hypot(x - a, (y - end) * 0.85))
+        for a, b, rr in DROPS:
+            best = max(best, rr - math.hypot(x - a, y - b))
+        return best
+
+    out = {}
+    for x in range(-21, 22):
+        for y in range(-24, 21):
+            d = reach(x, y)
+            if d < 0:
+                continue
+            n = 3 + (1 if d > 1.0 else 0) + (1 if d > 2.6 else 0) + (1 if d > 5.0 else 0)
+            for z in range(n):
+                c = colour
+                if z == n - 1:
+                    if reach(x - 0.8, y + 0.8) < 0:
+                        c = light
+                    elif reach(x + 0.8, y - 0.8) < 0:
+                        c = dark
+                    elif (x + 3.4) ** 2 / 4.6 + (y - 4.6) ** 2 / 2.2 <= 1 or (x + 6) ** 2 + (y - 1.6) ** 2 <= 1.1:
+                        c = shine
+                out[(x, y, -z)] = c
+    return out
 
 
 def coin(r=13, d=5, mark=PINK):
@@ -177,6 +226,23 @@ def _poly(poly, colour, light, r, d):
         edge = not (_inside(poly, x - 0.99, y + 0.01) and _inside(poly, x + 0.01, y + 1.01))
         return light if z == 0 and edge else colour
     return _fill(r + 1, int(d), f)
+
+
+def arrow_down(colour="FFB81C", light="FFE066", r=12, d=6):
+    """The guide arrow: a wide head and a thick shaft, so it is an arrow at 16 px."""
+    poly = [(0, -12), (-12, 0), (-5.6, 0), (-5.6, 12), (5.6, 12), (5.6, 0), (12, 0)]
+    return _poly(poly, colour, light, r, d)
+
+
+def tick(colour="35C759", light="86F09A", r=11, d=6):
+    poly = [(-11, 0.5), (-6.8, 4.7), (-3.4, 1.3), (6.8, 11.5), (11, 7.3), (-3.4, -7.1)]
+    return _poly(poly, colour, light, r, d)
+
+
+def cross(colour="F0353F", light="FF8A86", r=11, d=6):
+    a, b = 10.5, 5.6
+    poly = [(-a, b), (-b, a), (0, a - b), (b, a), (a, b), (a - b, 0), (a, -b), (b, -a), (0, b - a), (-b, -a), (-a, -b), (b - a, 0)]
+    return _poly(poly, colour, light, r, d)
 
 
 def ball(colour=PINK, light="FFB3D6", r=5):

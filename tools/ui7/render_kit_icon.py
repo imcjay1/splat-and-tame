@@ -119,7 +119,7 @@ def add_prop(spec):
     args = {}
     for a in kw:
         k, v = a.split("=")
-        args[k] = v if k in ("colour", "light", "shine", "mark", "paint", "label") else float(v)
+        args[k] = v if k in ("colour", "light", "dark", "shine", "mark", "paint", "label") else float(v)
     pos = [float(v) for v in parts[1].split(",")] if len(parts) > 1 and parts[1] else [0, 0, 0]
     turn = math.radians(float(parts[2])) if len(parts) > 2 and parts[2] else 0
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

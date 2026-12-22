@@ -645,6 +645,10 @@
    "file": "assets/ui7/icons/store_gift_rollodillo.png"
   },
   {
+   "key": "store_gift_sledgehog",
+   "file": "assets/ui7/icons/store_gift_sledgehog.png"
+  },
+  {
    "key": "store_gift_vip",
    "file": "assets/ui7/icons/store_gift_vip.png"
   },
@@ -705,6 +709,10 @@
    "file": "assets/ui7/icons/store_rollodillo.png"
   },
   {
+   "key": "store_sledgehog",
+   "file": "assets/ui7/icons/store_sledgehog.png"
+  },
+  {
    "key": "store_startersplash",
    "file": "assets/ui7/icons/store_startersplash.png"
   },
@@ -753,6 +761,10 @@
   {
    "product": "Rollodillo",
    "file": "assets/store/store12_Rollodillo.png"
+  },
+  {
+   "product": "Sledgehog",
+   "file": "assets/store/store12_Sledgehog.png"
   },
   {
    "product": "MasterpiecePod",
@@ -841,13 +853,15 @@
   {
    "product": "Gift_Rollodillo",
    "file": "assets/store/store12_Gift_Rollodillo.png"
+  },
+  {
+   "product": "Gift_Sledgehog",
+   "file": "assets/store/store12_Gift_Sledgehog.png"
   }
  ],
- "waiting": {
-  "store_sledgehog, store_gift_sledgehog, store12_Sledgehog.png, store12_Gift_Sledgehog.png": "the Sledgehog model",
-  "store_masterpieceset": "drawn as three framed pods for now; redo with the three silhouettes when Blendle, Swatchtail and Astrotter exist"
- },
+ "waiting": {},
  "unchanged": [
   "robux"
- ]
+ ],
+ "animalsNote": "Dribbles, Rollodillo, Sledgehog and the Masterpiece Set use the models of branch premium12/pets as they were at 14:15 on 22 Dec, before that branch was committed. If a model changes: tools/ui7/render_animal.py, then make12.py (docs/icons12.md)."
 }

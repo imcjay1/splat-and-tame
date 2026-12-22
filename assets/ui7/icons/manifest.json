@@ -766,7 +766,9 @@
   "reducedMotion": "clock",
   "music": "music",
   "sfx": "sound",
-  "skipCinematics": "skip"
+  "skipCinematics": "skip",
+  "autoFire": "lightning",
+  "rewardsFull": "medal"
  },
  "feature": {
   "Fusion": "fuse",
@@ -887,6 +889,9 @@
    "store_gift_rollodillo": {
     "file": "store_gift_rollodillo.png"
    },
+   "store_gift_sledgehog": {
+    "file": "store_gift_sledgehog.png"
+   },
    "store_gift_vip": {
     "file": "store_gift_vip.png"
    },
@@ -931,6 +936,9 @@
    },
    "store_rollodillo": {
     "file": "store_rollodillo.png"
+   },
+   "store_sledgehog": {
+    "file": "store_sledgehog.png"
    },
    "store_startersplash": {
     "file": "store_startersplash.png"

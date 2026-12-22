@@ -102,7 +102,29 @@ def animals():
         fin(np.array(cv).astype(np.float32), "store_startersplash")
 
 
+    three = [p % n for n in ("astrotter", "swatchtail", "blendle")]
+    if want("store_masterpieceset") and all(os.path.exists(q) for q in three):
+        # all three animals climb out of the frame: this item has no chance in it, so the picture shows exactly what comes
+        cv = Image.new("RGBA", (1500, 1500))
+        pod = layer(f"{SRC}/pods/MasterpiecePod.png", 1120)
+        cv.alpha_composite(pod, (150, 20))
+        for q, w, x, y in ((three[0], 760, 440, 300), (three[1], 760, 30, 740), (three[2], 700, 780, 790)):
+            im = layer(q, w, 1.12)
+            edge = im.getchannel("A").filter(ImageFilter.MaxFilter(17))        # ink between the animals too
+            cv.paste(Image.new("RGBA", im.size, (*cut.INK, 255)), (x, y), edge)
+            cv.alpha_composite(im, (x, y))
+        fin(np.array(cv).astype(np.float32), "store_masterpieceset")
+
+
 def composed():
+    if want("node_alphahunter"):
+        # the Alpha itself in the sights: a second crown would only be taken for the crown
+        ring = np.array(icon("node_splatcrit"))
+        yy, xx = np.mgrid[0:512, 0:512] - 256
+        ring[np.hypot(xx, yy) < 118] = 0                           # the paint drop goes, the ring and its ticks stay
+        cv = Image.fromarray(ring, "RGBA")
+        cv.alpha_composite(icon("alpha").resize((350, 350), Image.LANCZOS), (81, 78))
+        save(cv, "node_alphahunter")
     for k, src in R["locked"].items():
         if want(k) and os.path.exists(f"{OUT}/{src}.png"):
             a = np.array(icon(src)).astype(np.float32)

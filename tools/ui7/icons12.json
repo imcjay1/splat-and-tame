@@ -131,7 +131,7 @@
     "node_tracker",
     "node_patience",
     "node_scholar",
-    "node_alphahunter",
+    "-",
     "node_packbond",
     "node_whistle",
     "-"
@@ -160,12 +160,12 @@
    "grid": "4x4",
    "title": "interface symbols",
    "names": [
-    "check",
-    "close",
+    "-",
+    "-",
     "plus",
     "arrow_right",
     "skip",
-    "star",
+    "-",
     "lock",
     "unlock",
     "info",
@@ -175,7 +175,7 @@
     "lightning",
     "heart",
     "sparkle",
-    "guide_arrow"
+    "-"
    ]
   },
   {
@@ -209,7 +209,7 @@
     "node_clover",
     "node_jackpot",
     "flock",
-    "stat_paint"
+    "-"
    ]
   },
   {
@@ -285,7 +285,7 @@
   },
   "fuse": {
    "lift": 0.55,
-   "val": 1.08
+   "val": 1.12
   },
   "node_trainer": {
    "lift": 0.8
@@ -301,6 +301,13 @@
   },
   "island_meadow": {
    "val": 1.12
+  },
+  "pen": {
+   "val": 1.2,
+   "lift": 0.4
+  },
+  "node_patience": {
+   "val": 1.12
   }
  },
  "renders": {
@@ -308,12 +315,16 @@
   "stat_coins": "V/coin_stack,n=4:0,0,0 V/coin,r=11:-9,9,-13:-14 az=-14 el=22",
   "branch_blaster": "W_SplatPistol@hub glow=FF4F9A az=55 el=20",
   "node_quicktrigger": "W_Sprinkler@hub V/bolt,d=5:3.1,1.7,0.1:38:0.12 glow=2FE6C8 az=55 el=20",
-  "stat_firerate": "W_RainbowRepeater@hub glow=FFD23C az=48 el=20 V/ball,r=5:0,1.7,-4.6:0:0.13 V/ball,colour=2FD9C8,light=C8FFF6,r=4:0,2.5,-5.9:0:0.13",
+  "stat_firerate": "W_RainbowRepeater@hub glow=FFD23C az=48 el=20 V/ball,r=6:0,1.9,-4.1:0:0.13",
   "node_rapidfire": "W_BubbleBlaster@hub glow=4FB8FF az=48 el=20 V/ball,colour=4FB8FF,light=E4F6FF,r=5:0,2.6,-3.9:0:0.12 V/ball,colour=7FD0FF,light=FFFFFF,r=3:0,3.5,-4.4:0:0.12 V/ball,colour=7FD0FF,light=FFFFFF,r=3:0,1.4,-4.6:0:0.12",
   "node_overcharge": "W_StormCannon@hub glow=B27CFF az=50 el=20 V/bolt,d=5:4,2.0,-3.2:32:0.17 V/bolt,d=5:1,5.6,-3.4:32:0.12",
   "upgrade": "W_SplatPistol@hub V/arrow_up,d=5:2.5,1.3,0.55:38:0.115 glow=FF4F9A az=55 el=20",
   "gate": "G_GateArch_Meadow@meadow G_GateBarrier_A@candy az=24 el=12 glow=FF4F9A",
-  "store_masterpieceset": "E_Pod_Masterpiece_Body@pods#FFF1C9:0,0,0:0 E_Pod_Masterpiece_Frame@pods#FFF1C9:0,0,0:0 E_Pod_Masterpiece_Canvas_L@pods#FFF1C9:0,0,0:0 E_Pod_Masterpiece_Canvas_R@pods#FFF1C9:0,0,0:0  E_Pod_Masterpiece_Body@pods#FFF1C9:-3.6,1.0,3.6:14 E_Pod_Masterpiece_Frame@pods#FFF1C9:-3.6,1.0,3.6:14 E_Pod_Masterpiece_Canvas_L@pods#FFF1C9:-3.6,1.0,3.6:14 E_Pod_Masterpiece_Canvas_R@pods#FFF1C9:-3.6,1.0,3.6:14  E_Pod_Masterpiece_Body@pods#FFF1C9:3.6,1.0,3.6:-14 E_Pod_Masterpiece_Frame@pods#FFF1C9:3.6,1.0,3.6:-14 E_Pod_Masterpiece_Canvas_L@pods#FFF1C9:3.6,1.0,3.6:-14 E_Pod_Masterpiece_Canvas_R@pods#FFF1C9:3.6,1.0,3.6:-14  E_Pod_Masterpiece_Brush@pods:0,0,0 az=0 el=12 sat=1.2"
+  "check": "V/tick az=-16 el=12",
+  "close": "V/cross az=-16 el=12",
+  "star": "V/star,d=6 az=-16 el=10",
+  "guide_arrow": "V/arrow_down az=-14 el=10",
+  "stat_paint": "V/paint az=-18 el=8"
  },
  "renderBuild": "python3 tools/voxel/build.py W_SplatPistol W_Sprinkler W_BubbleBlaster W_RainbowRepeater W_StormCannon G_GateArch G_GateBarrier --jobs 1",
  "pods": {
