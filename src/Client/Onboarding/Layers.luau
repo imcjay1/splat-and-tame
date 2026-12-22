@@ -67,6 +67,15 @@ function Layers.pointer(): Frame
 	return root
 end
 
+-- The skill tree is its own full screen (order 23), not a panel: the pointer goes over it while the tree is what it points into.
+function Layers.pointerOverTree(on: boolean)
+	local gui = Layers.pointer().Parent
+	local order = if on then 24 else 21
+	if gui and gui:IsA("ScreenGui") and gui.DisplayOrder ~= order then
+		gui.DisplayOrder = order
+	end
+end
+
 -- The coach layer's size in its own (design) pixels.
 function Layers.coachSize(): Vector2
 	local root = Layers.coach()

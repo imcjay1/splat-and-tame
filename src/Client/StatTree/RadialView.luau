@@ -72,6 +72,8 @@ end
 ------------------------------------------------------------------------ state
 type NodeUi = { id: string, button: any, fill: any, fillScale: any, ring: any, icon: any, art: boolean, rank: any, badge: any, badgeText: any, badgeIcon: any, breathe: any?, look: string }
 type EdgeUi = { frame: any, lit: any, index: number }
+local tagUi: { [string]: any } = {}
+local firstShown: { [string]: boolean }? = nil -- the starters while nothing is bought (RadialModel.firstLook)
 
 local gui: ScreenGui? = nil
 local board: any = nil
@@ -240,6 +242,7 @@ local function drawLabels()
 		}, world)
 		Ui.make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, tag)
 		Ui.make("UIStroke", { Thickness = 3, Color = rgb(C.ink) }, tag)
+		tagUi[branch] = tag
 		local ic = Draw.icon(tag, Draw.id("branch", branch), TreeCopy.branchFallback[branch] or "star", 30, C.white)
 		ic.Position = UDim2.fromOffset(6, 5)
 		ic.ZIndex = 5
@@ -265,6 +268,38 @@ local function setBadge(u: NodeUi, spec: { icon: string, text: string }?)
 	u.badge.Size = UDim2.fromOffset(if spec.text == "" then 26 else 44, 26)
 end
 
+-- Show only the starters, or everything. `reveal`: the first buy just landed, so the rest pops in and the camera pulls back.
+local function applyFirstLook(shown: { [string]: boolean }?, reveal: boolean)
+	firstShown = shown
+	local branches: { [string]: boolean } = {}
+	for _, n in TREE.nodes do
+		local u = nodeUi[n.id]
+		if u then
+			local on = shown == nil or shown[n.id] == true
+			if on and reveal and not u.button.Visible then
+				Motion.pop(u.button, { peak = 1.15 })
+			end
+			u.button.Visible = on
+			branches[n.branch] = branches[n.branch] or on
+		end
+	end
+	for _, e in edgeUi do
+		e.frame.Visible = shown == nil or shown[LAYOUT.edges[e.index].to] == true
+	end
+	for branch, tag in tagUi do
+		tag.Visible = branches[branch] == true
+	end
+	for _, key in { "zoomIn", "home", "zoomOut" } do
+		if chromeParts[key] then
+			chromeParts[key].Visible = shown == nil
+		end
+	end
+	if reveal then
+		local v = viewSize()
+		glideTo(0, RadialModel.homeY(v.h), RadialModel.startZoom(v.w, v.h), 0.7)
+	end
+end
+
 local function refresh(animate: boolean)
 	if not isOpenNow then
 		return
@@ -277,6 +312,12 @@ local function refresh(animate: boolean)
 	for _, n in TREE.nodes do
 		views[n.id] = TreeModel.view(TreeController.Design4, TREE, n, ctx)
 	end
+	local looks: { [string]: string } = {}
+	for id, view in views do
+		looks[id] = RadialModel.look(view.state)
+	end
+	local shown = RadialModel.firstLook(TREE.nodes, ctx.ranks, looks)
+	applyFirstLook(shown, animate and firstShown ~= nil and shown == nil)
 	-- pass 11 (ftue/nolook11): the onboarding SkillsIntro pointer lands on the first node the player can buy (the
 	-- ring next to the centre in tree order); with none, on the centre hub (Director PANEL_KEYS SkillsIntro = SkillStart)
 	local startId: string? = nil
@@ -692,7 +733,7 @@ local function build()
 		ic.Position = UDim2.fromScale(0.5, 0.5)
 		ic.ZIndex = 31
 	end, function()
-		glideTo(0, 0, RadialModel.startZoom(viewSize().w, viewSize().h), 0.4)
+		glideTo(0, RadialModel.homeY(viewSize().h), RadialModel.startZoom(viewSize().w, viewSize().h), 0.4)
 	end)
 	chromeParts.zoomOut = chromeButton("ZoomOut", ch.zoomOut, top, function(b: any)
 		-- a minus: a white bar (no glyph for it in the icon set)
@@ -764,7 +805,10 @@ function RadialView.open(branch: string?)
 	local z = RadialModel.startZoom(v.w, v.h)
 	cam = { x = 0, y = 0, zoom = z * 0.8 }
 	applyCam()
-	if label then
+	if firstShown then
+		local f = RadialModel.firstCam(LAYOUT, firstShown, v.w, v.h)
+		glideTo(f.x, f.y, f.zoom, 0.5)
+	elseif label then
 		glideTo(label.x, label.y, z, 0.5)
 	elseif focus then
 		local s = LAYOUT.nodes[focus]

@@ -63,6 +63,48 @@ function RadialModel.startZoom(w: number, h: number): number
 	return if h < 500 then 0.62 elseif h < 800 then 0.78 else 0.9
 end
 
+-- Where "home" looks: on a phone the first skill straight above the centre sat behind the points plate, so look higher.
+function RadialModel.homeY(h: number): number
+	return if h < 500 then -80 else -30
+end
+
+-- 22 Dec, the first look: with nothing bought yet the board shows only the starter nodes that can be taken (up to four,
+-- one per branch), big, with no zoom buttons. The other ~35 nodes come in after the first buy, when they mean something.
+-- Returns nil once any rank is owned, or when no starter is open (then the full board says why).
+function RadialModel.firstLook(nodes: { any }, ranks: { [string]: number }, looks: { [string]: string }): { [string]: boolean }?
+	for _, r in ranks do
+		if type(r) == "number" and r >= 1 then
+			return nil
+		end
+	end
+	local out: { [string]: boolean } = {}
+	local any = false
+	for _, n in nodes do
+		local look = looks[n.id]
+		if #n.requires == 0 and (look == "buy" or look == "wait") then
+			out[n.id] = true
+			any = true
+		end
+	end
+	return if any then out else nil
+end
+
+-- The camera that fits those starters and the centre between the points plate and the info chip.
+function RadialModel.firstCam(layout: any, shown: { [string]: boolean }, w: number, h: number): { x: number, y: number, zoom: number }
+	local x1, y1, x2, y2 = -layout.centre.r, -layout.centre.r, layout.centre.r, layout.centre.r
+	for id in shown do
+		local s = layout.nodes[id]
+		x1, x2 = math.min(x1, s.x - s.r), math.max(x2, s.x + s.r)
+		y1, y2 = math.min(y1, s.y - s.r), math.max(y2, s.y + s.r)
+	end
+	local c = RadialModel.chrome(w, h, 0)
+	local top, bottom = c.points.y + c.points.h + 18, c.chip.y - 14
+	local side = c.touch + 40
+	local zoom = math.min((bottom - top) / (y2 - y1), (w - side * 2) / (x2 - x1), 1.25)
+	-- the box centre lands midway between the two bars, not mid-screen
+	return { x = (x1 + x2) / 2, y = (y1 + y2) / 2 - ((top + bottom) / 2 - h / 2) / zoom, zoom = zoom }
+end
+
 -- Edges that went from dark to lit between two rank tables (a buy lights the lines out of the node bought).
 -- An edge is lit when the node it starts at has a rank; centre edges ("" start) are always lit.
 function RadialModel.lit(ranks: { [string]: number }, fromId: string): boolean

@@ -195,7 +195,8 @@ function Targets.world(key: string): Instance?
 end
 
 ------------------------------------------------------------------------ HUD
-export type Rect = { x: number, y: number, w: number, h: number }
+-- side: where the pointer arrow must stand (nil: HudPointer picks the side toward mid-screen)
+export type Rect = { x: number, y: number, w: number, h: number, side: string?, bare: boolean? } -- bare: arrow only, no frame
 
 -- Names the HUD pieces go by today, for the PlayerGui search (HudSlots buttons are found first).
 local guiNames = {
