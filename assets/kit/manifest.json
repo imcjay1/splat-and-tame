@@ -56401,6 +56401,7987 @@
       "sockets": null,
       "glb": "assets/kit/meshes/D_Windchime_C.glb"
     },
+    "E_PodEyes": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        12,
+        6,
+        4
+      ],
+      "sizeStuds": [
+        2.5,
+        1.25,
+        0.75
+      ],
+      "footprintStuds": [
+        3.0,
+        1.5,
+        1.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.625,
+        0.125
+      ],
+      "groundY": null,
+      "tris": 56,
+      "parts": [
+        {
+          "name": "E_PodEyes",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.5,
+            1.25,
+            0.75
+          ],
+          "centre": [
+            0.0,
+            0.625,
+            -0.125
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_PodEyes.glb"
+    },
+    "E_Pod_Anvil_Hammer": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        5.0,
+        1.5,
+        2.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        1.25,
+        -6.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 140,
+      "parts": [
+        {
+          "name": "E_Pod_Anvil_Hammer",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            1.5,
+            2.5
+          ],
+          "centre": [
+            -1.25,
+            6.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Anvil_Hammer.glb"
+    },
+    "E_Pod_Anvil_Heat": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.5,
+        0.75,
+        4.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.625,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 432,
+      "parts": [
+        {
+          "name": "E_Pod_Anvil_Heat_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "pods": "#FFE66E"
+          },
+          "size": [
+            4.5,
+            0.75,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            2.625,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Anvil_Heat.glb"
+    },
+    "E_Pod_Anvil_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.5,
+        2.75,
+        4.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.375,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1380,
+      "parts": [
+        {
+          "name": "E_Pod_Anvil_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            2.75,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            1.375,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Anvil_Low.glb"
+    },
+    "E_Pod_Anvil_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        6.25,
+        3.25,
+        4.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.375,
+        -3.875,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1382,
+      "parts": [
+        {
+          "name": "E_Pod_Anvil_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.25,
+            3.25,
+            4.5
+          ],
+          "centre": [
+            0.375,
+            3.875,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Anvil_Up.glb"
+    },
+    "E_Pod_Bluff_Falls": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        1.0,
+        4.5,
+        0.25
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.25,
+        2.375
+      ],
+      "groundY": null,
+      "tris": 170,
+      "parts": [
+        {
+          "name": "E_Pod_Bluff_Falls",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.0,
+            4.5,
+            0.25
+          ],
+          "centre": [
+            0.0,
+            2.25,
+            -2.375
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Bluff_Falls.glb"
+    },
+    "E_Pod_Bluff_Islet": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        1.5,
+        2.25,
+        1.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.625,
+        3.5
+      ],
+      "groundY": null,
+      "tris": 172,
+      "parts": [
+        {
+          "name": "E_Pod_Bluff_Islet",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.5,
+            2.25,
+            1.5
+          ],
+          "centre": [
+            0.0,
+            3.625,
+            -3.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Bluff_Islet.glb"
+    },
+    "E_Pod_Bluff_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        5.0,
+        3.25,
+        5.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.625,
+        0.25
+      ],
+      "groundY": null,
+      "tris": 1540,
+      "parts": [
+        {
+          "name": "E_Pod_Bluff_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            3.25,
+            5.5
+          ],
+          "centre": [
+            0.0,
+            1.625,
+            -0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Bluff_Low.glb"
+    },
+    "E_Pod_Bluff_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.5,
+        3.5,
+        5.25
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -5.0,
+        0.375
+      ],
+      "groundY": null,
+      "tris": 1216,
+      "parts": [
+        {
+          "name": "E_Pod_Bluff_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            3.5,
+            5.25
+          ],
+          "centre": [
+            0.0,
+            5.0,
+            -0.375
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Bluff_Up.glb"
+    },
+    "E_Pod_Candy_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.0,
+        3.0,
+        4.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1166,
+      "parts": [
+        {
+          "name": "E_Pod_Candy_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            3.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Candy_Low.glb"
+    },
+    "E_Pod_Candy_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.0,
+        2.5,
+        4.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1200,
+      "parts": [
+        {
+          "name": "E_Pod_Candy_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            2.5,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            3.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Candy_Up.glb"
+    },
+    "E_Pod_Candy_WrapL": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        2.0,
+        3.0,
+        3.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        3.0,
+        -2.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 824,
+      "parts": [
+        {
+          "name": "E_Pod_Candy_WrapL",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.0,
+            3.0,
+            3.0
+          ],
+          "centre": [
+            -3.0,
+            2.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Candy_WrapL.glb"
+    },
+    "E_Pod_Candy_WrapR": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        2.0,
+        3.0,
+        3.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -3.0,
+        -2.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 824,
+      "parts": [
+        {
+          "name": "E_Pod_Candy_WrapR",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.0,
+            3.0,
+            3.0
+          ],
+          "centre": [
+            3.0,
+            2.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Candy_WrapR.glb"
+    },
+    "E_Pod_CrownShard_Gem": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        2.0,
+        2.5,
+        2.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -8.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 416,
+      "parts": [
+        {
+          "name": "E_Pod_CrownShard_Gem",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.0,
+            2.5,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_CrownShard_Gem.glb"
+    },
+    "E_Pod_CrownShard_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        6.0,
+        3.75,
+        6.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.875,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1914,
+      "parts": [
+        {
+          "name": "E_Pod_CrownShard_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            3.75,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            1.875,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_CrownShard_Low.glb"
+    },
+    "E_Pod_CrownShard_Shard": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        1.5,
+        3.5,
+        1.75
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.0,
+        1.875
+      ],
+      "groundY": null,
+      "tris": 160,
+      "parts": [
+        {
+          "name": "E_Pod_CrownShard_Shard",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.5,
+            3.5,
+            1.75
+          ],
+          "centre": [
+            0.0,
+            7.0,
+            -1.875
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_CrownShard_Shard.glb"
+    },
+    "E_Pod_CrownShard_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.0,
+        2.75,
+        4.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.625,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1004,
+      "parts": [
+        {
+          "name": "E_Pod_CrownShard_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            2.75,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            4.625,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_CrownShard_Up.glb"
+    },
+    "E_Pod_Crown_Crown": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.0,
+        2.0,
+        4.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 478,
+      "parts": [
+        {
+          "name": "E_Pod_Crown_Crown",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            2.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            7.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Crown_Crown.glb"
+    },
+    "E_Pod_Crown_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        5.0,
+        3.75,
+        5.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.875,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1342,
+      "parts": [
+        {
+          "name": "E_Pod_Crown_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            3.75,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            1.875,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Crown_Low.glb"
+    },
+    "E_Pod_Crown_Petal": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        2.5,
+        3.25,
+        1.75
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.625,
+        2.625
+      ],
+      "groundY": null,
+      "tris": 236,
+      "parts": [
+        {
+          "name": "E_Pod_Crown_Petal",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.5,
+            3.25,
+            1.75
+          ],
+          "centre": [
+            0.0,
+            1.625,
+            -2.625
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Crown_Petal.glb"
+    },
+    "E_Pod_Crown_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.5,
+        2.75,
+        4.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.625,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1082,
+      "parts": [
+        {
+          "name": "E_Pod_Crown_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            2.75,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            4.625,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Crown_Up.glb"
+    },
+    "E_Pod_Crystal_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.0,
+        3.25,
+        4.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.625,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1022,
+      "parts": [
+        {
+          "name": "E_Pod_Crystal_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            3.25,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            1.625,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Crystal_Low.glb"
+    },
+    "E_Pod_Crystal_ShardA": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        3.25,
+        4.5,
+        2.25
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        1.125,
+        -5.25,
+        -0.375
+      ],
+      "groundY": null,
+      "tris": 390,
+      "parts": [
+        {
+          "name": "E_Pod_Crystal_ShardA",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.25,
+            4.5,
+            2.25
+          ],
+          "centre": [
+            -1.125,
+            5.25,
+            0.375
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Crystal_ShardA.glb"
+    },
+    "E_Pod_Crystal_ShardB": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        1.75,
+        3.0,
+        2.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -1.625,
+        -4.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 326,
+      "parts": [
+        {
+          "name": "E_Pod_Crystal_ShardB",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.75,
+            3.0,
+            2.5
+          ],
+          "centre": [
+            1.625,
+            4.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Crystal_ShardB.glb"
+    },
+    "E_Pod_Crystal_ShardC": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        2.25,
+        2.5,
+        1.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        0.375,
+        -1.75,
+        2.0
+      ],
+      "groundY": null,
+      "tris": 228,
+      "parts": [
+        {
+          "name": "E_Pod_Crystal_ShardC",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.25,
+            2.5,
+            1.5
+          ],
+          "centre": [
+            -0.375,
+            1.75,
+            -2.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Crystal_ShardC.glb"
+    },
+    "E_Pod_Crystal_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        3.5,
+        2.5,
+        3.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 930,
+      "parts": [
+        {
+          "name": "E_Pod_Crystal_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.5,
+            2.5,
+            3.5
+          ],
+          "centre": [
+            0.0,
+            3.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Crystal_Up.glb"
+    },
+    "E_Pod_Fizz_Bubble": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.0,
+        3.0
+      ],
+      "groundY": null,
+      "tris": 72,
+      "parts": [
+        {
+          "name": "E_Pod_Fizz_Bubble",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            -3.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Fizz_Bubble.glb"
+    },
+    "E_Pod_Fizz_Cap": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        3.0,
+        0.75,
+        3.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -5.625,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 286,
+      "parts": [
+        {
+          "name": "E_Pod_Fizz_Cap",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            0.75,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            5.625,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Fizz_Cap.glb"
+    },
+    "E_Pod_Fizz_Foam": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        2.5,
+        4.0,
+        2.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -6.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 478,
+      "parts": [
+        {
+          "name": "E_Pod_Fizz_Foam",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.5,
+            4.0,
+            2.5
+          ],
+          "centre": [
+            0.0,
+            6.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Fizz_Foam.glb"
+    },
+    "E_Pod_Fizz_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.5,
+        3.25,
+        4.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.625,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1198,
+      "parts": [
+        {
+          "name": "E_Pod_Fizz_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            3.25,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            1.625,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Fizz_Low.glb"
+    },
+    "E_Pod_Fizz_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.0,
+        2.0,
+        4.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 790,
+      "parts": [
+        {
+          "name": "E_Pod_Fizz_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            2.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            4.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Fizz_Up.glb"
+    },
+    "E_Pod_Frost_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.5,
+        3.25,
+        4.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.625,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1416,
+      "parts": [
+        {
+          "name": "E_Pod_Frost_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            3.25,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            1.625,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Frost_Low.glb"
+    },
+    "E_Pod_Frost_Scarf": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        1.0,
+        2.5,
+        0.75
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -1.0,
+        -1.25,
+        2.375
+      ],
+      "groundY": null,
+      "tris": 70,
+      "parts": [
+        {
+          "name": "E_Pod_Frost_Scarf",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.0,
+            2.5,
+            0.75
+          ],
+          "centre": [
+            1.0,
+            1.25,
+            -2.375
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Frost_Scarf.glb"
+    },
+    "E_Pod_Frost_Snowcap": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        3.75,
+        2.75,
+        3.75
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.125,
+        -4.875,
+        0.125
+      ],
+      "groundY": null,
+      "tris": 904,
+      "parts": [
+        {
+          "name": "E_Pod_Frost_Snowcap",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.75,
+            2.75,
+            3.75
+          ],
+          "centre": [
+            0.125,
+            4.875,
+            -0.125
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Frost_Snowcap.glb"
+    },
+    "E_Pod_Frost_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.0,
+        2.25,
+        4.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.875,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 956,
+      "parts": [
+        {
+          "name": "E_Pod_Frost_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            2.25,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            3.875,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Frost_Up.glb"
+    },
+    "E_Pod_Glass_HoopA": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        6.5,
+        6.5,
+        1.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 408,
+      "parts": [
+        {
+          "name": "E_Pod_Glass_HoopA",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.5,
+            6.5,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            3.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Glass_HoopA.glb"
+    },
+    "E_Pod_Glass_HoopB": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        7.5,
+        7.25,
+        1.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.625,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 430,
+      "parts": [
+        {
+          "name": "E_Pod_Glass_HoopB",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            7.5,
+            7.25,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            3.625,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Glass_HoopB.glb"
+    },
+    "E_Pod_Glass_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        5.0,
+        3.0,
+        5.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1252,
+      "parts": [
+        {
+          "name": "E_Pod_Glass_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            3.0,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Pod_Glass_Low_Glass",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": "glass",
+          "transparency": 0.55,
+          "colour": null,
+          "size": [
+            4.5,
+            2.25,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            1.625,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Glass_Low.glb"
+    },
+    "E_Pod_Glass_Prism": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        2.5,
+        3.25,
+        2.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.875,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 640,
+      "parts": [
+        {
+          "name": "E_Pod_Glass_Prism",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.5,
+            3.25,
+            2.5
+          ],
+          "centre": [
+            0.0,
+            2.875,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Glass_Prism.glb"
+    },
+    "E_Pod_Glass_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.5,
+        4.0,
+        4.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -5.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1446,
+      "parts": [
+        {
+          "name": "E_Pod_Glass_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            4.0,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            5.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Pod_Glass_Up_Glass",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": "glass",
+          "transparency": 0.55,
+          "colour": null,
+          "size": [
+            4.0,
+            2.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Glass_Up.glb"
+    },
+    "E_Pod_Gumdrop_Hat": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        2.5,
+        2.25,
+        2.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -5.375,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 390,
+      "parts": [
+        {
+          "name": "E_Pod_Gumdrop_Hat",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.5,
+            2.25,
+            2.5
+          ],
+          "centre": [
+            0.0,
+            5.375,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Gumdrop_Hat.glb"
+    },
+    "E_Pod_Gumdrop_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.5,
+        2.5,
+        4.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1120,
+      "parts": [
+        {
+          "name": "E_Pod_Gumdrop_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            2.5,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            1.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Gumdrop_Low.glb"
+    },
+    "E_Pod_Gumdrop_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.5,
+        2.25,
+        4.25
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.125,
+        -0.125
+      ],
+      "groundY": null,
+      "tris": 1044,
+      "parts": [
+        {
+          "name": "E_Pod_Gumdrop_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            2.25,
+            4.25
+          ],
+          "centre": [
+            0.0,
+            3.125,
+            0.125
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Gumdrop_Up.glb"
+    },
+    "E_Pod_Jelly_Bear": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        2.5,
+        3.25,
+        1.25
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.375,
+        0.125
+      ],
+      "groundY": null,
+      "tris": 182,
+      "parts": [
+        {
+          "name": "E_Pod_Jelly_Bear",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.5,
+            3.25,
+            1.25
+          ],
+          "centre": [
+            0.0,
+            2.375,
+            -0.125
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Jelly_Bear.glb"
+    },
+    "E_Pod_Jelly_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.5,
+        2.75,
+        4.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.375,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 736,
+      "parts": [
+        {
+          "name": "E_Pod_Jelly_Low_Jelly",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.3,
+          "colour": null,
+          "size": [
+            4.5,
+            2.75,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            1.375,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Jelly_Low.glb"
+    },
+    "E_Pod_Jelly_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.5,
+        4.75,
+        4.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -5.125,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1056,
+      "parts": [
+        {
+          "name": "E_Pod_Jelly_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            3.25,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            5.875,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Pod_Jelly_Up_Jelly",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.3,
+          "colour": null,
+          "size": [
+            4.5,
+            1.75,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            3.625,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Jelly_Up.glb"
+    },
+    "E_Pod_Masterpiece_Body": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        5.0,
+        6.5,
+        4.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.25,
+        -0.25
+      ],
+      "groundY": null,
+      "tris": 1772,
+      "parts": [
+        {
+          "name": "E_Pod_Masterpiece_Body",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            6.5,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            3.25,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Masterpiece_Body.glb"
+    },
+    "E_Pod_Masterpiece_Brush": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        1.75,
+        4.75,
+        2.25
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -3.625,
+        -4.625,
+        2.625
+      ],
+      "groundY": null,
+      "tris": 222,
+      "parts": [
+        {
+          "name": "E_Pod_Masterpiece_Brush",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.75,
+            4.75,
+            2.25
+          ],
+          "centre": [
+            3.625,
+            4.625,
+            -2.625
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Masterpiece_Brush.glb"
+    },
+    "E_Pod_Masterpiece_Canvas_L": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        2.0,
+        4.0,
+        0.25
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        0.75,
+        -3.0,
+        1.875
+      ],
+      "groundY": null,
+      "tris": 154,
+      "parts": [
+        {
+          "name": "E_Pod_Masterpiece_Canvas_L",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.0,
+            4.0,
+            0.25
+          ],
+          "centre": [
+            -0.75,
+            3.0,
+            -1.875
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Masterpiece_Canvas_L.glb"
+    },
+    "E_Pod_Masterpiece_Canvas_R": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        2.0,
+        4.0,
+        0.25
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.75,
+        -3.0,
+        1.875
+      ],
+      "groundY": null,
+      "tris": 142,
+      "parts": [
+        {
+          "name": "E_Pod_Masterpiece_Canvas_R",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.0,
+            4.0,
+            0.25
+          ],
+          "centre": [
+            0.75,
+            3.0,
+            -1.875
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Masterpiece_Canvas_R.glb"
+    },
+    "E_Pod_Masterpiece_Frame": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        6.5,
+        7.75,
+        1.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.875,
+        2.25
+      ],
+      "groundY": null,
+      "tris": 944,
+      "parts": [
+        {
+          "name": "E_Pod_Masterpiece_Frame",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.5,
+            7.75,
+            1.5
+          ],
+          "centre": [
+            0.0,
+            3.875,
+            -2.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Masterpiece_Frame.glb"
+    },
+    "E_Pod_Meadow_Bug": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        1.0,
+        1.5,
+        0.75
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.0,
+        2.375
+      ],
+      "groundY": null,
+      "tris": 84,
+      "parts": [
+        {
+          "name": "E_Pod_Meadow_Bug",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.0,
+            1.5,
+            0.75
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            -2.375
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Pod_Meadow_Bug_Window",
+          "material": "Plastic",
+          "textured": true,
+          "role": "window",
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            0.25,
+            0.25,
+            0.25
+          ],
+          "centre": [
+            -0.125,
+            3.375,
+            -2.375
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Meadow_Bug.glb"
+    },
+    "E_Pod_Meadow_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.0,
+        3.0,
+        4.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1112,
+      "parts": [
+        {
+          "name": "E_Pod_Meadow_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            3.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Meadow_Low.glb"
+    },
+    "E_Pod_Meadow_Sprout": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        2.5,
+        2.0,
+        2.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -5.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 192,
+      "parts": [
+        {
+          "name": "E_Pod_Meadow_Sprout",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.5,
+            2.0,
+            2.5
+          ],
+          "centre": [
+            0.0,
+            5.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Meadow_Sprout.glb"
+    },
+    "E_Pod_Meadow_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.0,
+        2.5,
+        4.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1106,
+      "parts": [
+        {
+          "name": "E_Pod_Meadow_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            2.5,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            3.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Meadow_Up.glb"
+    },
+    "E_Pod_Nimbus_Bed": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        6.25,
+        1.25,
+        5.75
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.125,
+        -0.625,
+        -0.125
+      ],
+      "groundY": null,
+      "tris": 960,
+      "parts": [
+        {
+          "name": "E_Pod_Nimbus_Bed",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.25,
+            1.25,
+            5.75
+          ],
+          "centre": [
+            0.125,
+            0.625,
+            0.125
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Nimbus_Bed.glb"
+    },
+    "E_Pod_Nimbus_Halo": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.0,
+        0.5,
+        4.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -6.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 536,
+      "parts": [
+        {
+          "name": "E_Pod_Nimbus_Halo",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            0.5,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            6.75,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Pod_Nimbus_Halo_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "pods": "#FFE66E"
+          },
+          "size": [
+            3.5,
+            0.5,
+            3.5
+          ],
+          "centre": [
+            0.0,
+            6.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Nimbus_Halo.glb"
+    },
+    "E_Pod_Nimbus_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.5,
+        3.0,
+        4.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1174,
+      "parts": [
+        {
+          "name": "E_Pod_Nimbus_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            3.0,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Nimbus_Low.glb"
+    },
+    "E_Pod_Nimbus_Puff": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        2.25,
+        1.5,
+        1.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.125,
+        -3.5,
+        3.5
+      ],
+      "groundY": null,
+      "tris": 136,
+      "parts": [
+        {
+          "name": "E_Pod_Nimbus_Puff",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.25,
+            1.5,
+            1.5
+          ],
+          "centre": [
+            0.125,
+            3.5,
+            -3.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Nimbus_Puff.glb"
+    },
+    "E_Pod_Nimbus_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.5,
+        2.75,
+        4.25
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.875,
+        -0.125
+      ],
+      "groundY": null,
+      "tris": 1080,
+      "parts": [
+        {
+          "name": "E_Pod_Nimbus_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            2.75,
+            4.25
+          ],
+          "centre": [
+            0.0,
+            3.875,
+            0.125
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Nimbus_Up.glb"
+    },
+    "E_Pod_Nimbus_WingL": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        3.0,
+        2.75,
+        1.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        3.25,
+        -3.375,
+        -0.25
+      ],
+      "groundY": null,
+      "tris": 110,
+      "parts": [
+        {
+          "name": "E_Pod_Nimbus_WingL",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            2.75,
+            1.0
+          ],
+          "centre": [
+            -3.25,
+            3.375,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Nimbus_WingL.glb"
+    },
+    "E_Pod_Nimbus_WingR": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        3.0,
+        2.75,
+        1.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -3.25,
+        -3.375,
+        -0.25
+      ],
+      "groundY": null,
+      "tris": 122,
+      "parts": [
+        {
+          "name": "E_Pod_Nimbus_WingR",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            2.75,
+            1.0
+          ],
+          "centre": [
+            3.25,
+            3.375,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Nimbus_WingR.glb"
+    },
+    "E_Pod_Orchard_Apple": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        1.0,
+        1.5,
+        1.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -1.25,
+        -3.25,
+        2.75
+      ],
+      "groundY": null,
+      "tris": 56,
+      "parts": [
+        {
+          "name": "E_Pod_Orchard_Apple",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.0,
+            1.5,
+            1.0
+          ],
+          "centre": [
+            1.25,
+            3.25,
+            -2.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Orchard_Apple.glb"
+    },
+    "E_Pod_Orchard_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        5.0,
+        3.5,
+        5.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1196,
+      "parts": [
+        {
+          "name": "E_Pod_Orchard_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            3.5,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            1.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Orchard_Low.glb"
+    },
+    "E_Pod_Orchard_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        6.0,
+        3.5,
+        5.75
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.5,
+        -0.125
+      ],
+      "groundY": null,
+      "tris": 1990,
+      "parts": [
+        {
+          "name": "E_Pod_Orchard_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            3.5,
+            5.75
+          ],
+          "centre": [
+            0.0,
+            4.5,
+            0.125
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Orchard_Up.glb"
+    },
+    "E_Pod_Orchard_Worm": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        0.75,
+        0.75,
+        1.25
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        1.125,
+        -1.875,
+        1.375
+      ],
+      "groundY": null,
+      "tris": 62,
+      "parts": [
+        {
+          "name": "E_Pod_Orchard_Worm",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            0.75,
+            0.75,
+            1.25
+          ],
+          "centre": [
+            -1.125,
+            1.875,
+            -1.375
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Orchard_Worm.glb"
+    },
+    "E_Pod_Prism_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.5,
+        1.75,
+        4.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.875,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 954,
+      "parts": [
+        {
+          "name": "E_Pod_Prism_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            1.75,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            0.875,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Prism_Low.glb"
+    },
+    "E_Pod_Prism_Mid": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        5.0,
+        2.0,
+        5.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 692,
+      "parts": [
+        {
+          "name": "E_Pod_Prism_Mid",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            2.0,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Prism_Mid.glb"
+    },
+    "E_Pod_Prism_Mote": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.75,
+        3.5
+      ],
+      "groundY": null,
+      "tris": 98,
+      "parts": [
+        {
+          "name": "E_Pod_Prism_Mote",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            3.75,
+            -3.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Prism_Mote.glb"
+    },
+    "E_Pod_Prism_Star": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        3.0,
+        2.75,
+        1.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.625,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 236,
+      "parts": [
+        {
+          "name": "E_Pod_Prism_Star_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "pods": "#FFE66E"
+          },
+          "size": [
+            3.0,
+            2.75,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            7.625,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Pod_Prism_Star_GlowLight",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow.light",
+          "transparency": 0.0,
+          "colour": {
+            "pods": "#FFF6C8"
+          },
+          "size": [
+            1.5,
+            1.25,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            7.625,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Prism_Star.glb"
+    },
+    "E_Pod_Prism_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.5,
+        2.25,
+        4.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.875,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 820,
+      "parts": [
+        {
+          "name": "E_Pod_Prism_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            2.25,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            4.875,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Prism_Up.glb"
+    },
+    "E_Pod_Quarry_Cart": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        2.75
+      ],
+      "groundY": null,
+      "tris": 110,
+      "parts": [
+        {
+          "name": "E_Pod_Quarry_Cart",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.5,
+            1.5,
+            1.5
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            -2.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Quarry_Cart.glb"
+    },
+    "E_Pod_Quarry_Face": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        2.0,
+        1.75,
+        1.75
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.875,
+        1.375
+      ],
+      "groundY": null,
+      "tris": 256,
+      "parts": [
+        {
+          "name": "E_Pod_Quarry_Face",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.0,
+            1.75,
+            1.75
+          ],
+          "centre": [
+            0.0,
+            3.875,
+            -1.375
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Quarry_Face.glb"
+    },
+    "E_Pod_Quarry_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        6.5,
+        4.5,
+        6.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 2210,
+      "parts": [
+        {
+          "name": "E_Pod_Quarry_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.5,
+            4.5,
+            6.5
+          ],
+          "centre": [
+            0.0,
+            2.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Quarry_Low.glb"
+    },
+    "E_Pod_Quarry_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.5,
+        4.75,
+        4.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.125,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1052,
+      "parts": [
+        {
+          "name": "E_Pod_Quarry_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            4.75,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            3.125,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Pod_Quarry_Up_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "pods": "#FFE66E"
+          },
+          "size": [
+            1.0,
+            1.0,
+            0.75
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            -1.375
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Quarry_Up.glb"
+    },
+    "E_Pod_Squall_Cloud": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        3.75,
+        1.75,
+        2.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.125,
+        -6.625,
+        3.25
+      ],
+      "groundY": null,
+      "tris": 394,
+      "parts": [
+        {
+          "name": "E_Pod_Squall_Cloud",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.75,
+            1.75,
+            2.0
+          ],
+          "centre": [
+            0.125,
+            6.625,
+            -3.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Squall_Cloud.glb"
+    },
+    "E_Pod_Squall_Hat": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        5.0,
+        2.75,
+        5.25
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.375,
+        -0.375
+      ],
+      "groundY": null,
+      "tris": 1236,
+      "parts": [
+        {
+          "name": "E_Pod_Squall_Hat",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            2.75,
+            5.25
+          ],
+          "centre": [
+            0.0,
+            4.375,
+            0.375
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Squall_Hat.glb"
+    },
+    "E_Pod_Squall_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.0,
+        3.0,
+        4.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1270,
+      "parts": [
+        {
+          "name": "E_Pod_Squall_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            3.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Squall_Low.glb"
+    },
+    "E_Pod_Squall_Rain": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        2.75,
+        6.0,
+        1.25
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.125,
+        -3.25,
+        3.125
+      ],
+      "groundY": null,
+      "tris": 496,
+      "parts": [
+        {
+          "name": "E_Pod_Squall_Rain",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.75,
+            6.0,
+            1.25
+          ],
+          "centre": [
+            0.125,
+            3.25,
+            -3.125
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Squall_Rain.glb"
+    },
+    "E_Pod_Squall_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.0,
+        2.5,
+        4.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1156,
+      "parts": [
+        {
+          "name": "E_Pod_Squall_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            2.5,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            3.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Squall_Up.glb"
+    },
+    "E_Pod_Storm_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.0,
+        3.25,
+        4.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.625,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 898,
+      "parts": [
+        {
+          "name": "E_Pod_Storm_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            3.25,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            1.625,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Pod_Storm_Low_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "pods": "#FFE66E"
+          },
+          "size": [
+            3.5,
+            3.0,
+            3.5
+          ],
+          "centre": [
+            0.0,
+            1.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Storm_Low.glb"
+    },
+    "E_Pod_Storm_Plate": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        3.0,
+        3.5,
+        1.25
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.5,
+        1.625
+      ],
+      "groundY": null,
+      "tris": 438,
+      "parts": [
+        {
+          "name": "E_Pod_Storm_Plate",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            3.5,
+            1.25
+          ],
+          "centre": [
+            0.0,
+            2.5,
+            -1.625
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Storm_Plate.glb"
+    },
+    "E_Pod_Storm_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        3.5,
+        3.75,
+        3.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.375,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 948,
+      "parts": [
+        {
+          "name": "E_Pod_Storm_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.5,
+            3.75,
+            3.5
+          ],
+          "centre": [
+            0.0,
+            4.375,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Pod_Storm_Up_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "pods": "#FFE66E"
+          },
+          "size": [
+            3.0,
+            2.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            3.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Storm_Up.glb"
+    },
+    "E_Pod_Sugarloaf_Canes": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        7.5,
+        4.5,
+        7.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1386,
+      "parts": [
+        {
+          "name": "E_Pod_Sugarloaf_Canes",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            7.5,
+            4.5,
+            7.5
+          ],
+          "centre": [
+            0.0,
+            2.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Sugarloaf_Canes.glb"
+    },
+    "E_Pod_Sugarloaf_Cherry": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        1.75,
+        2.25,
+        1.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.125,
+        -7.125,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 142,
+      "parts": [
+        {
+          "name": "E_Pod_Sugarloaf_Cherry",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.75,
+            2.25,
+            1.5
+          ],
+          "centre": [
+            0.125,
+            7.125,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Sugarloaf_Cherry.glb"
+    },
+    "E_Pod_Sugarloaf_Flame": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        0.5,
+        0.75,
+        0.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -1.0,
+        -6.625,
+        1.0
+      ],
+      "groundY": null,
+      "tris": 24,
+      "parts": [
+        {
+          "name": "E_Pod_Sugarloaf_Flame_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "pods": "#FFE66E"
+          },
+          "size": [
+            0.5,
+            0.75,
+            0.5
+          ],
+          "centre": [
+            1.0,
+            6.625,
+            -1.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Sugarloaf_Flame.glb"
+    },
+    "E_Pod_Sugarloaf_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        5.0,
+        3.75,
+        5.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.875,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1086,
+      "parts": [
+        {
+          "name": "E_Pod_Sugarloaf_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            3.75,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            1.875,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Sugarloaf_Low.glb"
+    },
+    "E_Pod_Sugarloaf_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        3.5,
+        2.5,
+        3.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -5.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 638,
+      "parts": [
+        {
+          "name": "E_Pod_Sugarloaf_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.5,
+            2.5,
+            3.5
+          ],
+          "centre": [
+            0.0,
+            5.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Sugarloaf_Up.glb"
+    },
+    "E_Pod_Thunder_Bolt": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        1.5,
+        2.5,
+        0.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -3.25,
+        -3.25,
+        1.25
+      ],
+      "groundY": null,
+      "tris": 104,
+      "parts": [
+        {
+          "name": "E_Pod_Thunder_Bolt_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "pods": "#FFE66E"
+          },
+          "size": [
+            1.5,
+            2.5,
+            0.5
+          ],
+          "centre": [
+            3.25,
+            3.25,
+            -1.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Thunder_Bolt.glb"
+    },
+    "E_Pod_Thunder_Drum": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        2.5,
+        2.25,
+        1.75
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.875,
+        -2.375
+      ],
+      "groundY": null,
+      "tris": 234,
+      "parts": [
+        {
+          "name": "E_Pod_Thunder_Drum",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.5,
+            2.25,
+            1.75
+          ],
+          "centre": [
+            0.0,
+            7.875,
+            2.375
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Thunder_Drum.glb"
+    },
+    "E_Pod_Thunder_Hoop": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        7.5,
+        7.5,
+        0.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.5,
+        -2.5
+      ],
+      "groundY": null,
+      "tris": 476,
+      "parts": [
+        {
+          "name": "E_Pod_Thunder_Hoop",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            7.5,
+            7.5,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            4.5,
+            2.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Thunder_Hoop.glb"
+    },
+    "E_Pod_Thunder_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        5.0,
+        3.75,
+        5.25
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.875,
+        0.125
+      ],
+      "groundY": null,
+      "tris": 1622,
+      "parts": [
+        {
+          "name": "E_Pod_Thunder_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            3.75,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            1.875,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Pod_Thunder_Low_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "pods": "#FFE66E"
+          },
+          "size": [
+            1.25,
+            2.0,
+            0.25
+          ],
+          "centre": [
+            0.125,
+            2.5,
+            -2.625
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Thunder_Low.glb"
+    },
+    "E_Pod_Thunder_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        5.5,
+        4.75,
+        4.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -5.625,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1188,
+      "parts": [
+        {
+          "name": "E_Pod_Thunder_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.5,
+            4.75,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            5.625,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Thunder_Up.glb"
+    },
+    "E_Pod_Windmill_Low": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.0,
+        3.0,
+        4.0
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 930,
+      "parts": [
+        {
+          "name": "E_Pod_Windmill_Low",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            3.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Windmill_Low.glb"
+    },
+    "E_Pod_Windmill_Sails": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        5.5,
+        5.5,
+        1.25
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.25,
+        2.875
+      ],
+      "groundY": null,
+      "tris": 266,
+      "parts": [
+        {
+          "name": "E_Pod_Windmill_Sails",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.5,
+            5.5,
+            1.25
+          ],
+          "centre": [
+            0.0,
+            3.25,
+            -2.875
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Windmill_Sails.glb"
+    },
+    "E_Pod_Windmill_Up": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "egg",
+        "floating",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        48,
+        40
+      ],
+      "sizeStuds": [
+        4.5,
+        2.5,
+        4.5
+      ],
+      "footprintStuds": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 932,
+      "parts": [
+        {
+          "name": "E_Pod_Windmill_Up",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.5,
+            2.5,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            4.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Pod_Windmill_Up.glb"
+    },
+    "E_Podium_Candy_A": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "podium",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        24,
+        12,
+        24
+      ],
+      "sizeStuds": [
+        6.0,
+        2.25,
+        6.0
+      ],
+      "footprintStuds": [
+        6.0,
+        3.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.125,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1470,
+      "parts": [
+        {
+          "name": "E_Podium_Candy_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            2.25,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            1.125,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Candy_A_Window",
+          "material": "Plastic",
+          "textured": true,
+          "role": "window",
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            0.75,
+            5.75
+          ],
+          "centre": [
+            -0.25,
+            1.625,
+            0.125
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Podium_Candy_A.glb"
+    },
+    "E_Podium_Candy_B": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "podium",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        26,
+        14,
+        26
+      ],
+      "sizeStuds": [
+        6.5,
+        2.75,
+        6.5
+      ],
+      "footprintStuds": [
+        6.5,
+        3.5,
+        6.5
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.375,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1336,
+      "parts": [
+        {
+          "name": "E_Podium_Candy_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.5,
+            2.75,
+            6.5
+          ],
+          "centre": [
+            0.0,
+            1.375,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Candy_B_Window",
+          "material": "Plastic",
+          "textured": true,
+          "role": "window",
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.5,
+            1.5,
+            6.25
+          ],
+          "centre": [
+            -0.5,
+            1.75,
+            -0.125
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Podium_Candy_B.glb"
+    },
+    "E_Podium_Candy_C": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "podium",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        38,
+        20,
+        38
+      ],
+      "sizeStuds": [
+        9.5,
+        3.5,
+        9.5
+      ],
+      "footprintStuds": [
+        9.5,
+        5.0,
+        9.5
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1416,
+      "parts": [
+        {
+          "name": "E_Podium_Candy_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            9.5,
+            3.5,
+            9.5
+          ],
+          "centre": [
+            0.0,
+            1.75,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Candy_C_Window",
+          "material": "Plastic",
+          "textured": true,
+          "role": "window",
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            0.0,
+            4.75
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.125
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Podium_Candy_C.glb"
+    },
+    "E_Podium_Crystal_A": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "podium",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        24,
+        16,
+        24
+      ],
+      "sizeStuds": [
+        6.0,
+        2.5,
+        6.0
+      ],
+      "footprintStuds": [
+        6.0,
+        4.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1100,
+      "parts": [
+        {
+          "name": "E_Podium_Crystal_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            2.5,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            1.25,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Crystal_A_Window",
+          "material": "Plastic",
+          "textured": true,
+          "role": "window",
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.25,
+            0.25,
+            5.75
+          ],
+          "centre": [
+            -0.375,
+            1.875,
+            -0.125
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Podium_Crystal_A.glb"
+    },
+    "E_Podium_Crystal_B": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "podium",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        26,
+        20,
+        26
+      ],
+      "sizeStuds": [
+        6.5,
+        4.0,
+        6.5
+      ],
+      "footprintStuds": [
+        6.5,
+        5.0,
+        6.5
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1390,
+      "parts": [
+        {
+          "name": "E_Podium_Crystal_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.5,
+            4.0,
+            6.5
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Crystal_B_Window",
+          "material": "Plastic",
+          "textured": true,
+          "role": "window",
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.5,
+            0.75,
+            6.5
+          ],
+          "centre": [
+            -0.5,
+            2.125,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Crystal_B_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "pods": "#FFE66E"
+          },
+          "size": [
+            5.5,
+            0.5,
+            5.5
+          ],
+          "centre": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Podium_Crystal_B.glb"
+    },
+    "E_Podium_Crystal_C": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "podium",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        28,
+        40
+      ],
+      "sizeStuds": [
+        10.0,
+        6.25,
+        9.5
+      ],
+      "footprintStuds": [
+        10.0,
+        7.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.125,
+        -0.25
+      ],
+      "groundY": null,
+      "tris": 1832,
+      "parts": [
+        {
+          "name": "E_Podium_Crystal_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            10.0,
+            6.25,
+            9.5
+          ],
+          "centre": [
+            0.0,
+            3.125,
+            0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Crystal_C_Window",
+          "material": "Plastic",
+          "textured": true,
+          "role": "window",
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            0.0,
+            4.75
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.125
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Crystal_C_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "pods": "#FFE66E"
+          },
+          "size": [
+            6.0,
+            0.75,
+            7.0
+          ],
+          "centre": [
+            0.0,
+            1.625,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Podium_Crystal_C.glb"
+    },
+    "E_Podium_Hub_Star": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "podium",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        28,
+        16,
+        28
+      ],
+      "sizeStuds": [
+        7.0,
+        3.0,
+        7.0
+      ],
+      "footprintStuds": [
+        7.0,
+        4.0,
+        7.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1560,
+      "parts": [
+        {
+          "name": "E_Podium_Hub_Star",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            7.0,
+            3.0,
+            7.0
+          ],
+          "centre": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Hub_Star_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "pods": "#FFE66E"
+          },
+          "size": [
+            6.5,
+            0.75,
+            6.5
+          ],
+          "centre": [
+            0.0,
+            1.375,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Podium_Hub_Star.glb"
+    },
+    "E_Podium_Hub_Tin": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "podium",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        24,
+        12,
+        24
+      ],
+      "sizeStuds": [
+        6.0,
+        2.0,
+        5.75
+      ],
+      "footprintStuds": [
+        6.0,
+        3.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.0,
+        -0.125
+      ],
+      "groundY": null,
+      "tris": 992,
+      "parts": [
+        {
+          "name": "E_Podium_Hub_Tin",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            2.0,
+            5.5
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Hub_Tin_Window",
+          "material": "Plastic",
+          "textured": true,
+          "role": "window",
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.5,
+            1.5,
+            5.75
+          ],
+          "centre": [
+            0.0,
+            1.25,
+            0.125
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Podium_Hub_Tin.glb"
+    },
+    "E_Podium_Meadow_A": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "podium",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        24,
+        14,
+        24
+      ],
+      "sizeStuds": [
+        6.0,
+        2.75,
+        6.0
+      ],
+      "footprintStuds": [
+        6.0,
+        3.5,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.375,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1434,
+      "parts": [
+        {
+          "name": "E_Podium_Meadow_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            2.75,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            1.375,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Meadow_A_Window",
+          "material": "Plastic",
+          "textured": true,
+          "role": "window",
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            0.75,
+            5.75
+          ],
+          "centre": [
+            -0.25,
+            1.625,
+            0.125
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Podium_Meadow_A.glb"
+    },
+    "E_Podium_Meadow_B": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "podium",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        26,
+        18,
+        26
+      ],
+      "sizeStuds": [
+        6.5,
+        2.5,
+        6.5
+      ],
+      "footprintStuds": [
+        6.5,
+        4.5,
+        6.5
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1396,
+      "parts": [
+        {
+          "name": "E_Podium_Meadow_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.5,
+            2.5,
+            6.5
+          ],
+          "centre": [
+            0.0,
+            1.25,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Meadow_B_Window",
+          "material": "Plastic",
+          "textured": true,
+          "role": "window",
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.25,
+            0.75,
+            6.25
+          ],
+          "centre": [
+            -0.375,
+            2.125,
+            0.125
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Meadow_B_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "pods": "#FFE66E"
+          },
+          "size": [
+            3.5,
+            0.5,
+            5.5
+          ],
+          "centre": [
+            0.0,
+            1.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Podium_Meadow_B.glb"
+    },
+    "E_Podium_Meadow_C": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "podium",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        38,
+        24,
+        38
+      ],
+      "sizeStuds": [
+        9.5,
+        3.75,
+        9.5
+      ],
+      "footprintStuds": [
+        9.5,
+        6.0,
+        9.5
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.875,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1968,
+      "parts": [
+        {
+          "name": "E_Podium_Meadow_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            9.5,
+            3.75,
+            9.5
+          ],
+          "centre": [
+            0.0,
+            1.875,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Meadow_C_Window",
+          "material": "Plastic",
+          "textured": true,
+          "role": "window",
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.25,
+            0.0,
+            5.25
+          ],
+          "centre": [
+            0.125,
+            3.0,
+            0.125
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Meadow_C_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "pods": "#FFE66E"
+          },
+          "size": [
+            8.0,
+            0.5,
+            9.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Podium_Meadow_C.glb"
+    },
+    "E_Podium_Storm_A": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "podium",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        24,
+        12,
+        24
+      ],
+      "sizeStuds": [
+        6.0,
+        2.0,
+        6.0
+      ],
+      "footprintStuds": [
+        6.0,
+        3.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1020,
+      "parts": [
+        {
+          "name": "E_Podium_Storm_A",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            2.0,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Storm_A_Window",
+          "material": "Plastic",
+          "textured": true,
+          "role": "window",
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            0.75,
+            5.75
+          ],
+          "centre": [
+            -0.25,
+            1.625,
+            0.125
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Storm_A_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "pods": "#FFE66E"
+          },
+          "size": [
+            5.0,
+            0.5,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Podium_Storm_A.glb"
+    },
+    "E_Podium_Storm_B": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "podium",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        26,
+        20,
+        26
+      ],
+      "sizeStuds": [
+        6.5,
+        4.5,
+        6.5
+      ],
+      "footprintStuds": [
+        6.5,
+        5.0,
+        6.5
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1726,
+      "parts": [
+        {
+          "name": "E_Podium_Storm_B",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.5,
+            4.5,
+            6.5
+          ],
+          "centre": [
+            0.0,
+            2.25,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Storm_B_Window",
+          "material": "Plastic",
+          "textured": true,
+          "role": "window",
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.25,
+            0.75,
+            6.0
+          ],
+          "centre": [
+            -0.375,
+            2.125,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Storm_B_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "pods": "#FFE66E"
+          },
+          "size": [
+            6.0,
+            0.75,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            1.375,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Podium_Storm_B.glb"
+    },
+    "E_Podium_Storm_C": {
+      "category": "eggs",
+      "group": "eggs",
+      "tier": "F",
+      "tags": [
+        "podium",
+        "exempt-span"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "pods"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        40,
+        28,
+        40
+      ],
+      "sizeStuds": [
+        9.5,
+        6.5,
+        9.5
+      ],
+      "footprintStuds": [
+        10.0,
+        7.0,
+        10.0
+      ],
+      "pivotOffset": [
+        -0.25,
+        -3.25,
+        -0.25
+      ],
+      "groundY": null,
+      "tris": 2018,
+      "parts": [
+        {
+          "name": "E_Podium_Storm_C",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            9.5,
+            6.5,
+            9.5
+          ],
+          "centre": [
+            0.25,
+            3.25,
+            0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Storm_C_Window",
+          "material": "Plastic",
+          "textured": true,
+          "role": "window",
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            0.0,
+            4.75
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.125
+          ],
+          "meshId": null
+        },
+        {
+          "name": "E_Podium_Storm_C_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "pods": "#FFE66E"
+          },
+          "size": [
+            5.5,
+            0.5,
+            5.5
+          ],
+          "centre": [
+            -0.25,
+            1.75,
+            -0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/E_Podium_Storm_C.glb"
+    },
     "F_FenceCorner_A": {
       "category": "fence",
       "group": "structures",
@@ -72700,8 +80681,8 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "studio:M12_002",
+      "meshId": "108190028437322",
       "stale": false,
       "textures": null,
       "variants": [
@@ -72752,7 +80733,7 @@
             12.75,
             0.25
           ],
-          "meshId": null
+          "meshId": "108190028437322"
         }
       ],
       "collision": [],
@@ -74002,8 +81983,8 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "studio:M12_002",
+      "meshId": "96848224900458",
       "stale": false,
       "textures": null,
       "variants": [
@@ -74050,7 +82031,7 @@
             11.75,
             1.75
           ],
-          "meshId": null
+          "meshId": "96848224900458"
         }
       ],
       "collision": [],
@@ -74318,8 +82299,8 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "studio:M12_002",
+      "meshId": "113255021977087",
       "stale": false,
       "textures": null,
       "variants": [
@@ -74366,7 +82347,7 @@
             13.75,
             0.25
           ],
-          "meshId": null
+          "meshId": "113255021977087"
         }
       ],
       "collision": [],
@@ -75930,8 +83911,8 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "studio:M12_002",
+      "meshId": "107233625197105",
       "stale": false,
       "textures": null,
       "variants": [
@@ -75982,7 +83963,7 @@
             12.75,
             0.0
           ],
-          "meshId": null
+          "meshId": "107233625197105"
         }
       ],
       "collision": [],
@@ -79291,8 +87272,8 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "studio:M12_002",
+      "meshId": "135252383017820",
       "stale": false,
       "textures": null,
       "variants": [
@@ -79339,7 +87320,7 @@
             2.75,
             0.0
           ],
-          "meshId": null
+          "meshId": "135252383017820"
         }
       ],
       "collision": [],
@@ -114925,8 +122906,8 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "studio:M12_002",
+      "meshId": "126325274193056",
       "stale": false,
       "textures": null,
       "variants": [
@@ -114973,7 +122954,7 @@
             2.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "126325274193056"
         }
       ],
       "collision": [],
@@ -115566,8 +123547,8 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "studio:M12_002",
+      "meshId": "112179742061616",
       "stale": false,
       "textures": null,
       "variants": [
@@ -115616,7 +123597,7 @@
             7.0,
             0.0
           ],
-          "meshId": null
+          "meshId": "112179742061616"
         }
       ],
       "collision": [],
@@ -116257,8 +124238,8 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "studio:M12_002",
+      "meshId": "136206949717781",
       "stale": false,
       "textures": null,
       "variants": [
@@ -116305,7 +124286,7 @@
             0.5,
             0.0
           ],
-          "meshId": null
+          "meshId": "136206949717781"
         }
       ],
       "collision": [],
@@ -116324,11 +124305,11 @@
       "solid": false,
       "island": "any",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "studio:M12_002",
+      "meshId": "101441129969451",
       "stale": false,
       "textures": {
-        "crystal_a": null
+        "crystal_a": "130123821952711"
       },
       "variants": [
         "crystal_a"
@@ -116374,7 +124355,7 @@
             0.5,
             0.0
           ],
-          "meshId": null
+          "meshId": "101441129969451"
         }
       ],
       "collision": [],
@@ -116393,11 +124374,11 @@
       "solid": false,
       "island": "any",
       "texture": "unique",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "studio:M12_002",
+      "meshId": "101441129969451",
       "stale": false,
       "textures": {
-        "crystal_a": null
+        "crystal_a": "84271256964971"
       },
       "variants": [
         "crystal_a"
@@ -116443,7 +124424,7 @@
             0.5,
             0.0
           ],
-          "meshId": null
+          "meshId": "101441129969451"
         }
       ],
       "collision": [],
@@ -120054,8 +128035,8 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "studio:M12_002",
+      "meshId": "93239068097913",
       "stale": false,
       "textures": null,
       "variants": [
@@ -120102,7 +128083,7 @@
             0.5,
             -0.25
           ],
-          "meshId": null
+          "meshId": "93239068097913"
         }
       ],
       "collision": [],
@@ -120293,8 +128274,8 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "studio:M12_002",
+      "meshId": "110111739888584",
       "stale": false,
       "textures": null,
       "variants": [
@@ -120343,7 +128324,7 @@
             0.25,
             -0.25
           ],
-          "meshId": null
+          "meshId": "110111739888584"
         }
       ],
       "collision": [],
@@ -120362,8 +128343,8 @@
       "solid": false,
       "island": "any",
       "texture": "shared",
-      "modelAssetId": null,
-      "meshId": null,
+      "modelAssetId": "studio:M12_002",
+      "meshId": "78649455888110",
       "stale": false,
       "textures": null,
       "variants": [
@@ -120412,7 +128393,7 @@
             0.25,
             -0.25
           ],
-          "meshId": null
+          "meshId": "78649455888110"
         }
       ],
       "collision": [],

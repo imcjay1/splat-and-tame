@@ -8687,6 +8687,86 @@
         }
       }
     },
+    "M_FireRate_Shot": {
+      "modelId": "studio:M12_002",
+      "geometryHash": "969b5ee3e4a767c0",
+      "glbHash": "7e1bd086b14ef497",
+      "tris": 20,
+      "operation": "studio-import:M12_002",
+      "uploadedAt": "2026-12-22T15:42:50Z",
+      "file": "assets/kit/meshes/M_FireRate_Shot.glb",
+      "parts": [
+        {
+          "name": "M_FireRate_Shot_Jelly",
+          "meshId": "108190028437322",
+          "textureId": null
+        }
+      ]
+    },
+    "M_Index_Ribbon": {
+      "modelId": "studio:M12_002",
+      "geometryHash": "6c83e548360ff13d",
+      "glbHash": "db36237266661c14",
+      "tris": 20,
+      "operation": "studio-import:M12_002",
+      "uploadedAt": "2026-12-22T15:42:50Z",
+      "file": "assets/kit/meshes/M_Index_Ribbon.glb",
+      "parts": [
+        {
+          "name": "M_Index_Ribbon",
+          "meshId": "96848224900458",
+          "textureId": null
+        }
+      ]
+    },
+    "M_Luck_Flap": {
+      "modelId": "studio:M12_002",
+      "geometryHash": "6c7e2ab9cf90cffb",
+      "glbHash": "d6469f3c930121ad",
+      "tris": 36,
+      "operation": "studio-import:M12_002",
+      "uploadedAt": "2026-12-22T15:42:48Z",
+      "file": "assets/kit/meshes/M_Luck_Flap.glb",
+      "parts": [
+        {
+          "name": "M_Luck_Flap",
+          "meshId": "113255021977087",
+          "textureId": null
+        }
+      ]
+    },
+    "M_PetRange_EarR": {
+      "modelId": "studio:M12_002",
+      "geometryHash": "e364f8ff83add14d",
+      "glbHash": "e272485f47c70eab",
+      "tris": 36,
+      "operation": "studio-import:M12_002",
+      "uploadedAt": "2026-12-22T15:42:47Z",
+      "file": "assets/kit/meshes/M_PetRange_EarR.glb",
+      "parts": [
+        {
+          "name": "M_PetRange_EarR",
+          "meshId": "107233625197105",
+          "textureId": null
+        }
+      ]
+    },
+    "M_StoreB_Drop": {
+      "modelId": "studio:M12_002",
+      "geometryHash": "2dbe9f9e120078a7",
+      "glbHash": "d39b0c58d97d6307",
+      "tris": 24,
+      "operation": "studio-import:M12_002",
+      "uploadedAt": "2026-12-22T15:42:49Z",
+      "file": "assets/kit/meshes/M_StoreB_Drop.glb",
+      "parts": [
+        {
+          "name": "M_StoreB_Drop",
+          "meshId": "135252383017820",
+          "textureId": null
+        }
+      ]
+    },
     "N_Boulder_XL_A": {
       "modelId": "116699211272212",
       "geometryHash": "3936306bbe4ba438",
@@ -15500,6 +15580,150 @@
           "file": "assets/kit/textures/P_SpawnPad_A__hub.png"
         }
       }
+    },
+    "S_Candy_String": {
+      "modelId": "studio:M12_002",
+      "geometryHash": "f7e51efb09685850",
+      "glbHash": "d805378e01d18186",
+      "tris": 12,
+      "operation": "studio-import:M12_002",
+      "uploadedAt": "2026-12-22T15:42:51Z",
+      "file": "assets/kit/meshes/S_Candy_String.glb",
+      "parts": [
+        {
+          "name": "S_Candy_String_Jelly",
+          "meshId": "126325274193056",
+          "textureId": null
+        }
+      ]
+    },
+    "S_Crystal_Beam": {
+      "modelId": "studio:M12_002",
+      "geometryHash": "e7b7719d7aa90cd5",
+      "glbHash": "add5643466206f50",
+      "tris": 12,
+      "operation": "studio-import:M12_002",
+      "uploadedAt": "2026-12-22T15:42:51Z",
+      "file": "assets/kit/meshes/S_Crystal_Beam.glb",
+      "parts": [
+        {
+          "name": "S_Crystal_Beam_Glow",
+          "meshId": "112179742061616",
+          "textureId": null
+        }
+      ]
+    },
+    "S_Crystal_RayA": {
+      "modelId": "studio:M12_002",
+      "geometryHash": "36f3ce020e492774",
+      "glbHash": "61a5b3d1b352f6b0",
+      "tris": 24,
+      "operation": "studio-import:M12_002",
+      "uploadedAt": "2026-12-22T15:42:49Z",
+      "file": "assets/kit/meshes/S_Crystal_RayA.glb",
+      "parts": [
+        {
+          "name": "S_Crystal_RayA_Jelly",
+          "meshId": "136206949717781",
+          "textureId": null
+        }
+      ]
+    },
+    "S_Crystal_RayB": {
+      "modelId": "studio:M12_002",
+      "geometryHash": "23c2018a47544e49",
+      "glbHash": "16df0cf591926a74",
+      "tris": 12,
+      "operation": "studio-import:M12_002",
+      "uploadedAt": "2026-12-22T15:42:48Z",
+      "file": "assets/kit/meshes/S_Crystal_RayB.glb",
+      "parts": [
+        {
+          "name": "S_Crystal_RayB",
+          "meshId": "101441129969451",
+          "textureId": "130123821952711"
+        }
+      ],
+      "textures": {
+        "crystal_a": {
+          "imageId": "130123821952711",
+          "textureHash": "34633ce33014fed7",
+          "source": "model-import",
+          "uploadedAt": "2026-12-22T15:42:49Z"
+        }
+      }
+    },
+    "S_Crystal_RayC": {
+      "modelId": "studio:M12_002",
+      "geometryHash": "23c2018a47544e49",
+      "glbHash": "9598de7c791b39a2",
+      "tris": 12,
+      "operation": "studio-import:M12_002",
+      "uploadedAt": "2026-12-22T15:42:48Z",
+      "file": "assets/kit/meshes/S_Crystal_RayC.glb",
+      "parts": [
+        {
+          "name": "S_Crystal_RayC",
+          "meshId": "101441129969451",
+          "textureId": "84271256964971"
+        }
+      ],
+      "textures": {
+        "crystal_a": {
+          "imageId": "84271256964971",
+          "textureHash": "dd2781e6df0ac7ae",
+          "source": "model-import",
+          "uploadedAt": "2026-12-22T15:42:48Z"
+        }
+      }
+    },
+    "S_Pods_Pupils": {
+      "modelId": "studio:M12_002",
+      "geometryHash": "69e913c91ed63d77",
+      "glbHash": "108fb49be3671630",
+      "tris": 24,
+      "operation": "studio-import:M12_002",
+      "uploadedAt": "2026-12-22T15:42:49Z",
+      "file": "assets/kit/meshes/S_Pods_Pupils.glb",
+      "parts": [
+        {
+          "name": "S_Pods_Pupils",
+          "meshId": "93239068097913",
+          "textureId": null
+        }
+      ]
+    },
+    "S_Skills_LineL": {
+      "modelId": "studio:M12_002",
+      "geometryHash": "1ee354b62ba8eb3e",
+      "glbHash": "2979ff706d59d627",
+      "tris": 12,
+      "operation": "studio-import:M12_002",
+      "uploadedAt": "2026-12-22T15:42:51Z",
+      "file": "assets/kit/meshes/S_Skills_LineL.glb",
+      "parts": [
+        {
+          "name": "S_Skills_LineL_Glow",
+          "meshId": "110111739888584",
+          "textureId": null
+        }
+      ]
+    },
+    "S_Skills_LineS": {
+      "modelId": "studio:M12_002",
+      "geometryHash": "4074eca8fc2ad42d",
+      "glbHash": "2f64104766754aa3",
+      "tris": 12,
+      "operation": "studio-import:M12_002",
+      "uploadedAt": "2026-12-22T15:42:52Z",
+      "file": "assets/kit/meshes/S_Skills_LineS.glb",
+      "parts": [
+        {
+          "name": "S_Skills_LineS_Glow",
+          "meshId": "78649455888110",
+          "textureId": null
+        }
+      ]
     },
     "St_AirshipBalloon_A": {
       "modelId": "111654363780931",
