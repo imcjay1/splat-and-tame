@@ -15,6 +15,7 @@ local BuyPanelModel = require(script.Parent.BuyPanelModel)
 local AnchorTrack = require(script.Parent.AnchorTrack)
 local Anchoring = require(script.Parent.Anchoring)
 local ClientState = require(script.Parent.ClientState)
+local CinematicState = require(script.Parent.CinematicState)
 local Copy = require(script.Parent.Copy)
 local Deps = require(script.Parent.Deps)
 local Format = require(script.Parent.Format)
@@ -729,7 +730,7 @@ function Stands.init()
 				end
 				-- clean11: a hidden stand (StandGate) never brings its board back, and the stand whose buy card is
 				-- open shows none (the card says the same; up close the board rose into the top HUD)
-				local on = StandBoard.shown(d, e.full, nx) and e.model:GetAttribute("FgHidden") ~= true and e ~= panelEntry
+				local on = StandBoard.shown(d, e.full, nx) and e.model:GetAttribute("FgHidden") ~= true and e ~= panelEntry and not CinematicState.stage()
 				if on and cam then
 					-- QA3: never clipped by the screen edge (it read as a stray dark board at the spawn view)
 					local r0 = boardRect(cam, e)

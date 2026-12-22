@@ -182,14 +182,15 @@ function UnlockCard.show(o: Opts): Handle
 		if p.leaving and not leaving then
 			leave()
 		end
-		if leaving and not goal then
-			-- the button, once the HUD has started back; low middle when there is none to fly to
+		if leaving then
+			-- The button is followed, not looked up once: the HUD is told to come back in this same frame, so its side
+			-- column still counts as hidden and is sliding in (the card used to drop off the bottom: seen in Studio).
 			local b = o.target()
-			if b and Motion.isShown(b) then
-				local at = b.AbsolutePosition + b.AbsoluteSize / 2 - o.root.AbsolutePosition
-				goal, goalButton = at / o.scale, b
-			else
-				goal = Vector2.new(o.vw / 2, o.vh * 1.1)
+			if b and b.Visible and b.AbsoluteSize.X > 0 then
+				local spot = b.AbsolutePosition + b.AbsoluteSize / 2 - o.root.AbsolutePosition
+				goal, goalButton = spot / o.scale, b
+			elseif not goal then
+				goal = Vector2.new(o.vw / 2, o.vh * 1.1) -- no button to fly to this early in the game
 			end
 		end
 		local at: Vector2
