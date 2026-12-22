@@ -99,7 +99,7 @@ end)
 t.test("atlas ids mirror pass4_assets.json", function()
 	local j = serde.decode("json", fs.readFile("assets/creatures/pass4_assets.json")) :: any
 	local n = 0
-	for _, grp in { "live", "original", "pass4", "set3" } do
+	for _, grp in { "live", "original", "pass4", "set3", "store12" } do
 		for id, row in j[grp] do
 			for _, v in { "Shiny", "Gold" } do
 				if row[v] then
