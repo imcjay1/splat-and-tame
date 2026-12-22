@@ -155,13 +155,12 @@
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/S_Gate_LockCandy.glb",
-    "texture:candy_a": "assets/kit/textures/S_Gate_LockCandy__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/S_Gate_LockCandy__candy_a.png"
+    "texture:candy_a": "assets/kit/textures/S_Gate_LockCandy__candy_a.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.003,
-    "bake": 0.014,
-    "render": 0.304
+    "mesh": 0.002,
+    "bake": 0.069,
+    "render": 0.0
   }
 }

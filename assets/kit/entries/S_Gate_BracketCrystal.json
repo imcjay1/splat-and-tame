@@ -88,13 +88,12 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/S_Gate_BracketCrystal.glb",
-    "preview:crystal_a": "assets/kit/previews/S_Gate_BracketCrystal__crystal_a.png"
+    "glb": "assets/kit/meshes/S_Gate_BracketCrystal.glb"
   },
   "timings": {
-    "build": 0.0,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.065,
-    "render": 0.15
+    "bake": 0.217,
+    "render": 0.0
   }
 }

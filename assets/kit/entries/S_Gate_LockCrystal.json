@@ -155,13 +155,12 @@
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/S_Gate_LockCrystal.glb",
-    "texture:crystal_a": "assets/kit/textures/S_Gate_LockCrystal__crystal_a.png",
-    "preview:crystal_a": "assets/kit/previews/S_Gate_LockCrystal__crystal_a.png"
+    "texture:crystal_a": "assets/kit/textures/S_Gate_LockCrystal__crystal_a.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.021,
-    "render": 0.425
+    "mesh": 0.026,
+    "bake": 0.05,
+    "render": 0.0
   }
 }

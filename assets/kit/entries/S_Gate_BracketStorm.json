@@ -88,13 +88,12 @@
   "spec": {},
   "sockets": null,
   "files": {
-    "glb": "assets/kit/meshes/S_Gate_BracketStorm.glb",
-    "preview:storm_a": "assets/kit/previews/S_Gate_BracketStorm__storm_a.png"
+    "glb": "assets/kit/meshes/S_Gate_BracketStorm.glb"
   },
   "timings": {
-    "build": 0.0,
+    "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.074,
-    "render": 0.163
+    "bake": 0.217,
+    "render": 0.0
   }
 }

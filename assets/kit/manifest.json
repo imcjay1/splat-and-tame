@@ -114209,6 +114209,8516 @@
       "sockets": null,
       "glb": "assets/kit/meshes/P_SpawnPad_A.glb"
     },
+    "S_Candy_Cherry": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "candy_a": null
+      },
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        11,
+        8
+      ],
+      "sizeStuds": [
+        4.5,
+        5.5,
+        4.0
+      ],
+      "footprintStuds": [
+        5.0,
+        5.5,
+        4.0
+      ],
+      "pivotOffset": [
+        -0.25,
+        -2.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 216,
+      "parts": [
+        {
+          "name": "S_Candy_Cherry",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            3.5,
+            4.0
+          ],
+          "centre": [
+            0.5,
+            1.75,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Candy_Cherry_JellyLime",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": {
+            "candy_a": "#8BE06A"
+          },
+          "size": [
+            2.5,
+            2.0,
+            1.5
+          ],
+          "centre": [
+            -0.75,
+            4.5,
+            -0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Candy_Cherry_JellyLimeShade",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly_lime.shade",
+          "transparency": 0.25,
+          "colour": {
+            "candy_a": "#6BD92F"
+          },
+          "size": [
+            1.0,
+            0.5,
+            0.5
+          ],
+          "centre": [
+            -1.0,
+            4.75,
+            -0.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Candy_Cherry.glb"
+    },
+    "S_Candy_Drop": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        4,
+        5,
+        4
+      ],
+      "sizeStuds": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "footprintStuds": [
+        2.0,
+        2.5,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 66,
+      "parts": [
+        {
+          "name": "S_Candy_Drop",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "centre": [
+            0.75,
+            1.25,
+            -0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Candy_Drop_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly.light",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Candy_Drop.glb"
+    },
+    "S_Candy_LetterA": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        12,
+        6
+      ],
+      "sizeStuds": [
+        4.0,
+        5.5,
+        3.0
+      ],
+      "footprintStuds": [
+        5.0,
+        6.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 152,
+      "parts": [
+        {
+          "name": "S_Candy_LetterA",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            5.5,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Candy_LetterA.glb"
+    },
+    "S_Candy_LetterG": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        12,
+        6
+      ],
+      "sizeStuds": [
+        4.0,
+        5.5,
+        3.0
+      ],
+      "footprintStuds": [
+        5.0,
+        6.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 150,
+      "parts": [
+        {
+          "name": "S_Candy_LetterG",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            5.5,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Candy_LetterG.glb"
+    },
+    "S_Candy_LetterR": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        12,
+        6
+      ],
+      "sizeStuds": [
+        4.0,
+        5.5,
+        3.0
+      ],
+      "footprintStuds": [
+        5.0,
+        6.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 182,
+      "parts": [
+        {
+          "name": "S_Candy_LetterR",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            5.5,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Candy_LetterR.glb"
+    },
+    "S_Candy_LetterS": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        12,
+        6
+      ],
+      "sizeStuds": [
+        4.0,
+        5.5,
+        3.0
+      ],
+      "footprintStuds": [
+        5.0,
+        6.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 184,
+      "parts": [
+        {
+          "name": "S_Candy_LetterS",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            5.5,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Candy_LetterS.glb"
+    },
+    "S_Candy_LetterU": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        12,
+        6
+      ],
+      "sizeStuds": [
+        4.0,
+        5.5,
+        3.0
+      ],
+      "footprintStuds": [
+        5.0,
+        6.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 124,
+      "parts": [
+        {
+          "name": "S_Candy_LetterU",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            5.5,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Candy_LetterU.glb"
+    },
+    "S_Candy_Pop": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        12,
+        4
+      ],
+      "sizeStuds": [
+        6.0,
+        6.0,
+        2.0
+      ],
+      "footprintStuds": [
+        6.0,
+        6.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 396,
+      "parts": [
+        {
+          "name": "S_Candy_Pop",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            6.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Candy_Pop_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            5.0,
+            5.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Candy_Pop.glb"
+    },
+    "S_Candy_Sign": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        64,
+        28,
+        14
+      ],
+      "sizeStuds": [
+        31.0,
+        13.0,
+        7.0
+      ],
+      "footprintStuds": [
+        32.0,
+        14.0,
+        7.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -6.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1846,
+      "parts": [
+        {
+          "name": "S_Candy_Sign",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            31.0,
+            12.0,
+            6.5
+          ],
+          "centre": [
+            0.0,
+            6.5,
+            0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Candy_Sign_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            31.0,
+            13.0,
+            6.5
+          ],
+          "centre": [
+            0.0,
+            6.5,
+            -0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Candy_Sign.glb"
+    },
+    "S_Candy_String": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        2,
+        8,
+        2
+      ],
+      "sizeStuds": [
+        1.0,
+        4.0,
+        1.0
+      ],
+      "footprintStuds": [
+        1.0,
+        4.0,
+        1.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 12,
+      "parts": [
+        {
+          "name": "S_Candy_String_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly.light",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            1.0,
+            4.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Candy_String.glb"
+    },
+    "S_Catch_Bucket": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        8,
+        12,
+        8
+      ],
+      "sizeStuds": [
+        4.0,
+        6.0,
+        3.5
+      ],
+      "footprintStuds": [
+        4.0,
+        6.0,
+        4.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.0,
+        0.25
+      ],
+      "groundY": null,
+      "tris": 122,
+      "parts": [
+        {
+          "name": "S_Catch_Bucket",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            6.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Catch_Bucket_JellyLime",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            3.0,
+            1.5,
+            3.5
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            -0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Catch_Bucket.glb"
+    },
+    "S_Catch_Dab1": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        5,
+        2
+      ],
+      "sizeStuds": [
+        5.0,
+        2.5,
+        1.0
+      ],
+      "footprintStuds": [
+        12.0,
+        2.5,
+        1.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 58,
+      "parts": [
+        {
+          "name": "S_Catch_Dab1_JellyLime",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            5.0,
+            2.5,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            1.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Catch_Dab1.glb"
+    },
+    "S_Catch_Dab2": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        5,
+        2
+      ],
+      "sizeStuds": [
+        5.0,
+        2.0,
+        1.0
+      ],
+      "footprintStuds": [
+        12.0,
+        2.5,
+        1.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 58,
+      "parts": [
+        {
+          "name": "S_Catch_Dab2_JellyLime",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            5.0,
+            2.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Catch_Dab2.glb"
+    },
+    "S_Catch_Dab3": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        5,
+        2
+      ],
+      "sizeStuds": [
+        11.0,
+        2.0,
+        1.0
+      ],
+      "footprintStuds": [
+        12.0,
+        2.5,
+        1.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 144,
+      "parts": [
+        {
+          "name": "S_Catch_Dab3_JellyLime",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            11.0,
+            2.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Catch_Dab3.glb"
+    },
+    "S_Catch_Dab4": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        5,
+        2
+      ],
+      "sizeStuds": [
+        7.0,
+        2.5,
+        1.0
+      ],
+      "footprintStuds": [
+        12.0,
+        2.5,
+        1.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 118,
+      "parts": [
+        {
+          "name": "S_Catch_Dab4_JellyLime",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            7.0,
+            2.5,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            1.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Catch_Dab4.glb"
+    },
+    "S_Catch_Post": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        6,
+        62,
+        6
+      ],
+      "sizeStuds": [
+        3.0,
+        31.0,
+        3.0
+      ],
+      "footprintStuds": [
+        3.0,
+        31.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -15.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 212,
+      "parts": [
+        {
+          "name": "S_Catch_Post",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            31.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            15.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Catch_Post.glb"
+    },
+    "S_Catch_Roller": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        16,
+        14,
+        6
+      ],
+      "sizeStuds": [
+        8.0,
+        6.5,
+        2.5
+      ],
+      "footprintStuds": [
+        8.0,
+        7.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.25,
+        0.25
+      ],
+      "groundY": null,
+      "tris": 90,
+      "parts": [
+        {
+          "name": "S_Catch_Roller",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            3.5,
+            1.5
+          ],
+          "centre": [
+            0.0,
+            4.25,
+            -0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Catch_Roller_JellyLime",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            7.0,
+            6.5,
+            2.5
+          ],
+          "centre": [
+            0.0,
+            3.25,
+            -0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Catch_Roller.glb"
+    },
+    "S_Catch_Sign": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        56,
+        50,
+        12
+      ],
+      "sizeStuds": [
+        26.0,
+        24.0,
+        4.5
+      ],
+      "footprintStuds": [
+        28.0,
+        25.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -12.0,
+        0.25
+      ],
+      "groundY": null,
+      "tris": 1282,
+      "parts": [
+        {
+          "name": "S_Catch_Sign",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            26.0,
+            24.0,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            12.0,
+            -0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Catch_Sign.glb"
+    },
+    "S_Crystal_Beam": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        2,
+        28,
+        2
+      ],
+      "sizeStuds": [
+        1.0,
+        14.0,
+        1.0
+      ],
+      "footprintStuds": [
+        1.0,
+        14.0,
+        1.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 12,
+      "parts": [
+        {
+          "name": "S_Crystal_Beam_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "crystal_a": "#9AD8FF"
+          },
+          "size": [
+            1.0,
+            14.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            7.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Crystal_Beam.glb"
+    },
+    "S_Crystal_LetterA": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        14,
+        6
+      ],
+      "sizeStuds": [
+        4.0,
+        7.0,
+        3.0
+      ],
+      "footprintStuds": [
+        5.0,
+        7.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 200,
+      "parts": [
+        {
+          "name": "S_Crystal_LetterA",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            7.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            3.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Crystal_LetterA.glb"
+    },
+    "S_Crystal_LetterC": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        14,
+        6
+      ],
+      "sizeStuds": [
+        4.0,
+        7.0,
+        3.0
+      ],
+      "footprintStuds": [
+        5.0,
+        7.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 172,
+      "parts": [
+        {
+          "name": "S_Crystal_LetterC",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            7.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            3.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Crystal_LetterC.glb"
+    },
+    "S_Crystal_LetterE": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        14,
+        6
+      ],
+      "sizeStuds": [
+        4.0,
+        7.0,
+        3.0
+      ],
+      "footprintStuds": [
+        5.0,
+        7.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 156,
+      "parts": [
+        {
+          "name": "S_Crystal_LetterE",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            7.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            3.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Crystal_LetterE.glb"
+    },
+    "S_Crystal_LetterG": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        14,
+        6
+      ],
+      "sizeStuds": [
+        4.0,
+        7.0,
+        3.0
+      ],
+      "footprintStuds": [
+        5.0,
+        7.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 188,
+      "parts": [
+        {
+          "name": "S_Crystal_LetterG",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            7.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            3.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Crystal_LetterG.glb"
+    },
+    "S_Crystal_LetterH": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        14,
+        6
+      ],
+      "sizeStuds": [
+        4.0,
+        7.0,
+        3.0
+      ],
+      "footprintStuds": [
+        5.0,
+        7.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 176,
+      "parts": [
+        {
+          "name": "S_Crystal_LetterH",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            7.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            3.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Crystal_LetterH.glb"
+    },
+    "S_Crystal_LetterL": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        14,
+        6
+      ],
+      "sizeStuds": [
+        4.0,
+        7.0,
+        3.0
+      ],
+      "footprintStuds": [
+        5.0,
+        7.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 116,
+      "parts": [
+        {
+          "name": "S_Crystal_LetterL",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            7.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            3.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Crystal_LetterL.glb"
+    },
+    "S_Crystal_LetterR": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        14,
+        6
+      ],
+      "sizeStuds": [
+        4.0,
+        7.0,
+        3.0
+      ],
+      "footprintStuds": [
+        5.0,
+        7.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 224,
+      "parts": [
+        {
+          "name": "S_Crystal_LetterR",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            7.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            3.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Crystal_LetterR.glb"
+    },
+    "S_Crystal_LetterS": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        14,
+        6
+      ],
+      "sizeStuds": [
+        4.0,
+        7.0,
+        3.0
+      ],
+      "footprintStuds": [
+        5.0,
+        7.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 220,
+      "parts": [
+        {
+          "name": "S_Crystal_LetterS",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            7.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            3.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Crystal_LetterS.glb"
+    },
+    "S_Crystal_Prism": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        22,
+        10
+      ],
+      "sizeStuds": [
+        5.0,
+        11.0,
+        5.0
+      ],
+      "footprintStuds": [
+        5.0,
+        11.0,
+        5.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -5.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 328,
+      "parts": [
+        {
+          "name": "S_Crystal_Prism",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            11.0,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            5.5,
+            -0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Crystal_Prism_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly.light",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            5.0,
+            11.0,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            5.5,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Crystal_Prism.glb"
+    },
+    "S_Crystal_RayA": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        16,
+        2,
+        2
+      ],
+      "sizeStuds": [
+        8.0,
+        1.0,
+        1.0
+      ],
+      "footprintStuds": [
+        8.0,
+        1.0,
+        1.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 24,
+      "parts": [
+        {
+          "name": "S_Crystal_RayA_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            8.0,
+            1.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Crystal_RayA.glb"
+    },
+    "S_Crystal_RayB": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "crystal_a": null
+      },
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        16,
+        2,
+        2
+      ],
+      "sizeStuds": [
+        8.0,
+        1.0,
+        1.0
+      ],
+      "footprintStuds": [
+        8.0,
+        1.0,
+        1.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 12,
+      "parts": [
+        {
+          "name": "S_Crystal_RayB",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            1.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Crystal_RayB.glb"
+    },
+    "S_Crystal_RayC": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "crystal_a": null
+      },
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        16,
+        2,
+        2
+      ],
+      "sizeStuds": [
+        8.0,
+        1.0,
+        1.0
+      ],
+      "footprintStuds": [
+        8.0,
+        1.0,
+        1.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 12,
+      "parts": [
+        {
+          "name": "S_Crystal_RayC",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            8.0,
+            1.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Crystal_RayC.glb"
+    },
+    "S_Crystal_Shard": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        4,
+        12,
+        4
+      ],
+      "sizeStuds": [
+        2.0,
+        6.0,
+        2.0
+      ],
+      "footprintStuds": [
+        2.0,
+        6.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 92,
+      "parts": [
+        {
+          "name": "S_Crystal_Shard",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.0,
+            6.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Crystal_Shard.glb"
+    },
+    "S_Crystal_Sign": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "crystal_a": null
+      },
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        60,
+        50,
+        14
+      ],
+      "sizeStuds": [
+        30.0,
+        24.5,
+        7.0
+      ],
+      "footprintStuds": [
+        30.0,
+        25.0,
+        7.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -12.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 780,
+      "parts": [
+        {
+          "name": "S_Crystal_Sign",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            30.0,
+            24.5,
+            7.0
+          ],
+          "centre": [
+            0.0,
+            12.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Crystal_Sign.glb"
+    },
+    "S_Fuse_Gold": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "F",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "hub": null
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        26,
+        24,
+        10
+      ],
+      "sizeStuds": [
+        6.0,
+        5.75,
+        2.25
+      ],
+      "footprintStuds": [
+        6.5,
+        6.0,
+        2.5
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.125,
+        0.125
+      ],
+      "groundY": null,
+      "tris": 804,
+      "parts": [
+        {
+          "name": "S_Fuse_Gold",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            5.75,
+            2.25
+          ],
+          "centre": [
+            0.0,
+            3.125,
+            -0.125
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Fuse_Gold.glb"
+    },
+    "S_Fuse_HalfL": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "F",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "hub": null
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        26,
+        24,
+        10
+      ],
+      "sizeStuds": [
+        3.5,
+        5.75,
+        2.25
+      ],
+      "footprintStuds": [
+        6.5,
+        6.0,
+        2.5
+      ],
+      "pivotOffset": [
+        -1.25,
+        -3.125,
+        0.125
+      ],
+      "groundY": null,
+      "tris": 664,
+      "parts": [
+        {
+          "name": "S_Fuse_HalfL",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.5,
+            5.75,
+            1.5
+          ],
+          "centre": [
+            1.25,
+            3.125,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Fuse_HalfL_Jelly",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": {
+            "hub": "#FF6F9C"
+          },
+          "size": [
+            3.0,
+            5.25,
+            1.75
+          ],
+          "centre": [
+            1.25,
+            3.125,
+            0.125
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Fuse_HalfL_JellyLight",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly.light",
+          "transparency": 0.25,
+          "colour": {
+            "hub": "#FECCDB"
+          },
+          "size": [
+            3.0,
+            5.25,
+            0.5
+          ],
+          "centre": [
+            1.25,
+            3.125,
+            -1.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Fuse_HalfL.glb"
+    },
+    "S_Fuse_HalfR": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "F",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "hub": null
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        26,
+        24,
+        10
+      ],
+      "sizeStuds": [
+        3.5,
+        5.75,
+        2.25
+      ],
+      "footprintStuds": [
+        6.5,
+        6.0,
+        2.5
+      ],
+      "pivotOffset": [
+        1.25,
+        -3.125,
+        0.125
+      ],
+      "groundY": null,
+      "tris": 728,
+      "parts": [
+        {
+          "name": "S_Fuse_HalfR",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.5,
+            5.75,
+            1.5
+          ],
+          "centre": [
+            -1.25,
+            3.125,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Fuse_HalfR_JellyBlue",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly_blue",
+          "transparency": 0.25,
+          "colour": {
+            "hub": "#62AEF5"
+          },
+          "size": [
+            3.0,
+            5.25,
+            1.75
+          ],
+          "centre": [
+            -1.25,
+            3.125,
+            0.125
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Fuse_HalfR_JellyBlueLight",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly_blue.light",
+          "transparency": 0.25,
+          "colour": {
+            "hub": "#B4D8F8"
+          },
+          "size": [
+            3.0,
+            5.25,
+            0.5
+          ],
+          "centre": [
+            -1.25,
+            3.125,
+            -1.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Fuse_HalfR.glb"
+    },
+    "S_Fuse_Post": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        8,
+        36,
+        8
+      ],
+      "sizeStuds": [
+        4.0,
+        18.0,
+        4.0
+      ],
+      "footprintStuds": [
+        4.0,
+        18.0,
+        4.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -9.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 192,
+      "parts": [
+        {
+          "name": "S_Fuse_Post",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            18.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            9.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Fuse_Post.glb"
+    },
+    "S_Fuse_Rail": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        84,
+        10,
+        10
+      ],
+      "sizeStuds": [
+        42.0,
+        4.0,
+        4.5
+      ],
+      "footprintStuds": [
+        42.0,
+        5.0,
+        5.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.5,
+        -0.25
+      ],
+      "groundY": null,
+      "tris": 280,
+      "parts": [
+        {
+          "name": "S_Fuse_Rail",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            42.0,
+            4.0,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            2.5,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Fuse_Rail.glb"
+    },
+    "S_Fuse_WordL": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        36,
+        18,
+        8
+      ],
+      "sizeStuds": [
+        16.5,
+        8.5,
+        3.5
+      ],
+      "footprintStuds": [
+        18.0,
+        9.0,
+        4.0
+      ],
+      "pivotOffset": [
+        -0.25,
+        -4.25,
+        0.25
+      ],
+      "groundY": null,
+      "tris": 462,
+      "parts": [
+        {
+          "name": "S_Fuse_WordL",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            14.5,
+            7.5,
+            3.5
+          ],
+          "centre": [
+            0.25,
+            3.75,
+            -0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Fuse_WordL_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            16.5,
+            7.5,
+            1.5
+          ],
+          "centre": [
+            0.25,
+            4.75,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Fuse_WordL.glb"
+    },
+    "S_Fuse_WordR": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        36,
+        18,
+        8
+      ],
+      "sizeStuds": [
+        16.5,
+        8.5,
+        3.5
+      ],
+      "footprintStuds": [
+        18.0,
+        9.0,
+        4.0
+      ],
+      "pivotOffset": [
+        -0.25,
+        -4.25,
+        0.25
+      ],
+      "groundY": null,
+      "tris": 470,
+      "parts": [
+        {
+          "name": "S_Fuse_WordR",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            14.5,
+            7.5,
+            3.5
+          ],
+          "centre": [
+            0.25,
+            3.75,
+            -0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Fuse_WordR_JellyBlue",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_blue",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            16.5,
+            7.5,
+            1.5
+          ],
+          "centre": [
+            0.25,
+            4.75,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Fuse_WordR.glb"
+    },
+    "S_Gate_BoardCandy": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "candy_a": null
+      },
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        18,
+        6
+      ],
+      "sizeStuds": [
+        16.0,
+        9.0,
+        3.0
+      ],
+      "footprintStuds": [
+        16.0,
+        9.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 900,
+      "parts": [
+        {
+          "name": "S_Gate_BoardCandy",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            9.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            4.5,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Gate_BoardCandy_Jelly",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": {
+            "candy_a": "#FF6F9C"
+          },
+          "size": [
+            14.0,
+            2.0,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            7.5,
+            -1.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Gate_BoardCandy_JellyLight",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly.light",
+          "transparency": 0.25,
+          "colour": {
+            "candy_a": "#FECCDB"
+          },
+          "size": [
+            15.0,
+            8.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            4.5,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Gate_BoardCandy_JellyBlue",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly_blue",
+          "transparency": 0.25,
+          "colour": {
+            "candy_a": "#62AEF5"
+          },
+          "size": [
+            1.0,
+            0.5,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            1.25,
+            -1.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Gate_BoardCandy_JellyLime",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": {
+            "candy_a": "#8BE06A"
+          },
+          "size": [
+            12.0,
+            5.0,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            4.5,
+            1.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Gate_BoardCandy.glb"
+    },
+    "S_Gate_BoardCrystal": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "crystal_a": null
+      },
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        18,
+        6
+      ],
+      "sizeStuds": [
+        15.0,
+        9.0,
+        3.0
+      ],
+      "footprintStuds": [
+        16.0,
+        9.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 622,
+      "parts": [
+        {
+          "name": "S_Gate_BoardCrystal",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            15.0,
+            9.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            4.5,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Gate_BoardCrystal_JellyLime",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": {
+            "crystal_a": "#8BE06A"
+          },
+          "size": [
+            12.0,
+            5.0,
+            0.0
+          ],
+          "centre": [
+            0.0,
+            4.5,
+            1.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Gate_BoardCrystal.glb"
+    },
+    "S_Gate_BoardMeadow": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "meadow_a": null
+      },
+      "variants": [
+        "meadow_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        18,
+        6
+      ],
+      "sizeStuds": [
+        16.0,
+        8.0,
+        3.0
+      ],
+      "footprintStuds": [
+        16.0,
+        9.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 436,
+      "parts": [
+        {
+          "name": "S_Gate_BoardMeadow",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            15.5,
+            8.0,
+            3.0
+          ],
+          "centre": [
+            0.25,
+            4.5,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Gate_BoardMeadow_Jelly",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": {
+            "meadow_a": "#FF6F9C"
+          },
+          "size": [
+            14.5,
+            0.5,
+            0.5
+          ],
+          "centre": [
+            0.25,
+            8.25,
+            -1.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Gate_BoardMeadow_JellyLime",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": {
+            "meadow_a": "#8BE06A"
+          },
+          "size": [
+            14.0,
+            6.5,
+            3.0
+          ],
+          "centre": [
+            -1.0,
+            5.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Gate_BoardMeadow.glb"
+    },
+    "S_Gate_BoardStorm": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null
+      },
+      "variants": [
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        32,
+        18,
+        6
+      ],
+      "sizeStuds": [
+        16.0,
+        8.0,
+        3.0
+      ],
+      "footprintStuds": [
+        16.0,
+        9.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 292,
+      "parts": [
+        {
+          "name": "S_Gate_BoardStorm",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            8.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            4.5,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Gate_BoardStorm_JellyLime",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": {
+            "storm_a": "#8BE06A"
+          },
+          "size": [
+            12.0,
+            5.0,
+            0.0
+          ],
+          "centre": [
+            0.0,
+            4.5,
+            1.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Gate_BoardStorm.glb"
+    },
+    "S_Gate_BracketCandy": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        34,
+        8,
+        8
+      ],
+      "sizeStuds": [
+        17.0,
+        2.0,
+        4.0
+      ],
+      "footprintStuds": [
+        17.0,
+        4.0,
+        4.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 84,
+      "parts": [
+        {
+          "name": "S_Gate_BracketCandy",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            17.0,
+            1.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            -1.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Gate_BracketCandy_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            17.0,
+            2.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Gate_BracketCandy.glb"
+    },
+    "S_Gate_BracketCrystal": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        34,
+        8,
+        8
+      ],
+      "sizeStuds": [
+        17.0,
+        2.0,
+        4.0
+      ],
+      "footprintStuds": [
+        17.0,
+        4.0,
+        4.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 76,
+      "parts": [
+        {
+          "name": "S_Gate_BracketCrystal",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            17.0,
+            2.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Gate_BracketCrystal.glb"
+    },
+    "S_Gate_BracketMeadow": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        34,
+        8,
+        8
+      ],
+      "sizeStuds": [
+        17.0,
+        2.0,
+        4.0
+      ],
+      "footprintStuds": [
+        17.0,
+        4.0,
+        4.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 76,
+      "parts": [
+        {
+          "name": "S_Gate_BracketMeadow",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            17.0,
+            2.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Gate_BracketMeadow.glb"
+    },
+    "S_Gate_BracketStorm": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        34,
+        8,
+        8
+      ],
+      "sizeStuds": [
+        17.0,
+        2.0,
+        4.0
+      ],
+      "footprintStuds": [
+        17.0,
+        4.0,
+        4.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 76,
+      "parts": [
+        {
+          "name": "S_Gate_BracketStorm",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            17.0,
+            2.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Gate_BracketStorm.glb"
+    },
+    "S_Gate_LockCandy": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "candy_a": null
+      },
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        14,
+        14,
+        6
+      ],
+      "sizeStuds": [
+        7.0,
+        6.0,
+        3.0
+      ],
+      "footprintStuds": [
+        7.0,
+        7.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 388,
+      "parts": [
+        {
+          "name": "S_Gate_LockCandy",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            7.0,
+            6.0,
+            2.5
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            -0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Gate_LockCandy_Jelly",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": {
+            "candy_a": "#FF6F9C"
+          },
+          "size": [
+            6.0,
+            3.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Gate_LockCandy_JellyLight",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly.light",
+          "transparency": 0.25,
+          "colour": {
+            "candy_a": "#FECCDB"
+          },
+          "size": [
+            6.0,
+            1.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            5.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Gate_LockCandy_JellyShade",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly.shade",
+          "transparency": 0.25,
+          "colour": {
+            "candy_a": "#FF265F"
+          },
+          "size": [
+            2.0,
+            1.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Gate_LockCandy.glb"
+    },
+    "S_Gate_LockCrystal": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "crystal_a": null
+      },
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        14,
+        14,
+        6
+      ],
+      "sizeStuds": [
+        7.0,
+        6.0,
+        3.0
+      ],
+      "footprintStuds": [
+        7.0,
+        7.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 416,
+      "parts": [
+        {
+          "name": "S_Gate_LockCrystal",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            7.0,
+            6.0,
+            2.5
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            -0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Gate_LockCrystal_JellyBlue",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly_blue",
+          "transparency": 0.25,
+          "colour": {
+            "crystal_a": "#62AEF5"
+          },
+          "size": [
+            6.0,
+            3.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Gate_LockCrystal_JellyBlueLight",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly_blue.light",
+          "transparency": 0.25,
+          "colour": {
+            "crystal_a": "#B4D8F8"
+          },
+          "size": [
+            4.0,
+            1.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            5.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Gate_LockCrystal_JellyBlueShade",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly_blue.shade",
+          "transparency": 0.25,
+          "colour": {
+            "crystal_a": "#228DF1"
+          },
+          "size": [
+            3.0,
+            1.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Gate_LockCrystal.glb"
+    },
+    "S_Gate_LockMeadow": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "meadow_a": null
+      },
+      "variants": [
+        "meadow_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        14,
+        14,
+        6
+      ],
+      "sizeStuds": [
+        7.0,
+        6.0,
+        3.0
+      ],
+      "footprintStuds": [
+        7.0,
+        7.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 116,
+      "parts": [
+        {
+          "name": "S_Gate_LockMeadow",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            7.0,
+            6.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Gate_LockMeadow.glb"
+    },
+    "S_Gate_LockStorm": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null
+      },
+      "variants": [
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        14,
+        14,
+        6
+      ],
+      "sizeStuds": [
+        7.0,
+        6.0,
+        3.0
+      ],
+      "footprintStuds": [
+        7.0,
+        7.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 44,
+      "parts": [
+        {
+          "name": "S_Gate_LockStorm",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            7.0,
+            6.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Gate_LockStorm.glb"
+    },
+    "S_Gate_ShackleCandy": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        12,
+        4
+      ],
+      "sizeStuds": [
+        5.0,
+        5.5,
+        2.0
+      ],
+      "footprintStuds": [
+        6.0,
+        6.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 60,
+      "parts": [
+        {
+          "name": "S_Gate_ShackleCandy",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            5.5,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Gate_ShackleCandy.glb"
+    },
+    "S_Gate_ShackleCrystal": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        12,
+        4
+      ],
+      "sizeStuds": [
+        5.0,
+        5.5,
+        2.0
+      ],
+      "footprintStuds": [
+        6.0,
+        6.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 60,
+      "parts": [
+        {
+          "name": "S_Gate_ShackleCrystal",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            5.5,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Gate_ShackleCrystal.glb"
+    },
+    "S_Gate_ShackleMeadow": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        12,
+        4
+      ],
+      "sizeStuds": [
+        5.0,
+        5.5,
+        2.0
+      ],
+      "footprintStuds": [
+        6.0,
+        6.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 60,
+      "parts": [
+        {
+          "name": "S_Gate_ShackleMeadow",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            5.5,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Gate_ShackleMeadow.glb"
+    },
+    "S_Gate_ShackleStorm": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        12,
+        4
+      ],
+      "sizeStuds": [
+        5.0,
+        5.5,
+        2.0
+      ],
+      "footprintStuds": [
+        6.0,
+        6.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 60,
+      "parts": [
+        {
+          "name": "S_Gate_ShackleStorm",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            5.5,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Gate_ShackleStorm.glb"
+    },
+    "S_Leg_Candy": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        6,
+        28,
+        6
+      ],
+      "sizeStuds": [
+        3.0,
+        14.0,
+        3.0
+      ],
+      "footprintStuds": [
+        3.0,
+        14.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 126,
+      "parts": [
+        {
+          "name": "S_Leg_Candy",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            13.5,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            6.75,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Leg_Candy_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            2.0,
+            12.5,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            7.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Leg_Candy.glb"
+    },
+    "S_Leg_Crystal": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "crystal_a": null
+      },
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        6,
+        28,
+        6
+      ],
+      "sizeStuds": [
+        3.0,
+        14.0,
+        3.0
+      ],
+      "footprintStuds": [
+        3.0,
+        14.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 44,
+      "parts": [
+        {
+          "name": "S_Leg_Crystal",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            14.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            7.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Leg_Crystal.glb"
+    },
+    "S_Leg_Meadow": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        6,
+        28,
+        6
+      ],
+      "sizeStuds": [
+        3.0,
+        14.0,
+        3.0
+      ],
+      "footprintStuds": [
+        3.0,
+        14.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 198,
+      "parts": [
+        {
+          "name": "S_Leg_Meadow",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            14.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            7.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Leg_Meadow_JellyLime",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            3.0,
+            10.0,
+            2.5
+          ],
+          "centre": [
+            0.0,
+            6.0,
+            -0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Leg_Meadow.glb"
+    },
+    "S_Leg_Storm": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "storm_a": null
+      },
+      "variants": [
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        6,
+        28,
+        6
+      ],
+      "sizeStuds": [
+        3.0,
+        14.0,
+        3.0
+      ],
+      "footprintStuds": [
+        3.0,
+        14.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -7.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 108,
+      "parts": [
+        {
+          "name": "S_Leg_Storm",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            14.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            7.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Leg_Storm.glb"
+    },
+    "S_Meadow_Bee": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "F",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "meadow_a": null
+      },
+      "variants": [
+        "meadow_a"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        18,
+        12,
+        10
+      ],
+      "sizeStuds": [
+        4.25,
+        2.5,
+        2.5
+      ],
+      "footprintStuds": [
+        4.5,
+        3.0,
+        2.5
+      ],
+      "pivotOffset": [
+        -0.125,
+        -1.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 320,
+      "parts": [
+        {
+          "name": "S_Meadow_Bee",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.25,
+            2.5,
+            2.5
+          ],
+          "centre": [
+            0.125,
+            1.75,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Meadow_Bee_Jelly",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": {
+            "meadow_a": "#FF6F9C"
+          },
+          "size": [
+            0.25,
+            0.25,
+            2.5
+          ],
+          "centre": [
+            -1.875,
+            1.125,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Meadow_Bee.glb"
+    },
+    "S_Meadow_Heart": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        8,
+        8,
+        4
+      ],
+      "sizeStuds": [
+        4.0,
+        4.0,
+        2.0
+      ],
+      "footprintStuds": [
+        4.0,
+        4.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 118,
+      "parts": [
+        {
+          "name": "S_Meadow_Heart",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            4.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Meadow_Heart.glb"
+    },
+    "S_Meadow_Leaf": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        8,
+        4
+      ],
+      "sizeStuds": [
+        5.5,
+        2.5,
+        1.5
+      ],
+      "footprintStuds": [
+        6.0,
+        4.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.25,
+        -1.75,
+        0.25
+      ],
+      "groundY": null,
+      "tris": 70,
+      "parts": [
+        {
+          "name": "S_Meadow_Leaf",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.5,
+            1.5,
+            1.5
+          ],
+          "centre": [
+            0.25,
+            1.25,
+            -0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Meadow_Leaf_JellyLime",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            4.0,
+            1.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            2.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Meadow_Leaf.glb"
+    },
+    "S_Meadow_Petal": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        8,
+        9,
+        4
+      ],
+      "sizeStuds": [
+        4.0,
+        4.5,
+        1.5
+      ],
+      "footprintStuds": [
+        4.0,
+        4.5,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.25,
+        -0.25
+      ],
+      "groundY": null,
+      "tris": 124,
+      "parts": [
+        {
+          "name": "S_Meadow_Petal_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            4.0,
+            4.5,
+            1.5
+          ],
+          "centre": [
+            0.0,
+            2.25,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Meadow_Petal.glb"
+    },
+    "S_Meadow_Sign": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        56,
+        34,
+        12
+      ],
+      "sizeStuds": [
+        26.5,
+        14.5,
+        6.0
+      ],
+      "footprintStuds": [
+        28.0,
+        17.0,
+        6.0
+      ],
+      "pivotOffset": [
+        0.25,
+        -8.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1770,
+      "parts": [
+        {
+          "name": "S_Meadow_Sign",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            26.5,
+            14.0,
+            5.5
+          ],
+          "centre": [
+            -0.25,
+            8.0,
+            0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Meadow_Sign_JellyLime",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            24.5,
+            14.5,
+            3.5
+          ],
+          "centre": [
+            0.75,
+            8.25,
+            -1.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Meadow_Sign.glb"
+    },
+    "S_Meadow_Vine": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        6,
+        16,
+        4
+      ],
+      "sizeStuds": [
+        3.0,
+        8.0,
+        1.5
+      ],
+      "footprintStuds": [
+        3.0,
+        8.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        0.25
+      ],
+      "groundY": null,
+      "tris": 190,
+      "parts": [
+        {
+          "name": "S_Meadow_Vine",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            2.0,
+            8.0,
+            1.5
+          ],
+          "centre": [
+            -0.5,
+            4.0,
+            -0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Meadow_Vine_JellyLime",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            2.5,
+            7.5,
+            1.5
+          ],
+          "centre": [
+            0.25,
+            3.75,
+            -0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Meadow_Vine.glb"
+    },
+    "S_Meadow_Wing": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "F",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        6,
+        8,
+        2
+      ],
+      "sizeStuds": [
+        1.5,
+        2.0,
+        0.5
+      ],
+      "footprintStuds": [
+        1.5,
+        2.0,
+        0.5
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 82,
+      "parts": [
+        {
+          "name": "S_Meadow_Wing",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.5,
+            2.0,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Meadow_Wing.glb"
+    },
+    "S_Plot_Frame": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "hub": null
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        92,
+        11,
+        4
+      ],
+      "sizeStuds": [
+        46.0,
+        5.5,
+        2.0
+      ],
+      "footprintStuds": [
+        46.0,
+        5.5,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 206,
+      "parts": [
+        {
+          "name": "S_Plot_Frame",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            46.0,
+            5.5,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Plot_Frame.glb"
+    },
+    "S_Plot_Hand": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        14,
+        16,
+        6
+      ],
+      "sizeStuds": [
+        6.0,
+        7.0,
+        3.0
+      ],
+      "footprintStuds": [
+        7.0,
+        8.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 168,
+      "parts": [
+        {
+          "name": "S_Plot_Hand_JellyBlue",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_blue",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            6.0,
+            7.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            3.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Plot_Hand.glb"
+    },
+    "S_Plot_Paw": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "hub": null
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        12,
+        4
+      ],
+      "sizeStuds": [
+        6.0,
+        5.5,
+        2.0
+      ],
+      "footprintStuds": [
+        6.0,
+        6.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 438,
+      "parts": [
+        {
+          "name": "S_Plot_Paw",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            5.5,
+            1.5
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Plot_Paw_Jelly",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": {
+            "hub": "#FF6F9C"
+          },
+          "size": [
+            6.0,
+            4.5,
+            1.5
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            -0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Plot_Paw_JellyLight",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly.light",
+          "transparency": 0.25,
+          "colour": {
+            "hub": "#FECCDB"
+          },
+          "size": [
+            6.0,
+            3.5,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            3.25,
+            -0.75
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Plot_Paw.glb"
+    },
+    "S_Pods_Egg": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "hub": null
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        14,
+        11,
+        12
+      ],
+      "sizeStuds": [
+        6.0,
+        4.5,
+        5.0
+      ],
+      "footprintStuds": [
+        7.0,
+        5.5,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 594,
+      "parts": [
+        {
+          "name": "S_Pods_Egg",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            4.5,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            2.25,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Pods_Egg_JellyLime",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": {
+            "hub": "#8BE06A"
+          },
+          "size": [
+            5.5,
+            3.0,
+            5.0
+          ],
+          "centre": [
+            -0.25,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Pods_Egg.glb"
+    },
+    "S_Pods_Lid": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "hub": null
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        14,
+        10,
+        12
+      ],
+      "sizeStuds": [
+        6.0,
+        4.5,
+        5.0
+      ],
+      "footprintStuds": [
+        7.0,
+        5.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 570,
+      "parts": [
+        {
+          "name": "S_Pods_Lid",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            4.5,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Pods_Lid_JellyLime",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": {
+            "hub": "#8BE06A"
+          },
+          "size": [
+            6.0,
+            4.0,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            2.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Pods_Lid.glb"
+    },
+    "S_Pods_Pal": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        11,
+        8
+      ],
+      "sizeStuds": [
+        5.0,
+        5.5,
+        4.0
+      ],
+      "footprintStuds": [
+        6.0,
+        5.5,
+        4.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 278,
+      "parts": [
+        {
+          "name": "S_Pods_Pal",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            2.5,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            2.25,
+            -1.75
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Pods_Pal_JellyBlue",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_blue",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            5.0,
+            5.5,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            2.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Pods_Pal.glb"
+    },
+    "S_Pods_Post": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        6,
+        40,
+        6
+      ],
+      "sizeStuds": [
+        3.0,
+        20.0,
+        3.0
+      ],
+      "footprintStuds": [
+        3.0,
+        20.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -10.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 172,
+      "parts": [
+        {
+          "name": "S_Pods_Post",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            20.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            10.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Pods_Post_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            2.0,
+            16.5,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            9.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Pods_Post.glb"
+    },
+    "S_Pods_Pupils": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        8,
+        3,
+        2
+      ],
+      "sizeStuds": [
+        3.0,
+        1.0,
+        0.5
+      ],
+      "footprintStuds": [
+        4.0,
+        1.5,
+        1.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.5,
+        0.25
+      ],
+      "groundY": null,
+      "tris": 24,
+      "parts": [
+        {
+          "name": "S_Pods_Pupils",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            1.0,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            0.5,
+            -0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Pods_Pupils.glb"
+    },
+    "S_Pods_Sign": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        76,
+        26,
+        10
+      ],
+      "sizeStuds": [
+        37.0,
+        13.0,
+        4.0
+      ],
+      "footprintStuds": [
+        38.0,
+        13.0,
+        5.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -6.5,
+        0.5
+      ],
+      "groundY": null,
+      "tris": 2018,
+      "parts": [
+        {
+          "name": "S_Pods_Sign",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            37.0,
+            12.5,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            6.25,
+            -0.5
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Pods_Sign_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            35.0,
+            13.0,
+            3.0
+          ],
+          "centre": [
+            0.5,
+            6.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Pods_Sign.glb"
+    },
+    "S_Skills_Comet": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        7,
+        4
+      ],
+      "sizeStuds": [
+        5.5,
+        2.5,
+        2.0
+      ],
+      "footprintStuds": [
+        6.0,
+        3.5,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.25,
+        -1.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 80,
+      "parts": [
+        {
+          "name": "S_Skills_Comet",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            2.5,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            1.75,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Skills_Comet_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            0.5,
+            0.5,
+            1.0
+          ],
+          "centre": [
+            2.75,
+            1.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Skills_Comet.glb"
+    },
+    "S_Skills_LineL": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        2,
+        2
+      ],
+      "sizeStuds": [
+        6.0,
+        0.5,
+        0.5
+      ],
+      "footprintStuds": [
+        6.0,
+        1.0,
+        1.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.25,
+        0.25
+      ],
+      "groundY": null,
+      "tris": 12,
+      "parts": [
+        {
+          "name": "S_Skills_LineL_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            6.0,
+            0.5,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            0.25,
+            -0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Skills_LineL.glb"
+    },
+    "S_Skills_LineS": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        6,
+        2,
+        2
+      ],
+      "sizeStuds": [
+        3.0,
+        0.5,
+        0.5
+      ],
+      "footprintStuds": [
+        3.0,
+        1.0,
+        1.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.25,
+        0.25
+      ],
+      "groundY": null,
+      "tris": 12,
+      "parts": [
+        {
+          "name": "S_Skills_LineS_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            3.0,
+            0.5,
+            0.5
+          ],
+          "centre": [
+            0.0,
+            0.25,
+            -0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Skills_LineS.glb"
+    },
+    "S_Skills_Post": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_c"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        6,
+        72,
+        6
+      ],
+      "sizeStuds": [
+        3.0,
+        36.0,
+        3.0
+      ],
+      "footprintStuds": [
+        3.0,
+        36.0,
+        3.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -18.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 288,
+      "parts": [
+        {
+          "name": "S_Skills_Post",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            3.0,
+            36.0,
+            3.0
+          ],
+          "centre": [
+            0.0,
+            18.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Skills_Post.glb"
+    },
+    "S_Skills_Ring": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_c"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        54,
+        54,
+        4
+      ],
+      "sizeStuds": [
+        23.0,
+        26.5,
+        2.0
+      ],
+      "footprintStuds": [
+        27.0,
+        27.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -13.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1118,
+      "parts": [
+        {
+          "name": "S_Skills_Ring",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            23.0,
+            26.5,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            13.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Skills_Ring.glb"
+    },
+    "S_Skills_Sign": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "crystal_c": null
+      },
+      "variants": [
+        "crystal_c"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        52,
+        56,
+        8
+      ],
+      "sizeStuds": [
+        21.5,
+        26.5,
+        4.0
+      ],
+      "footprintStuds": [
+        26.0,
+        28.0,
+        4.0
+      ],
+      "pivotOffset": [
+        -0.25,
+        -13.75,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 1736,
+      "parts": [
+        {
+          "name": "S_Skills_Sign",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            21.5,
+            26.5,
+            4.0
+          ],
+          "centre": [
+            0.25,
+            13.75,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Skills_Sign.glb"
+    },
+    "S_Skills_Star": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        8,
+        8,
+        2
+      ],
+      "sizeStuds": [
+        3.5,
+        3.5,
+        1.0
+      ],
+      "footprintStuds": [
+        4.0,
+        4.0,
+        1.0
+      ],
+      "pivotOffset": [
+        0.25,
+        -2.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 84,
+      "parts": [
+        {
+          "name": "S_Skills_Star_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            3.5,
+            3.5,
+            1.0
+          ],
+          "centre": [
+            -0.25,
+            2.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Skills_Star.glb"
+    },
+    "S_Storm_Bolt": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        24,
+        2
+      ],
+      "sizeStuds": [
+        6.0,
+        12.0,
+        1.0
+      ],
+      "footprintStuds": [
+        6.0,
+        12.0,
+        1.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -6.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 136,
+      "parts": [
+        {
+          "name": "S_Storm_Bolt_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            6.0,
+            12.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            6.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Storm_Bolt.glb"
+    },
+    "S_Storm_Charge": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        4,
+        10
+      ],
+      "sizeStuds": [
+        5.0,
+        2.0,
+        5.0
+      ],
+      "footprintStuds": [
+        5.0,
+        2.0,
+        5.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 56,
+      "parts": [
+        {
+          "name": "S_Storm_Charge_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "storm_a": "#3FE0D0"
+          },
+          "size": [
+            5.0,
+            2.0,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Storm_Charge.glb"
+    },
+    "S_Storm_CloudL": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "T",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        20,
+        9,
+        8
+      ],
+      "sizeStuds": [
+        20.0,
+        8.0,
+        8.0
+      ],
+      "footprintStuds": [
+        20.0,
+        9.0,
+        8.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 626,
+      "parts": [
+        {
+          "name": "S_Storm_CloudL",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            20.0,
+            8.0,
+            8.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Storm_CloudL.glb"
+    },
+    "S_Storm_CloudR": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "T",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a"
+      ],
+      "voxelSize": 1.0,
+      "voxels": [
+        16,
+        8,
+        8
+      ],
+      "sizeStuds": [
+        16.0,
+        7.0,
+        8.0
+      ],
+      "footprintStuds": [
+        16.0,
+        8.0,
+        8.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 456,
+      "parts": [
+        {
+          "name": "S_Storm_CloudR",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            16.0,
+            7.0,
+            8.0
+          ],
+          "centre": [
+            0.0,
+            3.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Storm_CloudR.glb"
+    },
+    "S_Storm_Cups": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        14,
+        5,
+        14
+      ],
+      "sizeStuds": [
+        7.0,
+        2.5,
+        7.0
+      ],
+      "footprintStuds": [
+        7.0,
+        2.5,
+        7.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -1.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 156,
+      "parts": [
+        {
+          "name": "S_Storm_Cups",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            7.0,
+            2.5,
+            7.0
+          ],
+          "centre": [
+            0.0,
+            1.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Storm_Cups.glb"
+    },
+    "S_Storm_Lit": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        58,
+        30,
+        2
+      ],
+      "sizeStuds": [
+        24.5,
+        10.5,
+        0.5
+      ],
+      "footprintStuds": [
+        29.0,
+        15.0,
+        1.0
+      ],
+      "pivotOffset": [
+        0.25,
+        -7.75,
+        0.25
+      ],
+      "groundY": null,
+      "tris": 520,
+      "parts": [
+        {
+          "name": "S_Storm_Lit_Glow",
+          "material": "Neon",
+          "textured": false,
+          "role": "glow",
+          "transparency": 0.0,
+          "colour": {
+            "hub": "#FFE9A0"
+          },
+          "size": [
+            24.5,
+            10.5,
+            0.5
+          ],
+          "centre": [
+            -0.25,
+            7.75,
+            -0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Storm_Lit.glb"
+    },
+    "S_Storm_Mast": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        64,
+        40,
+        12
+      ],
+      "sizeStuds": [
+        31.0,
+        19.0,
+        5.0
+      ],
+      "footprintStuds": [
+        32.0,
+        20.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -9.5,
+        -0.5
+      ],
+      "groundY": null,
+      "tris": 674,
+      "parts": [
+        {
+          "name": "S_Storm_Mast",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            31.0,
+            19.0,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            9.5,
+            0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Storm_Mast.glb"
+    },
+    "S_Storm_Word": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        58,
+        30,
+        8
+      ],
+      "sizeStuds": [
+        27.5,
+        14.0,
+        3.0
+      ],
+      "footprintStuds": [
+        29.0,
+        15.0,
+        4.0
+      ],
+      "pivotOffset": [
+        0.25,
+        -8.0,
+        0.5
+      ],
+      "groundY": null,
+      "tris": 1066,
+      "parts": [
+        {
+          "name": "S_Storm_Word",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            27.5,
+            14.0,
+            3.0
+          ],
+          "centre": [
+            -0.25,
+            8.0,
+            -0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Storm_Word.glb"
+    },
+    "S_Top_Back": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "hub": null
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        24,
+        26,
+        2
+      ],
+      "sizeStuds": [
+        12.0,
+        13.0,
+        1.0
+      ],
+      "footprintStuds": [
+        12.0,
+        13.0,
+        1.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -6.5,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 12,
+      "parts": [
+        {
+          "name": "S_Top_Back",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            12.0,
+            13.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            6.5,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Top_Back.glb"
+    },
+    "S_Top_Crown": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        9,
+        12
+      ],
+      "sizeStuds": [
+        6.0,
+        4.0,
+        6.0
+      ],
+      "footprintStuds": [
+        6.0,
+        4.5,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 382,
+      "parts": [
+        {
+          "name": "S_Top_Crown",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            4.0,
+            6.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Top_Crown_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            5.0,
+            3.0,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            1.5,
+            -0.5
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Top_Crown.glb"
+    },
+    "S_Top_Flag": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        8,
+        2
+      ],
+      "sizeStuds": [
+        5.0,
+        4.0,
+        1.0
+      ],
+      "footprintStuds": [
+        5.0,
+        4.0,
+        1.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 108,
+      "parts": [
+        {
+          "name": "S_Top_Flag",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            1.0,
+            1.0,
+            0.5
+          ],
+          "centre": [
+            1.0,
+            2.5,
+            -0.25
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Top_Flag_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            5.0,
+            4.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Top_Flag.glb"
+    },
+    "S_Top_MedalCoin": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "hub": null
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        12,
+        4
+      ],
+      "sizeStuds": [
+        6.0,
+        6.0,
+        2.0
+      ],
+      "footprintStuds": [
+        6.0,
+        6.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 84,
+      "parts": [
+        {
+          "name": "S_Top_MedalCoin",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            6.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Top_MedalCoin.glb"
+    },
+    "S_Top_MedalPaint": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        12,
+        4
+      ],
+      "sizeStuds": [
+        6.0,
+        6.0,
+        2.0
+      ],
+      "footprintStuds": [
+        6.0,
+        6.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 288,
+      "parts": [
+        {
+          "name": "S_Top_MedalPaint",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            6.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Top_MedalPaint_JellyBlue",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_blue",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            5.0,
+            5.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Top_MedalPaint.glb"
+    },
+    "S_Top_MedalReb": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        12,
+        4
+      ],
+      "sizeStuds": [
+        6.0,
+        6.0,
+        2.0
+      ],
+      "footprintStuds": [
+        6.0,
+        6.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 440,
+      "parts": [
+        {
+          "name": "S_Top_MedalReb",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            6.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Top_MedalReb_JellyLime",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            5.0,
+            5.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Top_MedalReb.glb"
+    },
+    "S_Top_Sign": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        92,
+        24,
+        12
+      ],
+      "sizeStuds": [
+        45.0,
+        12.0,
+        5.5
+      ],
+      "footprintStuds": [
+        46.0,
+        12.0,
+        6.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -6.0,
+        -0.25
+      ],
+      "groundY": null,
+      "tris": 1336,
+      "parts": [
+        {
+          "name": "S_Top_Sign",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            45.0,
+            12.0,
+            5.5
+          ],
+          "centre": [
+            0.0,
+            6.0,
+            0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Top_Sign.glb"
+    },
+    "S_Top_Step1": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "hub": null
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        16,
+        10
+      ],
+      "sizeStuds": [
+        6.0,
+        8.0,
+        5.0
+      ],
+      "footprintStuds": [
+        6.0,
+        8.0,
+        5.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -4.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 12,
+      "parts": [
+        {
+          "name": "S_Top_Step1",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            8.0,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Top_Step1.glb"
+    },
+    "S_Top_Step2": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "hub": null
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        12,
+        10
+      ],
+      "sizeStuds": [
+        6.0,
+        6.0,
+        5.0
+      ],
+      "footprintStuds": [
+        6.0,
+        6.0,
+        5.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 12,
+      "parts": [
+        {
+          "name": "S_Top_Step2",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            6.0,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Top_Step2.glb"
+    },
+    "S_Top_Step3": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "hub": null
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        9,
+        10
+      ],
+      "sizeStuds": [
+        6.0,
+        4.5,
+        5.0
+      ],
+      "footprintStuds": [
+        6.0,
+        4.5,
+        5.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.25,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 12,
+      "parts": [
+        {
+          "name": "S_Top_Step3",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            4.5,
+            5.0
+          ],
+          "centre": [
+            0.0,
+            2.25,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Top_Step3.glb"
+    },
+    "S_Way_ArmCatch": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "F",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "hub": null
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        52,
+        16,
+        6
+      ],
+      "sizeStuds": [
+        13.0,
+        4.0,
+        1.5
+      ],
+      "footprintStuds": [
+        13.0,
+        4.0,
+        1.5
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 296,
+      "parts": [
+        {
+          "name": "S_Way_ArmCatch",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            13.0,
+            4.0,
+            1.5
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Way_ArmCatch.glb"
+    },
+    "S_Way_ArmPods": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "F",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "unique",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": {
+        "hub": null
+      },
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.25,
+      "voxels": [
+        46,
+        16,
+        6
+      ],
+      "sizeStuds": [
+        11.5,
+        4.0,
+        1.5
+      ],
+      "footprintStuds": [
+        11.5,
+        4.0,
+        1.5
+      ],
+      "pivotOffset": [
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 750,
+      "parts": [
+        {
+          "name": "S_Way_ArmPods",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            11.5,
+            4.0,
+            1.5
+          ],
+          "centre": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Way_ArmPods_Jelly",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": {
+            "hub": "#FF6F9C"
+          },
+          "size": [
+            10.75,
+            3.0,
+            1.5
+          ],
+          "centre": [
+            -0.125,
+            2.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Way_ArmPods_JellyLight",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly.light",
+          "transparency": 0.25,
+          "colour": {
+            "hub": "#FECCDB"
+          },
+          "size": [
+            11.0,
+            1.75,
+            1.5
+          ],
+          "centre": [
+            0.0,
+            2.875,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Way_ArmPods_JellyShade",
+          "material": "Glass",
+          "textured": false,
+          "role": "jelly.shade",
+          "transparency": 0.25,
+          "colour": {
+            "hub": "#FF265F"
+          },
+          "size": [
+            11.0,
+            1.75,
+            1.5
+          ],
+          "centre": [
+            0.0,
+            1.125,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Way_ArmPods.glb"
+    },
+    "S_Way_Paw": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        2,
+        10
+      ],
+      "sizeStuds": [
+        5.0,
+        1.0,
+        4.5
+      ],
+      "footprintStuds": [
+        5.0,
+        1.0,
+        5.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -0.5,
+        0.25
+      ],
+      "groundY": null,
+      "tris": 136,
+      "parts": [
+        {
+          "name": "S_Way_Paw",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            5.0,
+            1.0,
+            4.5
+          ],
+          "centre": [
+            0.0,
+            0.5,
+            -0.25
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Way_Paw.glb"
+    },
+    "S_Way_Post": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "hub"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        10,
+        40,
+        10
+      ],
+      "sizeStuds": [
+        4.0,
+        20.0,
+        4.0
+      ],
+      "footprintStuds": [
+        5.0,
+        20.0,
+        5.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -10.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 144,
+      "parts": [
+        {
+          "name": "S_Way_Post",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            4.0,
+            20.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            10.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Way_Post.glb"
+    },
+    "S_Way_Stake": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a",
+        "candy_a",
+        "crystal_a",
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        12,
+        24,
+        8
+      ],
+      "sizeStuds": [
+        6.0,
+        12.0,
+        4.0
+      ],
+      "footprintStuds": [
+        6.0,
+        12.0,
+        4.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -6.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 172,
+      "parts": [
+        {
+          "name": "S_Way_Stake",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            6.0,
+            12.0,
+            4.0
+          ],
+          "centre": [
+            0.0,
+            6.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Way_Stake.glb"
+    },
+    "S_Way_VaneCandy": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "candy_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        18,
+        12,
+        4
+      ],
+      "sizeStuds": [
+        9.0,
+        6.0,
+        2.0
+      ],
+      "footprintStuds": [
+        9.0,
+        6.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 352,
+      "parts": [
+        {
+          "name": "S_Way_VaneCandy",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            9.0,
+            6.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Way_VaneCandy_Jelly",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            8.0,
+            5.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Way_VaneCandy.glb"
+    },
+    "S_Way_VaneCrystal": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "crystal_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        18,
+        12,
+        4
+      ],
+      "sizeStuds": [
+        9.0,
+        6.0,
+        2.0
+      ],
+      "footprintStuds": [
+        9.0,
+        6.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 352,
+      "parts": [
+        {
+          "name": "S_Way_VaneCrystal",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            9.0,
+            6.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Way_VaneCrystal_JellyBlue",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_blue",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            8.0,
+            5.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Way_VaneCrystal.glb"
+    },
+    "S_Way_VaneMeadow": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "meadow_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        18,
+        12,
+        4
+      ],
+      "sizeStuds": [
+        9.0,
+        6.0,
+        2.0
+      ],
+      "footprintStuds": [
+        9.0,
+        6.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 352,
+      "parts": [
+        {
+          "name": "S_Way_VaneMeadow",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            9.0,
+            6.0,
+            1.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        },
+        {
+          "name": "S_Way_VaneMeadow_JellyLime",
+          "material": "Glass",
+          "textured": true,
+          "role": "jelly_lime",
+          "transparency": 0.25,
+          "colour": null,
+          "size": [
+            8.0,
+            5.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Way_VaneMeadow.glb"
+    },
+    "S_Way_VaneStorm": {
+      "category": "signs",
+      "group": "signs",
+      "tier": "S",
+      "tags": [
+        "sign",
+        "exempt-span",
+        "floating"
+      ],
+      "solid": false,
+      "island": "any",
+      "texture": "shared",
+      "modelAssetId": null,
+      "meshId": null,
+      "stale": false,
+      "textures": null,
+      "variants": [
+        "storm_a"
+      ],
+      "voxelSize": 0.5,
+      "voxels": [
+        18,
+        12,
+        4
+      ],
+      "sizeStuds": [
+        9.0,
+        6.0,
+        2.0
+      ],
+      "footprintStuds": [
+        9.0,
+        6.0,
+        2.0
+      ],
+      "pivotOffset": [
+        -0.0,
+        -3.0,
+        -0.0
+      ],
+      "groundY": null,
+      "tris": 304,
+      "parts": [
+        {
+          "name": "S_Way_VaneStorm",
+          "material": "SmoothPlastic",
+          "textured": true,
+          "role": null,
+          "transparency": 0.0,
+          "colour": null,
+          "size": [
+            9.0,
+            6.0,
+            2.0
+          ],
+          "centre": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "meshId": null
+        }
+      ],
+      "collision": [],
+      "sockets": null,
+      "glb": "assets/kit/meshes/S_Way_VaneStorm.glb"
+    },
     "St_AirshipBalloon_A": {
       "category": "prop",
       "group": "storm",

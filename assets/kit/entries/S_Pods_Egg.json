@@ -112,13 +112,12 @@
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/S_Pods_Egg.glb",
-    "texture:hub": "assets/kit/textures/S_Pods_Egg__hub.png",
-    "preview:hub": "assets/kit/previews/S_Pods_Egg__hub.png"
+    "texture:hub": "assets/kit/textures/S_Pods_Egg__hub.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.005,
-    "bake": 0.022,
-    "render": 0.319
+    "mesh": 0.022,
+    "bake": 0.093,
+    "render": 0.0
   }
 }

@@ -182,13 +182,12 @@
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/S_Gate_BoardCandy.glb",
-    "texture:candy_a": "assets/kit/textures/S_Gate_BoardCandy__candy_a.png",
-    "preview:candy_a": "assets/kit/previews/S_Gate_BoardCandy__candy_a.png"
+    "texture:candy_a": "assets/kit/textures/S_Gate_BoardCandy__candy_a.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.003,
-    "bake": 0.037,
-    "render": 0.411
+    "mesh": 0.024,
+    "bake": 0.138,
+    "render": 0.0
   }
 }

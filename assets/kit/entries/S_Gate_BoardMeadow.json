@@ -140,13 +140,12 @@
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/S_Gate_BoardMeadow.glb",
-    "texture:meadow_a": "assets/kit/textures/S_Gate_BoardMeadow__meadow_a.png",
-    "preview:meadow_a": "assets/kit/previews/S_Gate_BoardMeadow__meadow_a.png"
+    "texture:meadow_a": "assets/kit/textures/S_Gate_BoardMeadow__meadow_a.png"
   },
   "timings": {
     "build": 0.001,
-    "mesh": 0.002,
-    "bake": 0.022,
-    "render": 0.347
+    "mesh": 0.023,
+    "bake": 0.091,
+    "render": 0.0
   }
 }

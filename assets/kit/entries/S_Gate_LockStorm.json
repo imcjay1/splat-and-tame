@@ -92,13 +92,12 @@
   "sockets": null,
   "files": {
     "glb": "assets/kit/meshes/S_Gate_LockStorm.glb",
-    "texture:storm_a": "assets/kit/textures/S_Gate_LockStorm__storm_a.png",
-    "preview:storm_a": "assets/kit/previews/S_Gate_LockStorm__storm_a.png"
+    "texture:storm_a": "assets/kit/textures/S_Gate_LockStorm__storm_a.png"
   },
   "timings": {
     "build": 0.001,
     "mesh": 0.001,
-    "bake": 0.002,
-    "render": 0.303
+    "bake": 0.024,
+    "render": 0.0
   }
 }
