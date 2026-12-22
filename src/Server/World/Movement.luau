@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config")) :: any
 local Net = require(Shared:WaitForChild("Contracts"):WaitForChild("Net")) :: any
+local Skyways = require(Shared:WaitForChild("Logic"):WaitForChild("Skyways"))
 
 local DataBridge = require(script.Parent.DataBridge)
 local MovementLogic = require(script.Parent.MovementLogic)
@@ -98,6 +99,7 @@ local function sample(player: Player, now: number)
 	local pos = root.Position
 	local skip = tr.tainted or tr.pos == nil or root.Anchored or hum.Health <= 0 or hum.Sit
 		or hum.FloorMaterial == Enum.Material.Air or gliding(player)
+		or Skyways.onRoad(pos.X, pos.Y, pos.Z) ~= nil -- the moving lanes carry a player at 80 studs a second
 	local prev = tr.pos or pos
 	local buffs = DataBridge.getPetBuffs(player)
 	local allowed = MovementLogic.resolve(Config.Movement, buffs.Speed, Config.Pets.caps.Speed, true)
