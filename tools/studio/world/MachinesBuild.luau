@@ -447,8 +447,8 @@ function M.undo(): string
 	for _, d in store():GetChildren() do
 		local home = d:FindFirstChild("RetiredHome")
 		local to = if home and home:IsA("ObjectValue") then home.Value else nil
-		if to and to:IsDescendantOf(game) then
-			;(home :: Instance):Destroy()
+		if home and to and to:IsDescendantOf(game) then
+			home:Destroy()
 			d.Parent = to
 			back += 1
 		else
