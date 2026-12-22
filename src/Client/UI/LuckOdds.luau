@@ -1,8 +1,8 @@
 --!strict
 -- Pass 11 luck tiers (W3): the small odds panel. Shows the live chance of each tame tier at the player's current
 -- luck (from the server's LuckState), the Luck stand level and its buy button, and the luck boost timer. Opened by:
--- tapping the upgrade-spin medallion, a LuckStand prompt in the world, or a luck product in the Shop (then it also
--- shows the boosted odds and the Buy button, before Roblox's purchase prompt: paid random items rule).
+-- tapping the upgrade-spin medallion or a LuckStand prompt in the world. (What a paid item does to the odds is on that
+-- item's own page in the shop, robux12: Store/ItemPage.)
 -- Hidden until unlocked: FeatureGate "luck_odds" when that module exists (W1/W2), else LuckModel.oddsUnlocked.
 -- A side card, never centre-screen; nothing here runs per frame (the boost timer is a 1 s loop while open).
 
@@ -96,19 +96,10 @@ local function render()
 	end
 	local c = cfg()
 	local root = ensureGui()
-	local product = if openArgs then openArgs.product else nil
-	local w = if product then 340 else 280
+	local w = 280
 	local rowH = 40
 	local rows = LuckModel.rows(st.chances, c.tiers)
-	local boostedRows = nil
-	if product then
-		local econ = Config.Economy and Config.Economy.luck
-		local mult = if product == "LuckBoost30" and econ then econ.luckBoostMultiplier elseif product == "VIP" and econ then econ.vipMultiplier else 1
-		local boosted = st.boostUntil ~= nil and st.boostUntil > workspace:GetServerTimeNow() and product == "LuckBoost30"
-		local l2 = LuckModel.boostedLuck(st.luck, boosted, mult, c.luckCap)
-		boostedRows = LuckModel.rows(Luck.tierChances(l2, c), c.tiers)
-	end
-	local h = 56 + 34 + #rows * (rowH + 6) + 56 + 44 + (if product then 64 else 0)
+	local h = 56 + 34 + #rows * (rowH + 6) + 56 + 44
 	local holder, face = Ui.surface({ Name = "OddsCard", Size = UDim2.fromOffset(w, h), AnchorPoint = Vector2.new(1, 0.5),
 		Position = UDim2.new(1, -16, 0.5, 0), fill = "paper", radius = 18, elevation = 3 }, root)
 	card = holder
@@ -139,13 +130,7 @@ local function render()
 	end
 	-- tier rows
 	local y = 90
-	if boostedRows then
-		Ui.text({ text = LuckCopy.now, type = "label", ink = "soft", Size = UDim2.fromOffset(90, 20), AnchorPoint = Vector2.new(1, 0),
-			Position = UDim2.new(1, -108, 0, y - 22), align = Enum.TextXAlignment.Right }, face)
-		Ui.text({ text = LuckCopy.boosted, type = "label", ink = "soft", Size = UDim2.fromOffset(90, 20), AnchorPoint = Vector2.new(1, 0),
-			Position = UDim2.new(1, -14, 0, y - 22), align = Enum.TextXAlignment.Right }, face)
-	end
-	for i, r in rows do
+	for _, r in rows do
 		local row = Ui.make("Frame", { Name = "Row" .. r.tier, BackgroundColor3 = Ui.rgb(P.paperWell), BorderSizePixel = 0,
 			Size = UDim2.new(1, -24, 0, rowH), Position = UDim2.fromOffset(12, y) }, face)
 		Ui.make("UICorner", { CornerRadius = UDim.new(0, 10) }, row)
@@ -153,11 +138,7 @@ local function render()
 		Ui.text({ text = LuckCopy.tiers[r.tier] or r.tier, type = "bodyL", ink = true, align = Enum.TextXAlignment.Left,
 			Size = UDim2.new(0.45, 0, 1, 0), Position = UDim2.fromOffset(46, 0) }, row)
 		Ui.text({ text = r.percent, type = "value", ink = true, align = Enum.TextXAlignment.Right,
-			Size = UDim2.fromOffset(96, rowH), AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, if boostedRows then -96 else -10, 0, 0) }, row)
-		if boostedRows then
-			Ui.text({ text = boostedRows[i].percent, type = "value", colour = 0x1FA84F, align = Enum.TextXAlignment.Right,
-				Size = UDim2.fromOffset(86, rowH), AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -8, 0, 0) }, row)
-		end
+			Size = UDim2.fromOffset(96, rowH), AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -10, 0, 0) }, row)
 		y += rowH + 6
 	end
 	-- Luck stand: level and buy
@@ -180,27 +161,15 @@ local function render()
 		end }, standRow)
 	buyBtn.ZIndex = 5
 	y += 60
-	if product then
-		Ui.button({ Name = "BuyProduct", label = LuckCopy.buy, width = w - 24, height = 52, variant = "premium",
-			Position = UDim2.fromOffset(12, y), onClick = function()
-				local buy = openArgs and openArgs.buy
-				LuckOdds.close()
-				if type(buy) == "function" then
-					buy()
-				end
-			end }, face)
-		y += 64
-	end
 	Ui.text({ text = LuckCopy.rounded, type = "label", ink = "faint", wrapped = true, align = Enum.TextXAlignment.Left,
 		Size = UDim2.new(1, -24, 0, 40), Position = UDim2.fromOffset(12, y) }, face)
 	Motion.slideIn(holder, "right")
 end
 
--- args: nil (plain odds) or { product = ProductId, buy = function } (shop pre-purchase view). A shop product
--- always opens (disclosure before purchase), whatever the unlock.
+-- args: nil (plain odds) or { stand = true } (the Luck stand: always opens).
 function LuckOdds.open(args: any?)
 	local a = args or {}
-	if a.product == nil and a.stand ~= true and not unlocked() then
+	if a.stand ~= true and not unlocked() then
 		return
 	end
 	openArgs = a

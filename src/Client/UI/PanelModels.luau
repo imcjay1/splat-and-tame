@@ -391,37 +391,6 @@ function PanelModels.offlineBudget(h: number, bodyH: number, amountH: number, ch
 	return sceneH, showBody, need
 end
 
------------------------------------------------------------------------- shop
-export type ShopRow = {
-	id: string, name: string, kind: string, price: number, buyable: boolean, owned: boolean, robloxId: number, blurb: string,
-	state: string, -- "owned" | "soon" (robloxId 0) | "buy"
-	ribbon: string?, -- "best" | "popular"
-	premium: boolean, -- passes get the gold border and the shine
-}
-
--- Presentation choices, not tuning: which product wears which ribbon.
-PanelModels.SHOP_BEST_VALUE = "VIP"
-PanelModels.SHOP_MOST_POPULAR = "DoubleCoins"
-
-
--- blurbs: player-facing copy keyed by product id (Copy.shopBlurbs). Products.grants is a spec for Commerce and is
--- never shown; a product without copy shows no blurb.
-function PanelModels.shop(products: { any }, passes: { [string]: boolean }?, blurbs: { [string]: string }?): { ShopRow }
-	local rows: { ShopRow } = {}
-	for _, p in products do
-		local owned = p.kind == "Pass" and passes ~= nil and passes[p.id] == true
-		local buyable = p.robloxId > 0 and not owned
-		table.insert(rows, {
-			id = p.id, name = p.displayName, kind = p.kind, price = p.priceRobux, robloxId = p.robloxId,
-			owned = owned, buyable = buyable, blurb = if blurbs and blurbs[p.id] then blurbs[p.id] else "",
-			state = if owned then "owned" elseif p.robloxId <= 0 then "soon" else "buy",
-			ribbon = if p.id == PanelModels.SHOP_BEST_VALUE then "best" elseif p.id == PanelModels.SHOP_MOST_POPULAR then "popular" else nil,
-			premium = p.kind == "Pass",
-		})
-	end
-	return rows
-end
-
 ------------------------------------------------------------------------ pod shop
 -- slots from the EggShopState remote: { { eggId, stock, price } }. restockAt is server time.
 function PanelModels.eggs(slots: any, eggById: { [string]: any }, coins: number, restockAt: number, serverNow: number)
@@ -724,21 +693,6 @@ function PanelModels.setProgress(g: IndexGroup): SetProgress
 end
 
 ------------------------------------------------------------------------ shop layout
-function PanelModels.shopKinds(): { string }
-	return { "Pass", "Product" }
-end
-
-function PanelModels.shopFilter(rows: { ShopRow }, tab: number): { ShopRow }
-	local kind = PanelModels.shopKinds()[tab] or "Pass"
-	local out: { ShopRow } = {}
-	for _, r in rows do
-		if r.kind == kind then
-			table.insert(out, r)
-		end
-	end
-	return out
-end
-
 -- Two columns on tablet, desktop and phone landscape; one on phone portrait. Heights: 140 (1 col) or 196 (2 col).
 function PanelModels.shopCards(form: string, landscape: boolean): { cols: number, h: number, illo: number }
 	if form == "phone" and not landscape then

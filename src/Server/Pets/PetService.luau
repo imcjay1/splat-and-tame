@@ -388,6 +388,9 @@ local function fuseOne(player: Player, uid: string, action: string, substitute: 
 		if not data or not owned then
 			return { ok = false, code = "Invalid" }
 		end
+		if owned.exclusive == true then
+			return { ok = false, code = "Exclusive" } -- robux12: a bought animal is never changed by fusing
+		end
 		local plan = PetMath.planFuse(CTX, owned, action, substitute == true, data.copies, data.coins, PetDeps.treeStat(player, "FuseDiscount"))
 		if not plan.ok then
 			return { ok = false, code = plan.code, data = plan.data }

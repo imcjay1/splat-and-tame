@@ -1,153 +1,119 @@
 --!strict
--- Pure offer timing. Decides whether the server may fire an OfferTrigger and which product it names.
--- No requires, no Roblox globals. Times are seconds from any monotonic clock (os.clock on the server).
+-- Pure offer timing (docs/robux12.md D). Decides whether a pop-up may show now and which item it names. No requires, no
+-- Roblox globals. Two clocks: `clock` is the server's monotonic seconds (this session), `now` is os.time() (saved).
 --
--- Rules:
---   * nothing in the first minSecondsPlayed of a player's session
---   * at most one offer per cooldownSeconds per player
---   (live values come from Config.Economy.offers via fromEconomy; defaults below are only for tests)
---   * never before the pen has been full once (Remotes.OfferTrigger contract), when requirePenFull
---   * GateStuck is just another reason: it goes through the same three rules above
---   * only products that are for sale (robloxId > 0) and, for passes, not already owned
+-- Rules, all kept by the server:
+--   * nothing before minMinutesPlayed of this account's play AND the first full pen; nothing in the tutorial;
+--   * first session: 1 pop-up; later sessions: 2; any UTC day: 3; at least gapMinutes apart (across sessions);
+--   * "No thanks" rests that item for restDays[1], then restDays[2] days; the third time is for good;
+--   * quiet for afterPurchaseMinutes after a purchase, and for the rest of the session after a cancelled one;
+--   * only an item that Logic/StoreView says can be bought right now.
+-- Placed offers (a gate board's button, the welcome-back card) do not come through here: they have no limits.
 
 local OfferLogic = {}
 
 export type Config = {
-	minSecondsPlayed: number,
-	cooldownSeconds: number,
-	requirePenFull: boolean,
-	dryStreakTames: number, -- consecutive tames below Rare before "LuckDry"
-	gateStuckOfferId: string, -- product named by the "GateStuck" reason (Economy.offers.gateStuck.offerId)
+	minMinutesPlayed: number, firstSessionMax: number, sessionMax: number, dayMax: number, gapMinutes: number,
+	afterPurchaseMinutes: number, afterJoinSeconds: number, restDays: { number }, moments: { [string]: { string } },
+	[string]: any,
 }
+export type Session = { joinedAt: number, shown: number, purchasedAt: number?, quiet: boolean }
+export type Saved = { day: number, shown: number, lastAt: number, items: { [string]: { no: number, restUntil: number } }, seen: { [string]: boolean } }
+export type Player = { playMinutes: number, sessions: number, tutorialDone: boolean }
 
-export type State = {
-	joinedAt: number,
-	lastOfferAt: number?,
-	penWasFull: boolean,
-	dryStreak: number,
-}
+local DAY = 86400
 
-OfferLogic.defaultConfig = {
-	minSecondsPlayed = 300,
-	cooldownSeconds = 600,
-	requirePenFull = true,
-	dryStreakTames = 20,
-	gateStuckOfferId = "DoubleCoins",
-} :: Config
-
--- Builds the config from Config.Economy.offers ({ minMinutesPlayed, requirePenFull, cooldownMinutes }).
--- Timing is owned by Economy; the dry-streak length is the only value that stays here.
-function OfferLogic.fromEconomy(offers: {
-	minMinutesPlayed: number,
-	requirePenFull: boolean,
-	cooldownMinutes: number,
-	gateStuck: { offerId: string }?,
-}): Config
-	return {
-		minSecondsPlayed = offers.minMinutesPlayed * 60,
-		cooldownSeconds = offers.cooldownMinutes * 60,
-		requirePenFull = offers.requirePenFull,
-		dryStreakTames = OfferLogic.defaultConfig.dryStreakTames,
-		gateStuckOfferId = if offers.gateStuck then offers.gateStuck.offerId else OfferLogic.defaultConfig.gateStuckOfferId,
-	}
+function OfferLogic.newSession(clock: number): Session
+	return { joinedAt = clock, shown = 0, purchasedAt = nil, quiet = false }
 end
 
-local RARE_RANK = 3
-
-function OfferLogic.newState(now: number): State
-	return { joinedAt = now, lastOfferAt = nil, penWasFull = false, dryStreak = 0 }
+-- Pop-ups shown this UTC day.
+local function shownToday(saved: Saved, now: number): number
+	return if saved.day == math.floor(now / DAY) then saved.shown else 0
 end
 
--- The pen just became full. Returns the reason to try an offer with.
-function OfferLogic.notePenFull(s: State): string
-	s.penWasFull = true
-	return "PenFull"
-end
-
--- A tame happened. Returns a reason when it is a good moment, else nil.
---   FullPenRare: a Rare or better could not be added because the pen is full (the near miss).
---   LuckDry:     a long run of tames below Rare.
-function OfferLogic.noteTame(s: State, cfg: Config, rarityRank: number, penFull: boolean): string?
-	if penFull then
-		s.penWasFull = true
-	end
-	if rarityRank >= RARE_RANK then
-		s.dryStreak = 0
-		if penFull then
-			return "FullPenRare"
-		end
-		return nil
-	end
-	s.dryStreak += 1
-	if s.dryStreak >= cfg.dryStreakTames then
-		s.dryStreak = 0
-		return "LuckDry"
+-- nil when a pop-up may show; otherwise why not (for the log and the tests).
+function OfferLogic.blocked(cfg: Config, s: Session, saved: Saved, p: Player, now: number, clock: number): string?
+	if not p.tutorialDone then
+		return "Tutorial"
+	elseif p.playMinutes < cfg.minMinutesPlayed then
+		return "Minutes"
+	elseif saved.seen.PenFull ~= true then
+		return "PenFull"
+	elseif clock - s.joinedAt < cfg.afterJoinSeconds then
+		return "JustJoined"
+	elseif s.quiet then
+		return "Quiet"
+	elseif s.purchasedAt ~= nil and clock - s.purchasedAt < cfg.afterPurchaseMinutes * 60 then
+		return "Purchased"
+	elseif s.shown >= (if p.sessions <= 1 then cfg.firstSessionMax else cfg.sessionMax) then
+		return "SessionMax"
+	elseif shownToday(saved, now) >= cfg.dayMax then
+		return "DayMax"
+	elseif saved.lastAt > 0 and now - saved.lastAt < cfg.gapMinutes * 60 then
+		return "Gap"
 	end
 	return nil
 end
 
-function OfferLogic.canOffer(s: State, cfg: Config, now: number): boolean
-	if now - s.joinedAt < cfg.minSecondsPlayed then
+-- Is this item resting after a "No thanks"?
+function OfferLogic.resting(cfg: Config, saved: Saved, itemId: string, now: number): boolean
+	local it = saved.items[itemId]
+	if it == nil then
 		return false
 	end
-	if cfg.requirePenFull and not s.penWasFull then
-		return false
-	end
-	local last = s.lastOfferAt
-	if last ~= nil and now - last < cfg.cooldownSeconds then
-		return false
-	end
-	return true
+	return it.no > #cfg.restDays or now < it.restUntil
 end
 
--- Ordered preferences per reason. Passes are skipped when owned, anything not for sale is skipped.
-local PREFERENCES: { [string]: { string } } = {
-	PenFull = { "BiggerPen", "DoubleCoins" },
-	FullPenRare = { "BiggerPen", "DoubleCoins" },
-	LuckDry = { "LuckBoost30", "LuckyLure" },
-}
-local PASSES: { [string]: boolean } =
-	{ DoubleCoins = true, AutoTag = true, BiggerPen = true, VIP = true, PetSlots = true }
-
--- gateStuckOfferId comes from Economy via the config; "GateStuck" has no fixed preference list.
-function OfferLogic.pickOffer(
-	reason: string,
-	owned: { [string]: boolean },
-	forSale: { [string]: boolean },
-	gateStuckOfferId: string?
-): string?
-	local prefs = PREFERENCES[reason]
-	if reason == "GateStuck" then
-		prefs = { gateStuckOfferId or OfferLogic.defaultConfig.gateStuckOfferId }
-	end
-	if not prefs then
-		return nil
-	end
-	for _, id in prefs do
-		if forSale[id] == true and not (PASSES[id] == true and owned[id] == true) then
+-- The item a moment offers: the first in its list that can be bought and is not resting.
+function OfferLogic.pick(cfg: Config, saved: Saved, moment: string, now: number, canBuy: (string) -> boolean): string?
+	for _, id in cfg.moments[moment] or {} do
+		if canBuy(id) and not OfferLogic.resting(cfg, saved, id, now) then
 			return id
 		end
 	end
 	return nil
 end
 
--- Full decision. Records the offer time only when one is returned.
-function OfferLogic.tryOffer(
-	s: State,
-	cfg: Config,
-	now: number,
-	reason: string,
-	owned: { [string]: boolean },
-	forSale: { [string]: boolean }
-): string?
-	if not OfferLogic.canOffer(s, cfg, now) then
+-- The whole decision. Counts the pop-up only when one is returned.
+function OfferLogic.try(cfg: Config, s: Session, saved: Saved, p: Player, moment: string, now: number, clock: number, canBuy: (string) -> boolean): string?
+	if OfferLogic.blocked(cfg, s, saved, p, now, clock) ~= nil then
 		return nil
 	end
-	local id = OfferLogic.pickOffer(reason, owned, forSale, cfg.gateStuckOfferId)
-	if id ~= nil then
-		s.lastOfferAt = now
+	local id = OfferLogic.pick(cfg, saved, moment, now, canBuy)
+	if id == nil then
+		return nil
 	end
+	saved.shown = shownToday(saved, now) + 1
+	saved.day = math.floor(now / DAY)
+	saved.lastAt = now
+	s.shown += 1
 	return id
+end
+
+function OfferLogic.noThanks(cfg: Config, saved: Saved, itemId: string, now: number)
+	local it = saved.items[itemId] or { no = 0, restUntil = 0 }
+	it.no += 1
+	local days = cfg.restDays[it.no]
+	it.restUntil = if days ~= nil then now + days * DAY else 0 -- past the list: resting() reads the count alone
+	saved.items[itemId] = it
+end
+
+function OfferLogic.purchased(s: Session, clock: number)
+	s.purchasedAt = clock
+end
+
+-- The Roblox prompt was closed without buying: no more pop-ups this session.
+function OfferLogic.cancelled(s: Session)
+	s.quiet = true
+end
+
+-- Session 3, once: the VIP moment. A real season end within `seasonNoticeDays`, once: that item.
+function OfferLogic.vipDue(cfg: Config, saved: Saved, sessions: number): boolean
+	return sessions >= cfg.vipFromSession and saved.seen.VipSession ~= true
+end
+function OfferLogic.seasonDue(cfg: Config, saved: Saved, endsAt: number?, now: number): boolean
+	return endsAt ~= nil and now < endsAt and endsAt - now <= cfg.seasonNoticeDays * DAY and saved.seen.SeasonEnding ~= true
 end
 
 return OfferLogic

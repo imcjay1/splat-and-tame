@@ -41,22 +41,6 @@ function LuckModel.rows(chances: { [string]: number }, tiers: { any }): { Row }
 	return out
 end
 
--- The odds with a Luck Boost running, for the pre-purchase view of a luck product (the boost multiplies the tier
--- luck; the cap still applies). Already boosted: the same luck (time stacks, not the multiplier).
-function LuckModel.boostedLuck(luck: number, boosted: boolean, multiplier: number, cap: number): number
-	local l = if finite(luck) and luck >= 1 then luck else 1
-	if boosted then
-		return l
-	end
-	return math.min(cap, l * (if finite(multiplier) and multiplier > 0 then multiplier else 1))
-end
-
--- Shop products whose purchase changes random results: they must show odds before the purchase prompt.
-LuckModel.ODDS_PRODUCTS = { LuckBoost30 = true, VIP = true, LuckyLure = true }
-function LuckModel.needsOdds(productId: string): boolean
-	return LuckModel.ODDS_PRODUCTS[productId] == true
-end
-
 -- FeatureGate "luck_odds" condition (W1/W2 register it; this is the fallback while FeatureGate is absent): the
 -- player has seen a tier upgrade, or finished onboarding.
 function LuckModel.oddsUnlocked(state: any): boolean

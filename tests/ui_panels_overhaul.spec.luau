@@ -8,7 +8,6 @@ local Creatures = require("../src/Shared/Config/Creatures")
 local Islands = require("../src/Shared/Config/Islands")
 local Rarities = require("../src/Shared/Config/Rarities")
 local Economy = require("../src/Shared/Config/Economy")
-local Products = require("../src/Shared/Config/Products")
 
 local rarityById: any = {}
 for _, r in Rarities do rarityById[r.id] = r end
@@ -130,34 +129,8 @@ t.test("set progress card states", function()
 	t.eq(PM.setProgress(groups[1]).state, "claimed")
 end)
 
-t.test("shop ribbons: VIP is best value, 2x Coins most popular", function()
-	local rows = PM.shop(Products :: any, {}, nil)
-	local byId: any = {}
-	for _, r in rows do byId[r.id] = r end
-	t.eq(byId.VIP.ribbon, "best"); t.eq(byId.DoubleCoins.ribbon, "popular")
-	t.eq(byId.AutoTag.ribbon, nil)
-	t.ok(byId.VIP.premium and not byId.LuckBoost30.premium)
-end)
-
-t.test("shop states: robloxId 0 is Coming soon, owned wins, live is buy", function()
-	local unset: any = {}
-	for _, p in Products :: any do table.insert(unset, table.clone(p)); unset[#unset].robloxId = 0 end
-	local rows = PM.shop(unset, { DoubleCoins = true }, nil)
-	t.eq(rows[1].state, "owned")
-	t.eq(rows[2].state, "soon")
-	t.eq(PM.shop(Products :: any, {}, nil)[2].state, "buy", "real ids are live")
-	local live: any = { { id = "X", kind = "Product", displayName = "X", priceRobux = 5, robloxId = 123, grants = "" } }
-	t.eq(PM.shop(live, {})[1].state, "buy")
-	local ownedLive: any = { { id = "Y", kind = "Pass", displayName = "Y", priceRobux = 5, robloxId = 9, grants = "" } }
-	t.eq(PM.shop(ownedLive, { Y = true })[1].state, "owned")
-end)
-
-t.test("shop tabs split passes from boosts and the card grid follows the device", function()
-	local rows = PM.shop(Products :: any, {}, nil)
-	local passes, boosts = PM.shopFilter(rows, 1), PM.shopFilter(rows, 2)
-	t.eq(#passes + #boosts, #rows)
-	for _, r in passes do t.eq(r.kind, "Pass") end
-	for _, r in boosts do t.eq(r.kind, "Product") end
+-- (Shop rows, states and ribbons: the Store tab replaced them in robux12, tests/robux12_rules.spec.luau.)
+t.test("the card grid follows the device", function()
 	t.eq(PM.shopCards("phone", false).cols, 1); t.eq(PM.shopCards("phone", false).h, 140)
 	t.eq(PM.shopCards("phone", true).cols, 2); t.eq(PM.shopCards("tablet", false).h, 196)
 	t.eq(PM.shopCards("desktop", true).cols, 2)

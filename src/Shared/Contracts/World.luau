@@ -92,6 +92,8 @@ World.Tags = {
 	FlockRing = "FlockRing", -- Hub Part, attribute Radius: Golden Flock gathering ring at home
 	AlphaSpot = "AlphaSpot", -- Part, attribute StageId: where a stage Alpha appears
 	FlockNest = "FlockNest", -- Part, attribute StageId: Golden Flock gathering point
+	-- robux12
+	StorePodium = "StorePodium", -- Hub Model or Part, attribute StoreItem (Config.Products id): the client (UI/Store/Podiums) stands that item's animal on it, gives it a prompt that opens the item's page, and hides it until the pen has been full once and the item is on sale
 	-- pass 4
 	FusionForge = "FusionForge", -- Hub Model: opens the Pets panel on the Fuse tab (locked until feature Fusion)
 	SkillShrine = "SkillShrine", -- Hub Model: opens the stat tree (locked until feature StatTree)
@@ -149,7 +151,8 @@ World.CreatureAttributes = {
 World.PlayerAttributes = {
 	PlotIndex = "PlotIndex", -- integer 1..8
 	UpgradeLevelPrefix = "Upg_", -- Upg_<UpgradeId> integer: the player's upgrade level (16 Dec: other clients draw this player's stand boards from it)
-	PaintColour = "PaintColour", -- integer 0xRRGGBB, picked on join from Config.Economy.paintColours
+	PaintColour = "PaintColour", -- integer 0xRRGGBB, picked on join from Config.Economy.paintColours; gold while VIP runs (Commerce/VipLook)
+	VIP = "VIP", -- true while the VIP pass (or its trial) runs: the gold name and tag in chat
 	DataReady = "DataReady", -- boolean
 	CurrentStage = "CurrentStage", -- string StageId whose StageZone holds the root, or "Home"; server updates every 0.5 s
 	HighestStage = "HighestStage", -- integer, PlayerData.highestStage

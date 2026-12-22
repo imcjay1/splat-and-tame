@@ -18,6 +18,8 @@ export type OwnedCreature = {
 	petLevel: number, -- v3: 1..Config.PetPower.levelCap[rarity] + 5 x star, bought with coins once the XP is there
 	star: number, -- v3: fusion stars 0..5
 	tier: string?, -- pass 11 luck tier (Config.LuckTiers): nil = Normal, else Gold | Rainbow | Cosmic
+	exclusive: boolean?, -- robux12: a bought animal (Config.StoreAnimals): takes no slot, never replaced, released or fused
+	baseIncome: number?, -- robux12, exclusives only: coins a second before the pen-wide multipliers, written by Engine
 }
 
 -- 12 Dec quests (additive, no version bump). One rotating quest; see Config/Quests and Logic/Quests.
@@ -129,7 +131,7 @@ export type Data = {
 	lastOnlineAt: number, -- os.time() at last save while online; 0 = never
 
 	-- commerce (receipt de-duplication; Commerce owns writes)
-	receipts: { [string]: number }, -- PurchaseId -> os.time(), keep newest 100
+	receipts: { [string]: number }, -- PurchaseId -> os.time(), keep newest PlayerData.RECEIPTS_KEPT
 
 	-- onboarding and analytics
 	funnelStep: number, -- highest Analytics.Funnel step logged
@@ -182,7 +184,33 @@ export type Data = {
 	blasters: BlasterState,
 	-- pass 11 luck tiers (additive, filled by fillMissing on load; no version bump)
 	luck: LuckState,
+	-- robux12 store (additive, filled by fillMissing on load, cleaned by normaliseStore; no version bump)
+	store: StoreState,
 }
+
+-- robux12 (docs/robux12.md E5). Passes themselves are never saved: Roblox owns them. What is saved is what a receipt
+-- gave (tokens, pod pulls, gifts), the once-only contents of a pass, and the limits.
+export type StoreAnimal = { source: string, gold: boolean, petLevel: number, petXp: number } -- source: "Pod" | "Pass"; the level is remembered if a pass goes away and comes back
+export type GiftOut = { pass: string, toUserId: number, toName: string, at: number }
+export type OfferItem = { no: number, restUntil: number } -- "No thanks" so far; os.time() it may pop up again
+export type StoreState = {
+	animals: { [string]: StoreAnimal },
+	pod: { pulls: { string } }, -- the premium pod's animals in the order drawn (Logic/StorePod)
+	tokens: { [string]: number }, -- banked, unused: LuckySplat, Gate<Island>, PaintStorm and CoinRush (minutes), OfflineDouble, Gift_<pass>
+	gifted: { [string]: boolean }, -- pass id -> owned as a gift
+	giftsSeen: { [string]: number }, -- gift id -> os.time() received (a mailbox message is applied once)
+	giftsOut: { [string]: GiftOut }, -- gift id -> on its way to the mailbox
+	giftIntent: { productId: string, toUserId: number, toName: string, at: number }?, -- who the next gift receipt is for
+	gateIntent: { stageId: string, at: number }?, -- the gate the next ticket receipt was bought at
+	onceGranted: { [string]: boolean }, -- pass id -> its once-only contents were given
+	trials: { [string]: boolean }, -- pass id -> a free trial was running last time; its end is told once
+	coinsBought: boolean, -- has ever bought coins (their coin pods are then paid random items)
+	offlineOffer: number, -- coins Double it would add now; 0 = nothing to double
+	day: { utc: number, robux: number, counts: { [string]: number } }, -- repeatables bought this UTC day
+	tickets: { [string]: number }, -- gate tickets bought, by product id (Config.Store.gateTicketsPerIsland)
+	offers: { day: number, shown: number, lastAt: number, items: { [string]: OfferItem }, seen: { [string]: boolean } },
+}
+PlayerData.RECEIPTS_KEPT = 300
 
 -- Pass 9 paint blaster tiers (Config.Blasters, Logic/BlasterTiers): the tiers bought (kept across rebirths), the one
 -- in the hand, and the tiers whose opening moment the player has been shown. The starter is always owned.
@@ -230,6 +258,14 @@ function PlayerData.petLevelForXp(xp: any, cap: number): number
 		level += 1
 	end
 	return level
+end
+
+function PlayerData.emptyStore(): StoreState
+	return {
+		animals = {}, pod = { pulls = {} }, tokens = {}, gifted = {}, giftsSeen = {}, giftsOut = {}, giftIntent = nil, gateIntent = nil,
+		onceGranted = {}, trials = {}, coinsBought = false, offlineOffer = 0, day = { utc = 0, robux = 0, counts = {} }, tickets = {},
+		offers = { day = 0, shown = 0, lastAt = 0, items = {}, seen = {} },
+	}
 end
 
 function PlayerData.default(now: number): Data
@@ -301,6 +337,7 @@ function PlayerData.default(now: number): Data
 		nest = { slots = {} },
 		blasters = { owned = { [PlayerData.STARTER_BLASTER] = true }, equipped = PlayerData.STARTER_BLASTER, seen = { [PlayerData.STARTER_BLASTER] = true } },
 		luck = { stand = 0, jackpot = false, upgrades = 0 },
+		store = PlayerData.emptyStore(),
 	}
 end
 
@@ -621,6 +658,68 @@ function PlayerData.normalisePass4(data: any)
 	end
 end
 
+-- robux12: the store's save rebuilt from what is valid. Paid things are kept whenever they can be read at all: a token
+-- count is clamped, never dropped. Which ids exist is Config's business (Server/Data/StoreRules checks).
+function PlayerData.normaliseStore(data: any)
+	local raw = if type(data.store) == "table" then data.store else {}
+	local out = PlayerData.emptyStore()
+	out.animals = cleanMap(raw.animals, 40, function(v)
+		if type(v) ~= "table" then
+			return nil
+		end
+		return { source = if v.source == "Pod" then "Pod" else "Pass", gold = v.gold == true, petLevel = wholeNumber(v.petLevel, 1, 100) or 1,
+			petXp = if type(v.petXp) == "number" and v.petXp == v.petXp and v.petXp >= 0 and v.petXp ~= math.huge then v.petXp else 0 }
+	end)
+	if type(raw.pod) == "table" and type(raw.pod.pulls) == "table" then
+		for _, id in raw.pod.pulls do
+			if type(id) == "string" and #id <= 40 and #out.pod.pulls < 60 then
+				table.insert(out.pod.pulls, id)
+			end
+		end
+	end
+	out.tokens = cleanMap(raw.tokens, 40, function(v)
+		return if type(v) == "number" and v == v and v >= 1 then math.min(1e6, math.floor(v)) else nil
+	end)
+	out.tickets = cleanMap(raw.tickets, 40, function(v)
+		return wholeNumber(v, 0, 1000)
+	end)
+	out.gifted = cleanMap(raw.gifted, 40, trueOnly)
+	out.onceGranted = cleanMap(raw.onceGranted, 40, trueOnly)
+	out.trials = cleanMap(raw.trials, 40, trueOnly)
+	out.giftsSeen = cleanMap(raw.giftsSeen, 80, function(v)
+		return wholeNumber(v, 0, 1e11)
+	end)
+	out.giftsOut = cleanMap(raw.giftsOut, 80, function(v)
+		if type(v) ~= "table" or type(v.pass) ~= "string" or wholeNumber(v.toUserId, -1e15, 1e15) == nil then
+			return nil
+		end
+		return { pass = v.pass, toUserId = v.toUserId, toName = if type(v.toName) == "string" then string.sub(v.toName, 1, 60) else "", at = wholeNumber(v.at, 0, 1e11) or 0 }
+	end)
+	local gi = raw.giftIntent
+	if type(gi) == "table" and type(gi.productId) == "string" and wholeNumber(gi.toUserId, -1e15, 1e15) ~= nil then
+		out.giftIntent = { productId = gi.productId, toUserId = gi.toUserId, toName = if type(gi.toName) == "string" then string.sub(gi.toName, 1, 60) else "", at = wholeNumber(gi.at, 0, 1e11) or 0 }
+	end
+	local ga = raw.gateIntent
+	if type(ga) == "table" and type(ga.stageId) == "string" and #ga.stageId <= 40 then
+		out.gateIntent = { stageId = ga.stageId, at = wholeNumber(ga.at, 0, 1e11) or 0 }
+	end
+	out.coinsBought = raw.coinsBought == true
+	out.offlineOffer = if type(raw.offlineOffer) == "number" and raw.offlineOffer == raw.offlineOffer and raw.offlineOffer > 0 and raw.offlineOffer ~= math.huge then raw.offlineOffer else 0
+	local day = if type(raw.day) == "table" then raw.day else {}
+	out.day = { utc = wholeNumber(day.utc, 0, 1e7) or 0, robux = wholeNumber(day.robux, 0, 1e9) or 0, counts = cleanMap(day.counts, 40, function(v)
+		return wholeNumber(v, 1, 1e6)
+	end) }
+	local of = if type(raw.offers) == "table" then raw.offers else {}
+	out.offers = {
+		day = wholeNumber(of.day, 0, 1e7) or 0, shown = wholeNumber(of.shown, 0, 1e6) or 0, lastAt = wholeNumber(of.lastAt, 0, 1e11) or 0,
+		items = cleanMap(of.items, 40, function(v)
+			return if type(v) == "table" then { no = wholeNumber(v.no, 0, 1000) or 0, restUntil = wholeNumber(v.restUntil, 0, 1e12) or 0 } else nil
+		end),
+		seen = cleanMap(of.seen, 40, trueOnly),
+	}
+	data.store = out
+end
+
 -- Invariants that hold after every load, whatever the stored data looked like.
 -- A stored volume level: a number in 0..1 snapped to quarters, else full (1). Shared with Server/Data's SetVolume.
 function PlayerData.cleanVolume(v: any): number
@@ -728,6 +827,7 @@ local function normalise(data: any)
 	sp.total = wholeNumber(sp.total, 0, 1e9) or 0
 	PlayerData.normaliseSocial(data)
 	PlayerData.normaliseHatch(data)
+	PlayerData.normaliseStore(data)
 end
 
 -- Pass 9: a hand-edited or corrupt save must never crash the boosts readers: wrong types fall back to the defaults,
@@ -855,6 +955,24 @@ export type ClientState = {
 	nest: NestState, -- pass 9 Paint Nest
 	blasters: BlasterState, -- pass 9 paint blaster tiers
 	luck: LuckState, -- pass 11 luck tiers
+	store: StoreClient, -- robux12
+}
+
+-- robux12: what the store screen needs. Never the gift ids, the intents or the offer book-keeping.
+export type StoreClient = {
+	owned: { [string]: boolean }, -- passes really owned (bought, gifted or inside The Full Paintbox); a trial is NOT here
+	trial: { [string]: boolean }, -- passes running as a free trial this visit
+	restricted: boolean, -- may not buy random items (PolicyService, or no answer from it)
+	policyKnown: boolean, -- PolicyService (or its failure) has been read this session
+	animals: { [string]: { gold: boolean } },
+	pod: { pulls: { string } },
+	tokens: { [string]: number },
+	offlineOffer: number,
+	day: { utc: number, robux: number, counts: { [string]: number } },
+	tickets: { [string]: number },
+	podsBlocked: boolean, -- coin pods are refused: a restricted player who has bought coins
+	paidIds: { [string]: boolean }, -- passes this player paid for one by one (not gifts, not the Paintbox)
+	penFull: boolean, -- the pen has been full at least once: the hub's store podiums may appear
 }
 
 export type PetBuffs = { Paint: number, Coins: number, Luck: number, Speed: number, Reach: number }
@@ -878,7 +996,8 @@ function PlayerData.toClientState(
 	incomePerSecond: number,
 	penCapacity: number,
 	passes: { [string]: boolean },
-	petBuffs: { [string]: number }?
+	petBuffs: { [string]: number }?,
+	storeLive: { [string]: any }? -- robux12: this session's ownership and policy (Server/Data/StoreRules.live)
 ): ClientState
 	local b = petBuffs or {}
 	return {
@@ -931,6 +1050,22 @@ function PlayerData.toClientState(
 		nest = PlayerData.nestForClient(d.nest),
 		blasters = PlayerData.blastersForClient(d.blasters),
 		luck = if type(d.luck) == "table" then table.clone(d.luck) else { stand = 0, jackpot = false, upgrades = 0 },
+		store = PlayerData.storeForClient(d.store, storeLive),
+	}
+end
+
+function PlayerData.storeForClient(st: StoreState?, live: { [string]: any }?): StoreClient
+	local s = st or PlayerData.emptyStore()
+	local l = live or {}
+	local animals: { [string]: { gold: boolean } } = {}
+	for id, a in s.animals do
+		animals[id] = { gold = a.gold }
+	end
+	return {
+		owned = table.clone(l.owned or {}), trial = table.clone(l.trial or {}), paidIds = table.clone(l.paid or {}),
+		restricted = l.restricted ~= false, policyKnown = l.policyKnown == true, podsBlocked = l.podsBlocked == true,
+		animals = animals, pod = { pulls = table.clone(s.pod.pulls) }, tokens = table.clone(s.tokens), offlineOffer = s.offlineOffer,
+		day = { utc = s.day.utc, robux = s.day.robux, counts = table.clone(s.day.counts) }, tickets = table.clone(s.tickets), penFull = s.offers.seen.PenFull == true,
 	}
 end
 

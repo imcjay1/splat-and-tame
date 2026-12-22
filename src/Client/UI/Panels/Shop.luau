@@ -1,106 +1,36 @@
 --!strict
--- Shop (pass 7 Paintbox, docs/ui_brand.md section 10, mocks ui7_mock_shop_pc / _phone). Gold header with the
--- player's coins in a dark plate; tabs Passes, Boosts and Eggs; one card per item inside a well: the item's art on a
--- colour tile with a burst behind it, breaking out of the tile's top, the name, one benefit line and the price.
--- PC and tablet show the tab as one row; phones scroll a carousel with the next card peeking in.
--- Robux items prompt through MarketplaceService with the Config.Products ids (unchanged); pods buy through BuyEgg.
--- A product with robloxId 0 is never prompted: it shows Coming soon. The view-model is ShopModel (Lune-tested).
-local MarketplaceService = game:GetService("MarketplaceService")
-local Players = game:GetService("Players")
+-- Shop. Gold header with the player's coins in a dark plate; three tabs:
+--   Store     everything for Robux (Store/StorePage, docs/robux12.md): the first screen, and where podiums, pop-ups and
+--             other panels link with args { tab = 1, item = <Config.Products id> }
+--   Eggs      coin pods from the pod shop (ShopShelf, PodBuy)
+--   Blasters  the blaster tiers (BlasterShelf)
+-- Nothing in this file prompts a purchase: Robux goes through Store/StoreState.buy, which asks the server.
 
 local BlasterShelf = require(script.Parent.Parent.BlasterShelf)
 local BlasterShopModel = require(script.Parent.Parent.BlasterShopModel)
 local Blocks7 = require(script.Parent.Parent.Blocks7)
-local ClientEvents = require(script.Parent.Parent.ClientEvents)
 local Copy = require(script.Parent.Parent.Copy)
 local Format = require(script.Parent.Parent.Format)
-local LuckModel = require(script.Parent.Parent.LuckModel)
-local LuckOdds = require(script.Parent.Parent.LuckOdds)
 local PodBuy = require(script.Parent.Parent.PodBuy)
 local ShopShelf = require(script.Parent.Parent.ShopShelf)
 local ShopModel = require(script.Parent.Parent.ShopModel)
+local StorePage = require(script.Parent.Parent.Store.StorePage)
+local ItemPage = require(script.Parent.Parent.Store.ItemPage)
 local Theme7 = require(script.Parent.Parent.Theme7)
 local Kit = require(script.Parent.Kit)
-local Motion = require(script.Parent.Parent.Motion)
 
 local T = Theme7
 local S = Copy.ui7shop :: any
-local sessionStart = os.clock()
-
--- card refs of the last render, keyed by robloxId, so a purchase result can find its card
-local cards: { [number]: { holder: GuiObject, id: string } } = {}
-local justBought: { [string]: boolean } = {} -- pass ids bought this session, stamped when ownership arrives
-local hooked = false
-local currentApi: any = nil
 local coinLabel: TextLabel? = nil
 
-local function prompt(row: ShopModel.Row, api: any, oddsSeen: boolean?)
-	if row.robloxId <= 0 then
-		return -- belt and braces: ShopModel marks these "soon"
-	end
-	-- Pass 11 (Roblox paid random items rule): anything that changes random results shows its odds, current and
-	-- boosted, before the purchase prompt. The odds card's Buy button comes back here.
-	if oddsSeen ~= true and LuckModel.needsOdds(row.id) then
-		LuckOdds.open({ product = row.id, buy = function()
-			prompt(row, api, true)
-		end })
-		return
-	end
-	api.net.send("ClientEvent", "OfferClicked", ClientEvents.offerClicked((os.clock() - sessionStart) / 60, row.id))
-	if row.kind == "Pass" then
-		MarketplaceService:PromptGamePassPurchase(Players.LocalPlayer, row.robloxId)
-	else
-		MarketplaceService:PromptProductPurchase(Players.LocalPlayer, row.robloxId)
-	end
-end
-
-local function celebrate(ref: { holder: GuiObject, id: string })
-	if not ref.holder.Parent then
-		return
-	end
-	Motion.punch(ref.holder, 0.06)
-	local g = T.accent.gold
-	Motion.confetti(Kit.centre(ref.holder), 40, { g.top, g.base, T.colours.white, T.accent.pink.base }, {})
-	Motion.flash(g.top, 0.25, 0.4)
-end
-
-local function hook()
-	if hooked then
-		return
-	end
-	hooked = true
-	MarketplaceService.PromptPurchaseFinished:Connect(function(_player: Player, productId: number, bought: boolean)
-		local ref = cards[productId]
-		if bought and ref then
-			celebrate(ref)
-		end
-	end)
-	MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(_player: Player, passId: number, bought: boolean)
-		local ref = cards[passId]
-		if bought and ref then
-			justBought[ref.id] = true
-			celebrate(ref)
-			if currentApi then
-				currentApi.refresh() -- the Owned well stamps in when the render sees the pass
-			end
-		end
-	end)
-end
-
 ------------------------------------------------------------------------ the tab
-local function rowsFor(api: any, tab: string): ({ ShopModel.Row }, { [number]: any })
-	local phone = api.form == "phone"
+local function podRows(api: any): ({ ShopModel.Row }, { [number]: any })
 	local pods: { [number]: any } = {}
-	if tab == "Eggs" then
-		local podRows = PodBuy.rows(api)
-		local rows = ShopModel.eggs(podRows, Blocks7.Icons7)
-		for i, p in podRows do
-			pods[i] = p
-		end
-		return ShopModel.capRibbons(rows), pods
+	local list = PodBuy.rows(api)
+	for i, p in list do
+		pods[i] = p
 	end
-	local rows = ShopModel.products(api.config.Products, api.state().passes, ShopModel.TAB_KIND[tab], S.blurbs, S.short, phone, Blocks7.hasIcon)
-	return ShopModel.capRibbons(rows), pods
+	return ShopModel.capRibbons(ShopModel.eggs(list, Blocks7.Icons7)), pods
 end
 
 local function captionText(api: any, tab: string): string
@@ -155,7 +85,15 @@ return {
 	accent = "gold",
 	feature = "shop",
 	icon = "shop",
-	watch = { "passes", "blasters", "highestStage" },
+	watch = { "store", "blasters", "highestStage" },
+	-- the store lays out its own page (one scroller of its own, fixed buttons); the other two tabs are lists
+	fixed = function(tab: number): boolean
+		return ShopModel.TABS[tab] == "Store"
+	end,
+	onClose = function()
+		StorePage.leave()
+		ItemPage.reset()
+	end,
 	tabs = function(_api: any): { any }
 		local out = {}
 		for _, t in ShopModel.TABS do
@@ -164,14 +102,11 @@ return {
 		return out
 	end,
 	render = function(content: Instance, api: any, args: any)
-		hook()
-		currentApi = api
-		table.clear(cards)
 		local form = api.form
-		local tab = ShopModel.TABS[api.tab or 1] or "Passes"
+		local tab = ShopModel.TABS[api.tab or 1] or "Store"
 		local rows: { ShopModel.Row }, pods: { [number]: any } = {}, {}
-		if tab ~= "Blasters" then
-			rows, pods = rowsFor(api, tab)
+		if tab == "Eggs" then
+			rows, pods = podRows(api)
 		end
 		local gap = 10 -- the panel content list's own padding
 		local capH = T.type("label", form) + 14
@@ -203,6 +138,20 @@ return {
 			Size = if captionInTabs then UDim2.fromScale(1, 1) else UDim2.new(0.6, 0, 1, 0), ZIndex = 4, fit = true })
 		coinPlate(api, if cap then cap else content, capH)
 		tickCoins(api)
+		if tab == "Store" then
+			local page = Instance.new("Frame")
+			page.Name = "Page"
+			page.BackgroundTransparency = 1
+			local top = if needRow then capH + gap else 0
+			page.Position = UDim2.fromOffset(0, top)
+			page.Size = UDim2.new(1, 0, 1, -top)
+			page.ZIndex = 3
+			page.Parent = content
+			local view = setmetatable({ contentH = (api.contentH or 320) - top }, { __index = api })
+			StorePage.render(page, view, args)
+			return
+		end
+		StorePage.leave(true)
 		if tab == "Eggs" then
 			local shop = api.eggShop()
 			task.spawn(function()
@@ -222,14 +171,11 @@ return {
 			return
 		end
 		local well = ShopShelf.render(content, api, rows, {
-			pods = pods, key = tab, wellH = wellH, order = 2, cards = cards, justBought = justBought,
-			prompt = function(row: ShopModel.Row)
-				prompt(row, api)
-			end,
+			pods = pods, key = tab, wellH = wellH, order = 2,
 		})
 		table.insert(items, well)
 		if #rows == 0 then
-			Blocks7.text(well, { text = if tab == "Eggs" then S.eggsEmpty else S.soon, token = "bodyL", form = form, colour = T.colours.inkSoft, wrap = true,
+			Blocks7.text(well, { text = S.eggsEmpty, token = "bodyL", form = form, colour = T.colours.inkSoft, wrap = true,
 				Size = UDim2.new(1, -32, 1, 0), Position = UDim2.fromOffset(16, 0), ZIndex = 3 })
 		end
 		Kit.enter(items, api)

@@ -2,15 +2,17 @@
 local t = require("./lib/t")
 local A = require("../src/Server/Creatures/AutoTagLogic")
 
-t.test("still timer: fires after 1.5 s, resets on movement", function()
-	local s = A.newStill(0, 0, 0, 0)
-	t.ok(not A.step(s, 1.0, 0, 0, 0, false))
-	t.ok(A.step(s, 1.5, 0.1, 0, 0, false), "small drift still counts as still")
-	t.ok(not A.step(s, 1.6, 5, 0, 0, false), "moved: resets")
-	t.ok(not A.step(s, 2.5, 5, 0, 0, false), "only 0.9 s since the reset")
-	t.ok(A.step(s, 3.2, 5, 0, 0, false))
-	t.ok(not A.step(s, 3.3, 5, 0, 0, true), "move input stops it at once")
-	t.ok(not A.step(s, 4.0, 5, 0, 0, false), "and the hold starts over")
+-- robux12 changed this on purpose: the 1.5 s of standing still is gone, Auto Tag works while walking.
+t.test("interval: half the blaster's own fire rate, never under a second", function()
+	t.near(A.interval(0.2), 1.0, 1e-9)
+	t.near(A.interval(0.5), 1.0, 1e-9)
+	t.near(A.interval(0.8), 1.6, 1e-9)
+	t.ok(A.intervalReady(nil, 0, 0.8), "the first shot waits for nothing")
+	t.ok(not A.intervalReady(10, 11.5, 0.8))
+	t.ok(A.intervalReady(10, 11.7, 0.8))
+	for _, cooldown in { 0.1, 0.35, 0.6, 1.2, 2 } do
+		t.ok(A.interval(cooldown) >= 2 * cooldown, "slower than a player's own hand")
+	end
 end)
 
 t.test("target: nearest in range that can be seen, capped checks", function()

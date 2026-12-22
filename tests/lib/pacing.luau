@@ -66,7 +66,10 @@ export type Profile = {
 	active: number, bestOf: number, chest: number, sink: number, damagePoints: number, coinPoints: number,
 	sessionMinutes: number, firstSessionMinutes: number, sessionsPerDay: number, starRate: number, claimSeconds: number,
 	flockJoin: number, rushAccept: number, onboarding: boolean, assistRate: number?,
+	buyer: Buyer?, -- robux12: what a paying player adds (nil = the free player every other test pins)
 }
+-- robux12 (docs/robux12.md F4). Everything the store sells that speeds progress, at once.
+export type Buyer = { pen: number, petSlots: number, coins: number, coinBonus: number, animals: number, luck: number, ticketsPerIsland: number }
 Pacing.TYPICAL = {
 	name = "typical", accuracy = 0.70, aimSeconds = 1.5, seekStuds = 56, sprintShare = 0.3, gateWalkStuds = 90, active = 0.75,
 	bestOf = 1, chest = 0.7, sink = 0.35, damagePoints = 0.30, coinPoints = 0.30, sessionMinutes = 30, firstSessionMinutes = 60,
@@ -82,6 +85,19 @@ Pacing.DAILY20 = table.clone(Pacing.TYPICAL) :: Profile
 Pacing.DAILY20.name = "daily20"
 Pacing.DAILY20.sessionMinutes = 20
 Pacing.DAILY20.firstSessionMinutes = 20
+
+-- The most a buyer can be: every pass, every shop animal (so the 75% cap is reached), luck boosts without a break, the
+-- every gate ticket the store will sell, and Auto Tag finding the next creature. Typical in everything money does not
+-- touch. (Auto Tag fires at half rate through the same cooldown, so it saves aiming, not hits.)
+local StoreCfg = require("../../src/Shared/Config/Store") :: any
+Pacing.BUYER = table.clone(Pacing.TYPICAL) :: Profile
+Pacing.BUYER.name = "buyer"
+Pacing.BUYER.accuracy = 0.75
+Pacing.BUYER.aimSeconds = 0.5
+Pacing.BUYER.buyer = {
+	pen = 10 + StoreCfg.starter.penSlots, petSlots = 2, coins = 2, coinBonus = StoreCfg.vip.coinBonus, animals = StoreCfg.exclusives.penShareCap,
+	luck = Economy.luck.luckBoostMultiplier, ticketsPerIsland = StoreCfg.gateTicketsPerIsland,
+}
 
 -- Average travel speed (studs/s) from Config.Movement and the share of travel spent sprinting.
 function Pacing.speed(p: Profile): number
@@ -272,7 +288,7 @@ local function treeFire(state: any): number
 	return math.min(TREE_FIRE_CAP, FIRE_POINT_VALUE * points(state))
 end
 local function penCap(state: any): number
-	return math.floor(standValue(state, "PenSpace")) + math.floor(perk(state, "Pen"))
+	return math.floor(standValue(state, "PenSpace")) + math.floor(perk(state, "Pen")) + (if state.p.buyer then state.p.buyer.pen else 0)
 end
 
 -- The equipped team: the best pen creatures by rarity in the open slots. Returns { power, trait }.
@@ -285,6 +301,9 @@ local function team(state: any, stages: { any }): { any }
 		if state.s >= o then
 			slots += 1
 		end
+	end
+	if state.p.buyer and slots > 0 then
+		slots += state.p.buyer.petSlots
 	end
 	local out = {}
 	if slots == 0 or #state.pen == 0 then
@@ -361,13 +380,15 @@ local function income(state: any, stages: { any }): number
 		sum += state.pen[i].income
 	end
 	local _, petCoins = teamBoosts(state, stages)
-	return sum * Costs.rebirthMultiplier(Economy, state.reb) * (1 + perk(state, "Income")) * (1 + petCoins + treeCoins(state) + streakCoins(state))
+	local b = state.p.buyer
+	local bonus = petCoins + treeCoins(state) + streakCoins(state) + (if b then b.coinBonus else 0)
+	return sum * (if b then (1 + b.animals) * b.coins else 1) * Costs.rebirthMultiplier(Economy, state.reb) * (1 + perk(state, "Income")) * (1 + bonus)
 end
 Pacing.income = income
 Pacing.penCap = penCap
 
 local function luckNow(state: any): number
-	local l = (if state.tm < state.luckUntil then Economy.luck.luckBoostMultiplier else 1) * (1 + perk(state, "Luck"))
+	local l = (if state.p.buyer then state.p.buyer.luck elseif state.tm < state.luckUntil then Economy.luck.luckBoostMultiplier else 1) * (1 + perk(state, "Luck"))
 	return math.min(Economy.luck.cap, l)
 end
 
@@ -1116,6 +1137,16 @@ local function tameOnce(state: any, stages: { any }, endgame: boolean): boolean
 			return false
 		end
 		state.stuckOn = nil
+		local b = state.p.buyer
+		if b and state.bank < status.coinCost and status.coinCost > 0 then
+			-- a gate ticket: the coins are paid with Robux, everything else about the gate was already met
+			state.tickets = state.tickets or {}
+			local used = state.tickets[nxt.island] or 0
+			if used < b.ticketsPerIsland then
+				state.tickets[nxt.island] = used + 1
+				status.coinCost = 0
+			end
+		end
 		if state.bank >= status.coinCost then
 			state.bank -= status.coinCost
 			state.gateCoins += status.coinCost

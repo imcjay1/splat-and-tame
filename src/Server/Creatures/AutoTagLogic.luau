@@ -3,14 +3,15 @@
 
 local AutoTagLogic = {}
 
-export type Still = { ax: number, ay: number, az: number, since: number }
+-- robux12: Auto Tag works while the player walks (it used to need 1.5 s of standing still, 3.5 s apart, which made a
+-- 299 Robux pass slower than tapping). It still never beats a player's own hand: half the blaster's fire rate at most.
+AutoTagLogic.MIN_INTERVAL = 1.0
+AutoTagLogic.COOLDOWNS_PER_SHOT = 2
 
-AutoTagLogic.HOLD_SECONDS = 1.5
-AutoTagLogic.MOVE_TOLERANCE = 0.6 -- studs of drift that still counts as standing still
-
--- Never faster than a skilled manual player (QA measured about 3.5 s per tame), whatever the blaster's own
--- cooldown allows.
-AutoTagLogic.MIN_INTERVAL = 3.5
+-- Seconds between automatic shots for a blaster that can fire every `cooldown` seconds.
+function AutoTagLogic.interval(cooldown: number): number
+	return math.max(AutoTagLogic.MIN_INTERVAL, cooldown * AutoTagLogic.COOLDOWNS_PER_SHOT)
+end
 
 -- Auto Tag is for the ordinary sky: the stage Alpha and Golden Flock creatures stay hand-tagged.
 function AutoTagLogic.eligible(isAlpha: boolean, isFlock: boolean): boolean
@@ -18,23 +19,8 @@ function AutoTagLogic.eligible(isAlpha: boolean, isFlock: boolean): boolean
 end
 
 -- lastShotAt is nil before the player's first automatic shot.
-function AutoTagLogic.intervalReady(lastShotAt: number?, now: number): boolean
-	return lastShotAt == nil or now - lastShotAt >= AutoTagLogic.MIN_INTERVAL
-end
-
-function AutoTagLogic.newStill(now: number, x: number, y: number, z: number): Still
-	return { ax = x, ay = y, az = z, since = now }
-end
-
--- Resets the timer when the player moves off their anchor; returns whether they have now been still
--- for the hold time. `moving` is the humanoid's own input flag.
-function AutoTagLogic.step(s: Still, now: number, x: number, y: number, z: number, moving: boolean): boolean
-	local dx, dy, dz = x - s.ax, y - s.ay, z - s.az
-	if moving or dx * dx + dy * dy + dz * dz > AutoTagLogic.MOVE_TOLERANCE ^ 2 then
-		s.ax, s.ay, s.az, s.since = x, y, z, now
-		return false
-	end
-	return now - s.since >= AutoTagLogic.HOLD_SECONDS
+function AutoTagLogic.intervalReady(lastShotAt: number?, now: number, cooldown: number): boolean
+	return lastShotAt == nil or now - lastShotAt >= AutoTagLogic.interval(cooldown)
 end
 
 export type Candidate = { uid: string, dist: number }

@@ -5,6 +5,8 @@
 -- Collect button. The card is exactly as tall as its rows (popupBody), so no paper is left under Collect.
 -- Collect is the only way out (noClose); on Collect the coins fly to the coin plate first and the card leaves after
 -- them. Pays through ClaimOfflineEarnings, unchanged. Sizes are OfflineModel (Lune-tested).
+-- robux12: while coins are for sale (Config.Store.coinsForSale, off) and there is something to double, "Double it" sits
+-- beside Collect, the same size, with its live price on it. Collect always works without it.
 local Blocks7 = require(script.Parent.Parent.Blocks7)
 local Copy = require(script.Parent.Parent.Copy)
 local Format = require(script.Parent.Parent.Format)
@@ -15,6 +17,9 @@ local Kit = require(script.Parent.Kit)
 local Motion = require(script.Parent.Parent.Motion)
 local BoostCopy = require(script.Parent.Parent.BoostCopy)
 local ClientState = require(script.Parent.Parent.ClientState)
+local Prices = require(script.Parent.Parent.Store.Prices)
+local StoreCopy = require(script.Parent.Parent.Store.StoreCopy)
+local StoreState = require(script.Parent.Parent.Store.StoreState)
 
 local T = Theme7
 local P = Copy.ui7panels :: any
@@ -85,8 +90,11 @@ return {
 	popupBody = function(form: string): number
 		return OfflineModel.want(T, form, comebackMinutes(ClientState.get()) ~= nil)
 	end,
+	onClose = function()
+		Prices.onChanged("offline", nil)
+	end,
 	noScroll = true, -- its rows are budgeted to the body (OfflineModel.layout), so nothing scrolls
-	watch = { "offline", "bonuses" },
+	watch = { "offline", "bonuses", "store" },
 	render = function(content: Instance, api: any, _args: any)
 		local form: string = api.form
 		local m = PanelModels.offline(api.state(), api.config.Economy.offlineMinSeconds)
@@ -161,7 +169,22 @@ return {
 
 		local btnRow = Kit.row(content, rows.button, 5)
 		local claimed = false
-		local holder = Blocks7.button(btnRow, { variant = "primary", text = P.collect, form = form, Size = UDim2.new(1, 0, 0, rows.btnH), ZIndex = 6, audio = api.audio,
+		local double = StoreState.stateOf("OfflineDouble") == "buy"
+		local price = if double then Prices.get("OfflineDouble") else nil
+		if double and price == nil then
+			Prices.load({ "OfflineDouble" }) -- no button without its price; the card draws again when it is known
+			Prices.onChanged("offline", api.refresh)
+		end
+		local pair2 = price ~= nil and m.coins > 0
+		if pair2 and price ~= nil then
+			local offer = (StoreState.store() or {}).offlineOffer or 0
+			Blocks7.button(btnRow, { variant = "premium", text = tostring(math.floor(price)) .. "  " .. StoreCopy.offline.button .. " +" .. Format.coins(offer), robux = true, token = "label", form = form, Name = "Double",
+				Size = UDim2.new(0.5, -9, 0, rows.btnH), Position = UDim2.fromScale(1, 0), AnchorPoint = Vector2.new(1, 0), ZIndex = 6, audio = api.audio,
+				onClick = function()
+					task.spawn(StoreState.buy, "OfflineDouble", "welcome")
+				end })
+		end
+		local holder = Blocks7.button(btnRow, { variant = "primary", text = P.collect, form = form, Size = if pair2 then UDim2.new(0.5, -9, 0, rows.btnH) else UDim2.new(1, 0, 0, rows.btnH), ZIndex = 6, audio = api.audio,
 			onClick = function()
 				if claimed then
 					return
