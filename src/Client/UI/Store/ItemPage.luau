@@ -26,6 +26,10 @@ local U = StoreCopy.ui
 local ODDS_FRESH = 10
 local oddsCache: { [string]: { at: number, data: any } } = {}
 local giving: string? = nil -- the item whose friend list is open
+-- The animal's Trick: once as its page opens, and again on a tap. Kept here because the page is drawn again when a price
+-- or the save arrives, and the Trick must carry on rather than start over.
+local OPEN_WAIT = 0.6
+local performed: { id: string, at: number }? = nil
 
 local function creatureName(id: string): string
 	local def = Deps.Config.CreatureById[id]
@@ -201,7 +205,8 @@ function ItemPage.render(body: Instance, api: any, p: any, back: () -> ())
 	local touch = T.touchSize(nil)
 	local wide = w > h * 1.15 or w >= 560
 	local btnH = math.max(StoreModel.MIN_PRICE_H, touch)
-	local picW, picH = if wide then math.floor(w * 0.4) else w, if wide then h - 8 else math.floor(h * 0.34)
+	local picW = if wide then math.floor(w * 0.4) else w
+	local picH = if wide then h - 8 else math.floor(h * 0.34)
 	local row = { id = id, state = StoreState.stateOf(id), variant = p.variant }
 	if id == "MasterpiecePod" and row.state == "buy" and StoreState.podStatus().gold and p.variant ~= "Gold" and p.variant ~= "Set" then
 		row.variant = "Gold" -- opened from a podium after the first set: this is the extra round, and says so
@@ -210,7 +215,21 @@ function ItemPage.render(body: Instance, api: any, p: any, back: () -> ())
 	end
 	local words = StoreState.words(id, row.variant)
 
-	StoreParts.picture(body, id, { Size = UDim2.fromOffset(picW, picH), Position = UDim2.fromOffset(4, 4), ZIndex = 3 }, math.floor(math.min(picW, picH) * 0.8), true)
+	local _, _, trick = StoreParts.picture(body, id, { Size = UDim2.fromOffset(picW, picH), Position = UDim2.fromOffset(4, 4), ZIndex = 3 }, math.floor(math.min(picW, picH) * 0.8), true)
+	if StoreModel.animalOf(Deps.Config, id) ~= nil then
+		local last = performed
+		if last == nil or last.id ~= id then
+			last = { id = id, at = os.clock() + OPEN_WAIT }
+			performed = last
+		end
+		trick((last :: any).at)
+		StoreParts.hit(body, api, UDim2.fromOffset(picW, picH), 7, function()
+			local now = os.clock()
+			if trick(now) then -- (not while one is playing)
+				performed = { id = id, at = now }
+			end
+		end)
+	end
 	StoreParts.badge(body, api, row, UDim2.fromOffset(12, picH - 34), 9)
 	Blocks7.button(body, { variant = "quiet", text = U.back, token = "label", form = api.form, Name = "Back", Size = UDim2.fromOffset(92, touch), Position = UDim2.fromOffset(12, 12), ZIndex = 10, audio = api.audio,
 		onClick = function()
@@ -218,6 +237,7 @@ function ItemPage.render(body: Instance, api: any, p: any, back: () -> ())
 				giving = nil
 				api.refresh()
 			else
+				performed = nil
 				back()
 			end
 		end })
@@ -301,7 +321,7 @@ function ItemPage.render(body: Instance, api: any, p: any, back: () -> ())
 end
 
 function ItemPage.reset()
-	giving = nil
+	giving, performed = nil, nil
 	table.clear(oddsCache)
 end
 

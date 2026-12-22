@@ -3,28 +3,34 @@
 -- with attribute StoreItem (a Config.Products id, e.g. "Rollodillo") becomes one. A prompt opens the item's page; the
 -- podium never sells by itself. Hidden, art and all, until this player's pen has been full once and the item can be
 -- bought or is owned, so a new player's hub has no shop in it.
--- The turning stage is Client/World/Machines (Machines.show); without it the animal stands on top of the model's box and
--- holds still. The Masterpiece Pod is the real pod (Client/World/Eggs/EggShow), on top of the stage and playing its own
--- story. The podium's colliders are inside its Model (tools/studio/world/MachinesBuild), so a hidden one has no walls.
+-- The turning stage is Client/World/Machines (Machines.mountOf); without it the animal stands on top of the model's box.
+-- It idles, and does its Trick now and then while somebody is near (Performer, Fx/TrickLogic). The Masterpiece Pod is
+-- the real pod (Client/World/Eggs/EggShow), on top of the stage and playing its own story. The podium's colliders are inside its Model (tools/studio/world/MachinesBuild), so a hidden one has no walls.
 
 local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
 
 local UI = script.Parent.Parent
 local ClientState = require(UI.ClientState)
 local Deps = require(UI.Deps)
 local FeatureGateClient = require(UI.FeatureGateClient)
 local PromptUi = require(UI.PromptUi) :: any
+local ShowLoop = require(UI.Parent:WaitForChild("World"):WaitForChild("ShowLoop"))
+local TrickLogic = require(UI.Parent:WaitForChild("Fx"):WaitForChild("TrickLogic"))
 local AnimalView = require(script.Parent.AnimalView)
+local Performer = require(script.Parent.Performer)
 local StoreCopy = require(script.Parent.StoreCopy)
 local StoreModel = require(script.Parent.StoreModel)
 local StoreState = require(script.Parent.StoreState)
 
 local Podiums = {}
 
-local HEIGHT = { hero = 8, small = 5 } -- studs tall the animal is scaled to; attribute Hero = true on the big one
+-- attribute Hero = true on the big podium
+local STAGE = { hero = 7, small = 4, least = 0.65 } -- half the stage's width in studs; the smallest an animal may stand
+local RADIUS = { hero = 150, small = 90 }
 local MEET_SECONDS = 5
 
-type Podium = { inst: Instance, home: Instance?, itemId: string, animal: Model?, pod: any, turn: number, prompt: ProximityPrompt?, on: boolean? }
+type Podium = { inst: Instance, home: Instance?, itemId: string, animal: Model?, stop: (() -> ())?, pod: any, turn: number, prompt: ProximityPrompt?, on: boolean? }
 local podiums: { [Instance]: Podium } = {}
 local openShop: (any) -> () = function() end
 
@@ -62,7 +68,7 @@ end
 -- nil: no machine here. Yields for up to MEET_SECONDS.
 local function stage(p: Podium): (any, CFrame?)
 	local m = machines()
-	if m == nil or type(m.mountOf) ~= "function" or type(m.show) ~= "function" or p.inst:GetAttribute("Machine") == nil then
+	if m == nil or type(m.mountOf) ~= "function" or p.inst:GetAttribute("Machine") == nil then
 		return nil, nil
 	end
 	local deadline = os.clock() + MEET_SECONDS
@@ -89,20 +95,46 @@ local function top(inst: Instance): CFrame
 	return cf * CFrame.new(0, box.Y / 2, 0)
 end
 
-local function animalModel(p: Podium, source: Model): Model
-	local model = source:Clone()
-	for _, d in model:GetDescendants() do
-		if d:IsA("BasePart") then
-			d.Anchored, d.CanCollide, d.CanTouch, d.CanQuery = true, false, false, false
-		elseif d:IsA("BaseScript") then
-			d:Destroy()
-		end
+-- The animal on its stage: its own Idle, and its Trick every 12 to 20 seconds while this player is near. Full size (the
+-- templates are finished sizes, so nothing is ever scaled up); smaller only where the Trick would leave the stage.
+local function perform(p: Podium, source: Model, m: any)
+	local a = Performer.new(source, true)
+	if a == nil then
+		return
 	end
-	local _, size = model:GetBoundingBox()
-	local want = if p.inst:GetAttribute("Hero") == true then HEIGHT.hero else HEIGHT.small
-	model:ScaleTo(model:GetScale() * want / math.max(0.1, size.Y))
-	model.Name = "StoreAnimal"
-	return model
+	local hero = p.inst:GetAttribute("Hero") == true
+	a.size = TrickLogic.fit(a.reach, if hero then STAGE.hero else STAGE.small, STAGE.least)
+	local base = top(p.inst)
+	local function where(): CFrame
+		local at = if m ~= nil then m.mountOf(p.inst) else nil -- it turns with the stage
+		base = at or base
+		return base
+	end
+	a.model.Name = "StoreAnimal"
+	a.still(where())
+	a.model.Parent = workspace
+	p.animal = a.model
+	p.stop = ShowLoop.add({
+		at = function(): Vector3?
+			return if a.model.Parent ~= nil then base.Position else nil
+		end,
+		radius = if hero then RADIUS.hero else RADIUS.small, -- as its podium (World/Machines/MachineSpec): they wake together
+		cost = 2,
+		step = function(_t: number, dt: number)
+			local who = Players.LocalPlayer.Character
+			local at = where()
+			local near = who ~= nil and (who:GetPivot().Position - at.Position).Magnitude <= TrickLogic.NEAR
+			a.step(at, os.clock(), dt, near)
+		end,
+		rest = function()
+			-- a moment later: the stage goes back to its own first pose in the same pass
+			task.defer(function()
+				if p.animal == a.model then
+					a.still(where())
+				end
+			end)
+		end,
+	})
 end
 
 local function stand(p: Podium)
@@ -130,15 +162,7 @@ local function stand(p: Podium)
 			end
 			return
 		end
-		local model = animalModel(p, source :: Model)
-		model.Parent = workspace
-		p.animal = model
-		if m ~= nil then
-			m.show(p.inst, model) -- stands it on the stage; it turns with it from now on
-			return
-		end
-		local at, tall = model:GetBoundingBox()
-		model:PivotTo(top(p.inst) * CFrame.new(0, tall.Y / 2, 0) * at:ToObjectSpace(model:GetPivot()))
+		perform(p, source :: Model, m)
 	end)
 end
 
@@ -148,13 +172,12 @@ local function clear(p: Podium)
 		pcall(p.pod.remove)
 		p.pod = nil
 	end
-	local animal = p.animal
-	p.animal = nil
+	local animal, stop = p.animal, p.stop
+	p.animal, p.stop = nil, nil
+	if stop ~= nil then
+		stop()
+	end
 	if animal ~= nil then
-		local m = machines()
-		if m ~= nil and type(m.show) == "function" and p.inst:IsA("Model") then
-			pcall(m.show, p.inst, nil)
-		end
 		animal:Destroy()
 	end
 end

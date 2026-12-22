@@ -119,8 +119,9 @@ function PetModel.build(def: any, rarity: any, heightCap: number): Built?
 		return model:GetBoundingBox()
 	end)
 	local naturalHeight = if ok then size.Y else 3
+	local grown = if def.exclusive == true then 1 else rarity.scale -- robux12: a store animal is built at its finished size
 	pcall(function()
-		model:ScaleTo(model:GetScale() * FormationMath.fitScale(naturalHeight, PetModel.SIZE_FACTOR * rarity.scale, heightCap))
+		model:ScaleTo(model:GetScale() * FormationMath.fitScale(naturalHeight, PetModel.SIZE_FACTOR * grown, heightCap))
 	end)
 
 	prepare(model, root)
