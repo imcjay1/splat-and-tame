@@ -141,7 +141,7 @@ Icons7.ids = {
 	["warning"] = "rbxassetid://127858907692334",
 	["weekly"] = "rbxassetid://120769238750076",
 }
-Icons7.SECTIONS = { "hud", "stat", "branch", "node", "product", "quest", "questTab", "toast", "milestone", "trait", "goal", "setting", "feature", "look", "egg", "island", "eggLocked" }
+Icons7.SECTIONS = { "hud", "stat", "branch", "node", "product", "quest", "questTab", "toast", "milestone", "trait", "goal", "setting", "feature", "look", "egg", "island", "eggLocked", "storeItem" }
 Icons7.hud = {
 	["daily"] = "daily",
 	["goals"] = "goals",
@@ -291,11 +291,9 @@ Icons7.goal = {
 	["UpgradeFor"] = "upgrade",
 }
 Icons7.setting = {
-	["autoFire"] = "lightning",
 	["lowEffects"] = "lightning",
 	["music"] = "music",
 	["reducedMotion"] = "clock",
-	["rewardsFull"] = "medal",
 	["sfx"] = "sound",
 	["skipCinematics"] = "skip",
 }
@@ -345,6 +343,9 @@ Icons7.eggLocked = {
 	["CandyPod"] = "pod_candy_locked",
 	["CrystalPod"] = "pod_crystal_locked",
 	["StormPod"] = "pod_storm_locked",
+}
+Icons7.storeItem = {
+
 }
 Icons7.tiles = {
 	["burst"] = "rbxassetid://74294863008750",
