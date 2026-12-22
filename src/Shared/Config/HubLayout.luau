@@ -32,7 +32,9 @@ local HubLayout = {
 		{ side = -1, z = -74 }, { side = 1, z = -74 }, { side = -1, z = 118 }, { side = 1, z = 118 },
 	},
 	-- in front of every pen: the pad on the street, looking at the pen, and the first animals between the two
-	padX = 16, zoneX = 32, zoneSize = { 12, 16 }, -- across the street, along it
+	padX = 16, zoneX = 30, zoneSize = { 12, 10 }, -- across the street, along it
+	-- first10: along the street from the pad, so the player's own body never hides the first animal; +1 is their right
+	zoneSide = 9,
 	penX = 47, -- the pen's front fence; Logic/PetStage says how wide and how deep
 
 	upgrades = {

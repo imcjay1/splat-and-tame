@@ -62,3 +62,13 @@ changed for the new layout and only syntax-checked here.
 - A phone held upright has its own HUD (Layout.hudUpright). Panels take the full height; five tabs show as pictures.
 - Phones: "Equip best" is the first tile in Pets.
 - Roblox's camera ignores a CFrame written while it runs: hand it over with CameraLease (World/ArriveView.setView).
+
+## first10 (22 Dec): a new player with no passes, played from second one
+
+- The first animals stand to the player's right (`HubLayout.zoneSide`), clear of their own body in the starting view.
+- While the first gate is still too dear, the arrow leads to the next animal as long as the pen has room.
+- HUD buttons arrive at most two a gate: Quests and Skills, Pets and Index, Shop and Daily, Map and Goals, Medals.
+  No Robux offer card before the Shop opens (stage 4).
+- For the first six stages the unlock panel holds only the new stage, new buttons, a blaster or a rare animal.
+- The open quest list stays away until stage 4; the Quests button is there from the first gate.
+- Held by `tests/first10.spec.luau`.

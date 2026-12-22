@@ -14,7 +14,7 @@ t.test("the first creature is within 15 studs of the spawn pad on all eight plot
 	for id, pl in HubLayout.plots do
 		local px, pz = HubLayout.pad(id)
 		local sp = { px, 0, pz }
-		local zone = Zones.make(pl.side * HubLayout.zoneX, 3, pl.z, HubLayout.zoneSize[1], 6, HubLayout.zoneSize[2], 0)
+		local zone = Zones.make(pl.side * HubLayout.zoneX, 3, pl.z + pl.side * HubLayout.zoneSide, HubLayout.zoneSize[1], 6, HubLayout.zoneSize[2], 0)
 		for _, side in { 2, 3, -2, -3 } do
 			local x, w = Zones.firstTamePoint(zone, sp[1], sp[3], 10, side)
 			local d = math.sqrt((x - sp[1]) ^ 2 + (w - sp[3]) ^ 2)

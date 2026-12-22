@@ -24,6 +24,7 @@ local Events = require(Contracts:WaitForChild("Events"))
 local World = require(Contracts:WaitForChild("World"))
 local Config = require(Shared:WaitForChild("Config")) :: any
 local LogicFolder = Shared:WaitForChild("Logic")
+local FeatureGate = require(LogicFolder:WaitForChild("FeatureGate")) :: any
 local StoreView = require(LogicFolder:WaitForChild("StoreView"))
 local StorePod = require(LogicFolder:WaitForChild("StorePod"))
 local ReceiptLogic = require(script.Parent.ReceiptLogic)
@@ -396,7 +397,7 @@ local function offer(player: Player, moment: string)
 		return
 	end
 	local id = OfferLogic.try(Store.offers, session, d.store.offers, {
-		playMinutes = d.stats.playSeconds / 60, sessions = d.stats.sessions, tutorialDone = d.onboarding.done == true or d.highestStage >= 2,
+		playMinutes = d.stats.playSeconds / 60, sessions = d.stats.sessions, tutorialDone = FeatureGate.isUnlocked(d, "Shop"), -- first10: no offer before the shop it opens
 	}, moment, os.time(), os.clock(), function(itemId: string): boolean
 		return Commerce.stateOf(player, itemId) == "buy"
 	end)

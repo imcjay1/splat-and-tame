@@ -36,17 +36,20 @@ FeatureGate.DEMOS = { tap = true, pulse = true, spin = true, fly = true, grow = 
 -- It is over once the second stage is open (Config.Onboarding step OpenGate) or the player skipped the flow.
 FeatureGate.TUTORIAL_END_STAGE = 2
 
+-- first10 (22 Dec): opening the first gate used to bring five HUD buttons at once. They come at most two a gate now:
+-- gate 1 Quests and Skills (the tutorial points at them), 2 Pets and Index, 3 Shop and Daily, 4 Map and Goals, 5 Medals.
+-- tests/first10.spec.luau holds that.
 local features: { Feature } = {
 	-- the tutorial's own tools: the first stand appears with the first tame
 	{ id = "StandFireRate", rule = { tames = 1 }, reveal = { icon = "stat_firerate", words = "Shoot faster", demo = "pulse" }, surfaces = { "stand" } },
-	{ id = "Index", rule = { tames = 1, tutorial = true }, reveal = { icon = "index", words = "Collect them all", demo = "fly" }, surfaces = { "hud:index" } },
-	{ id = "Shop", rule = { tutorial = true }, reveal = { icon = "shop", words = "Boosts and more", demo = "tap" }, surfaces = { "hud:shop" } },
-	{ id = "Goals", rule = { tutorial = true }, reveal = { icon = "goals", words = "Goals win prizes", demo = "coins" }, surfaces = { "hud:goals" } },
+	{ id = "Index", rule = { stage = 3 }, reveal = { icon = "index", words = "Collect them all", demo = "fly" }, surfaces = { "hud:index" } },
+	{ id = "Shop", rule = { stage = 4 }, reveal = { icon = "shop", words = "Boosts and more", demo = "tap" }, surfaces = { "hud:shop" } },
+	{ id = "Goals", rule = { stage = 5 }, reveal = { icon = "goals", words = "Goals win prizes", demo = "coins" }, surfaces = { "hud:goals" } },
 	{ id = "StandPaint", rule = { stage = 2 }, reveal = { icon = "stat_paint", words = "Bigger splats", demo = "grow" }, surfaces = { "stand" } },
 	{ id = "OfflineEarnings", rule = { stage = 2 }, reveal = { icon = "clock", words = "Earn while away", demo = "coins" }, surfaces = { "pen board chip" } },
 	{ id = "Quests", rule = { stage = 2 }, reveal = { icon = "quests", words = "Quests give prizes", demo = "tap" }, surfaces = { "hud:quests" } },
 	{ id = "StatTree", rule = { level = 3, tutorial = true }, reveal = { icon = "skills", words = "Pick new powers", demo = "grow" }, surfaces = { "hud:skills" } },
-	{ id = "Achievements", rule = { stage = 3 }, reveal = { icon = "medal", words = "Earn medals", demo = "spin" }, surfaces = { "hud:achievements" } },
+	{ id = "Achievements", rule = { stage = 6 }, reveal = { icon = "medal", words = "Earn medals", demo = "spin" }, surfaces = { "hud:achievements" } },
 	{ id = "Pets", rule = { stage = 3 }, reveal = { icon = "pets", words = "Pets fight with you", demo = "fly" }, surfaces = { "hud:pets" } },
 	{ id = "StandRange", rule = { stage = 3 }, reveal = { icon = "stat_range", words = "Reach further", demo = "grow" }, surfaces = { "stand" } },
 	{ id = "PetUpgrade", rule = { stage = 4 }, reveal = { icon = "pet_level", words = "Level up pets", demo = "grow" }, surfaces = { "pets panel" } },
@@ -63,7 +66,7 @@ local features: { Feature } = {
 	{ id = "MakeGold", rule = { stage = 21 }, reveal = { icon = "golden", words = "Make it gold", demo = "spin" }, surfaces = { "Fuse tab Make Gold" } },
 	{ id = "Rebirth", rule = { stage = 36 }, reveal = { icon = "rebirth", words = "Rebirth for more", demo = "spin" }, surfaces = { "hud:rebirth", "rebirth stand" } },
 	-- pass 11 contract ids for the parallel builders (W3 luck odds panel, W4 one-page tree, W5 map pins)
-	{ id = "luck_odds", rule = { tames = 6, tutorial = true }, reveal = { icon = "stat_luck", words = "Your lucky odds", demo = "spin" }, surfaces = { "luck odds panel" } },
+	{ id = "luck_odds", rule = { stage = 4, tames = 6 }, reveal = { icon = "stat_luck", words = "Your lucky odds", demo = "spin" }, surfaces = { "luck odds panel" } },
 	{ id = "skilltree", aliasOf = "StatTree", rule = { level = 3, tutorial = true }, reveal = { icon = "skills", words = "Pick new powers", demo = "grow" }, surfaces = { "skill tree screen" } },
 	{ id = "map_pins", aliasOf = "TravelMap", rule = { stage = 5 }, reveal = { icon = "map", words = "Find eggs and stands", demo = "fly" }, surfaces = { "map panel pins" } },
 	-- pass 11 island11: the island portal on the summit (stage 20): its buy card and its guidance beam

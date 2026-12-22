@@ -2283,7 +2283,9 @@ function Hud.init(root: Instance)
 	-- QA B5: the quest chip (progress and "Claim reward") stays out of sight until Quests has had its unlock moment
 	task.spawn(function()
 		while true do
-			local on = Retention4.announced(Config.Unlocks, "Quests", ClientState.get())
+			-- first10: and through the first stages, when three lines of reading would cover a quarter of a phone;
+			-- the Quests button (with its badge) is there from the first gate
+			local on = Retention4.announced(Config.Unlocks, "Quests", ClientState.get()) and not FeatureGateClient.wordless()
 			if questBlk.inner.Visible ~= on then
 				questBlk.inner.Visible = on
 				if on then

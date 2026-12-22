@@ -1219,7 +1219,12 @@ function CreatureService.spawnReservedNear(player: Player, rarityWeights: { [str
 		local zone = zoneFromPart(part)
 		local spawnPos = root.Position
 		local side = (if player.UserId % 2 == 0 then 1 else -1) * (5 + rand()) -- onb2: at 2 to 3 the player's own body hid it on a phone
-		local sx, sz = Zones.firstTamePoint(zone, spawnPos.X, spawnPos.Z, 10, side, true)
+		-- first10: the zone lies to one side of the way the player looks; start on that side of the straight line too
+		local pad = getPlotPart(player, World.PlotParts.SpawnLocation)
+		if pad then
+			side = math.abs(side) * Zones.outward(zone, spawnPos.X, spawnPos.Z, pad.CFrame.LookVector.X, pad.CFrame.LookVector.Z) * 0.4
+		end
+		local sx, sz = Zones.firstTamePoint(zone, spawnPos.X, spawnPos.Z, 12, side, true)
 		spawnCreature({
 			def = def, islandId = "Meadow", island = nil, zones = { zone }, available = isl.available,
 			isFlock = false, reservedFor = player.UserId, source = "FirstTame", speedMul = RESERVED_SPEED_MUL,
@@ -1256,7 +1261,8 @@ function CreatureService.spawnReservedNear(player: Player, rarityWeights: { [str
 			end
 		end
 		local dist = Big1.HomeStart.ringStuds(home, k, rand())
-		local side = (if rand() < 0.5 then 1 else -1) * (3.5 + rand() * 3)
+		local look = pad.CFrame.LookVector
+		local side = (1 + rand() * 2) * Zones.outward(zone, pad.Position.X, pad.Position.Z, look.X, look.Z)
 		local sx, sz = Zones.firstTamePoint(zone, pad.Position.X, pad.Position.Z, dist, side)
 		spawnCreature({
 			def = def, islandId = "Meadow", island = nil, zones = { zone }, available = isl.available,

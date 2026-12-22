@@ -58,6 +58,25 @@ export type State = {
 	panels: number, -- panels opened (tests: N items -> exactly 1)
 }
 
+-- first10 (22 Dec): the first gate opened a panel of 14 tiles two minutes into the game. In the first stages it says
+-- only what the player can go and use: the new stage or island, a new HUD button, a blaster, a rare animal. The rest
+-- (levels, points, stamps, stands, coins) is on the screen already.
+UnlockSummaryModel.EARLY_KINDS = { jackpot = true, island = true, blaster = true, rare = true, egg = true } :: { [string]: boolean }
+function UnlockSummaryModel.early(tiles: { Tile }, onHud: { [string]: boolean }): { Tile }
+	local out: { Tile } = {}
+	for _, t in tiles do
+		if type(t) == "table" then
+			local keep = UnlockSummaryModel.EARLY_KINDS[t.kind] == true
+				or (t.kind == "stage" and (t.value or 0) > 1)
+				or (t.kind == "feature" and t.featureId ~= nil and onHud[t.featureId] == true)
+			if keep then
+				table.insert(out, t)
+			end
+		end
+	end
+	return out
+end
+
 function UnlockSummaryModel.new(): State
 	return { pending = {}, open = false, shown = {}, byKey = {}, firstAt = 0, lastAt = 0, touchedAt = 0, seq = 0, panels = 0 }
 end

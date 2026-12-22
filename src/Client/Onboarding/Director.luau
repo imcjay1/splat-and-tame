@@ -370,6 +370,26 @@ local function startGuidance(view: Model.View, my: number)
 			end
 			return Targets.hud(key)
 		end
+		-- first10: until the first gate can be paid the arrow leads to the next animal, as long as the pen has room for
+		-- it. Before, a new player stood about for most of a minute with nothing pointing anywhere.
+		if view.id == "OpenGate" then
+			task.spawn(function()
+				local led = false
+				while token == my do
+					local s = ClientState.get()
+					local room = s ~= nil and type(s.pen) == "table" and #s.pen < (s.penCapacity or math.huge)
+					local target = if room and not FirstGate.ready() then Targets.creatures(1)[1] or Targets.wayToCreatures() else nil
+					if target then
+						GuidePath.point(target)
+						led = true
+					elseif led then
+						GuidePath.clear()
+						led = false
+					end
+					task.wait(0.5)
+				end
+			end)
+		end
 		HudPointer.show(rect)
 		-- the coach bubble points at the same button (beside it, with its tail), never in the top bar row
 		Coach.attach(rect)

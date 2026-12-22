@@ -164,7 +164,7 @@ t.test("3: apart from the bridge, no tutorial step sends a new player more than 
 	for id, pl in HubLayout.plots do
 		local px, pz = HubLayout.pad(id)
 		local sp = { px, 0, pz }
-		local zone = Zones.make(pl.side * HubLayout.zoneX, 3, pl.z, HubLayout.zoneSize[1], 6, HubLayout.zoneSize[2], 0)
+		local zone = Zones.make(pl.side * HubLayout.zoneX, 3, pl.z + pl.side * HubLayout.zoneSide, HubLayout.zoneSize[1], 6, HubLayout.zoneSize[2], 0)
 		for i = 1, endIdx do
 			local s = Onboarding.steps[i]
 			local g = s.guide

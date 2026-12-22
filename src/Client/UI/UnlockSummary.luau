@@ -20,6 +20,7 @@ local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 
 local Audio = require(script.Parent.Audio)
+local FeatureGateClient = require(script.Parent.FeatureGateClient) :: any
 local HudFrame = require(script.Parent.HudFrame)
 local Layout = require(script.Parent.Layout)
 local Model = require(script.Parent.UnlockSummaryModel)
@@ -565,11 +566,27 @@ function UnlockSummary.add(tiles: { Model.Tile }, closed: (() -> ())?): string
 	return verdict
 end
 
+-- the features with a HUD button of their own
+local onHud: { [string]: boolean } = {}
+for _, id in FeatureGateClient.FeatureGate.hud do
+	onHud[id] = true
+end
+
 -- Present's collector: every item carrying tiles lands here.
 local function collect(item: Present.Item): boolean
 	local tiles = item.summary
 	if type(tiles) ~= "table" or #tiles == 0 then
 		return false
+	end
+	if FeatureGateClient.firstStages() then
+		local few = Model.early(tiles :: any, onHud)
+		if #few == 0 then -- nothing worth stopping a new player for: over before it started
+			if item.summaryClosed then
+				task.spawn(item.summaryClosed)
+			end
+			return true
+		end
+		tiles = few :: any
 	end
 	return UnlockSummary.add(tiles :: any, item.summaryClosed) ~= "ignored"
 end
