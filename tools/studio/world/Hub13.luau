@@ -157,7 +157,7 @@ function H.pens()
 		move(pad, at * CFrame.new(-baseOf(pad).Position))
 		p.Spawn.CFrame = CFrame.lookAt(at.Position, at.Position + Vector3.new(spec.side, 0, 0))
 		p.StartSpawnZone.Size = Vector3.new(L.zoneSize[1], 6, L.zoneSize[2])
-		p.StartSpawnZone.CFrame = CFrame.new(spec.side * L.zoneX, 3, spec.z)
+		p.StartSpawnZone.CFrame = CFrame.new(spec.side * L.zoneX, 3, spec.z + spec.side * L.zoneSide) -- the player's right
 		-- the pen part: the biggest the pen can be, its top on the ground
 		p.Pen.Size = Vector3.new(PetStage.DEPTH, 1, PetStage.WIDTH)
 		p.Pen.CFrame = CFrame.new(spec.side * (L.penX + PetStage.DEPTH / 2), -0.5, spec.z)

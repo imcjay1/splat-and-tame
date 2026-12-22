@@ -14,7 +14,7 @@ local Unlocks: { Feature } = {
 	{ id = "StandPaint", stage = 2, lock = "Stage", surface = "Paint Power stand" },
 	{ id = "OfflineEarnings", stage = 2, lock = "Stage", surface = "pen board chip" },
 	{ id = "Quests", stage = 2, lock = "Stage", surface = "HUD quest button" },
-	{ id = "Index", tames = 1, lock = "Tames", surface = "HUD Index button" },
+	{ id = "Index", stage = 3, lock = "Stage", surface = "HUD Index button" }, -- first10: with Pets, not with the first gate
 	{ id = "StatTree", level = 3, lock = "Level", surface = "HUD Skills button" },
 	{ id = "Pets", stage = 3, lock = "Stage", surface = "HUD Pets button" },
 	{ id = "StandRange", stage = 3, lock = "Stage", surface = "Range stand" },

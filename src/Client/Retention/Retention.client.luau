@@ -363,7 +363,7 @@ local function refreshGoalChip()
 	local kind, count = R.firstClaim({
 		offline = (s.offline and s.offline.pendingCoins or 0) > 0, milestones = c.milestones, weekly = c.weekly, rush = rushDone, sets = c.sets,
 	})
-	if kind then
+	if kind and (kind == "Offline" or FeatureGateClient.isUnlocked("Goals")) then -- its tap opens the Goals panel
 		local text = if kind == "Milestone" and count > 1 then render(RC.goals.MilestoneMany, { n = count }) else (RC.goals :: any)[kind]
 		Hud.setGoalOverride({ id = "Claim", text = text, panelId = "goals" } :: any)
 		return

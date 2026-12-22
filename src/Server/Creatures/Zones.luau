@@ -126,6 +126,12 @@ function Zones.firstTamePoint(z: Zone, px: number, pz: number, dist: number, sid
 	return Zones.clamp(z, x, w, 0.5)
 end
 
+-- Which sign of firstTamePoint's `side` moves further away from the straight line the player looks along (lx, lz).
+function Zones.outward(z: Zone, px: number, pz: number, lx: number, lz: number): number
+	local dx, dz = z.cx - px, z.cz - pz
+	return if lx * dz - lz * dx >= 0 then 1 else -1
+end
+
 function Zones.floorY(z: Zone): number
 	return z.cy - z.hy
 end
