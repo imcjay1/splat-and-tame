@@ -28,6 +28,7 @@ local Present = require(UI:WaitForChild("Present"))
 local Guide = require(UI:WaitForChild("Guide")) :: any
 local StageActions = require(UI:WaitForChild("StageActions")) :: any
 local FeatureGateClient = require(UI:WaitForChild("FeatureGateClient")) :: any
+local FirstGate = require(UI:WaitForChild("FirstGate")) :: any
 
 local R = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("Retention4")) :: any
 local RC = require(script.Parent:WaitForChild("RetentionCopy"))
@@ -347,6 +348,12 @@ local function refreshGoalChip()
 
 	-- rule 1: while the tutorial runs, the chip is its coach line; the old Goals tutorial ids never show
 	if OnboardingState.isActive() then
+		-- onb7: at the first gate the card is that gate's button, with its price filling up
+		local gate = if OnboardingState.get().id == "OpenGate" then FirstGate.goal() else nil
+		if gate then
+			Hud.setGoalOverride(gate)
+			return
+		end
 		local hint = OnboardingState.get().hint
 		Hud.setGoalOverride({ id = "Onboarding", text = if type(hint) == "string" and hint ~= "" then hint else RC.goals.Onboarding } :: any)
 		return
@@ -399,6 +406,19 @@ local function standFor(upgradeId: string): Instance?
 end
 
 onGoalTap = function(g: any)
+	-- pass 11 QA2: during the tutorial the goal card is the first gate's button: a tap opens Clover Steps from home
+	-- (the server allows it anywhere before the tutorial ends, Logic/HomeStart), so nobody walks ~200 studs for it.
+	-- onb7: this comes first, because a waiting claim or skill point sent the tap to a panel that is still shut
+	local gate = FirstGate.stage()
+	if gate then
+		if not FirstGate.ready() then
+			Audio.play("denied", 0.5)
+			Hud.pulseGoal() -- the card shows how many coins are missing
+		elseif not StageActions.unlock(gate.id) then
+			Hud.pulseGoal()
+		end
+		return
+	end
 	if g.id == "Claim" then
 		GoalsPanel.open()
 		return
@@ -421,19 +441,6 @@ onGoalTap = function(g: any)
 			end
 		end
 		return
-	end
-	-- pass 11 QA2: during the tutorial the goal card is the first gate's button: a tap opens Clover Steps from home
-	-- (the server allows it beside the player's own spawn pad, Logic/HomeStart), so nobody walks ~200 studs for it
-	if not FeatureGateClient.tutorialDone() then
-		local st = ClientState.get()
-		local home = (Deps.Config.FirstSession :: any).home
-		local nxt = if st then Deps.StageModel.nextLocked(st, Deps.stages) else nil
-		if nxt and home and home.enabled and nxt.order == home.untilStage then
-			if not StageActions.unlock(nxt.id) then
-				Hud.pulseGoal()
-			end
-			return
-		end
 	end
 	if OnboardingState.isActive() then
 		return
@@ -635,6 +642,16 @@ task.spawn(function()
 		checkAway(s)
 		refreshGoalChip()
 	end
+	-- the first gate's coins count up on the card (income ticks on the client, with no state patch to hear); this ends
+	-- with the tutorial
+	task.spawn(function()
+		while not FeatureGateClient.tutorialDone() do
+			if OnboardingState.get().id == "OpenGate" then
+				refreshGoalChip()
+			end
+			task.wait(0.5)
+		end
+	end)
 	OnboardingState.onChanged(function()
 		refreshGoalChip()
 	end)

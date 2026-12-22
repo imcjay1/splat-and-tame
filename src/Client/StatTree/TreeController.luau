@@ -17,6 +17,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UI = script.Parent.Parent:WaitForChild("UI")
 local ClientState = require(UI:WaitForChild("ClientState"))
 local Deps = require(UI:WaitForChild("Deps"))
+local FeatureGateClient = require(UI:WaitForChild("FeatureGateClient")) :: any
 local Locks = require(UI:WaitForChild("Locks"))
 
 local Design4 = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Logic"):WaitForChild("Design4")) :: any
@@ -112,7 +113,9 @@ local function refreshLock()
 end
 
 function TreeController.featureOpen(): boolean
-	return not Locks.isLocked(FEATURE)
+	-- onb7: both locks. Skills passed the level lock at level 3 while the panel host still held it shut until the first
+	-- gate, so the badge counted points and a tap on it did nothing at all
+	return not Locks.isLocked(FEATURE) and FeatureGateClient.panelAllowed("skills")
 end
 
 export type Ctx = {

@@ -109,52 +109,103 @@
    "class": "ground"
   },
   {
-   "kit": "B_BridgeGrand_End_A",
+   "kit": "B_BridgeGrand_32_A",
    "p": [
-    48.0,
-    -10.0,
-    -152.0
+    48.1,
+    -10.05,
+    -160.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "detail",
-   "role": "bridge"
+   "role": "bridge",
+   "nudge": [
+    0.1,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "B_BridgeGrand_32_A",
    "p": [
-    48.0,
-    -10.0,
-    -176.0
+    48.1,
+    -10.05,
+    -192.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "detail",
-   "role": "bridge"
+   "role": "bridge",
+   "nudge": [
+    0.1,
+    -0.05,
+    0.0
+   ]
   },
   {
    "kit": "B_BridgeGrand_32_A",
    "p": [
-    48.0,
-    -10.0,
-    -208.0
+    48.1,
+    -10.05,
+    -224.0
    ],
    "yaw": 90,
    "solid": false,
    "class": "detail",
-   "role": "bridge"
+   "role": "bridge",
+   "nudge": [
+    0.1,
+    -0.05,
+    0.0
+   ]
   },
   {
-   "kit": "B_BridgeGrand_End_A",
+   "kit": "H_Lantern_A",
    "p": [
-    48.0,
-    -10.0,
-    -232.0
+    38.0,
+    0.0,
+    -146.0
    ],
-   "yaw": 270,
+   "yaw": 0,
    "solid": false,
-   "class": "detail",
-   "role": "bridge"
+   "class": "S",
+   "role": "lantern"
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    38.0,
+    0.0,
+    -238.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "lantern"
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    58.0,
+    0.0,
+    -146.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "lantern"
+  },
+  {
+   "kit": "H_Lantern_A",
+   "p": [
+    58.0,
+    0.0,
+    -238.0
+   ],
+   "yaw": 0,
+   "solid": false,
+   "class": "S",
+   "role": "lantern"
   },
   {
    "kit": "P_SpawnPad_A",
@@ -1880,29 +1931,29 @@
    "tag": "prop",
    "c": [
     38.0,
-    6.0,
+    5.0,
     -146.0
    ],
    "s": [
-    4.0,
-    12.0,
-    4.0
+    3.0,
+    10.0,
+    3.0
    ],
-   "note": "Puff Bridge gate post"
+   "note": "Puff Bridge lantern"
   },
   {
    "tag": "prop",
    "c": [
     38.0,
-    6.0,
+    5.0,
     -238.0
    ],
    "s": [
-    4.0,
-    12.0,
-    4.0
+    3.0,
+    10.0,
+    3.0
    ],
-   "note": "Puff Bridge gate post"
+   "note": "Puff Bridge lantern"
   },
   {
    "tag": "prop",
@@ -1922,29 +1973,29 @@
    "tag": "prop",
    "c": [
     58.0,
-    6.0,
+    5.0,
     -146.0
    ],
    "s": [
-    4.0,
-    12.0,
-    4.0
+    3.0,
+    10.0,
+    3.0
    ],
-   "note": "Puff Bridge gate post"
+   "note": "Puff Bridge lantern"
   },
   {
    "tag": "prop",
    "c": [
     58.0,
-    6.0,
+    5.0,
     -238.0
    ],
    "s": [
-    4.0,
-    12.0,
-    4.0
+    3.0,
+    10.0,
+    3.0
    ],
-   "note": "Puff Bridge gate post"
+   "note": "Puff Bridge lantern"
   },
   {
    "tag": "prop",

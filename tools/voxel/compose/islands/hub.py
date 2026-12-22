@@ -609,20 +609,21 @@ class Hub:
 
     # ---- Puff Bridge (world/bridges4, 13 Dec 2026; owned by the bridge builder) ----
     def puff_bridge(self):
-        """Puff Bridge to Meadow_01 (z -144 to -240 at x = +48): B_BridgeGrand_End at both ends (gate posts and
-        lanterns, a 16-stud mouth that matches the rim lip openings), two B_BridgeGrand_32 spans between them: 20
-        studs walkable between the rails. Art is solid false; collision is ONE flat deck slab (top y 0, flush with the
-        plaza and Meadow_01's floor), a rail box each side and a box per gate post (validate_layout bridge-deck)."""
+        """Puff Bridge to Meadow_01 (z -144 to -240 at x = +48): three B_BridgeGrand_32 spans, a lantern each side
+        of both ends (a 16-stud mouth that matches the rim lip openings): 20 studs walkable between the rails. Art is solid false; collision is ONE flat deck slab (top y 0, flush with the
+        plaza and Meadow_01's floor), a rail box each side and a box per lantern (validate_layout bridge-deck)."""
         y = -10  # the kits' deck top is 10 studs above their anchor
-        self.add("B_BridgeGrand_End_A", 48, y, -152, 90, cls="detail", role="bridge")
-        for z in (-176, -208):
+        # onb7: three open spans. The bridgeheads had a lintel with a blank sign 6 studs up: players walked through it
+        for z in (-160, -192, -224):
             self.add("B_BridgeGrand_32_A", 48, y, z, 90, cls="detail", role="bridge")
-        self.add("B_BridgeGrand_End_A", 48, y, -232, 270, cls="detail", role="bridge")
+        for sx in (-1, 1):
+            for z in (-146, -238):
+                self.add("H_Lantern_A", 48 + sx * 10, 0, z, 0, cls="S", role="lantern")
         self.slab([48, -1, -192], [BRIDGE_WALK, 2, 96], "ground", "Puff Bridge deck")
         for sx in (-1, 1):
             self.slab([48 + sx * (BRIDGE_WALK / 2 + 1), 2.5, -192], [2, 5, 96], "prop", "Puff Bridge rail")
             for z in (-146, -238):
-                self.slab([48 + sx * (BRIDGE_MOUTH / 2 + 2), 6, z], [4, 12, 4], "prop", "Puff Bridge gate post")
+                self.slab([48 + sx * 10, 5, z], [3, 10, 3], "prop", "Puff Bridge lantern")
 
     def build(self):
         HALF, PLAZA = 144, 48

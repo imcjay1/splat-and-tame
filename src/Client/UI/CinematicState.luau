@@ -46,6 +46,23 @@ function CinematicState.left(): number?
 	return leftAt
 end
 
+-- cine1 (Cameron, 22 Dec: "it doesnt turn rainbow in the animation, it waits until after"): the reveal itself turned
+-- this pet Gold, Rainbow or Cosmic, so the luck popup above it afterwards would only say it twice.
+local tierDone: { [string]: boolean } = {}
+local tierOrder: { string } = {}
+function CinematicState.showTier(uid: string)
+	if not tierDone[uid] then
+		tierDone[uid] = true
+		table.insert(tierOrder, uid)
+		if #tierOrder > 32 then
+			tierDone[table.remove(tierOrder, 1) :: string] = nil
+		end
+	end
+end
+function CinematicState.tierShown(uid: any): boolean
+	return type(uid) == "string" and tierDone[uid] == true
+end
+
 function CinematicState.wait(uid: string, on: boolean)
 	local n = (waiting[uid] or 0) + (if on then 1 else -1)
 	waiting[uid] = if n > 0 then n else nil :: any

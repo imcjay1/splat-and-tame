@@ -201,7 +201,9 @@ t.test("3: no tutorial step sends a new player more than ~40 studs from the pad 
 	t.ok(not HomeStart.gateFromHome(home, 3, false, 5), "only the tutorial gate")
 	t.ok(not HomeStart.gateFromHome(home, 2, true, 5), "only during the tutorial")
 	t.ok(has(read("src/Server/Data/Handlers.luau"), "HomeStart.gateFromHome("), "the UnlockStage handler allows it")
-	t.ok(has(read("src/Client/Retention/Retention.client.luau"), "StageActions.unlock(nxt.id)"), "a goal-card tap opens it")
+	t.ok(has(read("src/Client/Retention/Retention.client.luau"), "StageActions.unlock(gate.id)"), "a goal-card tap opens it")
+	t.ok(has(read("src/Client/Onboarding/Director.luau"), "not FirstGate.ready()"), "the arrow waits until the tap can pay")
+	t.ok(has(read("src/Client/StatTree/TreeController.luau"), "panelAllowed(\"skills\")"), "the points badge never shows while the panel is shut")
 end)
 
 ------------------------------------------------------------------------ 4
