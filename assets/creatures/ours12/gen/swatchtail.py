@@ -45,7 +45,7 @@ def build(K=K):
     for i, n in enumerate(CARDS):
         c.bone(n, "Rivet", (0, 9.5 + i, PV[2]), free=True); base = K["c%d" % i]; c.rest[n] = (0, (i - 3) * STEP, 0)
         for x in range(-5, 5):
-            for z in range(PV[2] - 3, 36):
+            for z in range(PV[2] - 3, 35):
                 X = abs(x + .5); h = z - PV[2]
                 if h < 6 and X > 2.2 + max(0, h + 2) * .34: continue       # narrow at the rivet
                 if z > 33 and X > 4 - (z - 34) * 1.0 + (z == 34) * 0: continue
@@ -59,7 +59,7 @@ def build(K=K):
                     elif hsh(x, z, i) < .08: col = lt(col, .25)
                 c.put(n, (x, 9 + i, z), col)
     c.eyes("Head", 19, sep=3, w=4, h=4, cheek=K["cheek"], lid=K["teal"]); c.dab("Body", 0, 1, -2, 7, [K["dab"], K["dab2"]], ((0, 0), (1, 0), (0, 1), (1, 1), (0, -1), (2, 1)))
-    return c.ground()
+    c.ground(); c.top = 35; return c          # the cards are the tallest thing on him
 
 # ------------------------------------------------------------------ motion
 def fan(p, k, tilt=0.):
@@ -115,5 +115,6 @@ def reveal(t):
 TOL = (1 / 140, 2.4)
 CLIPS = dict(Idle=dict(fn=idle, len=8.0, loop=True, fps=15, tol=(1 / 160, 2.0)), Walk=dict(fn=walk, len=.9, loop=True, fps=20, tol=(1 / 200, 1.6)), Run=dict(fn=run, len=.42, loop=True, fps=24, tol=(1 / 200, 1.6), wind=(0, 700, 0)), Eat=dict(fn=eat, len=1.2, loop=False, fps=20),
     Celebrate=dict(fn=celebrate, len=1.35, loop=False, fps=20), Spawn=dict(fn=spawn, len=.95, loop=False, fps=20, under=True), Trick=dict(fn=trick, len=4.2, loop=False, fps=20, tol=TOL), Reveal=dict(fn=reveal, len=4.6, loop=False, fps=20, tol=TOL))
+CLIPS = slim(CLIPS)
 HERO = ("Reveal", 4.4, -24, 8); ZOOM = .82
 def pose0(c): return frames(c, CLIPS["Idle"], 15)[0]

@@ -87,6 +87,6 @@ if __name__ == "__main__":
         for b in c.park: W[b] = W[b] if getattr(m, "ICON_LOOSE", False) else T4((0, 0, -9999))
         st = Studio([(c, W, (0, 0, 0), None)], 800, 20, clear=True); st.reach = R_ or st.reach; st.shoot(TMP + "/i.png", yaw=yaw, pitch=pitch, zoom=.72); outline(TMP + "/i.png", D + "_Icon.png")
     if "clips" in what:
-        kw = dict(veil=getattr(m, "veil", None), skin2=c.bake(m.build(dict(m.K, **m.COATS["CoatViolet"]))) if hasattr(m, "COATS") else None, reach=R_, zoom=getattr(m, "ZOOM", 1.) * .82, yaw=-28)
+        kw = dict(veil=getattr(m, "veil", None), skin2=c.bake(m.build(dict(m.K, **m.COATS["CoatViolet"]))) if hasattr(m, "COATS") else None, reach=R_, zoom=getattr(m, "STRIP", getattr(m, "ZOOM", 1.) * .82), yaw=-28)
         strip(c, m.CLIPS, "Trick", "%s/%s_trick.png" % (SHOW, c.cid), 18, cols=6, size=320, **kw); strip(c, m.CLIPS, "Reveal", "%s/%s_reveal.png" % (SHOW, c.cid), 18, cols=6, size=320, **kw)
         ims = []; [ims.extend(strip(c, m.CLIPS, k, None, 10, size=230, **dict(kw, yaw=-55 if k in ("Walk", "Run") else -28))) for k in ("Idle", "Walk", "Run", "Eat", "Celebrate", "Spawn")]; sheet(ims, "%s/%s_clips.png" % (SHOW, c.cid), 10)
