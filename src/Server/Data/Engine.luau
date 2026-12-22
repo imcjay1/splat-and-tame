@@ -2338,7 +2338,7 @@ function Engine.create(deps: Deps)
 			"copies", "level", "xp", "tree", "bonusPoints", "milestones", "rush", "weekly", "onboarding", "unlockSeen",
 			"unlockBaseline", "pods", "lastOnlineAt", "stamps",
 			-- pass 9 (QA pass 9, v144: the blaster state stayed stale on the client after a reset)
-			"achievements", "title", "alphasTamed", "spin", "bonuses", "hatch", "nest", "blasters", "luck", "passes",
+			"achievements", "title", "alphasTamed", "spin", "bonuses", "hatch", "nest", "blasters", "luck", "passes", "store",
 		} do
 			touch(s, path)
 		end
@@ -2359,6 +2359,9 @@ function Engine.create(deps: Deps)
 		s.data.level, s.data.xp, s.data.bonusPoints = 1, 0, 0
 		s.currentStage = nil
 		s.shopRestockId = -1
+		if E.refreshPasses ~= nil then
+			E.refreshPasses(s) -- robux12: the animals of passes they still own come straight back
+		end
 		emit(s, "CoinsChanged", { coins = 0, delta = 0, reason = "Rebirth" })
 	end
 

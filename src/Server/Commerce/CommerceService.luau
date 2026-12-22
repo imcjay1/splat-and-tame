@@ -109,7 +109,7 @@ local function viewOf(s: any): StoreView.View
 	local live = E.storeLive(s)
 	local st = E.store(s)
 	return {
-		owned = live.owned, trial = live.trial, restricted = live.restricted, pulls = st.pod.pulls, day = st.day, now = os.time(),
+		owned = live.owned, trial = live.trial, restricted = live.restricted, pulls = st.pod.pulls, day = st.day, tickets = st.tickets, now = os.time(),
 		offlineOffer = st.offlineOffer, hasModel = hasModel, dev = devOpen(),
 	}
 end

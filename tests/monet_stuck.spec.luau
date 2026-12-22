@@ -2,7 +2,6 @@
 -- GateStuck detection timing and the GateStuck offer rules (world spec 4.5 item 9).
 local t = require("./lib/t")
 local S = require("../src/Server/Commerce/StuckLogic")
-local O = require("../src/Server/Commerce/OfferLogic")
 local Economy = require("../src/Shared/Config/Economy")
 local Contract = require("../src/Shared/Contracts/Analytics")
 
@@ -103,48 +102,10 @@ t.test("nearest picks the closest gate in radius and ignores free gates", functi
 end)
 
 -------------------------------------------------------------------- offer
-local offerCfg = O.fromEconomy(Economy.offers)
-local allSale = { DoubleCoins = true, BiggerPen = true }
-
-local function readyState(): O.State
-	local s = O.newState(0)
-	O.notePenFull(s)
-	return s
-end
-
-t.test("GateStuck offer names the Economy offerId", function()
-	t.eq(offerCfg.gateStuckOfferId, "DoubleCoins")
-	t.eq(O.tryOffer(readyState(), offerCfg, 600, "GateStuck", {}, allSale), "DoubleCoins")
-end)
-
-t.test("GateStuck respects the minimum minutes played", function()
-	local s = readyState()
-	t.eq(O.tryOffer(s, offerCfg, 479, "GateStuck", {}, allSale), nil, "8 minutes minus one second")
-	t.eq(O.tryOffer(s, offerCfg, 480, "GateStuck", {}, allSale), "DoubleCoins")
-end)
-
-t.test("GateStuck respects pen full", function()
-	t.eq(O.tryOffer(O.newState(0), offerCfg, 9999, "GateStuck", {}, allSale), nil)
-end)
-
-t.test("GateStuck shares the offer cooldown with every other offer", function()
-	local s = readyState()
-	t.eq(O.tryOffer(s, offerCfg, 600, "PenFull", {}, allSale), "BiggerPen")
-	t.eq(O.tryOffer(s, offerCfg, 1199, "GateStuck", {}, allSale), nil, "inside the 10 minute cooldown")
-	t.eq(O.tryOffer(s, offerCfg, 1200, "GateStuck", {}, allSale), "DoubleCoins")
-	t.eq(O.tryOffer(s, offerCfg, 1500, "GateStuck", {}, allSale), nil, "and it starts a new cooldown")
-end)
-
-t.test("GateStuck is skipped when 2x Coins is owned or not for sale", function()
-	local s = readyState()
-	t.eq(O.tryOffer(s, offerCfg, 600, "GateStuck", { DoubleCoins = true }, allSale), nil)
-	t.eq(O.tryOffer(s, offerCfg, 600, "GateStuck", {}, { BiggerPen = true }), nil, "robloxId 0 never offered")
-	t.eq(s.lastOfferAt, nil, "a refused offer does not start the cooldown")
-end)
-
-t.test("PetSlots counts as a pass for ownership", function()
-	t.eq(O.pickOffer("GateStuck", { PetSlots = true }, { PetSlots = true }, "PetSlots"), nil)
-	t.eq(O.pickOffer("GateStuck", {}, { PetSlots = true }, "PetSlots"), "PetSlots")
+-- robux12: which item, and when a pop-up may show at all, is Commerce/OfferLogic (tests/robux12_rules.spec.luau).
+t.test("the gate moment offers the item Economy names", function()
+	local Store = require("../src/Shared/Config/Store") :: any
+	t.eq(Store.offers.moments.GateStuck[1], (Economy :: any).offers.gateStuck.offerId)
 end)
 
 t.test("GateStuck is a contract custom event with one field", function()

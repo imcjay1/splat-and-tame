@@ -56,7 +56,7 @@ local function relClose(a: number, b: number, tol: number): boolean
 end
 
 -- robux12: the Robux store. What would sell something wrong or never deliver it is caught here, before a player pays.
-function Schema.validateStore(store: any, animals: any, products: { any }, creatures: { any }, islands: { any }, err: (string, ...any) -> ())
+function Schema.validateStore(store: any, animals: any, products: { any }, creatures: { any }, err: (string, ...any) -> ())
 	local byId: { [string]: any } = {}
 	for _, p in products do
 		byId[p.id] = p
@@ -103,7 +103,7 @@ function Schema.validateStore(store: any, animals: any, products: { any }, creat
 	if not (store.exclusives.penShareCap > 0 and store.exclusives.penShareCap <= 1) then
 		err("Store.exclusives.penShareCap: 0 to 1")
 	end
-	-- animals: unknown to every free pool, on a pretend island, and never a luck pet
+	-- animals: unknown to every free pool, at home, and never a luck pet
 	local known: { [string]: boolean }, free: { [string]: boolean } = {}, {}
 	for _, cr in creatures do
 		free[cr.id] = true
@@ -119,10 +119,8 @@ function Schema.validateStore(store: any, animals: any, products: { any }, creat
 		if not (a.coinShare > 0 and a.coinShare <= 3) then
 			err("StoreAnimals.%s: coinShare", a.id)
 		end
-		for _, isle in islands do
-			if isle.id == a.island then
-				err("StoreAnimals.%s: island must not be a real one", a.id)
-			end
+		if a.island ~= "Home" then
+			err("StoreAnimals.%s: island must be Home, where nothing spawns and no gate counts species", a.id)
 		end
 	end
 	for pass, animal in store.passAnimals do
@@ -1486,7 +1484,7 @@ function Schema.validate(c: Config): { string }
 
 	-- robux12 store (absent in configs built before it)
 	if (c :: any).Store ~= nil then
-		Schema.validateStore((c :: any).Store, (c :: any).StoreAnimals, c.Products, c.Creatures, c.Islands, err)
+		Schema.validateStore((c :: any).Store, (c :: any).StoreAnimals, c.Products, c.Creatures, err)
 	end
 
 	-- Badges

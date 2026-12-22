@@ -207,6 +207,7 @@ export type StoreState = {
 	coinsBought: boolean, -- has ever bought coins (their coin pods are then paid random items)
 	offlineOffer: number, -- coins Double it would add now; 0 = nothing to double
 	day: { utc: number, robux: number, counts: { [string]: number } }, -- repeatables bought this UTC day
+	tickets: { [string]: number }, -- gate tickets bought, by product id (Config.Store.gateTicketsPerIsland)
 	offers: { day: number, shown: number, lastAt: number, items: { [string]: OfferItem }, seen: { [string]: boolean } },
 }
 PlayerData.RECEIPTS_KEPT = 300
@@ -262,7 +263,7 @@ end
 function PlayerData.emptyStore(): StoreState
 	return {
 		animals = {}, pod = { pulls = {} }, tokens = {}, gifted = {}, giftsSeen = {}, giftsOut = {}, giftIntent = nil, gateIntent = nil,
-		onceGranted = {}, trials = {}, coinsBought = false, offlineOffer = 0, day = { utc = 0, robux = 0, counts = {} },
+		onceGranted = {}, trials = {}, coinsBought = false, offlineOffer = 0, day = { utc = 0, robux = 0, counts = {} }, tickets = {},
 		offers = { day = 0, shown = 0, lastAt = 0, items = {}, seen = {} },
 	}
 end
@@ -679,6 +680,9 @@ function PlayerData.normaliseStore(data: any)
 	out.tokens = cleanMap(raw.tokens, 40, function(v)
 		return if type(v) == "number" and v == v and v >= 1 then math.min(1e6, math.floor(v)) else nil
 	end)
+	out.tickets = cleanMap(raw.tickets, 40, function(v)
+		return wholeNumber(v, 0, 1000)
+	end)
 	out.gifted = cleanMap(raw.gifted, 40, trueOnly)
 	out.onceGranted = cleanMap(raw.onceGranted, 40, trueOnly)
 	out.trials = cleanMap(raw.trials, 40, trueOnly)
@@ -965,6 +969,7 @@ export type StoreClient = {
 	tokens: { [string]: number },
 	offlineOffer: number,
 	day: { utc: number, robux: number, counts: { [string]: number } },
+	tickets: { [string]: number },
 	podsBlocked: boolean, -- coin pods are refused: a restricted player who has bought coins
 	paidIds: { [string]: boolean }, -- passes this player paid for one by one (not gifts, not the Paintbox)
 	penFull: boolean, -- the pen has been full at least once: the hub's store podiums may appear
@@ -1060,7 +1065,7 @@ function PlayerData.storeForClient(st: StoreState?, live: { [string]: any }?): S
 		owned = table.clone(l.owned or {}), trial = table.clone(l.trial or {}), paidIds = table.clone(l.paid or {}),
 		restricted = l.restricted ~= false, policyKnown = l.policyKnown == true, podsBlocked = l.podsBlocked == true,
 		animals = animals, pod = { pulls = table.clone(s.pod.pulls) }, tokens = table.clone(s.tokens), offlineOffer = s.offlineOffer,
-		day = { utc = s.day.utc, robux = s.day.robux, counts = table.clone(s.day.counts) }, penFull = s.offers.seen.PenFull == true,
+		day = { utc = s.day.utc, robux = s.day.robux, counts = table.clone(s.day.counts) }, tickets = table.clone(s.tickets), penFull = s.offers.seen.PenFull == true,
 	}
 end
 

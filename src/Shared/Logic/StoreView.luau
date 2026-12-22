@@ -5,6 +5,7 @@
 -- view (built by Client/UI/Store/StoreState and Server/Commerce/CommerceService):
 --   owned, trial   { [passId]: true }       restricted  boolean (may not buy random items)
 --   pulls          premium pod pulls        day         { utc, robux, counts }   now  server time (os.time)
+--   tickets        gate tickets bought, by product id
 --   offlineOffer   coins Double it adds     hasModel    (modelKey) -> boolean
 --   dev            Studio only: items without a Roblox id behave as if they had one
 --
@@ -17,6 +18,7 @@ export type View = {
 	pulls: { string },
 	day: { utc: number, robux: number, counts: { [string]: number } },
 	now: number,
+	tickets: { [string]: number },
 	offlineOffer: number,
 	hasModel: (string) -> boolean,
 	dev: boolean?,
@@ -64,10 +66,6 @@ local function today(view: View): (number, { [string]: number })
 	return view.day.robux, view.day.counts
 end
 
-function StoreView.countKey(id: string): string
-	return if string.sub(id, 1, 10) == "GateTicket" then "GateTicket" else id
-end
-
 -- Has the player had plenty of this today? price = what it costs (0 when unknown).
 function StoreView.stopped(store: any, view: View, id: string, price: number): boolean
 	local g = store.grants[id]
@@ -78,9 +76,8 @@ function StoreView.stopped(store: any, view: View, id: string, price: number): b
 	if store.dailyRobuxStop > 0 and robux + math.max(0, price) > store.dailyRobuxStop then
 		return true
 	end
-	local key = StoreView.countKey(id)
-	local max = store.dailyCounts[key]
-	return max ~= nil and (counts[key] or 0) >= max
+	local max = store.dailyCounts[id]
+	return max ~= nil and (counts[id] or 0) >= max
 end
 
 function StoreView.state(cfg: any, podLogic: any, view: View, id: string): string
@@ -129,6 +126,9 @@ function StoreView.state(cfg: any, podLogic: any, view: View, id: string): strin
 		if st.complete then
 			return "done"
 		end
+	end
+	if string.sub(id, 1, 10) == "GateTicket" and (view.tickets[id] or 0) >= store.gateTicketsPerIsland then
+		return "hidden" -- this island's ticket has been sold to them; coins open the rest
 	end
 	if id == "OfflineDouble" and view.offlineOffer <= 0 then
 		return "hidden"

@@ -53,6 +53,9 @@ local Store = {
 		L = { minutes = 100, gates = 4.2 },
 	} :: { [string]: { minutes: number, gates: number } },
 	offlineDouble = { minSecondsAway = 1800, maxGates = 4.2 },
+	-- Gate tickets sold per island, ever. More than one and a buyer of everything reaches Storm_20 in under 12 hours of
+	-- play (three a day: 5 hours; tests/robux12_pacing.spec.luau).
+	gateTicketsPerIsland = 1,
 	giftWaitSeconds = 900, -- a gift choice waits this long for its receipt
 
 	-- What each repeatable puts in the save. Tokens are banked first and used second, so a purchase can never be lost to
@@ -85,7 +88,7 @@ local Store = {
 	} :: { [string]: { [string]: any } },
 
 	-- Purchases of one item a player may make per UTC day (server-kept, checked before the prompt).
-	dailyCounts = { GateTicket = 3, CoinHaulL = 3 } :: { [string]: number },
+	dailyCounts = { CoinHaulL = 3 } :: { [string]: number },
 	-- Items whose result is random or that change the odds of something random: the odds page is opened first, and a
 	-- player who may not buy random items is treated by Logic/StoreView.restrictedView.
 	random = { MasterpiecePod = true, MasterpieceSet = true, LuckySplat1 = true, LuckySplat5 = true, LuckBoost30 = true, LuckBoost120 = true,

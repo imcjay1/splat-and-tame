@@ -377,6 +377,7 @@ function StoreRules.install(E: Dict, host: Dict)
 			addToken(s, g.token, g.count)
 			result.token, result.count = g.token, g.count
 			if string.sub(g.token, 1, 4) == "Gate" then
+				data.tickets[productId] = (data.tickets[productId] or 0) + 1
 				local want = data.gateIntent
 				data.gateIntent = nil
 				if want ~= nil then
@@ -422,8 +423,7 @@ function StoreRules.install(E: Dict, host: Dict)
 		if g.kind ~= "Gift" then
 			local day = E.storeDay(s, ctx.now)
 			day.robux += robux
-			local key = if string.sub(productId, 1, 10) == "GateTicket" then "GateTicket" else productId
-			day.counts[key] = (day.counts[key] or 0) + 1
+			day.counts[productId] = (day.counts[productId] or 0) + 1
 		end
 		emit(s, "StoreGranted", { result = result, robux = robux })
 		return { ok = true, code = "Ok", data = result }

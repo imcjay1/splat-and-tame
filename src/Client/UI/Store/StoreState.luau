@@ -49,9 +49,9 @@ function StoreState.store(): any
 end
 
 function StoreState.view(): StoreView.View
-	local st = StoreState.store() or { owned = {}, trial = {}, restricted = true, pod = { pulls = {} }, day = { utc = 0, robux = 0, counts = {} }, offlineOffer = 0 }
+	local st = StoreState.store() or { owned = {}, trial = {}, restricted = true, pod = { pulls = {} }, day = { utc = 0, robux = 0, counts = {} }, tickets = {}, offlineOffer = 0 }
 	return {
-		owned = st.owned, trial = st.trial, restricted = st.restricted, pulls = st.pod.pulls, day = st.day, now = math.floor(ClientState.serverNow()),
+		owned = st.owned, trial = st.trial, restricted = st.restricted, pulls = st.pod.pulls, day = st.day, tickets = st.tickets, now = math.floor(ClientState.serverNow()),
 		offlineOffer = st.offlineOffer, hasModel = hasModel, dev = Prices.devOpen(),
 	}
 end

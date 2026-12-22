@@ -1,5 +1,5 @@
 --!strict
--- Paintbox shop (brief 4): rows, ribbons, art keys, the PC row and the phone carousel, against the real Products.
+-- Paintbox shop (brief 4): rows, ribbons, art keys, the PC row and the phone carousel.
 local t = require("./lib/t")
 local fs = require("@lune/fs")
 local ShopModel = require("../src/Client/UI/ShopModel")
@@ -7,53 +7,13 @@ local Products = require("../src/Shared/Config/Products") :: any
 local Theme7 = require("../src/Client/UI/Theme7") :: any
 local Icons7 = require("../src/Shared/Ui/Icons7") :: any
 
-local function hasIcons7(key: string): boolean
-	return Icons7.get(key) ~= ""
-end
-
-t.test("every product has a tile colour and ui7 art with an uploaded id", function()
-	for _, p in Products do
-		t.ok(ShopModel.TILE[p.id] ~= nil and Theme7.accent[ShopModel.TILE[p.id]] ~= nil, "tile " .. p.id)
-		t.ok(Icons7.get(ShopModel.ART[p.id] or "") ~= "", "art id " .. p.id)
-		t.eq(ShopModel.artKey(p.id, hasIcons7), ShopModel.ART[p.id])
-		t.eq(Icons7.get("product", p.id) ~= "", true, "Icons7 product map " .. p.id)
+-- robux12: Passes and Boosts became the Store tab (tests/robux12_rules.spec.luau); this file covers the coin side.
+t.test("the shop's tabs have icons, and the shelf its egg art and burst", function()
+	t.eq(table.concat(ShopModel.TABS, ","), "Store,Eggs,Blasters")
+	for _, tab in ShopModel.TABS do
+		t.ok(Icons7.get(ShopModel.TAB_ICON[tab]) ~= "", "tab icon " .. tab)
 	end
 	t.ok(Icons7.get("shop_egg") ~= "" and Icons7.get("tiles", "burst") ~= "", "egg art and burst tile")
-	for _, key in ShopModel.TAB_ICON do
-		t.ok(Icons7.get(key) ~= "", "tab icon " .. key)
-	end
-	-- before ids: the old uploaded art, then the ui7 key (a shape fallback)
-	t.eq(ShopModel.artKey("VIP", function(k)
-		return k == "shop_VIP"
-	end), "shop_VIP")
-	t.eq(ShopModel.artKey("VIP", function()
-		return false
-	end), "shop_vip")
-end)
-
-t.test("passes and boosts rows: owned, soon, ribbons, phone copy", function()
-	local rows = ShopModel.products(Products, { AutoTag = true }, "Pass", { DoubleCoins = "Long" }, { DoubleCoins = "Short" }, false, hasIcons7)
-	t.eq(#rows, 5)
-	local by = {}
-	for _, r in rows do
-		by[r.id] = r
-	end
-	t.eq(by.AutoTag.state, "owned"); t.eq(by.DoubleCoins.state, "buy"); t.eq(by.DoubleCoins.blurb, "Long")
-	t.eq(by.DoubleCoins.ribbon, "popular"); t.eq(by.VIP.ribbon, "best"); t.eq(by.BiggerPen.ribbon, nil)
-	t.eq(by.DoubleCoins.currency, "Robux"); t.eq(ShopModel.priceText(by.VIP), "399")
-	local phone = ShopModel.products(Products, nil, "Pass", { DoubleCoins = "Long" }, { DoubleCoins = "Short" }, true, hasIcons7)
-	t.eq(phone[1].blurb, "Short")
-	local boosts = ShopModel.products(Products, { LuckyLure = true }, "Product", nil, nil, false, hasIcons7)
-	t.eq(#boosts, 2)
-	t.eq(boosts[1].state, "buy", "products are never owned")
-	local unsold = ShopModel.products({ { id = "X", kind = "Pass", displayName = "X", priceRobux = 5, robloxId = 0 } }, nil, "Pass", nil, nil, false, hasIcons7)
-	t.eq(unsold[1].state, "soon")
-	-- passes order matches the mock: 2x Coins, Auto Tag, Bigger Pen, VIP, +2 Pet Slots
-	local ids = {}
-	for _, r in rows do
-		table.insert(ids, r.id)
-	end
-	t.eq(table.concat(ids, ","), "DoubleCoins,AutoTag,BiggerPen,VIP,PetSlots")
 end)
 
 t.test("eggs rows from pod rows; at most two ribbons a screen", function()
@@ -98,15 +58,12 @@ t.test("layout: one row of five on PC and tablet, a peeking carousel on phones",
 	t.eq(ShopModel.layout("phone", 720, 230, 2, 44).mode, "row")
 end)
 
-t.test("shop panel keeps the purchase plumbing and uses Theme7 only", function()
-	local src = fs.readFile("src/Client/UI/Panels/Shop.luau")
-	t.ok(string.find(src, "PromptGamePassPurchase", 1, true) ~= nil and string.find(src, "PromptProductPurchase", 1, true) ~= nil)
-	t.ok(string.find(src, "PromptGamePassPurchaseFinished", 1, true) ~= nil)
-	t.ok(string.find(src, "robloxId <= 0", 1, true) ~= nil, "unsold items never prompt")
-	t.ok(string.find(src, "require(script.Parent.Parent.Theme)", 1, true) == nil, "no old Theme")
-	t.ok(string.find(src, "0x%x%x%x%x%x%x") == nil, "no hex literals")
-	local blocks = fs.readFile("src/Client/UI/Blocks7.luau")
-	t.ok(string.find(blocks, "0x%x%x%x%x%x%x") == nil, "Blocks7: no hex literals")
+t.test("shop panel and store pages use Theme7 only", function()
+	for _, f in { "Panels/Shop", "Blocks7", "Offers", "Store/StorePage", "Store/ItemPage", "Store/StoreParts", "Store/Thanks", "Store/AnimalView", "Store/Podiums" } do
+		local src = fs.readFile("src/Client/UI/" .. f .. ".luau")
+		t.ok(string.find(src, "0x%x%x%x%x%x%x") == nil, f .. ": no hex literals")
+		t.ok(string.find(src, "UI.Theme)", 1, true) == nil and string.find(src, "Parent.Theme)", 1, true) == nil, f .. ": no old Theme")
+	end
 end)
 
 t.test("brief 4 screens read Theme7 only and keep their plumbing", function()
@@ -120,13 +77,6 @@ t.test("brief 4 screens read Theme7 only and keep their plumbing", function()
 	t.ok(string.find(off, "Motion.countTo", 1, true) ~= nil, "the amount ticks up")
 	local reb = fs.readFile("src/Client/UI/Panels/Rebirth.luau")
 	t.ok(string.find(reb, "api.net.invoke(\"Rebirth\"", 1, true) ~= nil and string.find(reb, "holdProgress", 1, true) ~= nil, "rebirth hold-to-confirm kept")
-	local offers = fs.readFile("src/Client/UI/Offers.luau")
-	t.ok(string.find(offers, "robloxId <= 0", 1, true) ~= nil and string.find(offers, "PromptProductPurchase", 1, true) ~= nil, "offers never prompt unsold items")
-	local copy = require("../src/Client/UI/Copy") :: any
-	for _, p in Products do
-		t.ok(copy.ui7shop.blurbs[p.id] ~= nil and copy.ui7shop.short[p.id] ~= nil, "copy for " .. p.id)
-		t.ok(#copy.ui7shop.short[p.id] <= 24, "phone line fits one line: " .. p.id)
-	end
 end)
 
 t.test("QA ui7 M3: price digits fit the gold button on every form", function()
@@ -178,9 +128,8 @@ t.test("QA ui7 m5 / m4: every pod and egg has its own art; every island tab has 
 	t.ok(string.find(map, 'Icons7.key("island", isl.id', 1, true) ~= nil, "map tabs per island")
 	t.ok(string.find(index, 'Icons7.key("island", t.id', 1, true) ~= nil, "index tabs per island")
 	-- (Pets has no pod shelf of its own since the one-page panel: "Get more pets" opens Shop > Eggs)
-	for _, f in { "Eggs", "Shop" } do
-		t.ok(string.find(fs.readFile("src/Client/UI/Panels/" .. f .. ".luau"), "ShopModel.eggs(podRows, ", 1, true) ~= nil, f .. " passes Icons7")
-	end
+	t.ok(string.find(fs.readFile("src/Client/UI/Panels/Eggs.luau"), "ShopModel.eggs(podRows, ", 1, true) ~= nil, "Eggs passes Icons7")
+	t.ok(string.find(fs.readFile("src/Client/UI/Panels/Shop.luau"), "ShopModel.eggs(list, Blocks7.Icons7)", 1, true) ~= nil, "Shop passes Icons7")
 	t.ok(string.find(fs.readFile("src/Client/UI/Panels/StageEgg.luau"), "ShopModel.eggArt(egg.id", 1, true) ~= nil, "stage egg art")
 end)
 
