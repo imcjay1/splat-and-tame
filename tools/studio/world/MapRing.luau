@@ -241,6 +241,39 @@ local function clone(m: Instance?, cf: CFrame, parent: Instance, name: string): 
 	return c
 end
 
+-- What a landing stands on: the hub's lawn piece at three quarters (72 studs) over a floating rock, the kit's sky rock
+-- made large. Safe to run again on its own.
+function R.bases(): string
+	local h = hub()
+	local lawn = kitChild(h.Art, "H_Lawn_A") :: Model
+	local rock = kitChild(h.Underside, "K_SkyRock_M_A") :: Model
+	assert(lawn and rock, "MapRing: no lawn or sky rock to copy")
+	for _, id in ORDER do
+		local A = ARMS[id]
+		local m = h.Arms["Arm_" .. id]
+		for _, n in { "Rock", "Lawn" } do
+			local old = m:FindFirstChild(n)
+			while old do
+				old:Destroy()
+				old = m:FindFirstChild(n)
+			end
+		end
+		local top = clone(lawn, A, m, "Lawn") :: Model
+		top:ScaleTo(top:GetScale() * LAND / 96)
+		local cf, size = top:GetBoundingBox()
+		top:PivotTo(CFrame.new((A * CFrame.new(0, -size.Y / 2 - 0.02, -LAND / 2 - 4)).Position - cf.Position) * top:GetPivot())
+		local under = clone(rock, A, m, "Rock") :: Model
+		for _, p in under:GetDescendants() do
+			if p:IsA("BasePart") then
+				p.Size = Vector3.new(p.Size.X * 2.9, p.Size.Y * 2.3, p.Size.Z * 2.9)
+			end
+		end
+		local ucf, us = under:GetBoundingBox()
+		under:PivotTo(CFrame.new((A * CFrame.new(0, -us.Y / 2 - size.Y * 0.6, -LAND / 2 - 4)).Position - ucf.Position) * under:GetPivot())
+	end
+	return "4 landings based"
+end
+
 local function arms(out: { string })
 	local h = hub()
 	local ground: BasePart, prop: BasePart, fall: BasePart
@@ -255,11 +288,10 @@ local function arms(out: { string })
 	end
 	local span = h:FindFirstChild("Pattern_B_BridgeGrand_32_A")
 	local lantern = h:FindFirstChild("Pattern_H_Lantern_A")
-	local bastion = kitChild(h.Underside, "T_Rock_Bastion_H32_C")
 	local lip = kitChild(h.Underside, "T_Rock_Lip_8_C")
 	local street = h.Paving.Street :: BasePart
 	local line = h.Paving.StreetLine :: BasePart
-	assert(span and lantern and bastion and lip and ground and prop and fall, "MapRing: a pattern piece is missing")
+	assert(span and lantern and lip and ground and prop and fall, "MapRing: a pattern piece is missing")
 	local lipAt = ARMS.Meadow:ToObjectSpace((lip :: Model):GetPivot())
 	local cfg = islands()
 
@@ -300,8 +332,7 @@ local function arms(out: { string })
 		col.Name = "Collision"
 		col.Parent = m
 
-		-- the landing: a rock bastion like the hub's corners, paved, walled at the sides, open to the hub and the bridge
-		clone(bastion, A * CFrame.new(0, 0, -LAND / 2 - 2), m, "Rock")
+		-- the landing: lawn on a floating rock (bases), paved, walled at the sides, open to the hub and the bridge
 		box(ground, col, A * CFrame.new(0, -2, -(LAND + 8) / 2), V(WIDE * 2, 4, LAND - 8))
 		for _, s in { -1, 1 } do
 			box(fall, col, A * CFrame.new(s * (WIDE + 0.5), 6, -(LAND + 8) / 2), V(1, 12, LAND - 8))
@@ -336,6 +367,7 @@ local function arms(out: { string })
 		task.wait()
 	end
 	fall:Destroy()
+	R.bases()
 
 	-- the hub's rim stones where the landings meet it, and anything loose standing on the arms
 	local moved = 0
