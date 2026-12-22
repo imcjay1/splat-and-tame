@@ -42,6 +42,12 @@ function FeatureGateClient.wordless(): boolean
 	return FeatureGate.earlyPhase(ClientState.get())
 end
 
+-- first10: the first six stages, while the HUD's buttons are still arriving (the last ones at stage 6).
+function FeatureGateClient.firstStages(): boolean
+	local s = ClientState.get()
+	return s ~= nil and (s.highestStage or 1) <= 6
+end
+
 function FeatureGateClient.hudVisible(slotId: string): boolean
 	return FeatureGate.hudVisible(ClientState.get(), slotId)
 end

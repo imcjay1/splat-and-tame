@@ -79,6 +79,10 @@ t.test("the first stages' unlock panel shows only what the player can go and use
 	t.eq(few[1].key, "stage:Meadow_02")
 	t.eq(few[2].key, "feature:Quests")
 	t.eq(#Model.early({}, onHud), 0)
+	local src = fs.readFile("src/Client/UI/UnlockSummary.luau")
+	t.ok(string.find(src, "if FeatureGateClient.firstStages() then", 1, true) ~= nil, "until the last button has come")
+	local hud = fs.readFile("src/Client/UI/Hud.luau")
+	t.ok(string.find(hud, '"Quests", ClientState.get()) and not FeatureGateClient.wordless()', 1, true) ~= nil, "no open quest list yet")
 end)
 
 t.test("while the first gate is out of reach the arrow leads to the next animal", function()

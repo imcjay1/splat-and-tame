@@ -578,7 +578,7 @@ local function collect(item: Present.Item): boolean
 	if type(tiles) ~= "table" or #tiles == 0 then
 		return false
 	end
-	if FeatureGateClient.wordless() then
+	if FeatureGateClient.firstStages() then
 		local few = Model.early(tiles :: any, onHud)
 		if #few == 0 then -- nothing worth stopping a new player for: over before it started
 			if item.summaryClosed then
