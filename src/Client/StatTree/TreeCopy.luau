@@ -104,6 +104,8 @@ TreeCopy.radial = { Blaster = "Splat", Taming = "Tame", Fortune = "Coins", Compa
 TreeCopy.ui = {
 	points = "Skill points",
 	pointsShort = "pts",
+	lockedLevel = "Level {level}", -- a tap on the level badge before Skills opens
+	lockedGate = "Gate first",
 	noPoints = "Level up to earn skill points",
 	spent = "{spent} spent in {branch}",
 	rank = "Rank {rank}/{max}",

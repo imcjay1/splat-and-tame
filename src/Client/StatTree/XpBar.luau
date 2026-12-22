@@ -14,6 +14,7 @@ local UserInputService = game:GetService("UserInputService")
 local UI = script.Parent.Parent:WaitForChild("UI")
 local Audio = require(UI:WaitForChild("Audio"))
 local Deps = require(UI:WaitForChild("Deps"))
+local FeatureGateClient = require(UI:WaitForChild("FeatureGateClient")) :: any
 local Format = require(UI:WaitForChild("Format"))
 local HudSlots = require(UI:WaitForChild("HudSlots"))
 local Layout = require(UI:WaitForChild("Layout"))
@@ -188,9 +189,16 @@ local function build(parent: Instance)
 	})
 	pointsBadge = Ui.badge(holder)
 	widget.Activated:Connect(function()
-		-- QA4: a stray tap on the XP bar before Skills exists does nothing (no lock card), and after it opens the
-		-- tree only through OpenGuard (TreeController.open)
+		-- QA4: after Skills opens, a tap opens the tree only through OpenGuard (TreeController.open)
+		-- onb7 (Cameron: "nothing comes up when clicking my level"): before that it says what is missing
 		if not TreeController.featureOpen() then
+			Motion.shake(badgeFace.Parent, { amplitude = 3, flash = false })
+			Audio.play("denied", 0.4)
+			-- over the badge, not a toast: the tutorial holds toasts back
+			local c = TreeController.ctx()
+			local text = if c.level < c.unlockLevel then TreeCopy.render(TreeCopy.ui.lockedLevel, { level = c.unlockLevel }) else TreeCopy.ui.lockedGate
+			local at = badgeFace.AbsolutePosition + Vector2.new(badgeFace.AbsoluteSize.X / 2, -10)
+			Motion.floatText(at, text, VIOLET.top, { size = 20, hud = true })
 			return
 		end
 		Motion.punch(badgeFace.Parent, 0.1)
@@ -262,6 +270,7 @@ function XpBar.start()
 	HudSlots.onChanged(applyLayout)
 	Motion.popIn(widget, { delay = 0.4 })
 
+	FeatureGateClient.onChanged(refreshPoints) -- the first gate opens Skills, and with it the points badge
 	TreeController.onChanged(function()
 		play()
 		refreshPoints()

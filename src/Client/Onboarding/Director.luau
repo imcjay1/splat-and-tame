@@ -22,6 +22,7 @@ local Design4 = require(Shared:WaitForChild("Logic"):WaitForChild("Design4")) ::
 local UI = script.Parent.Parent:WaitForChild("UI")
 local Audio = require(UI:WaitForChild("Audio"))
 local ClientState = require(UI:WaitForChild("ClientState")) :: any
+local FirstGate = require(UI:WaitForChild("FirstGate")) :: any
 local Guide = require(UI:WaitForChild("Guide"))
 local CueArbiter = require(UI:WaitForChild("CueArbiter"))
 local Motion = require(UI:WaitForChild("Motion"))
@@ -348,6 +349,10 @@ local function startGuidance(view: Model.View, my: number)
 		local function rect(): Targets.Rect?
 			if panelOpen() then
 				return if inPanel then Targets.inPanel(inPanel) else nil
+			end
+			-- onb7: "tap this" only once the tap works; until then the card's own bar shows the coins coming in
+			if view.id == "OpenGate" and not FirstGate.ready() then
+				return nil
 			end
 			return Targets.hud(key)
 		end
