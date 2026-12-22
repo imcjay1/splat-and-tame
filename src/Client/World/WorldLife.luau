@@ -7,14 +7,12 @@
 -- meshes never collide (separate Collision parts do).
 
 local CollectionService = game:GetService("CollectionService")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Logic = require(script.Parent.WorldLifeLogic)
 local Centrepieces = require(script.Parent.Centrepieces)
 local FxKit = require(script.Parent.Parent:WaitForChild("Fx"):WaitForChild("FxKit")) :: any
-local Icons7 = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Ui"):WaitForChild("Icons7")) :: any
 
 local WorldLife = {}
 
@@ -141,51 +139,6 @@ local function drift(t: number)
 	end
 end
 
------------------------------------------------------------------------- the skyway gates: shut until the island is yours
-local ClientState: any = nil
-local gateLook: { [Instance]: boolean } = {}
-local function gates()
-	local roads = Workspace:FindFirstChild("Skyways")
-	if not roads then
-		return
-	end
-	if ClientState == nil then
-		local ok, m = pcall(function()
-			return require(script.Parent.Parent.UI.ClientState) :: any
-		end)
-		ClientState = if ok then m else false
-	end
-	local s = ClientState and ClientState.get()
-	local stages = if s then s.stages else nil
-	for _, road in roads:GetChildren() do
-		local bar = road:FindFirstChild("Barrier", true)
-		if bar and bar:IsA("BasePart") then
-			local open = stages ~= nil and stages[bar:GetAttribute("StageId")] == true
-			if gateLook[bar] ~= open then
-				gateLook[bar] = open
-				bar.CanCollide = not open
-				bar.Transparency = if open then 1 else 0.35
-				local gui = bar:FindFirstChild("Lock")
-				if not gui then
-					local g = Instance.new("BillboardGui")
-					g.Name = "Lock"
-					g.Size = UDim2.fromScale(7, 7)
-					g.MaxDistance = 160
-					g.LightInfluence = 0
-					local il = Instance.new("ImageLabel")
-					il.BackgroundTransparency = 1
-					il.Size = UDim2.fromScale(1, 1)
-					il.Image = Icons7.get("lock")
-					il.Parent = g
-					g.Parent = bar
-					gui = g
-				end
-				(gui :: BillboardGui).Enabled = not open
-			end
-		end
-	end
-end
-
 function WorldLife.start()
 	for _, m in CollectionService:GetTagged(KIT_TAG) do
 		watch(m)
@@ -226,13 +179,6 @@ function WorldLife.start()
 			warn("WorldLife: " .. tostring(err))
 		end
 	end)
-	while true do
-		local ok, err = pcall(gates)
-		if not ok then
-			warn("WorldLife gates: " .. tostring(err))
-		end
-		task.wait(1)
-	end
 end
 
 return WorldLife

@@ -11,7 +11,6 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Contracts = Shared:WaitForChild("Contracts")
 local World = require(Contracts:WaitForChild("World"))
 local Events = require(Contracts:WaitForChild("Events")) :: any
-local Skyways = require(Shared:WaitForChild("Logic"):WaitForChild("Skyways"))
 
 local ZoneMap = require(script.Parent.ZoneMap)
 local StageZoneLogic = require(script.Parent.StageZoneLogic)
@@ -64,10 +63,6 @@ local function step(player: Player)
 	end
 	local pos = root.Position
 	local zone = StageZoneLogic.locate(ZoneMap, pos.X, pos.Z)
-	-- Riding a skyway: the road from Thunderhead comes down 140 studs, which is a ride and not a fall.
-	if not zone and Skyways.onRoad(pos.X, pos.Y, pos.Z) then
-		return
-	end
 
 	-- Fell below the floor: of this stage, or of the last one we saw if we are now over the void.
 	local ref = zone or lastZone[player]

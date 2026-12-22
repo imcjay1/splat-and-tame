@@ -756,6 +756,43 @@ function C.build(islandId: string): (Model, string)
 	return m, string.format("%s: %d parts, %d triangles (merged pieces)", islandId, parts, tris)
 end
 
+-- Four voxel hot-air balloons, one in each island's colours.
+function C.balloons(): number
+	local sky = Workspace:FindFirstChild("Skylife")
+	if sky then
+		sky:Destroy()
+	end
+	local m = Instance.new("Model")
+	m.Name = "Skylife"
+	m.ModelStreamingMode = Enum.ModelStreamingMode.Persistent
+	m.Parent = Workspace
+	local cols = { { 0x7CCB5E, 0xFFF1A0, 0xFF9DC4 }, { 0xFF6FA8, 0xFFFFFF, 0x8FF0D0 }, { 0x7FD6EE, 0xFFFFFF, 0xB59CF2 }, { 0x55618A, 0xF2C84A, 0x3FE0D0 } }
+	for i, c in cols do
+		m:SetAttribute("IslandId", "Meadow") -- piece() places from an island's origin; the balloon is moved after
+		local u = C.piece(m, "Balloon" .. i, C.voxels(Vector3.new(-18, -28, -18), Vector3.new(18, 24, 18), 3, function(x, y, z)
+			local r, th = math.sqrt(x * x + z * z), math.atan2(z, x) + math.pi
+			if y < -20 then
+				return if math.abs(x) < 5 and math.abs(z) < 5 then (if y > -23 then 0xC98A5A else 0x8A5A44) else nil
+			elseif y < -13 then
+				return if math.abs(math.abs(x) - 4) < 1.6 and math.abs(math.abs(z) - 4) < 1.6 then 0xE8D9B0 else nil
+			end
+			local R = if y > 4 then math.sqrt(math.max(0, 17 * 17 - (y - 4) ^ 2)) else 17 - (4 - y) * 0.62
+			if r > R then
+				return nil
+			end
+			if y > 3 and y < 9 then
+				return c[3]
+			end
+			return if math.floor(th / (math.pi / 4)) % 2 == 0 then c[1] else c[2]
+		end, 4))
+		if u then
+			u:SetAttribute("Index", i)
+			u.CFrame = CFrame.new(({ 270, 520, -510, 420 })[i], ({ 150, 210, 230, 330 })[i], ({ -80, -620, -620, -1080 })[i])
+		end
+	end
+	return #m:GetChildren()
+end
+
 -- The frozen kit landmark goes; its Col_ collision stays, except what stood where nobody can reach.
 function C.retire(islandId: string): number
 	local isl = Workspace.Islands:FindFirstChild(islandId) :: Instance

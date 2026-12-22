@@ -1002,7 +1002,7 @@ class Hub5(Hub):
             for z in (-100, -48, SQUARE_Z[0], SQUARE_Z[1], 92):
                 self.add("H_Lantern_A", sx * STREET, 0, z, 0, cls="S", role="lantern")
                 self.slab([sx * STREET, 5, z], [1.2, 10, 1.2], "prop", "lantern post")
-        for k, x, z in (("N_Tree_Puff_L_A", -126, 22), ("N_Tree_Puff_L_A", 134, -135), ("N_Tree_Puff_M_B", -134, -135)):
+        for k, x, z in (("N_Tree_Puff_L_A", -126, 22), ("N_Tree_Puff_L_A", 130, -122), ("N_Tree_Puff_M_B", -130, -122)):
             self.add(k, x, 0, z, 0, cls="L", palette="Meadow", role="landmark")
             self.slab([x, 5, z], [3, 10, 3], "prop", "tree trunk")
         return {

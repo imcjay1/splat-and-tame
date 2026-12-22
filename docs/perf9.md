@@ -173,14 +173,13 @@ All of it in play: the creature slow tiers seen from another stage, StatePatch t
 when travelling, stand boards after a purchase, guide beams while walking. None of the before / after figures are
 measured.
 
-## worlds12 (22 Dec 2026): centrepieces, skyways, living props
+## worlds12 (22 Dec 2026): centrepieces, living props
 
 - `maxFrameHandlers` 52 to 53 for `World/WorldLife.luau`, the one loop behind the centrepiece shows, the swaying
   props and the balloons. Measured in Studio on the Mac: 0.8 ms to pose all four centrepieces at full detail, which
   never happens in play (only the near one runs every frame).
 - Each centrepiece is 50 to 110 parts and 15,000 to 25,000 triangles; the kit landmark plus far mesh it replaces was
   about 30,000. Moving pieces are merged (UnionOperation), so one piece is one draw.
-- Islands stay outside the 512-stud streaming radius of the hub on purpose. The skyways (Shared/Logic/Skyways) join
-  them to spawn; moving the islands closer would stream all four in at once on a phone.
+- Islands stay outside the 512-stud streaming radius of the hub on purpose: any closer and a phone streams all four.
 - Shadows are off on island undersides, rims, flat tiles and knee-high props (`tools/studio/world/Finish.luau`).
-- After any BuildStages rebuild run `Finish.run()`, or the old landmarks and shut fall barriers come back.
+- After any BuildStages rebuild run `Finish.run()`, or the old landmarks come back.

@@ -1,6 +1,6 @@
 --!strict
 -- Orchestrator Studio tool (Edit mode only): everything that goes on top of a BuildStages build. Run it after any
--- island, shell, landmark or hub rebuild, or the old landmarks, shut fall barriers and full shadows come back.
+-- island, shell, landmark or hub rebuild, or the old landmarks and full shadows come back.
 --   loadstring(game.ServerStorage.WorldTools.Finish.Source)().run()          -- the lot
 --   ... .tune()  -- only the shadow savings
 
@@ -155,15 +155,13 @@ end
 
 function Finish.run(): string
 	local out = {}
-	local pieces, roads = tool("Centrepieces"), tool("Skyways")
+	local pieces = tool("Centrepieces")
 	for _, id in { "Meadow", "Candy", "Crystal", "Storm" } do
 		pieces.retire(id)
 		local _, s = pieces.build(id)
 		table.insert(out, s)
 	end
-	table.insert(out, roads.buildAll())
-	table.insert(out, "trees moved " .. roads.clearGates())
-	roads.balloons()
+	pieces.balloons()
 	table.insert(out, Finish.plant())
 	table.insert(out, Finish.tune())
 	return table.concat(out, "\n")
