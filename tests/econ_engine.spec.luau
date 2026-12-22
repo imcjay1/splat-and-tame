@@ -106,17 +106,17 @@ t.test("income: multipliers, passes and boosts", function()
 	t.eq(s.passes.Nonsense, nil); t.eq(s.passes.LuckyLure, nil)
 end)
 
-t.test("luck sources: vip, boost, storm, cap", function()
+t.test("luck sources: boost, storm, cap; VIP gives none (robux12: a pass holds nothing random)", function()
 	local s, ctx = newSession(), ctxAt(NOW)
 	t.eq(E.luck(s, ctx), 1)
 	E.setPass(s, "VIP", true)
 	E.addBoost(s, ctx, "Luck", 600)
-	t.near(E.luck(s, ctx), 2.5, 1e-9)
+	t.near(E.luck(s, ctx), 2, 1e-9)
 	ctx.paintStorm = true
-	t.near(E.luck(s, ctx), 5, 1e-9)
+	t.near(E.luck(s, ctx), 4, 1e-9)
 	t.eq(E.luck(s, ctx, 100), 10)
 	local later = ctxAt(NOW + 601)
-	t.near(E.luck(s, later), 1.25, 1e-9)
+	t.near(E.luck(s, later), 1, 1e-9)
 end)
 
 t.test("addBoost stacks time and validates", function()
@@ -439,15 +439,15 @@ t.test("settings whitelist", function()
 	t.eq(s.data.settings.sfx, true)
 end)
 
-t.test("receipts: dedupe and prune to 100", function()
+t.test("receipts: dedupe and prune to PlayerData.RECEIPTS_KEPT", function()
 	local s = newSession()
 	t.ok(E.markReceipt(s, ctxAt(NOW), "a"))
 	t.ok(not E.markReceipt(s, ctxAt(NOW + 1), "a"))
-	for i = 1, 120 do E.markReceipt(s, ctxAt(NOW + 10 + i), "r" .. i) end
+	for i = 1, 320 do E.markReceipt(s, ctxAt(NOW + 10 + i), "r" .. i) end
 	local n = 0
 	for _ in s.data.receipts do n += 1 end
-	t.eq(n, 100)
-	t.ok(s.data.receipts.r120 ~= nil and s.data.receipts.a == nil)
+	t.eq(n, 300)
+	t.ok(s.data.receipts.r320 ~= nil and s.data.receipts.a == nil)
 end)
 
 t.test("funnel only moves forward; recordShot", function()

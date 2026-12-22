@@ -49,6 +49,8 @@ export type OwnedCreature = {
 	petLevel: number, -- pass 4: the pet's level (coins + XP), see Config.PetPower
 	star: number, -- pass 4: fusion stars 0..5
 	tier: string?, -- pass 11 luck tier (Config.LuckTiers): nil = Normal
+	exclusive: boolean?, -- robux12: a bought animal (Config.StoreAnimals)
+	baseIncome: number?, -- robux12, exclusives only: base coins a second, written by the server
 }
 
 -- Summed pet buffs after Config.Pets.caps (0.25 = +25%). In ClientState.petBuffs.

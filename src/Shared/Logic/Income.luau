@@ -3,7 +3,7 @@
 
 export type Creature = { id: string, incomePerSecond: number }
 export type Finish = { id: string, incomeMultiplier: number }
-export type Owned = { creatureId: string, finish: string, stageOrder: number?, islandId: string?, tier: string?, petLevel: number?, star: number? }
+export type Owned = { creatureId: string, finish: string, stageOrder: number?, islandId: string?, tier: string?, petLevel: number?, star: number?, exclusive: boolean?, baseIncome: number? }
 export type Multipliers = {
 	rebirth: number,
 	doubleCoins: boolean,
@@ -65,6 +65,11 @@ function Income.ownedIncome(
 	incomeGrowth: number?,
 	scales: { number }?
 ): number
+	-- robux12: an exclusive animal earns what the server wrote on it (Income.exclusiveShares), never a rung of its own
+	if owned.exclusive == true then
+		local v = owned.baseIncome
+		return if type(v) == "number" and v == v and v > 0 and v ~= math.huge then v else 0
+	end
 	local c = creatureById[owned.creatureId]
 	local f = finishById[owned.finish] or finishById["None"]
 	if not c or not f then
@@ -73,6 +78,28 @@ function Income.ownedIncome(
 	local scale = if scales ~= nil then Income.tableScale(owned.stageOrder, scales) else Income.stageScale(owned.stageOrder, incomeGrowth)
 	local tierMult = if owned.tier ~= nil then Income.tierIncome[owned.tier] or 1 else 1
 	return Income.creatureIncome(c, f) * scale * tierMult * Income.upgradeMultiplier(owned.petLevel, owned.star)
+end
+
+-- robux12: base coins a second of each exclusive animal. `ordinary` is the base income of every ordinary creature that is
+-- earning; shares[i] is that exclusive's multiple of the best of them. Together they never pass `cap` x the ordinary
+-- total (they shrink in step), so an exclusive helps a pen and can never replace one.
+function Income.exclusiveShares(ordinary: { number }, shares: { number }, cap: number): { number }
+	local best, sum = 0, 0
+	for _, v in ordinary do
+		best = math.max(best, v)
+		sum += v
+	end
+	local want = 0
+	for _, k in shares do
+		want += math.max(0, k) * best
+	end
+	local limit = math.max(0, cap) * sum
+	local fit = if want > limit and want > 0 then limit / want else 1
+	local out: { number } = {}
+	for i, k in shares do
+		out[i] = math.max(0, k) * best * fit
+	end
+	return out
 end
 
 -- The pen-wide scalar: rebirth x (1 + index sets + pet Coins + bonus) x DoubleCoins x Invite. (Per-island chest

@@ -12,7 +12,7 @@
 type Dict = { [string]: any }
 -- QuestFlow: 12 Dec quests, optional (no hooks without it). Pass4: pass 4 rules (Server/Data/Pass4), optional the
 -- same way so older test set-ups still build an Engine.
-export type Deps = { Config: any, Logic: any, PlayerData: any, QuestFlow: any?, Pass4: any?, LuckTier: any?, IsReady: ((creature: any) -> boolean)? }
+export type Deps = { Config: any, Logic: any, PlayerData: any, QuestFlow: any?, Pass4: any?, LuckTier: any?, StoreRules: any?, IsReady: ((creature: any) -> boolean)? }
 export type ActionResult = { ok: boolean, code: string, data: any? }
 
 local Engine = {}
@@ -158,7 +158,9 @@ function Engine.create(deps: Deps)
 	------------------------------------------------------------------ derived values
 	function E.penCapacity(s: Dict): number
 		local level = s.data.upgrades.PenSpace or 1
+		-- robux12: Starter Splash's slots, and one for each exclusive animal (they take no slot of their own)
 		return L.Costs.penCapacity(Config.UpgradeById.PenSpace, level, s.passes.BiggerPen == true) + math.floor(perkBonus(s, "Pen"))
+			+ (if E.storePenSlots ~= nil then E.storePenSlots(s) else 0)
 	end
 
 	local function baseIncomeOf(o: Dict): number
@@ -169,15 +171,25 @@ function Engine.create(deps: Deps)
 	function E.earningPen(s: Dict): { Dict }
 		local pen = s.data.pen
 		local cap = E.penCapacity(s)
-		if #pen <= cap then
-			return pen
-		end
-		local set = L.Pen.earningSet(pen, cap, baseIncomeOf)
-		local out = {}
-		for _, o in pen do
-			if set[o.uid] then
-				table.insert(out, o)
+		local out = pen
+		if #pen > cap then
+			local set = L.Pen.earningSet(pen, cap, baseIncomeOf)
+			out = {}
+			for _, o in pen do
+				if set[o.uid] then
+					table.insert(out, o)
+				end
 			end
+		end
+		-- robux12: exclusive animals earn a share of the ordinary pen that is earning right now
+		if E.refreshExclusives ~= nil and E.exclusiveCount(s) > 0 then
+			local ordinary = {}
+			for _, o in out do
+				if o.exclusive ~= true then
+					table.insert(ordinary, o)
+				end
+			end
+			E.refreshExclusives(s, ordinary, baseIncomeOf)
 		end
 		return out
 	end
@@ -268,6 +280,7 @@ function Engine.create(deps: Deps)
 		local tier = E.streakTier(s, now)
 		local sources = E.sourceBonus(s)
 		return tree(s, "Coins") + (if tier then tier.coins else 0) + E.setBonus(s).coins + sources
+			+ (if E.storeCoinBonus ~= nil then E.storeCoinBonus(s) else 0) -- robux12: VIP
 	end
 
 	function E.multipliers(s: Dict, now: number): Dict
@@ -275,7 +288,8 @@ function Engine.create(deps: Deps)
 		return {
 			-- Rebirth multiplier x the Income perk (Economy.rebirth.perks).
 			rebirth = L.Costs.rebirthMultiplier(Config.Economy, d.rebirths) * (1 + perkBonus(s, "Income")),
-			doubleCoins = s.passes.DoubleCoins == true,
+			-- robux12: the timed boost is the same x2 as the pass and never stacks past it
+			doubleCoins = s.passes.DoubleCoins == true or (d.boosts.doubleCoinsUntil or 0) > now,
 			-- pass 9: the welcome-back boost is the same x2 and never stacks past it
 			invite = d.boosts.inviteUntil > now or (d.boosts.comebackUntil or 0) > now,
 			indexBoost = L.IndexSets.totalBoost(d.indexRewards, Config.Economy.indexSetBoost),
@@ -295,7 +309,7 @@ function Engine.create(deps: Deps)
 
 	function E.luck(s: Dict, ctx: Dict, extra: number?): number
 		return L.Luck.compute({
-			vip = s.passes.VIP == true,
+			vip = false, -- robux12: a pass may hold nothing that changes odds, so VIP gives coins and offline hours instead
 			luckBoost = s.data.boosts.luckUntil > ctx.now,
 			paintStorm = ctx.paintStorm == true,
 			-- The Luck rebirth perk multiplies like any other source (the global cap still applies).
@@ -327,11 +341,17 @@ function Engine.create(deps: Deps)
 		for _, uid in s.data.pets.locked or {} do
 			set[uid] = true
 		end
+		for _, o in s.data.pen do
+			if o.exclusive == true then
+				set[o.uid] = true -- robux12: a bought animal can never be released
+			end
+		end
 		return set
 	end
 
 	function E.clientState(s: Dict, now: number): Dict
-		return PlayerData.toClientState(s.data, E.incomePerSecond(s, now), E.penCapacity(s), s.passes, s.petBuffs)
+		return PlayerData.toClientState(s.data, E.incomePerSecond(s, now), E.penCapacity(s), s.passes, s.petBuffs,
+			if E.storeLive ~= nil then E.storeLive(s) else nil)
 	end
 
 	-- Turns the dirty set into StatePatch entries {path, value} and clears it.
@@ -396,6 +416,9 @@ function Engine.create(deps: Deps)
 		local d = s.data
 		d.stats.playSeconds += dt
 		s.sessionSeconds += dt
+		if E.storeTick ~= nil then
+			E.storeTick(s, ctx) -- robux12: once-only pass contents that waited for the profile
+		end
 		-- pass 9: a server Coin Rush multiplies the live pen income (ctx.eventCoins, DataService.setEventMultipliers)
 		local income = E.incomePerSecond(s, ctx.now) * (ctx.eventCoins or 1)
 		local gained = income * dt
@@ -525,7 +548,8 @@ function Engine.create(deps: Deps)
 		return true
 	end
 
-	function E.unlockStage(s: Dict, ctx: Dict, stageId: string): ActionResult
+	-- paid (robux12): a Gate Ticket pays the coin part. Only StoreRules.useGateTicket passes it, after checking the ticket.
+	function E.unlockStage(s: Dict, ctx: Dict, stageId: string, paid: boolean?): ActionResult
 		local stage = Config.StageById[stageId]
 		if not stage or s.data.stages[stageId] == true then
 			return fail("Invalid")
@@ -534,10 +558,10 @@ function Engine.create(deps: Deps)
 		if not st.requirementsMet then
 			return { ok = false, code = "Locked", data = { missing = st.missing, previousLocked = not st.previousUnlocked } }
 		end
-		if s.data.coins < st.coinCost then
+		if paid ~= true and s.data.coins < st.coinCost then
 			return fail("NotEnoughCoins")
 		end
-		if st.coinCost > 0 then
+		if paid ~= true and st.coinCost > 0 then
 			spend(s, st.coinCost, "StageUnlock")
 		end
 		local d = s.data
@@ -545,7 +569,7 @@ function Engine.create(deps: Deps)
 		d.highestStage = math.max(d.highestStage, stage.order)
 		touch(s, "stages")
 		touch(s, "highestStage")
-		emit(s, "StageUnlocked", { stageId = stageId, order = stage.order, cost = st.coinCost })
+		emit(s, "StageUnlocked", { stageId = stageId, order = stage.order, cost = if paid == true then 0 else st.coinCost })
 		notify(s, "StageUnlocked", { stageId = stageId })
 		-- UI pass 7 (QA ui7b N4): a stage's pet slot comes with opening its gate, not with the first step inside it.
 		-- The gate moment and the "Pets unlocked" card promise the slot at once, so it must exist at once.
@@ -1991,6 +2015,11 @@ function Engine.create(deps: Deps)
 		return ok({ day = st.rewardDay, reward = reward, nextClaimAt = L.Daily.nextClaimAt(today) })
 	end
 
+	-- Extra offline hours that are not the tree's: the streak tier and (robux12) VIP. The 12 hour ceiling still applies.
+	local function streakHours(s: Dict, tier: Dict?): number
+		return (if tier then tier.offlineCapHours else 0) + (if E.storeOfflineHours ~= nil then E.storeOfflineHours(s) else 0)
+	end
+
 	-- Called once when a profile loads. Computes offline earnings from lastOnlineAt.
 	function E.onLoad(s: Dict, ctx: Dict)
 		local d = s.data
@@ -2004,6 +2033,9 @@ function Engine.create(deps: Deps)
 		-- Slots are derived from the stages opened; this also repairs any save where they drifted (including the
 		-- saves from before UI pass 7 that opened a slot stage but never walked into it).
 		E.syncPetSlots(s, false)
+		if E.store ~= nil then
+			E.store(s).offlineOffer = 0 -- robux12: set again below when this return earned something worth doubling
+		end
 		-- Stage Stamps (pass 9): a save that already completes stage sets gets those stamps and their points now.
 		claimStamps(s, ctx, true)
 		if Q then
@@ -2019,11 +2051,14 @@ function Engine.create(deps: Deps)
 				local coins, seconds, capSeconds = 0, 0, 0
 				if away >= Config.Economy.offlineMinSeconds then
 					coins, seconds, capSeconds = D4.offlineCoins(Retention, E.incomePerSecond(s, ctx.now), away,
-						tree(s, "OfflineRate"), tree(s, "OfflineHours"), if tier then tier.offlineCapHours else 0, d.highestStage)
+						tree(s, "OfflineRate"), tree(s, "OfflineHours"), streakHours(s, tier), d.highestStage)
 				end
 				if coins > 0 then
 					d.offline.pendingCoins += coins
 					d.offline.pendingSeconds = math.min(d.offline.pendingSeconds + seconds, capSeconds)
+					if E.noteOffline ~= nil then
+						E.noteOffline(s, ctx, coins, away)
+					end
 				end
 			else
 				local coins, seconds = L.Income.offline(E.incomePerSecond(s, ctx.now), away, Config.Economy)
@@ -2042,7 +2077,7 @@ function Engine.create(deps: Deps)
 		end
 		local tier = E.streakTier(s, now)
 		local _, _, capSeconds, rate = D4.offlineCoins(Retention, 0, 0, tree(s, "OfflineRate"), tree(s, "OfflineHours"),
-			if tier then tier.offlineCapHours else 0, s.data.highestStage)
+			streakHours(s, tier), s.data.highestStage)
 		return { rate = rate, capSeconds = capSeconds }
 	end
 
@@ -2336,11 +2371,15 @@ function Engine.create(deps: Deps)
 		if not p or p.kind ~= "Pass" then
 			return
 		end
+		if E.setPassState ~= nil then
+			E.setPassState(s, productId, owned, owned) -- robux12: gifts, The Full Paintbox and trials are worked out there
+			return
+		end
 		s.passes[productId] = if owned then true else nil
 		touch(s, "passes")
 	end
 
-	-- false if this purchase id was already processed. Keeps the newest 100 receipts.
+	-- false if this purchase id was already processed. Keeps the newest PlayerData.RECEIPTS_KEPT receipts.
 	function E.markReceipt(s: Dict, ctx: Dict, purchaseId: string): boolean
 		local r = s.data.receipts
 		if r[purchaseId] ~= nil then
@@ -2354,7 +2393,7 @@ function Engine.create(deps: Deps)
 				oldestId, oldest = id, at
 			end
 		end
-		if count > 100 and oldestId ~= nil and oldestId ~= purchaseId then
+		if count > PlayerData.RECEIPTS_KEPT and oldestId ~= nil and oldestId ~= purchaseId then
 			r[oldestId] = nil
 		end
 		return true
@@ -2383,6 +2422,9 @@ function Engine.create(deps: Deps)
 				return nil, nil
 			end
 			return id, E.grantTame(s, ctx, input)
+		end
+		if deps.StoreRules ~= nil and Config.Store ~= nil then
+			deps.StoreRules.install(E, { Config = Config, Logic = L, PlayerData = PlayerData, touch = touch, emit = emit, notify = notify })
 		end
 		if deps.LuckTier ~= nil and Config.LuckTiers ~= nil then
 			deps.LuckTier.install(E, { Config = Config, Logic = L, touch = touch, spend = spend, tree = tree })

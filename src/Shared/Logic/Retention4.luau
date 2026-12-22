@@ -103,7 +103,7 @@ function R.milestoneCounts(data: any, shinyFinishIds: { [string]: boolean }): { 
 		end
 	end
 	for _, p in (data.pen or {}) :: { any } do
-		if type(p) == "table" then
+		if type(p) == "table" and p.exclusive ~= true then -- robux12: a bought Gold version is not a shiny catch
 			if shinyFinishIds[p.finish] then
 				shinies += 1
 			end

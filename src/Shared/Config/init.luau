@@ -55,6 +55,9 @@ local Config = {
 	-- pass 10 empty servers: busier-server offer, life signs from other servers, global board tops (Logic/Alone)
 	Alone = require(script.Alone),
 	LuckTiers = require(script.LuckTiers), -- pass 11 luck tiers (W3)
+	-- robux12 (docs/robux12.md): the Robux store and its exclusive animals
+	Store = require(script.Store),
+	StoreAnimals = require(script.StoreAnimals),
 }
 
 -- Lookups by id (built once)
@@ -69,6 +72,11 @@ end
 Config.RarityById = byId(Config.Rarities)
 Config.FinishById = byId(Config.Finishes)
 Config.CreatureById = byId(Config.Creatures)
+-- robux12: exclusive animals resolve by id (names, models, pet boosts) but never join Config.Creatures, the list every
+-- spawn, pod, Index page and gate counts from.
+for _, animal in Config.StoreAnimals do
+	Config.CreatureById[animal.id] = animal
+end
 Config.IslandById = byId(Config.Islands)
 Config.UpgradeById = byId(Config.Upgrades)
 Config.EggById = byId(EggsModule.Eggs)

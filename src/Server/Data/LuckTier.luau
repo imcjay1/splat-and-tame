@@ -66,9 +66,18 @@ function LuckTier.install(E: Dict, host: Dict)
 		end
 		local st = LuckTier.state(s.data)
 		local luck = E.tierLuck(s, ctx)
+		-- robux12 Lucky Splat (Server/Data/StoreRules.takeLuckySplat): one banked splat lifts the aura luck of this tag and
+		-- sets the least it can land. The caps in Config.LuckTiers still hold.
+		local splat: Dict? = if E.takeLuckySplat ~= nil then E.takeLuckySplat(s, input) else nil
+		if splat ~= nil then
+			luck = math.min(cfg.luckCap, luck * splat.luck)
+		end
 		local rng = ctx.tierRng or ctx.rng
 		local tier = Luck.roll(luck, rng, cfg)
 		local forced = false
+		if splat ~= nil then
+			tier = Luck.better(tier, splat.floor, cfg)
+		end
 		if type(input.forceTier) == "string" then
 			tier, forced = Luck.better(tier, Luck.forceTier(input.forceTier, cfg), cfg), true
 		end
