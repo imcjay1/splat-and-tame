@@ -13,6 +13,8 @@
 -- Re-dressing is safe: the first dress records every part's original look, and each call restores it before
 -- applying the new one, so a pet that is fused while equipped just changes in place.
 
+local ContentProvider = game:GetService("ContentProvider")
+
 local VariantSpec = require(script.Parent.VariantSpec)
 
 local PetDress = {}
@@ -356,6 +358,24 @@ function PetDress.still(model: Model, creatureId: string, islandId: string, fini
 		applySurface(model, creatureId, body, islandId, false)
 	end
 	applyTier(model, creatureId, VariantSpec.fuseTier(star), body, islandId)
+end
+
+-- 22 Dec: asks for the skin a pet is about to turn into (Gold, or the Shiny base under Rainbow). It was first asked for
+-- at the moment it went on, so the first one of a species stood there as a blank shape. Loaded on a spare part, because
+-- that is how it will be drawn. Never waits.
+function PetDress.warm(template: Instance, creatureId: string, finish: string?, luckTier: string?)
+	local atlas = VariantSpec.atlas(creatureId, VariantSpec.bodyLook(VariantSpec.lookOf(VariantSpec.variantOf(finish)), luckTier))
+	local mesh = template:FindFirstChildWhichIsA("MeshPart", true)
+	if not atlas or not mesh then
+		return
+	end
+	local spare = mesh:Clone()
+	spare:ClearAllChildren()
+	spare.TextureID = atlas
+	task.spawn(function()
+		pcall(ContentProvider.PreloadAsync, ContentProvider, { spare })
+		spare:Destroy()
+	end)
 end
 
 return PetDress

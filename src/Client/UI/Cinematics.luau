@@ -313,6 +313,7 @@ local function runOne(item: CinematicQueue.Item)
 				table.insert(parts, d)
 			end
 		end
+		pcall(PetDress.warm, art, result.creatureId, result.finish, luck) -- and the Gold or Rainbow skin it turns into at the word
 		local loaded = false
 		task.spawn(function()
 			pcall(ContentProvider.PreloadAsync, ContentProvider, parts)
