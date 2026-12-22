@@ -208,4 +208,35 @@ t.test("old saves: ranks bought in the tabbed tree carry over unchanged (ids kep
 	t.ok(luck ~= nil and luck.canBuy, "Lucky Charm buyable for an old save with Lucky Streak")
 end)
 
+t.test("first look: only the open starters, all on screen clear of the bars; the full board after the first buy", function()
+	local looks: { [string]: string } = {}
+	for _, n in Tree.nodes do
+		looks[n.id] = "locked"
+	end
+	t.eq(M.firstLook(Tree.nodes, {}, looks), nil, "nothing open: the full board says why")
+	for _, id in { "HeavyPaint", "FirmGrip", "CoinSense" } do
+		looks[id] = "buy"
+	end
+	local shown = M.firstLook(Tree.nodes, {}, looks) :: any
+	local n = 0
+	for _ in shown do
+		n += 1
+	end
+	t.eq(n, 3)
+	t.eq(M.firstLook(Tree.nodes, { HeavyPaint = 1 }, looks), nil, "one rank owned: everything shows")
+	for _, s in SCREENS do
+		local w, h = s[1] :: number, s[2] :: number
+		local c = M.firstCam(LAY, shown, w, h)
+		local ch = M.chrome(w, h, 0)
+		for id in shown do
+			local p = LAY.nodes[id]
+			local x, y, r = w / 2 + (p.x - c.x) * c.zoom, h / 2 + (p.y - c.y) * c.zoom, p.r * c.zoom
+			t.ok(y - r >= ch.points.y + ch.points.h and y + r <= ch.chip.y, id .. " between the bars on " .. (s[3] :: any))
+			t.ok(x - r >= 0 and x + r <= ch.close.x, id .. " inside the sides on " .. (s[3] :: any))
+			t.ok(h / 2 + (LAY.nodes.HeavyPaint.y - LAY.nodes.HeavyPaint.r - M.homeY(h)) * M.startZoom(w, h) >= ch.points.y + ch.points.h, "home shows the top starter")
+			t.ok(r * 2 >= 44, id .. " is a full touch target on " .. (s[3] :: any))
+		end
+	end
+end)
+
 return t.finish()

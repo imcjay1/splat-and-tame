@@ -347,6 +347,19 @@ local function startGuidance(view: Model.View, my: number)
 		local key = g.key :: string
 		local inPanel = PANEL_KEYS[view.id]
 		local function rect(): Targets.Rect?
+			-- 22 Dec: the skill tree is not a Panel, so its first node never got the arrow
+			local pg = game:GetService("Players").LocalPlayer:FindFirstChild("PlayerGui")
+			local tree = pg and pg:FindFirstChild("SplatSkillTree")
+			local inTree = tree ~= nil and tree:IsA("ScreenGui") and tree.Enabled
+			Layers.pointerOverTree(inTree)
+			if inTree then
+				local r = if inPanel == "SkillStart" then Targets.inPanel(inPanel) else nil
+				if r then
+					r.bare = true -- a round node that already glows: a square frame cut its numbers
+					r.side = "left" -- the branch tag is under the node and the cost at its right
+				end
+				return r
+			end
 			if panelOpen() then
 				return if inPanel then Targets.inPanel(inPanel) else nil
 			end

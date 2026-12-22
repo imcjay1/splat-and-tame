@@ -139,7 +139,7 @@ local function place(v: View, r: Targets.Rect)
 	local cx, cy = r.x + r.w / 2, r.y + r.h / 2
 	v.ring.Position = UDim2.fromOffset(cx, cy)
 	v.ring.Size = UDim2.fromOffset(r.w + PAD * 2, r.h + PAD * 2)
-	local side = sideFor(r, vw, vh)
+	local side = r.side or sideFor(r, vw, vh)
 	local axis = AXIS[side]
 	local gap = (if axis.X ~= 0 then r.w / 2 else r.h / 2) + PAD + ARROW / 2 + 6
 	v.arrowHolder.Position = UDim2.fromOffset(cx + axis.X * gap, cy + axis.Y * gap)
@@ -173,9 +173,9 @@ function HudPointer.show(rectFn: () -> Targets.Rect?)
 			cue.want(r ~= nil)
 			if r then
 				place(v, r)
+				v.ring.Visible = not r.bare
 				if not shown then
 					shown = true
-					v.ring.Visible = true
 					v.arrowHolder.Visible = true
 					Motion.popIn(v.ring, { from = 0.5, spring = "bouncy" })
 					Motion.popIn(v.arrowHolder, { from = 0.2, spring = "bouncy", delay = 0.08 })
