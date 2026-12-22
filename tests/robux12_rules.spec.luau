@@ -33,6 +33,15 @@ local function live(over: { [string]: any }?): any
 	return c
 end
 local LIVE = live()
+-- Config as it was before the robux12 items were made on Roblox: every new id at 0.
+local FIRST = { DoubleCoins = true, AutoTag = true, BiggerPen = true, VIP = true, PetSlots = true, LuckyLure = true, LuckBoost30 = true }
+local BEFORE = table.clone(Config)
+BEFORE.ProductById = {}
+for _, p in Config.Products do
+	local q = table.clone(p)
+	q.robloxId = if FIRST[p.id] then p.robloxId else 0
+	BEFORE.ProductById[p.id] = q
+end
 local function view(over: { [string]: any }?): any
 	local v = S.view(S.newSession(false), { dev = false })
 	for k, x in over or {} do
@@ -55,7 +64,7 @@ end
 
 ------------------------------------------------------------------------ what is shown
 t.test("with every new id at 0 the shop still opens: today's passes and boost, and nothing else", function()
-	local cfg = table.clone(Config)
+	local cfg = table.clone(BEFORE)
 	local list = StoreView.sections(cfg, Pod, view())
 	local seen: { [string]: boolean } = {}
 	for _, s in list do
@@ -81,10 +90,10 @@ end)
 
 t.test("ids at 0 or missing: no 0 price, no empty card, no dead button anywhere the store shows", function()
 	local owned = { DoubleCoins = true, VIP = true }
-	local missing = table.clone(Config) -- a product that is not in the table at all
-	missing.ProductById = table.clone(Config.ProductById)
+	local missing = table.clone(BEFORE) -- a product that is not in the table at all
+	missing.ProductById = table.clone(BEFORE.ProductById)
 	missing.ProductById.Rollodillo, missing.ProductById.MasterpiecePod = nil, nil
-	for name, cfg in { now = Config, missing = missing } do
+	for name, cfg in { now = BEFORE, missing = missing } do
 		for _, restricted in { false, true } do
 			local v = view({ owned = owned, restricted = restricted })
 			local rows = StoreModel.shelf(StoreView.sections(cfg, Pod, v), StoreView.paintbox(Store, owned, {}))
