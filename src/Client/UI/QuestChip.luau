@@ -68,6 +68,14 @@ function QuestChip.setOnWidth(fn: (number) -> ())
 	onWidth = fn
 end
 
+-- Middle-anchored: the hover lift and the claim punch scale the card, and from a corner pivot all of that growth went right
+-- and down, past the edge of the block that clips it (Cameron, 23 Dec: the Claim button was cut off).
+local function seat(w: number, h: number)
+	els.holder.AnchorPoint = Vector2.new(0.5, 0.5)
+	els.holder.Position = UDim2.fromOffset(w / 2, h / 2)
+	els.holder.Size = UDim2.fromOffset(w, h)
+end
+
 -- Place the chip in its block rect (design px); an empty rect hides it.
 function QuestChip.applyLayout(info: any, r: { x: number, y: number, w: number, h: number }?)
 	if not els.holder then
@@ -82,9 +90,7 @@ function QuestChip.applyLayout(info: any, r: { x: number, y: number, w: number, 
 	local is = math.max(22, math.ceil(21 / info.scale))
 	els.icon.Size = UDim2.fromOffset(is, is)
 	if rect then
-		els.holder.Size = UDim2.fromOffset(rect.w, rect.h)
-		els.holder.Position = UDim2.fromOffset(0, 0)
-		els.holder.AnchorPoint = Vector2.zero
+		seat(rect.w, rect.h)
 	end
 	lastKey = ""
 	QuestChip.refresh()
@@ -211,7 +217,7 @@ function QuestChip.refresh()
 	end)
 	if okW and rect then
 		local w = if els.info then Layout.questWidthFor(els.info, rect.x, rect.w, need) else rect.w
-		els.holder.Size = UDim2.fromOffset(w, rect.h)
+		seat(w, rect.h)
 		-- boardq2: the holder sits in a CanvasGroup block that clips to its own size; grow the block with it
 		if onWidth then
 			onWidth(w)

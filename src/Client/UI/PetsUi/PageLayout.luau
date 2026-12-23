@@ -103,7 +103,8 @@ function PageLayout.strip(w: number, h: number, slotCount: number, phone: boolea
 end
 
 ------------------------------------------------------------------------ grid
-export type Grid = { well: Rect, pad: number, cols: number, cellW: number, cellH: number, gap: number, contentH: number }
+-- head: room kept at the top of the scroll, above the first row (a landscape phone's Level all and Fuse all)
+export type Grid = { well: Rect, pad: number, cols: number, cellW: number, cellH: number, gap: number, contentH: number, head: number? }
 
 -- The grid well and its cells for `tiles` tiles ("Get more pets" first, then the pets). cellH includes the block edge.
 function PageLayout.grid(well: Rect, tiles: number, phone: boolean, edge: number): Grid
@@ -121,7 +122,7 @@ end
 function PageLayout.cell(g: Grid, i: number): Rect
 	local col = (i - 1) % g.cols
 	local row = math.floor((i - 1) / g.cols)
-	return r(g.pad + col * (g.cellW + g.gap), g.pad + row * (g.cellH + g.gap), g.cellW, g.cellH)
+	return r(g.pad + col * (g.cellW + g.gap), g.pad + (g.head or 0) + row * (g.cellH + g.gap), g.cellW, g.cellH)
 end
 
 -- Inside one pet tile (w by h including the block edge): level chip top-left, equipped tick top-right, the creature,
@@ -400,7 +401,10 @@ export type Page = {
 	gridCol: Rect, grid: Grid,
 	detailCol: Rect, detail: Detail, upgradeCol: Rect?, upgrade: Upgrade?, detailContentH: number,
 	bar: Bar?, -- pass 10: the multi-select action bar across the foot of the body (select mode only)
+	sweep: Sweep?, -- 23 Dec: Level all and Fuse all under the grid, always there once the features are open
 }
+-- button faces: in body coordinates, or, on a landscape phone (inGrid), at the head of the grid's own scroll
+export type Sweep = { level: Rect, fuse: Rect, inGrid: boolean }
 
 ------------------------------------------------------------------------ the multi-select bar
 -- Select mode (pass 10): one bar across the foot of the body, clear of the grid and the detail column above it (both
@@ -543,9 +547,31 @@ end
 -- barOn: select mode. The bar takes the foot of the body (w by its height) and the page above it is laid out in what
 -- is left, so the grid, the strip and the detail column never run under it.
 function PageLayout.page(w: number, h: number, form: string?, minTouch: number, tiles: number, slotCount: number,
-	buttonEdge: number?, cardEdge: number?, barOn: boolean?): Page
+	buttonEdge: number?, cardEdge: number?, barOn: boolean?, sweepOn: boolean?): Page
 	if not barOn then
-		return pageCore(w, h, form, minTouch, tiles, slotCount, buttonEdge, cardEdge)
+		local core = pageCore(w, h, form, minTouch, tiles, slotCount, buttonEdge, cardEdge)
+		if sweepOn then
+			-- the two buttons stand under the grid, side by side and as wide as it: the grid scrolls, so it gives the room
+			local edge = buttonEdge or 6
+			local face = math.max(PageLayout.buttonH("medium", form), minTouch + edge) - edge
+			local well = core.grid.well
+			if core.mode == "phone" then
+				-- too short for a fixed row (it would leave no pets in view): the first thing in the grid instead
+				local g = core.grid
+				local inner = g.cols * g.cellW + (g.cols - 1) * g.gap
+				local wide = math.floor((inner - CTRL_GAP) / 2)
+				core.sweep = { level = r(g.pad, g.pad, wide, face), fuse = r(g.pad + wide + CTRL_GAP, g.pad, inner - wide - CTRL_GAP, face), inGrid = true }
+				g.head = face + edge + TILE_GAP
+				g.contentH += face + edge + TILE_GAP
+				return core
+			end
+			local top = well.y + well.h - face - edge
+			local half = math.floor((well.w - CTRL_GAP) / 2)
+			core.sweep = { level = r(well.x, top, half, face), fuse = r(well.x + half + CTRL_GAP, top, well.w - half - CTRL_GAP, face), inGrid = false }
+			core.grid.well = r(well.x, well.y, well.w, top - CTRL_GAP - well.y)
+			core.gridCol = r(core.gridCol.x, core.gridCol.y, core.gridCol.w, core.grid.well.y + core.grid.well.h - core.gridCol.y)
+		end
+		return core
 	end
 	local bEdge = buttonEdge or 6
 	local bh = PageLayout.barHeight(w, minTouch, bEdge, form)
@@ -675,6 +701,11 @@ function PageLayout.tree(p: Page, buttonEdge: number?, cardEdge: number?, pets: 
 	if p.filter then
 		table.insert(pageKids, node("Filter", "button", p.filter))
 	end
+	if p.sweep then
+		local into = if p.sweep.inGrid then gridKids else pageKids
+		table.insert(into, node("LevelAll", "button", buttonRect(p.sweep.level, bEdge)))
+		table.insert(into, node("FuseAll", "button", buttonRect(p.sweep.fuse, bEdge)))
+	end
 	local bar = p.bar
 	if bar then
 		table.insert(pageKids, node("BarDone", "button", buttonRect(bar.done, bEdge)))
@@ -690,6 +721,9 @@ function PageLayout.tree(p: Page, buttonEdge: number?, cardEdge: number?, pets: 
 		right = p.upgradeCol.x + p.upgradeCol.w
 	end
 	local bottom = math.max(dcol.y + dcol.h, p.gridCol.y + p.gridCol.h)
+	if p.sweep and not p.sweep.inGrid then
+		bottom = math.max(bottom, p.sweep.level.y + p.sweep.level.h + bEdge)
+	end
 	if bar then
 		bottom = math.max(bottom, bar.rect.y + bar.rect.h + bEdge)
 	end

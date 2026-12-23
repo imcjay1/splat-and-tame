@@ -173,7 +173,13 @@ local READ: { [string]: (rig: Rig, s: any) -> boolean? } = {
 	end,
 	Chest = function(rig, s)
 		local id = up(rig, "StageId")
-		local open = s ~= nil and type(s.chests) == "table" and s.chests[id] == true
+		local key = up(rig, "ChestKey") -- an extra chest has its own lid, not the stage chest's
+		local open = false
+		if type(key) == "string" then
+			open = s ~= nil and type(s.bonusChests) == "table" and s.bonusChests[key] == true
+		else
+			open = s ~= nil and type(s.chests) == "table" and s.chests[id] == true
+		end
 		rig.on = if open then 1 else 0
 		return rose(rig, if s then rig.on else nil)
 	end,

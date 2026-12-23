@@ -216,7 +216,7 @@ Theme7.largeCoverage = {
 Theme7.popupCoverage = {
 	phone = { w = 0.62, h = 0.78 },
 	tablet = { w = 0.50, h = 0.55 },
-	desktop = { w = 0.36, h = 0.50 },
+	desktop = { w = 0.44, h = 0.50 }, -- 23 Dec: 0.36 left the egg card too narrow to lie side by side, and its buttons were cut off
 } :: { [string]: { w: number, h: number } }
 
 -- Space the HUD keeps clear of Roblox's own UI (screen px, on top of the engine's safe insets).

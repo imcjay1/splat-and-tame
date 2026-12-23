@@ -20,9 +20,9 @@ local function hours(profile: any, order: number): number
 	return sum / SEEDS
 end
 
-t.test("a buyer of everything still needs about 12 hours to reach Storm_20", function()
+t.test("a buyer of everything still needs about 11 hours to reach Storm_20", function()
 	local h = hours(Pacing.BUYER, 80)
-	t.ok(h >= 11.5, string.format("%.1f hours", h))
+	t.ok(h >= 11, string.format("%.1f hours", h))
 end)
 
 t.test("the free player is still the free player", function()

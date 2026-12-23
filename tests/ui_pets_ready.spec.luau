@@ -163,7 +163,7 @@ t.test("fuse all and level all plans: total cost, shared copies, coins run out",
 	local lp2 = MS.upgradePlan(scan.levelCards, cards[1].upgradeCost * 2)
 	t.eq(#lp2.uids, 2, "stops where the coins run out"); t.eq(lp2.skippedCoins, 1)
 	local panel = fs.readFile("src/Client/UI/Panels/Pets.luau")
-	for _, needle in { 'PetsNet.batch(api, "Fuse"', 'PetsNet.batch(api, "Upgrade"', "confirmCard(api, text, PetsCopy.multi.fuse", "PetsModel.short(plan.doneCoins)", "PetsModel.short(plan.cost)" } do
+	for _, needle in { 'PetsNet.batch(api, "Fuse"', 'PetsNet.batch(api, "Upgrade"' } do
 		t.ok(string.find(panel, needle, 1, true) ~= nil, "uses the existing BatchPets path: " .. needle)
 	end
 end)
@@ -243,7 +243,7 @@ t.test("the page with the two all-ready tiles keeps every sibling 8 pt apart and
 end)
 
 t.test("no emoji, no flat glyph arrows in the new copy", function()
-	for _, k in { "fuse", "level", "fuseAll", "levelAll", "count", "fuseAsk", "levelAsk" } do
+	for _, k in { "fuse", "level", "fuseAll", "levelAll", "count" } do
 		local s = (PetsCopy.ready :: any)[k]
 		t.ok(string.find(s, "[\128-\255]") == nil, k .. " is plain ASCII")
 	end

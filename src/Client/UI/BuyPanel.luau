@@ -328,6 +328,14 @@ function BuyPanel.rect(): { x: number, y: number, w: number, h: number }?
 	return { x = p.X + inset.X, y = p.Y + inset.Y, w = sz.X, h = sz.Y }
 end
 
+-- The top of the open card (AbsolutePosition space), or nil: a prompt card in the same dock stands on it (PromptUi.standOn).
+function BuyPanel.top(): number?
+	if BuyPanel.rect() == nil then
+		return nil
+	end
+	return ((refs :: any).holder :: GuiObject).AbsolutePosition.Y
+end
+
 -- QA4: is the panel up, and seconds since it last showed, hid or bought (UI/OpenGuard).
 function BuyPanel.isOpen(): boolean
 	return current ~= nil and BuyPanel.rect() ~= nil

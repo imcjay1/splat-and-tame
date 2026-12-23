@@ -20,7 +20,7 @@ TreeController.start()
 local slot = HudSlots.register({
 	id = "skills", featureId = TreeController.feature, icon = "star", label = TreeCopy.slotLabel, order = 30, variant = "gold",
 	onActivated = function()
-		TreeController.open(nil)
+		TreeController.open(nil, true)
 	end,
 	badge = function(): number?
 		return if TreeController.featureOpen() then TreeController.pointsLeft() else 0

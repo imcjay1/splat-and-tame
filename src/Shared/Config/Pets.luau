@@ -51,8 +51,8 @@ local Pets: PetsConfig = {
 	passProductId = "PetSlots",
 	renderCap = { phone = 12, tablet = 20, desktop = 32 },
 	renderRadius = 80,
-	followRadius = 5,
-	followSpacing = 3,
+	followRadius = 7, -- 23 Dec: 5 and 3 had a team walking through each other
+	followSpacing = 5,
 	floatHeight = 2,
 	groundSampleSeconds = 0.2,
 	walkClipSpeed = 2,

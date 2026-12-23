@@ -103,13 +103,19 @@ PetsCopy.sort = {
 PetsCopy.ready = {
 	fuse = "FUSE",
 	level = "LEVEL UP",
-	fuseAll = "Fuse all", -- the tile reads "Fuse all" over "3 ready"
+	fuseAll = "Fuse all",
 	levelAll = "Level all",
-	fuseAsk = "Fuse {n} ready pets for {cost} coins?",
-	levelAsk = "Level up {n} ready pets for {cost} coins?",
-	fuseAskSome = "Fuse {n} of {total} ready pets for {cost} coins? The rest need more coins or copies.",
-	levelAskSome = "Level up {n} of {total} ready pets for {cost} coins? The rest need more coins.",
 	count = "{n} ready",
+}
+
+-- Level all and Fuse all: one press does the whole pen (23 Dec)
+PetsCopy.sweep = {
+	count = "{label} ({n})",
+	levelled = "{n} levels across {pets} pets for {cost} coins",
+	fused = "{n} fusions across {pets} pets for {cost} coins",
+	short = "More coins will do more",
+	levelNone = "No pet can level up yet. Tame animals to earn pet XP",
+	fuseNone = "Nothing to fuse yet. Tame more of the same animal for copies",
 }
 
 PetsCopy.filter = {

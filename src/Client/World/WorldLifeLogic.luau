@@ -32,9 +32,13 @@ function Logic.kindOf(kitId: any): string?
 	return nil
 end
 
+-- Kinds that go all the way round: they turn about the middle of what is drawn, never about the pivot under it.
+-- "all" = the middle in every direction (sails face you), "flat" = the middle seen from above (rings).
+Logic.HUB = { sails = "all", spin = "flat" } :: { [string]: string }
+
 local sin, cos = math.sin, math.cos
 
--- lift (studs) and turns (radians, about x, y, z) of a piece about its foot
+-- lift (studs) and turns (radians, about x, y, z) of a piece about its foot (or its HUB)
 function Logic.pose(kind: string, t: number, seed: number): (number, number, number, number)
 	local gust = 0.75 + 0.25 * sin(t * 0.23 + seed * 0.1) -- the whole wood breathes together
 	if kind == "tree" then

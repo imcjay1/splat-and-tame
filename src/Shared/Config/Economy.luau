@@ -74,6 +74,7 @@ local Economy = {
 		islandSetBonus = 0.05, -- all 20 chests of an island: +5% income for that island's creatures
 		gateFractionFirst = 0.15, -- pass 4: 15% rising to 20% (was 30 to 45)
 		gateFractionLast = 0.20,
+		bonusShare = 0.2, -- 23 Dec: an extra chest on a stage pays this share of the stage's own chest
 	},
 
 	-- First-entry coin rewards (12 Dec): Config.Stages Coins rewards carry gateFraction (this range, by order).

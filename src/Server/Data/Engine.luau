@@ -1803,6 +1803,33 @@ function Engine.create(deps: Deps)
 		return ok({ stageId = stageId, coins = coins })
 	end
 
+	-- 23 Dec: the extra chests standing about a stage (`key` = "<StageId>:<n>"; World/Chests finds and numbers them). Each
+	-- opens once for a share of the stage's own chest. They never count towards the 80 stage chests or the island bonus.
+	function E.claimBonusChest(s: Dict, ctx: Dict, stageId: string, key: string): ActionResult
+		local stage = Config.StageById[stageId]
+		if not stage or type(key) ~= "string" or #key > 40 or string.sub(key, 1, #stageId + 1) ~= stageId .. ":" then
+			return fail("Invalid")
+		end
+		if s.data.stages[stageId] ~= true then
+			return fail("Locked")
+		end
+		local opened = s.data.bonusChests
+		if opened == nil then
+			opened = {}
+			s.data.bonusChests = opened
+		end
+		if opened[key] == true then
+			return fail("AlreadyClaimed")
+		end
+		local whole = L.Progress.chestCoins(stage, Config.Stages, Config.Economy) * (1 + tree(s, "RewardCoins"))
+		local coins = math.max(1, math.floor(whole * (Config.Economy.chest.bonusShare or 0.2)))
+		opened[key] = true
+		touch(s, "bonusChests")
+		E.addCoins(s, ctx, coins, "Chest")
+		notify(s, "ChestFound", { stageId = stageId, coins = coins, key = key })
+		return ok({ stageId = stageId, coins = coins, key = key })
+	end
+
 	-- Creatures reports an Alpha tame so it is not offered again (kept across rebirth, like stage progress).
 	-- data.alphasTamed belongs to PlayerData v2; until the contract adds the default ({}), it is created here.
 	function E.markAlphaTamed(s: Dict, stageId: string, ctx: Dict?)
@@ -2331,7 +2358,7 @@ function Engine.create(deps: Deps)
 		end
 		-- Every path a v2 client mirrors, so stage progress and pets reset on screen too.
 		for _, path in {
-			"coins", "rebirths", "upgrades", "islands", "indexRewards", "stages", "stageVisited", "chests",
+			"coins", "rebirths", "upgrades", "islands", "indexRewards", "stages", "stageVisited", "chests", "bonusChests",
 			"highestStage", "lastStage", "pets", "pen", "index", "pity", "daily", "boosts", "offline", "stats",
 			"settings", "petBuffs", "rebirthPerks", "indexMilestone", "quests",
 			-- pass 4

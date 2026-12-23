@@ -39,6 +39,7 @@ local PetAttr = require(script.Parent.PetAttr)
 local PetRules = require(script.Parent.PetRules)
 local PetOps = require(script.Parent.PetOps)
 local PetBatch = require(script.Parent.PetBatch)
+local PetSweep = require(script.Parent.PetSweep)
 local PetAttack = require(script.Parent.PetAttack)
 local PetDeps = require(script.Parent.PetDeps)
 local PenHide = require(script.Parent.PenHide)
@@ -342,7 +343,8 @@ local function failed(player: Player, what: string, r: PetOps.Result): any
 end
 
 -- The UpgradePet rules for one pet. The caller holds the per-player lock (one request at a time).
-local function upgradeOne(player: Player, uid: string, levels: number): any
+-- quiet: part of a sweep, which refreshes the team once at its end.
+local function upgradeOne(player: Player, uid: string, levels: number, quiet: boolean?): any
 	do
 		local data = DataService.get(player)
 		local owned = if data then findOwned(data, uid) else nil
@@ -360,7 +362,9 @@ local function upgradeOne(player: Player, uid: string, levels: number): any
 		Events.server:emit(Events.Names.PetUpgraded, { player = player, uid = uid, level = plan.toLevel, cost = plan.cost })
 		Events.server:emit(Events.Names.PetLevelUp, { player = player, uid = uid, level = plan.toLevel })
 		-- No Notify here: the caller gets the result of its own invoke, which is all the panel needs.
-		refresh(player, true)
+		if not quiet then
+			refresh(player, true)
+		end
 		local after = DataService.get(player)
 		return { ok = true, code = "Ok", data = {
 			uid = uid, petLevel = plan.toLevel, coins = if after then after.coins else 0,
@@ -381,7 +385,7 @@ end
 local FUSE_FEATURE = { Star = "Fusion", Shiny = "MakeShiny", Gold = "MakeGold" }
 
 -- The FusePet rules for one pet. The caller holds the per-player lock and has checked the unlocks.
-local function fuseOne(player: Player, uid: string, action: string, substitute: boolean): any
+local function fuseOne(player: Player, uid: string, action: string, substitute: boolean, quiet: boolean?): any
 	do
 		local data = DataService.get(player)
 		local owned = if data then findOwned(data, uid) else nil
@@ -401,7 +405,9 @@ local function fuseOne(player: Player, uid: string, action: string, substitute: 
 			return failed(player, "FusePet", r)
 		end
 		Events.server:emit(Events.Names.PetFused, { player = player, uid = uid, action = action, star = plan.star, finish = plan.finish })
-		refresh(player, true)
+		if not quiet then
+			refresh(player, true)
+		end
 		local after = DataService.get(player) or data
 		local copies: { [string]: number } = {}
 		for id in plan.spend do
@@ -464,7 +470,54 @@ local function runEach(ids: { string }, skipped: { [string]: string }, one: (str
 	return done, spent
 end
 
+-- One press, the whole pen (PetSweep). The client sends no list: the server knows what is in the pen.
+local function onSweep(player: Player, op: string, substitute: boolean): any
+	local tries: { (string) -> PetSweep.Step } = {}
+	local function step(res: any): PetSweep.Step
+		local d = if type(res.data) == "table" then res.data else {}
+		return { ok = res.ok == true, code = res.code, cost = if res.ok and type(d.cost) == "number" then d.cost else 0, amount = if type(d.levels) == "number" then d.levels else 1 }
+	end
+	if op == "LevelAll" then
+		if not PetDeps.isUnlocked(player, "PetUpgrade") then
+			return { ok = false, code = "Locked" }
+		end
+		table.insert(tries, function(uid: string)
+			return step(upgradeOne(player, uid, 10, true))
+		end)
+	else
+		for _, action in { "Star", "Shiny", "Gold" } do
+			if fuseUnlocked(player, action) then
+				table.insert(tries, function(uid: string)
+					return step(fuseOne(player, uid, action, substitute, true))
+				end)
+			end
+		end
+		if #tries == 0 then
+			return { ok = false, code = "Locked" }
+		end
+	end
+	return locked(player, function()
+		local data = DataService.get(player)
+		if not data or not data.pets then
+			return { ok = false, code = "Busy" }
+		end
+		local team = setOf(data.pets.equipped)
+		local pets: { PetSweep.Pet } = {}
+		for _, owned in data.pen do
+			table.insert(pets, { uid = owned.uid, power = PetMath.powerOf(CTX, owned), equipped = team[owned.uid] == true })
+		end
+		local out = PetSweep.run(PetSweep.order(pets), tries)
+		if out.steps > 0 then
+			refresh(player, true)
+		end
+		return { ok = true, code = "Ok", data = { op = op, done = out.steps, pets = out.pets, coins = out.spent, short = out.short, skipped = {} } }
+	end)
+end
+
 local function onBatchPets(player: Player, op: string, uids: any, action: string, levels: number, substitute: boolean): any
+	if PetSweep.OPS[op] then
+		return onSweep(player, op, substitute == true)
+	end
 	if not PetBatch.OPS[op] then
 		return { ok = false, code = "Invalid" }
 	end

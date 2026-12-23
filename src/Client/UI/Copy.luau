@@ -7,7 +7,7 @@ local Copy = {}
 
 -- Notify keys. tone: "good" | "bad" | "info" | "warn" picks the toast colour.
 Copy.toasts = {
-	PenFull = { text = "{capacity}/{capacity}", tone = "warn", seconds = 2.5 }, -- wordless (pass 11): the count only; the beam shows the stand,
+	PenFull = { text = "Pen full {capacity}/{capacity}", tone = "warn", seconds = 2.5 }, -- 23 Dec: "8/8" alone told nobody anything; the beam shows the stand,
 	ComboIntro = { text = "Combo! Tame again within {window} seconds for bonus coins", tone = "good", seconds = 4 }, -- pass 9, once ever
 	IslandUnlocked = { text = "{island} unlocked", tone = "good", seconds = 3.5 },
 	OfflineEarnings = { text = "Welcome back. {coins} coins earned while away.", tone = "good", seconds = 4 },

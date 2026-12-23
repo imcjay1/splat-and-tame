@@ -8,7 +8,7 @@
 --
 --   RadialView.open(branch?)   RadialView.close()   RadialView.isOpen()
 --
--- Words: icons and numbers first. The only words are the short branch tags and the stat name in the info chip.
+-- Words: icons and numbers first on the board; the card beside a node says the rest (RadialModel.cardAt, foot).
 
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
@@ -106,6 +106,7 @@ local function viewSize(): PanZoom.View
 	return { w = math.max(1, s.X), h = math.max(1, s.Y) }
 end
 
+local onCam: () -> () = function() end -- the card beside a node moves with the board
 local function applyCam()
 	if not world or not scaleObj then
 		return
@@ -114,6 +115,7 @@ local function applyCam()
 	cam = PanZoom.clamp(cam, LAYOUT.bounds, v, limits)
 	scaleObj.Scale = cam.zoom
 	world.Position = UDim2.fromOffset(v.w / 2 - cam.x * cam.zoom, v.h / 2 - cam.y * cam.zoom)
+	onCam()
 end
 
 -- Glide the camera (event driven: a Vector3Value tween, no frame handler of our own).
@@ -161,6 +163,7 @@ local function drawEdges()
 end
 
 local onNodeTap: (string) -> () = function(_id: string) end
+local onNodeHover: (string, boolean) -> () = function(_id: string, _on: boolean) end
 
 local function drawNode(id: string)
 	local spot = LAYOUT.nodes[id]
@@ -203,6 +206,12 @@ local function drawNode(id: string)
 	Ui.make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, badge)
 	local badgeIcon = Ui.make("Frame", { Name = "IconSlot", BackgroundTransparency = 1, Size = UDim2.fromOffset(20, 20), Position = UDim2.fromOffset(3, 3), ZIndex = 12 }, badge)
 	local badgeText = Ui.text({ Name = "Text", text = "", size = 15, font = "display", ZIndex = 12, Size = UDim2.new(1, -22, 1, 0), Position = UDim2.fromOffset(22, 0) }, badge)
+	btn.MouseEnter:Connect(function()
+		onNodeHover(id, true)
+	end)
+	btn.MouseLeave:Connect(function()
+		onNodeHover(id, false)
+	end)
 	btn.Activated:Connect(function()
 		if dragged then
 			return -- the finger was panning, not tapping
@@ -384,44 +393,117 @@ local function refresh(animate: boolean)
 	lastRanks = table.clone(ctx.ranks)
 end
 
------------------------------------------------------------------------- the info chip
-local function showChip(id: string)
-	if not chip then
+------------------------------------------------------------------------ the card beside a node
+-- What the node does, what it gives now and at the next rank, what that costs, and what is missing. Up while the pointer
+-- is on a node; on touch and gamepad for the node last tapped or selected.
+local cardFor: string? = nil
+
+local function seatCard()
+	local id = cardFor
+	local spot = if id then LAYOUT.nodes[id] else nil
+	if not chip or not spot or not chip.Visible then
 		return
 	end
+	local v = viewSize()
+	local r = RadialModel.cardAt(v.w / 2 + (spot.x - cam.x) * cam.zoom, v.h / 2 + (spot.y - cam.y) * cam.zoom, spot.r * cam.zoom + 8, v.w, v.h, chip.Size.X.Offset, chip.Size.Y.Offset)
+	chip.Position = UDim2.fromOffset(r.x, r.y)
+end
+onCam = seatCard
+
+local function hideCard(id: string?)
+	if id == nil or cardFor == id then
+		cardFor = nil
+		if chip then
+			chip.Visible = false
+		end
+	end
+end
+
+local function showChip(id: string)
 	local n = nodeDef(id)
-	if not n then
+	if not chip or not n then
 		return
 	end
 	local ctx = ctxNow()
+	local view = TreeModel.view(TreeController.Design4, TREE, n, ctx)
 	local tip = TreeModel.tip(TREE, ctx.ranks, n)
 	local stat = TreeCopy.stats[n.stat] or { label = n.stat, kind = "percent" }
+	local words = TreeCopy.nodes[id] or { name = id, line = "" }
+	local a = accentOf(n.branch)
+	local U = TreeCopy.ui
+	local fresh = cardFor ~= id
+	cardFor = id
 	chip:ClearAllChildren()
 	Ui.make("UICorner", { CornerRadius = UDim.new(0, 18) }, chip)
 	Ui.make("UIStroke", { Thickness = 4, Color = rgb(C.ink) }, chip)
-	local h = chip.AbsoluteSize.Y
-	local ic = nodeIcon(chip, id, h - 16, accentOf(n.branch).onLight)
-	ic.Position = UDim2.fromOffset(10, 8)
-	ic.ZIndex = 3
-	Ui.text({ text = stat.label, ink = true, size = if h < 70 then 18 else 22, font = "display", align = Enum.TextXAlignment.Left,
-		Size = UDim2.new(0.5, -h, 1, 0), Position = UDim2.fromOffset(h + 4, 0), ZIndex = 3, wrapped = true, keepCase = true }, chip)
-	local now = TreeModel.valueText(stat.kind, tip.totalNow, TreeCopy.ui.on, TreeCopy.ui.off)
-	local nextText = if tip.totalNext then TreeModel.valueText(stat.kind, tip.totalNext, TreeCopy.ui.on, TreeCopy.ui.off) else nil
-	local values = Ui.make("Frame", { BackgroundTransparency = 1, Size = UDim2.new(0.5, -12, 1, 0), Position = UDim2.fromScale(0.5, 0), ZIndex = 3 }, chip)
-	Ui.text({ text = now, ink = "soft", size = 22, font = "display", Size = UDim2.fromScale(0.4, 1), ZIndex = 3 }, values)
-	if nextText then
-		local arrow = Ui.icon("arrow_right", 20, C.inkSoft, values)
-		arrow.AnchorPoint = Vector2.new(0.5, 0.5)
-		arrow.Position = UDim2.fromScale(0.5, 0.5)
-		Ui.text({ text = nextText, colour = accentOf(n.branch).onLight, ink = true, size = 28, font = "display", Size = UDim2.fromScale(0.4, 1), Position = UDim2.fromScale(0.6, 0), ZIndex = 3 }, values)
-	else
-		local crown = Ui.icon("crown", 30, T7.accent.gold.base, values)
-		crown.AnchorPoint = Vector2.new(0.5, 0.5)
-		crown.Position = UDim2.fromScale(0.75, 0.5)
+	local pad = 14
+	local W = if viewSize().h < 500 then 268 else 312
+	local inner = W - pad * 2
+	local y = pad
+	local function line(text: string, size: number, h: number, props: { [string]: any }?)
+		local p: { [string]: any } = { text = text, size = size, font = "display", ink = true, align = Enum.TextXAlignment.Left,
+			Size = UDim2.fromOffset(inner, h), Position = UDim2.fromOffset(pad, y), ZIndex = 32, keepCase = true }
+		for k, v in props or {} do
+			p[k] = v
+		end
+		return Ui.text(p, chip)
 	end
+	line(words.name, 22, 26, { Size = UDim2.fromOffset(inner - 100, 26) })
+	line(TreeCopy.render(U.cardRank, { rank = view.rank, max = view.maxRank }), 14, 26, { ink = "soft", align = Enum.TextXAlignment.Right })
+	y += 28
+	line(words.line, 15, 36, { ink = "soft", wrapped = true })
+	y += 42
+	-- now -> next, big, in the branch's colour
+	local box = Ui.make("Frame", { Name = "Values", BackgroundColor3 = rgb(a.base), BackgroundTransparency = 0.82, BorderSizePixel = 0, Size = UDim2.fromOffset(inner, 60), Position = UDim2.fromOffset(pad, y), ZIndex = 31 }, chip)
+	Ui.make("UICorner", { CornerRadius = UDim.new(0, 12) }, box)
+	Ui.text({ text = stat.label, size = 14, font = "display", ink = "soft", align = Enum.TextXAlignment.Left, Size = UDim2.new(1, -20, 0, 20), Position = UDim2.fromOffset(10, 5), ZIndex = 32, keepCase = true }, box)
+	local now = TreeModel.nowText(stat.kind, tip.totalNow, U.on, U.off)
+	if tip.totalNext then
+		Ui.text({ text = now, size = 22, font = "display", ink = "soft", Size = UDim2.new(0.38, 0, 0, 30), Position = UDim2.fromOffset(4, 25), ZIndex = 32 }, box)
+		local arrow = Ui.icon("arrow_right", 20, C.inkSoft, box)
+		arrow.AnchorPoint = Vector2.new(0.5, 0.5)
+		arrow.Position = UDim2.new(0.47, 0, 0, 40)
+		arrow.ZIndex = 32
+		Ui.text({ text = TreeModel.valueText(stat.kind, tip.totalNext, U.on, U.off), size = 28, font = "display", colour = a.onLight, ink = true, Size = UDim2.new(0.42, 0, 0, 32), Position = UDim2.new(0.54, 0, 0, 24), ZIndex = 32 }, box)
+	else
+		Ui.text({ text = now, size = 28, font = "display", colour = a.onLight, ink = true, Size = UDim2.new(1, 0, 0, 32), Position = UDim2.fromOffset(0, 24), ZIndex = 32 }, box)
+	end
+	y += 60 + 10
+	-- the cost, always, and under it what to do or what is missing
+	local gate = if view.canBuy or view.state == "maxed" then nil else TreeModel.gate(TREE, n, ctx.ranks, ctx.level, ctx.highestStage, ctx.featureOpen, ctx.unlockLevel)
+	local foot = RadialModel.foot(view, gate, ctx.pointsLeft, UserInputService.TouchEnabled and not UserInputService.MouseEnabled)
+	if foot.kind ~= "max" and foot.kind ~= "soon" then
+		local pic = Draw.icon(chip, Draw.id(TreeCopy.pointIcon.key), TreeCopy.pointIcon.fallback, 24, C.white)
+		pic.Position = UDim2.fromOffset(pad, y)
+		pic.ZIndex = 32
+		line(if n.cost == 1 then U.cardCostOne else TreeCopy.render(U.cardCost, { cost = n.cost }), 17, 24, { Position = UDim2.fromOffset(pad + 30, y), Size = UDim2.fromOffset(inner - 30, 24) })
+		y += 30
+	end
+	local params = table.clone(foot.params)
+	if params.id then
+		local other = TreeCopy.nodes[params.id]
+		params.what = if other then other.name else params.what
+	end
+	local colour = if foot.kind == "buy" then T7.accent.green.onLight elseif foot.kind == "max" then T7.accent.gold.onLight elseif foot.kind == "short" then T7.accent.orange.onLight else C.inkSoft
+	line(TreeCopy.render((U :: any)[foot.copy], params), 17, 24, { colour = colour })
+	y += 24 + pad
+	chip.Size = UDim2.fromOffset(W, y)
 	chip.Visible = true
-	Motion.pop(chip, { peak = 1.06 })
+	seatCard()
+	if fresh then
+		Motion.pop(chip, { peak = 1.03 })
+	end
 end
+local function hoverNode(id: string, on: boolean)
+	if on then
+		if not dragged then
+			showChip(id)
+		end
+	elseif UserInputService.MouseEnabled then
+		hideCard(id)
+	end
+end
+onNodeHover = hoverNode
 
 ------------------------------------------------------------------------ buying
 local function playKey(key: string, volume: number?)
@@ -746,7 +828,6 @@ local function build()
 		Name = "Chip", BackgroundColor3 = rgb(C.paper), BorderSizePixel = 0, ZIndex = 30, Visible = false,
 		Position = UDim2.fromOffset(ch.chip.x, ch.chip.y), Size = UDim2.fromOffset(ch.chip.w, ch.chip.h),
 	}, top)
-	chromeParts.chip = chip
 	-- a phone turning or a window resizing: the chrome follows the new size and the camera re-clamps
 	board:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
 		local now = viewSize()
@@ -816,12 +897,13 @@ function RadialView.open(branch: string?)
 	else
 		glideTo(0, 0, z, 0.5)
 	end
-	if chip then
-		chip.Visible = false
-	end
+	hideCard(nil)
 	bindInput()
 	unsubscribe = TreeController.onChanged(function()
 		refresh(true)
+		if cardFor then
+			showChip(cardFor) -- the points or the rank changed under it
+		end
 	end)
 	if UserInputService.GamepadEnabled and focus and nodeUi[focus] then
 		GuiService.SelectedObject = nodeUi[focus].button

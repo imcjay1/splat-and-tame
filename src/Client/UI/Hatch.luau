@@ -27,6 +27,7 @@ local Audio = require(script.Parent.Audio)
 local BlasterLink = require(script.Parent.BlasterLink)
 local Blocks7 = require(script.Parent.Blocks7)
 local ClientEvents = require(script.Parent.ClientEvents)
+local CreatureIcon = require(script.Parent.CreatureIcon)
 local ClientState = require(script.Parent.ClientState)
 local Cursor = require(script.Parent.Cursor)
 local Deps = require(script.Parent.Deps)
@@ -51,6 +52,8 @@ local Hatch = {}
 local T = Theme7
 local Config = Deps.Config
 local LOCK = "hatch"
+local SCRIM = 0.14 -- how much of the world shows behind the egg
+local COVERED = { "SplatUI", "SplatPanels", "SplatPrompt", "SplatBuyPanel", "SplatPortalPanel", "SplatCoinsTop" } -- put away while an egg is on screen
 
 export type Hooks = {
 	slots: () -> { any }, -- the pod shop's EggShopState slots
@@ -293,7 +296,151 @@ type Live = {
 	slot: HatchModel.Slot, col: HatchModel.Column, holder: Frame, pod: CanvasGroup, glow: Frame, cracks: { Frame },
 	art: GuiObject?, fired: { [number]: boolean }, burstDone: boolean, revealDone: boolean, raysOn: boolean,
 	spin: Spin?, buildOn: boolean, darkOn: boolean, egg: HatchEgg.Egg?,
+	shapes: { Shape }, word: Frame?, rung: number, -- 23 Dec: the opening act
 }
+type Shape = { holder: Frame, scale: UIScale }
+
+-- The animals this pod can give, as the pod's own drop list says (rarest last), up to eight; the ones that did come out are
+-- among them. Nothing here knows or shows which it will be.
+local function couldBe(ctx: Ctx, results: { any }): { string }
+	local ids: { string } = {}
+	local seen: { [string]: boolean } = {}
+	local function add(id: any)
+		if type(id) == "string" and not seen[id] and Config.CreatureById[id] ~= nil then
+			seen[id] = true
+			table.insert(ids, id)
+		end
+	end
+	for _, r in results do
+		add(r.creatureId)
+	end
+	local islandId: string? = nil
+	for _, r in results do
+		local d = Config.CreatureById[r.creatureId]
+		islandId = islandId or (d and d.island)
+	end
+	for _, st in Config.Stages do
+		if ctx.eggId ~= nil and st.eggId == ctx.eggId then
+			for i = #(st.species or {}), 1, -1 do
+				if #ids < 8 then
+					add(st.species[i])
+				end
+			end
+		end
+	end
+	local step = 0
+	for _, d in Config.Creatures do
+		if #ids >= 8 then
+			break
+		end
+		if d.island == islandId then
+			step += 1
+			if step % 3 == 1 then
+				add(d.id)
+			end
+		end
+	end
+	table.sort(ids, function(a, b)
+		local ra, rb = rankOf(Config.CreatureById[a].rarity), rankOf(Config.CreatureById[b].rarity)
+		return if ra ~= rb then ra < rb else a < b
+	end)
+	return ids
+end
+
+local function shape(parent: Instance, id: string, podW: number): Shape
+	local size = math.floor(podW)
+	local h = Instance.new("Frame")
+	h.Name = "Could_" .. id
+	h.BackgroundTransparency = 1
+	h.AnchorPoint = Vector2.new(0.5, 0.5)
+	h.Size = UDim2.fromOffset(size, size)
+	h.Visible = false
+	h.Parent = parent
+	local disc = Instance.new("Frame")
+	disc.Name = "Halo"
+	disc.AnchorPoint = Vector2.new(0.5, 0.5)
+	disc.Position = UDim2.fromScale(0.5, 0.5)
+	disc.Size = UDim2.fromScale(0.9, 0.9)
+	disc.BorderSizePixel = 0
+	disc.BackgroundColor3 = Ui.rgb(rowOf(Config.CreatureById[id].rarity).base)
+	disc.Parent = h
+	Ui.pill(disc)
+	Ui.stroke(disc, math.max(3, math.floor(size * 0.04)), T.colours.ink)
+	local icon = CreatureIcon.iconFor(Config.Icons, id, false)
+	if icon then
+		local im = Instance.new("ImageLabel")
+		im.BackgroundTransparency = 1
+		im.Image = icon.image
+		im.ImageColor3 = Ui.rgb(T.colours.ink)
+		im.ScaleType = Enum.ScaleType.Fit
+		im.AnchorPoint = Vector2.new(0.5, 0.5)
+		im.Position = UDim2.fromScale(0.5, 0.5)
+		im.Size = UDim2.fromScale(0.78, 0.78)
+		im.Parent = h
+		if not im.IsLoaded then
+			-- its picture is still on the way: a question mark says the same thing meanwhile
+			local q = Blocks7.text(h, { text = "?", token = "heading", form = Ui.form(), colour = T.colours.white, onColour = true, Size = UDim2.fromScale(0.7, 0.7),
+				Position = UDim2.fromScale(0.15, 0.15), ZIndex = 8, fit = true, Name = "Who" })
+			im:GetPropertyChangedSignal("IsLoaded"):Once(function()
+				q:Destroy()
+			end)
+		end
+	end
+	local sc = Instance.new("UIScale")
+	sc.Scale = 0
+	sc.Parent = h
+	return { holder = h, scale = sc }
+end
+
+-- One frame of the opening act on one pod: the shapes, then the climb (the glow, a kick and the rarity's word).
+local function openingAct(stage: Frame, l: Live, lt: number, form: string)
+	local p = l.slot.plan
+	for i, s in l.shapes do
+		local x, y, k, seen = HatchModel.orbit(p, i, #l.shapes, lt)
+		s.holder.Visible = seen > 0.02
+		if seen > 0.02 then
+			s.holder.Position = UDim2.fromScale(0.5 + x, 0.5 + y)
+			s.scale.Scale = k * seen
+			local front = if y > -0.02 then 7 else 2
+			s.holder.ZIndex = front
+			for _, d in s.holder:GetDescendants() do
+				if d:IsA("GuiObject") then
+					d.ZIndex = if d:IsA("ImageLabel") then front + 1 else front
+				end
+			end
+		end
+	end
+	local rung = HatchModel.rungAt(p, lt)
+	if not rung or lt >= p.burst then
+		return
+	end
+	if rung.rank ~= l.rung then
+		l.rung = rung.rank
+		local r = Config.Rarities[rung.rank]
+		local row = rowOf(r.id)
+		l.glow.BackgroundColor3 = Ui.rgb(row.glow)
+		l.glow.BackgroundTransparency = 0.45
+		Motion.tween(l.glow, 0.3, "decel", { BackgroundTransparency = 0.72 })
+		Motion.punch(l.holder, 0.05 + 0.015 * rung.rank)
+		if l.word then
+			l.word:Destroy()
+		end
+		-- the word sits where the pet's card will be, so the eye is already there for the reveal
+		local col = l.col
+		local h = math.floor(T.type("heading", form) * 1.5)
+		local w = Instance.new("Frame")
+		w.Name = "Rung"
+		w.BackgroundTransparency = 1
+		w.AnchorPoint = Vector2.new(0.5, 0.5)
+		w.Position = UDim2.fromOffset(col.card.x + col.card.w / 2, col.card.y + col.card.h - h)
+		w.Size = UDim2.fromOffset(col.card.w, h)
+		w.ZIndex = 21
+		w.Parent = stage
+		TierWord.build(w, { Name = "Rarity", Size = UDim2.fromScale(1, 1), ZIndex = 21, size = h, text = string.upper(r.displayName), rarity = r.id })
+		Motion.pop(w, { peak = 1.25 })
+		l.word = w
+	end
+end
 
 local function sizes(form: string): HatchModel.Sizes
 	return {
@@ -468,7 +615,9 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 	local viewW = if info then info.viewW else root.AbsoluteSize.X
 	local viewH = if info then info.viewH else root.AbsoluteSize.Y
 	local isAuto = auto ~= nil
-	local opts: HatchModel.Opts = { fast = isAuto and fastOn, reduced = Motion.isReduced(), nest = ctx.nest == true or ctx.mode == "nest" }
+	local opts: HatchModel.Opts = { fast = isAuto and fastOn, reduced = Motion.isReduced(), nest = ctx.nest == true or ctx.mode == "nest",
+		-- the opening act is for a pod somebody opened by hand: never on Auto, never where motion is reduced
+		suspense = not isAuto and not Motion.isReduced() and #results > 0 and results[1].exclusive == nil }
 	local skipNow: () -> () = function() end
 	local slots, totalT = HatchModel.group(results, rankOf, opts)
 	local S = HatchModel.stage(viewW, viewH, #slots, sizes(form), isAuto, HatchModel.fastAvailable(openedEver()), summary ~= nil)
@@ -479,6 +628,7 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 	stage.ZIndex = 2
 	stage.Parent = root
 	local podKey = ctx.art or ShopModel.eggArt(ctx.eggId, Blocks7.Icons7)
+	local inside = if opts.suspense then couldBe(ctx, results) else {}
 	local lives: { Live } = {}
 	for i, sl in slots do
 		local col = S.columns[i]
@@ -520,7 +670,15 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 		end
 		local egg: HatchEgg.Egg? = if made then got else nil
 		pod.Visible = egg == nil
-		table.insert(lives, { slot = sl, col = col, holder = holder, pod = pod, glow = glow, cracks = cracks, fired = {}, burstDone = false, revealDone = false, raysOn = false, buildOn = false, darkOn = false, egg = egg })
+		-- who could be inside: dark shapes in rarity-coloured halos, circling the pod
+		local shapes: { Shape } = {}
+		for j, id in inside do
+			if j > (if #slots == 1 then 8 else 5) then
+				break
+			end
+			shapes[j] = shape(holder, id, col.pod.w)
+		end
+		table.insert(lives, { shapes = shapes, word = nil, rung = 0, slot = sl, col = col, holder = holder, pod = pod, glow = glow, cracks = cracks, fired = {}, burstDone = false, revealDone = false, raysOn = false, buildOn = false, darkOn = false, egg = egg })
 	end
 	-- the bottom bar: the hint, and Stop / Faster while Auto open runs
 	-- the first Auto open of the session says what it does on the hint line (its one-time intro)
@@ -663,7 +821,7 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 		-- Epic and better: the screen darkens through the build-up and lifts at the burst
 		if scrim and wantDark ~= darkNow then
 			darkNow = wantDark
-			Motion.tween(scrim, if wantDark > 0 then 0.35 else 0.25, "standard", { BackgroundTransparency = 0.35 - wantDark * 0.6 })
+			Motion.tween(scrim, if wantDark > 0 then 0.35 else 0.25, "standard", { BackgroundTransparency = math.max(0, SCRIM - wantDark * 0.4) })
 		end
 		if skipBtn and not skipBtn.Visible and t >= HatchModel.SKIP_AFTER and t < maxBurst then
 			skipBtn.Visible = true
@@ -692,6 +850,9 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 					l.egg = nil
 					l.pod.Visible = not l.burstDone
 				end
+			end
+			if #p.climb > 0 then
+				openingAct(stage, l, lt, form)
 			end
 			if lt < p.burst then
 				-- the drop: from above with a bounce on landing
@@ -744,6 +905,10 @@ local function playScreen(root: Frame, results: { any }, ctx: Ctx, summary: { Ha
 			elseif not l.burstDone then
 				l.burstDone = true
 				l.glow.BackgroundTransparency = 1
+				if l.word then
+					l.word:Destroy()
+					l.word = nil
+				end
 				burst(stage, root, l)
 			end
 			if l.burstDone and not l.revealDone and lt >= p.burst + 0.05 then
@@ -988,8 +1153,19 @@ local function runner()
 	scrim.ZIndex = 1
 	scrim.Parent = root
 	root.Parent = g
+	-- 23 Dec: the shop panel, the HUD and the prompts used to stay up, dimmed, behind the egg. The egg has the screen to
+	-- itself now, and what was there comes back as it was.
+	local pg = Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
+	local put: { ScreenGui } = {}
+	for _, name in COVERED do
+		local s = pg and pg:FindFirstChild(name)
+		if s and s:IsA("ScreenGui") and s.Enabled then
+			s.Enabled = false
+			table.insert(put, s)
+		end
+	end
 	g.Enabled = true
-	Motion.tween(scrim, 0.2, "standard", { BackgroundTransparency = 0.35 })
+	Motion.tween(scrim, 0.25, "standard", { BackgroundTransparency = SCRIM })
 	while #queue > 0 do
 		local req = table.remove(queue, 1) :: any
 		local ok, err = pcall(function()
@@ -1014,6 +1190,9 @@ local function runner()
 	end
 	root:Destroy()
 	g.Enabled = false
+	for _, s in put do
+		s.Enabled = true
+	end
 	BlasterLink.unlock(LOCK)
 	Cursor.release(LOCK)
 	Present.release(LOCK)

@@ -1056,6 +1056,12 @@ function DataService.claimChest(player: Player, stageId: string): { [string]: an
 	end)
 end
 
+function DataService.claimBonusChest(player: Player, stageId: string, key: string): { [string]: any }
+	return DataService.act(player, function(s, ctx)
+		return E.claimBonusChest(s, ctx, stageId, key)
+	end)
+end
+
 function DataService.buyStageEgg(player: Player, stageId: string): { [string]: any }
 	return DataService.act(player, function(s, ctx)
 		return E.buyStageEgg(s, ctx, stageId)

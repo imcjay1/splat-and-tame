@@ -85,7 +85,7 @@ t.test("no title screen, no Click to play (the short splash is tested in ui_spla
 		table.insert(list, n)
 	end
 	table.sort(list)
-	t.eq(table.concat(list, ","), "FadeModel.luau,Intro.client.luau,IntroSignal.luau,NearArt.luau,SplashModel.luau,StudioLoader.luau")
+	t.eq(table.concat(list, ","), "FadeModel.luau,Hush.luau,Intro.client.luau,IntroSignal.luau,NearArt.luau,SplashModel.luau,StudioLoader.luau")
 	local function walk(dir: string, out: { string })
 		for _, n in fs.readDir(dir) do
 			local path = dir .. "/" .. n

@@ -68,6 +68,13 @@ UnlockSummary.HOLD = 9
 local holdProbe: () -> boolean = function()
 	return false
 end
+local screenProbe: () -> boolean = function()
+	return false
+end
+-- 23 Dec: a screen the player opened (a panel, the skill tree, a hatching egg). The tiles wait until it is closed, however long.
+function UnlockSummary.setScreenProbe(fn: () -> boolean)
+	screenProbe = fn
+end
 function UnlockSummary.setHoldProbe(fn: () -> boolean)
 	holdProbe = fn
 end
@@ -367,7 +374,7 @@ local function draw(done: () -> ()): View
 				panel.Visible = false
 			end)
 			finish(list)
-			UnlockSummary.schedule()
+			;(UnlockSummary :: any).schedule() -- defined further down
 		end,
 	}
 	dim.Activated:Connect(function()
@@ -505,6 +512,10 @@ function UnlockSummary.tick(): boolean
 		end
 		return false
 	end
+	if screenProbe() then
+		UnlockSummary.schedule(UnlockSummary.POLL)
+		return false
+	end
 	-- a pet popup is up: let it finish first, so the two never share the screen (at most HOLD seconds)
 	if holdProbe() and now - st.lastAt < UnlockSummary.HOLD then
 		UnlockSummary.schedule(UnlockSummary.POLL)
@@ -520,6 +531,13 @@ function UnlockSummary.tick(): boolean
 	pendingClosers = {}
 	openPanel()
 	return true
+end
+
+function UnlockSummary.dismiss()
+	local v = view
+	if v and not v.closing then
+		v.close("auto")
+	end
 end
 
 function UnlockSummary.schedule(after: number?)

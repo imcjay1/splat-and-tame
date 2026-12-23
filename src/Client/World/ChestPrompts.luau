@@ -23,7 +23,13 @@ local function refresh(chest: Instance)
 	if not stageId or not state then
 		return
 	end
-	local opened = type(state.chests) == "table" and state.chests[stageId] == true
+	local key = chest:GetAttribute("ChestKey")
+	local opened: boolean
+	if type(key) == "string" then
+		opened = type(state.bonusChests) == "table" and state.bonusChests[key] == true
+	else
+		opened = type(state.chests) == "table" and state.chests[stageId] == true
+	end
 	for _, d in chest:GetDescendants() do
 		if d:IsA("ProximityPrompt") then
 			d.Enabled = not opened
@@ -87,18 +93,22 @@ function ChestPrompts.start()
 		end
 	end
 	ClientState.waitForReady()
-	for _, chest in CollectionService:GetTagged(World.Tags.StageChest) do
-		addChest(chest)
-	end
-	CollectionService:GetInstanceAddedSignal(World.Tags.StageChest):Connect(addChest)
-	CollectionService:GetInstanceRemovedSignal(World.Tags.StageChest):Connect(function(chest)
-		tracked[chest] = nil
-	end)
-	ClientState.onChanged("chests", function()
-		for chest in tracked do
-			refresh(chest)
+	for _, tag in { World.Tags.StageChest, World.Tags.BonusChest } do
+		for _, chest in CollectionService:GetTagged(tag) do
+			addChest(chest)
 		end
-	end)
+		CollectionService:GetInstanceAddedSignal(tag):Connect(addChest)
+		CollectionService:GetInstanceRemovedSignal(tag):Connect(function(chest)
+			tracked[chest] = nil
+		end)
+	end
+	for _, path in { "chests", "bonusChests" } do
+		ClientState.onChanged(path, function()
+			for chest in tracked do
+				refresh(chest)
+			end
+		end)
+	end
 end
 
 return ChestPrompts

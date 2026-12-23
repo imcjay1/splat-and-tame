@@ -129,6 +129,7 @@ Services.DataService = {
 	"markStageVisited(player: Player, stageId: StageId) -> { firstVisit: boolean, reward: { coins: number?, egg: string? }? } -- World calls on first entry; Economy grants Config.Stages first-visit reward once",
 	"setCurrentStage(player: Player, stageId: StageId?) -- World calls on zone change; Economy uses it for stage-scaled income of tames and GateStuck checks",
 	"claimChest(player: Player, stageId: StageId) -> ActionResult -- once per stage per rebirth cycle as Config says",
+	"claimBonusChest(player: Player, stageId: StageId, key: string) -> ActionResult -- 23 Dec: an extra chest on a stage, once",
 	"setPetEquipped(player: Player, uids: { CreatureUid }) -> ActionResult -- Pets validates slots first; Economy persists",
 	"addPetXp(player: Player, amount: number) -- Pets calls on each tame with the rarity rank; EVERY equipped pet gains the full amount (spec 5.1, not split); Economy levels them (Logic/PetMath)",
 	"setPetBuffs(player: Player, buffs: { [PetTrait]: number }) -- Pets hands the summed buffs over; Economy applies Coins/Luck/Paint in income, getLuck and paint regen",

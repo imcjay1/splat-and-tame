@@ -2244,7 +2244,7 @@ function Hud.init(root: Instance)
 	buildStrip(root)
 	buildMeter(root)
 	buildSide(root)
-	local questBlk = newBlock("Quests", root, 12, 2)
+	local questBlk = newBlock("Quests", root, 20, 2) -- 20: room for the claim punch and the pointer pulse
 	els.questBlock = questBlk
 	-- boardq2: the tracker widens to its content (live1) but the block is a CanvasGroup that clips to its own bounds,
 	-- so the block widens with it or the counters and bar ends are cut at the old column edge

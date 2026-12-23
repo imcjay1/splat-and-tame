@@ -69,14 +69,17 @@ local PetPower = {
 	attack = {
 		-- 17 Dec pet reach: hitShare 0.25 -> 0.5 and attackSeconds 3.1 -> 2.0, so a starter team of 4 adds about
 		-- one extra player hit a second (tests/pets_reach.spec: 30 to 40 percent off the time to tame).
-		hitShare = 0.5,
-		attackSeconds = 2.0,
-		targetMemorySeconds = 6,
+		-- 23 Dec (Cameron: "still quite weak and barely deal any damage"): 0.5 -> 0.8 and 2.0 -> 1.8, 1.8 times the damage a
+		-- second: a starter team of 4 takes about half off the time to tame. More than this and the gates arrive too early.
+		hitShare = 0.8,
+		attackSeconds = 1.8,
+		targetMemorySeconds = 8,
 		-- Studs from the owner to the creature a pet will attack. The tree's Whistle (PetRange, +10% a rank)
 		-- raises it toward Config.Combat.pets.range (40), the hard limit the combat pipeline enforces.
 		-- 17 Dec: 28 -> 70 (2.5x). A pet's own reach = range x rarityRange x (1 + starRange x star) x finishRange,
 		-- then x (1 + tree PetRange + Pet Range stand), never past Config.Combat.pets.rangeMax.
-		range = 70,
+		-- 23 Dec: 70 -> 110, and the pets run out to the animal (Client/Pets/PetChase).
+		range = 110,
 		rarityRange = { Common = 1, Uncommon = 1.08, Rare = 1.16, Epic = 1.25, Legendary = 1.35, Mythic = 1.5, Secret = 1.7 },
 		starRange = 0.04,
 		finishRange = { None = 1, WetPaint = 1.1, Prism = 1.25, Aurora = 1.35, Stormglass = 1.5 },
@@ -84,7 +87,7 @@ local PetPower = {
 		finishAttack = { None = 1, WetPaint = 1.15, Prism = 1.4, Aurora = 1.6, Stormglass = 2 },
 		-- How often one pet looks for a target (Hz cap per pet): the search is one pass over the stage's creature list.
 		searchHz = 4,
-		rarityAttack = { Common = 1, Uncommon = 1.15, Rare = 1.3, Epic = 1.5, Legendary = 1.8, Mythic = 2.2, Secret = 3 },
+		rarityAttack = { Common = 1, Uncommon = 1.1, Rare = 1.25, Epic = 1.4, Legendary = 1.6, Mythic = 1.9, Secret = 2.5 },
 		starAttack = 0.10,
 		maxAttackSpeedBonus = 0.25, -- tree PetAttackSpeed tops out here so 7 pets stay under the combat limit
 	},

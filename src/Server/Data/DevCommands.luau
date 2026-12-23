@@ -300,6 +300,17 @@ local function run(player: Player, action: string, arg: any): { [string]: any }
 				table.insert(s.data.pen, p)
 			end
 		end)
+	elseif action == "petxp" then
+		-- every pet in the pen gets n XP, to look at Level all
+		if not RunService:IsStudio() then
+			return { ok = false, error = "petxp is Studio only" }
+		end
+		local n = math.clamp(math.floor(tonumber(arg) or 0), 0, 1e7)
+		DataService.act(player, function(s: any)
+			for _, p in s.data.pen do
+				p.petXp += n
+			end
+		end)
 	elseif action == "setlevel" then
 		local n = tonumber(arg)
 		if not n or n < 1 or n > 10000 then

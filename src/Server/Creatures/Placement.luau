@@ -22,6 +22,28 @@ function Placement.finalHeight(restHeight: number, rarityScale: number, creature
 	return restHeight * Placement.modelScale(rarityScale, creatureDefault)
 end
 
+-- Body sizes in studs, before an Alpha's own x1.6 (23 Dec: Puffram, an ordinary Epic, stood 85 studs tall because its
+-- model was made on another scale). A body over its rarity's `max` is brought to `usual`, whatever scale its model was
+-- built at, so a new animal can never arrive the size of a boss. Bodies inside the limit are left as they were made.
+Placement.BODY = {
+	Common = { max = 5, wide = 9, usual = 3.5 },
+	Uncommon = { max = 7.5, wide = 10, usual = 4 },
+	Rare = { max = 10.5, wide = 12, usual = 5 },
+	Epic = { max = 9, wide = 12, usual = 6.5 },
+	Legendary = { max = 14, wide = 20, usual = 11 },
+	Mythic = { max = 16, wide = 25, usual = 14 },
+	Secret = { max = 38, wide = 53, usual = 30 },
+} :: { [string]: { max: number, wide: number, usual: number } }
+
+-- What to multiply a body by. height and width are its size once Rarities.scale is on.
+function Placement.fit(rarityId: string, height: number, width: number): number
+	local b = Placement.BODY[rarityId]
+	if b == nil or height <= 0 or (height <= b.max and width <= b.wide) then
+		return 1
+	end
+	return math.min(b.usual / height, b.wide / math.max(width, 1e-3))
+end
+
 -- RestHover is stored at scale 1, like RestHeight.
 function Placement.hoverLift(restHover: number, scale: number): number
 	return restHover * scale

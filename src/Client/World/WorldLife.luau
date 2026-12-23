@@ -40,6 +40,18 @@ local function wake(it: Item)
 	table.clear(it.parts)
 	table.clear(it.rel)
 	table.clear(it.glow)
+	local hub = Logic.HUB[it.kind]
+	if hub then
+		-- these turn about their own middle. The kit puts every pivot on the ground under the piece, and sails turned
+		-- about that swing round the foot of the mill (Cameron, 23 Dec: "broken windmill")
+		local ok, cf = pcall(function()
+			return (it.model:GetBoundingBox())
+		end)
+		if ok then
+			local at = it.pivot.Position
+			it.pivot = CFrame.new(cf.X, if hub == "all" then cf.Y else at.Y, cf.Z) * it.pivot.Rotation
+		end
+	end
 	local inv = it.pivot:Inverse()
 	for _, d in it.model:GetDescendants() do
 		if d:IsA("BasePart") and d.Anchored and not d.CanCollide then
