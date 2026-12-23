@@ -280,14 +280,56 @@ function SoundService.duckLevel(): number
 end
 
 ------------------------------------------------------------------------ settings
+-- Nothing is heard until the loading screen lifts (Intro/IntroSignal's player attribute): one-shots are dropped, not saved
+-- up, and the groups come up over HUSH_FADE. With no loading screen in the place it lets go after a few seconds.
+local HUSH_FADE = 0.8
+local hush = 0 -- 0 silent .. 1 as set
+local hushed = true
+local function putVolumes()
+	for _, name in cfg.groups do
+		SoundService.group(name).Volume = (groupLevel[name] or 1) * hush
+	end
+end
+local function watchHush()
+	local me = game:GetService("Players").LocalPlayer
+	local ATTR = "SplatIntroState"
+	local function release()
+		if not hushed then
+			return
+		end
+		hushed = false
+		task.spawn(function()
+			local t0 = os.clock()
+			while hush < 1 do
+				hush = math.min(1, (os.clock() - t0) / HUSH_FADE)
+				putVolumes()
+				task.wait()
+			end
+		end)
+	end
+	local function check()
+		local s = me:GetAttribute(ATTR)
+		if s == "revealing" or s == "done" then
+			release()
+		end
+	end
+	me:GetAttributeChangedSignal(ATTR):Connect(check)
+	check()
+	task.delay(4, function()
+		if me:GetAttribute(ATTR) == nil then
+			release()
+		end
+	end)
+end
+
 -- Apply the saved settings (on/off switches and pass 9 volume levels) to the four groups.
 function SoundService.applySettings(settings: { [string]: any }?)
 	ensure()
 	for _, name in cfg.groups do
 		local v = SoundLogic.groupVolume(cfg, settings, name)
 		groupLevel[name] = v
-		SoundService.group(name).Volume = v
 	end
+	putVolumes()
 	-- silent groups' loops stop streaming; they resume where they were
 	for l in loops do
 		if groupLevel[l.group] > 0 then
@@ -340,6 +382,9 @@ end
 
 local function playNow(key: string, opts: PlayOpts?): Sound?
 	ensure()
+	if hushed then
+		return nil -- behind the loading screen
+	end
 	local o: PlayOpts = opts or {}
 	local playKey, e = SoundLogic.resolveKey(cfg.keys, key)
 	if not playKey or not e then
@@ -532,5 +577,8 @@ function SoundService.listenerPosition(): Vector3?
 	end
 	return if cam then cam.CFrame.Position else nil
 end
+
+watchHush()
+putVolumes()
 
 return SoundService

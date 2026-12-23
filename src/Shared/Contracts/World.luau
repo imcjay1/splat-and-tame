@@ -77,6 +77,7 @@ World.Tags = {
 	StageGate = "StageGate", -- attribute StageId (the stage it opens)
 	Waypoint = "Waypoint", -- attribute StageId
 	StageChest = "StageChest", -- attribute StageId
+	BonusChest = "BonusChest", -- attributes StageId, ChestKey: every other chest standing on a stage (Server/World/Chests)
 	EggAltar = "EggAltar", -- attribute StageId
 	BouncePad = "BouncePad",
 	KitPiece = "KitPiece", -- attributes KitId, Palette

@@ -101,7 +101,7 @@ end)
 
 t.test("render and follow numbers", function()
 	t.eq(Pets.renderCap.phone, 12); t.eq(Pets.renderCap.tablet, 20); t.eq(Pets.renderCap.desktop, 32)
-	t.eq(Pets.followRadius, 5); t.eq(Pets.followSpacing, 3)
+	t.eq(Pets.followRadius, 7); t.eq(Pets.followSpacing, 5) -- 23 Dec: spread out
 	t.eq(Pets.heightCap.Epic, 3.5); t.eq(Pets.heightCap.Legendary, 4.5); t.eq(Pets.heightCap.Secret, 6)
 end)
 

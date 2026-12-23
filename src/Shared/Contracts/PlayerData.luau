@@ -103,6 +103,7 @@ export type Data = {
 	stages: { [string]: boolean }, -- StageId -> unlocked (Meadow_01 always true)
 	stageVisited: { [string]: boolean }, -- StageId -> first-entry reward granted (also = waypoint attuned)
 	chests: { [string]: boolean }, -- StageId -> Paint Chest opened
+	bonusChests: { [string]: boolean }, -- 23 Dec: "<StageId>:<n>" -> one of that stage's extra chests opened (Shared/Logic/BonusChests)
 	alphasTamed: { [string]: boolean }, -- StageId -> that stage's Alpha has been tamed (never offered again)
 	highestStage: number, -- highest unlocked Stage.order (1 at the start)
 	lastStage: string, -- StageId for the "Continue" button
@@ -280,6 +281,7 @@ function PlayerData.default(now: number): Data
 		stages = { Meadow_01 = true },
 		stageVisited = {},
 		chests = {},
+		bonusChests = {},
 		alphasTamed = {},
 		highestStage = 1,
 		lastStage = PlayerData.FIRST_STAGE,
@@ -755,6 +757,15 @@ local function normalise(data: any)
 		end
 	end
 	data.alphasTamed = alphas
+	local extra: { [string]: boolean } = {}
+	if type(data.bonusChests) == "table" then
+		for k, v in data.bonusChests do
+			if type(k) == "string" and v == true then
+				extra[k] = true
+			end
+		end
+	end
+	data.bonusChests = extra
 	if type(data.pets.equipped) ~= "table" then
 		data.pets.equipped = {}
 	end
@@ -911,6 +922,7 @@ export type ClientState = {
 	stages: { [string]: boolean },
 	stageVisited: { [string]: boolean },
 	chests: { [string]: boolean },
+	bonusChests: { [string]: boolean },
 	highestStage: number,
 	lastStage: string,
 	pets: { equipped: { string }, slots: number, locked: { string }? },
@@ -1009,6 +1021,7 @@ function PlayerData.toClientState(
 		stages = table.clone(d.stages),
 		stageVisited = table.clone(d.stageVisited),
 		chests = table.clone(d.chests),
+		bonusChests = table.clone(d.bonusChests or {}),
 		highestStage = d.highestStage,
 		lastStage = d.lastStage,
 		pets = { equipped = table.clone(d.pets.equipped), slots = d.pets.slots, locked = table.clone(d.pets.locked or {}) },

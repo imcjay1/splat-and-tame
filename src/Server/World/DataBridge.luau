@@ -60,12 +60,12 @@ function DataBridge.markStageVisited(player: Player, stageId: string): { firstVi
 end
 
 -- ActionResult; { ok = false, code = "Busy" } when Economy is missing.
-function DataBridge.claimChest(player: Player, stageId: string): any
-	local f = fn("claimChest")
+function DataBridge.claimChest(player: Player, stageId: string, bonusKey: string?): any
+	local f = fn(if bonusKey then "claimBonusChest" else "claimChest")
 	if not f then
 		return { ok = false, code = "Busy" }
 	end
-	local ok, res = pcall(f, player, stageId)
+	local ok, res = pcall(f, player, stageId, bonusKey)
 	if not ok then
 		warn("World: claimChest failed: " .. tostring(res))
 		return { ok = false, code = "Busy" }

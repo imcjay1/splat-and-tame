@@ -183,11 +183,13 @@ function TreeController.respec(): any
 	return res
 end
 
-local opener: ((string?) -> ())? = nil
-function TreeController.open(branch: string?)
+local opener: ((string?, boolean?) -> ())? = nil
+-- `button`: the HUD's own Skills button. It is at the side of the screen, so a press on it is never one that slipped off
+-- the buy card; without this it did nothing, silently, at every upgrade stand (23 Dec).
+function TreeController.open(branch: string?, button: boolean?)
 	local fn = opener
 	if fn then
-		fn(branch)
+		fn(branch, button)
 	end
 end
 
@@ -219,8 +221,8 @@ function TreeController.start()
 	-- QA4: every opener (XP bar, HUD Skills button, shrine) goes through OpenGuard: never over another panel or the
 	-- walk-up BuyPanel, and never from a tap that fell through a BuyPanel that just showed, hid or bought.
 	local OpenGuard = require(UI:WaitForChild("OpenGuard"))
-	opener = function(branch: string?)
-		if not OpenGuard.tapMayOpen("skills") then
+	opener = function(branch: string?, button: boolean?)
+		if not button and not OpenGuard.tapMayOpen("skills") then
 			return
 		end
 		openPanel(branch)

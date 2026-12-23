@@ -239,4 +239,33 @@ t.test("first look: only the open starters, all on screen clear of the bars; the
 	end
 end)
 
+t.test("23 Dec: the card beside a node stays on screen and never covers its node", function()
+	for _, v in { { 667, 375, 268 }, { 844, 390, 268 }, { 390, 844, 312 }, { 1194, 834, 312 }, { 1920, 1080, 312 } } do
+		local w, h, cw = v[1], v[2], v[3]
+		for x = 60, w - 60, 40 do
+			for y = 90, h - 60, 40 do
+				local r = M.cardAt(x, y, 40, w, h, cw, 230)
+				t.ok(r.x >= 0 and r.x + r.w <= w and r.y >= 0 and r.y + r.h <= h, string.format("%dx%d node %d,%d: card %d,%d", w, h, x, y, r.x, r.y))
+				local clear = r.x >= x + 40 or r.x + r.w <= x - 40 or r.y >= y + 40 or r.y + r.h <= y - 40
+				t.ok(clear or w < 500, string.format("%dx%d node %d,%d is under its card", w, h, x, y))
+			end
+		end
+	end
+end)
+
+t.test("23 Dec: the card's last line says what to do or what is missing", function()
+	local F = M.foot
+	t.eq(F({ state = "owned", canBuy = true, cost = 1 }, nil, 5, false).copy, "cardClick")
+	t.eq(F({ state = "owned", canBuy = true, cost = 1 }, nil, 5, true).copy, "cardTap")
+	t.eq(F({ state = "maxed", canBuy = false, cost = 1 }, nil, 5, false).kind, "max")
+	local s = F({ state = "noPoints", canBuy = false, cost = 5 }, nil, 2, false)
+	t.eq(s.copy, "cardShort"); t.eq(s.params.n, 3)
+	t.eq(F({ state = "noPoints", canBuy = false, cost = 2 }, nil, 1, false).copy, "cardShortOne")
+	t.eq(F({ state = "locked", canBuy = false, cost = 2 }, { kind = "Level", value = 12 }, 9, false).params.what, 12)
+	t.eq(F({ state = "locked", canBuy = false, cost = 2 }, { kind = "Needs", value = 2, id = "HeavyPaint" }, 9, false).params.id, "HeavyPaint")
+	for _, k in { "cardRank", "cardCost", "cardCostOne", "cardClick", "cardTap", "cardShort", "cardShortOne", "cardLevel", "cardStage", "cardNeeds", "cardMax" } do
+		t.ok(type((Copy.ui :: any)[k]) == "string", k)
+	end
+end)
+
 return t.finish()

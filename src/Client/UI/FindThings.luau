@@ -78,6 +78,12 @@ local function paintAltar(a: any)
 	LandmarkLabels.set(a.inst, if price then Format.coins(price) else "", if look == "open" then 0x2E6B2E else nil, locked)
 end
 
+-- The price on an altar's label (nil until it has been drawn once).
+function FindThings.priceOf(inst: Instance): number?
+	local a = altars[inst]
+	return if a then a.price else nil
+end
+
 local function addAltar(inst: Instance)
 	if altars[inst] then
 		return

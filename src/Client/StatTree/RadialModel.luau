@@ -58,6 +58,40 @@ function RadialModel.chrome(w: number, h: number, safe: number?): Chrome
 	return { points = points, close = close, zoomIn = zoomIn, zoomOut = zoomOut, home = home, chip = chip, touch = touch }
 end
 
+-- The card beside a node (23 Dec: "when hovering over an item in the skill tree it should show next upgrade and cost").
+-- x, y the node's middle and r its radius on screen; the card stands to the right of it, or to the left near the right
+-- edge, or over or under it when neither side has room, and never leaves the screen or covers the node itself.
+function RadialModel.cardAt(x: number, y: number, r: number, w: number, h: number, cw: number, ch: number): Rect
+	local pad, gap = 10, 14
+	local cy = math.clamp(y - ch / 2, pad, math.max(pad, h - pad - ch))
+	if x + r + gap + cw <= w - pad then
+		return { x = math.floor(x + r + gap), y = math.floor(cy), w = cw, h = ch }
+	elseif x - r - gap - cw >= pad then
+		return { x = math.floor(x - r - gap - cw), y = math.floor(cy), w = cw, h = ch }
+	end
+	local cx = math.clamp(x - cw / 2, pad, math.max(pad, w - pad - cw))
+	local over = y - r - gap - ch
+	return { x = math.floor(cx), y = math.floor(if over >= pad then over else math.min(y + r + 30, h - pad - ch)), w = cw, h = ch }
+end
+
+-- The card's last line, from the node's view and gate: what it costs, or what is in the way.
+--   kind   "buy" (enough points) | "short" (needs more points) | "locked" | "max" | "soon"
+export type Foot = { kind: string, copy: string, params: { [string]: any } }
+function RadialModel.foot(view: any, gate: any, points: number, touch: boolean): Foot
+	if view.state == "maxed" then
+		return { kind = "max", copy = "cardMax", params = {} }
+	elseif view.state == "soon" then
+		return { kind = "soon", copy = "soon", params = {} }
+	elseif view.canBuy then
+		return { kind = "buy", copy = if touch then "cardTap" else "cardClick", params = {} }
+	elseif gate then
+		local copy = if gate.kind == "Stage" then "cardStage" elseif gate.kind == "Needs" then "cardNeeds" else "cardLevel"
+		return { kind = "locked", copy = copy, params = { what = gate.value, id = gate.id } }
+	end
+	local more = math.max(1, view.cost - points)
+	return { kind = "short", copy = if more == 1 then "cardShortOne" else "cardShort", params = { n = more } }
+end
+
 -- Where the camera starts: a little zoomed out on a phone so a whole branch fits, closer on bigger screens.
 function RadialModel.startZoom(w: number, h: number): number
 	return if h < 500 then 0.62 elseif h < 800 then 0.78 else 0.9

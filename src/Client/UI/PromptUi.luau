@@ -68,7 +68,7 @@ local function lookOf(prompt: ProximityPrompt): (string, string)
 		elseif CS:HasTag(node, "UpgradeStand") then
 			local id = node:GetAttribute("UpgradeId")
 			k, i = "Stand", if type(id) == "string" then STAND_ICONS[id] or "upgrade" else "upgrade"
-		elseif CS:HasTag(node, "StageChest") then
+		elseif CS:HasTag(node, "StageChest") or CS:HasTag(node, "BonusChest") then
 			k, i = "Chest", "chest"
 		elseif CS:HasTag(node, "DailyGiftChest") then
 			k, i = "Daily", "daily"
@@ -148,6 +148,23 @@ local function ensure(): (ScreenGui, Frame)
 	root = Ui.make("Frame", { Name = "Root", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Active = false }, g)
 	scaleObj = Ui.make("UIScale", { Scale = 1 }, root)
 	return g, root :: Frame
+end
+
+-- 23 Dec: on some stages an egg altar is in reach from a price stand, and both cards dock at the bottom centre: the prompt
+-- covered the stand's card. It now stands on top of it. `top`: the other card's top edge, nil when there is none.
+local lifted = 0
+function PromptUi.standOn(top: number?)
+	local v, r = view, root
+	local want = 0
+	if top and v and r and v.holder.Parent then
+		local h = v.holder.AbsoluteSize.Y
+		local y = v.holder.AbsolutePosition.Y + lifted -- where it docks by itself
+		want = PromptModel.lift(y, h, top)
+	end
+	if r and want ~= lifted then
+		lifted = want
+		r.Position = UDim2.fromOffset(0, -want)
+	end
 end
 
 local function inputKind(): string

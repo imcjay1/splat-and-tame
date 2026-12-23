@@ -14,6 +14,8 @@ local Events = require(Contracts:WaitForChild("Events")) :: any
 local Net = require(Contracts:WaitForChild("Net")) :: any
 local Config = require(Shared:WaitForChild("Config")) :: any
 
+local BonusChests = require(Shared:WaitForChild("Logic"):WaitForChild("BonusChests")) :: any
+
 local Cooldown = require(script.Parent.Cooldown)
 local DataBridge = require(script.Parent.DataBridge)
 local Teleport = require(script.Parent.Teleport)
@@ -54,7 +56,8 @@ local function onTriggered(player: Player, chest: Instance, prompt: ProximityPro
 	if not (Cooldown.try(debounce, player.UserId, os.clock())) then
 		return
 	end
-	local res = DataBridge.claimChest(player, stageId)
+	local key = chest:GetAttribute("ChestKey")
+	local res = DataBridge.claimChest(player, stageId, if type(key) == "string" then key else nil)
 	if res.ok then
 		local coins = 0
 		if type(res.data) == "table" and type(res.data.coins) == "number" then
@@ -101,6 +104,71 @@ local function hookChest(chest: Instance)
 	end
 end
 
+-- 23 Dec, Cameron: "players are wondering why they can't open the chests". Some stages are dressed with more copies of
+-- the chest model. Rather than leave props that look openable and are not, every chest-looking model on a stage that is
+-- not the stage's own chest gets a prompt, a number and a small reward. Found by KitId at start, so a chest that a later
+-- map edit adds works with no other step. tests/bonus_chests.spec.luau pins the naming; tools/studio/world/Audit23 checks
+-- that nothing chest-shaped is left without a prompt.
+local function insideStageChest(inst: Instance): boolean
+	local node: Instance? = inst
+	while node and node ~= workspace do
+		if CollectionService:HasTag(node, World.Tags.StageChest) or CollectionService:HasTag(node, World.Tags.BonusChest) then
+			return true
+		end
+		node = node.Parent
+	end
+	return false
+end
+
+local function stageOf(inst: Instance): string?
+	local node: Instance? = inst.Parent
+	while node and node ~= workspace do
+		if Config.StageById[node.Name] ~= nil then
+			return node.Name
+		end
+		node = node.Parent
+	end
+	return nil
+end
+
+local function adoptBonusChests()
+	local byStage: { [string]: { BonusChests.Spot } } = {}
+	for _, m in CollectionService:GetTagged(World.Tags.KitPiece) do
+		if m:IsA("Model") and BonusChests.isChest(m:GetAttribute("KitId")) and not insideStageChest(m) then
+			local stageId = stageOf(m)
+			if stageId then
+				local at = m:GetPivot().Position
+				byStage[stageId] = byStage[stageId] or {}
+				table.insert(byStage[stageId], { x = at.X, z = at.Z, ref = m })
+			end
+		end
+	end
+	for stageId, spots in byStage do
+		for i, spot in BonusChests.order(spots) do
+			local model = spot.ref :: Model
+			local cf, size = model:GetBoundingBox()
+			local part = Instance.new("Part")
+			part.Name = "Prompt"
+			part.Anchored = true
+			part.CanCollide = false
+			part.CanQuery = false
+			part.CanTouch = false
+			part.Transparency = 1
+			part.Size = Vector3.one
+			part.CFrame = CFrame.new(cf.Position.X, cf.Position.Y - size.Y * 0.5 + 2.5, cf.Position.Z)
+			local prompt = Instance.new("ProximityPrompt")
+			prompt.MaxActivationDistance = BonusChests.REACH -- the same as a stage chest: the button only shows close to it
+			prompt.RequiresLineOfSight = false
+			prompt.Parent = part
+			part.Parent = model
+			model:SetAttribute(World.StageAttributes.StageId, stageId)
+			model:SetAttribute("ChestKey", BonusChests.key(stageId, i))
+			CollectionService:AddTag(model, World.Tags.BonusChest)
+			hookChest(model)
+		end
+	end
+end
+
 function Chests.start()
 	if started then
 		return
@@ -110,6 +178,7 @@ function Chests.start()
 		hookChest(chest)
 	end
 	CollectionService:GetInstanceAddedSignal(World.Tags.StageChest):Connect(hookChest)
+	adoptBonusChests()
 	game:GetService("Players").PlayerRemoving:Connect(function(player)
 		Cooldown.forget(debounce, player.UserId)
 	end)

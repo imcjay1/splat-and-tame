@@ -5,6 +5,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local MotionLogic = require(script.Parent.MotionLogic)
+local Placement = require(script.Parent.Placement)
 
 local CreatureModels = {}
 
@@ -84,8 +85,14 @@ function CreatureModels.build(def: any, rarity: any, scale: number): Model
 	-- Pack templates carry their authored size as GetScale() (Bunny 2.0, Chick 2.2). That is the
 	-- per-creature default: final scale = templateScale x `scale` (Rarities.scale x any override),
 	-- so height = RestHeight x templateScale x Rarities.scale. Read once here per clone.
+	local fit = 1
+	if model:GetAttribute("GreyBox") ~= true then
+		local _, size = model:GetBoundingBox()
+		local rs = if type(rarity.scale) == "number" then rarity.scale else 1
+		fit = Placement.fit(def.rarity, size.Y * rs, math.max(size.X, size.Z) * rs)
+	end
 	pcall(function()
-		model:ScaleTo(model:GetScale() * scale)
+		model:ScaleTo(model:GetScale() * scale * fit)
 	end)
 	for _, d in model:GetDescendants() do
 		if d:IsA("BasePart") then

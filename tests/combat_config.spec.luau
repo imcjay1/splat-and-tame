@@ -111,7 +111,7 @@ t.test("combat config: crits and pets are bounded", function()
 	t.ok(Combat.blaster.baseCritChance > 0 and Combat.blaster.baseCritChance <= Combat.blaster.caps.critChance)
 	t.ok(Combat.blaster.critMultiplier >= 1)
 	t.ok(Combat.pets.maxDamageFraction > 0 and Combat.pets.maxDamageFraction <= 0.5)
-	t.ok(Combat.pets.minIntervalPerOwner >= 0.2, "pets attack slower than the blaster")
+	t.ok(Combat.pets.minIntervalPerOwner >= 0.15, "pets attack slower than the blaster")
 	t.ok(Combat.blaster.projectileSpeed >= 100, "globs are quick enough to feel responsive")
 end)
 

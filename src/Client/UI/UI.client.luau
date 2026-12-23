@@ -207,8 +207,17 @@ UnlockSummary.setHoldProbe(PetPopup.active)
 UnlockSummary.setAvoidProbe(function()
 	return nil
 end)
+-- 23 Dec: the skill tree fills the screen; a tame's popup came down on top of a skill
+local function treeOpen(): boolean
+	local pg = Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
+	local tree = pg and pg:FindFirstChild("SplatSkillTree")
+	return tree ~= nil and tree:IsA("ScreenGui") and tree.Enabled
+end
 PetPopup.setPanelProbe(function(): boolean
-	return UnlockSummary._view() ~= nil
+	return UnlockSummary._view() ~= nil or treeOpen()
+end)
+UnlockSummary.setScreenProbe(function(): boolean
+	return Panels.isOpen() or treeOpen() or Hatch.isPlaying()
 end)
 -- R1 Quiet first minute: the first-session pop-up budget sits in front of Present
 require(UI.FirstSession).start()
@@ -254,6 +263,13 @@ do
 		buyPanelOpen = BuyPanelMod.isOpen,
 		sinceBuyPanel = BuyPanelMod.sinceActive,
 	})
+end
+do
+	local EggBeacon = require(UI.EggBeacon) -- 23 Dec: eggs seen from across an area
+	EggBeacon.setBlocked(function(): boolean
+		return Panels.isOpen() or Present.isBusy()
+	end)
+	EggBeacon.init()
 end
 require(UI.FindThings).init() -- pass 11: a sign over every egg altar, and the nearest-altar / stand arrow
 local StandSigns = require(UI.StandSigns)
@@ -763,9 +779,15 @@ end
 task.spawn(function()
 	while true do
 		task.wait(0.25)
-		local noReward = UnlockSummary._view() == nil and not CinematicState.stage() -- nor behind an unlock moment
+		-- a stand's prices are part of the world: never behind an unlock moment, an open panel or a hatching egg
+		local noReward = UnlockSummary._view() == nil and not CinematicState.stage() and not Panels.isOpen() and not Hatch.isPlaying()
 		require(UI.BuyPanel).setVisible(noReward)
 		require(UI.PortalPanel).setVisible(noReward)
+		;(require(UI.PromptUi) :: any).standOn((require(UI.BuyPanel) :: any).top())
+		-- the player opened a screen while the unlock card was up: they have moved on, it does not stay on top of it
+		if Panels.isOpen() then
+			UnlockSummary.dismiss()
+		end
 		-- a small "new pet" card still up when a screen opens goes behind it (a full unlock moment closes screens itself)
 		local cine = Players.LocalPlayer:WaitForChild("PlayerGui"):FindFirstChild("SplatCinematic")
 		if cine and cine:IsA("ScreenGui") then

@@ -309,6 +309,20 @@ local function trackCreature(inst: Instance)
 	end
 end
 
+local petController: any = nil
+local function shotFrom(ownerUserId: number, uid: string): (Vector3?, Model?)
+	if petController == nil then
+		local ok, mod = pcall(function()
+			return require(script.Parent.Parent:WaitForChild("Pets", 5):WaitForChild("PetController", 5)) :: any
+		end)
+		petController = if ok then mod else false
+	end
+	if petController and petController.shotFrom then
+		return petController.shotFrom(ownerUserId, uid)
+	end
+	return nil, nil
+end
+
 -- Handler for Remotes.PetShotFx (via Net) (ownerUserId, fromPos, uid, drops). The server sends it to
 -- everyone, so the cull happens here: beyond Config.Fx.pet.shotRange from the camera nothing is drawn, and
 -- on phone (or Low effects) other players' shots are dropped while the budget is busy.
@@ -329,7 +343,10 @@ function FxPets.onPetShotFx(ownerUserId: number, fromPos: Vector3, uid: string, 
 		byUid[uid] = nil
 		return
 	end
-	local pet = nearestPet(ownerUserId, fromPos)
+	-- 23 Dec: the pets are out at the animal, so the shot leaves from the pet, not from its place behind the owner
+	local at, firing = shotFrom(ownerUserId, uid)
+	local pet = firing or nearestPet(ownerUserId, fromPos)
+	fromPos = at or fromPos
 	local rarity = if pet then pet:GetAttribute("Rarity") else nil
 	FxPets.petShot(fromPos, target, if type(rarity) == "string" then rarity else nil, { scale = if mine then 1 else Cfg.othersScale })
 end

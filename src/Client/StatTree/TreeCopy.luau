@@ -161,6 +161,20 @@ TreeCopy.ui = {
 	needsBoth = "Needs {what} and {other}",
 	rankChip = "Rank {rank} / {max}",
 	respecFreeShort = "Reset skills",
+	-- 23 Dec: the card beside a node
+	cardRank = "Rank {rank} of {max}",
+	cardNext = "Next rank",
+	cardFull = "Now",
+	cardCostOne = "Costs 1 point",
+	cardCost = "Costs {cost} points",
+	cardClick = "Click to upgrade",
+	cardTap = "Tap to upgrade",
+	cardShortOne = "Need 1 more point",
+	cardShort = "Need {n} more points",
+	cardLevel = "Reach level {what}",
+	cardStage = "Unlock area {what}",
+	cardNeeds = "Learn {what} first",
+	cardMax = "Fully upgraded",
 }
 
 -- Why a skill cannot be learned yet. {what} is filled by the view.

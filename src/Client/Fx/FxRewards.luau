@@ -437,7 +437,9 @@ function FxRewards.chestFound(opts: any)
 	local pos: Vector3? = nil
 	local me = playerPos()
 	local bestD = math.huge
-	for _, inst in CollectionService:GetTagged(World.Tags.StageChest) do
+	local all = CollectionService:GetTagged(World.Tags.StageChest)
+	table.move(CollectionService:GetTagged(World.Tags.BonusChest), 1, 200, #all + 1, all)
+	for _, inst in all do
 		if opts.stageId == nil or inst:GetAttribute("StageId") == opts.stageId then
 			local p = if inst:IsA("BasePart") then inst.Position elseif inst:IsA("Model") then inst:GetPivot().Position else nil
 			if p then

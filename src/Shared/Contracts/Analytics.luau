@@ -167,7 +167,7 @@ Analytics.Custom = {
 	StampBookOpened = { value = "stamps", fields = { "source" }, clientReported = true,
 		notes = "Pass 9. The stamp book opened from the Index. value = stamps owned; source = header (the Stamps button) or card (the stage stamp card)." },
 	PetMultiSelect = { value = "pets", fields = { "action" }, clientReported = true,
-		notes = "Pass 10. A Pets panel multi-select action was used. value = pets in the selection; action = Enter | Release | Fuse | Upgrade | Equip | Unequip | Lock | Unlock | FuseReady | UpgradeReady (the Fuse all ready / Level all ready tiles, pass 11)." },
+		notes = "Pass 10. A Pets panel multi-select action was used. value = pets in the selection; action = Enter | Release | Fuse | Upgrade | Equip | Unequip | Lock | Unlock | FuseAll | LevelAll (one press does the whole pen, 23 Dec; value = pets that gained something)." },
 	PityMeterSeen = { value = "left", fields = { "island" }, clientReported = true,
 		notes = "Pass 9. Once per session, the first time the Legendary pity meter shows (Index header). value = tames left to the Legendary." },
 	-- Pass 9 (long-term goals and social)

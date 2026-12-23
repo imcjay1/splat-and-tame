@@ -46,7 +46,11 @@ export type Plan = {
 	tier: string, -- 16 Dec: the animation tier by rarity (HatchModel.TIERS): Common, Uncommon, Rare, Epic, Legendary
 	fx: Tier,
 	sparkle: boolean, -- Shiny or Gold: the extra sparkle pass after the reveal
+	-- 23 Dec, the opening act (opts.suspense; empty without it): who could be inside, then how rare it is, a rung at a time
+	gatherAt: number, gatherEnd: number, -- the pod's animals circle it as dark shapes and are drawn in
+	climb: { Rung },
 }
+export type Rung = { t: number, rank: number } -- from t the egg glows in this rank's colour, up to its own
 -- 16 Dec altar rework: what each rarity tier adds on top of the shared drop / wobble / crack / burst.
 --   Common     a quick crack, a pop and confetti
 --   Uncommon   a stronger shake and a burst in its colour
@@ -70,7 +74,7 @@ export type Tier = {
 	slowmo: number, -- clock speed through the build-up (1 = normal)
 	burstScale: number, -- confetti multiplier
 }
-export type Opts = { fast: boolean?, reduced: boolean?, nest: boolean? }
+export type Opts = { fast: boolean?, reduced: boolean?, nest: boolean?, suspense: boolean? }
 
 HatchModel.LEGENDARY = 5
 HatchModel.EPIC = 4
@@ -137,6 +141,50 @@ function HatchModel.revealSound(rarity: string, rank: number): (string, string)
 	return "hatchReveal" .. rarity, fb
 end
 
+-- The opening act (Cameron, 23 Dec: "it doesn't feel random or special at all"). It never lies: the shapes are the animals
+-- that pod can really give, and the light stops on the rarity already rolled. Every pod climbs the same way for as long as
+-- it climbs, so nobody can tell early where it will stop.
+HatchModel.GATHER = 1.25
+HatchModel.RUNG = 0.34 -- seconds on the first colour; each one after it is held a little longer
+HatchModel.RUNG_MORE = 0.07
+function HatchModel.climb(rank: number, from: number): ({ Rung }, number)
+	local out: { Rung } = {}
+	local t = from
+	for r = 1, math.clamp(math.floor(rank), 1, 7) do
+		table.insert(out, { t = t, rank = r })
+		t += HatchModel.RUNG + HatchModel.RUNG_MORE * (r - 1)
+	end
+	return out, t
+end
+
+-- The rung lit at time t (nil before the first).
+function HatchModel.rungAt(p: Plan, t: number): Rung?
+	local at: Rung? = nil
+	for _, r in p.climb do
+		if t >= r.t then
+			at = r
+		end
+	end
+	return at
+end
+
+-- Shape i of n round the pod at time t: x, y from its middle in pod sizes, scale, and how much shows. A flat ring that
+-- turns faster and closes in, one shape after another gone into the egg by gatherEnd.
+function HatchModel.orbit(p: Plan, i: number, n: number, t: number): (number, number, number, number)
+	local span = math.max(0.01, p.gatherEnd - p.gatherAt)
+	local k = math.clamp((t - p.gatherAt) / span, 0, 1)
+	if t < p.gatherAt or t >= p.gatherEnd then
+		return 0, 0, 0, 0
+	end
+	local a = (i - 1) / math.max(1, n) * 2 * math.pi + k * k * 5.5 + k * 1.2
+	local leave = 0.55 + 0.4 * i / math.max(1, n)
+	local pull = math.clamp((k - leave + 0.22) / 0.22, 0, 1)
+	pull = pull * pull
+	local r = 0.98 * (1 - pull)
+	local depth = math.sin(a) -- in front (1) or behind (-1)
+	return math.cos(a) * r, depth * r * 0.30 - 0.02, (0.30 + 0.05 * depth) * (1 - 0.7 * pull), math.clamp(k * 8, 0, 1) * (1 - pull)
+end
+
 local function clampStep(n: number): number
 	return math.clamp(math.floor(n), 1, 7)
 end
@@ -153,7 +201,15 @@ function HatchModel.plan(result: Result, rankOf: (string) -> number, opts: Opts?
 	local extra = rank >= HatchModel.LEGENDARY or variant
 	local scale = if o.fast then HatchModel.FAST_SCALE else 1
 	local drop = DROP[step] * scale
-	local wobbleEnd = drop + WOBBLE[step] * scale
+	local gatherAt, gatherEnd = drop, drop
+	local climb: { Rung } = {}
+	local calm = drop -- when the last straining may start: straight after the landing, or after the opening act
+	if o.suspense and not o.fast then
+		gatherAt = drop + 0.12
+		gatherEnd = gatherAt + HatchModel.GATHER
+		climb, calm = HatchModel.climb(rank, gatherEnd)
+	end
+	local wobbleEnd = calm + WOBBLE[step] * scale
 	local cracks: { number } = {}
 	local t = wobbleEnd
 	for i = 1, CRACKS[step] do
@@ -178,6 +234,10 @@ function HatchModel.plan(result: Result, rankOf: (string) -> number, opts: Opts?
 	local S = HatchModel.SOUNDS
 	table.insert(cues, { t = 0, key = S.drop.key, fallback = S.drop.fallback, volume = 0.6 })
 	table.insert(cues, { t = drop, key = S.wobble.key, fallback = S.wobble.fallback, volume = 0.4 })
+	for i, r in climb do
+		-- each colour is a note higher; the one it stays on rings longest
+		table.insert(cues, { t = r.t, key = if i == #climb and i > 2 then "bannerRare" else "comboStep", fallback = "coinTick", volume = 0.55 + 0.06 * i })
+	end
 	for _, c in cracks do
 		table.insert(cues, { t = c, key = S.crack.key, fallback = S.crack.fallback, volume = 0.7 })
 	end
@@ -222,6 +282,7 @@ function HatchModel.plan(result: Result, rankOf: (string) -> number, opts: Opts?
 		shake = if o.reduced then 0 else shake, flash = if o.reduced then math.min(0.35, FLASH[step]) else FLASH[step],
 		cues = cues,
 		tier = tierId, fx = fx, sparkle = variant,
+		gatherAt = gatherAt, gatherEnd = gatherEnd, climb = climb,
 	}
 end
 

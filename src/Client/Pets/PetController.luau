@@ -39,6 +39,7 @@ local RenderBudget = require(script.Parent.RenderBudget)
 local PetAttr = require(script.Parent.PetAttr)
 local PetDress = require(script.Parent.PetDress)
 local PetLunge = require(script.Parent.PetLunge)
+local PetChase = require(script.Parent.PetChase)
 local VariantSpec = require(script.Parent.VariantSpec)
 local PetModel = require(script.Parent.PetModel)
 local PetKit = require(script.Parent.PetKit)
@@ -62,6 +63,9 @@ local OTHER_AURA = 0.25
 local GROUND_RAY = 40
 local TURN_RATE = 7 -- rad/s a pet turns to face where it is going
 
+-- the animal a player's team is on: set by each PetShotFx, let go PetChase.LINGER after the last one
+type Fight = { uid: string, model: Model, last: number, radius: number, x: number, y: number, z: number, alive: boolean }
+
 type Owner = {
 	player: Player,
 	userId: number,
@@ -75,6 +79,7 @@ type Owner = {
 	vx: number,
 	vz: number,
 	conn: RBXScriptConnection?,
+	fight: Fight?,
 }
 
 type Pet = {
@@ -106,11 +111,14 @@ type Pet = {
 	lod: string,
 	slowAcc: number,
 	placed: boolean, -- false until the first update snaps it to its slot
+	away: boolean, -- out at an animal or on its way home: it walks, it never jumps to its slot
 }
 
 type Ring = { part: Part, t: number, baseSize: number }
 
+type Shot = { uid: string, at: number, from: Vector3, model: Model }
 local owners: { [number]: Owner } = {}
+local lastShot: { [number]: Shot } = {} -- owner -> the shot being drawn (takeShot)
 local pets: { [string]: Pet } = {}
 local rings: { Ring } = {}
 local selected: { [string]: boolean } = {}
@@ -313,6 +321,7 @@ local function buildPet(owner: Owner, order: number, look: PetAttr.Pet): Pet?
 		lod = "full",
 		slowAcc = 0,
 		placed = false,
+		away = false,
 	}
 	pets[key] = p
 	dress(p)
@@ -368,6 +377,7 @@ local function addOwner(player: Player)
 		vx = 0,
 		vz = 0,
 		conn = nil,
+		fight = nil,
 	}
 	owners[player.UserId] = owner
 	owner.conn = player:GetAttributeChangedSignal(World.PlayerAttributes.EquippedPets):Connect(function()
@@ -390,6 +400,7 @@ local function removeOwner(player: Player)
 		owner.conn:Disconnect()
 	end
 	owners[player.UserId] = nil
+	lastShot[player.UserId] = nil
 end
 
 -- Character root, feet height and velocity from position deltas (works the same for remote players,
@@ -425,12 +436,27 @@ local function updateOwner(owner: Owner, dt: number)
 		owner.haveHeading = true
 	end
 	owner.heading = FormationMath.stepHeading(owner.heading, owner.vx, owner.vz, dt)
+	local f = owner.fight
+	if f then
+		-- tamed, gone or out of range (the server has stopped shooting): the team comes home
+		local root = f.model.PrimaryPart
+		f.alive = f.model.Parent ~= nil and root ~= nil and f.model:GetAttribute("Revealed") ~= true and f.model:GetAttribute(World.CreatureAttributes.Uid) == f.uid
+		if f.alive and root then
+			f.x, f.y, f.z = root.Position.X, root.Position.Y, root.Position.Z
+		end
+		if not PetChase.fighting(os.clock(), f.last, f.alive) then
+			owner.fight = nil
+		end
+	end
 end
 
 ------------------------------------------------------------------------ ground
 local function sampleGround(p: Pet, tx: number, tz: number, now: number)
 	p.nextGroundAt = now + PETS.groundSampleSeconds * (0.9 + rng:NextNumber() * 0.2) -- staggered
 	local feet = p.owner.feetY
+	if p.away then
+		feet = math.max(p.y, if p.owner.fight then math.min(p.owner.fight.y, p.y + 12) else feet) -- out in the field the ground is not the owner's
+	end
 	local origin = Vector3.new(tx, feet + 6, tz)
 	local result = Workspace:Raycast(origin, Vector3.new(0, -GROUND_RAY, 0), rayParams)
 	-- WorldProp (trees, rocks) is not ground: skip past it once, as a prop is never the walkable floor
@@ -470,7 +496,22 @@ local function updatePet(p: Pet, dt: number, now: number, full: boolean, offset:
 		p.x, p.z = tx, tz
 		px, pz = tx, tz
 	else
-		p.x, p.z, snap = FormationMath.follow(p.x, p.z, tx, tz, dt)
+		local f = owner.fight
+		local gx, gz = p.x - pos.X, p.z - pos.Z
+		if gx * gx + gz * gz > PetChase.LOST * PetChase.LOST then
+			p.away = false
+			p.x, p.z, snap = tx, tz, true
+		elseif f and not reduced then
+			p.away = true
+			local sx, sz = PetChase.spot(p.order, f.x, f.z, pos.X, pos.Z, f.radius, p.built.radius)
+			p.x, p.z = PetChase.step(p.x, p.z, sx, sz, dt, PetChase.RUN)
+		elseif p.away then
+			local left: number
+			p.x, p.z, left = PetChase.step(p.x, p.z, tx, tz, dt, PetChase.HOME + math.sqrt(owner.vx * owner.vx + owner.vz * owner.vz))
+			p.away = left > PetChase.HOME_NEAR
+		else
+			p.x, p.z, snap = FormationMath.follow(p.x, p.z, tx, tz, dt)
+		end
 	end
 	if snap or now >= p.nextGroundAt then
 		sampleGround(p, p.x, p.z, now)
@@ -490,6 +531,9 @@ local function updatePet(p: Pet, dt: number, now: number, full: boolean, offset:
 
 	-- face where it is going; at rest, the way the formation faces
 	local want = if p.speed > 1 then FormationMath.yawTo(dx, dz) else owner.heading
+	if owner.fight and p.speed <= 3 then
+		want = FormationMath.yawTo(owner.fight.x - p.x, owner.fight.z - p.z) -- at the animal: eyes on it
+	end
 	p.yaw = FormationMath.turnToward(p.yaw, want, TURN_RATE * dt)
 
 	local motion = FormationMath.motionFor(p.speed, p.motion, PETS.walkClipSpeed)
@@ -616,7 +660,7 @@ local function step(dt: number)
 			end
 		else
 			-- owner's character is gone (respawning or streamed out): park the pet, its next update snaps it
-			p.placed = false
+			p.placed, p.away, owner.fight = false, false, nil
 			for _, d in p.built.model:GetDescendants() do
 				if d:IsA("BasePart") then
 					d.LocalTransparencyModifier = 1
@@ -637,40 +681,64 @@ local function creatureByUid(uid: string): Model?
 	return nil
 end
 
--- PetShotFx(ownerUserId, fromPos, uid, drops): the owner's pet nearest fromPos that is not mid-lunge jumps at the
--- creature. Fed by the Contracts remote PetShotFx (Net); the per-pet cooldown keeps it to one lunge per hit window.
-function PetController.onPetShot(ownerUserId: number, fromPos: Vector3, uid: string)
+-- PetShotFx(ownerUserId, fromPos, uid, drops): the whole team goes to that animal (PetChase) and the pet that has waited
+-- longest lunges and fires. The server's fromPos is the pet's place in the formation; the pet itself may be 80 studs away
+-- by now, so whoever draws or sounds the shot asks shotFrom where it really leaves from. One answer per shot, whichever
+-- listener asks first.
+local function takeShot(ownerUserId: number, uid: string): Shot?
+	local now = os.clock()
+	local seen = lastShot[ownerUserId]
+	if seen and seen.uid == uid and now - seen.at < 0.05 then
+		return seen
+	end
 	local owner = owners[ownerUserId]
 	if not owner or not owner.pos then
-		return
+		return nil
 	end
-	local creature = creatureByUid(uid)
-	local targetPos: Vector3? = nil
-	if creature then
-		local ok, pivot = pcall(function()
-			return creature:GetPivot()
+	local f = owner.fight
+	if not f or f.uid ~= uid then
+		local creature = creatureByUid(uid)
+		local root = creature and creature.PrimaryPart
+		if not creature or not root then
+			return nil
+		end
+		local ok, size = pcall(function()
+			return creature:GetExtentsSize()
 		end)
-		targetPos = if ok then pivot.Position else nil
+		local radius = if ok then math.clamp(math.max(size.X, size.Z) * 0.5, 1, 12) else 2
+		f = { uid = uid, model = creature, last = now, radius = radius, x = root.Position.X, y = root.Position.Y, z = root.Position.Z, alive = true }
+		owner.fight = f
 	end
-	if not targetPos then
-		return
-	end
-	local now = os.clock()
+	local fight = f :: Fight
+	fight.last = now
 	local best: Pet? = nil
-	local bestD = math.huge
 	for _, p in pets do
-		if p.owner == owner and p.placed and now - p.lastLunge >= PetLunge.config.cooldown then
-			local d = (Vector3.new(p.x, p.y, p.z) - fromPos).Magnitude
-			if d < bestD then
-				best, bestD = p, d
-			end
+		if p.owner == owner and p.placed and now - p.lastLunge >= PetLunge.config.cooldown and (best == nil or p.lastLunge < (best :: Pet).lastLunge) then
+			best = p
 		end
 	end
-	if best then
-		best.lungeAt = now
-		best.lastLunge = now
-		best.lungeTarget = targetPos
+	if not best then
+		return nil
 	end
+	best.lungeAt = now
+	best.lastLunge = now
+	best.lungeTarget = Vector3.new(fight.x, fight.y, fight.z)
+	local shot: Shot = { uid = uid, at = now, from = Vector3.new(best.x, best.y + best.built.height * 0.6, best.z), model = best.built.model }
+	lastShot[ownerUserId] = shot
+	return shot
+end
+
+function PetController.onPetShot(ownerUserId: number, _fromPos: Vector3, uid: string)
+	takeShot(ownerUserId, uid)
+end
+
+-- Where this shot leaves from, and the pet that fires it (nil when that player's pets are not drawn here).
+function PetController.shotFrom(ownerUserId: number, uid: string): (Vector3?, Model?)
+	local s = takeShot(ownerUserId, uid)
+	if s then
+		return s.from, s.model
+	end
+	return nil, nil
 end
 
 function PetController.findPet(ownerUserId: number, uid: string): Model?

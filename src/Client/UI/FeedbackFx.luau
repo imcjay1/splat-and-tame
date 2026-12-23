@@ -160,7 +160,9 @@ end
 local function chestList(): ({ { stageId: string, x: number, y: number, z: number } }, { Instance })
 	local list: { { stageId: string, x: number, y: number, z: number } } = {}
 	local insts: { Instance } = {}
-	for _, c in CollectionService:GetTagged(World.Tags.StageChest) do
+	local all = CollectionService:GetTagged(World.Tags.StageChest)
+	table.move(CollectionService:GetTagged(World.Tags.BonusChest), 1, 200, #all + 1, all)
+	for _, c in all do
 		local id = c:GetAttribute(World.StageAttributes.StageId)
 		if type(id) == "string" and c:IsA("PVInstance") then
 			local at = c:GetPivot().Position

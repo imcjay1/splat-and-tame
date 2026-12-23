@@ -297,6 +297,12 @@ function PromptModel.xpClearTop(xp: Rect, xpScale: number?): number
 	return xp.y - over - PromptModel.XP_OUTLINE
 end
 
+-- How far (screen px) a docked card of height `h` at `y` goes up to stand on another card whose top edge is `top`.
+-- Never off the top of the screen.
+function PromptModel.lift(y: number, h: number, top: number): number
+	return math.floor(math.clamp(y + h + 10 - top, 0, math.max(0, y - 8)))
+end
+
 function PromptModel.dock(ctx: DockCtx, wantW: number, h: number): Rect
 	local m = ctx.margin or 8
 	local left, right = m, ctx.viewW - m

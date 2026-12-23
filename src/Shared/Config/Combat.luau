@@ -256,10 +256,10 @@ Combat.feelSounds = {
 -- CombatService.applyDamage(owner, creature, amount, "pet"): pets paint wild creatures slower than
 -- the blaster and never crit or trigger dodges unless the caller says so.
 Combat.pets = {
-	minIntervalPerOwner = 0.2, -- seconds between pet hits per owner (all their pets together)
+	minIntervalPerOwner = 0.15, -- seconds between pet hits per owner (all their pets together)
 	maxDamageFraction = 0.25, -- one pet hit never takes more than this share of a creature's full bar
-	range = 160, -- studs from the owner's character to the creature (hard limit the server enforces)
-	rangeMax = 160, -- PetAttack.range never goes past this
+	range = 220, -- studs from the owner's character to the creature (hard limit the server enforces)
+	rangeMax = 220, -- PetAttack.range never goes past this
 	alertsCreature = true, -- a pet hit makes the creature wary (strafe), like a blaster hit
 }
 

@@ -2,6 +2,8 @@
 
 Plan: https://claude.ai/artifact/YZc6SSD12qwjCgyE8boGJp (Splat and Tame build plan). Read it before starting.
 
+**Start with `docs/skills/splat-tame-build/SKILL.md`** (23 Dec 2026): how to build, test and ship here now, and the faults players keep finding. Where it and this file differ, it is newer.
+
 ## The game in one line
 Tag sky creatures with a paint blaster, they live on your island and earn coins, upgrade to reach rarer ones, rebirth for multipliers. Single-player friendly, 8-player servers, mobile first.
 

@@ -17,10 +17,10 @@ end)
 
 t.test("pet attacks: slower and weaker than the player", function()
 	local a = PetPower.attack
-	t.near(D.petHitDamage(a, 10, "Common", 0, 0), 5, 1e-9)
-	t.near(D.petHitDamage(a, 10, "Legendary", 3, 0.5), 0.5 * 10 * 1.8 * 1.3 * 1.5, 1e-9)
+	t.near(D.petHitDamage(a, 10, "Common", 0, 0), 8, 1e-9)
+	t.near(D.petHitDamage(a, 10, "Legendary", 3, 0.5), 0.8 * 10 * 1.6 * 1.3 * 1.5, 1e-9)
 	t.eq(D.petHitDamage(a, 0 / 0, "Common", 0, 0), 0)
-	t.eq(D.petAttackSeconds(a, 0), 2.0); t.near(D.petAttackSeconds(a, 0.25), 1.6, 1e-9); t.near(D.petAttackSeconds(a, 9), 1.6, 1e-9, "attack speed is capped")
+	t.eq(D.petAttackSeconds(a, 0), 1.8); t.near(D.petAttackSeconds(a, 0.25), 1.44, 1e-9); t.near(D.petAttackSeconds(a, 9), 1.44, 1e-9, "attack speed is capped")
 end)
 
 t.test("pet power: the doc's examples", function()

@@ -98,22 +98,26 @@ function DetailCard.build(parent: Instance, api: any, card: PetsModel.Card, deps
 	-- beside the render as the big number, and the rows hold the other two.
 	local powerLabel: TextLabel? = nil
 	local function powerWords(n: number): string -- beside the paw on a phone: the number says what it is
+		if L.power and L.power.w < 190 then
+			return PetsModel.short(n) -- a narrow card (a small desktop window): the paw says it, and "1.75K..." says nothing
+		end
 		return PetsCopy.render(PetsCopy.ui7.powerShort, { n = PetsModel.short(n) })
 	end
 	local incomeLabel: TextLabel? = nil -- look12: coins a second, live: a level or a fuse moves it at once
 	if L.power then
 		local pr = L.power
+		local left = if pr.w < 190 then 0.49 else 0.55 -- where the coins start
 		local row = Ui.make("Frame", { Name = "Power", BackgroundTransparency = 1, Position = UDim2.fromOffset(pr.x, pr.y), Size = UDim2.fromOffset(pr.w, pr.h), ZIndex = 6 }, face)
 		local ic = Ui.icon("stat_petpower", pr.h, nil, row)
 		ic.ZIndex = 7
-		local v = Kit.fit(row, powerWords(card.power), Kit.type("bodyL"), P.ink, Enum.TextXAlignment.Left, UDim2.new(if card.income > 0 then 0.55 else 1, -(pr.h + 6), 1, 0), UDim2.fromOffset(pr.h + 6, 0))
+		local v = Kit.fit(row, powerWords(card.power), Kit.type("bodyL"), P.ink, Enum.TextXAlignment.Left, UDim2.new(if card.income > 0 then left else 1, -(pr.h + 6), 1, 0), UDim2.fromOffset(pr.h + 6, 0))
 		v.ZIndex = 7
 		powerLabel = v
 		if card.income > 0 then
 			local coin = Ui.coin(pr.h, row)
-			coin.Position = UDim2.fromScale(0.57, 0)
+			coin.Position = UDim2.fromScale(left + 0.02, 0)
 			coin.ZIndex = 7
-			local iv = Kit.fit(row, PetsModel.rate(card.income), Kit.type("bodyL"), P.ink, Enum.TextXAlignment.Left, UDim2.new(0.43, -(pr.h + 6), 1, 0), UDim2.new(0.57, pr.h + 6, 0, 0))
+			local iv = Kit.fit(row, PetsModel.rate(card.income), Kit.type("bodyL"), P.ink, Enum.TextXAlignment.Left, UDim2.new(0.98 - left, -(pr.h + 6), 1, 0), UDim2.new(left + 0.02, pr.h + 6, 0, 0))
 			iv.Name = "Income"
 			iv.ZIndex = 7
 			incomeLabel = iv
