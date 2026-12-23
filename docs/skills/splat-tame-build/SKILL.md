@@ -32,7 +32,7 @@ Read this, then `AGENTS.md`, then the newest `docs/live*.md`. Making a new anima
 | Server | `src/Server/{Data,Creatures,Pets,World,Commerce,Retention,Onboarding}`; `Data/Engine` holds every change to a player |
 | Screens | `src/Client/UI/Panels/*`; look `Theme7`, `Blocks7`; sizes `Layout`; words `Copy`, `PetsUi/PetsCopy`, `EarlyCopy` (first session, near wordless) |
 | Loader | `src/Client/Intro` (`StudioLoader` + `SplashModel` are shared by all Kaizen games) |
-| Pets in the world | `src/Client/Pets/PetController`, `PetChase`; damage `src/Server/Pets/PetAttackService` |
+| Pets in the world | `src/Client/Pets/PetController`, `PetChase`; damage `src/Server/Pets/PetAttack` |
 | Eggs | altar panel `Panels/StageEgg`, the hatch `Hatch` + `HatchModel`, seen from afar `EggBeacon` |
 | Map tools (Edit mode) | `tools/studio/world/*` = `ServerStorage.WorldTools` |
 
